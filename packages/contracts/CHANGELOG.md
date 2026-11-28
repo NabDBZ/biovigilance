@@ -2,6 +2,16 @@
 
 Versionnement sémantique ; voir `.changeset/README.md`. Les changements non publiés sont dans `.changeset/*.md`.
 
+## Non publié — M6-02 Contrats de M6 (changeset `m6-02-contrats`, mineure)
+
+- `m6/` (sous-chemin `./m6` à exposer par M0) : énumérations de M6 (paquets, transmissions, accusés, démarches, contacts…), canaux permis par autorité (jamais de courriel vers Canada Vigilance), barrière du mode direct (`M6_DIRECT_MODE_GATE_CONDITIONS`, flag `m6.direct_mode.enabled`, `M6_DEFAULT_DELIVERY_MODE = 'package'` : aucune transmission réelle tant que M6 §11.1 n'est pas levée).
+- `POST /api/v1/m6/submissions` (INT-02) : `m6CreateSubmissionBodySchema` (compte de service, idempotent sur `sourceModule` + `sourceRef`, `deadlineId`, `documentVersionIds`, autorité et `channelHint` du socle, signature `submitted` de M1 pour E2B seulement, INT-04), réponse `201`/`200` (relecture) avec `deliveryMode` et `directModeGate`.
+- 44 routes `M6_ROUTES` (profil, contacts, dossiers, soumissions, paquets, transmissions, accusés, canaux, certificats, démarches, pannes, rapprochement, tableau de bord), erreurs typées `M6_ERROR_REASONS` → codes du socle (`m6ErrorResponseSchema`), `generateM6OpenApiDocument` (`m6/openapi.ts`).
+- `events/submission.ts` : les 25 événements `submission.*` (registre 04 §3.3), dont `submission.receipt.confirmed` avec `hcOfficialReceiptAt` obligatoire (INT-03).
+- `deadlines/m6.ts` : les 11 règles `M6_*` (04 §2, lignes 133 à 143), construites depuis `RULE_CODE_REGISTRY`.
+- `M6_CONTRACT_MANIFEST` : 23 permissions `m6.*`, 11 règles, 25 événements, 7 abonnements (3 déclarés + 4 de la colonne 4), 12 types de tâches ; lint des registres vert.
+- Demandes de contrat : `docs/contract-requests/2026-11-28-m6-{contrats,abonnements,registres}.md`.
+
 ## Non publié — M0-05 Catalogue d'événements (changeset `m0-05-catalogue-evenements`, mineure)
 
 - `events/index.ts` : enveloppe (`EventEnvelope`, `eventEnvelopeSchema`, `parseEventEnvelope`), `EventDef`, `EventBus`, `defineEvent` (préfixe du module émetteur selon 04 §3.1, `schemaVersion` ≥ 1, charge utile objet strict).
