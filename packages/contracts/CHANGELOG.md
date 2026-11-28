@@ -2,7 +2,28 @@
 
 Versionnement sémantique ; voir `.changeset/README.md`. Les changements non publiés sont dans `.changeset/*.md`.
 
-## Non publié — M6-02 Contrats de M6 (changeset `m6-02-contrats`, mineure)
+## 0.2.0 — M0-59b Contrats 0.2.0 : décisions de la vague 0 (2026-11-28)
+
+Publie les changesets `m0-05-catalogue-evenements`, `m1-01-contrats`, `m4-00-contrats`, `m6-02-contrats` et `m0-59b-contrats-0-2` (décisions de `docs/contract-requests/DECISIONS_2026-11-28.md`). Version **mineure** : ajouts compatibles (voir « Compatibilité »).
+
+### M0-59b (changeset `m0-59b-contrats-0-2`)
+
+- **PII** (m1-contrats §3) : `src/pii.ts` du socle — `pii()`, `isPiiSchema`, `isPiiDescription`, `collectPiiPaths`, `maskedValueSchema`, `PII_MARKER` ; `generateOpenApiDocument` pose `x-biovigil-pii: true` (`markPiiSchemas`) sur les schémas marqués. `m1/pii.ts` réexporte le socle (mêmes fonctions).
+- **Flags de manifeste** (m1-contrats §2, INT-15) : `FeatureFlagDef` (`key` `<module>.<flag>`, `prudentDefault` obligatoire, `descriptionKey`, `approverRole`, `openQuestion?`, `rationale?`), `featureFlagDefSchema`, `featureFlagIssues` ; champ facultatif `BiovigilModuleManifest.featureFlags`, contrôlé par `defineManifest`. `M1_FEATURE_FLAGS` (13) migrés dans `M1_MANIFEST.featureFlags`.
+- **Échéances** : `anchor.atLocalTime` (`HH:MM` HE, défaut 23:59:59 ; QO-86) ; `ScheduleInput.notAfter` (plafond par l'échéance d'origine, m1-contrats §4 AM) ; rappel `afterDay0` (décalage positif depuis le jour 0 : rappels multiples d'une même règle) ; `LOCAL_TIME_PATTERN`, `localTimeSchema`, `day0OffsetSchema` ; `DeadlineService.compute` accepte `notAfter`.
+- **Registre** : statut `action` (« action (pas de calcul) ») ; `RetiredEventEntry`, `RETIRED_EVENTS`, `findRetiredEvent` (lignes barrées du §3.3) ; régénéré depuis 04 corrigé : `M6_DOSSIER_ID_WINDOW` et `M6_CERT_EXPIRY` en `offset_before`, `M1_PARTNER_RECONCILIATION` en `months`, `M1_HC_DOWNGRADE_STOP` en action, `icsr.config.flag_changed` barré, M6 retiré de 10 abonnements annoncés (230 événements en vigueur, 151 règles datées).
+- **Règles des modules** : M6 sans décalage provisoire du jour 0 (jour 0 = date cible) ; `M1_PARTNER_RECONCILIATION` = 1 mois ; `M4_RSD_MONTH_END_COUNT` déclarée (1er du mois suivant 08:00 HE), `M4_PENDING_RULES` vide ; `M4_RECALL_FOLLOWUP_NONRESPONDER` avec relances à jour 0 + 5 et + 10 ; `M6_SUBSCRIPTIONS_REMOVED` (10), `M6_SUBSCRIPTIONS_REMOVAL_REQUESTED` vide ; manifestes M1, M4, M6 en `^0.2.0`.
+
+### Compatibilité
+
+Aucun retrait ni champ obligatoire ajouté sur un type existant. Points d'attention pour les consommateurs :
+
+- `RuleRegistryStatus` gagne `action` et `DeadlineReminderDef` la variante `afterDay0` : un `switch` exhaustif, ou un code qui déduit `offset` de l'absence d'`atFraction`, doit traiter la nouvelle variante (le moteur `@biovigil/deadlines` le fait ; aucun autre consommateur dans le dépôt).
+- `M1FeatureFlagDef` étend désormais `FeatureFlagDef` : `descriptionKey` et `approverRole` y sont obligatoires, et la référence de question ouverte passe de `rationale` à `openQuestion` (type propre à M1, construit seulement par `m1/permissions.ts`).
+- Données du registre : `M1_HC_DOWNGRADE_STOP` n'est plus `active`, `icsr.config.flag_changed` sort de `EVENT_REGISTRY` (vers `RETIRED_EVENTS`), trois formes changent ; aucune règle ou événement déclaré ne dépendait de l'ancien état.
+- `defineManifest` lève une erreur sur un flag invalide (seulement si `featureFlags` est renseigné).
+
+### M6-02 Contrats de M6 (changeset `m6-02-contrats`)
 
 - `m6/` (sous-chemin `./m6` à exposer par M0) : énumérations de M6 (paquets, transmissions, accusés, démarches, contacts…), canaux permis par autorité (jamais de courriel vers Canada Vigilance), barrière du mode direct (`M6_DIRECT_MODE_GATE_CONDITIONS`, flag `m6.direct_mode.enabled`, `M6_DEFAULT_DELIVERY_MODE = 'package'` : aucune transmission réelle tant que M6 §11.1 n'est pas levée).
 - `POST /api/v1/m6/submissions` (INT-02) : `m6CreateSubmissionBodySchema` (compte de service, idempotent sur `sourceModule` + `sourceRef`, `deadlineId`, `documentVersionIds`, autorité et `channelHint` du socle, signature `submitted` de M1 pour E2B seulement, INT-04), réponse `201`/`200` (relecture) avec `deliveryMode` et `directModeGate`.
@@ -12,7 +33,7 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 - `M6_CONTRACT_MANIFEST` : 23 permissions `m6.*`, 11 règles, 25 événements, 7 abonnements (3 déclarés + 4 de la colonne 4), 12 types de tâches ; lint des registres vert.
 - Demandes de contrat : `docs/contract-requests/2026-11-28-m6-{contrats,abonnements,registres}.md`.
 
-## Non publié — M4-00 Contrats de M4 (changeset `m4-00-contrats`, mineure)
+### M4-00 Contrats de M4 (changeset `m4-00-contrats`)
 
 - `m4/` (sous-chemin proposé `@biovigil/contracts/m4`) : énumérations du modèle M4 §5, 44 permissions `m4.*` (matrice §4), codes d'erreur métier (§7).
 - `m4/import/` : contrat d'import §11.3 — manifeste `m4-import/1.0`, nom de fichier, codes d'erreur `E_*`/`W_*`, schémas de ligne des 7 fichiers (CSV ou JSON Lines), en-têtes et colonnes PII.
@@ -21,7 +42,7 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 - `deadlines/m4.ts` : 41 règles `M4_*` construites depuis le registre généré (`m4Rule`) ; `M4_RSD_MONTH_END_COUNT` en attente (QO-86, `M4_PENDING_RULES`).
 - `m4/manifest.ts` : `m4Manifest` (permissions, règles, événements, 26 abonnements dont les 14 de la colonne 4 et `icsr.case.special_situation_flagged` pour INT-05).
 
-## Non publié — M1-01 Contrats M1 (changeset `m1-01-contrats`, mineure)
+### M1-01 Contrats M1 (changeset `m1-01-contrats`)
 
 - Point d'entrée `src/m1/index.ts` (sous-chemin `@biovigil/contracts/m1`, export à ajouter dans `package.json`) : énumérations M1 (§3, §5), DTO Zod stricts de l'API `/api/v1/m1` (réception, littérature DC-M3-01/02, cas et versions C à H, triage, causalité, signatures `EsignProof`, messages E2B, suivis, doublons, RSI, MedDRA, ententes et réconciliations, API agrégée sans PII DC-M2-03, métriques, tableau de bord, exports, indicateurs), champs PII marqués (`pii()`, `collectPiiPaths`, valeur masquée par défaut).
 - `M1_ROUTES` : 51 endpoints (permission, schémas, événements) ; `M1_PERMISSIONS` : 40 permissions `m1.*` (§4) ; `M1_FEATURE_FLAGS` : 13 indicateurs à valeur prudente (§6, INT-15).
@@ -30,7 +51,7 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 - `M1_MANIFEST` : permissions, 12 types d'entités, règles, événements, 17 abonnements (dont les 7 de la colonne 4 de 04 §3.3), conservation, navigation ; lint des registres vert (`test/m1`).
 - Demandes : `docs/contract-requests/2026-11-28-m1-decisions-04.md` (consignation), `2026-11-28-m1-contrats.md` (export, flags du manifeste, métadonnée PII, valeurs par planification, corrections du registre).
 
-## Non publié — M0-05 Catalogue d'événements (changeset `m0-05-catalogue-evenements`, mineure)
+### M0-05 Catalogue d'événements (changeset `m0-05-catalogue-evenements`)
 
 - `events/index.ts` : enveloppe (`EventEnvelope`, `eventEnvelopeSchema`, `parseEventEnvelope`), `EventDef`, `EventBus`, `defineEvent` (préfixe du module émetteur selon 04 §3.1, `schemaVersion` ≥ 1, charge utile objet strict).
 - Contrôle « pas de PII » : `FORBIDDEN_EVENT_PAYLOAD_FIELDS`, `isForbiddenPayloadField`, `inspectEventPayloadSchema` (champs interdits, objets non stricts, types ouverts), appliqué par `defineEvent` et par le lint CI des registres.

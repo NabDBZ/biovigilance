@@ -1,31 +1,45 @@
 /**
  * `pnpm --filter @biovigil/tools-contracts lint:registry` — lint des registres transverses
- * (lot M0-59, `03_plan_agents.md` §7, barrière CI) :
+ * (lots M0-59 et M0-59b, `03_plan_agents.md` §7, barrière CI) :
  * 1. RULE_CODE : préfixe `CORE_`/`M<n>_` du module et unicité ;
- * 2. événements déclarés dans `packages/contracts/src/events/**` : préfixe du module émetteur
- *    et inscription au registre 04 §3.3 ;
- * 3. registre généré synchronisé avec `docs/specs/04_registres_transverses.md`.
+ * 2. événements déclarés dans les contrats (point d'entrée et sous-chemins `m1`, `m4`, `m6`) :
+ *    préfixe du module émetteur et inscription au registre 04 §3.3 ;
+ * 3. registre généré synchronisé avec `docs/specs/04_registres_transverses.md` ;
+ * 4. lignes « Synthèse » du §2 et du §3.3 exactes ;
+ * 5. manifestes réels de M1, M4 et M6 conformes (règles, événements, abonnements, flags).
  * Sortie non nulle si un contrôle échoue.
  */
 import * as contracts from '../../packages/contracts/src/index.js';
+import * as m1 from '../../packages/contracts/src/m1/index.js';
+import * as m4 from '../../packages/contracts/src/m4/index.js';
+import * as m6 from '../../packages/contracts/src/m6/index.js';
 import { readRegistryMarkdown } from './src/generate.js';
 import {
   collectEventDefs,
   lintEventDefs,
+  lintManifests,
   lintRegistries,
+  lintRegistrySummaries,
   lintRegistrySync,
   registryStats,
 } from './src/lint.js';
 
-const defs = collectEventDefs(contracts as unknown as Record<string, unknown>);
+const namespaces = [contracts, m1, m4, m6] as unknown as Record<string, unknown>[];
+const defs = [
+  ...new Map(namespaces.flatMap(collectEventDefs).map((d) => [d.name, d] as const)).values(),
+];
+const manifests = [m1.M1_MANIFEST, m4.m4Manifest, m6.M6_CONTRACT_MANIFEST];
+const markdown = await readRegistryMarkdown();
 const errors = [
   ...lintRegistries(),
   ...lintEventDefs(defs),
-  ...(await lintRegistrySync(await readRegistryMarkdown())),
+  ...(await lintRegistrySync(markdown)),
+  ...lintRegistrySummaries(markdown),
+  ...lintManifests(manifests),
 ];
 const stats = registryStats();
 process.stdout.write(
-  `Registres : ${stats.ruleCodes} RULE_CODE (${stats.ruleRows} lignes, ${stats.activeRules} actifs), ${stats.prefixes} préfixes, ${stats.events} événements ; ${defs.length} schémas d'événements déclarés dans les contrats.\n`,
+  `Registres : ${stats.ruleCodes} RULE_CODE (${stats.ruleRows} lignes, ${stats.activeRules} actifs), ${stats.prefixes} préfixes, ${stats.events} événements (${stats.retiredEvents} retirés) ; ${defs.length} schémas d'événements déclarés dans les contrats ; manifestes réels : ${manifests.map((m) => m.module).join(', ')}.\n`,
 );
 if (errors.length > 0) {
   process.stderr.write(`Lint des registres : ${errors.length} erreur(s)\n${errors.join('\n')}\n`);

@@ -17,7 +17,7 @@
  *   pas une règle du moteur (INT-10) ;
  * - `M1_HC_DOWNGRADE_STOP` n'est pas une échéance datée : c'est l'action qui ferme l'échéance
  *   d'origine au statut `waived` avec justification signée par `pv_head`
- *   ({@link M1_DEADLINE_ACTION_CODES} ; écart consigné dans la demande de contrat M1).
+ *   ({@link M1_DEADLINE_ACTION_CODES} ; « action (pas de calcul) » au registre depuis M0-59b).
  *
  * @packageDocumentation
  */
@@ -155,8 +155,8 @@ export const M1_DEADLINE_RULES: readonly DeadlineRuleDef[] = [
   }),
   /**
    * Nouvel envoi après un ACK AE/AR/CR : 1 jour ouvrable **et** au plus tard l'échéance
-   * réglementaire d'origine (M1 planifie avec la plus proche des deux). Notification immédiate
-   * de `pv_head` à la planification (tâche critique).
+   * réglementaire d'origine (planification avec `ScheduleInput.notAfter` = `dueAt` d'origine,
+   * contrats 0.2.0). Notification immédiate de `pv_head` à la planification (tâche critique).
    */
   m1Rule('M1_HC_ACK_REJECT_RESUBMIT_1BD', {
     computation: businessDays(1),
@@ -182,9 +182,9 @@ export const M1_DEADLINE_RULES: readonly DeadlineRuleDef[] = [
     reminders: [],
     evidenceKinds: ['entity_state'],
   }),
-  /** Mensuelle par défaut : 30 jours civils (au plus un mois, valeur prudente). */
+  /** Mensuelle par défaut (`reconciliationFrequency`) : 1 mois (registre 04 §2, M0-59b). */
   m1Rule('M1_PARTNER_RECONCILIATION', {
-    computation: days(30),
+    computation: { kind: 'months', months: 1 },
     reminders: [at('P-5D', owner)],
     evidenceKinds: ['document_signed'],
   }),

@@ -17,6 +17,7 @@ import { z } from 'zod';
 import type { ApiRouteDef } from './api/route.js';
 import { M0_ROUTES } from './api/m0/routes.js';
 import { errorResponseSchema } from './errors.js';
+import { PII_OPENAPI_EXTENSION, isPiiDescription } from './pii.js';
 
 // Ajoute `.openapi()` au prototype de Zod (effet de bord limité à ce sous-chemin).
 extendZodWithOpenApi(z);
@@ -82,7 +83,30 @@ export function generateOpenApiDocument(
   const registry = new OpenAPIRegistry();
   for (const route of routes) registerRoute(registry, route);
   const generator = new OpenApiGeneratorV3(registry.definitions);
-  return generator.generateDocument({ openapi: '3.0.3', info: { ...info } });
+  return markPiiSchemas(generator.generateDocument({ openapi: '3.0.3', info: { ...info } }));
+}
+
+/**
+ * Pose l'extension `x-biovigil-pii: true` sur chaque schéma du document dont la description porte
+ * le marqueur PII (`pii()` du socle). Modifie le document en place et le renvoie.
+ */
+export function markPiiSchemas<T>(document: T): T {
+  const seen = new Set<unknown>();
+  const visit = (node: unknown): void => {
+    if (typeof node !== 'object' || node === null || seen.has(node)) return;
+    seen.add(node);
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    const obj = node as Record<string, unknown>;
+    if (typeof obj.description === 'string' && isPiiDescription(obj.description)) {
+      obj[PII_OPENAPI_EXTENSION] = true;
+    }
+    Object.values(obj).forEach(visit);
+  };
+  visit(document);
+  return document;
 }
 
 /** Génère le document OpenAPI de l'API REST de M0 (`/api/v1/m0`). */

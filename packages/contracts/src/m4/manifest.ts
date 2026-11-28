@@ -69,7 +69,7 @@ export const M4_SUBSCRIPTIONS: readonly EventSubscriptionDef[] = [
 /** Manifeste de M4. */
 export const m4Manifest = defineManifest({
   module: 'm4',
-  contractsVersion: '^0.1.0',
+  contractsVersion: '^0.2.0',
   permissions: [...M4_PERMISSIONS],
   entityTypes: [],
   deadlineRules: [...M4_DEADLINE_RULES],

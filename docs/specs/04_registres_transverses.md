@@ -74,9 +74,9 @@ Légende : **A** = acceptée ; **AM** = acceptée avec modification ; **R** = re
 
 ## 2. Registre unique des règles d'échéance
 
-**Règles du registre** : (1) le code commence par `CORE_` (M0) ou `M<n>_` (module propriétaire) et il est unique ; (2) une règle est déclarée par un seul module, dans `packages/contracts/src/deadlines/<m>.ts`, et planifiée par lui seul ; (3) les « jours ouvrables » sont comptés en **jours civils** tant que le flag `deadlines.business_days.<RULE_CODE>` n'est pas approuvé (prudence) ; (4) aucun report de fin de semaine ou de jour férié sans flag `deadlines.holiday_extension.<RULE_CODE>` approuvé ; (5) le module propriétaire marque la règle `met` (INT-03). Le détail (rappels, escalade, preuve) reste au §6 de la spec du module. Les lignes ~~barrées~~ sont retirées ; les « classes de conservation » ne sont pas planifiées par le moteur (INT-10) ; les « barrières » bloquent un déploiement sans date d'échéance.
+**Règles du registre** : (1) le code commence par `CORE_` (M0) ou `M<n>_` (module propriétaire) et il est unique ; (2) une règle est déclarée par un seul module, dans `packages/contracts/src/deadlines/<m>.ts`, et planifiée par lui seul ; (3) les « jours ouvrables » sont comptés en **jours civils** tant que le flag `deadlines.business_days.<RULE_CODE>` n'est pas approuvé (prudence) ; (4) aucun report de fin de semaine ou de jour férié sans flag `deadlines.holiday_extension.<RULE_CODE>` approuvé ; (5) le module propriétaire marque la règle `met` (INT-03). Le détail (rappels, escalade, preuve) reste au §6 de la spec du module. Les lignes ~~barrées~~ sont retirées ; les « classes de conservation » ne sont pas planifiées par le moteur (INT-10) ; les « barrières » bloquent un déploiement sans date d'échéance ; une « action (pas de calcul) » agit sur une autre échéance (ex. fermeture `waived`) et n'est pas planifiée.
 
-Synthèse : **164 lignes** (166 codes : une ligne de M4 regroupe les 3 rapports préliminaires) — 158 lignes actives, dont 4 classes de conservation et 2 barrières, soit **152 règles datées** ; 6 codes retirés (doublons, INT-16 et C-03). Par module (lignes / actives) : M0 10 / 6 ; M1 18 / 18 ; M2 29 / 29 ; M3 11 / 11 (+ 1 renvoi aux règles M1, non compté) ; M4 41 / 40 ; M5 22 / 22 ; M6 11 / 11 ; M7 22 / 21.
+Synthèse (vérifiée par `lint:registry`) : **164 lignes** (167 codes : la ligne 77 de M4 regroupe les 3 rapports préliminaires, la ligne 125 de M5 les 2 statistiques RAMQ) — 158 lignes en vigueur, dont 4 classes de conservation, 2 barrières et 1 action (pas de calcul), soit **151 règles datées** ; 6 lignes retirées (doublons, INT-16 et C-03). Par module (lignes / en vigueur / datées) : M0 10 / 6 / 6 ; M1 18 / 18 / 16 ; M2 29 / 29 / 28 ; M3 11 / 11 / 10 (+ 1 renvoi aux règles M1, non compté) ; M4 41 / 40 / 40 ; M5 22 / 22 / 22 ; M6 11 / 11 / 11 ; M7 22 / 21 / 18.
 
 **Base légale** : texte abrégé de la colonne « Base » de la REQ citée (spec du module, §2). « interne » = cible fixée par Biomed (SOP), paramétrable, sans base réglementaire.
 
@@ -96,7 +96,7 @@ Synthèse : **164 lignes** (166 codes : une ligne de M4 regroupe les 3 rapports 
 | 12 | `M1_HC_SERIOUS_UNEXPECTED_FOREIGN_ADR_15D` | M1 | idem | 15 j | calendar_days | RAD C.01.017b); Avis 4.3 (19 févr. 2026) ; LD-EI §2.1.2 | M1-003, M1-011 |
 | 13 | `M1_HC_DOMESTIC_UNUSUAL_LOE_15D` | M1 | idem | 15 j | calendar_days | RAD C.08.007(1)h), C.08.008 ; LD-EI §2.2.4 | M1-025 |
 | 14 | `M1_HC_SIGNIFICANT_FOLLOWUP_15D` | M1 | `IcsrCaseVersion.day0At` (réception du suivi) | 15 j | calendar_days | LD-EI §3.4 ; GUI-0102 « Suivi » ; E2D(R1) §5… | M1-014 |
-| 15 | `M1_HC_DOWNGRADE_STOP` | M1 | — | ferme l'échéance au statut `waived`, avec justification signée par pv… | calendar_days | LD-EI §3.4 ; GUI-0102 « Suivi » ; E2D(R1) §5… | M1-014 |
+| 15 | `M1_HC_DOWNGRADE_STOP` | M1 | — | ferme l'échéance au statut `waived`, avec justification signée par pv… | action (pas de calcul) | LD-EI §3.4 ; GUI-0102 « Suivi » ; E2D(R1) §5… | M1-014 |
 | 16 | `M1_HC_NULLIFICATION_INTERNAL_15D` | M1 | date de confirmation | 15 j (**interne**, aucun délai réglementaire trouvé) | calendar_days | GUI-0102 « Doublons » ; LD-EI §3.6 ; E2D(R1)…; IG E2B §3.5.1 ; E2D(R1) §6.6 | M1-016, M1-040 |
 | 17 | `M1_HC_AMENDMENT_INTERNAL_30D` | M1 | date de création de la version (pas de nouveau jour 0) | 30 j (interne) | calendar_days | E2D(R1) §5.2 | M1-015 |
 | 18 | `M1_HC_ACK_EXPECTED_2BD` | M1 | `sentAt` | 2 jours ouvrables (interne, à confirmer avec le BGRPC) | business_days (civils par défaut) | IG E2B (section ACK) | M1-039 |
@@ -104,7 +104,7 @@ Synthèse : **164 lignes** (166 codes : une ligne de M4 regroupe les 3 rapports 
 | 20 | `M1_PARTNER_OUTBOUND_SERIOUS` | M1 | `day0At` | `IcsrSdeaTerms.outboundSeriousDays` (prudent par défaut : **2 jours c… | calendar_days | GUI-0102 « Ententes contractuelles » (#a7) e… | M1-017 |
 | 21 | `M1_PARTNER_OUTBOUND_NONSERIOUS` | M1 | `day0At` | `outboundNonSeriousDays` (défaut 30 j) | calendar_days | GUI-0102 « Ententes contractuelles » (#a7) e… | M1-017 |
 | 22 | `M1_PARTNER_INBOUND_TIMELINESS` | M1 | `partnerReceivedAt` | `inboundSeriousDays` / `inboundNonSeriousDays` | calendar_days | RAD C.01.017 ; LD-EI §2.1, §3.6 ; GUI-0102 (…; GUI-0102 « Ententes contractuelles » (#a7) e… | M1-005, M1-017 |
-| 23 | `M1_PARTNER_RECONCILIATION` | M1 | début de période | mensuelle par défaut (`reconciliationFrequency`) | calendar_days | GUI-0102 « Ententes contractuelles » (#a7) e… | M1-017 |
+| 23 | `M1_PARTNER_RECONCILIATION` | M1 | début de période | mensuelle par défaut (`reconciliationFrequency`) | months | GUI-0102 « Ententes contractuelles » (#a7) e… | M1-017 |
 | 24 | `M1_INT_FOLLOWUP_ATTEMPTS` | M1 | `day0At` | 1re demande à J+3, relances à J+14 et J+28, puis arrêt justifié | calendar_days | LD-EI §3.4 ; GUI-0102 « Suivi » ; E2D(R1) §5…; LD-EI §2.2.2 ; E2D(R1) §5.1.3.3, §6.4.1.2 | M1-014, M1-026 |
 | 25 | `M1_INT_PREGNANCY_OUTCOME` | M1 | `day0At` | date prévue d'accouchement + 30 j, puis suivi du nourrisson selon la… | calendar_days | LD-EI §2.2.2 ; E2D(R1) §5.1.3.3, §6.4.1.2 | M1-026 |
 | 26 | `M1_RSD_ALERT_TO_M4` | M1 | création de l'indicateur | **immédiat** (événement), avec accusé de M4 attendu dans les 4 h ouvr… | hours (immédiat ; accusé 4 h) | RSD (DORS/2025-242) art. 68, 69 | M1-041 |
@@ -217,8 +217,8 @@ Synthèse : **164 lignes** (166 codes : une ligne de M4 regroupe les 3 rapports 
 | 134 | `M6_MDN_OVERDUE` | M6 | `sentAt` | 1 h (param. ; plusieurs heures si > 1 Go) | hours | interne | — |
 | 135 | `M6_E2B_ACK_OVERDUE` | M6 | MDN de CVP | 24 h (à confirmer, TPMO) | hours | interne | — |
 | 136 | `M6_CUTOFF_RISK` | M6 | `Deadline.due_at` amont | Alerte si pas en file à J (due) 16 h HE, ou à 16 h 30 si > 5 Go | hours | interne | — |
-| 137 | `M6_DOSSIER_ID_WINDOW` | M6 | `plannedFilingDate` | Ouvre à J-56 ; alerte si pas de numéro à J-10 | calendar_days | interne | — |
-| 138 | `M6_CERT_EXPIRY` | M6 | `M6Certificate.notAfter` | J-90 | calendar_days | interne | — |
+| 137 | `M6_DOSSIER_ID_WINDOW` | M6 | `plannedFilingDate` | Ouvre à J-56 ; alerte si pas de numéro à J-10 | offset_before | interne | — |
+| 138 | `M6_CERT_EXPIRY` | M6 | `M6Certificate.notAfter` | Rappels dès J-90 ; échéance à J-7 (blocage du mode `direct`) | offset_before | interne | — |
 | 139 | `M6_SHORTAGES_PASSWORD` | M6 | Dernière réinitialisation | 90 jours (REQ-M6-032) | calendar_days | interne | — |
 | 140 | `M6_PORTAL_PROOF` | M6 | Création de la tâche d'envoi manuel | 1 jour ouvrable | business_days (civils par défaut) | interne | — |
 | 141 | `M6_FALLBACK_SWITCH` | M6 | Déclaration de panne | Si une échéance amont tombe dans moins de 24 h, la tâche de repli est… | hours | interne | — |
@@ -275,7 +275,7 @@ Synthèse : **164 lignes** (166 codes : une ligne de M4 regroupe les 3 rapports 
 
 ### 3.3 Événements
 
-Synthèse : **231 événements** ; 123 ont au moins un consommateur, 108 sont de traçabilité ; 98 lignes portent des abonnements à ajouter (colonne 4).
+Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 1 ligne ~~barrée~~, retirée) ; 121 ont au moins un consommateur, 109 sont de traçabilité ; 95 lignes portent des abonnements à ajouter (colonne 4).
 
 | Événement | Émetteur | Consommateurs déclarés (§8 du consommateur) | Consommateurs annoncés par l'émetteur seulement : abonnement à ajouter au manifeste du consommateur | Charge utile (sans PII) |
 |---|---|---|---|---|
@@ -320,11 +320,11 @@ Synthèse : **231 événements** ; 123 ont au moins un consommateur, 108 sont de
 | `core.user.role_requested` | M0 | — | M4, M7 | `{assignmentId, userId, roleCode, scope?, approvedBy?}` |
 | `core.user.role_revoked` | M0 | M7 | M4 | `{assignmentId, userId, roleCode, scope?, approvedBy?}` |
 | `homologation.authority_question.answered` | M5 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `homologation.authorization.created` | M5 | — | M6 | `authorizationId, subtype, productIds[], presentationIds[], scenario` |
-| `homologation.authorization.issued` | M5 | — | M1, M4, M6 | `authorizationId, subtype, number (DIN ou licence), issuedAt, expiresAt?` |
+| `homologation.authorization.created` | M5 | — | — | `authorizationId, subtype, productIds[], presentationIds[], scenario` |
+| `homologation.authorization.issued` | M5 | — | M1, M4 | `authorizationId, subtype, number (DIN ou licence), issuedAt, expiresAt?` |
 | `homologation.authorization.refused` | M5 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `homologation.authorization.status_changed` | M5 | M4 | M6, M7 | `authorizationId, from, to, at, dossierNumber?` |
-| `homologation.authorization.updated` | M5 | — | M6 | `authorizationId, subtype, productIds[], presentationIds[], scenario` |
+| `homologation.authorization.updated` | M5 | — | — | `authorizationId, subtype, productIds[], presentationIds[], scenario` |
 | `homologation.baseline.created` | M5 | — | M7 | `baselineId, scenario, version` |
 | `homologation.baseline.frozen` | M5 | — | M7 | `baselineId, scenario, version` |
 | `homologation.labelling.updated` | M5 | M1 | M2 | `productId, presentationIds[], documentVersionId, effectiveFrom, trigger (licensor_update\|safety_action)` : monographie ou étiquette Biomed approuvée… |
@@ -352,7 +352,7 @@ Synthèse : **231 événements** ; 123 ont au moins un consommateur, 108 sont de
 | `icsr.case.updated` | M1 | — | M7 | `{caseId, versionNo, from?, to?, changedSections?}` |
 | `icsr.case.version_created` | M1 | — | M7 | `{caseId, versionNo, from?, to?, changedSections?}` |
 | `icsr.case.version_locked` | M1 | M2 | M7 | `{caseId, versionNo, snapshotSha256, meddraVersion, productIds[], ptCodes[]}` |
-| `icsr.config.flag_changed` | M1 | — | — | remplacé par `core.config.changed` (M0), les flags M1 étant gérés par M0 |
+| ~~`icsr.config.flag_changed`~~ | M1 | — | — | retiré (INT-15) : remplacé par `core.config.changed` (M0), les flags M1 étant gérés par M0 |
 | `icsr.followup.closed` | M1 | — | — | `{caseId, attemptNo, status}` |
 | `icsr.followup.requested` | M1 | — | — | `{caseId, attemptNo, status}` |
 | `icsr.intake.excluded` | M1 | — | M7 | `{intakeId, exclusionCriterion}` |
@@ -399,8 +399,8 @@ Synthèse : **231 événements** ; 123 ont au moins un consommateur, 108 sont de
 | `regwatch.legacy_import.completed` | M5 | — | M7 | `importId, filePath, counts` |
 | `regwatch.recall.detected` | M5 | M4 | M1 | `nid, recallClass, product, matchedRole` |
 | `regwatch.regchange.assessed` | M5 | — | M1, M4, M6, M7 | `itemId, impact, affectedModules[], effectiveDate?, commentDeadline?` |
-| `regwatch.regchange.closed` | M5 | — | M1, M4, M6, M7 | `itemId, impact, affectedModules[], effectiveDate?, commentDeadline?` |
-| `regwatch.regchange.detected` | M5 | — | M1, M4, M6, M7 | `itemId, impact, affectedModules[], effectiveDate?, commentDeadline?` |
+| `regwatch.regchange.closed` | M5 | — | M1, M4, M7 | `itemId, impact, affectedModules[], effectiveDate?, commentDeadline?` |
+| `regwatch.regchange.detected` | M5 | — | M1, M4, M7 | `itemId, impact, affectedModules[], effectiveDate?, commentDeadline?` |
 | `regwatch.regchange.screened` | M5 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `regwatch.search.recorded` | M5 | — | M7 | `searchRecordId, sourceDetail, performedBy` |
 | `regwatch.shortage.detected` | M5 | M4 | — | `reportId, kind, din, status, matchedRole` |
@@ -467,15 +467,15 @@ Synthèse : **231 événements** ; 123 ont au moins un consommateur, 108 sont de
 | `supply.destruction.authorized` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.destruction.recorded` | M4 | — | — | `{destructionId, lines:[{lotId, qtyUnits}]}` |
 | `supply.destruction.requested` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.discontinuation.decided` | M4 | — | M5, M6 | `{discontinuationId, productPresentationId, discontinuationDate}` |
-| `supply.discontinuation.minister_notified` | M4 | — | M5, M6 | `{discontinuationId, productPresentationId, discontinuationDate}` |
-| `supply.discontinuation.posted` | M4 | — | M5, M6 | `{discontinuationId, productPresentationId, discontinuationDate}` |
+| `supply.discontinuation.decided` | M4 | — | M5 | `{discontinuationId, productPresentationId, discontinuationDate}` |
+| `supply.discontinuation.minister_notified` | M4 | — | M5 | `{discontinuationId, productPresentationId, discontinuationDate}` |
+| `supply.discontinuation.posted` | M4 | — | M5 | `{discontinuationId, productPresentationId, discontinuationDate}` |
 | `supply.hha.decided` | M4 | — | M2 | `{hhaId, decision, proposedClass?, decidedAt}` |
 | `supply.import.batch_accepted` | M4 | — | — | `{batchId, kind, periodStart, periodEnd, periodClosed, facilityLicenceId?}` |
 | `supply.import.batch_received` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.recall.closed` | M4 | — | M5, M7 | `{recallId, at}` |
 | `supply.recall.consignee_updated` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.recall.decided` | M4 | M5 | M2, M6 | `{recallId, number, recallClass, decisionAt, lotIds[], productPresentationIds[], causesShortage}` |
+| `supply.recall.decided` | M4 | M5 | M2 | `{recallId, number, recallClass, decisionAt, lotIds[], productPresentationIds[], causesShortage}` |
 | `supply.recall.ended` | M4 | — | M5, M7 | `{recallId, at}` |
 | `supply.recall.hc_report_prepared` | M4 | — | M7 | `{recallId, reportType, documentVersionId, deadlineId, submissionId}` |
 | `supply.recall.launched` | M4 | — | M5, M7 | `{recallId, at}` |
@@ -490,7 +490,7 @@ Synthèse : **231 événements** ; 123 ont au moins un consommateur, 108 sont de
 | `supply.rsd_incident.qualified` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.rsd_incident.reported` | M4 | — | M7 | `{incidentId, type, facilityLicenceId, knowledgeAt}` |
 | `supply.rsd_monthly_report.generated` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.rsd_monthly_report.submitted` | M4 | M7 | M6 | `{reportId, period, version, isNil, isFinal}` |
+| `supply.rsd_monthly_report.submitted` | M4 | M7 | — | `{reportId, period, version, isNil, isFinal}` |
 | `supply.shortage.confirmed` | M4 | — | M5 | `{shortageId, productPresentationId, rule, status, at}` |
 | `supply.shortage.dismissed` | M4 | — | M5 | `{shortageId, productPresentationId, rule, status, at}` |
 | `supply.shortage.posted` | M4 | M5 | — | `{shortageId, productPresentationId, rule, status, at}` |

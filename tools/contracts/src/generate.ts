@@ -49,13 +49,15 @@ export async function generateRegistry(markdown: string): Promise<GeneratedRegis
     `export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = ${JSON.stringify(rules.entries)};\n`;
   const eventPrefixes =
     HEADER('§3.1 (préfixes) et §3.3 (événements)') +
-    `import type { EventPrefixEntry, EventRegistryEntry } from './types.js';\n\n` +
+    `import type { EventPrefixEntry, EventRegistryEntry, RetiredEventEntry } from './types.js';\n\n` +
     `/** Empreinte SHA-256 du §3 au moment de la génération. */\n` +
     `export const EVENT_REGISTRY_SOURCE_SHA256 = ${JSON.stringify(events.sourceSha256)};\n\n` +
     `/** Préfixes d'événements : un préfixe = un seul module émetteur (§3.1). */\n` +
     `export const EVENT_PREFIXES: readonly EventPrefixEntry[] = ${JSON.stringify(events.prefixes)};\n\n` +
     `/** Registre des événements : émetteur unique et consommateurs (§3.3). */\n` +
-    `export const EVENT_REGISTRY: readonly EventRegistryEntry[] = ${JSON.stringify(events.events)};\n`;
+    `export const EVENT_REGISTRY: readonly EventRegistryEntry[] = ${JSON.stringify(events.events)};\n\n` +
+    `/** Événements retirés (lignes barrées du §3.3) : ni publiés ni consommés. */\n` +
+    `export const RETIRED_EVENTS: readonly RetiredEventEntry[] = ${JSON.stringify(events.retired)};\n`;
   return {
     ruleCodes: await format(ruleCodes, RULE_CODES_FILE),
     eventPrefixes: await format(eventPrefixes, EVENT_PREFIXES_FILE),

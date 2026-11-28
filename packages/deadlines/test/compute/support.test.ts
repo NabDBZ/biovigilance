@@ -15,15 +15,31 @@ import {
 import { addMonths, isoWeekday, parseInstant, parseIsoDate } from '../../src/compute/time.js';
 
 describe('registre des règles (04 §2)', () => {
-  it('toutes les règles actives sont représentables, sauf la liste explicite (QO-86)', () => {
+  it('toutes les règles actives sont représentables (QO-86 résolue par anchor.atLocalTime)', () => {
     const unsupported = RULE_CODE_REGISTRY.filter(
       (e) => registryShapeSupport(e).status === 'unsupported',
     ).map((e) => e.code);
     expect(unsupported).toEqual(Object.keys(UNSUPPORTED_REGISTRY_RULES));
-    expect(unsupported).toEqual(['M4_RSD_MONTH_END_COUNT']);
+    expect(unsupported).toEqual([]);
+    const monthEnd = RULE_CODE_REGISTRY.find((e) => e.code === 'M4_RSD_MONTH_END_COUNT')!;
+    expect(registryShapeSupport(monthEnd)).toEqual({ status: 'supported', shape: 'anchor' });
   });
 
-  it('les règles retirées, barrières et classes de conservation ne sont pas planifiées', () => {
+  it('une liste de refus explicite est respectée', () => {
+    const monthEnd = RULE_CODE_REGISTRY.find((e) => e.code === 'M4_RSD_MONTH_END_COUNT')!;
+    const detail = { shape: 'anchor', reason: 'test', question: 'QO-86' };
+    expect(registryShapeSupport(monthEnd, { M4_RSD_MONTH_END_COUNT: detail })).toEqual({
+      status: 'unsupported',
+      detail,
+    });
+  });
+
+  it('M1_HC_DOWNGRADE_STOP est une action (pas de calcul), non planifiée', () => {
+    const stop = RULE_CODE_REGISTRY.find((e) => e.code === 'M1_HC_DOWNGRADE_STOP')!;
+    expect(registryShapeSupport(stop)).toEqual({ status: 'not_scheduled', reason: 'action' });
+  });
+
+  it('les règles retirées, barrières, actions et classes de conservation ne sont pas planifiées', () => {
     for (const e of RULE_CODE_REGISTRY.filter((x) => x.status !== 'active')) {
       expect(registryShapeSupport(e)).toEqual({ status: 'not_scheduled', reason: e.status });
     }

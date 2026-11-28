@@ -22,6 +22,7 @@ import {
   M6_ROUTES,
   M6_SUBSCRIPTIONS,
   M6_SUBSCRIPTIONS_REMOVAL_REQUESTED,
+  M6_SUBSCRIPTIONS_REMOVED,
   M6_TASK_TYPES,
   SUBMISSION_EVENTS,
 } from '../../src/m6/index.js';
@@ -109,6 +110,16 @@ describe('manifeste M6 et lint des registres (M0-59)', () => {
     for (const name of declared) expect(subscribed).toContain(name);
     for (const s of M6_CONTRACT_MANIFEST.subscriptions ?? []) {
       expect(() => eventSubscriptionDefSchema.parse(s)).not.toThrow();
+    }
+  });
+
+  it('les 10 abonnements retirés ne désignent plus M6 au registre (M0-59b)', () => {
+    expect(M6_SUBSCRIPTIONS_REMOVAL_REQUESTED).toEqual([]);
+    expect(M6_SUBSCRIPTIONS_REMOVED).toHaveLength(10);
+    for (const name of M6_SUBSCRIPTIONS_REMOVED) {
+      const reg = EVENT_REGISTRY.find((e) => e.name === name);
+      expect(reg, name).toBeDefined();
+      expect([...reg!.declaredConsumers, ...reg!.announcedConsumers], name).not.toContain('m6');
     }
   });
 

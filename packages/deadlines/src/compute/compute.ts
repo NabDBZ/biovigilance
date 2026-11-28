@@ -12,8 +12,18 @@
  * - `offset_before` : 23:59:59 HE du jour `day0 − N` (date cible = `day0`) ; si `now` est fourni
  *   et que l'échéance est passée : `dueAt = now` et escalade immédiate ;
  * - `anchor` : `day_of_next_month` (jour D du mois qui suit celui du jour 0) ou `fixed_annual`
- *   (première occurrence du jour D du mois M à compter du jour 0 inclus), 23:59:59 HE ;
+ *   (première occurrence du jour D du mois M à compter du jour 0 inclus), 23:59:59 HE, ou à
+ *   l'heure locale `atLocalTime` (`HH:MM` HE ; heure inexistante au passage à l'heure avancée :
+ *   avancée d'une heure ; heure ambiguë au retour à l'heure normale : première occurrence) ; le
+ *   délai court de `day0At` s'il est fourni (sinon de la fin du jour 0) ;
  * - `explicit` : `dueAt` fourni (lettre de l'autorité, REQ-M0-066).
+ *
+ * Plafond : si `notAfter` est fourni (échéance d'origine), `dueAt = min(échéance calculée,
+ * notAfter)`, après report éventuel et après la règle « déjà passée » d'`offset_before`.
+ *
+ * Rappels : `offset` (relatif à l'échéance), `atFraction` (fraction du délai) et `afterDay0`
+ * (jour 0 + N jours à 08:00 HE, ou `day0At` + N h / min ; rappels multiples d'une même règle,
+ * éventuellement après l'échéance).
  *
  * Aucun report de fin de semaine ou de jour férié sans `holidayPolicy =
  * 'extend_to_next_business_day'` **et** flag `deadlines.holiday_extension.<RULE_CODE>` approuvé
@@ -37,7 +47,7 @@ import {
   type ScheduleInput,
 } from '@biovigil/contracts';
 import { DeadlineComputationError, UnsupportedRuleShape } from './errors.js';
-import { UNSUPPORTED_REGISTRY_RULES } from './registry-support.js';
+import { UNSUPPORTED_REGISTRY_RULES, type UnsupportedRegistryRule } from './registry-support.js';
 import {
   MS_PER_DAY,
   MS_PER_HOUR,
@@ -60,7 +70,7 @@ import {
 } from './time.js';
 
 /** Entrée du calcul (sous-ensemble de `ScheduleInput`). */
-export type ComputeInput = Pick<ScheduleInput, 'day0' | 'day0At' | 'dueAt'>;
+export type ComputeInput = Pick<ScheduleInput, 'day0' | 'day0At' | 'dueAt' | 'notAfter'>;
 
 /** Définition d'un niveau d'escalade par défaut. */
 export interface EscalationDef {
@@ -84,6 +94,8 @@ export interface ComputeOptions {
   defaultShortReminders?: readonly string[];
   /** Escalade par défaut (M0 §6.1). */
   defaultEscalation?: readonly EscalationDef[];
+  /** Règles refusées (défaut : {@link UNSUPPORTED_REGISTRY_RULES}). */
+  unsupportedRules?: Readonly<Record<string, UnsupportedRegistryRule>>;
 }
 
 /** Rappels par défaut (`01_architecture.md` §5) : J-5, J-2 et J0 à 08:00 HE. */
@@ -138,6 +150,8 @@ export interface DeadlineComputationDetail extends DeadlineComputationResult {
   holidayExtended: boolean;
   /** `offset_before` : l'échéance calculée était passée à la planification. */
   overdueAtPlanning: boolean;
+  /** L'échéance a été ramenée au plafond `notAfter`. */
+  cappedByNotAfter: boolean;
   reminders: ComputedReminder[];
   escalations: ComputedEscalation[];
 }
@@ -168,6 +182,13 @@ export function offsetLabel(offset: string): string {
   return `${prefix}${signed(p.n)}`;
 }
 
+/** Libellé d'un rappel depuis le jour 0 : `P5D` → `J0+5`, `PT4H` → `H0+4`, `PT30M` → `MIN0+30`. */
+export function day0OffsetLabel(offset: string): string {
+  const p = parseOffset(offset);
+  const prefix = p.unit === 'D' ? 'J0' : p.unit === 'H' ? 'H0' : 'MIN0';
+  return `${prefix}${signed(p.n)}`;
+}
+
 /** Libellé d'un rappel en fraction du délai : `0.5` → `50%`. */
 export function fractionLabel(fraction: number): string {
   return `${Number((fraction * 100).toFixed(2))}%`;
@@ -183,6 +204,37 @@ function offsetInstant(offset: string, dueMs: number, zeroDayAtDue: boolean): nu
   const at = torontoWallTimeToEpoch({ ...day, hour: REMINDER_HOUR, minute: 0, second: 0 });
   // Un rappel « au plus tard le jour J » n'est jamais placé après l'échéance.
   return p.n <= 0 ? Math.min(at, dueMs) : at;
+}
+
+/**
+ * Instant d'un rappel `afterDay0` : jour 0 + N jours à 08:00 HE ; en heures ou minutes, à partir
+ * de `day0At` (à défaut, de 00:00 HE du jour 0 : plus tôt, donc prudent).
+ */
+function afterDay0Instant(offset: string, day0: CivilDate, day0AtMs: number | undefined): number {
+  const p = parseOffset(offset);
+  if (p.unit === 'D') {
+    return torontoWallTimeToEpoch({
+      ...addDays(day0, p.n),
+      hour: REMINDER_HOUR,
+      minute: 0,
+      second: 0,
+    });
+  }
+  const base = day0AtMs ?? startOfTorontoDay(day0);
+  return base + p.n * (p.unit === 'H' ? MS_PER_HOUR : MS_PER_MINUTE);
+}
+
+const LOCAL_TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+/** Instant de l'échéance d'un jour : 23:59:59 HE, ou l'heure locale `HH:MM` HE. */
+function dueInstantOfDay(d: CivilDate, atLocalTime: string | undefined): number {
+  if (atLocalTime === undefined) return endOfTorontoDay(d);
+  const m = LOCAL_TIME.exec(atLocalTime);
+  /* c8 ignore next 3 */
+  if (!m) {
+    throw invalid('deadlines.errors.invalid_local_time', { atLocalTime });
+  }
+  return torontoWallTimeToEpoch({ ...d, hour: Number(m[1]), minute: Number(m[2]), second: 0 });
 }
 
 function invalid(i18nKey: string, details: Record<string, string>): DeadlineComputationError {
@@ -303,7 +355,7 @@ export function computeDetailed(
       issues: parsedRule.error.issues.map((i) => i.path.join('.')),
     });
   }
-  const unsupported = UNSUPPORTED_REGISTRY_RULES[rule.code];
+  const unsupported = (options.unsupportedRules ?? UNSUPPORTED_REGISTRY_RULES)[rule.code];
   if (unsupported) {
     throw new UnsupportedRuleShape({
       rule: rule.code,
@@ -369,6 +421,9 @@ export function computeDetailed(
       break;
     case 'anchor':
       dueDate = anchorDate(rule, day0);
+      // Le jour 0 d'une ancre est une date de référence (ex. « dernier jour du mois, 00 h 00 ») :
+      // si l'instant `day0At` est fourni, le délai court à partir de cet instant.
+      if (day0AtMs !== undefined) startMs = day0AtMs;
       break;
     case 'explicit': {
       if (input.dueAt === undefined) {
@@ -381,10 +436,11 @@ export function computeDetailed(
     }
   }
 
+  const atLocalTime = c.kind === 'anchor' ? c.atLocalTime : undefined;
   let holidayExtended = false;
   let rawDueMs = dueMs;
   if (dueDate) {
-    rawDueMs = endOfTorontoDay(dueDate);
+    rawDueMs = dueInstantOfDay(dueDate, atLocalTime);
     if (
       DAY_SHAPES.has(c.kind) &&
       rule.holidayPolicy === 'extend_to_next_business_day' &&
@@ -394,7 +450,7 @@ export function computeDetailed(
       holidayExtended = compareDates(extended, dueDate) !== 0;
       dueDate = extended;
     }
-    dueMs = endOfTorontoDay(dueDate);
+    dueMs = dueInstantOfDay(dueDate, atLocalTime);
   }
   let finalDueMs = dueMs;
   let overdueAtPlanning = false;
@@ -403,17 +459,25 @@ export function computeDetailed(
     finalDueMs = Math.floor(options.now.getTime() / 1000) * 1000;
     startMs = null;
   }
+  let cappedByNotAfter = false;
+  if (input.notAfter !== undefined) {
+    const capMs = Math.floor(requireInstant(input.notAfter, 'notAfter') / 1000) * 1000;
+    if (capMs < finalDueMs) {
+      cappedByNotAfter = true;
+      finalDueMs = capMs;
+    }
+  }
   if (startMs !== null && startMs >= finalDueMs) startMs = null;
 
   // Règle courte (moins de 5 jours) : comptée en jours civils pour les formes en jours (la durée
-  // absolue varie d'une heure aux changements d'heure), en durée sinon.
+  // absolue varie d'une heure aux changements d'heure), en durée sinon (et après plafond).
   const short =
-    dueDate && c.kind !== 'offset_before'
+    dueDate && c.kind !== 'offset_before' && !cappedByNotAfter
       ? diffDays(day0, dueDate) < 5
       : startMs !== null && finalDueMs - startMs < SHORT_RULE_THRESHOLD_MS;
   const reminders = overdueAtPlanning
     ? []
-    : buildReminders(rule, finalDueMs, startMs, short, options);
+    : buildReminders(rule, finalDueMs, startMs, short, options, { day0, day0AtMs });
   const escalations = buildEscalations(rule, finalDueMs, options, overdueAtPlanning);
 
   return {
@@ -425,6 +489,7 @@ export function computeDetailed(
     countedAs,
     holidayExtended,
     overdueAtPlanning,
+    cappedByNotAfter,
     reminders,
     escalations,
   };
@@ -436,12 +501,20 @@ function buildReminders(
   startMs: number | null,
   short: boolean,
   options: ComputeOptions,
+  origin: { day0: CivilDate; day0AtMs: number | undefined },
 ): ComputedReminder[] {
   const out: { label: string; ms: number; to: Recipient[]; source: ComputedReminder['source'] }[] =
     [];
   if (rule.reminders) {
     for (const r of rule.reminders) {
-      if ('atFraction' in r) {
+      if ('afterDay0' in r) {
+        out.push({
+          label: day0OffsetLabel(r.afterDay0),
+          ms: afterDay0Instant(r.afterDay0, origin.day0, origin.day0AtMs),
+          to: r.to,
+          source: 'rule',
+        });
+      } else if ('atFraction' in r) {
         if (startMs === null) continue;
         out.push({
           label: fractionLabel(r.atFraction),

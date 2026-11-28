@@ -1,7 +1,8 @@
 /**
- * Critère de fin de M0-59 : « lint vert sur les manifestes simulés des 8 modules ».
- * Les manifestes sont construits à partir des registres ; les valeurs numériques des formes de
- * calcul sont fictives (simulation de structure, pas de valeur réglementaire).
+ * Critère de fin de M0-59 : « lint vert sur les manifestes des 8 modules ». Depuis M0-59b, les
+ * manifestes **réels** de M1, M4 et M6 remplacent leurs simulacres ; les autres modules gardent
+ * un manifeste simulé construit à partir des registres (valeurs numériques des formes de calcul
+ * fictives : simulation de structure, pas de valeur réglementaire).
  */
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -19,7 +20,20 @@ import {
 } from '../../../packages/contracts/src/registry/index.js';
 import { CORE_EVENTS } from '../../../packages/contracts/src/events/index.js';
 import * as contracts from '../../../packages/contracts/src/index.js';
+import { M1_MANIFEST } from '../../../packages/contracts/src/m1/index.js';
+import { m4Manifest } from '../../../packages/contracts/src/m4/index.js';
+import { M6_CONTRACT_MANIFEST } from '../../../packages/contracts/src/m6/index.js';
+import * as m1Contracts from '../../../packages/contracts/src/m1/index.js';
+import * as m4Contracts from '../../../packages/contracts/src/m4/index.js';
+import * as m6Contracts from '../../../packages/contracts/src/m6/index.js';
 import { collectEventDefs, lintEventDefs, lintManifest, lintManifests } from '../src/lint.js';
+
+/** Manifestes réels des modules dont les contrats sont publiés. */
+const REAL_MANIFESTS: Partial<Record<ModuleCode, BiovigilModuleManifest>> = {
+  m1: M1_MANIFEST,
+  m4: m4Manifest,
+  m6: M6_CONTRACT_MANIFEST,
+};
 
 const MODULES: ModuleCode[] = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
 
@@ -83,12 +97,65 @@ function simulatedManifest(module: ModuleCode): BiovigilModuleManifest {
   };
 }
 
-describe('manifestes simulés des 8 modules', () => {
-  const manifests = MODULES.map(simulatedManifest);
+describe('manifestes des 8 modules (réels pour M1, M4 et M6)', () => {
+  const manifests = MODULES.map((m) => REAL_MANIFESTS[m] ?? simulatedManifest(m));
 
   it('le lint est vert', () => {
     expect(lintManifests(manifests)).toEqual([]);
-    expect(manifests.reduce((n, m) => n + m.events.length, 0)).toBe(231);
+    expect(manifests.reduce((n, m) => n + m.events.length, 0)).toBe(230);
+  });
+
+  it('les manifestes réels déclarent toutes leurs règles datées et leurs événements', () => {
+    for (const [module, man] of Object.entries(REAL_MANIFESTS)) {
+      const dated = RULE_CODE_REGISTRY.filter(
+        (r) => r.module === module && r.status === 'active' && !r.isPattern,
+      ).map((r) => r.code);
+      expect(man.deadlineRules.map((r) => r.code).sort(), module).toEqual(dated.sort());
+      const published = EVENT_REGISTRY.filter((e) => e.emitter === module).map((e) => e.name);
+      expect(man.events.map((e) => e.name).sort(), module).toEqual(published.sort());
+      expect(lintManifest(man), module).toEqual([]);
+    }
+    expect(M1_MANIFEST.featureFlags).toHaveLength(13);
+  });
+
+  it('les événements des sous-chemins m1, m4 et m6 sont conformes', () => {
+    const defs = [m1Contracts, m4Contracts, m6Contracts].flatMap((ns) =>
+      collectEventDefs(ns as unknown as Record<string, unknown>),
+    );
+    expect(new Set(defs.map((d) => d.name)).size).toBe(28 + 40 + 25);
+    expect(lintEventDefs(defs)).toEqual([]);
+  });
+
+  it('refuse un événement retiré, publié ou consommé', () => {
+    const m1 = simulatedManifest('m1');
+    m1.events.push(fakeEvent('icsr.config.flag_changed', 'm1'));
+    const m7 = simulatedManifest('m7');
+    m7.subscriptions = [{ consumer: 'm7.x', event: 'icsr.config.flag_changed' }];
+    const errors = [...lintManifest(m1), ...lintManifest(m7)].join('\n');
+    expect(errors).toContain('[EVENT_RETIRED] icsr.config.flag_changed');
+    expect(errors).toContain('[SUBSCRIPTION_RETIRED] m7 : icsr.config.flag_changed');
+  });
+
+  it('refuse un flag hors du module ou sans valeur prudente', () => {
+    const m2 = simulatedManifest('m2');
+    m2.featureFlags = [
+      { key: 'm1.x', prudentDefault: true, descriptionKey: 'k', approverRole: 'pv_head' },
+      {
+        key: 'm2.y',
+        prudentDefault: undefined as unknown as boolean,
+        descriptionKey: 'k',
+        approverRole: 'pv_head',
+      },
+    ];
+    const errors = lintManifest(m2).join('\n');
+    expect(errors).toContain('[FEATURE_FLAG] m2 : m1.x');
+    expect(errors).toContain('[FEATURE_FLAG] m2 : m2.y : champs invalides (prudentDefault)');
+  });
+
+  it('refuse de déclarer une action (pas de calcul) comme règle datée', () => {
+    const m1 = simulatedManifest('m1');
+    m1.deadlineRules = [fakeRule('M1_HC_DOWNGRADE_STOP', 'm1', 'calendar_days')];
+    expect(lintManifest(m1).join('\n')).toContain('[RULE_STATUS] m1 : M1_HC_DOWNGRADE_STOP');
   });
 
   it('refuse un événement publié hors du préfixe du module', () => {

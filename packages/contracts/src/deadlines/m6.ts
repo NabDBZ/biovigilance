@@ -98,13 +98,12 @@ export const M6_CUTOFF_RISK = m6Rule('M6_CUTOFF_RISK', {
 });
 
 /**
- * Fenêtre de demande du numéro de dossier (REQ-M6-016). Le registre dit `calendar_days` à partir
- * de `plannedFilingDate` : M6 planifie avec jour 0 = ouverture de la fenêtre
- * (`plannedFilingDate` − 56 j) et 46 jours, d'où une échéance à J-10 ; rappels J-56, J-21, J-10.
- * Forme `offset_before` proposée par demande de contrat (2026-11-28-m6-registres).
+ * Fenêtre de demande du numéro de dossier (REQ-M6-016). Forme `offset_before` (registre 04 §2,
+ * M0-59b) : jour 0 = `plannedFilingDate` (date cible), échéance à J-10 ; rappels J-56, J-21 et
+ * J-10 (décalages relatifs à l'échéance : −46 j, −11 j, 0).
  */
 export const M6_DOSSIER_ID_WINDOW = m6Rule('M6_DOSSIER_ID_WINDOW', {
-  computation: { kind: 'calendar_days', days: 46 },
+  computation: { kind: 'offset_before', amount: 10, unit: 'calendar_days' },
   reminders: [
     { offset: 'P-46D', to: [{ role: 'regulatory_affairs' }] },
     { offset: 'P-11D', to: [{ role: 'regulatory_affairs' }] },
@@ -116,12 +115,12 @@ export const M6_DOSSIER_ID_WINDOW = m6Rule('M6_DOSSIER_ID_WINDOW', {
 });
 
 /**
- * Expiration d'un certificat AS2 (REQ-M6-005). Même adaptation que la règle précédente : jour 0 =
- * `notAfter` − 90 j, 83 jours, d'où une échéance à J-7 (blocage du mode direct, §11.1 b) ;
- * rappels J-90, J-60, J-30, J-7.
+ * Expiration d'un certificat AS2 (REQ-M6-005). Forme `offset_before` : jour 0 = `notAfter` (date
+ * cible), échéance à J-7 (blocage du mode direct, §11.1 b) ; rappels J-90, J-60, J-30 et J-7
+ * (décalages relatifs à l'échéance : −83 j, −53 j, −23 j, 0).
  */
 export const M6_CERT_EXPIRY = m6Rule('M6_CERT_EXPIRY', {
-  computation: { kind: 'calendar_days', days: 83 },
+  computation: { kind: 'offset_before', amount: 7, unit: 'calendar_days' },
   reminders: [
     { offset: 'P-83D', to: [{ role: 'admin_system' }, { role: 'regulatory_affairs' }] },
     { offset: 'P-53D', to: [{ role: 'admin_system' }, { role: 'regulatory_affairs' }] },

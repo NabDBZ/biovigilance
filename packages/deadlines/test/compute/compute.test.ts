@@ -374,14 +374,16 @@ describe('compute — validation et erreurs', () => {
     ).toThrow(DeadlineComputationError);
   });
 
-  it('règle du registre non représentable (QO-86) : UnsupportedRuleShape', () => {
+  it('règle déclarée non représentable : UnsupportedRuleShape', () => {
     const err = catchError(() =>
       compute(
-        rule(
-          { kind: 'anchor', anchor: 'day_of_next_month', day: 1 },
-          { code: 'M4_RSD_MONTH_END_COUNT', module: 'm4' },
-        ),
+        rule({ kind: 'anchor', anchor: 'day_of_next_month', day: 1 }),
         { day0: '2027-01-31' },
+        {
+          unsupportedRules: {
+            CORE_TEST_RULE: { shape: 'anchor (fin de mois)', reason: 'test', question: 'QO-86' },
+          },
+        },
       ),
     );
     expect(err).toBeInstanceOf(UnsupportedRuleShape);

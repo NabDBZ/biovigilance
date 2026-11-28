@@ -42,7 +42,7 @@ export const M6_TASK_TYPES: readonly TaskTypeDef[] = [
 /** Manifeste contractuel de M6. */
 export const M6_CONTRACT_MANIFEST = defineManifest({
   module: 'm6',
-  contractsVersion: '^0.1.0',
+  contractsVersion: '^0.2.0',
   permissions: [...M6_PERMISSIONS],
   entityTypes: [],
   deadlineRules: [...M6_DEADLINE_RULES],

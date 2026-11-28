@@ -1,39 +1,47 @@
 import { describe, expect, it } from 'vitest';
 import {
   EVENT_REGISTRY,
+  RETIRED_EVENTS,
   RULE_CODE_REGISTRY,
   checkRegistryIntegrity,
   findRegisteredRule,
 } from '../../../packages/contracts/src/registry/index.js';
 import { readRegistryMarkdown } from '../src/generate.js';
-import { lintRegistrySync } from '../src/lint.js';
-import { expandCodes, parseRuleRegistry, splitRow } from '../src/parse-registry.js';
+import { computeRegistrySummaries, lintRegistrySummaries, lintRegistrySync } from '../src/lint.js';
+import {
+  expandCodes,
+  parseEventRegistry,
+  parseRuleRegistry,
+  splitRow,
+} from '../src/parse-registry.js';
 
 const MODULES = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'] as const;
 
 describe('registre des règles (04 §2)', () => {
-  it('reproduit la synthèse du §2 : lignes et lignes actives par module', () => {
-    // « Par module (lignes / actives) : M0 10 / 6 ; M1 18 / 18 ; M2 29 / 29 ; M3 11 / 11 ;
-    //   M4 41 / 40 ; M5 22 / 22 ; M6 11 / 11 ; M7 22 / 21 » (actives = non retirées).
+  it('reproduit la synthèse du §2 : lignes, en vigueur et datées par module', () => {
+    // « Par module (lignes / en vigueur / datées) : M0 10 / 6 / 6 ; M1 18 / 18 / 16 ;
+    //   M2 29 / 29 / 28 ; M3 11 / 11 / 10 ; M4 41 / 40 / 40 ; M5 22 / 22 / 22 ; M6 11 / 11 / 11 ;
+    //   M7 22 / 21 / 18 ».
     const expected = {
-      m0: [10, 6],
-      m1: [18, 18],
-      m2: [29, 29],
-      m3: [11, 11],
-      m4: [41, 40],
-      m5: [22, 22],
-      m6: [11, 11],
-      m7: [22, 21],
+      m0: [10, 6, 6],
+      m1: [18, 18, 16],
+      m2: [29, 29, 28],
+      m3: [11, 11, 10],
+      m4: [41, 40, 40],
+      m5: [22, 22, 22],
+      m6: [11, 11, 11],
+      m7: [22, 21, 18],
     };
     for (const m of MODULES) {
       const rows = new Map<number, string>();
       for (const r of RULE_CODE_REGISTRY.filter((x) => x.module === m)) rows.set(r.row, r.status);
-      const active = [...rows.values()].filter((s) => s !== 'retired').length;
-      expect([rows.size, active], m).toEqual(expected[m]);
+      const inForce = [...rows.values()].filter((s) => s !== 'retired').length;
+      const dated = [...rows.values()].filter((s) => s === 'active').length;
+      expect([rows.size, inForce, dated], m).toEqual(expected[m]);
     }
   });
 
-  it('164 lignes, 6 retirées, 4 classes de conservation, 2 barrières, 152 lignes datées', () => {
+  it('164 lignes : 6 retirées, 4 classes de conservation, 2 barrières, 1 action, 151 datées', () => {
     const byRow = new Map<number, string>();
     for (const r of RULE_CODE_REGISTRY) byRow.set(r.row, r.status);
     const count = (s: string) => [...byRow.values()].filter((x) => x === s).length;
@@ -41,7 +49,20 @@ describe('registre des règles (04 §2)', () => {
     expect(count('retired')).toBe(6);
     expect(count('retention_class')).toBe(4);
     expect(count('barrier')).toBe(2);
-    expect(count('active')).toBe(152);
+    expect(count('action')).toBe(1);
+    expect(count('active')).toBe(151);
+  });
+
+  it('corrections M0-59b : formes M6 et M1, action M1_HC_DOWNGRADE_STOP', () => {
+    const shape = (c: string) => findRegisteredRule(c)?.shape;
+    expect(shape('M6_DOSSIER_ID_WINDOW')).toBe('offset_before');
+    expect(shape('M6_CERT_EXPIRY')).toBe('offset_before');
+    expect(shape('M1_PARTNER_RECONCILIATION')).toBe('months');
+    expect(findRegisteredRule('M1_HC_DOWNGRADE_STOP')).toMatchObject({
+      status: 'action',
+      shape: null,
+      computation: 'action (pas de calcul)',
+    });
   });
 
   it('les lignes groupées sont développées (M4 rapports préliminaires, M5 RAMQ H1/H2)', () => {
@@ -91,15 +112,42 @@ describe('registre des règles (04 §2)', () => {
 });
 
 describe('registre des événements (04 §3.3)', () => {
-  it('231 événements, 123 avec au moins un consommateur, 108 de traçabilité', () => {
-    expect(EVENT_REGISTRY).toHaveLength(231);
+  it('230 événements en vigueur, 121 avec au moins un consommateur, 109 de traçabilité', () => {
+    expect(EVENT_REGISTRY).toHaveLength(230);
     const consumed = EVENT_REGISTRY.filter(
       (e) => e.declaredConsumers.length + e.announcedConsumers.length > 0,
     );
-    expect(consumed).toHaveLength(123);
-    expect(EVENT_REGISTRY.length - consumed.length).toBe(108);
-    // « 98 lignes portent des abonnements à ajouter (colonne 4) ».
-    expect(EVENT_REGISTRY.filter((e) => e.announcedConsumers.length > 0)).toHaveLength(98);
+    expect(consumed).toHaveLength(121);
+    expect(EVENT_REGISTRY.length - consumed.length).toBe(109);
+    // « 95 lignes portent des abonnements à ajouter (colonne 4) ».
+    expect(EVENT_REGISTRY.filter((e) => e.announcedConsumers.length > 0)).toHaveLength(95);
+  });
+
+  it('icsr.config.flag_changed est barré (INT-15) ; une ligne barrée sans consommateur', () => {
+    expect(RETIRED_EVENTS.map((e) => e.name)).toEqual(['icsr.config.flag_changed']);
+    expect(EVENT_REGISTRY.find((e) => e.name === 'icsr.config.flag_changed')).toBeUndefined();
+    const md =
+      '## 3. E\n\n### 3.1 Préfixes\n\n| Préfixe | Module | S |\n|---|---|---|\n| `icsr` | M1 | x |\n\n### 3.3 Événements\n\n| Événement | Émetteur | C | A | P |\n|---|---|---|---|---|\n| ~~`icsr.a.b`~~ | M1 | M2 | — | x |\n\n## 4. F\n';
+    expect(() => parseEventRegistry(md)).toThrow(/retiré icsr\.a\.b avec des consommateurs/);
+  });
+
+  it('M6 retiré de la colonne 4 des 10 événements de la demande m6-abonnements', () => {
+    for (const name of [
+      'homologation.authorization.created',
+      'homologation.authorization.issued',
+      'homologation.authorization.updated',
+      'regwatch.regchange.detected',
+      'regwatch.regchange.closed',
+      'supply.discontinuation.decided',
+      'supply.discontinuation.minister_notified',
+      'supply.discontinuation.posted',
+      'supply.recall.decided',
+      'supply.rsd_monthly_report.submitted',
+    ]) {
+      expect(EVENT_REGISTRY.find((e) => e.name === name)?.announcedConsumers, name).not.toContain(
+        'm6',
+      );
+    }
   });
 
   it('38 événements core.* émis par M0 (03 §2)', () => {
@@ -129,5 +177,46 @@ describe('synchronisation avec 04', () => {
       "| 10 | `CORE_IMPORT_REVIEW` | M0 | Fin de l'ingestion du lot | 31 jours civils (paramètre)",
     );
     expect((await lintRegistrySync(md)).join('\n')).toContain('rule-codes.ts');
+  });
+});
+
+describe('lignes « Synthèse » (contrôle 4)', () => {
+  it('les synthèses du §2 et du §3.3 sont exactes', async () => {
+    const md = await readRegistryMarkdown();
+    expect(lintRegistrySummaries(md)).toEqual([]);
+    const { rules, events } = computeRegistrySummaries(md);
+    expect(rules).toMatchObject({ rows: 164, codes: 167, inForce: 158, dated: 151, actions: 1 });
+    expect(events).toEqual({
+      events: 230,
+      retired: 1,
+      consumed: 121,
+      traceability: 109,
+      announcedRows: 95,
+    });
+  });
+
+  it('détecte une synthèse inexacte ou illisible', async () => {
+    const md = await readRegistryMarkdown();
+    const wrong = md
+      .replace('soit **151 règles datées**', 'soit **152 règles datées**')
+      .replace('M7 22 / 21 / 18', 'M7 22 / 21 / 19')
+      .replace('109 sont de traçabilité', '108 sont de traçabilité');
+    const errors = lintRegistrySummaries(wrong).join('\n');
+    expect(errors).toContain(
+      '[SUMMARY_MISMATCH] 04 §2 : règles datées = 152 écrit, 151 au tableau',
+    );
+    expect(errors).toContain('[SUMMARY_MISMATCH] 04 §2 : M7 22 / 21 / 19 écrit, 22 / 21 / 18');
+    expect(errors).toContain('[SUMMARY_MISMATCH] 04 §3.3 : traçabilité = 108 écrit, 109');
+    const unreadable = md
+      .replace('1 action (pas de calcul)', 'une action')
+      .replace('M0 10 / 6 / 6', 'M0 dix');
+    const errs = lintRegistrySummaries(unreadable).join('\n');
+    expect(errs).toContain('[SUMMARY_UNREADABLE] 04 §2 : « actions »');
+    expect(errs).toContain('[SUMMARY_UNREADABLE] 04 §2 : décompte de M0');
+    const missing = md.replace(/^Synthèse/gm, 'Résumé');
+    expect(lintRegistrySummaries(missing)).toEqual([
+      '[SUMMARY_UNREADABLE] 04 §2 : ligne « Synthèse » absente',
+      '[SUMMARY_UNREADABLE] 04 §3.3 : ligne « Synthèse » absente',
+    ]);
   });
 });
