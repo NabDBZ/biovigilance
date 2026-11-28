@@ -2,7 +2,7 @@
   "name": "biovigil",
   "private": true,
   "version": "0.0.0",
-  "description": "BioVigil — plateforme de pharmacovigilance et d'affaires réglementaires de Biomed",
+  "description": "BioVigil \u2014 plateforme de pharmacovigilance et d'affaires r\u00e9glementaires de Biomed",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.0.0"
@@ -15,10 +15,12 @@
     "test:coverage": "turbo run test:coverage",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "dev:services": "docker compose -f docker/dev/docker-compose.yml up -d"
+    "dev:services": "docker compose -f docker/dev/docker-compose.yml up -d",
+    "changeset": "changeset"
   },
   "devDependencies": {
     "@biovigil/config-eslint": "workspace:*",
+    "@changesets/cli": "2.29.7",
     "@types/node": "^22.10.0",
     "@vitest/coverage-v8": "3.2.7",
     "eslint": "9.39.5",
