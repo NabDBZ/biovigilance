@@ -1,0 +1,31 @@
+/**
+ * `@biovigil/contracts` — contrats partagés de BioVigil (propriété de M0).
+ *
+ * Seule dépendance d'exécution : `zod`. La génération OpenAPI est dans le sous-chemin
+ * `@biovigil/contracts/openapi`.
+ *
+ * @packageDocumentation
+ */
+export * from './common.js';
+export * from './errors.js';
+export * from './enums.js';
+export * from './authz.js';
+export * from './manifest.js';
+export * from './audit.js';
+export * from './esign.js';
+export * from './deadlines.js';
+export * from './documents.js';
+export * from './tasks.js';
+export * from './search.js';
+export * from './notifications.js';
+export * from './referentials.js';
+export * from './settings.js';
+export * from './storage.js';
+export * from './security.js';
+export * from './search-records.js';
+export * from './submissions.js';
+export * from './events/index.js';
+export * from './registry/index.js';
+export * from './api/route.js';
+/** Schémas et catalogue des endpoints REST de M0. */
+export * as m0Api from './api/m0/index.js';

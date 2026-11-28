@@ -1,0 +1,25 @@
+{
+  "name": "@biovigil/tools-contracts",
+  "version": "0.1.0",
+  "description": "Outils des contrats (M0) : génération et lint des registres transverses (04 §2-3).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen:registry": "tsx generate-registry.ts",
+    "lint:registry": "tsx lint-registry.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "prettier": "3.6.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7",
+    "zod": "3.25.76"
+  }
+}

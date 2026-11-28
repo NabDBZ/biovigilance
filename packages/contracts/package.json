@@ -1,0 +1,52 @@
+{
+  "name": "@biovigil/contracts",
+  "version": "0.1.0",
+  "description": "Contrats partagés de BioVigil : types, schémas Zod, manifestes, événements et registres (propriété de M0).",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./openapi": {
+      "types": "./dist/openapi.d.ts",
+      "default": "./dist/openapi.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/openapi.js"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "peerDependencies": {
+    "@asteasolutions/zod-to-openapi": "7.3.4"
+  },
+  "peerDependenciesMeta": {
+    "@asteasolutions/zod-to-openapi": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@asteasolutions/zod-to-openapi": "7.3.4",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
