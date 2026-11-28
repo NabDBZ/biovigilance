@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC — données fictives de test BioVigil (@biovigil/e2b) ; aucun patient réel -->
+<ichicsr lang="en">
+  <ichicsrmessageheader>
+    <messagetype>ichicsr</messagetype>
+    <messageformatversion>2.1</messageformatversion>
+    <messageformatrelease>2.0</messageformatrelease>
+    <messagenumb>SYNTH-PARTNER-BATCH-11</messagenumb>
+    <messagesenderidentifier>SYNTH-CONCEDANT</messagesenderidentifier>
+    <messagereceiveridentifier>SYNTH-BIOMED</messagereceiveridentifier>
+    <messagedateformat>204</messagedateformat>
+    <messagedate>20270302180000</messagedate>
+  </ichicsrmessageheader>
+  <safetyreport>
+    <safetyreportid>CA-CONCEDANTSYNTH-P0001</safetyreportid>
+    <primarysourcecountry>CA</primarysourcecountry>
+    <occurcountry>CA</occurcountry>
+    <transmissiondateformat>102</transmissiondateformat>
+    <transmissiondate>20270310</transmissiondate>
+    <reporttype>1</reporttype>
+    <serious>1</serious>
+    <seriousnessdeath>2</seriousnessdeath>
+    <seriousnesslifethreatening>2</seriousnesslifethreatening>
+    <seriousnesshospitalization>1</seriousnesshospitalization>
+    <seriousnessdisabling>2</seriousnessdisabling>
+    <seriousnesscongenitalanomali>2</seriousnesscongenitalanomali>
+    <seriousnessother>2</seriousnessother>
+    <receivedateformat>102</receivedateformat>
+    <receivedate>20270302</receivedate>
+    <receiptdateformat>102</receiptdateformat>
+    <receiptdate>20270302</receiptdate>
+    <additionaldocument>2</additionaldocument>
+    <fulfillexpeditecriteria>1</fulfillexpeditecriteria>
+    <companynumb>CA-CONCEDANTSYNTH-P0001</companynumb>
+    <primarysource>
+      <reportercountry>CA</reportercountry>
+      <qualification>3</qualification>
+    </primarysource>
+    <sender>
+      <sendertype>1</sendertype>
+      <senderorganization>Concédant-Synth PV</senderorganization>
+      <sendercountrycode>IN</sendercountrycode>
+    </sender>
+    <patient>
+      <patientinitial>SYN</patientinitial>
+      <patientonsetage>42</patientonsetage>
+      <patientonsetageunit>801</patientonsetageunit>
+      <patientweight>70</patientweight>
+      <patientsex>2</patientsex>
+      <reaction>
+        <primarysourcereaction>SYNTHETIC hospitalisée pour éruption</primarysourcereaction>
+        <reactionmeddraversionllt>29.1</reactionmeddraversionllt>
+        <reactionmeddrallt>19999001</reactionmeddrallt>
+        <reactionstartdateformat>102</reactionstartdateformat>
+        <reactionstartdate>20270301</reactionstartdate>
+        <reactionoutcome>2</reactionoutcome>
+      </reaction>
+      <drug>
+        <drugcharacterization>1</drugcharacterization>
+        <medicinalproduct>Bio-Méthylphénidate ER SYNTH</medicinalproduct>
+        <drugbatchnumb>SYNTH-LOT-01</drugbatchnumb>
+        <drugauthorizationnumb>00000000</drugauthorizationnumb>
+        <drugauthorizationcountry>CA</drugauthorizationcountry>
+        <drugauthorizationholder>Biomed SYNTH</drugauthorizationholder>
+        <drugdosagetext>36 mg</drugdosagetext>
+        <actiondrug>1</actiondrug>
+        <drugreactionrelatedness>
+          <drugreactionassesmeddraversion>29.1</drugreactionassesmeddraversion>
+          <drugreactionasses>19999001</drugreactionasses>
+          <drugassessmentsource>Reporter</drugassessmentsource>
+          <drugassessmentmethod>Global introspection</drugassessmentmethod>
+          <drugresult>Possible</drugresult>
+        </drugreactionrelatedness>
+        <activesubstance>
+          <activesubstancename>methylphenidate hydrochloride</activesubstancename>
+        </activesubstance>
+      </drug>
+      <summary>
+        <narrativeincludeclinical>SYNTHETIC case. A patient in their forties was hospitalised for a rash.</narrativeincludeclinical>
+      </summary>
+    </patient>
+  </safetyreport>
+</ichicsr>

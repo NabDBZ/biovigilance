@@ -1,0 +1,214 @@
+{
+  "batchType": "ichicsr",
+  "batchNumber": "SYNTH-BATCH-07",
+  "senderId": "SYNTH-BIOMED",
+  "receiverId": "SYNTH-HC",
+  "transmissionTime": "20270310150000+0000",
+  "messages": [
+    {
+      "messageNumber": "SYNTH-MSG-07-1",
+      "senderId": "SYNTH-BIOMED",
+      "receiverId": "SYNTH-HC",
+      "creationTime": "20270310150000+0000",
+      "icsr": {
+        "c": {
+          "safetyReportId": "CA-BIOMED-2027000007",
+          "transmissionDate": "20270310150000+0000",
+          "reportType": "1",
+          "initialReceiptDate": "20270302",
+          "latestReceiptDate": "20270302",
+          "additionalDocumentsAvailable": false,
+          "documents": [],
+          "fulfilExpeditedCriteria": true,
+          "worldwideUniqueId": "CA-BIOMED-2027000007",
+          "firstSender": "2",
+          "otherIdentifiers": [],
+          "linkedReports": ["CA-BIOMED-2027000008"],
+          "primarySources": [
+            {
+              "givenName": "SYNTH-Prenom",
+              "familyName": "SYNTH-Nom",
+              "organisation": "SYNTH Clinique",
+              "city": "SYNTH-Ville",
+              "country": "CA",
+              "qualification": "1",
+              "primaryForRegulatory": true
+            }
+          ],
+          "sender": {
+            "type": "1",
+            "organisation": "Biomed SYNTH PV",
+            "department": "Pharmacovigilance",
+            "city": "SYNTH-Ville",
+            "country": "CA",
+            "email": "pv@example.invalid"
+          },
+          "literature": []
+        },
+        "d": {
+          "name": "SYN",
+          "ageAtOnset": { "value": 42, "unit": "a" },
+          "weightKg": 70,
+          "sex": "2",
+          "lastMenstrualDate": "20260601",
+          "medicalHistory": [],
+          "pastDrugs": []
+        },
+        "e": [
+          {
+            "id": "R1",
+            "primarySourceReaction": "SYNTHETIC maternal rash during pregnancy",
+            "primarySourceLanguage": "eng",
+            "term": { "version": "29.1", "code": "19999001" },
+            "seriousness": { "hospitalisation": true },
+            "startDate": "20270301",
+            "outcome": "2",
+            "country": "CA"
+          }
+        ],
+        "f": [],
+        "g": [
+          {
+            "id": "G1",
+            "role": "1",
+            "nameAsReported": "Bio-Méthylphénidate ER SYNTH",
+            "substances": [{ "name": "methylphenidate hydrochloride" }],
+            "authorisationNumber": "00000000",
+            "authorisationCountry": "CA",
+            "mahName": "Biomed SYNTH",
+            "dosages": [
+              {
+                "dose": { "value": 36, "unit": "mg" },
+                "batchNumber": "SYNTH-LOT-01",
+                "routeText": "oral"
+              }
+            ],
+            "gestationAtExposure": { "value": 8, "unit": "wk" },
+            "indications": [],
+            "actionTaken": "1",
+            "reactionAssessments": [
+              {
+                "reactionId": "R1",
+                "causality": [
+                  { "source": "Reporter", "method": "Global introspection", "result": "Possible" }
+                ]
+              }
+            ],
+            "additionalInfoCodes": []
+          }
+        ],
+        "h": {
+          "narrative": "SYNTHETIC case. A patient in their forties was hospitalised for a rash.",
+          "senderDiagnoses": [],
+          "summaries": [
+            { "text": "Cas SYNTHETIC. Hospitalisation pour éruption.", "language": "fre" }
+          ]
+        }
+      }
+    },
+    {
+      "messageNumber": "SYNTH-MSG-07-2",
+      "senderId": "SYNTH-BIOMED",
+      "receiverId": "SYNTH-HC",
+      "creationTime": "20270310150000+0000",
+      "icsr": {
+        "c": {
+          "safetyReportId": "CA-BIOMED-2027000008",
+          "transmissionDate": "20270310150000+0000",
+          "reportType": "1",
+          "initialReceiptDate": "20270302",
+          "latestReceiptDate": "20270302",
+          "additionalDocumentsAvailable": false,
+          "documents": [],
+          "fulfilExpeditedCriteria": true,
+          "worldwideUniqueId": "CA-BIOMED-2027000008",
+          "firstSender": "2",
+          "otherIdentifiers": [],
+          "linkedReports": ["CA-BIOMED-2027000007"],
+          "primarySources": [
+            {
+              "givenName": "SYNTH-Prenom",
+              "familyName": "SYNTH-Nom",
+              "organisation": "SYNTH Clinique",
+              "city": "SYNTH-Ville",
+              "country": "CA",
+              "qualification": "1",
+              "primaryForRegulatory": true
+            }
+          ],
+          "sender": {
+            "type": "1",
+            "organisation": "Biomed SYNTH PV",
+            "department": "Pharmacovigilance",
+            "city": "SYNTH-Ville",
+            "country": "CA",
+            "email": "pv@example.invalid"
+          },
+          "literature": []
+        },
+        "d": {
+          "name": "SYC",
+          "ageGroup": "1",
+          "sex": "1",
+          "medicalHistory": [],
+          "pastDrugs": [],
+          "parent": {
+            "name": "SYP",
+            "age": { "value": 31, "unit": "a" },
+            "lastMenstrualDate": "20260601",
+            "sex": "2",
+            "medicalHistory": []
+          }
+        },
+        "e": [
+          {
+            "id": "R1",
+            "primarySourceReaction": "SYNTHETIC neonatal adverse event",
+            "primarySourceLanguage": "eng",
+            "term": { "version": "29.1", "code": "19999015" },
+            "seriousness": { "congenitalAnomaly": true },
+            "outcome": "3",
+            "country": "CA"
+          }
+        ],
+        "f": [],
+        "g": [
+          {
+            "id": "G1",
+            "role": "1",
+            "nameAsReported": "Bio-Méthylphénidate ER SYNTH",
+            "substances": [{ "name": "methylphenidate hydrochloride" }],
+            "authorisationNumber": "00000000",
+            "authorisationCountry": "CA",
+            "mahName": "Biomed SYNTH",
+            "dosages": [
+              {
+                "dose": { "value": 36, "unit": "mg" },
+                "batchNumber": "SYNTH-LOT-01",
+                "routeText": "oral"
+              }
+            ],
+            "indications": [],
+            "actionTaken": "1",
+            "reactionAssessments": [
+              {
+                "reactionId": "R1",
+                "causality": [
+                  { "source": "Reporter", "method": "Global introspection", "result": "Possible" }
+                ]
+              }
+            ],
+            "additionalInfoCodes": []
+          }
+        ],
+        "h": {
+          "narrative": "SYNTHETIC case. A patient in their forties was hospitalised for a rash.",
+          "senderDiagnoses": [],
+          "summaries": [
+            { "text": "Cas SYNTHETIC. Hospitalisation pour éruption.", "language": "fre" }
+          ]
+        }
+      }
+    }
+  ]
+}
