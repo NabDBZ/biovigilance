@@ -1,0 +1,39 @@
+{
+  "name": "@biovigil/documents",
+  "version": "0.1.0",
+  "description": "Gestion documentaire de BioVigil : rendu DOCX, éditeur TipTap, champs fusionnés (propriété de M0).",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./render/docx": {
+      "types": "./dist/render/docx/index.d.ts",
+      "default": "./dist/render/docx/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@biovigil/contracts": "workspace:*",
+    "@biovigil/i18n": "workspace:*",
+    "docx": "9.15.3",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "jszip": "3.10.1",
+    "mammoth": "1.13.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

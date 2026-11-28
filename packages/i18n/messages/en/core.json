@@ -87,5 +87,27 @@
   },
   "timezone": {
     "eastern": "ET"
+  },
+  "documents": {
+    "versionStatus": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "approved": "Approved",
+      "signed": "Signed",
+      "submitted": "Submitted",
+      "superseded": "Superseded",
+      "obsolete": "Obsolete"
+    },
+    "docx": {
+      "header": "{number} — version {version} — {status}",
+      "page": "Page",
+      "of": "of",
+      "watermark": "DRAFT — NOT APPROVED"
+    },
+    "errors": {
+      "invalidContent": "The document content is not a valid TipTap document.",
+      "unsupportedNode": "The document contains an element that the DOCX export cannot render.",
+      "unresolvedMergeField": "A merge field is not resolved in the version snapshot."
+    }
   }
 }

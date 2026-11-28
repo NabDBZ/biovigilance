@@ -1,0 +1,38 @@
+# Changelog — @biovigil/documents
+
+## 0.1.0 — M0-26 Rendu DOCX (2026-11-28)
+
+- Nouveau paquet `@biovigil/documents` ; sous-chemin `./render/docx`.
+- `renderDocx(input)` : JSON TipTap (`frozen_content` ou brouillon) + métadonnées de la version +
+  `merge_snapshot` → octets DOCX (bibliothèque `docx` 9.15.3), SHA-256, nom de fichier, langue,
+  version du générateur (`document_renditions.generator_version`, REQ-M0-003).
+  - Titres 1 à 6, paragraphes (alignement), retours à la ligne, gras, italique, souligné, barré,
+    code, indice, exposant, liens web et courriel (tout autre schéma est rendu en texte simple).
+  - Listes à puces et numérotées, imbriquées (9 niveaux), départ particulier (`start`).
+  - Tableaux : première ligne d'en-têtes répétée sur chaque page et ombrée, `colspan`/`rowspan`,
+    lignes insécables.
+  - Citation, règle horizontale, saut de page, bloc de code.
+  - Champs fusionnés (`mergeField {key, fallback}`) : version figée (`in_review` et au-delà) rendue
+    **uniquement** depuis `merge_snapshot`, sinon `INVALID_STATE`
+    (`core.documents.errors.unresolvedMergeField`) ; brouillon : instantané provisoire, valeur de
+    repli, sinon repère `[clé]` surligné.
+  - En-tête « numéro — version — statut », pied « numéro — vN » + « Page X de Y » (champs Word).
+  - Filigrane « BROUILLON — NON APPROUVÉ » / « DRAFT — NOT APPROVED » (WordArt reconnu par Word)
+    sur les versions `draft`, `in_review` et `approved`.
+  - Langue du rendu : celle du document (`bilingual` et `other` → `fr`) ou celle demandée ;
+    `w:lang` `fr-CA` / `en-CA` ; libellés tirés de `@biovigil/i18n` (`core.documents.*`).
+  - Styles Biomed (`biomed-styles.ts`, proposition neutre à valider par Biomed).
+  - Nœud ou marque inconnus refusés (`VALIDATION`, `core.documents.errors.unsupportedNode`) :
+    aucune perte silencieuse de contenu.
+- `docxFileName` : `<numéro>_v<version>_<langue>.docx`, jamais le titre ni un texte libre (PII).
+- Tests : fidélité (DOCX dézippé + `mammoth`), 20 documents de référence en instantanés, ouverture
+  et conversion par LibreOffice (`soffice`, test sauté s'il est absent).
+
+### Écarts et points à reprendre
+
+- Les styles vivent dans `src/render/docx/biomed-styles.ts` et non dans
+  `packages/documents/styles/biomed.docx.json` (hors des fichiers possédés par M0-26).
+- `ExportService.renderDocx` (stockage, audit `export`, `core.export.generated`,
+  `DocumentRendition`) reste à brancher (M0-18, M0-23, M0-27).
+- Marques de suivi des modifications (`insertion`/`deletion`) : refusées tant que M0-31 n'est pas
+  livré (une version figée n'a plus de suggestion non résolue).

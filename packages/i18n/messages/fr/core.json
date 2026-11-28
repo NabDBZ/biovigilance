@@ -87,5 +87,27 @@
   },
   "timezone": {
     "eastern": "HE"
+  },
+  "documents": {
+    "versionStatus": {
+      "draft": "Brouillon",
+      "in_review": "En révision",
+      "approved": "Approuvé",
+      "signed": "Signé",
+      "submitted": "Soumis",
+      "superseded": "Remplacé",
+      "obsolete": "Obsolète"
+    },
+    "docx": {
+      "header": "{number} — version {version} — {status}",
+      "page": "Page",
+      "of": "de",
+      "watermark": "BROUILLON — NON APPROUVÉ"
+    },
+    "errors": {
+      "invalidContent": "Le contenu du document n'est pas un document TipTap valide.",
+      "unsupportedNode": "Le document contient un élément que l'export DOCX ne sait pas rendre.",
+      "unresolvedMergeField": "Un champ fusionné n'est pas résolu dans l'instantané de la version."
+    }
   }
 }

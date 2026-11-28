@@ -1,0 +1,181 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 01-vide 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Brouillon",
+  "html": "",
+  "watermark": true,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 02-paragraphe 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<p>Objet de la procédure.</p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 03-titres 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<h1>Titre 1</h1><h2>Titre 2</h2><h3>Titre 3</h3><p>Corps.</p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 04-marques 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<p><strong>gras</strong> <em>italique</em> souligné <s>barré</s> code <strong><em>gras-italique</em></strong></p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 05-liste-puces 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<ul><li>Premier</li><li>Deuxième</li></ul>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 06-liste-numerotee 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<ol><li>Étape un</li><li>Étape deux</li></ol>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 07-listes-imbriquees 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<ol><li>Parent<ol><li>Enfant A</li><li>Enfant B</li></ol></li><li>Parent 2<ul><li>Puce imbriquée</li></ul></li></ol>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 08-liste-depart-5 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<ol><li>Cinquième</li><li>Sixième</li></ol>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 09-tableau 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<table><thead><tr><th><p><strong>Produit</strong></p></th><th><p><strong>DIN</strong></p></th></tr></thead><tbody><tr><td><p>SYNTHÉTAMINE</p></td><td><p>99000001</p></td></tr></tbody></table>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 10-tableau-fusions 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<table><thead><tr><th colspan="2"><p><strong>En-tête fusionné</strong></p></th></tr></thead><tbody><tr><td rowspan="2"><p>A</p></td><td><p>B</p></td></tr><tr><td><p>C</p></td></tr></tbody></table>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 11-champs-fusionnes 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — En révision",
+  "html": "<p>Produit : SYNTHÉTAMINE (synthétique) — DIN 99000001</p>",
+  "watermark": true,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 12-champ-brouillon-repli 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Brouillon",
+  "html": "<p>Titulaire : Titulaire à confirmer</p>",
+  "watermark": true,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 13-champ-brouillon-repere 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Brouillon",
+  "html": "<p>DIN : [presentation.din]</p>",
+  "watermark": true,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 14-citation-regle 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<p>Citation de la réglementation (synthétique).</p><p>Après la règle.</p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 15-saut-de-page 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<p>Page 1</p><p>Page 2</p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 16-retour-ligne-alignement 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<p>Ligne 1<br />Ligne 2</p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 17-lien 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<p><a href="https://exemple.test/procedure">Lien synthétique</a></p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 18-anglais 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_en.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Approved",
+  "html": "<h1>Purpose</h1><p>Synthetic English body.</p>",
+  "watermark": true,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 19-bloc-code 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v1.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 1.0 — Signé",
+  "html": "<p>ligne A<br />ligne B</p>",
+  "watermark": false,
+}
+`;
+
+exports[`Rendu DOCX : 20 documents de référence (instantanés, M0-26) > 20-sop-complete 1`] = `
+{
+  "fileName": "BIO-SOP-PV-001_v2.0_fr.docx",
+  "header": "BIO-SOP-PV-001 — version 2.0 — Signé",
+  "html": "<h1>Procédure normalisée</h1><p>Numéro : BIO-SOP-PV-001</p><h2>1. Objet</h2><p>Décrire le traitement des cas <em>synthétiques</em>.</p><h2>2. Responsabilités</h2><ul><li>Responsable PV</li><li>Assurance qualité</li></ul><h2>3. Historique des révisions</h2><table><thead><tr><th><p><strong>Version</strong></p></th><th><p><strong>Date</strong></p></th><th><p><strong>Motif</strong></p></th></tr></thead><tbody><tr><td><p>1.0</p></td><td><p>2026-01-15</p></td><td><p>Création</p></td></tr><tr><td><p>2.0</p></td><td><p>2026-11-28</p></td><td><p>Ajout du suppléant</p></td></tr></tbody></table><p>Date d’édition : 2026-11-28</p>",
+  "watermark": false,
+}
+`;
