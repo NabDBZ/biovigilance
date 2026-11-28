@@ -54,6 +54,12 @@ importers:
         specifier: 8.74.0
         version: 8.74.0(eslint@9.39.5)(typescript@5.9.3)
 
+  packages/e2b:
+    dependencies:
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+
 packages:
 
   '@ampproject/remapping@2.3.0':

@@ -1,0 +1,26 @@
+{
+  "name": "@biovigil/e2b",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modèle canonique ICH E2B(R3), sérialiseurs R3/R2, analyseurs, validation, ACK et CIOMS I (M1)",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "fetch:ich-package": "node scripts/fetch-ich-package.ts"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  }
+}
