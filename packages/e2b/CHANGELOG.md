@@ -62,3 +62,21 @@ Toutes les données de test et fixtures sont SYNTHETIC (aucun patient ni déclar
 - `generateAndValidateR3` : aucun XML n'est produit si une règle bloquante échoue.
 - 32 cas négatifs rejetés.
 - REQ : REQ-M1-006, REQ-M1-008, REQ-M1-020, REQ-M1-037, REQ-M1-038, REQ-M1-040.
+
+## M1-09 — Profil Santé Canada et sérialiseur R2 (2026-11-28)
+
+- Configuration `src/regions/hc/config.ts` (variables d'environnement, valeurs prudentes) :
+  `HC_CV_FORMAT = R2`, `HC_REGIONAL_PROFILE = hc-cv-r2@draft`,
+  `TRANSMIT_REPORTER_IDENTITY_TO_HC = false` (MSK), `TRANSMIT_PATIENT_DOB_TO_HC = false`,
+  `FLAG_LIT_ATTACH = false`, `HC_CV_ATTACHMENTS_ALLOWED = false`, `HC_EDQM_TERMS_ENABLED = false`,
+  `HC_REQUIRE_FR_SUMMARY = true` ; `HC_CV_SENDER_ID` / `HC_CV_RECEIVER_ID` sans défaut (BGRPC).
+- `applyHcProfile` (minimisation Loi 25), règles `HC-001` à `HC-005`, `buildHcMessage` (R2 ou R3
+  selon `HC_CV_FORMAT` ; génération bloquée sans identifiants BGRPC).
+- Sérialiseur R2 `ichicsr` (`src/r2/serializer`) et projection R3 → R2 (`src/r2/mapping.ts`,
+  statut **à confirmer**) : gravité, confirmation médicale et pays regroupés au niveau du cas ;
+  issue 0 → 6 ; mesure 0 → 5, 9 → 6 ; âge UCUM → 800-805 ; rôle 4 → 2 + texte ; G.k.10.r en
+  texte ; une entrée `drug` par posologie ; avertissements `R2-CONV-*` pour chaque perte.
+- Validation DTD par le binaire système `xmllint --dtdvalid --nonet` (`xmllint-wasm` n'inclut pas
+  la validation DTD) ; DTD de **test** `schemas/test-only/BIOVIGIL-TEST-ONLY-minimal-ichicsr.dtd`
+  (NON officielle, noms d'éléments seulement). La DTD ICH ICSR 2.1 n'a pas pu être obtenue.
+- REQ : REQ-M1-019, REQ-M1-037 ; QO-01, QO-02, QO-07, QO-08, QO-10.
