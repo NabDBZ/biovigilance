@@ -13,6 +13,7 @@
  * @packageDocumentation
  */
 import type { PermissionDef, RoleCode } from '../authz.js';
+import type { FeatureFlagDef } from '../manifest.js';
 
 /** Permission de M1 : rôles par défaut et, le cas échéant, rôles soumis à une condition ABAC. */
 export interface M1PermissionDef extends PermissionDef {
@@ -110,47 +111,49 @@ export const M1_PERMISSION_CODES: readonly string[] = M1_PERMISSIONS.map((p) => 
 
 // ───────────────────────────── Indicateurs de configuration (§6) ─────────────────────────────
 
-/** Indicateur de configuration de M1 : valeur prudente par défaut (`CLAUDE.md` §7). */
-export interface M1FeatureFlagDef {
-  /** Clé M0 (`ownerModule = m1`). */
-  key: string;
+/**
+ * Indicateur de configuration de M1 : {@link FeatureFlagDef} du socle (clé `m1.<nom>`, valeur
+ * prudente obligatoire, approbation `pv_head`) + nom historique de la spec (§6).
+ */
+export interface M1FeatureFlagDef extends FeatureFlagDef {
   /** Nom historique de la spec (§6). */
   specName: string;
   prudentDefault: boolean | string | number;
-  /** Motif ou question ouverte. */
+  /** Motif de la valeur prudente. */
   rationale: string;
-  /** Désignation de l'approbateur (approbation par M0, `ConfigChangeRequest`). */
-  approverRole: RoleCode;
 }
 
 const flag = (
   specName: string,
   prudentDefault: boolean | string | number,
   rationale: string,
+  openQuestion?: string,
 ): M1FeatureFlagDef => ({
   key: `m1.${specName.toLowerCase()}`,
   specName,
   prudentDefault,
-  rationale,
+  descriptionKey: `m1.flags.${specName.toLowerCase()}`,
   approverRole: 'pv_head',
+  ...(openQuestion ? { openQuestion } : {}),
+  rationale,
 });
 
 /**
- * Indicateurs de configuration de M1 (§6). Le manifeste du socle n'a pas encore de champ pour
- * les déclarer (demande de contrat `2026-11-28-m1-contrats.md`, point 2) : M1 les exporte ici.
+ * Indicateurs de configuration de M1 (§6), déclarés au manifeste (`M1_MANIFEST.featureFlags`,
+ * INT-15) ; les références `Q-NN` renvoient aux questions ouvertes de la spec M1.
  */
 export const M1_FEATURE_FLAGS: readonly M1FeatureFlagDef[] = [
-  flag('HC_CV_FORMAT', 'R2', 'REQ-M1-019, Q-01 : R3 « en cours de mise en œuvre »'),
-  flag('HC_REGIONAL_PROFILE', 'hc-cv-r2@draft', 'spécifications régionales à obtenir (Q-01)'),
-  flag('TREAT_MEDICALLY_IMPORTANT_AS_SERIOUS', true, 'Q-03'),
+  flag('HC_CV_FORMAT', 'R2', 'REQ-M1-019 : R3 « en cours de mise en œuvre »', 'Q-01'),
+  flag('HC_REGIONAL_PROFILE', 'hc-cv-r2@draft', 'spécifications régionales à obtenir', 'Q-01'),
+  flag('TREAT_MEDICALLY_IMPORTANT_AS_SERIOUS', true, 'prudence', 'Q-03'),
   flag('UNKNOWN_COUNTRY_IS_DOMESTIC', true, 'prudence'),
   flag('FATAL_NOT_LISTED_IS_UNEXPECTED', true, 'décès non mentionné dans la monographie'),
-  flag('LOE_RULE_ENABLED_FOR_ALL_BIOMED_DINS', true, 'Q-05'),
-  flag('TRANSMIT_REPORTER_IDENTITY_TO_HC', false, 'Loi 25 ; nullFlavor MSK (Q-09)'),
-  flag('TRANSMIT_PATIENT_DOB_TO_HC', false, 'minimisation : âge transmis (Q-09)'),
-  flag('FLAG_LIT_ATTACH', false, "droits d'auteur des articles (C.4.r.2, Q-02)"),
+  flag('LOE_RULE_ENABLED_FOR_ALL_BIOMED_DINS', true, 'prudence', 'Q-05'),
+  flag('TRANSMIT_REPORTER_IDENTITY_TO_HC', false, 'Loi 25 ; nullFlavor MSK', 'Q-09'),
+  flag('TRANSMIT_PATIENT_DOB_TO_HC', false, 'minimisation : âge transmis', 'Q-09'),
+  flag('FLAG_LIT_ATTACH', false, "droits d'auteur des articles (C.4.r.2)", 'Q-02'),
   flag('CV_DB_IMPORT_ENABLED', true, 'REQ-M1-012 : conscience et doublons'),
-  flag('CV_DB_CASES_AUTO_SUBMIT', false, 'Q-04'),
-  flag('DUE_TIME_MODE', 'end_of_day_toronto', 'Q-07'),
+  flag('CV_DB_CASES_AUTO_SUBMIT', false, 'prudence', 'Q-04'),
+  flag('DUE_TIME_MODE', 'end_of_day_toronto', 'fin de journée HE', 'Q-07'),
   flag('INTERNAL_TARGET_ON_TIME_RATE', 0.95, 'cible interne Biomed (aucun seuil officiel)'),
 ];

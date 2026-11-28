@@ -11,12 +11,11 @@ import {
 describe('règles d’échéance M4 (M4 §6, 04 §2)', () => {
   const active = RULE_CODE_REGISTRY.filter((r) => r.module === 'm4' && r.status === 'active');
 
-  it('déclare 41 règles ; avec les règles en attente, elles couvrent les 42 codes actifs', () => {
+  it('déclare les 42 codes actifs du registre (aucune règle en attente depuis 0.2.0)', () => {
     const declared = M4_DEADLINE_RULES.map((r) => r.code);
-    expect(new Set(declared).size).toBe(41);
-    expect([...declared, ...M4_PENDING_RULES.map((p) => p.code)].sort()).toEqual(
-      active.map((r) => r.code).sort(),
-    );
+    expect(new Set(declared).size).toBe(42);
+    expect(M4_PENDING_RULES).toEqual([]);
+    expect(declared.sort()).toEqual(active.map((r) => r.code).sort());
     expect(active).toHaveLength(42);
   });
 
@@ -55,9 +54,23 @@ describe('règles d’échéance M4 (M4 §6, 04 §2)', () => {
     });
   });
 
-  it('signale M4_RSD_MONTH_END_COUNT (QO-86) au lieu de l’inventer', () => {
-    expect(M4_PENDING_RULES.map((p) => p.questionId)).toEqual(['QO-86']);
-    expect(() => m4DeadlineRule('M4_RSD_MONTH_END_COUNT')).toThrow(M4RuleRegistryError);
+  it('M4_RSD_MONTH_END_COUNT (QO-86) : 1er du mois suivant à 08:00 HE (anchor.atLocalTime)', () => {
+    expect(m4DeadlineRule('M4_RSD_MONTH_END_COUNT').computation).toEqual({
+      kind: 'anchor',
+      anchor: 'day_of_next_month',
+      day: 1,
+      atLocalTime: '08:00',
+    });
+    expect(() => m4DeadlineRule('M4_UNKNOWN')).toThrow(M4RuleRegistryError);
+  });
+
+  it('M4_RECALL_FOLLOWUP_NONRESPONDER : 1re relance à 2 j, relances à jour 0 + 5 et + 10', () => {
+    const r = m4DeadlineRule('M4_RECALL_FOLLOWUP_NONRESPONDER');
+    expect(r.computation).toEqual({ kind: 'calendar_days', days: 2 });
+    expect(r.reminders?.flatMap((x) => ('afterDay0' in x ? [x.afterDay0] : []))).toEqual([
+      'P5D',
+      'P10D',
+    ]);
   });
 
   it('refuse un code absent, retiré, d’un autre module ou de forme différente', () => {

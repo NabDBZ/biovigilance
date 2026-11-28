@@ -7,9 +7,9 @@
  */
 import type { ModuleCode } from '../common.js';
 import { ruleCodePrefixFor } from '../deadlines.js';
-import { EVENT_PREFIXES, EVENT_REGISTRY } from './event-prefixes.js';
+import { EVENT_PREFIXES, EVENT_REGISTRY, RETIRED_EVENTS } from './event-prefixes.js';
 import { RULE_CODE_REGISTRY } from './rule-codes.js';
-import type { EventRegistryEntry, RuleRegistryEntry } from './types.js';
+import type { EventRegistryEntry, RetiredEventEntry, RuleRegistryEntry } from './types.js';
 
 export * from './types.js';
 export * from './rule-codes.js';
@@ -32,6 +32,11 @@ export const EVENT_NAME_PATTERN = /^[a-z]+\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/;
 /** Entrée du registre des événements, par nom. */
 export function findRegisteredEvent(name: string): EventRegistryEntry | undefined {
   return EVENT_REGISTRY.find((e) => e.name === name);
+}
+
+/** Événement retiré (ligne barrée du §3.3), par nom. */
+export function findRetiredEvent(name: string): RetiredEventEntry | undefined {
+  return RETIRED_EVENTS.find((e) => e.name === name);
 }
 
 /** Entrée du registre des règles, par code (les gabarits `…<x>` reconnaissent leurs instances). */

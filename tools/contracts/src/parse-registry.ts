@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import type {
   EventPrefixEntry,
   EventRegistryEntry,
+  RetiredEventEntry,
   RuleRegistryEntry,
   RuleRegistryStatus,
 } from '../../../packages/contracts/src/registry/types.js';
@@ -125,6 +126,7 @@ function statusOf(computation: string, retired: boolean): RuleRegistryStatus {
   if (retired || computation.startsWith('retirée')) return 'retired';
   if (computation.startsWith('classe de conservation')) return 'retention_class';
   if (computation.startsWith('barrière')) return 'barrier';
+  if (computation.startsWith('action')) return 'action';
   return 'active';
 }
 
@@ -208,7 +210,10 @@ export function parseRuleRegistry(markdown: string): ParsedRules {
 export interface ParsedEvents {
   sourceSha256: string;
   prefixes: EventPrefixEntry[];
+  /** Événements en vigueur. */
   events: EventRegistryEntry[];
+  /** Lignes ~~barrées~~ (événements retirés ou remplacés). */
+  retired: RetiredEventEntry[];
 }
 
 /** Analyse le registre des événements (§3.1 et §3.3). */
@@ -239,7 +244,9 @@ export function parseEventRegistry(markdown: string): ParsedEvents {
     }
   }
   const eventRows = tableRows(extractSubsection(section, '3.3'), '| Événement | Émetteur |');
-  const events: EventRegistryEntry[] = eventRows.map((cells) => {
+  const events: EventRegistryEntry[] = [];
+  const retired: RetiredEventEntry[] = [];
+  for (const cells of eventRows) {
     if (cells.length !== 5) {
       throw new RegistryParseError(
         `ligne d'événement à ${cells.length} colonnes : ${cells.join(' | ')}`,
@@ -252,14 +259,21 @@ export function parseEventRegistry(markdown: string): ParsedEvents {
       string,
       string,
     ];
-    const name = nameCell.replace(/`/g, '').trim();
-    return {
+    const name = stripCode(nameCell);
+    if (nameCell.includes('~~')) {
+      if (moduleList(declared, name).length + moduleList(announced, name).length > 0) {
+        throw new RegistryParseError(`événement retiré ${name} avec des consommateurs`);
+      }
+      retired.push({ name, emitter: toModule(emitterCell, name), note: payload });
+      continue;
+    }
+    events.push({
       name,
       emitter: toModule(emitterCell, name),
       declaredConsumers: moduleList(declared, name),
       announcedConsumers: moduleList(announced, name),
       payloadSummary: payload,
-    };
-  });
-  return { sourceSha256: sha256(section), prefixes, events };
+    });
+  }
+  return { sourceSha256: sha256(section), prefixes, events, retired };
 }

@@ -10,7 +10,7 @@ import type { RuleRegistryEntry } from './types.js';
 
 /** Empreinte SHA-256 du §2 au moment de la génération. */
 export const RULE_REGISTRY_SOURCE_SHA256 =
-  'c802a5429d9649441e7917ba91017ad6816525d146024f5ccf35b43b2e755916';
+  '6e813ea364ed239fd409d59f3d5968107feb893d5c2fb95ecdf748b53dc0e1d4';
 
 /** Registre des RULE_CODE (une entrée par code ; lignes groupées développées). */
 export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
@@ -203,11 +203,11 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     isPattern: false,
     day0: '—',
     delay: "ferme l'échéance au statut `waived`, avec justification signée par pv…",
-    shape: 'calendar_days',
-    computation: 'calendar_days',
+    shape: null,
+    computation: 'action (pas de calcul)',
     legalBasis: 'LD-EI §3.4 ; GUI-0102 « Suivi » ; E2D(R1) §5…',
     reqs: ['REQ-M1-014'],
-    status: 'active',
+    status: 'action',
   },
   {
     row: 16,
@@ -308,8 +308,8 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     isPattern: false,
     day0: 'début de période',
     delay: 'mensuelle par défaut (`reconciliationFrequency`)',
-    shape: 'calendar_days',
-    computation: 'calendar_days',
+    shape: 'months',
+    computation: 'months',
     legalBasis: 'GUI-0102 « Ententes contractuelles » (#a7) e…',
     reqs: ['REQ-M1-017'],
     status: 'active',
@@ -1822,8 +1822,8 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     isPattern: false,
     day0: '`plannedFilingDate`',
     delay: 'Ouvre à J-56 ; alerte si pas de numéro à J-10',
-    shape: 'calendar_days',
-    computation: 'calendar_days',
+    shape: 'offset_before',
+    computation: 'offset_before',
     legalBasis: 'interne',
     reqs: [],
     status: 'active',
@@ -1834,9 +1834,9 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     module: 'm6',
     isPattern: false,
     day0: '`M6Certificate.notAfter`',
-    delay: 'J-90',
-    shape: 'calendar_days',
-    computation: 'calendar_days',
+    delay: 'Rappels dès J-90 ; échéance à J-7 (blocage du mode `direct`)',
+    shape: 'offset_before',
+    computation: 'offset_before',
     legalBasis: 'interne',
     reqs: [],
     status: 'active',

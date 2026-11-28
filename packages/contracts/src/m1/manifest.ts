@@ -1,7 +1,7 @@
 /**
  * Manifeste de M1 (M0 §7.1.2) : permissions, types d'entités, règles d'échéance, classes de
- * conservation, événements publiés et abonnements (« déclaration des deux côtés »,
- * `04_registres_transverses.md` §3.2, règle 3).
+ * conservation, événements publiés, abonnements (« déclaration des deux côtés »,
+ * `04_registres_transverses.md` §3.2, règle 3) et indicateurs de configuration (INT-15).
  *
  * Abonnements : ceux du §8 de la spec M1 (colonne 3 du registre 04 §3.3) **et** ceux que les
  * émetteurs annoncent pour M1 (colonne 4), ajoutés par le lot M1-01.
@@ -17,10 +17,10 @@ import {
 } from '../manifest.js';
 import { M1_EVENTS } from '../events/m1/index.js';
 import { M1_DEADLINE_RULES, M1_RETENTION_CLASSES } from '../deadlines/m1.js';
-import { M1_PERMISSIONS } from './permissions.js';
+import { M1_FEATURE_FLAGS, M1_PERMISSIONS } from './permissions.js';
 
 /** Plage de version des contrats attendue par M1. */
-export const M1_CONTRACTS_VERSION = '^0.1.0';
+export const M1_CONTRACTS_VERSION = '^0.2.0';
 
 const RETENTION = 'M1_HC_CASE_RETENTION_25Y';
 
@@ -113,6 +113,7 @@ export const M1_MANIFEST: BiovigilModuleManifest = defineManifest({
   events: [...M1_EVENTS],
   subscriptions: [...M1_SUBSCRIPTIONS],
   retentionClasses: [...M1_RETENTION_CLASSES],
+  featureFlags: [...M1_FEATURE_FLAGS],
   navigation: [
     {
       key: 'm1.intake',

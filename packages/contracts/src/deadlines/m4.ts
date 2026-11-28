@@ -60,6 +60,23 @@ function daysProfile(escalateTo: Recipient[]): Profile {
   return { escalation: [{ at: 'P-1D', to: escalateTo }] };
 }
 
+/**
+ * Relances des destinataires sans réponse (paramètre SOP, défaut 2 j, 5 j, 10 j ; GUI-0039) :
+ * l'échéance porte la 1re relance (2 j) avec les rappels d'une règle courte (H−24, H−4) ; les
+ * relances suivantes sont des **rappels multiples** de la même règle, à jour 0 + 5 et jour 0 + 10
+ * (08 h HE ; décision M0-59b, aucun nouveau code).
+ */
+const FOLLOWUP_TO: Recipient[] = [{ owner: true }];
+const FOLLOWUP: Profile = {
+  reminders: [
+    { offset: 'PT-24H', to: FOLLOWUP_TO },
+    { offset: 'PT-4H', to: FOLLOWUP_TO },
+    { afterDay0: 'P5D', to: FOLLOWUP_TO },
+    { afterDay0: 'P10D', to: FOLLOWUP_TO },
+  ],
+  escalation: [{ at: 'P-1D', to: [{ owner: true }, { role: 'qa' }] }],
+};
+
 const QA: Recipient = { role: 'qa' };
 const QP_RSD: Recipient = { role: 'qp_rsd' };
 const PV_HEAD: Recipient = { role: 'pv_head' };
@@ -150,9 +167,8 @@ export const M4_RECALL_RULES: readonly DeadlineRuleDef[] = [
   m4Rule('M4_RECALL_PRELIM_REPORT_T2_10BD', bd(10), ACK, DAYS),
   m4Rule('M4_RECALL_PRELIM_REPORT_T3_15BD', bd(15), ACK, DAYS),
   // Paramètre SOP (défaut : 2 j, 5 j, 10 j) : la règle porte la 1re relance (2 j) ; les relances
-  // suivantes (5 j, 10 j) demandent un délai paramétrable par planification (voir demande
-  // `2026-11-28-m4-formes-echeance.md`).
-  m4Rule('M4_RECALL_FOLLOWUP_NONRESPONDER', cd(2), STATE, DAYS),
+  // de 5 j et 10 j sont des rappels `afterDay0` de la même règle (M0-59b).
+  m4Rule('M4_RECALL_FOLLOWUP_NONRESPONDER', cd(2), STATE, FOLLOWUP),
   m4Rule('M4_RECALL_FINAL_REPORT_30D', cd(30), ACK, DAYS),
   m4Rule('M4_RECALL_ORDERED_START_24H', h(24), ACK, HOURS_RECALL),
   m4Rule('M4_RECALL_ORDERED_END_24H', h(24), ACK, HOURS_RECALL),
@@ -191,7 +207,7 @@ export const M4_SHORTAGE_RULES_DEFS: readonly DeadlineRuleDef[] = [
 
 // ───────────────────────────── Substances désignées (RSD, CS-GD-016) ─────────────────────────────
 
-/** Règles d'échéance RSD déclarées (11 ; `M4_RSD_MONTH_END_COUNT` en attente, voir plus bas). */
+/** Règles d'échéance RSD (12). */
 export const M4_RSD_RULES: readonly DeadlineRuleDef[] = [
   m4Rule('M4_RSD_THEFT_POLICE_24H', h(24), PROOF, HOURS_RSD),
   m4Rule('M4_RSD_THEFT_MINISTER_72H', h(72), ACK_OR_PROOF, HOURS_RSD),
@@ -199,6 +215,15 @@ export const M4_RSD_RULES: readonly DeadlineRuleDef[] = [
   m4Rule('M4_RSD_LICENCE_PERMIT_LOSS_72H', h(72), ACK, HOURS_RSD),
   m4Rule('M4_RSD_SUSPICIOUS_TX_72H', h(72), ACK, HOURS_RSD),
   m4Rule('M4_RSD_RECEIPT_COUNT_24H', h(24), STATE, HOURS_RSD),
+  // Jour 0 = dernier jour du mois ; échéance « avant la première transaction du mois suivant
+  // (défaut : 1er jour, 08 h 00) » : ancre au 1er du mois suivant à 08:00 HE (QO-86, M0-59b).
+  // La clôture anticipée par la première transaction se fait par `markMet` (M4-15).
+  m4Rule(
+    'M4_RSD_MONTH_END_COUNT',
+    { kind: 'anchor', anchor: 'day_of_next_month', day: 1, atLocalTime: '08:00' },
+    ['document_signed'],
+    DAYS_RSD,
+  ),
   // « due = 15 du mois suivant, 23 h 59 » : jour 0 = dernier jour du mois.
   m4Rule(
     'M4_RSD_MONTHLY_REPORT_15D',
@@ -225,22 +250,12 @@ export interface M4PendingRule {
 }
 
 /**
- * Règles actives du registre non déclarées au manifeste. `M4_RSD_MONTH_END_COUNT` : jour 0 =
- * dernier jour du mois 00 h 00 ; échéance « avant la première transaction du mois suivant »
- * (défaut : 1er jour, 08 h 00). La forme `anchor` ne porte pas d'heure locale
- * (`day_of_next_month` donnerait le 1er à 23 h 59 59, plus tardif que le défaut) : QO-86.
+ * Règles actives du registre non déclarées au manifeste : aucune depuis `@biovigil/contracts`
+ * 0.2.0 (`M4_RSD_MONTH_END_COUNT` déclarée avec `anchor.atLocalTime`, QO-86).
  */
-export const M4_PENDING_RULES: readonly M4PendingRule[] = [
-  {
-    code: 'M4_RSD_MONTH_END_COUNT',
-    problem:
-      "forme anchor sans heure locale : « 1er jour du mois suivant, 08 h 00 » n'est pas représentable",
-    questionId: 'QO-86',
-    contractRequest: 'docs/contract-requests/2026-11-28-m4-formes-echeance.md',
-  },
-];
+export const M4_PENDING_RULES: readonly M4PendingRule[] = [];
 
-/** Toutes les règles d'échéance déclarées par M4 (41 sur les 42 codes actifs du registre). */
+/** Toutes les règles d'échéance déclarées par M4 (les 42 codes actifs du registre). */
 export const M4_DEADLINE_RULES: readonly DeadlineRuleDef[] = [
   ...M4_RECALL_RULES,
   ...M4_COMPLAINT_RULES,

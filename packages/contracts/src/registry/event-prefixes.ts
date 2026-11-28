@@ -6,11 +6,11 @@
  *
  * @packageDocumentation
  */
-import type { EventPrefixEntry, EventRegistryEntry } from './types.js';
+import type { EventPrefixEntry, EventRegistryEntry, RetiredEventEntry } from './types.js';
 
 /** Empreinte SHA-256 du §3 au moment de la génération. */
 export const EVENT_REGISTRY_SOURCE_SHA256 =
-  'b5970b0871711ec31a37f64d10b6d1783c43f1213e0e144ad8db52b9a9307f6f';
+  'cdb1eb98cefa54ae76f16813a2d5f0dc7b70b69a250d1031e6c62afb6456d596';
 
 /** Préfixes d'événements : un préfixe = un seul module émetteur (§3.1). */
 export const EVENT_PREFIXES: readonly EventPrefixEntry[] = [
@@ -326,14 +326,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     name: 'homologation.authorization.created',
     emitter: 'm5',
     declaredConsumers: [],
-    announcedConsumers: ['m6'],
+    announcedConsumers: [],
     payloadSummary: '`authorizationId, subtype, productIds[], presentationIds[], scenario`',
   },
   {
     name: 'homologation.authorization.issued',
     emitter: 'm5',
     declaredConsumers: [],
-    announcedConsumers: ['m1', 'm4', 'm6'],
+    announcedConsumers: ['m1', 'm4'],
     payloadSummary: '`authorizationId, subtype, number (DIN ou licence), issuedAt, expiresAt?`',
   },
   {
@@ -354,7 +354,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     name: 'homologation.authorization.updated',
     emitter: 'm5',
     declaredConsumers: [],
-    announcedConsumers: ['m6'],
+    announcedConsumers: [],
     payloadSummary: '`authorizationId, subtype, productIds[], presentationIds[], scenario`',
   },
   {
@@ -550,13 +550,6 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     declaredConsumers: ['m2'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{caseId, versionNo, snapshotSha256, meddraVersion, productIds[], ptCodes[]}`',
-  },
-  {
-    name: 'icsr.config.flag_changed',
-    emitter: 'm1',
-    declaredConsumers: [],
-    announcedConsumers: [],
-    payloadSummary: 'remplacé par `core.config.changed` (M0), les flags M1 étant gérés par M0',
   },
   {
     name: 'icsr.followup.closed',
@@ -886,14 +879,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     name: 'regwatch.regchange.closed',
     emitter: 'm5',
     declaredConsumers: [],
-    announcedConsumers: ['m1', 'm4', 'm6', 'm7'],
+    announcedConsumers: ['m1', 'm4', 'm7'],
     payloadSummary: '`itemId, impact, affectedModules[], effectiveDate?, commentDeadline?`',
   },
   {
     name: 'regwatch.regchange.detected',
     emitter: 'm5',
     declaredConsumers: [],
-    announcedConsumers: ['m1', 'm4', 'm6', 'm7'],
+    announcedConsumers: ['m1', 'm4', 'm7'],
     payloadSummary: '`itemId, impact, affectedModules[], effectiveDate?, commentDeadline?`',
   },
   {
@@ -1374,21 +1367,21 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     name: 'supply.discontinuation.decided',
     emitter: 'm4',
     declaredConsumers: [],
-    announcedConsumers: ['m5', 'm6'],
+    announcedConsumers: ['m5'],
     payloadSummary: '`{discontinuationId, productPresentationId, discontinuationDate}`',
   },
   {
     name: 'supply.discontinuation.minister_notified',
     emitter: 'm4',
     declaredConsumers: [],
-    announcedConsumers: ['m5', 'm6'],
+    announcedConsumers: ['m5'],
     payloadSummary: '`{discontinuationId, productPresentationId, discontinuationDate}`',
   },
   {
     name: 'supply.discontinuation.posted',
     emitter: 'm4',
     declaredConsumers: [],
-    announcedConsumers: ['m5', 'm6'],
+    announcedConsumers: ['m5'],
     payloadSummary: '`{discontinuationId, productPresentationId, discontinuationDate}`',
   },
   {
@@ -1430,7 +1423,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     name: 'supply.recall.decided',
     emitter: 'm4',
     declaredConsumers: ['m5'],
-    announcedConsumers: ['m2', 'm6'],
+    announcedConsumers: ['m2'],
     payloadSummary:
       '`{recallId, number, recallClass, decisionAt, lotIds[], productPresentationIds[], causesShortage}`',
   },
@@ -1536,7 +1529,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     name: 'supply.rsd_monthly_report.submitted',
     emitter: 'm4',
     declaredConsumers: ['m7'],
-    announcedConsumers: ['m6'],
+    announcedConsumers: [],
     payloadSummary: '`{reportId, period, version, isNil, isFinal}`',
   },
   {
@@ -1671,5 +1664,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     declaredConsumers: [],
     announcedConsumers: [],
     payloadSummary: '{releaseId, stats}',
+  },
+];
+
+/** Événements retirés (lignes barrées du §3.3) : ni publiés ni consommés. */
+export const RETIRED_EVENTS: readonly RetiredEventEntry[] = [
+  {
+    name: 'icsr.config.flag_changed',
+    emitter: 'm1',
+    note: 'retiré (INT-15) : remplacé par `core.config.changed` (M0), les flags M1 étant gérés par M0',
   },
 ];

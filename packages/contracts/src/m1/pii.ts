@@ -1,11 +1,9 @@
 /**
  * Marquage des champs PII dans les DTO d'API de M1 et schémas élémentaires communs.
  *
- * Le socle ne prévoit pas encore de métadonnée PII sur les schémas Zod (demande de contrat
- * `docs/contract-requests/2026-11-28-m1-contrats.md`, point 3). En attendant, M1 marque chaque
- * champ PII par {@link pii} : la description du schéma commence par {@link PII_MARKER}, ce qui
- * se lit dans le document OpenAPI et se vérifie par {@link collectPiiPaths} (tests anti-PII de
- * l'API agrégée et des événements).
+ * La métadonnée PII vit dans le socle (`packages/contracts/src/pii.ts`, M0-59b) : ce fichier la
+ * réexporte ({@link pii}, {@link isPiiSchema}, {@link collectPiiPaths}, {@link maskedValueSchema},
+ * {@link PII_MARKER}) et y ajoute les aides propres à M1 (textes PII en entrée et en sortie).
  *
  * Règles : un champ PII est chiffré au repos, masqué par défaut à l'écran (valeur
  * {@link maskedValueSchema} en sortie), exclu des journaux ; jamais dans une URL, une chaîne de
@@ -14,62 +12,9 @@
  * @packageDocumentation
  */
 import { z } from 'zod';
-import { PII_MASK_KINDS } from '../security.js';
+import { maskedValueSchema, pii } from '../pii.js';
 
-/** Préfixe de description d'un champ PII. */
-export const PII_MARKER = '[PII]';
-
-/** Marque un schéma comme PII (description `[PII] …`). */
-export function pii<T extends z.ZodTypeAny>(schema: T, note?: string): T {
-  return schema.describe(note ? `${PII_MARKER} ${note}` : PII_MARKER);
-}
-
-/** Vrai si le schéma (ou l'une de ses enveloppes) est marqué PII. */
-export function isPiiSchema(schema: z.ZodTypeAny): boolean {
-  let s: z.ZodTypeAny | undefined = schema;
-  for (let i = 0; s && i < 10; i++) {
-    if (s.description?.startsWith(PII_MARKER)) return true;
-    if (s instanceof z.ZodOptional || s instanceof z.ZodNullable) s = s.unwrap() as z.ZodTypeAny;
-    else if (s instanceof z.ZodDefault) s = s._def.innerType as z.ZodTypeAny;
-    else if (s instanceof z.ZodEffects) s = s.innerType() as z.ZodTypeAny;
-    else s = undefined;
-  }
-  return false;
-}
-
-function unwrap(schema: z.ZodTypeAny): z.ZodTypeAny {
-  let s = schema;
-  for (;;) {
-    if (s instanceof z.ZodOptional || s instanceof z.ZodNullable) s = s.unwrap() as z.ZodTypeAny;
-    else if (s instanceof z.ZodDefault) s = s._def.innerType as z.ZodTypeAny;
-    else if (s instanceof z.ZodEffects) s = s.innerType() as z.ZodTypeAny;
-    else if (s instanceof z.ZodReadonly) s = s._def.innerType as z.ZodTypeAny;
-    else return s;
-  }
-}
-
-/** Chemins (`$.a.b[]`) des champs marqués PII dans un schéma. */
-export function collectPiiPaths(schema: z.ZodTypeAny, path = '$'): string[] {
-  if (isPiiSchema(schema)) return [path];
-  const s = unwrap(schema);
-  if (s instanceof z.ZodObject) {
-    return Object.entries(s.shape as Record<string, z.ZodTypeAny>).flatMap(([k, v]) =>
-      collectPiiPaths(v, `${path}.${k}`),
-    );
-  }
-  if (s instanceof z.ZodArray) return collectPiiPaths(s.element as z.ZodTypeAny, `${path}[]`);
-  if (s instanceof z.ZodUnion || s instanceof z.ZodDiscriminatedUnion) {
-    return (s.options as z.ZodTypeAny[]).flatMap((o) => collectPiiPaths(o, path));
-  }
-  if (s instanceof z.ZodRecord)
-    return collectPiiPaths(s._def.valueType as z.ZodTypeAny, `${path}{}`);
-  return [];
-}
-
-/** Valeur PII masquée renvoyée par défaut par l'API (démasquage motivé et audité). */
-export const maskedValueSchema = z
-  .object({ masked: z.literal(true), kind: z.enum(PII_MASK_KINDS).optional() })
-  .strict();
+export { PII_MARKER, collectPiiPaths, isPiiSchema, maskedValueSchema, pii } from '../pii.js';
 
 /** Texte PII en entrée (ex. nom du déclarant). */
 export const piiTextInput = (max = 500, note?: string) =>

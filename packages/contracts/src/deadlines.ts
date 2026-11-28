@@ -8,8 +8,10 @@
  *
  * Sémantique : le jour 0 est une date locale (America/Toronto) ; `calendar_days` = 23:59:59 HE
  * du jour `day0 + N` (le jour 0 ne compte pas) ; `hours` = `day0At + N h` ; `months` = même
- * quantième (dernier jour du mois s'il n'existe pas) ; aucun report de fin de semaine ou de jour
- * férié sans flag `deadlines.holiday_extension.<RULE_CODE>` approuvé.
+ * quantième (dernier jour du mois s'il n'existe pas) ; `anchor` = 23:59:59 HE du jour ancré, ou
+ * l'heure locale `atLocalTime` ; aucun report de fin de semaine ou de jour férié sans flag
+ * `deadlines.holiday_extension.<RULE_CODE>` approuvé. `ScheduleInput.notAfter` plafonne
+ * l'échéance (échéance d'origine).
  *
  * @packageDocumentation
  */
@@ -68,11 +70,31 @@ export type DeadlineComputation =
    * `day0 − N`. Si elle est déjà passée à la planification : `dueAt = maintenant` + escalade.
    */
   | { kind: 'offset_before'; amount: number; unit: 'calendar_days' | 'months' }
-  | { kind: 'anchor'; anchor: 'day_of_next_month' | 'fixed_annual'; day: number; month?: number }
+  /**
+   * Jour ancré : `day_of_next_month` (jour `day` du mois qui suit celui du jour 0) ou
+   * `fixed_annual` (première occurrence du `day`/`month` à compter du jour 0 inclus). Échéance à
+   * 23:59:59 HE, ou à l'heure locale `atLocalTime` (`HH:MM`, America/Toronto ; QO-86).
+   */
+  | {
+      kind: 'anchor';
+      anchor: 'day_of_next_month' | 'fixed_annual';
+      day: number;
+      month?: number;
+      atLocalTime?: LocalTime;
+    }
   /** Échéance fixée par l'autorité (`dueAt` fourni à la planification) : `fixedDueAt` de DC-M2-02. */
   | { kind: 'explicit' };
 
 const positiveInt = z.number().int().positive();
+
+/** Heure locale `HH:MM` (America/Toronto, 24 h ; format {@link LOCAL_TIME_PATTERN}). */
+export type LocalTime = string;
+
+/** Format d'une heure locale `HH:MM` (00:00 à 23:59). */
+export const LOCAL_TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+
+/** Schéma d'une {@link LocalTime}. */
+export const localTimeSchema = z.string().regex(LOCAL_TIME_PATTERN, 'heure locale HH:MM attendue');
 
 /** Schéma d'une {@link DeadlineComputation}. */
 export const deadlineComputationSchema = z.discriminatedUnion('kind', [
@@ -93,6 +115,7 @@ export const deadlineComputationSchema = z.discriminatedUnion('kind', [
       anchor: z.enum(['day_of_next_month', 'fixed_annual']),
       day: z.number().int().min(1).max(31),
       month: z.number().int().min(1).max(12).optional(),
+      atLocalTime: localTimeSchema.optional(),
     })
     .strict(),
   z.object({ kind: z.literal('explicit') }).strict(),
@@ -117,17 +140,31 @@ export const deadlineOffsetSchema = z
   .string()
   .regex(/^P(?:-?\d+D|T-?\d+[HM])$/, 'décalage ISO 8601 signé attendu (ex. P-5D, PT-4H, P0D)');
 
+/** Décalage strictement positif depuis le jour 0 : `P5D`, `PT4H`, `PT30M`. */
+export const day0OffsetSchema = z
+  .string()
+  .regex(/^P(?:[1-9]\d*D|T[1-9]\d*[HM])$/, 'décalage positif attendu (ex. P5D, PT4H)');
+
 /**
- * Rappel planifié : décalage relatif à l'échéance (`P-5D`, `PT-4H`, `P0D`) ou **fraction du
- * délai** écoulé (`atFraction: 0.5`, `0.75` ; M4-00 (b)).
+ * Rappel planifié :
+ * - `offset` : décalage relatif à l'échéance (`P-5D`, `PT-4H`, `P0D`) ;
+ * - `atFraction` : **fraction du délai** écoulé (`0.5`, `0.75` ; M4-00 (b)) ;
+ * - `afterDay0` : décalage depuis le jour 0 (`P5D` = jour 0 + 5 à 08:00 HE ; `PT4H` = `day0At`
+ *   + 4 h). Sert aux **rappels multiples** d'une même règle, ex. relances successives à J+5 et
+ *   J+10 d'une règle de 2 jours (M0-59b) ; un tel rappel peut suivre l'échéance.
  */
-export type DeadlineReminderDef = ({ offset: string } | { atFraction: number }) & {
+export type DeadlineReminderDef = (
+  | { offset: string }
+  | { atFraction: number }
+  | { afterDay0: string }
+) & {
   to: Recipient[];
 };
 
 /** Schéma d'un rappel. */
 export const deadlineReminderDefSchema = z.union([
   z.object({ offset: deadlineOffsetSchema, to: z.array(recipientSchema).min(1) }).strict(),
+  z.object({ afterDay0: day0OffsetSchema, to: z.array(recipientSchema).min(1) }).strict(),
   z
     .object({
       atFraction: z.number().gt(0).lt(1),
@@ -222,8 +259,16 @@ export interface ScheduleInput {
   entity: EntityRef;
   day0: IsoDate;
   day0At?: IsoInstant;
-  /** Forme `explicit`. */
+  /**
+   * Forme `explicit` : échéance fixée par l'autorité, ou délai propre à une entente (valeur
+   * justifiée dans `day0Evidence` et auditée à la planification ; décision M1-contrats §4).
+   */
   dueAt?: IsoInstant;
+  /**
+   * Plafond : l'échéance calculée ne dépasse jamais cet instant (ex. échéance réglementaire
+   * d'origine d'une resoumission ; décision M1-contrats §4).
+   */
+  notAfter?: IsoInstant;
   day0Evidence?: { documentId?: UUID; note?: string };
   owner?: { userId?: UUID; role?: string };
 }
@@ -236,6 +281,7 @@ export const scheduleInputSchema = z
     day0: isoDateSchema,
     day0At: isoInstantSchema.optional(),
     dueAt: isoInstantSchema.optional(),
+    notAfter: isoInstantSchema.optional(),
     day0Evidence: z
       .object({ documentId: uuidSchema.optional(), note: z.string().max(2000).optional() })
       .strict()
@@ -324,7 +370,7 @@ export interface DeadlineService {
   /** Fonction pure, sans effet de bord : utilisée aussi pour l'aperçu à l'écran. */
   compute(
     rule: DeadlineRuleDef,
-    input: Pick<ScheduleInput, 'day0' | 'day0At' | 'dueAt'>,
+    input: Pick<ScheduleInput, 'day0' | 'day0At' | 'dueAt' | 'notAfter'>,
     calendar?: HolidayProvider,
   ): DeadlineComputationResult;
   /** Idempotent sur (rule, entity, day0). */

@@ -4,9 +4,10 @@
  *
  * - Colonne 3 (déjà déclarés) : `core.deadline.escalated`, `core.deadline.reminder_sent`,
  *   `validation.connector.qualified` (M6 §8).
- * - Colonne 4 (annoncés par l'émetteur) : M6-02 ajoute les 4 abonnements utiles ci-dessous et
- *   demande le retrait des 10 autres (`docs/contract-requests/2026-11-28-m6-abonnements.md`) :
- *   une soumission naît de `POST /api/v1/m6/submissions` (INT-02), jamais d'un événement amont.
+ * - Colonne 4 (annoncés par l'émetteur) : M6-02 ajoute les 4 abonnements utiles ci-dessous ; les
+ *   10 autres sont retirés du registre (`docs/contract-requests/2026-11-28-m6-abonnements.md`,
+ *   M0-59b) : une soumission naît de `POST /api/v1/m6/submissions` (INT-02), jamais d'un
+ *   événement amont.
  *
  * @packageDocumentation
  */
@@ -72,10 +73,11 @@ export const M6_SUBSCRIPTIONS: readonly M6SubscriptionDef[] = [
 ];
 
 /**
- * Événements de la colonne 4 qui désignent M6 et dont M6-02 demande le retrait (aucun effet dans
- * M6 : les demandes de transmission arrivent par l'API, INT-02 ; le détail se lit par l'API).
+ * Événements de la colonne 4 dont M6 a été retiré (demande M6-02 acceptée, registre corrigé par
+ * M0-59b) : aucun effet dans M6, les demandes de transmission arrivent par l'API (INT-02) et le
+ * détail se lit par l'API.
  */
-export const M6_SUBSCRIPTIONS_REMOVAL_REQUESTED: readonly string[] = [
+export const M6_SUBSCRIPTIONS_REMOVED: readonly string[] = [
   'homologation.authorization.created',
   'homologation.authorization.issued',
   'homologation.authorization.updated',
@@ -87,3 +89,9 @@ export const M6_SUBSCRIPTIONS_REMOVAL_REQUESTED: readonly string[] = [
   'supply.recall.decided',
   'supply.rsd_monthly_report.submitted',
 ];
+
+/**
+ * Retraits encore demandés : aucun depuis `@biovigil/contracts` 0.2.0 (voir
+ * {@link M6_SUBSCRIPTIONS_REMOVED}).
+ */
+export const M6_SUBSCRIPTIONS_REMOVAL_REQUESTED: readonly string[] = [];

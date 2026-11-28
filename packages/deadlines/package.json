@@ -1,6 +1,6 @@
 {
   "name": "@biovigil/deadlines",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Moteur d'échéances réglementaires de BioVigil : calcul pur (compute) et horloges injectables (propriété de M0).",
   "private": true,
   "type": "module",

@@ -51,10 +51,10 @@ describe('manifeste M4', () => {
     });
   });
 
-  it('en-tête : module m4, contrats ^0.1.0, 40 événements, 41 règles', () => {
+  it('en-tête : module m4, contrats ^0.2.0, 40 événements, 42 règles', () => {
     expect(m4Manifest.module).toBe('m4');
-    expect(m4Manifest.contractsVersion).toBe('^0.1.0');
+    expect(m4Manifest.contractsVersion).toBe('^0.2.0');
     expect(m4Manifest.events).toHaveLength(40);
-    expect(m4Manifest.deadlineRules).toHaveLength(41);
+    expect(m4Manifest.deadlineRules).toHaveLength(42);
   });
 });

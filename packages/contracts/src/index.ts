@@ -22,6 +22,7 @@ export * from './referentials.js';
 export * from './settings.js';
 export * from './storage.js';
 export * from './security.js';
+export * from './pii.js';
 export * from './search-records.js';
 export * from './submissions.js';
 export * from './events/index.js';

@@ -1,5 +1,16 @@
 # Changelog — @biovigil/deadlines
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies [88c6768]
+- Updated dependencies
+- Updated dependencies [a46c421]
+- Updated dependencies [0e12002]
+- Updated dependencies [f44d2fb]
+  - @biovigil/contracts@0.2.0
+
 Versionnement sémantique ; propriété de M0.
 
 ## 0.1.0 — M0-06 Calcul pur des échéances (2026-11-28)
