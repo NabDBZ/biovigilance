@@ -15,6 +15,7 @@ import {
 } from '@asteasolutions/zod-to-openapi';
 import { z } from 'zod';
 import type { ApiRouteDef } from './api/route.js';
+import { M0_ROUTES } from './api/m0/routes.js';
 import { errorResponseSchema } from './errors.js';
 
 // Ajoute `.openapi()` au prototype de Zod (effet de bord limité à ce sous-chemin).
@@ -82,6 +83,16 @@ export function generateOpenApiDocument(
   for (const route of routes) registerRoute(registry, route);
   const generator = new OpenApiGeneratorV3(registry.definitions);
   return generator.generateDocument({ openapi: '3.0.3', info: { ...info } });
+}
+
+/** Génère le document OpenAPI de l'API REST de M0 (`/api/v1/m0`). */
+export function generateM0OpenApiDocument(version: string): OpenApiDocument {
+  return generateOpenApiDocument(M0_ROUTES, {
+    title: 'BioVigil — API M0 (socle)',
+    version,
+    description:
+      'Endpoints du socle (identité, audit, documents, signatures, échéances, tâches, recherche, référentiels). Aucune PII dans les erreurs.',
+  });
 }
 
 export { OpenAPIRegistry };

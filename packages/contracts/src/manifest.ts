@@ -7,6 +7,11 @@
 import { z } from 'zod';
 import { moduleCodeSchema, type ModuleCode, type UUID } from './common.js';
 import type { PermissionDef, PolicyDef } from './authz.js';
+import type { DeadlineRuleDef } from './deadlines.js';
+import type { MergeFieldProvider } from './documents.js';
+import type { EventDef } from './events/index.js';
+import type { NotificationTemplateDef } from './notifications.js';
+import type { TaskTypeDef } from './tasks.js';
 
 /** Déclaration d'un type d'entité d'un module (registre `EntityTypeRegistry`). */
 export interface EntityTypeDef {
@@ -112,19 +117,21 @@ export interface NavEntryDef {
   order?: number;
 }
 
-/**
- * Manifeste d'un module BioVigil.
- *
- * Les champs des services (règles d'échéance, événements, gabarits…) sont ajoutés par le lot
- * M0-03.
- */
+/** Manifeste d'un module BioVigil. */
 export interface BiovigilModuleManifest {
   module: ModuleCode;
   /** Plage semver de `@biovigil/contracts` attendue (ex. `^0.1.0`). */
   contractsVersion: string;
   permissions: PermissionDef[];
   entityTypes: EntityTypeDef[];
+  /** Règles d'échéance déclarées (registre 04 §2). */
+  deadlineRules: DeadlineRuleDef[];
+  /** Schémas Zod des événements publiés (registre 04 §3). */
+  events: EventDef[];
+  mergeFieldProviders?: MergeFieldProvider[];
   retentionClasses?: RetentionClassDef[];
+  notificationTemplates?: NotificationTemplateDef[];
+  taskTypes?: TaskTypeDef[];
   /** Composants dans `apps/web` (clé de composant). */
   dashboardWidgets?: DashboardWidgetDef[];
   navigation?: NavEntryDef[];
