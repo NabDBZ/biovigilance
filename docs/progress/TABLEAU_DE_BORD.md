@@ -13,7 +13,7 @@
 ## Jalons
 | Jalon | Lots | État | Date visée |
 |---|---|---|---|
-| C0 | M0-01 → M0-04, M0-59 | à faire | — |
+| C0 | M0-01 → M0-04, M0-59 | ✅ atteint le 2026-11-28 | — |
 | C1 | M0-05 → M0-08 | à faire | — |
 | D1 | M0-23 → M0-27, M0-35 | à faire | — |
 | D2 | INT-02 (premier cas grave E2B en bac à sable) | à faire | — |
@@ -27,11 +27,15 @@
 | Lot | Agent | Branche | État | Bloqué par |
 |---|---|---|---|---|
 | M0-01 Monodépôt et CI | orchestrateur | `feat/m0-01-monodepot` | ✅ fusionné | — |
-| M0-02, 03, 59, 05 Contrats (C0) | agent M0-contrats | `feat/m0-02-contrats` | 🔄 en cours | — |
-| M0-04 `core.prisma` (C0) | agent M0-db | `feat/m0-04-core-prisma` | 🔄 en cours | — |
-| M0-10 Coquille web, i18n, UI | agent M0-web | `feat/m0-10-coquille-web` | 🔄 en cours | — |
+| M0-02, 03, 59, 05 Contrats (C0) | agent M0-contrats | `feat/m0-02-contrats` | ✅ fusionné — `@biovigil/contracts@0.1.0` | — |
+| M0-04 `core.prisma` (C0) | agent M0-db | `feat/m0-04-core-prisma` | ✅ fusionné — 54 tables, 42 énumérations, 52 tests | — |
+| M0-10 Coquille web, i18n, UI | agent M0-web | `feat/m0-10-coquille-web` | ✅ fusionné — FR/EN, axe-core sans violation | — |
 | M1-05 à 12 `packages/e2b` | agent M1-e2b | `feat/m1-05-e2b` | 🔄 en cours | XSD ICH à obtenir |
-| M0-06, 07, 08, 09 (C1) | — | — | ⏳ prêt après M0-03 | M0-03 |
+| M0-06 → M0-08 Échéances, simulacres métier (C1) | agent M0-échéances | `feat/m0-06-echeances` | 🔄 en cours | — |
+| M0-07 → M0-09 Simulacres plateforme, coquille API (C1) | agent M0-plateforme | `feat/m0-07-simulacres-plateforme` | 🔄 en cours | — |
+| M1-01 Contrats M1 | agent M1-contrats | `feat/m1-01-contrats` | 🔄 en cours | — |
+| M4-00 Contrats M4 | agent M4-contrats | `feat/m4-00-contrats` | 🔄 en cours | — |
+| M6-02 Contrats M6 | agent M6-contrats | `feat/m6-02-contrats` | 🔄 en cours | — |
 | Spec M8 | orchestrateur | `docs/m8-spec` | ✅ fusionné (spec proposée) | approbation Biomed |
 
 ## Demandes de contrat ouvertes
