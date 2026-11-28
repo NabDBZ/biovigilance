@@ -2,6 +2,15 @@
 
 Versionnement sémantique ; voir `.changeset/README.md`. Les changements non publiés sont dans `.changeset/*.md`.
 
+## Non publié — M4-00 Contrats de M4 (changeset `m4-00-contrats`, mineure)
+
+- `m4/` (sous-chemin proposé `@biovigil/contracts/m4`) : énumérations du modèle M4 §5, 44 permissions `m4.*` (matrice §4), codes d'erreur métier (§7).
+- `m4/import/` : contrat d'import §11.3 — manifeste `m4-import/1.0`, nom de fichier, codes d'erreur `E_*`/`W_*`, schémas de ligne des 7 fichiers (CSV ou JSON Lines), en-têtes et colonnes PII.
+- `m4/api/` : schémas des corps et vues, catalogue `M4_ROUTES` (63 endpoints du §7).
+- `events/m4/` : les 40 événements `supply.*` du registre 04 §3.3 (`SUPPLY_EVENTS`, `schemaVersion` 1, sans PII).
+- `deadlines/m4.ts` : 41 règles `M4_*` construites depuis le registre généré (`m4Rule`) ; `M4_RSD_MONTH_END_COUNT` en attente (QO-86, `M4_PENDING_RULES`).
+- `m4/manifest.ts` : `m4Manifest` (permissions, règles, événements, 26 abonnements dont les 14 de la colonne 4 et `icsr.case.special_situation_flagged` pour INT-05).
+
 ## Non publié — M0-05 Catalogue d'événements (changeset `m0-05-catalogue-evenements`, mineure)
 
 - `events/index.ts` : enveloppe (`EventEnvelope`, `eventEnvelopeSchema`, `parseEventEnvelope`), `EventDef`, `EventBus`, `defineEvent` (préfixe du module émetteur selon 04 §3.1, `schemaVersion` ≥ 1, charge utile objet strict).
