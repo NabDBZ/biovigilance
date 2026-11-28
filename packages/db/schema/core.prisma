@@ -1,0 +1,1411 @@
+// packages/db/schema/core.prisma — propriété exclusive de M0. Toute modification passe par une demande de contrat.
+// Version 0 (lot M0-04, jalon C0) : transcription de M0 §5.2 (fait foi), avec les décisions de 04 §1.
+// Écarts de transcription (voir packages/db/CHANGELOG.md) :
+//   - énumérations écrites une valeur par ligne (syntaxe Prisma) ;
+//   - ajout du modèle NumberSequence (compteurs de la numérotation lisible, fonction SQL biovigil_number) ;
+//   - index GIN de SearchEntry déclarés ici pour que `prisma migrate diff` ne les supprime pas.
+// Les modules ajoutent `m<n>*.prisma` dans ce dossier, SANS relation Prisma vers ce fichier :
+// colonne `…_id` + clé étrangère SQL dans leur propre migration (décision M4-00).
+// Identifiants : `@default(uuid(7))` est généré par le client Prisma (côté application, QO-69) ;
+// aucune valeur par défaut n'existe en base pour `id` : un INSERT SQL brut doit fournir son UUID v7.
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"] // encore en préversion dans Prisma 6.19 (vérifié par prisma validate)
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pgcrypto, pg_trgm, unaccent, citext]
+}
+
+// ───────────────────────────── Énumérations ─────────────────────────────
+enum ModuleCode {
+  m0
+  m1
+  m2
+  m3
+  m4
+  m5
+  m6
+  m7
+}
+
+enum Locale {
+  fr
+  en
+}
+
+enum DocLanguage {
+  fr
+  en
+  bilingual
+  other
+}
+
+enum Confidentiality {
+  internal
+  confidential
+  restricted_pii
+}
+
+enum OrganizationRole {
+  biomed
+  licensor
+  cmo
+  three_pl         @map("3pl")
+  cro
+  distributor
+  pv_vendor
+  hosting_provider
+  authority
+  other
+}
+
+// it_vendor : DC-M7-04 (04 §1)
+enum PartnerType {
+  licensor
+  cmo
+  three_pl         @map("3pl")
+  cro
+  distributor
+  pv_vendor
+  hosting_provider
+  it_vendor
+}
+
+enum AgreementKind {
+  quality_agreement
+  sdea
+  licence
+  supply
+  service
+  data_processing
+  hosting
+}
+
+enum RsdSchedule {
+  annex1_narcotic
+  annex2_part1_controlled
+  annex2_part3_anabolic
+  targeted
+  restricted
+  none
+}
+
+enum RsdSymbol {
+  N
+  C
+  T
+  none
+}
+
+enum ProductStatus {
+  development
+  submitted
+  authorized
+  marketed
+  dormant
+  discontinued
+}
+
+enum DinStatus {
+  pending
+  assigned
+  marketed
+  dormant
+  cancelled
+}
+
+// CR-M5-01 (04 §1) ; le détail reste dans M5AuthorizationDetail.subtype
+enum AuthorizationType {
+  din
+  noc
+  admin_submission
+  rsd_dealer_licence
+  del
+  import_permit
+  export_permit
+  ramq_listing
+  ramq_manufacturer_recognition
+  del_amendment
+  pcpa_tpf
+  inesss_evaluation
+  market_notification
+  right_to_sell
+  small_business_status
+}
+
+enum AuthorizationStatus {
+  draft
+  pending
+  active
+  suspended
+  expired
+  cancelled
+}
+
+// qhp = PSQ (professionnel de la santé qualifié) : DC-M2-04
+enum RegulatoryRole {
+  rp
+  qp
+  aqp
+  pv_head
+  pv_head_alternate
+  qa_head
+  privacy_officer
+  qhp
+}
+
+enum UserStatus {
+  pending_activation
+  active
+  suspended
+  deactivated
+}
+
+enum AuthEventType {
+  login_success
+  login_failure
+  logout
+  session_timeout
+  reauth_success
+  reauth_failure
+  mfa_missing
+  token_refresh_failure
+}
+
+enum ActorType {
+  user
+  service
+  system
+}
+
+enum DocumentType {
+  template
+  sop
+  policy
+  form
+  report
+  correspondence
+  evidence
+  publication
+  agreement
+  submission_package
+  validation_record
+  certificate
+  legacy
+  other
+}
+
+enum DocumentOrigin {
+  native
+  imported
+  generated
+}
+
+enum DocumentLifecycle {
+  active
+  pending_disposal
+  disposed
+}
+
+enum DocumentVersionStatus {
+  draft
+  in_review
+  approved
+  signed
+  submitted
+  superseded
+  obsolete
+}
+
+enum ContentFormat {
+  tiptap_json
+  binary
+}
+
+enum RenditionFormat {
+  docx
+  pdfa
+  pdf
+  xml
+  zip
+  text_extract
+  ocr_pdf
+  original
+}
+
+// acknowledged : DC-M7-02 (attestation de formation) ; witnessed : témoin RSD (INT-07)
+enum SignatureMeaning {
+  authored
+  reviewed
+  approved
+  submitted
+  acknowledged
+  witnessed
+}
+
+enum SignatureTargetKind {
+  document_version
+  entity_snapshot
+}
+
+enum SignatureStepStatus {
+  pending
+  signed
+  declined
+  cancelled
+}
+
+enum RetentionTrigger {
+  created
+  closed
+  superseded
+  product_discontinued
+  authorization_expired
+  custom
+}
+
+enum RetentionEndAction {
+  review
+  destroy
+  anonymize
+  keep_permanent
+}
+
+enum DisposalStatus {
+  proposed
+  under_review
+  approved
+  executed
+  rejected
+}
+
+enum DeadlineStatus {
+  open
+  met
+  missed
+  waived
+  superseded
+}
+
+enum TaskStatus {
+  open
+  in_progress
+  blocked
+  done
+  cancelled
+}
+
+enum TaskPriority {
+  low
+  normal
+  high
+  critical
+}
+
+enum NotificationChannel {
+  in_app
+  email
+}
+
+enum NotificationStatus {
+  queued
+  sent
+  failed
+  read
+}
+
+enum ImportBatchStatus {
+  draft
+  ingesting
+  review
+  completed
+  cancelled
+}
+
+enum ImportItemStatus {
+  received
+  extracted
+  needs_review
+  confirmed
+  excluded
+  failed
+  duplicate
+}
+
+// DC-M2-01, DC-M6-01, M4-00, DC-M7-05 (04 §1)
+enum SubmissionAuthority {
+  HC_CV
+  HC_MHPD
+  HC_PDD
+  HC_OCS
+  HC_ROEB
+  HC_SHORTAGES
+  RAMQ
+  INESSS
+  pCPA
+  CAI
+}
+
+// DC-M6-01 : CESG_WEBTRADER remplacé par CESG_USP
+enum SubmissionChannel {
+  CESG_AS2
+  CESG_USP
+  CESG_API
+  CVP_AS2
+  email
+  portal
+  fax
+  mail
+  physical_media
+}
+
+// DC-M6-01 (correspondance avec M6Transmission : M6 §3.3)
+enum SubmissionStatus {
+  draft
+  packaging
+  ready
+  queued
+  sent
+  acknowledged
+  rejected
+  cancelled
+}
+
+enum SearchRecordSource {
+  literature
+  bdpp
+  recalls
+  cv_database
+  web
+  foreign_authority
+  noc
+  gsur
+  patent_register
+  data_protection
+  shortages
+  gazette
+  regulatory_web
+  ramq
+  inesss
+  pcpa
+  internal_document
+}
+
+enum ConfigChangeStatus {
+  proposed
+  approved
+  applied
+  rejected
+}
+
+enum ContractRequestStatus {
+  proposed
+  accepted
+  rejected
+  released
+}
+
+// ───────────────────────────── Référentiels ─────────────────────────────
+model Organization {
+  id                       String                      @id @default(uuid(7)) @db.Uuid
+  legalName                String                      @map("legal_name")
+  nameOnRsdLicence         String?                     @map("name_on_rsd_licence")
+  neq                      String?                     @unique @db.Char(10) // Numéro d'entreprise du Québec
+  delNumber                String?                     @map("del_number") // ex. 101061-B
+  address                  Json // {line1, city, province, postalCode, country}
+  countryCode              String                      @map("country_code") @db.Char(2)
+  provinceCode             String?                     @map("province_code") @db.VarChar(3) // QC, ON…
+  roles                    OrganizationRole[]
+  smallBusinessStatusUntil DateTime?                   @map("small_business_status_until") @db.Date
+  createdAt                DateTime                    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime                    @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt                DateTime?                   @map("deleted_at") @db.Timestamptz(6)
+  deleteReason             String?                     @map("delete_reason")
+  partners                 Partner[]
+  persons                  Person[]
+  authorizationsHeld       RegulatoryAuthorization[]
+  transferAuthorizations   DataTransferAuthorization[]
+
+  @@map("organizations")
+}
+
+model Partner {
+  id               String             @id @default(uuid(7)) @db.Uuid
+  organizationId   String             @map("organization_id") @db.Uuid
+  organization     Organization       @relation(fields: [organizationId], references: [id])
+  partnerType      PartnerType        @map("partner_type")
+  active           Boolean            @default(true)
+  agreements       PartnerAgreement[]
+  licensedProducts Product[]          @relation("ProductLicensor")
+  createdAt        DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime?          @map("deleted_at") @db.Timestamptz(6)
+
+  @@unique([organizationId, partnerType])
+  @@map("partners")
+}
+
+// AJOUT (02 : « agreements[] »)
+model PartnerAgreement {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  partnerId     String        @map("partner_id") @db.Uuid
+  partner       Partner       @relation(fields: [partnerId], references: [id])
+  kind          AgreementKind
+  documentId    String        @map("document_id") @db.Uuid
+  document      Document      @relation(fields: [documentId], references: [id])
+  effectiveFrom DateTime      @map("effective_from") @db.Date
+  effectiveTo   DateTime?     @map("effective_to") @db.Date
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("partner_agreements")
+}
+
+model Substance {
+  id          String             @id @default(uuid(7)) @db.Uuid
+  innFr       String             @map("inn_fr")
+  innEn       String             @map("inn_en")
+  rsdSchedule RsdSchedule        @map("rsd_schedule")
+  symbol      RsdSymbol
+  atcCode     String?            @map("atc_code") @db.VarChar(7)
+  products    ProductSubstance[]
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime?          @map("deleted_at") @db.Timestamptz(6)
+
+  @@unique([innFr])
+  @@map("substances")
+}
+
+model Product {
+  id                String                @id @default(uuid(7)) @db.Uuid
+  brandName         String                @map("brand_name") // ex. Bio-Méthylphénidate ER
+  dosageForm        String                @map("dosage_form") // code de forme (liste contrôlée, à confirmer avec M5 : codes BDPP)
+  route             String
+  sterile           Boolean               @default(false)
+  storageCondition  String?               @map("storage_condition") // AJOUT ex. « 2-8 °C »
+  licensorPartnerId String?               @map("licensor_partner_id") @db.Uuid
+  licensor          Partner?              @relation("ProductLicensor", fields: [licensorPartnerId], references: [id])
+  status            ProductStatus
+  substances        ProductSubstance[]
+  presentations     ProductPresentation[]
+  createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?             @map("deleted_at") @db.Timestamptz(6)
+
+  @@unique([brandName])
+  @@map("products")
+}
+
+// AJOUT : remplace « substance_ids[] » (intégrité référentielle)
+model ProductSubstance {
+  productId   String    @map("product_id") @db.Uuid
+  substanceId String    @map("substance_id") @db.Uuid
+  product     Product   @relation(fields: [productId], references: [id])
+  substance   Substance @relation(fields: [substanceId], references: [id])
+
+  @@id([productId, substanceId])
+  @@map("product_substances")
+}
+
+model ProductPresentation {
+  id                       String                    @id @default(uuid(7)) @db.Uuid
+  productId                String                    @map("product_id") @db.Uuid
+  product                  Product                   @relation(fields: [productId], references: [id])
+  strength                 String // ex. « 36 mg »
+  din                      String?                   @unique @db.Char(8) // un DIN par teneur ; contrôle : ^[0-9]{8}$
+  dinStatus                DinStatus                 @map("din_status")
+  marketDate               DateTime?                 @map("market_date") @db.Date
+  upcGtin                  String?                   @map("upc_gtin") @db.VarChar(14)
+  unitsPerPack             Int?                      @map("units_per_pack") // M4-00 : format de l'emballage
+  substanceAmountPerUnitMg Decimal?                  @map("substance_amount_per_unit_mg") @db.Decimal(18, 6) // M4-00 : conversion en mg (rapport mensuel RSD)
+  baseUnit                 String?                   @map("base_unit") // M4-00 : « mg » par défaut
+  authorizations           RegulatoryAuthorization[]
+  createdAt                DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime                  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt                DateTime?                 @map("deleted_at") @db.Timestamptz(6)
+
+  @@unique([productId, strength])
+  @@map("product_presentations")
+}
+
+model RegulatoryAuthorization {
+  id                    String               @id @default(uuid(7)) @db.Uuid
+  type                  AuthorizationType
+  number                String?
+  status                AuthorizationStatus
+  holderOrganizationId  String               @map("holder_organization_id") @db.Uuid
+  holder                Organization         @relation(fields: [holderOrganizationId], references: [id])
+  productPresentationId String?              @map("product_presentation_id") @db.Uuid
+  presentation          ProductPresentation? @relation(fields: [productPresentationId], references: [id])
+  issuedAt              DateTime?            @map("issued_at") @db.Date
+  expiresAt             DateTime?            @map("expires_at") @db.Date
+  conditions            String? // texte des conditions (FR/EN selon l'acte)
+  createdAt             DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt             DateTime?            @map("deleted_at") @db.Timestamptz(6)
+
+  @@index([type, status])
+  @@index([expiresAt])
+  @@map("regulatory_authorizations")
+}
+
+// RP, RQ, RQS au sens du RSD ; responsables PV/AQ ; responsable Loi 25
+model Person {
+  id             String                 @id @default(uuid(7)) @db.Uuid
+  userId         String?                @unique @map("user_id") @db.Uuid
+  user           User?                  @relation(fields: [userId], references: [id])
+  organizationId String                 @map("organization_id") @db.Uuid
+  organization   Organization           @relation(fields: [organizationId], references: [id])
+  fullName       String                 @map("full_name") // renseignement personnel d'employé : exclu des journaux
+  title          String?
+  workEmail      String?                @map("work_email") @db.Citext
+  roleTenures    PersonRegulatoryRole[]
+  createdAt      DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?              @map("deleted_at") @db.Timestamptz(6)
+
+  @@map("persons")
+}
+
+// AJOUT : remplace « roles_regulatory[] » (historique des désignations)
+model PersonRegulatoryRole {
+  id                    String         @id @default(uuid(7)) @db.Uuid
+  personId              String         @map("person_id") @db.Uuid
+  person                Person         @relation(fields: [personId], references: [id])
+  role                  RegulatoryRole
+  siteRef               String?        @map("site_ref") // installation RSD (référence M4/M5)
+  validFrom             DateTime       @map("valid_from") @db.Date
+  validTo               DateTime?      @map("valid_to") @db.Date
+  designationDocumentId String?        @map("designation_document_id") @db.Uuid
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([role, validTo])
+  @@map("person_regulatory_roles")
+}
+
+// ───────────────────────────── Identité et accès ─────────────────────────────
+model User {
+  id                         String               @id @default(uuid(7)) @db.Uuid
+  oidcIssuer                 String               @map("oidc_issuer")
+  oidcSubject                String               @map("oidc_subject") // claim `oid` Entra ID (stable), à confirmer vs `sub`
+  email                      String               @db.Citext
+  displayName                String               @map("display_name")
+  locale                     Locale               @default(fr)
+  status                     UserStatus           @default(pending_activation)
+  isServiceAccount           Boolean              @default(false) @map("is_service_account")
+  accessExpiresAt            DateTime?            @map("access_expires_at") @db.Timestamptz(6) // obligatoire pour read_only_auditor
+  esignDeclarationVersion    String?              @map("esign_declaration_version")
+  esignDeclarationAcceptedAt DateTime?            @map("esign_declaration_accepted_at") @db.Timestamptz(6)
+  lastLoginAt                DateTime?            @map("last_login_at") @db.Timestamptz(6)
+  person                     Person?
+  roleAssignments            UserRoleAssignment[] @relation("Assignee")
+  createdAt                  DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deactivatedAt              DateTime?            @map("deactivated_at") @db.Timestamptz(6)
+
+  @@unique([oidcIssuer, oidcSubject])
+  @@unique([email])
+  @@map("users")
+}
+
+// AJOUT : rôles en table (02 : « roles[] » sur User)
+model Role {
+  code        String               @id // admin_system, pv_head, …
+  labelKey    String               @map("label_key") // clé i18n
+  privileged  Boolean              @default(false) // exige une 2e approbation
+  permissions String[] // codes déclarés dans contracts/authz
+  assignments UserRoleAssignment[]
+
+  @@map("roles")
+}
+
+// AJOUT
+model UserRoleAssignment {
+  id                         String      @id @default(uuid(7)) @db.Uuid
+  userId                     String      @map("user_id") @db.Uuid
+  user                       User        @relation("Assignee", fields: [userId], references: [id])
+  roleCode                   String      @map("role_code")
+  role                       Role        @relation(fields: [roleCode], references: [code])
+  scopeModule                ModuleCode? @map("scope_module")
+  scopeProductId             String?     @map("scope_product_id") @db.Uuid
+  validFrom                  DateTime    @default(now()) @map("valid_from") @db.Timestamptz(6)
+  validTo                    DateTime?   @map("valid_to") @db.Timestamptz(6)
+  requestedBy                String      @map("requested_by") @db.Uuid
+  approvedBy                 String?     @map("approved_by") @db.Uuid
+  trainingEvidenceDocumentId String?     @map("training_evidence_document_id") @db.Uuid
+  revokedAt                  DateTime?   @map("revoked_at") @db.Timestamptz(6)
+  revokedBy                  String?     @map("revoked_by") @db.Uuid
+  revokeReason               String?     @map("revoke_reason")
+  createdAt                  DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId, revokedAt])
+  @@map("user_role_assignments")
+}
+
+// AJOUT — journal des connexions (ajout seulement)
+model AuthEvent {
+  id                 BigInt        @id @default(autoincrement())
+  at                 DateTime      @default(now()) @db.Timestamptz(6)
+  type               AuthEventType
+  userId             String?       @map("user_id") @db.Uuid
+  subjectHash        String?       @map("subject_hash") // HMAC du login tenté si utilisateur inconnu
+  sessionId          String?       @map("session_id")
+  ipAddress          String?       @map("ip_address") @db.Inet
+  userAgent          String?       @map("user_agent")
+  sessionDurationSec Int?          @map("session_duration_sec")
+  detail             Json? // sans PII
+
+  @@index([userId, at])
+  @@map("auth_events")
+}
+
+// AJOUT — espace inspecteur
+model InspectionSession {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  authority        String // ex. « Santé Canada — Inspection BPV »
+  inspectorUserIds String[]  @map("inspector_user_ids") @db.Uuid
+  openedBy         String    @map("opened_by") @db.Uuid
+  startsAt         DateTime  @map("starts_at") @db.Timestamptz(6)
+  endsAt           DateTime  @map("ends_at") @db.Timestamptz(6)
+  itemsProvided    Json      @default("[]") @map("items_provided") // [{documentVersionId|exportId, at, by}]
+  closedAt         DateTime? @map("closed_at") @db.Timestamptz(6)
+
+  @@map("inspection_sessions")
+}
+
+// ───────────────────────────── Fichiers et chiffrement ─────────────────────────────
+// AJOUT — référence unique vers le stockage objet
+model FileObject {
+  id              String              @id @default(uuid(7)) @db.Uuid
+  bucket          String
+  objectKey       String              @map("object_key")
+  objectVersionId String?             @map("object_version_id")
+  sizeBytes       BigInt              @map("size_bytes")
+  mime            String
+  sha256          String              @db.Char(64)
+  wormRetainUntil DateTime?           @map("worm_retain_until") @db.Timestamptz(6)
+  encryptionKeyId String?             @map("encryption_key_id") @db.Uuid
+  uploadedBy      String              @map("uploaded_by") @db.Uuid
+  createdAt       DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  purgedAt        DateTime?           @map("purged_at") @db.Timestamptz(6) // destruction contrôlée
+  attachments     Attachment[]
+  renditions      DocumentRendition[]
+
+  @@unique([bucket, objectKey, objectVersionId])
+  @@index([sha256])
+  @@map("file_objects")
+}
+
+// AJOUT — clé de données par enregistrement (effacement cryptographique)
+model EncryptionKey {
+  id                    String     @id @default(uuid(7)) @db.Uuid
+  scopeModule           ModuleCode @map("scope_module")
+  scopeType             String     @map("scope_type")
+  scopeId               String     @map("scope_id") @db.Uuid
+  wrappedKey            Bytes      @map("wrapped_key") // enveloppée par la KEK du coffre de clés (Canada)
+  kekId                 String     @map("kek_id")
+  createdAt             DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  destroyedAt           DateTime?  @map("destroyed_at") @db.Timestamptz(6)
+  destroyedByDisposalId String?    @map("destroyed_by_disposal_id") @db.Uuid
+
+  @@unique([scopeModule, scopeType, scopeId])
+  @@map("encryption_keys")
+}
+
+model Attachment {
+  id           String     @id @default(uuid(7)) @db.Uuid
+  ownerModule  ModuleCode @map("owner_module")
+  ownerType    String     @map("owner_type")
+  ownerId      String     @map("owner_id") @db.Uuid
+  fileId       String     @map("file_id") @db.Uuid
+  file         FileObject @relation(fields: [fileId], references: [id])
+  mime         String
+  hash         String     @db.Char(64)
+  piiFlag      Boolean    @default(false) @map("pii_flag")
+  createdBy    String     @map("created_by") @db.Uuid
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt    DateTime?  @map("deleted_at") @db.Timestamptz(6)
+  deleteReason String?    @map("delete_reason")
+
+  @@index([ownerModule, ownerType, ownerId])
+  @@map("attachments")
+}
+
+// ───────────────────────────── Documents ─────────────────────────────
+// AJOUT — plan de classement
+model ClassificationNode {
+  id                     String               @id @default(uuid(7)) @db.Uuid
+  code                   String               @unique // ex. « PV-03-02 »
+  parentId               String?              @map("parent_id") @db.Uuid
+  parent                 ClassificationNode?  @relation("Tree", fields: [parentId], references: [id])
+  children               ClassificationNode[] @relation("Tree")
+  titleFr                String               @map("title_fr")
+  titleEn                String               @map("title_en")
+  defaultRetentionClass  String               @map("default_retention_class")
+  defaultConfidentiality Confidentiality      @map("default_confidentiality")
+  active                 Boolean              @default(true)
+  documents              Document[]
+
+  @@map("classification_nodes")
+}
+
+// AJOUT — règles de conservation versionnées
+model RetentionClass {
+  code          String             @id // PV_RECORDS_25Y, RSD_RECORDS, PRIVACY_INCIDENT_REGISTER, DEFAULT_UNCLASSIFIED…
+  version       Int
+  titleFr       String             @map("title_fr")
+  titleEn       String             @map("title_en")
+  legalBasis    String             @map("legal_basis") // ex. « RAD C.01.020(2) »
+  trigger       RetentionTrigger
+  durationYears Int?               @map("duration_years") // null = permanent
+  endAction     RetentionEndAction @map("end_action")
+  approvedBy    String?            @map("approved_by") @db.Uuid
+  approvedAt    DateTime?          @map("approved_at") @db.Timestamptz(6)
+
+  @@map("retention_classes")
+}
+
+model Document {
+  id                   String             @id @default(uuid(7)) @db.Uuid
+  number               String             @unique // BIO-DOC-2026-000123 ; SOP : BIO-SOP-PV-001
+  type                 DocumentType
+  title                String
+  module               ModuleCode
+  language             DocLanguage
+  confidentiality      Confidentiality
+  origin               DocumentOrigin     @default(native)
+  classificationNodeId String             @map("classification_node_id") @db.Uuid
+  classificationNode   ClassificationNode @relation(fields: [classificationNodeId], references: [id])
+  retentionClassCode   String             @map("retention_class_code")
+  retentionStartsAt    DateTime?          @map("retention_starts_at") @db.Timestamptz(6)
+  retentionUntil       DateTime?          @map("retention_until") @db.Timestamptz(6) // null = indéterminé (jamais détruit)
+  legalHold            Boolean            @default(false) @map("legal_hold")
+  lifecycle            DocumentLifecycle  @default(active)
+  ownerUserId          String             @map("owner_user_id") @db.Uuid
+  templateDocumentId   String?            @map("template_document_id") @db.Uuid
+  currentVersionId     String?            @unique @map("current_version_id") @db.Uuid // dernière version
+  effectiveVersionId   String?            @unique @map("effective_version_id") @db.Uuid // dernière version signée en vigueur
+  versions             DocumentVersion[]
+  links                DocumentLink[]
+  agreements           PartnerAgreement[]
+  createdBy            String             @map("created_by") @db.Uuid
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt            DateTime?          @map("deleted_at") @db.Timestamptz(6)
+  deleteReason         String?            @map("delete_reason")
+
+  @@index([module, type])
+  @@index([retentionUntil, legalHold, lifecycle])
+  @@map("documents")
+}
+
+// AJOUT — remplace « entity_ref » (plusieurs liens)
+model DocumentLink {
+  documentId   String     @map("document_id") @db.Uuid
+  document     Document   @relation(fields: [documentId], references: [id])
+  entityModule ModuleCode @map("entity_module")
+  entityType   String     @map("entity_type")
+  entityId     String     @map("entity_id") @db.Uuid
+  linkRole     String     @default("subject") @map("link_role") // subject, evidence, reference
+  createdBy    String     @map("created_by") @db.Uuid
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([documentId, entityModule, entityType, entityId, linkRole])
+  @@index([entityModule, entityType, entityId])
+  @@map("document_links")
+}
+
+model DocumentVersion {
+  id             String                @id @default(uuid(7)) @db.Uuid
+  documentId     String                @map("document_id") @db.Uuid
+  document       Document              @relation(fields: [documentId], references: [id])
+  version        String // « 1.0 », « 1.1 », « 2.0 »
+  major          Int
+  minor          Int
+  status         DocumentVersionStatus @default(draft)
+  contentFormat  ContentFormat         @map("content_format")
+  contentRef     Json?                 @map("content_ref") // TipTap JSON (brouillon)
+  frozenContent  Json?                 @map("frozen_content") // TipTap JSON figé à in_review
+  mergeSnapshot  Json?                 @map("merge_snapshot") // {key: {value, sourceRef, resolvedAt}}
+  yjsState       Bytes?                @map("yjs_state") // état collaboratif (brouillon)
+  revision       Int                   @default(0) // concurrence optimiste
+  sourceFileId   String?               @map("source_file_id") @db.Uuid // binaire importé/déposé
+  hashSha256     String?               @map("hash_sha256") @db.Char(64) // hachage canonique (JCS) du contenu figé + métadonnées
+  changeReason   String?               @map("change_reason")
+  changeSummary  String?               @map("change_summary")
+  effectiveAt    DateTime?             @map("effective_at") @db.Timestamptz(6) // AJOUT : date d'entrée en vigueur (SOP)
+  lockedAt       DateTime?             @map("locked_at") @db.Timestamptz(6)
+  supersededById String?               @map("superseded_by_id") @db.Uuid
+  renditions     DocumentRendition[]
+  signatures     Signature[]
+  signatureSteps SignatureStep[]
+  comments       DocumentComment[]
+  createdBy      String                @map("created_by") @db.Uuid
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([documentId, major, minor])
+  @@index([status])
+  @@map("document_versions")
+}
+
+// AJOUT — remplace « rendered_files[] »
+model DocumentRendition {
+  id                    String          @id @default(uuid(7)) @db.Uuid
+  documentVersionId     String          @map("document_version_id") @db.Uuid
+  documentVersion       DocumentVersion @relation(fields: [documentVersionId], references: [id])
+  format                RenditionFormat
+  language              DocLanguage
+  fileId                String          @map("file_id") @db.Uuid
+  file                  FileObject      @relation(fields: [fileId], references: [id])
+  conformance           String? // « PDF/A-2b » (profil à confirmer)
+  conformanceReport     Json?           @map("conformance_report")
+  includesSignaturePage Boolean         @default(false) @map("includes_signature_page")
+  generatorVersion      String          @map("generator_version") // inventaire (REQ-M0-003)
+  createdAt             DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([documentVersionId, format])
+  @@map("document_renditions")
+}
+
+// AJOUT — commentaires ancrés (fils)
+model DocumentComment {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  documentVersionId String          @map("document_version_id") @db.Uuid
+  documentVersion   DocumentVersion @relation(fields: [documentVersionId], references: [id])
+  threadId          String          @map("thread_id") @db.Uuid
+  anchorId          String?         @map("anchor_id") // id de la marque TipTap
+  authorId          String          @map("author_id") @db.Uuid
+  body              String // aucune PII patient (avertissement à l'écran)
+  resolvedAt        DateTime?       @map("resolved_at") @db.Timestamptz(6)
+  resolvedBy        String?         @map("resolved_by") @db.Uuid
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt         DateTime?       @map("deleted_at") @db.Timestamptz(6)
+
+  @@index([documentVersionId, threadId])
+  @@map("document_comments")
+}
+
+// AJOUT — plan de signatures et règles par type
+model DocumentTypePolicy {
+  documentType         DocumentType @id @map("document_type")
+  requiredSteps        Json         @map("required_steps") // [{order, meaning, role, minSigners}]
+  numberingPattern     String       @map("numbering_pattern") // ex. « BIO-SOP-{area}-{seq:3} »
+  defaultRetention     String       @map("default_retention")
+  periodicReviewMonths Int?         @map("periodic_review_months")
+
+  @@map("document_type_policies")
+}
+
+// AJOUT
+model LegalHold {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  reason     String
+  scope      Json // {documentIds?:[], entity?:{module,type,id}, query?:{…}}
+  placedBy   String    @map("placed_by") @db.Uuid
+  placedAt   DateTime  @default(now()) @map("placed_at") @db.Timestamptz(6)
+  releasedBy String?   @map("released_by") @db.Uuid
+  releasedAt DateTime? @map("released_at") @db.Timestamptz(6)
+
+  @@map("legal_holds")
+}
+
+// AJOUT
+model DisposalRequest {
+  id                    String         @id @default(uuid(7)) @db.Uuid
+  number                String         @unique // BIO-DSP-2027-000001
+  status                DisposalStatus @default(proposed)
+  documentIds           String[]       @map("document_ids") @db.Uuid
+  justification         String
+  requestedBy           String         @map("requested_by") @db.Uuid
+  executedAt            DateTime?      @map("executed_at") @db.Timestamptz(6)
+  certificateDocumentId String?        @map("certificate_document_id") @db.Uuid
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("disposal_requests")
+}
+
+// ───────────────────────────── Signatures ─────────────────────────────
+// AJOUT — étapes attendues
+model SignatureStep {
+  id                String              @id @default(uuid(7)) @db.Uuid
+  documentVersionId String              @map("document_version_id") @db.Uuid
+  documentVersion   DocumentVersion     @relation(fields: [documentVersionId], references: [id])
+  order             Int
+  meaning           SignatureMeaning
+  assigneeUserId    String?             @map("assignee_user_id") @db.Uuid
+  assigneeRole      String?             @map("assignee_role")
+  status            SignatureStepStatus @default(pending)
+  signatureId       String?             @unique @map("signature_id") @db.Uuid
+  taskId            String?             @map("task_id") @db.Uuid
+  declineReason     String?             @map("decline_reason")
+
+  @@unique([documentVersionId, order])
+  @@map("signature_steps")
+}
+
+// AJOUT — défi de réauthentification à usage unique
+model SignatureChallenge {
+  id         String              @id @default(uuid(7)) @db.Uuid
+  userId     String              @map("user_id") @db.Uuid
+  targetKind SignatureTargetKind @map("target_kind")
+  targetId   String              @map("target_id") @db.Uuid
+  meaning    SignatureMeaning
+  targetHash String              @map("target_hash") @db.Char(64)
+  nonceHash  String              @map("nonce_hash") @db.Char(64)
+  expiresAt  DateTime            @map("expires_at") @db.Timestamptz(6)
+  consumedAt DateTime?           @map("consumed_at") @db.Timestamptz(6)
+  failures   Int                 @default(0)
+  createdAt  DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("signature_challenges")
+}
+
+// AJOUT — signature d'une entité (ex. évaluation médicale M1)
+model SignedSnapshot {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  entityModule  ModuleCode @map("entity_module")
+  entityType    String     @map("entity_type")
+  entityId      String     @map("entity_id") @db.Uuid
+  canonicalJson Json       @map("canonical_json") // PII chiffrées en enveloppe
+  hashSha256    String     @map("hash_sha256") @db.Char(64)
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("signed_snapshots")
+}
+
+// ajout seulement
+model Signature {
+  id                 String              @id @default(uuid(7)) @db.Uuid
+  targetKind         SignatureTargetKind @default(document_version) @map("target_kind")
+  documentVersionId  String?             @map("document_version_id") @db.Uuid
+  documentVersion    DocumentVersion?    @relation(fields: [documentVersionId], references: [id])
+  snapshotId         String?             @map("snapshot_id") @db.Uuid
+  signerUserId       String              @map("signer_user_id") @db.Uuid
+  signerPrintedName  String              @map("signer_printed_name") // figé à la signature
+  signerTitle        String?             @map("signer_title")
+  meaning            SignatureMeaning
+  meaningStatementFr String              @map("meaning_statement_fr")
+  meaningStatementEn String              @map("meaning_statement_en")
+  reason             String?
+  signedAt           DateTime            @default(now()) @map("signed_at") @db.Timestamptz(6)
+  authMethod         String              @map("auth_method") // « oidc_reauth_mfa »
+  authTime           DateTime            @map("auth_time") @db.Timestamptz(6)
+  signedHash         String              @map("signed_hash") @db.Char(64) // hachage de la cible au moment de signer
+  auditEventId       String              @map("audit_event_id") @db.Uuid
+  invalidatedAt      DateTime?           @map("invalidated_at") @db.Timestamptz(6) // seulement avant l'état signed (rejet)
+  invalidationReason String?             @map("invalidation_reason")
+
+  @@index([documentVersionId])
+  @@index([signerUserId, signedAt])
+  @@map("signatures")
+}
+
+// ───────────────────────────── Audit ─────────────────────────────
+// ajout seulement ; chaîné par hachage
+model AuditEvent {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  seq           BigInt     @unique @default(autoincrement()) // AJOUT : ordre de chaînage
+  at            DateTime   @default(now()) @db.Timestamptz(6) // horloge du serveur de BD
+  actorType     ActorType  @map("actor_type") // AJOUT
+  actorId       String     @map("actor_id") @db.Uuid
+  onBehalfOfId  String?    @map("on_behalf_of_id") @db.Uuid // AJOUT (compte de service agissant pour un utilisateur)
+  action        String // create|update|soft_delete|restore|sign|export|submit|view_pii|status_change|grant|revoke|config_change|dispose|login…
+  module        ModuleCode // AJOUT
+  entityType    String     @map("entity_type")
+  entityId      String     @map("entity_id") @db.Uuid
+  before        Json? // PII en enveloppe {"$enc":…, "kid":…}
+  after         Json?
+  changedPaths  String[]   @map("changed_paths") // AJOUT
+  reason        String?
+  approvedBy    String?    @map("approved_by") @db.Uuid // AJOUT (approbateur, REQ-M0-019)
+  correlationId String     @map("correlation_id") // AJOUT
+  sessionId     String?    @map("session_id")
+  prevHash      String     @map("prev_hash") @db.Char(64)
+  hash          String     @unique @db.Char(64)
+  schemaVersion Int        @default(1) @map("schema_version")
+
+  @@index([entityType, entityId, seq])
+  @@index([actorId, at])
+  @@index([module, at])
+  @@map("audit_events")
+}
+
+// AJOUT M0-04 — compteurs de la numérotation lisible BIO-<PRÉFIXE>-AAAA-NNNNNN (fonction SQL biovigil_number)
+model NumberSequence {
+  prefix    String // ex. DOC, TSK, DSP, IMP, PKG (sans « BIO- »)
+  year      Int // année civile de la numérotation (heure de l'Est, fournie par l'appelant)
+  lastValue BigInt   @default(0) @map("last_value")
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@id([prefix, year])
+  @@map("number_sequences")
+}
+
+// AJOUT — ancrage périodique hors base (WORM)
+model AuditAnchor {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  upToSeq    BigInt   @map("up_to_seq")
+  lastHash   String   @map("last_hash") @db.Char(64)
+  objectKey  String   @map("object_key")
+  tsaToken   Bytes?   @map("tsa_token") // jeton d'horodatage RFC 3161 (optionnel, à confirmer)
+  anchoredAt DateTime @default(now()) @map("anchored_at") @db.Timestamptz(6)
+
+  @@map("audit_anchors")
+}
+
+// ───────────────────────────── Échéances, tâches, notifications ─────────────────────────────
+model Deadline {
+  id               String             @id @default(uuid(7)) @db.Uuid
+  ruleCode         String             @map("rule_code")
+  ruleVersion      Int                @map("rule_version") // AJOUT
+  ruleSnapshot     Json               @map("rule_snapshot") // AJOUT : définition figée au calcul
+  module           ModuleCode // AJOUT
+  entityType       String             @map("entity_type")
+  entityId         String             @map("entity_id") @db.Uuid
+  day0             DateTime           @db.Date // date locale (America/Toronto)
+  day0At           DateTime?          @map("day0_at") @db.Timestamptz(6) // AJOUT : instant (règles en heures)
+  day0Evidence     Json?              @map("day0_evidence") // AJOUT : {documentId?, note}
+  dueAt            DateTime           @map("due_at") @db.Timestamptz(6)
+  status           DeadlineStatus     @default(open)
+  metAt            DateTime?          @map("met_at") @db.Timestamptz(6)
+  metEvidence      Json?              @map("met_evidence") // AJOUT : {kind, ref}
+  lateByMinutes    Int?               @map("late_by_minutes") // AJOUT
+  justification    String?
+  escalationLevel  Int                @default(0) @map("escalation_level") // AJOUT
+  ownerUserId      String?            @map("owner_user_id") @db.Uuid // AJOUT
+  ownerRole        String?            @map("owner_role") // AJOUT
+  parentDeadlineId String?            @map("parent_deadline_id") @db.Uuid // AJOUT (recommencement)
+  reminders        DeadlineReminder[]
+  createdAt        DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([status, dueAt])
+  @@index([module, entityType, entityId])
+  @@map("deadlines")
+}
+
+// AJOUT — preuve des rappels et escalades (ajout seulement)
+model DeadlineReminder {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  deadlineId  String   @map("deadline_id") @db.Uuid
+  deadline    Deadline @relation(fields: [deadlineId], references: [id])
+  kind        String // reminder | escalation
+  offsetLabel String   @map("offset_label") // « J-5 », « J-2 », « J0 », « J+1 »
+  sentAt      DateTime @default(now()) @map("sent_at") @db.Timestamptz(6)
+  recipients  String[] @db.Uuid
+
+  @@map("deadline_reminders")
+}
+
+// AJOUT — jours fériés (affichage ; calcul seulement si la règle l'exige)
+model HolidayCalendarDay {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  calendar   String // CA_FED, QC, ON (ON : jour ouvrable de Santé Canada, M6 ; INT-09)
+  date       DateTime @db.Date
+  nameFr     String   @map("name_fr")
+  nameEn     String   @map("name_en")
+  sourceUrl  String   @map("source_url")
+  approvedBy String?  @map("approved_by") @db.Uuid
+
+  @@unique([calendar, date])
+  @@map("holiday_calendar_days")
+}
+
+model Task {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  number        String       @unique // AJOUT : BIO-TSK-2026-000001
+  type          String // AJOUT : code déclaré par le module (ex. m1.case.triage)
+  module        ModuleCode // AJOUT
+  title         String // aucune PII ; clé i18n ou référence métier
+  titleKey      String?      @map("title_key") // AJOUT
+  titleParams   Json?        @map("title_params") // AJOUT (sans PII)
+  assigneeId    String?      @map("assignee_id") @db.Uuid
+  assigneeRole  String?      @map("assignee_role") // AJOUT : file par rôle
+  dueAt         DateTime?    @map("due_at") @db.Timestamptz(6)
+  deadlineId    String?      @map("deadline_id") @db.Uuid // AJOUT
+  entityModule  ModuleCode   @map("entity_module")
+  entityType    String       @map("entity_type")
+  entityId      String       @map("entity_id") @db.Uuid
+  status        TaskStatus   @default(open)
+  priority      TaskPriority @default(normal)
+  outcome       String? // AJOUT
+  blockedReason String?      @map("blocked_reason") // AJOUT
+  createdBy     String       @map("created_by") @db.Uuid
+  completedBy   String?      @map("completed_by") @db.Uuid
+  completedAt   DateTime?    @map("completed_at") @db.Timestamptz(6)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([assigneeId, status, dueAt])
+  @@index([assigneeRole, status, dueAt])
+  @@map("tasks")
+}
+
+// AJOUT
+model Notification {
+  id           String              @id @default(uuid(7)) @db.Uuid
+  recipientId  String              @map("recipient_id") @db.Uuid
+  channel      NotificationChannel
+  templateCode String              @map("template_code")
+  params       Json // validé par le schéma Zod du gabarit : aucune PII
+  entityModule ModuleCode?         @map("entity_module")
+  entityType   String?             @map("entity_type")
+  entityId     String?             @map("entity_id") @db.Uuid
+  status       NotificationStatus  @default(queued)
+  sentAt       DateTime?           @map("sent_at") @db.Timestamptz(6)
+  readAt       DateTime?           @map("read_at") @db.Timestamptz(6)
+  error        String?
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([recipientId, status, createdAt])
+  @@map("notifications")
+}
+
+// AJOUT
+model NotificationPreference {
+  userId       String  @map("user_id") @db.Uuid
+  templateCode String  @map("template_code")
+  emailEnabled Boolean @default(true) @map("email_enabled")
+  digest       String  @default("immediate") // immediate | daily
+
+  @@id([userId, templateCode])
+  @@map("notification_preferences")
+}
+
+// ───────────────────────────── Recherche ─────────────────────────────
+// AJOUT — index unifié (colonnes tsvector par migration SQL)
+model SearchEntry {
+  id                 String                   @id @default(uuid(7)) @db.Uuid
+  sourceModule       ModuleCode               @map("source_module")
+  sourceType         String                   @map("source_type")
+  sourceId           String                   @map("source_id") @db.Uuid
+  title              String
+  body               String // texte sans PII (les PII sont exclues de l'index)
+  language           DocLanguage
+  // Colonnes GENERATED ALWAYS … STORED (migration 0001_core) ; l'expression est répétée ici en dbgenerated
+  // pour que `prisma migrate diff` ne détecte aucune dérive. Ne jamais écrire ces colonnes.
+  tsvFr              Unsupported("tsvector")? @default(dbgenerated("(setweight(to_tsvector('biovigil_fr'::regconfig, COALESCE(title, ''::text)), 'A'::\"char\") || setweight(to_tsvector('biovigil_fr'::regconfig, COALESCE(body, ''::text)), 'B'::\"char\"))")) @map("tsv_fr")
+  tsvEn              Unsupported("tsvector")? @default(dbgenerated("(setweight(to_tsvector('biovigil_en'::regconfig, COALESCE(title, ''::text)), 'A'::\"char\") || setweight(to_tsvector('biovigil_en'::regconfig, COALESCE(body, ''::text)), 'B'::\"char\"))")) @map("tsv_en")
+  productIds         String[]                 @map("product_ids") @db.Uuid
+  dins               String[]
+  docType            String?                  @map("doc_type")
+  status             String?
+  confidentiality    Confidentiality
+  requiredPermission String                   @map("required_permission")
+  occurredAt         DateTime?                @map("occurred_at") @db.Timestamptz(6)
+  urlPath            String                   @map("url_path")
+  updatedAt          DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt          DateTime?                @map("deleted_at") @db.Timestamptz(6)
+
+  @@unique([sourceModule, sourceType, sourceId])
+  // Index de recherche (M0-04) : plein texte FR/EN, trigrammes sur le titre, appartenance d'un DIN (tableau).
+  @@index([tsvFr], type: Gin, map: "search_entries_tsv_fr_idx")
+  @@index([tsvEn], type: Gin, map: "search_entries_tsv_en_idx")
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "search_entries_title_trgm_idx")
+  @@index([dins], type: Gin, map: "search_entries_dins_idx")
+  @@map("search_entries")
+}
+
+// AJOUT
+model SavedSearch {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  ownerId   String   @map("owner_id") @db.Uuid
+  name      String
+  query     Json // SearchQuery (contrat)
+  shared    Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("saved_searches")
+}
+
+// trace des recherches réglementaires (veille, littérature) — M3/M5 écrivent
+model SearchRecord {
+  id                 String             @id @default(uuid(7)) @db.Uuid
+  source             SearchRecordSource // énumération (CR-M5-02) ; écriture par SearchRecordService (DC-M3-03)
+  sourceModule       ModuleCode         @map("source_module")
+  detailRef          Json?              @map("detail_ref") // {module, type, id} du détail propre au module (ex. M5SearchRecordDetail)
+  query              String
+  runAt              DateTime           @map("run_at") @db.Timestamptz(6)
+  resultsCount       Int                @map("results_count")
+  reviewerId         String?            @map("reviewer_id") @db.Uuid
+  evidenceDocumentId String?            @map("evidence_document_id") @db.Uuid
+
+  @@map("search_records")
+}
+
+// ───────────────────────────── Import ─────────────────────────────
+// AJOUT
+model ImportBatch {
+  id                       String            @id @default(uuid(7)) @db.Uuid
+  number                   String            @unique // BIO-IMP-2026-0001
+  sourceDescription        String            @map("source_description")
+  procedureDocumentId      String?           @map("procedure_document_id") @db.Uuid
+  status                   ImportBatchStatus @default(draft)
+  counts                   Json              @default("{}")
+  transferRecordDocumentId String?           @map("transfer_record_document_id") @db.Uuid
+  startedBy                String            @map("started_by") @db.Uuid
+  createdAt                DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  completedAt              DateTime?         @map("completed_at") @db.Timestamptz(6)
+  items                    ImportItem[]
+
+  @@map("import_batches")
+}
+
+// AJOUT
+model ImportItem {
+  id                  String           @id @default(uuid(7)) @db.Uuid
+  batchId             String           @map("batch_id") @db.Uuid
+  batch               ImportBatch      @relation(fields: [batchId], references: [id])
+  parentItemId        String?          @map("parent_item_id") @db.Uuid // pièce jointe d'un courriel
+  originalFilename    String           @map("original_filename")
+  originalPath        String?          @map("original_path")
+  originalModifiedAt  DateTime?        @map("original_modified_at") @db.Timestamptz(6)
+  fileId              String           @map("file_id") @db.Uuid
+  sha256              String           @db.Char(64)
+  mime                String
+  status              ImportItemStatus @default(received)
+  textFileId          String?          @map("text_file_id") @db.Uuid
+  ocrApplied          Boolean          @default(false) @map("ocr_applied")
+  ocrConfidence       Float?           @map("ocr_confidence")
+  detectedLanguage    DocLanguage?     @map("detected_language")
+  piiSuspected        Boolean          @default(false) @map("pii_suspected")
+  duplicateOfItemId   String?          @map("duplicate_of_item_id") @db.Uuid
+  suggestions         Json? // [{kind:'din', value, presentationId, confidence}]
+  confirmedDocumentId String?          @map("confirmed_document_id") @db.Uuid
+  reviewedBy          String?          @map("reviewed_by") @db.Uuid
+  reviewedAt          DateTime?        @map("reviewed_at") @db.Timestamptz(6)
+  errors              Json?
+
+  @@index([batchId, status])
+  @@index([sha256])
+  @@map("import_items")
+}
+
+// ───────────────────────────── Administration, contrats, événements ─────────────────────────────
+// AJOUT — paramètres typés (registre dans contracts)
+model Setting {
+  key       String   @id
+  value     Json
+  version   Int      @default(1)
+  updatedBy String   @map("updated_by") @db.Uuid
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("settings")
+}
+
+// AJOUT
+model FeatureFlag {
+  key            String     @id // ex. deadlines.holiday_extension.M1_HC_SERIOUS_DOMESTIC_ADR_15D
+  enabled        Boolean
+  value          Json?
+  prudentDefault Json       @map("prudent_default")
+  descriptionKey String     @map("description_key")
+  ownerModule    ModuleCode @map("owner_module")
+  version        Int        @default(1)
+  updatedAt      DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("feature_flags")
+}
+
+// AJOUT — maîtrise des changements (REQ-M0-005)
+model ConfigChangeRequest {
+  id         String             @id @default(uuid(7)) @db.Uuid
+  targetKind String             @map("target_kind") // setting | flag | role | retention_class | holiday | template_policy
+  targetKey  String             @map("target_key")
+  proposed   Json
+  current    Json?
+  reason     String
+  status     ConfigChangeStatus @default(proposed)
+  proposedBy String             @map("proposed_by") @db.Uuid
+  approvedBy String?            @map("approved_by") @db.Uuid
+  appliedAt  DateTime?          @map("applied_at") @db.Timestamptz(6)
+  createdAt  DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("config_change_requests")
+}
+
+// AJOUT — Loi 25 art. 17 (communication hors Québec)
+model DataTransferAuthorization {
+  id                  String       @id @default(uuid(7)) @db.Uuid
+  organizationId      String       @map("organization_id") @db.Uuid
+  organization        Organization @relation(fields: [organizationId], references: [id])
+  destinationCountry  String       @map("destination_country") @db.Char(2)
+  destinationProvince String?      @map("destination_province") @db.VarChar(3)
+  purpose             String
+  efvpDocumentId      String       @map("efvp_document_id") @db.Uuid
+  agreementDocumentId String       @map("agreement_document_id") @db.Uuid
+  validFrom           DateTime     @map("valid_from") @db.Date
+  validTo             DateTime?    @map("valid_to") @db.Date
+  approvedBy          String       @map("approved_by") @db.Uuid // responsable de la protection des RP ou délégué
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("data_transfer_authorizations")
+}
+
+// AJOUT — miroir des fichiers docs/contract-requests
+model ContractRequest {
+  id               String                @id @default(uuid(7)) @db.Uuid
+  slug             String                @unique // 2026-12-02-m1-icsr-reporter-field
+  requestingModule ModuleCode            @map("requesting_module")
+  impactedModules  ModuleCode[]          @map("impacted_modules")
+  filePath         String                @map("file_path")
+  status           ContractRequestStatus @default(proposed)
+  decision         String?
+  releasedVersion  String?               @map("released_version") // semver de @biovigil/contracts
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  decidedAt        DateTime?             @map("decided_at") @db.Timestamptz(6)
+
+  @@map("contract_requests")
+}
+
+// AJOUT — patron « outbox transactionnelle »
+model EventOutbox {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  name          String // module.entité.verbe_passé
+  schemaVersion Int       @map("schema_version")
+  payload       Json // aucune PII
+  actorId       String?   @map("actor_id") @db.Uuid
+  correlationId String    @map("correlation_id")
+  occurredAt    DateTime  @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(6)
+  attempts      Int       @default(0)
+
+  @@index([publishedAt, occurredAt])
+  @@map("event_outbox")
+}
+
+// AJOUT — idempotence des consommateurs
+model ProcessedEvent {
+  consumer    String
+  eventId     String   @map("event_id") @db.Uuid
+  processedAt DateTime @default(now()) @map("processed_at") @db.Timestamptz(6)
+
+  @@id([consumer, eventId])
+  @@map("processed_events")
+}
+
+// ───────────────────────────── Soumissions (déclarée par M0, gouvernée par M6) ─────────────────────────────
+model Submission {
+  id                        String              @id @default(uuid(7)) @db.Uuid
+  authority                 SubmissionAuthority
+  channel                   SubmissionChannel
+  payloadDocumentVersionIds String[]            @map("payload_document_version_ids") @db.Uuid
+  dossierId                 String?             @map("dossier_id")
+  sequence                  String?
+  status                    SubmissionStatus    @default(draft) // DC-M6-01
+  sourceModule              ModuleCode          @map("source_module") // module amont (M1, M2, M4, M5, M7)
+  sourceRef                 Json                @map("source_ref") // EntityRef amont ; clé d'idempotence (sourceModule, sourceRef, payload)
+  deadlineId                String?             @map("deadline_id") @db.Uuid // échéance amont protégée
+  sentAt                    DateTime?           @map("sent_at") @db.Timestamptz(6)
+  ackReceivedAt             DateTime?           @map("ack_received_at") @db.Timestamptz(6)
+  hcOfficialReceiptAt       DateTime?           @map("hc_official_receipt_at") @db.Timestamptz(6) // DC-M6-01 : ACK Receipt (CESG) ou ACK E2B (CVP)
+  deemedReceiptDate         DateTime?           @map("deemed_receipt_date") @db.Date // DC-M6-01 : jour ouvrable réputé (après 17 h HE → jour ouvrable suivant)
+  ackPayload                Json?               @map("ack_payload")
+  createdAt                 DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("submissions")
+}

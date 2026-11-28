@@ -1,0 +1,154 @@
+// Schéma core.prisma : validation Prisma, migration 0001_core sur base vierge, absence de dérive.
+// REQ-M0-002 (traçabilité CI), REQ-M0-021 (intégrité du modèle d'audit).
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type pg from 'pg';
+import {
+  PKG_DIR,
+  connect,
+  createScratchDb,
+  hasDatabase,
+  migrateDeploy,
+  prisma,
+  type ScratchDb,
+} from './helpers.js';
+
+const schemaSource = readFileSync(path.join(PKG_DIR, 'schema', 'core.prisma'), 'utf8');
+
+describe('core.prisma (statique)', () => {
+  it('ne contient que core.prisma dans le dossier du schéma (v0)', () => {
+    expect(readdirSync(path.join(PKG_DIR, 'schema')).sort()).toEqual(['core.prisma']);
+  });
+
+  it('déclare 54 modèles et 42 énumérations (M0 §5.2 + NumberSequence)', () => {
+    expect(schemaSource.match(/^model \w+ \{/gm)).toHaveLength(54);
+    expect(schemaSource.match(/^enum \w+ \{/gm)).toHaveLength(42);
+  });
+
+  it('stocke tous les horodatages DateTime en timestamptz(6) ou date', () => {
+    const dateTimeLines = schemaSource.split('\n').filter((l) => /^\s+\w+\s+DateTime\??\s/.test(l));
+    expect(dateTimeLines.length).toBeGreaterThan(50);
+    for (const line of dateTimeLines) {
+      expect(line, line).toMatch(/@db\.(Timestamptz\(6\)|Date)/);
+    }
+  });
+
+  it('applique les décisions de 04 §1 aux énumérations communes', () => {
+    expect(schemaSource).toMatch(
+      /enum SubmissionAuthority \{[^}]*HC_MHPD[^}]*HC_SHORTAGES[^}]*CAI[^}]*\}/,
+    );
+    const block = (name: string): string =>
+      schemaSource.match(new RegExp(`enum ${name} \\{[^}]*\\}`))![0];
+    expect(block('SubmissionAuthority')).not.toContain('HC_OSIP');
+    expect(block('SubmissionChannel')).not.toContain('CESG_WEBTRADER');
+    expect(block('SubmissionChannel')).toContain('CESG_USP');
+    expect(schemaSource).toMatch(/enum SignatureMeaning \{[^}]*acknowledged[^}]*witnessed[^}]*\}/);
+    expect(schemaSource).toMatch(/enum PartnerType \{[^}]*it_vendor[^}]*\}/);
+    expect(schemaSource).toMatch(/enum RegulatoryRole \{[^}]*qhp[^}]*\}/);
+    expect(schemaSource).toMatch(/enum SubmissionStatus \{/);
+  });
+
+  it('a une seule migration, nommée 0001_core', () => {
+    const dirs = readdirSync(path.join(PKG_DIR, 'migrations'), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+    expect(dirs).toEqual(['0001_core']);
+  });
+});
+
+describe.skipIf(!hasDatabase)('core.prisma (PostgreSQL)', () => {
+  let db: ScratchDb;
+  let shadow: ScratchDb;
+  let client: pg.Client;
+
+  beforeAll(async () => {
+    db = await createScratchDb('schema');
+    shadow = await createScratchDb('shadow');
+  });
+
+  afterAll(async () => {
+    await client?.end();
+    await db?.drop();
+    await shadow?.drop();
+  });
+
+  it('prisma validate est vert', async () => {
+    const { stdout } = await prisma(['validate'], db.url);
+    expect(stdout).toContain('is valid');
+  });
+
+  it('migrate deploy applique 0001_core sur une base vierge', async () => {
+    const out = await migrateDeploy(db.url);
+    expect(out).toMatch(/successfully applied|No pending migrations/);
+    client = await connect(db.url);
+    const { rows } = await client.query<{ n: string }>(
+      `SELECT count(*)::text AS n FROM information_schema.tables
+        WHERE table_schema = current_schema() AND table_type = 'BASE TABLE' AND table_name <> '_prisma_migrations'`,
+    );
+    expect(Number(rows[0]!.n)).toBe(54);
+    const ext = await client.query<{ extname: string }>(
+      `SELECT extname FROM pg_extension ORDER BY extname`,
+    );
+    expect(ext.rows.map((r) => r.extname)).toEqual(
+      expect.arrayContaining(['citext', 'pg_trgm', 'pgcrypto', 'unaccent']),
+    );
+  });
+
+  it('un second migrate deploy ne fait rien', async () => {
+    expect(await migrateDeploy(db.url)).toMatch(/No pending migrations/);
+  });
+
+  it('aucune dérive entre les migrations et le schéma déclaré (prisma migrate diff)', async () => {
+    const { stdout } = await prisma(
+      [
+        'migrate',
+        'diff',
+        '--from-migrations',
+        'migrations',
+        '--to-schema-datamodel',
+        'schema',
+        '--shadow-database-url',
+        shadow.url,
+        '--exit-code',
+      ],
+      db.url,
+    );
+    expect(stdout).toContain('No difference detected');
+  });
+
+  it('crée le rôle applicatif biovigil_app sans droit sur _prisma_migrations', async () => {
+    const { rows } = await client.query<{ ok: boolean }>(
+      `SELECT has_table_privilege('biovigil_app', '_prisma_migrations', 'SELECT') AS ok`,
+    );
+    expect(rows[0]!.ok).toBe(false);
+    const ins = await client.query<{ ok: boolean }>(
+      `SELECT has_table_privilege('biovigil_app', 'products', 'INSERT') AS ok`,
+    );
+    expect(ins.rows[0]!.ok).toBe(true);
+  });
+
+  it('recherche plein texte FR sans accents et EN (colonnes générées)', async () => {
+    await client.query(
+      `INSERT INTO search_entries (id, source_module, source_type, source_id, title, body, language,
+         product_ids, dins, confidentiality, required_permission, url_path, updated_at)
+       VALUES ('019acb00-0000-7000-9000-000000000001', 'm0', 'document', '019acb00-0000-7000-9000-000000000002',
+         'Procédure de déclaration des réactions indésirables', 'Médicaments génériques synthétiques', 'fr',
+         '{}', '{99000001}', 'internal', 'core.document.read', '/documents/x', now())`,
+    );
+    const fr = await client.query(
+      `SELECT 1 FROM search_entries WHERE tsv_fr @@ plainto_tsquery('biovigil_fr', 'medicament reaction')`,
+    );
+    expect(fr.rowCount).toBe(1);
+    const en = await client.query(
+      `SELECT 1 FROM search_entries WHERE tsv_en @@ plainto_tsquery('biovigil_en', 'generiques')`,
+    );
+    expect(en.rowCount).toBe(1);
+    const trgm = await client.query(
+      `SELECT 1 FROM search_entries WHERE title % 'Procedure de declaration'`,
+    );
+    expect(trgm.rowCount).toBe(1);
+    const din = await client.query(`SELECT 1 FROM search_entries WHERE dins @> ARRAY['99000001']`);
+    expect(din.rowCount).toBe(1);
+  });
+});

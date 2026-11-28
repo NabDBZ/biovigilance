@@ -1,0 +1,66 @@
+# Journal des modifications — @biovigil/db
+
+## 0.1.0 — 2026-11-28 — [M0-04] Schéma core.prisma v0 (jalon C0)
+
+### Ajouté
+
+- `schema/core.prisma` : transcription de M0 §5.2 (fait foi), décisions de `04_registres_transverses.md` §1
+  incluses (A1 à A19) : **54 modèles** (53 de M0 §5.2 + `NumberSequence`) et **42 énumérations**.
+- Prisma **6.19.3** épinglé (`prisma`, `@prisma/client`), schéma multifichier par `prisma.config.ts`
+  (`schema: 'schema'`, `migrations.path: 'migrations'`) ; le dossier `schema/` accueillera les fichiers
+  `m<n>*.prisma` des modules, sans relation Prisma vers `core.prisma` (décision M4-00).
+- Migration `migrations/0001_core/migration.sql` : partie générée par `prisma migrate dev --create-only`,
+  puis SQL brut :
+  - extensions `pgcrypto`, `pg_trgm`, `unaccent`, `citext` ;
+  - configurations plein texte `biovigil_fr` (`french` + `unaccent`) et `biovigil_en` ; colonnes
+    `search_entries.tsv_fr`/`tsv_en` `GENERATED ALWAYS … STORED` (titre poids A, corps poids B) + index GIN ;
+    index trigrammes sur `search_entries.title`, index GIN sur `search_entries.dins` ;
+  - **ajout seulement** : déclencheurs `BEFORE UPDATE OR DELETE` et `BEFORE TRUNCATE` sur `audit_events`,
+    `auth_events`, `deadline_reminders`, `signatures`, `event_outbox` (tous les rôles, propriétaire compris) ;
+    `signatures` : seule l'invalidation unique (`invalidated_at` + `invalidation_reason`) d'une signature dont
+    la version est `draft`/`in_review`/`approved` est permise ; `event_outbox` : seuls `published_at` et
+    `attempts` évoluent avant publication, puis la ligne est figée ; aucune suppression ;
+  - rôle `biovigil_app` (NOLOGIN, distinct du propriétaire) : droits CRUD sur les tables du schéma (et par
+    défaut sur les tables futures), `REVOKE UPDATE, DELETE, TRUNCATE` sur les tables en ajout seulement,
+    `GRANT UPDATE (invalidated_at, invalidation_reason)` sur `signatures`, `REVOKE DELETE` sur `event_outbox`,
+    aucun droit sur `_prisma_migrations` ;
+  - `CHECK (din ~ '^[0-9]{8}$')`, calendriers `CA_FED`/`QC`/`ON`, format des hachages d'audit et de
+    signature, cohérence de la cible d'une signature, `auth_method = 'oidc_reauth_mfa'` (DC-M0-ESIGN) ;
+  - garde de la chaîne d'audit (`BEFORE INSERT`) : `pg_advisory_xact_lock(2026112804)`, `seq` strictement
+    croissant, `prev_hash` = hachage du dernier événement (64 zéros pour le premier). Le SHA-256 (JCS) reste
+    calculé par `@biovigil/audit` (M0-17) sous le même verrou ;
+  - numérotation lisible `biovigil_number(prefix, year DEFAULT année HE, width DEFAULT 6)` →
+    `BIO-<PRÉFIXE>-AAAA-NNNNNN`, compteur transactionnel par (préfixe, année) dans `number_sequences`
+    (un ROLLBACK rend le numéro), `SECURITY DEFINER`, exécutable par `biovigil_app` seulement.
+- `src/index.ts` : constantes partagées (`AUDIT_CHAIN_LOCK_KEY`, `AUDIT_CHAIN_GENESIS_HASH`, `DIN_PATTERN`,
+  `BUSINESS_NUMBER_PATTERN`, `APPEND_ONLY_TABLES`, `APP_DB_ROLE`, `isValidDin`).
+- `seed/synthetic/**` : amorçage idempotent 100 % synthétique (5 organisations dont Biomed et Rusan Pharma
+  avec adresses fictives, 5 partenaires, 11 substances classées RSD, les 10 produits de
+  `CONTEXTE_BIOMED.md`, 11 présentations aux DIN **fictifs** `99xxxxxx`, 11 rôles RBAC, 10 utilisateurs
+  fictifs `@example.test`, 20 attributions, 5 personnes et désignations réglementaires). Aucun jour férié
+  (dates non fournies par la spec). Refusé si `NODE_ENV=production`.
+- Tests Vitest (bases jetables `biovigil_m004_*` créées à partir de `TEST_DATABASE_URL`) : `prisma validate`,
+  `migrate deploy` sur base vierge et rejeu, absence de dérive (`prisma migrate diff --exit-code`), plein texte,
+  immuabilité (UPDATE/DELETE/TRUNCATE refusés, REVOKE pour `biovigil_app`), chaîne d'audit, CHECK du DIN,
+  numérotation, amorçage exécuté deux fois.
+
+### Écarts de transcription par rapport à M0 §5.2
+
+- Énumérations écrites une valeur par ligne (la forme sur une ligne n'est pas une syntaxe Prisma valide) ;
+  commentaires d'en-tête des modèles reportés au-dessus de `model` (`prisma format` les supprime sinon).
+- `NumberSequence` ajouté (support de `biovigil_number`, sinon `migrate diff` proposerait de le supprimer).
+- `SearchEntry` : index GIN déclarés dans le schéma et `@default(dbgenerated(…))` reprenant l'expression
+  des colonnes générées, pour que `prisma migrate diff` ne détecte aucune dérive.
+- `search_entries.dins` (tableau) : index GIN d'appartenance (`@>`) et non trigrammes (pg_trgm ne s'applique
+  pas à un `text[]`).
+- `@default(uuid(7))` conservé : Prisma 6.19 le génère **côté client** (QO-69 : génération applicative) ;
+  aucune valeur par défaut d'`id` en base, un INSERT SQL brut fournit son UUID v7.
+
+### Notes pour les lots suivants
+
+- Une table de module en ajout seulement doit faire son propre `REVOKE` et poser le déclencheur
+  `biovigil_forbid_modification()` dans sa migration.
+- Le test de qualification « altération par le propriétaire du schéma » (M0 §13, REQ-M0-020) doit
+  désactiver temporairement `audit_events_append_only` (`ALTER TABLE … DISABLE TRIGGER`).
+- Les numéros à motif propre (ex. `BIO-SOP-PV-001`, `DocumentTypePolicy.numbering_pattern`) restent à la
+  charge de M0-23.
