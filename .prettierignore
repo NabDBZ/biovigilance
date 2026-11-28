@@ -1,0 +1,8 @@
+docs/specs/**
+pnpm-lock.yaml
+**/dist/**
+**/.next/**
+**/coverage/**
+**/migrations/**
+CLAUDE.md
+docs/**

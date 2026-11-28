@@ -1,0 +1,32 @@
+# Services de développement local (M0-01). Aucune donnée réelle : seed synthétique seulement.
+name: biovigil-dev
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: biovigil
+      POSTGRES_PASSWORD: biovigil
+      POSTGRES_DB: biovigil
+    ports: ['5432:5432']
+    volumes: ['pgdata:/var/lib/postgresql/data', './initdb:/docker-entrypoint-initdb.d:ro']
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U biovigil'], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7
+    ports: ['6379:6379']
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: dev-access-key
+      MINIO_ROOT_PASSWORD: dev-secret-key-change-me
+    ports: ['9000:9000', '9001:9001']
+    volumes: ['minio:/data']
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    ports: ['3001:3000']
+  tika:
+    image: apache/tika:3.2.3.0
+    ports: ['9998:9998']
+volumes:
+  pgdata: {}
+  minio: {}

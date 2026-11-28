@@ -1,0 +1,43 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: biovigil, POSTGRES_PASSWORD: biovigil, POSTGRES_DB: biovigil_test }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U biovigil" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      DATABASE_URL: postgresql://biovigil:biovigil@localhost:5432/biovigil_test
+      TEST_DATABASE_URL: postgresql://biovigil:biovigil@localhost:5432/biovigil_test
+      REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Formatage
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Types
+        run: pnpm typecheck
+      - name: Tests et couverture
+        run: pnpm test:coverage
+      - name: Lint des registres (04 §2-3)
+        run: pnpm --if-present --filter @biovigil/tools-contracts lint:registry
+      - name: Matrice de traçabilité REQ
+        run: pnpm --if-present --filter @biovigil/tools-traceability generate
