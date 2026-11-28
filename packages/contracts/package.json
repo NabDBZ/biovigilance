@@ -18,6 +18,10 @@
     "./m6": {
       "types": "./dist/m6/index.d.ts",
       "default": "./dist/m6/index.js"
+    },
+    "./m4": {
+      "types": "./dist/m4/index.d.ts",
+      "default": "./dist/m4/index.js"
     }
   },
   "files": [

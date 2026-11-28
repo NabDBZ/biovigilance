@@ -55,3 +55,4 @@ export interface EventBus {
 export * from './define.js';
 export * from './core.js';
 export * from './submission.js';
+export * from './m4/index.js';
