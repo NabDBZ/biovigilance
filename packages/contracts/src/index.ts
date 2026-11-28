@@ -29,3 +29,4 @@ export * from './registry/index.js';
 export * from './api/route.js';
 /** Schémas et catalogue des endpoints REST de M0. */
 export * as m0Api from './api/m0/index.js';
+export * as m6 from './m6/index.js';

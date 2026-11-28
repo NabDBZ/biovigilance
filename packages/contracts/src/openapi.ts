@@ -96,3 +96,4 @@ export function generateM0OpenApiDocument(version: string): OpenApiDocument {
 }
 
 export { OpenAPIRegistry };
+export { generateM6OpenApiDocument } from './m6/openapi.js';
