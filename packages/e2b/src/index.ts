@@ -18,3 +18,4 @@ export { parseR3, type ParseResult } from './r3/parser/index.js';
 export { parseR2, type R2ParseResult } from './r2/parser/index.js';
 export * from './model/normalize.js';
 export * from './ack/index.js';
+export * from './cioms/index.js';

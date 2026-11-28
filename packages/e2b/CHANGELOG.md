@@ -103,3 +103,13 @@ Toutes les données de test et fixtures sont SYNTHETIC (aucun patient ni déclar
   les données de test existantes ont été converties à ces codes fictifs.
 - Dépendance de développement : `prettier` 3.6.2 (formatage des fixtures générées).
 - REQ : REQ-M1-039 (et REQ des fixtures, voir README).
+
+## M1-12 — Modèle CIOMS I (2026-11-28)
+
+- `toCiomsForm(icsr, 'fr' | 'en')` : correspondance canonique → champs CIOMS I 1 à 25 (cases 8-12
+  structurées), gabarits de libellés FR/EN (`CIOMS_TEMPLATES`, **à valider** contre le
+  formulaire officiel) et aperçu texte `renderCiomsText`. Le rendu PDF/A et DOCX relève de M1-30
+  (M0 documents).
+- Champs 20 et 21 dérivés (G.k.8 + E.i.7, G.k.9.i.4) ; cases « anomalie congénitale » et « autre
+  condition médicalement importante » ajoutées par prudence (REQ-M1-004, Q-03) ; 24c = C.1.5.
+- REQ : REQ-M1-022, REQ-M1-029 (fiches d'observation CIOMS).
