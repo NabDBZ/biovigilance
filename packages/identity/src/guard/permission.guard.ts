@@ -1,6 +1,6 @@
 /**
  * `PermissionGuard` (M0 §7.1.3) : lit l'accès déclaré (`@RequirePermission`, `@RequireAccess`),
- * exige une identité (401) puis la permission (`AuthzService.can`, 403). Refus par défaut si
+ * exige une identité (401) puis la permission (`AuthzService.can` avec `ENDPOINT_CHECK`, 403). Refus par défaut si
  * l'endpoint ne déclare aucun accès.
  *
  * @packageDocumentation
@@ -8,6 +8,7 @@
 import { Inject, Injectable, type CanActivate, type ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { BiovigilError, type AuthzService } from '@biovigil/contracts';
+import { ENDPOINT_CHECK } from '../authz/attributes.js';
 import { authenticationRequired, readRequestContext } from './request-context.js';
 import { ROUTE_ACCESS_METADATA, isSpecialAccess } from './require-permission.decorator.js';
 
@@ -42,7 +43,9 @@ export class PermissionGuard implements CanActivate {
       throw new BiovigilError('FORBIDDEN', 'errors.forbidden', { access });
     }
     const ctx = { actor, locale: http.locale, correlationId: http.correlationId };
-    if (!(await this.authz.can(ctx, access))) {
+    // Contrôle d'endpoint : la ressource n'est pas encore connue ; le service la contrôle ensuite
+    // avec `authz.assert(ctx, permission, ressource)` (conditions ◐, séparation des tâches).
+    if (!(await this.authz.can(ctx, access, ENDPOINT_CHECK))) {
       throw new BiovigilError('FORBIDDEN', 'errors.forbidden', { permission: access });
     }
     return true;

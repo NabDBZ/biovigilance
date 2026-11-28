@@ -65,6 +65,16 @@ export class ManifestRegistry {
     return this.permissions.has(code);
   }
 
+  /** Définitions des permissions déclarées (catalogue des rôles, lot M0-13). */
+  permissionDefinitions(): Iterable<PermissionDef> {
+    return this.permissions.values();
+  }
+
+  /** Manifestes enregistrés. */
+  all(): BiovigilModuleManifest[] {
+    return [...this.manifests.values()];
+  }
+
   /** Permissions accordées par défaut à des rôles. */
   permissionsForRoles(roles: Iterable<string>): Set<string> {
     const wanted = new Set(roles);

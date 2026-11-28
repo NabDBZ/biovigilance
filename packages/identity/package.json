@@ -1,13 +1,17 @@
 {
   "name": "@biovigil/identity",
   "version": "0.1.0",
-  "description": "Identité, sessions, RBAC et politiques ABAC de BioVigil (M0) : garde Nest des permissions.",
+  "description": "Identité, sessions, RBAC et politiques ABAC de BioVigil (M0) : garde Nest, autorisation sur la base, OIDC.",
   "private": true,
   "type": "module",
   "exports": {
     "./guard": {
       "types": "./dist/guard/index.d.ts",
       "default": "./dist/guard/index.js"
+    },
+    "./authz": {
+      "types": "./dist/authz/index.d.ts",
+      "default": "./dist/authz/index.js"
     }
   },
   "files": [
@@ -22,7 +26,9 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@biovigil/contracts": "workspace:*"
+    "@biovigil/contracts": "workspace:*",
+    "@biovigil/db": "workspace:*",
+    "@prisma/client": "6.19.3"
   },
   "peerDependencies": {
     "@nestjs/common": "^11.0.0",
@@ -38,6 +44,9 @@
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "vitest": "3.2.7",
+    "@biovigil/testing": "workspace:*",
+    "pg": "8.16.3",
+    "@types/pg": "8.15.6"
   }
 }

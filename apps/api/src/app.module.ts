@@ -11,7 +11,7 @@ import { Module, type DynamicModule, type LogLevel, type Type } from '@nestjs/co
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import type { ApiRouteDef, AuthzService, BiovigilModuleManifest } from '@biovigil/contracts';
-import { CoreModule, type ApiConfig } from './m0-core/core.module/index.js';
+import { CoreModule, type ApiConfig, type CoreModuleOptions } from './m0-core/core.module/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -30,6 +30,12 @@ export interface ApiAppOptions {
   authz?: AuthzService;
   /** Modules Nest supplémentaires (ex. `CoreTestingModule`). */
   imports?: (Type | DynamicModule)[];
+  /** Client Prisma : RBAC en base (lot M0-13). */
+  db?: CoreModuleOptions['db'];
+  /** Services transverses (audit, bus, paramètres). */
+  services?: CoreModuleOptions['services'];
+  /** Horloge (tests). */
+  now?: () => Date;
 }
 
 /** Module racine. */
@@ -45,6 +51,9 @@ export class AppModule {
           manifests: modules.map((m) => m.manifest),
           routes: modules.flatMap((m) => m.routes ?? []),
           ...(options.authz ? { authz: options.authz } : {}),
+          ...(options.db ? { db: options.db } : {}),
+          ...(options.services ? { services: options.services } : {}),
+          ...(options.now ? { now: options.now } : {}),
         }),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
