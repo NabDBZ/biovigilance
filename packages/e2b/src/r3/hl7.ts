@@ -68,6 +68,7 @@ export const CS = {
   relatedInvestigation: `${E2B}.1.22`,
   characteristic: `${E2B}.1.23`,
   documentType: `${E2B}.1.27`,
+  productEvent: `${E2B}.1.18`, // G.k.2.4 (pays d'obtention)
   sex: '1.0.5218',
   country: '1.0.3166.1.2.2',
   meddra: '2.16.840.1.113883.6.163',

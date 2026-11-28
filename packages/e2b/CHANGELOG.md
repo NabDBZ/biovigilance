@@ -30,3 +30,15 @@ Toutes les données de test et fixtures sont SYNTHETIC (aucun patient ni déclar
   l'IG v5.03 et à la XSD officielle dès réception du package ICH.
 - Dépendances : `@xmldom/xmldom` 0.9.12, `xmllint-wasm` 5.3.0 (utilisé par M1-08).
 - REQ : REQ-M1-037 (un ICSR par message, C.2.r.5 unique, C.1.1).
+
+## M1-07 — Sérialiseur R3 : sections E, F, G, H (2026-11-28)
+
+- Réactions (E.i) : terme du déclarant mot pour mot avec sa langue, traduction, LLT versionné,
+  critères de gravité par réaction (`true` ou nullFlavor `NI`), issue, pays, durée.
+- Examens (F.r) en organizer ; produits (G.k) : substances, DIN/pays/titulaire, posologies
+  (SXPR_TS : période + intervalle), lot, forme et voie (texte libre par défaut, EDQM désactivé :
+  Q-12), dose cumulée, gestation, indications, mesure prise, G.k.10.r, G.k.11 ; matrice G.k.9.i
+  (délais d'apparition, réadministration, causalité par source) en `causalityAssessment`.
+- Récit : H.1 dans `investigationEvent/text`, H.2, H.3.r, H.4, H.5.r (résumé en français, QO-08).
+- `serializeR3(batch)` : validation Zod puis XML déterministe.
+- REQ : REQ-M1-021, REQ-M1-024, REQ-M1-037.
