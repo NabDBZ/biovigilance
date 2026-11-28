@@ -14,3 +14,6 @@ export * from './validation/dtd/validate.js';
 export * from './regions/hc/index.js';
 export { serializeR2, type R2Result } from './r2/serializer/index.js';
 export { projectToR2, R2_MAPPING_STATUS, R2_UNVERIFIED } from './r2/mapping.js';
+export { parseR3, type ParseResult } from './r3/parser/index.js';
+export { parseR2, type R2ParseResult } from './r2/parser/index.js';
+export * from './model/normalize.js';

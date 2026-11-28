@@ -80,3 +80,13 @@ Toutes les données de test et fixtures sont SYNTHETIC (aucun patient ni déclar
   la validation DTD) ; DTD de **test** `schemas/test-only/BIOVIGIL-TEST-ONLY-minimal-ichicsr.dtd`
   (NON officielle, noms d'éléments seulement). La DTD ICH ICSR 2.1 n'a pas pu être obtenue.
 - REQ : REQ-M1-019, REQ-M1-037 ; QO-01, QO-02, QO-07, QO-08, QO-10.
+
+## M1-10 — Analyseurs R3 et R2 (2026-11-28)
+
+- `parseR3` (HL7 v3 → canonique) et `parseR2` (`ichicsr` → canonique), tolérants aux nullFlavor ;
+  erreurs de structure rapportées en `BV-SCHEMA` / `PARSE-R*`, sans contenu du document.
+- Forme canonique de comparaison `normalizeBatch` / `normalizeIcsr` (G.k.9.i triées par réaction).
+- Aller-retour vérifié : `parseR3(serializeR3(x)) ≡ x` et `parseR2(serializeR2(x)) ≡ projectToR2(x)`.
+- Projection R2 complétée : téléphone du déclarant et D.7.3 retirés (sans équivalent connu en R2).
+- Couverture : les fichiers `index.ts` porteurs de logique sont désormais inclus dans la mesure.
+- REQ : REQ-M1-037 (tolérance des fichiers partenaires), validation §12 point 4 (aller-retour).

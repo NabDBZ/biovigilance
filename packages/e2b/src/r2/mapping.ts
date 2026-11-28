@@ -107,6 +107,55 @@ export function r2Date(ts: string | undefined): string | undefined {
   return t === undefined ? undefined : t.slice(0, 8);
 }
 
+type Assessment = Drug['reactionAssessments'][number];
+type Reaction = Icsr['e'][number];
+
+/** Trie des évaluations selon l'ordre des réactions (forme canonique commune R2 ↔ canonique). */
+export function sortAssessments(list: Assessment[], reactions: Reaction[]): Assessment[] {
+  const idx = (id: string) => {
+    const i = reactions.findIndex((r) => r.id === id);
+    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  return [...list].sort((a, b) => idx(a.reactionId) - idx(b.reactionId));
+}
+
+/**
+ * R2 : la causalité (`drugreactionrelatedness`) désigne la réaction par son LLT ; les délais
+ * d'apparition et la réadministration sont au niveau du produit. Ils sont rattachés à la
+ * première réaction évaluée (ou R1).
+ */
+function projectAssessments(
+  list: Assessment[],
+  idMap: Map<string, string>,
+  reactions: Reaction[],
+): Assessment[] {
+  const canon = (rid: string) => {
+    const r = reactions.find((x) => x.id === (idMap.get(rid) ?? rid));
+    return r ? (reactions.find((x) => x.term.code === r.term.code) as Reaction).id : rid;
+  };
+  const groups = new Map<string, Assessment>();
+  for (const a of list) {
+    for (const c of a.causality) {
+      const id = canon(a.reactionId);
+      const g = groups.get(id) ?? { reactionId: id, causality: [] };
+      g.causality.push(c);
+      groups.set(id, g);
+    }
+  }
+  const sorted = sortAssessments([...groups.values()], reactions);
+  const first = list[0];
+  const onsetFromStart = mapQty(first?.onsetFromStart, DURATION_UNIT_R3_TO_R2);
+  const onsetFromLastDose = mapQty(first?.onsetFromLastDose, DURATION_UNIT_R3_TO_R2);
+  const recurrence =
+    first?.recurrence && RECURRENCE_R3_TO_R2[first.recurrence] ? first.recurrence : undefined;
+  if (onsetFromStart || onsetFromLastDose || recurrence) {
+    const target = sorted[0] ?? { reactionId: 'R1', causality: [] };
+    if (!sorted.length) sorted.push(target);
+    Object.assign(target, { onsetFromStart, onsetFromLastDose, recurrence });
+  }
+  return sorted;
+}
+
 export interface R2Projection {
   batch: Batch;
   warnings: ValidationIssue[];
@@ -131,6 +180,7 @@ export function projectIcsrToR2(
     : [];
   if (isNullFlavored(c.fulfilExpeditedCriteria)) {
     warn('R2-CONV-NULLFLAVOR', 'C.1.7', 'nullFlavor sans équivalent en R2');
+    c.fulfilExpeditedCriteria = { nullFlavor: 'NI' };
   }
   if (c.firstSender !== '2')
     warn('R2-CONV-FIRST-SENDER', 'C.1.8.2', 'C.1.8.2 sans équivalent en R2');
@@ -149,7 +199,13 @@ export function projectIcsrToR2(
       const q = Object.fromEntries(
         Object.entries(p).filter(([, v]) => !isNullFlavored(v)),
       ) as typeof p;
-      return { ...q, primaryForRegulatory: i === 0 };
+      if (q.telephone !== undefined)
+        warn(
+          'R2-CONV-REPORTER-TEL',
+          `C.2.r[${i}].2.7`,
+          'téléphone du déclarant sans équivalent en R2',
+        );
+      return { ...q, telephone: undefined, primaryForRegulatory: i === 0 };
     });
   if (c.sender.type === '7') {
     warn('R2-CONV-SENDER-TYPE', 'C.3.1', 'C.3.1 = 7 sans équivalent en R2 (6 « autre »)');
@@ -184,6 +240,7 @@ export function projectIcsrToR2(
   }
   d.sex = dropNf(d.sex, 'D.5');
   d.lastMenstrualDate = r2Date(d.lastMenstrualDate);
+  d.concomitantTherapies = undefined; // D.7.3 : sans équivalent en R2
   const hist = (list: Icsr['d']['medicalHistory']) =>
     list.map((m) => ({
       term: m.term,
@@ -287,7 +344,6 @@ export function projectIcsrToR2(
     if (g.additionalInfoText) texts.push(g.additionalInfoText);
     if (g.cumulativeDose)
       warn('R2-CONV-UNIT', `G.k[${k}].5`, 'dose cumulée : codes d’unité R2 à confirmer');
-    const first = g.reactionAssessments[0];
     const indication = g.indications[0];
     regimens.forEach((dose, r) => {
       if (dose?.dose)
@@ -338,22 +394,7 @@ export function projectIcsrToR2(
           ? [indication.term ? { term: indication.term } : { text: indication.text }]
           : [],
         actionTaken: g.actionTaken,
-        reactionAssessments: g.reactionAssessments
-          .map((a, j) => ({
-            reactionId: reactionIds.get(a.reactionId) ?? a.reactionId,
-            onsetFromStart:
-              j === 0 ? mapQty(first?.onsetFromStart, DURATION_UNIT_R3_TO_R2) : undefined,
-            onsetFromLastDose:
-              j === 0 ? mapQty(first?.onsetFromLastDose, DURATION_UNIT_R3_TO_R2) : undefined,
-            recurrence:
-              j === 0 && first?.recurrence && RECURRENCE_R3_TO_R2[first.recurrence]
-                ? first.recurrence
-                : undefined,
-            causality: a.causality,
-          }))
-          .filter(
-            (a) => a.causality.length || a.onsetFromStart || a.onsetFromLastDose || a.recurrence,
-          ),
+        reactionAssessments: projectAssessments(g.reactionAssessments, reactionIds, icsr.e),
         additionalInfoCodes: [],
         additionalInfoText: texts.length ? texts.join(' | ') : undefined,
       });
