@@ -1,0 +1,37 @@
+{
+  "name": "@biovigil/deadlines",
+  "version": "0.1.0",
+  "description": "Moteur d'échéances réglementaires de BioVigil : calcul pur (compute) et horloges injectables (propriété de M0).",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@biovigil/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "fast-check": "4.5.3",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
