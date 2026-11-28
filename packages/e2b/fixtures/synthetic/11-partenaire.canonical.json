@@ -1,0 +1,84 @@
+{
+  "batchType": "ichicsr",
+  "batchNumber": "SYNTH-PARTNER-BATCH-11",
+  "senderId": "SYNTH-CONCEDANT",
+  "receiverId": "SYNTH-BIOMED",
+  "transmissionTime": "20270302180000+0000",
+  "messages": [
+    {
+      "messageNumber": "SYNTH-PARTNER-BATCH-11-1",
+      "senderId": "SYNTH-CONCEDANT",
+      "receiverId": "SYNTH-BIOMED",
+      "creationTime": "20270302180000+0000",
+      "icsr": {
+        "c": {
+          "safetyReportId": "CA-CONCEDANTSYNTH-P0001",
+          "transmissionDate": "20270310",
+          "reportType": "1",
+          "initialReceiptDate": "20270302",
+          "latestReceiptDate": "20270302",
+          "additionalDocumentsAvailable": false,
+          "documents": [],
+          "fulfilExpeditedCriteria": true,
+          "worldwideUniqueId": "CA-CONCEDANTSYNTH-P0001",
+          "firstSender": "2",
+          "otherIdentifiers": [],
+          "linkedReports": [],
+          "primarySources": [
+            { "country": "CA", "qualification": "3", "primaryForRegulatory": true }
+          ],
+          "sender": { "type": "1", "organisation": "Concédant-Synth PV", "country": "IN" },
+          "literature": []
+        },
+        "d": {
+          "name": "SYN",
+          "ageAtOnset": { "value": 42, "unit": "a" },
+          "weightKg": 70,
+          "sex": "2",
+          "medicalHistory": [],
+          "pastDrugs": []
+        },
+        "e": [
+          {
+            "id": "R1",
+            "primarySourceReaction": "SYNTHETIC hospitalisée pour éruption",
+            "term": { "version": "29.1", "code": "19999001" },
+            "seriousness": { "hospitalisation": true },
+            "startDate": "20270301",
+            "outcome": "2",
+            "country": "CA"
+          }
+        ],
+        "f": [],
+        "g": [
+          {
+            "id": "G1",
+            "role": "1",
+            "nameAsReported": "Bio-Méthylphénidate ER SYNTH",
+            "substances": [{ "name": "methylphenidate hydrochloride" }],
+            "authorisationNumber": "00000000",
+            "authorisationCountry": "CA",
+            "mahName": "Biomed SYNTH",
+            "dosages": [{ "batchNumber": "SYNTH-LOT-01", "dosageText": "36 mg" }],
+            "indications": [],
+            "actionTaken": "1",
+            "reactionAssessments": [
+              {
+                "reactionId": "R1",
+                "causality": [
+                  { "source": "Reporter", "method": "Global introspection", "result": "Possible" }
+                ]
+              }
+            ],
+            "additionalInfoCodes": []
+          }
+        ],
+        "h": {
+          "narrative": "SYNTHETIC case. A patient in their forties was hospitalised for a rash.",
+          "senderDiagnoses": [],
+          "summaries": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "ackBatchNumber": "SYNTH-ACK-01",
+  "senderId": "SYNTH-HC",
+  "receiverId": "SYNTH-BIOMED",
+  "creationTime": "20270311090000+0000",
+  "ackedBatchNumber": "SYNTH-BATCH-01",
+  "batchCode": "AA",
+  "messages": [
+    {
+      "safetyReportId": "CA-BIOMED-2027000001",
+      "messageNumber": "SYNTH-MSG-01-1",
+      "localReportNumber": "SYNTH-AER-000001",
+      "receiptTime": "20270311085900+0000",
+      "code": "CA"
+    }
+  ],
+  "syntax": "R3"
+}

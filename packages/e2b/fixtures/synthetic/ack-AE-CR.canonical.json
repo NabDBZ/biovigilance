@@ -1,0 +1,17 @@
+{
+  "ackBatchNumber": "SYNTH-ACK-02",
+  "senderId": "SYNTH-HC",
+  "receiverId": "SYNTH-BIOMED",
+  "creationTime": "20270311090000+0000",
+  "ackedBatchNumber": "SYNTH-BATCH-01",
+  "batchCode": "AE",
+  "messages": [
+    {
+      "safetyReportId": "CA-BIOMED-2027000001",
+      "messageNumber": "SYNTH-MSG-01-1",
+      "code": "CR",
+      "errorText": "SYNTHETIC: element E.i.7 missing"
+    }
+  ],
+  "syntax": "R3"
+}

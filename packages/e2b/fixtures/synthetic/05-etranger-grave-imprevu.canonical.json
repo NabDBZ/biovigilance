@@ -1,0 +1,99 @@
+{
+  "batchType": "ichicsr",
+  "batchNumber": "SYNTH-BATCH-05",
+  "senderId": "SYNTH-BIOMED",
+  "receiverId": "SYNTH-HC",
+  "transmissionTime": "20270310150000+0000",
+  "messages": [
+    {
+      "messageNumber": "SYNTH-MSG-05-1",
+      "senderId": "SYNTH-BIOMED",
+      "receiverId": "SYNTH-HC",
+      "creationTime": "20270310150000+0000",
+      "icsr": {
+        "c": {
+          "safetyReportId": "US-BIOMED-2027000005",
+          "transmissionDate": "20270310150000+0000",
+          "reportType": "1",
+          "initialReceiptDate": "20270302",
+          "latestReceiptDate": "20270302",
+          "additionalDocumentsAvailable": false,
+          "documents": [],
+          "fulfilExpeditedCriteria": true,
+          "worldwideUniqueId": "US-BIOMED-2027000005",
+          "firstSender": "2",
+          "otherIdentifiers": [],
+          "linkedReports": [],
+          "primarySources": [
+            {
+              "givenName": "SYNTH-Prenom",
+              "familyName": "SYNTH-Nom",
+              "organisation": "SYNTH Clinique",
+              "city": "SYNTH-Ville",
+              "country": "US",
+              "qualification": "1",
+              "primaryForRegulatory": true
+            }
+          ],
+          "sender": {
+            "type": "1",
+            "organisation": "Biomed SYNTH PV",
+            "department": "Pharmacovigilance",
+            "city": "SYNTH-Ville",
+            "country": "CA",
+            "email": "pv@example.invalid"
+          },
+          "literature": []
+        },
+        "d": {
+          "name": "SYN",
+          "ageAtOnset": { "value": 42, "unit": "a" },
+          "weightKg": 70,
+          "sex": "2",
+          "medicalHistory": [],
+          "pastDrugs": []
+        },
+        "e": [
+          {
+            "id": "R1",
+            "primarySourceReaction": "SYNTHETIC acute hepatitis",
+            "primarySourceLanguage": "eng",
+            "term": { "version": "29.1", "code": "19999014" },
+            "seriousness": { "hospitalisation": true },
+            "startDate": "20270301",
+            "outcome": "2",
+            "country": "US"
+          }
+        ],
+        "f": [],
+        "g": [
+          {
+            "id": "G1",
+            "role": "1",
+            "nameAsReported": "methylphenidate (SYNTHETIC, brand not identified)",
+            "substances": [{ "name": "methylphenidate hydrochloride" }],
+            "dosages": [],
+            "indications": [],
+            "reactionAssessments": [
+              {
+                "reactionId": "R1",
+                "causality": [
+                  { "source": "Reporter", "method": "Global introspection", "result": "Possible" }
+                ]
+              }
+            ],
+            "additionalInfoCodes": [],
+            "additionalInfoText": "Brand could not be identified; presumed Biomed product (REQ-M1-011)."
+          }
+        ],
+        "h": {
+          "narrative": "SYNTHETIC case. A patient in their forties was hospitalised for a rash.",
+          "senderDiagnoses": [],
+          "summaries": [
+            { "text": "Cas SYNTHETIC. Hospitalisation pour éruption.", "language": "fre" }
+          ]
+        }
+      }
+    }
+  ]
+}

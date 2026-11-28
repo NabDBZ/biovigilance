@@ -241,7 +241,7 @@ describe('sérialiseur E2B(R2) et projection', () => {
     i.d.ageGroup = '0';
     i.c.firstSender = '1';
     i.c.fulfilExpeditedCriteria = { nullFlavor: 'NI' };
-    i.h.senderDiagnoses!.push({ version: '29.1', code: '10000001' });
+    i.h.senderDiagnoses!.push({ version: '29.1', code: '19999000' });
     i.c.literature = [
       { reference: 'SYNTH', document: { mediaType: 'application/pdf', base64: 'AA==' } },
       { reference: 'SYNTH-2' },

@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC — données fictives de test BioVigil (@biovigil/e2b) ; aucun patient réel -->
+<MCCI_IN200100UV01 ITSVersion="XML_1.0" xmlns="urn:hl7-org:v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <id root="2.16.840.1.113883.3.989.2.1.3.22" extension="SYNTH-BATCH-02"/>
+  <creationTime value="20270310150000+0000"/>
+  <responseModeCode code="D"/>
+  <interactionId root="2.16.840.1.113883.1.6" extension="MCCI_IN200100UV01"/>
+  <name code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.1"/>
+  <PORR_IN049016UV>
+    <id root="2.16.840.1.113883.3.989.2.1.3.1" extension="SYNTH-MSG-02-1"/>
+    <creationTime value="20270310150000+0000"/>
+    <interactionId root="2.16.840.1.113883.1.6" extension="PORR_IN049016UV"/>
+    <processingCode code="P"/>
+    <processingModeCode code="T"/>
+    <acceptAckCode code="AL"/>
+    <receiver typeCode="RCV">
+      <device classCode="DEV" determinerCode="INSTANCE">
+        <id root="2.16.840.1.113883.3.989.2.1.3.12" extension="SYNTH-HC"/>
+      </device>
+    </receiver>
+    <sender typeCode="SND">
+      <device classCode="DEV" determinerCode="INSTANCE">
+        <id root="2.16.840.1.113883.3.989.2.1.3.11" extension="SYNTH-BIOMED"/>
+      </device>
+    </sender>
+    <controlActProcess classCode="CACT" moodCode="EVN">
+      <code code="PORR_TE049016UV" codeSystem="2.16.840.1.113883.1.18"/>
+      <effectiveTime value="20270310150000+0000"/>
+      <subject typeCode="SUBJ">
+        <investigationEvent classCode="INVSTG" moodCode="EVN">
+          <id root="2.16.840.1.113883.3.989.2.1.3.1" extension="CA-BIOMED-2027000001"/>
+          <id root="2.16.840.1.113883.3.989.2.1.3.2" extension="CA-BIOMED-2027000001"/>
+          <code code="PAT_ADV_EVNT" codeSystem="2.16.840.1.113883.5.4"/>
+          <text>SYNTHETIC case. A patient in their forties was hospitalised for a rash. Follow-up: the patient died (SYNTHETIC).</text>
+          <statusCode code="active"/>
+          <effectiveTime>
+            <low value="20270302"/>
+          </effectiveTime>
+          <availabilityTime value="20270510"/>
+          <component typeCode="COMP">
+            <adverseEventAssessment classCode="INVSTG" moodCode="EVN">
+              <subject1 typeCode="SBJ">
+                <primaryRole classCode="INVSBJ">
+                  <player1 classCode="PSN" determinerCode="INSTANCE">
+                    <name>SYN</name>
+                    <administrativeGenderCode code="2" codeSystem="1.0.5218"/>
+                    <deceasedInd value="true"/>
+                    <deceasedTime value="20270508"/>
+                  </player1>
+                  <subjectOf2 typeCode="SBJ">
+                    <observation classCode="OBS" moodCode="EVN">
+                      <code code="3" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                      <value xsi:type="PQ" value="42" unit="a"/>
+                    </observation>
+                  </subjectOf2>
+                  <subjectOf2 typeCode="SBJ">
+                    <observation classCode="OBS" moodCode="EVN">
+                      <code code="7" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                      <value xsi:type="PQ" value="70" unit="kg"/>
+                    </observation>
+                  </subjectOf2>
+                  <subjectOf2 typeCode="SBJ">
+                    <observation classCode="OBS" moodCode="EVN">
+                      <code code="32" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                      <value xsi:type="CE" code="19999010" codeSystem="2.16.840.1.113883.6.163" codeSystemVersion="29.1"/>
+                    </observation>
+                  </subjectOf2>
+                  <subjectOf2 typeCode="SBJ">
+                    <observation classCode="OBS" moodCode="EVN">
+                      <code code="5" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                      <value xsi:type="BL" nullFlavor="UNK"/>
+                    </observation>
+                  </subjectOf2>
+                  <subjectOf2 typeCode="SBJ">
+                    <observation classCode="OBS" moodCode="EVN">
+                      <id root="ce185b2b-3585-51cb-ae50-173ffa6990ac" extension="R1"/>
+                      <code code="29" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                      <effectiveTime xsi:type="IVL_TS">
+                        <low value="20270301"/>
+                      </effectiveTime>
+                      <value xsi:type="CE" code="19999001" codeSystem="2.16.840.1.113883.6.163" codeSystemVersion="29.1">
+                        <originalText language="fre">SYNTHETIC hospitalisée pour éruption</originalText>
+                      </value>
+                      <location typeCode="LOC">
+                        <locatedEntity classCode="LOCE">
+                          <locatedPlace classCode="COUNTRY" determinerCode="INSTANCE">
+                            <code code="CA" codeSystem="1.0.3166.1.2.2"/>
+                          </locatedPlace>
+                        </locatedEntity>
+                      </location>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="30" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="ST">SYNTHETIC hospitalised for rash</value>
+                        </observation>
+                      </outboundRelationship2>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="34" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="BL" value="true"/>
+                        </observation>
+                      </outboundRelationship2>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="21" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="BL" nullFlavor="NI"/>
+                        </observation>
+                      </outboundRelationship2>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="33" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="BL" value="true"/>
+                        </observation>
+                      </outboundRelationship2>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="35" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="BL" nullFlavor="NI"/>
+                        </observation>
+                      </outboundRelationship2>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="12" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="BL" nullFlavor="NI"/>
+                        </observation>
+                      </outboundRelationship2>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="26" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="BL" nullFlavor="NI"/>
+                        </observation>
+                      </outboundRelationship2>
+                      <outboundRelationship2 typeCode="PERT">
+                        <observation classCode="OBS" moodCode="EVN">
+                          <code code="27" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                          <value xsi:type="CE" code="5" codeSystem="2.16.840.1.113883.3.989.2.1.1.11"/>
+                        </observation>
+                      </outboundRelationship2>
+                    </observation>
+                  </subjectOf2>
+                  <subjectOf2 typeCode="SBJ">
+                    <organizer classCode="CATEGORY" moodCode="EVN">
+                      <code code="4" codeSystem="2.16.840.1.113883.3.989.2.1.1.20"/>
+                      <component typeCode="COMP">
+                        <substanceAdministration classCode="SBADM" moodCode="EVN">
+                          <id root="ca0f6ac2-e0e7-5a83-af33-117f24abcfb5" extension="G1"/>
+                          <consumable typeCode="CSM">
+                            <instanceOfKind classCode="INST">
+                              <kindOfProduct classCode="MMAT" determinerCode="KIND">
+                                <name>Bio-Méthylphénidate ER SYNTH</name>
+                                <asManufacturedProduct classCode="MANU">
+                                  <subjectOf typeCode="SBJ">
+                                    <approval classCode="CNTRCT" moodCode="EVN">
+                                      <id root="2.16.840.1.113883.3.989.2.1.3.4" extension="00000000"/>
+                                      <holder typeCode="HLD">
+                                        <role classCode="HLD">
+                                          <playingOrganization classCode="ORG" determinerCode="INSTANCE">
+                                            <name>Biomed SYNTH</name>
+                                          </playingOrganization>
+                                        </role>
+                                      </holder>
+                                      <author typeCode="AUT">
+                                        <territorialAuthority classCode="TERR">
+                                          <territory classCode="NAT" determinerCode="INSTANCE">
+                                            <code code="CA" codeSystem="1.0.3166.1.2.2"/>
+                                          </territory>
+                                        </territorialAuthority>
+                                      </author>
+                                    </approval>
+                                  </subjectOf>
+                                </asManufacturedProduct>
+                                <ingredient classCode="ACTI">
+                                  <ingredientSubstance classCode="MMAT" determinerCode="KIND">
+                                    <name>methylphenidate hydrochloride</name>
+                                  </ingredientSubstance>
+                                </ingredient>
+                              </kindOfProduct>
+                            </instanceOfKind>
+                          </consumable>
+                          <outboundRelationship2 typeCode="COMP">
+                            <substanceAdministration classCode="SBADM" moodCode="EVN">
+                              <routeCode>
+                                <originalText>oral</originalText>
+                              </routeCode>
+                              <doseQuantity value="36" unit="mg"/>
+                              <consumable typeCode="CSM">
+                                <instanceOfKind classCode="INST">
+                                  <productInstanceInstance classCode="MMAT" determinerCode="INSTANCE">
+                                    <lotNumberText>SYNTH-LOT-01</lotNumberText>
+                                  </productInstanceInstance>
+                                  <kindOfProduct classCode="MMAT" determinerCode="KIND"/>
+                                </instanceOfKind>
+                              </consumable>
+                            </substanceAdministration>
+                          </outboundRelationship2>
+                          <inboundRelationship typeCode="CAUS">
+                            <act classCode="ACT" moodCode="EVN">
+                              <code code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.15"/>
+                            </act>
+                          </inboundRelationship>
+                        </substanceAdministration>
+                      </component>
+                    </organizer>
+                  </subjectOf2>
+                </primaryRole>
+              </subject1>
+              <component typeCode="COMP">
+                <causalityAssessment classCode="OBS" moodCode="EVN">
+                  <code code="20" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                  <value xsi:type="CE" code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.13"/>
+                  <subject2 typeCode="SUBJ">
+                    <productUseReference classCode="SBADM" moodCode="EVN">
+                      <id root="ca0f6ac2-e0e7-5a83-af33-117f24abcfb5" extension="G1"/>
+                    </productUseReference>
+                  </subject2>
+                </causalityAssessment>
+              </component>
+              <component typeCode="COMP">
+                <causalityAssessment classCode="OBS" moodCode="EVN">
+                  <code code="39" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                  <value xsi:type="ST">Possible</value>
+                  <methodCode>
+                    <originalText>Global introspection</originalText>
+                  </methodCode>
+                  <author typeCode="AUT">
+                    <assignedEntity classCode="ASSIGNED">
+                      <code>
+                        <originalText>Reporter</originalText>
+                      </code>
+                    </assignedEntity>
+                  </author>
+                  <subject1 typeCode="SUBJ">
+                    <adverseEffectReference classCode="OBS" moodCode="EVN">
+                      <id root="ce185b2b-3585-51cb-ae50-173ffa6990ac" extension="R1"/>
+                    </adverseEffectReference>
+                  </subject1>
+                  <subject2 typeCode="SUBJ">
+                    <productUseReference classCode="SBADM" moodCode="EVN">
+                      <id root="ca0f6ac2-e0e7-5a83-af33-117f24abcfb5" extension="G1"/>
+                    </productUseReference>
+                  </subject2>
+                </causalityAssessment>
+              </component>
+              <component1 typeCode="COMP">
+                <observationEvent classCode="OBS" moodCode="EVN">
+                  <code code="36" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+                  <value xsi:type="ED" language="fre">Cas SYNTHETIC. Hospitalisation pour éruption.</value>
+                </observationEvent>
+              </component1>
+            </adverseEventAssessment>
+          </component>
+          <component typeCode="COMP">
+            <observationEvent classCode="OBS" moodCode="EVN">
+              <code code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+              <value xsi:type="BL" value="false"/>
+            </observationEvent>
+          </component>
+          <component typeCode="COMP">
+            <observationEvent classCode="OBS" moodCode="EVN">
+              <code code="23" codeSystem="2.16.840.1.113883.3.989.2.1.1.19"/>
+              <value xsi:type="BL" value="true"/>
+            </observationEvent>
+          </component>
+          <outboundRelationship typeCode="SPRT">
+            <relatedInvestigation classCode="INVSTG" moodCode="EVN">
+              <code code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.22"/>
+              <subjectOf2 typeCode="SUBJ">
+                <controlActEvent classCode="CACT" moodCode="EVN">
+                  <author typeCode="AUT">
+                    <assignedEntity classCode="ASSIGNED">
+                      <code code="2" codeSystem="2.16.840.1.113883.3.989.2.1.1.3"/>
+                    </assignedEntity>
+                  </author>
+                </controlActEvent>
+              </subjectOf2>
+            </relatedInvestigation>
+          </outboundRelationship>
+          <outboundRelationship typeCode="SPRT">
+            <priorityNumber value="1"/>
+            <relatedInvestigation classCode="INVSTG" moodCode="EVN">
+              <code code="2" codeSystem="2.16.840.1.113883.3.989.2.1.1.22"/>
+              <subjectOf2 typeCode="SUBJ">
+                <controlActEvent classCode="CACT" moodCode="EVN">
+                  <author typeCode="AUT">
+                    <assignedEntity classCode="ASSIGNED">
+                      <addr>
+                        <city>SYNTH-Ville</city>
+                      </addr>
+                      <assignedPerson classCode="PSN" determinerCode="INSTANCE">
+                        <name>
+                          <given>SYNTH-Prenom</given>
+                          <family>SYNTH-Nom</family>
+                        </name>
+                        <asQualifiedEntity classCode="QUAL">
+                          <code code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.6"/>
+                        </asQualifiedEntity>
+                        <asLocatedEntity classCode="LOCE">
+                          <location classCode="COUNTRY" determinerCode="INSTANCE">
+                            <code code="CA" codeSystem="1.0.3166.1.2.2"/>
+                          </location>
+                        </asLocatedEntity>
+                      </assignedPerson>
+                      <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                        <assignedEntity classCode="ASSIGNED">
+                          <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                            <name>SYNTH Clinique</name>
+                          </representedOrganization>
+                        </assignedEntity>
+                      </representedOrganization>
+                    </assignedEntity>
+                  </author>
+                </controlActEvent>
+              </subjectOf2>
+            </relatedInvestigation>
+          </outboundRelationship>
+          <subjectOf1 typeCode="SUBJ">
+            <controlActEvent classCode="CACT" moodCode="EVN">
+              <author typeCode="AUT">
+                <assignedEntity classCode="ASSIGNED">
+                  <code code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.7"/>
+                  <addr>
+                    <city>SYNTH-Ville</city>
+                  </addr>
+                  <telecom value="mailto:pv@example.invalid"/>
+                  <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                    <name>Pharmacovigilance</name>
+                    <assignedEntity classCode="ASSIGNED">
+                      <representedOrganization classCode="ORG" determinerCode="INSTANCE">
+                        <name>Biomed SYNTH PV</name>
+                        <addr>
+                          <country>CA</country>
+                        </addr>
+                      </representedOrganization>
+                    </assignedEntity>
+                  </representedOrganization>
+                </assignedEntity>
+              </author>
+            </controlActEvent>
+          </subjectOf1>
+          <subjectOf2 typeCode="SUBJ">
+            <investigationCharacteristic classCode="OBS" moodCode="EVN">
+              <code code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.23"/>
+              <value xsi:type="CE" code="1" codeSystem="2.16.840.1.113883.3.989.2.1.1.2"/>
+            </investigationCharacteristic>
+          </subjectOf2>
+        </investigationEvent>
+      </subject>
+    </controlActProcess>
+  </PORR_IN049016UV>
+  <receiver typeCode="RCV">
+    <device classCode="DEV" determinerCode="INSTANCE">
+      <id root="2.16.840.1.113883.3.989.2.1.3.14" extension="SYNTH-HC"/>
+    </device>
+  </receiver>
+  <sender typeCode="SND">
+    <device classCode="DEV" determinerCode="INSTANCE">
+      <id root="2.16.840.1.113883.3.989.2.1.3.13" extension="SYNTH-BIOMED"/>
+    </device>
+  </sender>
+</MCCI_IN200100UV01>

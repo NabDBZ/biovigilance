@@ -48,7 +48,7 @@ export function syntheticIcsr(overrides: Partial<IcsrInput> = {}): IcsrInput {
         primarySourceReaction: 'SYNTHETIC hospitalisée pour éruption',
         primarySourceLanguage: 'fre',
         translation: 'SYNTHETIC hospitalised for rash',
-        term: { version: '29.1', code: '10037844' },
+        term: { version: '29.1', code: '19999001' },
         seriousness: { hospitalisation: true },
         startDate: '20270301',
         outcome: '2',

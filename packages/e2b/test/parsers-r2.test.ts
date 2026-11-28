@@ -29,7 +29,7 @@ describe('analyseur R2', () => {
       lastMenstrualDate: '20260601',
       weightKg: 60,
       heightCm: 165,
-      medicalHistory: [{ term: { version: '29.1', code: '10020772' }, continuing: false }],
+      medicalHistory: [{ term: { version: '29.1', code: '19999002' }, continuing: false }],
       medicalHistoryText: 'SYNTHETIC parent history',
     };
     i.d.death = {

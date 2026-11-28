@@ -108,7 +108,7 @@ describe('sérialiseur R3 — enveloppe, sections C et D', () => {
       lastMenstrualDate: '20260601',
       medicalHistory: [
         {
-          term: { version: '29.1', code: '10020772' },
+          term: { version: '29.1', code: '19999002' },
           startDate: '2020',
           continuing: true,
           comments: 'SYNTHETIC',
@@ -122,15 +122,15 @@ describe('sérialiseur R3 — enveloppe, sections C et D', () => {
         {
           name: 'SYNTH-Drug',
           startDate: '2019',
-          indication: { version: '29.1', code: '10020772' },
-          reaction: { version: '29.1', code: '10037844' },
+          indication: { version: '29.1', code: '19999002' },
+          reaction: { version: '29.1', code: '19999001' },
         },
       ],
       death: {
         date: '20270305',
-        reportedCauses: [{ term: { version: '29.1', code: '10011906' } }, { text: 'SYNTHETIC' }],
+        reportedCauses: [{ term: { version: '29.1', code: '19999004' } }, { text: 'SYNTHETIC' }],
         autopsyDone: true,
-        autopsyCauses: [{ term: { version: '29.1', code: '10011906' }, text: 'SYNTH' }],
+        autopsyCauses: [{ term: { version: '29.1', code: '19999004' }, text: 'SYNTH' }],
       },
       parent: {
         name: 'SYP',
@@ -139,7 +139,7 @@ describe('sérialiseur R3 — enveloppe, sections C et D', () => {
         lastMenstrualDate: '20260601',
         weightKg: 60,
         heightCm: 165,
-        medicalHistory: [{ term: { version: '29.1', code: '10020772' } }],
+        medicalHistory: [{ term: { version: '29.1', code: '19999002' } }],
         medicalHistoryText: 'SYNTHETIC parent history',
       },
     };

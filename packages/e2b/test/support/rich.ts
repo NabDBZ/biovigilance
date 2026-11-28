@@ -83,13 +83,13 @@ export function richIcsr(): IcsrInput {
       lastMenstrualDate: '20270201',
       medicalHistory: [
         {
-          term: { version: '29.1', code: '10020772' },
+          term: { version: '29.1', code: '19999002' },
           startDate: '2019',
           continuing: true,
           comments: 'SYNTHETIC comment',
           familyHistory: false,
         },
-        { term: { version: '29.1', code: '10012601' }, endDate: { nullFlavor: 'UNK' } },
+        { term: { version: '29.1', code: '19999003' }, endDate: { nullFlavor: 'UNK' } },
       ],
       medicalHistoryText: 'SYNTHETIC history text',
       concomitantTherapies: true,
@@ -98,13 +98,13 @@ export function richIcsr(): IcsrInput {
           name: 'SYNTH-Past',
           startDate: '2018',
           endDate: '2019',
-          indication: { version: '29.1', code: '10020772' },
-          reaction: { version: '29.1', code: '10037844' },
+          indication: { version: '29.1', code: '19999002' },
+          reaction: { version: '29.1', code: '19999001' },
         },
       ],
       death: {
         date: '20270305',
-        reportedCauses: [{ term: { version: '29.1', code: '10011906' }, text: 'SYNTH cause' }],
+        reportedCauses: [{ term: { version: '29.1', code: '19999004' }, text: 'SYNTH cause' }],
         autopsyDone: { nullFlavor: 'UNK' },
         autopsyCauses: [{ text: 'SYNTH autopsy' }],
       },
@@ -121,7 +121,7 @@ export function richIcsr(): IcsrInput {
       {
         id: 'R2',
         primarySourceReaction: 'SYNTHETIC nausea',
-        term: { version: '29.1', code: '10028813' },
+        term: { version: '29.1', code: '19999005' },
         outcome: '0',
       },
     ],
@@ -129,7 +129,7 @@ export function richIcsr(): IcsrInput {
       {
         date: '20270302',
         name: 'SYNTH ALT',
-        term: { version: '29.1', code: '10001551' },
+        term: { version: '29.1', code: '19999006' },
         resultCode: '1',
         resultValue: 120,
         resultUnit: 'U/L',
@@ -170,7 +170,7 @@ export function richIcsr(): IcsrInput {
         cumulativeDose: { value: 2124, unit: 'mg' },
         gestationAtExposure: { value: 8, unit: 'wk' },
         indications: [
-          { text: 'SYNTH ADHD', term: { version: '29.1', code: '10003736' } },
+          { text: 'SYNTH ADHD', term: { version: '29.1', code: '19999007' } },
           { text: 'SYNTH only text' },
         ],
         actionTaken: '1',
@@ -199,7 +199,7 @@ export function richIcsr(): IcsrInput {
     h: {
       narrative: 'SYNTHETIC narrative for a fictional patient.',
       reporterComments: 'SYNTHETIC reporter comment',
-      senderDiagnoses: [{ version: '29.1', code: '10037844' }],
+      senderDiagnoses: [{ version: '29.1', code: '19999001' }],
       senderComments: 'SYNTHETIC sender comment',
       summaries: [{ text: 'Résumé SYNTHETIC en français.', language: 'fre' }],
     },

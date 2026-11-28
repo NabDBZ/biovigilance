@@ -90,3 +90,16 @@ Toutes les données de test et fixtures sont SYNTHETIC (aucun patient ni déclar
 - Projection R2 complétée : téléphone du déclarant et D.7.3 retirés (sans équivalent connu en R2).
 - Couverture : les fichiers `index.ts` porteurs de logique sont désormais inclus dans la mesure.
 - REQ : REQ-M1-037 (tolérance des fichiers partenaires), validation §12 point 4 (aller-retour).
+
+## M1-11 — ACK et fixtures synthétiques (2026-11-28)
+
+- `src/ack` : génération et analyse des ACK R3 (`MCCI_IN200101UV01`) et R2 (`ichicsrack`, codes
+  01/02/03 → AA/AE/AR et 01/02 → CA/CR, **non vérifiés**), rapprochement `reconcileAck`
+  (AR → `ack_rejected` ; CR → `ack_error` ; CA → `ack_accepted` ; message non confirmé sous AE →
+  `ack_error`, valeur prudente ; ACK et entrées orphelins signalés).
+- `fixtures/synthetic/` : 10 cas R3, 1 cas partenaire R2, 3 ACK, chacun avec son
+  `*.canonical.json`, et `README.md` (REQ couverts). Instances « golden » régénérables
+  (`UPDATE_FIXTURES=1`), formatées comme `pnpm format`. Codes MedDRA **fictifs** (19999xxx) ;
+  les données de test existantes ont été converties à ces codes fictifs.
+- Dépendance de développement : `prettier` 3.6.2 (formatage des fixtures générées).
+- REQ : REQ-M1-039 (et REQ des fixtures, voir README).

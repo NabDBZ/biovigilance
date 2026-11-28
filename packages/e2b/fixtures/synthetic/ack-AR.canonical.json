@@ -1,0 +1,11 @@
+{
+  "ackBatchNumber": "SYNTH-ACK-03",
+  "senderId": "SYNTH-HC",
+  "receiverId": "SYNTH-BIOMED",
+  "creationTime": "20270311090000+0000",
+  "ackedBatchNumber": "SYNTH-BATCH-01",
+  "batchCode": "AR",
+  "batchComment": "SYNTHETIC: batch could not be parsed",
+  "messages": [],
+  "syntax": "R3"
+}
