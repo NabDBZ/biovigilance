@@ -2,7 +2,7 @@
   "name": "biovigil",
   "private": true,
   "version": "0.0.0",
-  "description": "BioVigil \u2014 plateforme de pharmacovigilance et d'affaires r\u00e9glementaires de Biomed",
+  "description": "BioVigil — plateforme de pharmacovigilance et d'affaires réglementaires de Biomed",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.0.0"
