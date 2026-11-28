@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Homologations",
+    "description": "Suivi des homologations et veille réglementaire"
+  },
+  "nav": {
+    "main": "Homologations"
+  }
+}

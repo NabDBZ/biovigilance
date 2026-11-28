@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Rapports et signaux",
+    "description": "Rapports périodiques, signaux et gestion des risques"
+  },
+  "nav": {
+    "main": "Rapports et signaux"
+  }
+}

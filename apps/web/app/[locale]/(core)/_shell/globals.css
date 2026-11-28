@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@biovigil/ui/theme.css';
+
+/* Classes utilisées par les composants partagés (paquet @biovigil/ui). */
+@source '../../../../../../packages/ui/src';

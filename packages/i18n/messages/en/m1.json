@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Individual cases (ICSR)",
+    "description": "Adverse reaction reports and E2B(R3)"
+  },
+  "nav": {
+    "main": "Individual cases (ICSR)"
+  }
+}

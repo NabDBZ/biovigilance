@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Literature monitoring",
+    "description": "Literature searches and screening"
+  },
+  "nav": {
+    "main": "Literature monitoring"
+  }
+}

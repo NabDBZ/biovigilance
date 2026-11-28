@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Registrations",
+    "description": "Registration tracking and regulatory intelligence"
+  },
+  "nav": {
+    "main": "Registrations"
+  }
+}

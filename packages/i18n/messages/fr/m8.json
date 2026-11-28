@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Statistiques",
+    "description": "Tableaux de bord et statistiques consolidés"
+  },
+  "nav": {
+    "main": "Statistiques"
+  }
+}

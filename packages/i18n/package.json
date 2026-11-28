@@ -1,0 +1,30 @@
+{
+  "name": "@biovigil/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Messages d'interface FR/EN de BioVigil, organisés par module (core, m1 à m8), et règle ESLint « aucun texte en dur ».",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./eslint": "./eslint/no-hardcoded-text.js",
+    "./messages/*": "./messages/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "eslint-plugin-react": "7.37.5"
+  },
+  "peerDependencies": {
+    "eslint": "^9"
+  }
+}

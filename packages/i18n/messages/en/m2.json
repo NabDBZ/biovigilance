@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Reports and signals",
+    "description": "Periodic reports, signals and risk management"
+  },
+  "nav": {
+    "main": "Reports and signals"
+  }
+}
