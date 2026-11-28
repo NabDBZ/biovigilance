@@ -2,6 +2,12 @@
 
 Versionnement sémantique ; voir `.changeset/README.md`. Les changements non publiés sont dans `.changeset/*.md`.
 
+## Non publié — M0-05 Catalogue d'événements (changeset `m0-05-catalogue-evenements`, mineure)
+
+- `events/index.ts` : enveloppe (`EventEnvelope`, `eventEnvelopeSchema`, `parseEventEnvelope`), `EventDef`, `EventBus`, `defineEvent` (préfixe du module émetteur selon 04 §3.1, `schemaVersion` ≥ 1, charge utile objet strict).
+- Contrôle « pas de PII » : `FORBIDDEN_EVENT_PAYLOAD_FIELDS`, `isForbiddenPayloadField`, `inspectEventPayloadSchema` (champs interdits, objets non stricts, types ouverts), appliqué par `defineEvent` et par le lint CI des registres.
+- `events/core.ts` : les 38 événements `core.*` (M0 §8.1 = registre 04 §3.3), schémas Zod `.strict()`, `CORE_EVENTS`.
+
 ## 0.1.0 — M0-59 Contrats v0.1 : décisions d'intégration (2026-11-28) — jalon C0
 
 Intègre les décisions de `04_registres_transverses.md` §1 :

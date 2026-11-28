@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CORE_PERMISSION_CODES, m0Api } from '../src/index.js';
+import { CORE_EVENTS, CORE_PERMISSION_CODES, m0Api } from '../src/index.js';
 import { generateM0OpenApiDocument } from '../src/openapi.js';
 
 const SPECIAL_ACCESS = ['public', 'session', 'internal', 'service_account', 'esign.by_meaning'];
@@ -34,6 +34,11 @@ describe('API REST M0', () => {
   it('M0 ne publie que des événements core.*', () => {
     for (const r of routes)
       for (const e of r.events ?? []) expect(e.startsWith('core.')).toBe(true);
+  });
+
+  it('chaque événement publié par un endpoint a son schéma dans events/core.ts', () => {
+    const names = new Set<string>(CORE_EVENTS.map((e) => e.name));
+    for (const r of routes) for (const e of r.events ?? []) expect(names.has(e), e).toBe(true);
   });
 
   it('génère le document OpenAPI complet', () => {

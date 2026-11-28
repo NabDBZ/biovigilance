@@ -17,7 +17,9 @@ import {
   EVENT_REGISTRY,
   RULE_CODE_REGISTRY,
 } from '../../../packages/contracts/src/registry/index.js';
-import { lintManifest, lintManifests } from '../src/lint.js';
+import { CORE_EVENTS } from '../../../packages/contracts/src/events/index.js';
+import * as contracts from '../../../packages/contracts/src/index.js';
+import { collectEventDefs, lintEventDefs, lintManifest, lintManifests } from '../src/lint.js';
 
 const MODULES: ModuleCode[] = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
 
@@ -67,9 +69,11 @@ function simulatedManifest(module: ModuleCode): BiovigilModuleManifest {
     contractsVersion: '^0.1.0',
     permissions: [],
     entityTypes: [],
-    events: EVENT_REGISTRY.filter((e) => e.emitter === module).map((e) =>
-      fakeEvent(e.name, module),
-    ),
+    // M0 déclare ses vrais schémas (M0-05) ; les autres modules, des schémas simulés.
+    events:
+      module === 'm0'
+        ? [...CORE_EVENTS]
+        : EVENT_REGISTRY.filter((e) => e.emitter === module).map((e) => fakeEvent(e.name, module)),
     deadlineRules: RULE_CODE_REGISTRY.filter(
       (r) => r.module === module && r.status === 'active' && !r.isPattern && r.shape !== null,
     ).map((r) => fakeRule(r.code, module, r.shape!)),
@@ -93,6 +97,33 @@ describe('manifestes simulés des 8 modules', () => {
     const errors = lintManifest(m4).join('\n');
     expect(errors).toContain('EVENT_PREFIX_OWNER');
     expect(errors).toContain('EVENT_EMITTER');
+  });
+
+  it('les événements déclarés dans les contrats sont conformes (contrôle 2)', () => {
+    const defs = collectEventDefs(contracts as unknown as Record<string, unknown>);
+    expect(defs.length).toBeGreaterThanOrEqual(38);
+    expect(lintEventDefs(defs)).toEqual([]);
+  });
+
+  it('refuse une charge utile avec PII ou non stricte', () => {
+    const m1 = simulatedManifest('m1');
+    m1.events = [
+      {
+        name: 'icsr.case.created',
+        schemaVersion: 1,
+        owner: 'm1',
+        payload: z.object({ caseId: z.string(), patient_name: z.string() }).strict(),
+      },
+      {
+        name: 'icsr.case.updated',
+        schemaVersion: 1,
+        owner: 'm1',
+        payload: z.object({ caseId: z.string() }),
+      },
+    ];
+    const errors = lintManifest(m1).join('\n');
+    expect(errors).toContain('[EVENT_PAYLOAD_FORBIDDEN_FIELD] icsr.case.created : $.patient_name');
+    expect(errors).toContain('[EVENT_PAYLOAD_NON_STRICT_OBJECT] icsr.case.updated');
   });
 
   it('refuse un événement absent du registre', () => {

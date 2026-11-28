@@ -2,8 +2,10 @@
  * Bus d'événements interne avec outbox transactionnelle (M0 §7.1.11 ; implémentation
  * `packages/events`).
  *
- * Nom : `préfixe.entité.verbe_passé` ; un préfixe appartient à un seul module ; charges utiles
- * sans PII (validées par Zod) ; livraison au moins une fois, consommateurs idempotents.
+ * Nom : `préfixe.entité.verbe_passé` ; un préfixe appartient à un seul module
+ * (`04_registres_transverses.md` §3.1) ; charges utiles **sans PII** (identifiants, codes,
+ * dates, booléens), validées par des schémas Zod stricts ; livraison au moins une fois,
+ * consommateurs idempotents (`ProcessedEvent`).
  *
  * @packageDocumentation
  */
@@ -23,8 +25,8 @@ export interface EventEnvelope<TName extends string = string, TPayload = unknown
 }
 
 /** Définition d'un événement : nom, version du schéma, schéma de la charge utile, module émetteur. */
-export interface EventDef<TPayload = unknown> {
-  name: string;
+export interface EventDef<TPayload = unknown, TName extends string = string> {
+  name: TName;
   schemaVersion: number;
   payload: z.ZodType<TPayload>;
   owner: ModuleCode;
@@ -49,3 +51,6 @@ export interface EventBus {
     opts?: { retries?: number; backoffMs?: number },
   ): void;
 }
+
+export * from './define.js';
+export * from './core.js';

@@ -9,7 +9,11 @@
  */
 import { readFile } from 'node:fs/promises';
 import type { BiovigilModuleManifest } from '../../../packages/contracts/src/manifest.js';
-import type { EventDef } from '../../../packages/contracts/src/events/index.js';
+import type { ZodTypeAny } from 'zod';
+import {
+  inspectEventPayloadSchema,
+  type EventDef,
+} from '../../../packages/contracts/src/events/index.js';
 import {
   EVENT_NAME_PATTERN,
   EVENT_PREFIXES,
@@ -89,6 +93,10 @@ export function lintEventDefs(defs: readonly EventDef[]): LintErrors {
     }
     if (!Number.isInteger(def.schemaVersion) || def.schemaVersion < 1) {
       errors.push(`[EVENT_SCHEMA_VERSION] ${def.name} : schemaVersion entier ≥ 1 attendu`);
+    }
+    // Règle « pas de PII dans les charges utiles » (04 §3.2, règle 6) et objets stricts.
+    for (const issue of inspectEventPayloadSchema(def.payload as ZodTypeAny)) {
+      errors.push(`[EVENT_PAYLOAD_${issue.problem.toUpperCase()}] ${def.name} : ${issue.path}`);
     }
   }
   return errors;
