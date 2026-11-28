@@ -22,6 +22,10 @@
     "./m4": {
       "types": "./dist/m4/index.d.ts",
       "default": "./dist/m4/index.js"
+    },
+    "./m1": {
+      "types": "./dist/m1/index.d.ts",
+      "default": "./dist/m1/index.js"
     }
   },
   "files": [

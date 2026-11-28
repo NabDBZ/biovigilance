@@ -21,6 +21,15 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 - `deadlines/m4.ts` : 41 règles `M4_*` construites depuis le registre généré (`m4Rule`) ; `M4_RSD_MONTH_END_COUNT` en attente (QO-86, `M4_PENDING_RULES`).
 - `m4/manifest.ts` : `m4Manifest` (permissions, règles, événements, 26 abonnements dont les 14 de la colonne 4 et `icsr.case.special_situation_flagged` pour INT-05).
 
+## Non publié — M1-01 Contrats M1 (changeset `m1-01-contrats`, mineure)
+
+- Point d'entrée `src/m1/index.ts` (sous-chemin `@biovigil/contracts/m1`, export à ajouter dans `package.json`) : énumérations M1 (§3, §5), DTO Zod stricts de l'API `/api/v1/m1` (réception, littérature DC-M3-01/02, cas et versions C à H, triage, causalité, signatures `EsignProof`, messages E2B, suivis, doublons, RSI, MedDRA, ententes et réconciliations, API agrégée sans PII DC-M2-03, métriques, tableau de bord, exports, indicateurs), champs PII marqués (`pii()`, `collectPiiPaths`, valeur masquée par défaut).
+- `M1_ROUTES` : 51 endpoints (permission, schémas, événements) ; `M1_PERMISSIONS` : 40 permissions `m1.*` (§4) ; `M1_FEATURE_FLAGS` : 13 indicateurs à valeur prudente (§6, INT-15).
+- `src/events/m1/index.ts` : 28 événements `icsr.*` (`defineEvent`, `schemaVersion` 1, sans PII) ; `icsr.config.flag_changed` non déclaré (remplacé, INT-15).
+- `src/deadlines/m1.ts` : 16 règles datées `M1_*` construites depuis le registre généré (`m1Rule` contrôle code, module, statut et forme), classe de conservation `M1_HC_CASE_RETENTION_25Y` (INT-10) ; `M1_HC_DOWNGRADE_STOP` traité comme action.
+- `M1_MANIFEST` : permissions, 12 types d'entités, règles, événements, 17 abonnements (dont les 7 de la colonne 4 de 04 §3.3), conservation, navigation ; lint des registres vert (`test/m1`).
+- Demandes : `docs/contract-requests/2026-11-28-m1-decisions-04.md` (consignation), `2026-11-28-m1-contrats.md` (export, flags du manifeste, métadonnée PII, valeurs par planification, corrections du registre).
+
 ## Non publié — M0-05 Catalogue d'événements (changeset `m0-05-catalogue-evenements`, mineure)
 
 - `events/index.ts` : enveloppe (`EventEnvelope`, `eventEnvelopeSchema`, `parseEventEnvelope`), `EventDef`, `EventBus`, `defineEvent` (préfixe du module émetteur selon 04 §3.1, `schemaVersion` ≥ 1, charge utile objet strict).
