@@ -19,7 +19,12 @@ import type {
   UUID,
 } from './common.js';
 
-/** Rôles RBAC de base (`01_architecture.md` §6). */
+/**
+ * Les 11 rôles RBAC (`01_architecture.md` §6, `04_registres_transverses.md` §5.1) : 8 rôles de
+ * base, plus `employee` (INT-13), `privacy_officer` (DC-M7-01) et `executive_reader` (CR-M5-03).
+ * Les désignations réglementaires (`rp`, `qp`, `qhp`…) ne sont pas des rôles RBAC
+ * (`RegulatoryRole`).
+ */
 export const ROLE_CODES = [
   'admin_system',
   'pv_head',
@@ -29,6 +34,9 @@ export const ROLE_CODES = [
   'regulatory_affairs',
   'medical_reviewer',
   'read_only_auditor',
+  'employee',
+  'privacy_officer',
+  'executive_reader',
 ] as const;
 
 /** Code d'un rôle RBAC. */
@@ -42,10 +50,14 @@ export interface RoleDef {
   code: RoleCode;
   /** Rôle privilégié : son attribution exige une seconde approbation. */
   privileged: boolean;
+  /** Rôle attribué automatiquement à tout compte humain actif (`employee`). */
+  automatic?: boolean;
+  /** Le rôle ne permet aucune écriture ni signature (lecture seule). */
+  readOnly?: boolean;
   labelKey: string;
 }
 
-/** Rôles RBAC et leur caractère privilégié. */
+/** Rôles RBAC et leur caractère privilégié (`04_registres_transverses.md` §5.1). */
 export const ROLE_DEFINITIONS: readonly RoleDef[] = [
   { code: 'admin_system', privileged: true, labelKey: 'roles.admin_system' },
   { code: 'pv_head', privileged: true, labelKey: 'roles.pv_head' },
@@ -54,7 +66,27 @@ export const ROLE_DEFINITIONS: readonly RoleDef[] = [
   { code: 'qa', privileged: true, labelKey: 'roles.qa' },
   { code: 'regulatory_affairs', privileged: false, labelKey: 'roles.regulatory_affairs' },
   { code: 'medical_reviewer', privileged: false, labelKey: 'roles.medical_reviewer' },
-  { code: 'read_only_auditor', privileged: false, labelKey: 'roles.read_only_auditor' },
+  {
+    code: 'read_only_auditor',
+    privileged: false,
+    readOnly: true,
+    labelKey: 'roles.read_only_auditor',
+  },
+  { code: 'employee', privileged: false, automatic: true, labelKey: 'roles.employee' },
+  { code: 'privacy_officer', privileged: true, labelKey: 'roles.privacy_officer' },
+  {
+    code: 'executive_reader',
+    privileged: false,
+    readOnly: true,
+    labelKey: 'roles.executive_reader',
+  },
+];
+
+/** Rôles qui ne signent jamais (aucune signification ; M0 §4.1, 04 §5.1). */
+export const NON_SIGNING_ROLES: readonly RoleCode[] = [
+  'admin_system',
+  'read_only_auditor',
+  'executive_reader',
 ];
 
 /** Durée maximale d'un compte inspecteur `read_only_auditor`, en jours (M0 §4.1). */
@@ -181,19 +213,24 @@ export const CORE_PERMISSIONS: readonly CorePermissionDef[] = [
   perm('core.role.assign', ['admin_system', 'pv_head', 'qp_rsd', 'qa'], ['pv_head', 'qp_rsd']),
   perm('core.role.approve', ['pv_head', 'qa'], ['pv_head']),
   perm('core.access.report', ['admin_system', 'pv_head', 'qp_rsd', 'qa', 'read_only_auditor']),
-  perm('core.audit.read', ALL_BASE, [
-    'admin_system',
-    'pv_specialist',
-    'qp_rsd',
-    'regulatory_affairs',
-    'medical_reviewer',
-  ]),
+  perm(
+    'core.audit.read',
+    [...ALL_BASE, 'privacy_officer'],
+    [
+      'admin_system',
+      'pv_specialist',
+      'qp_rsd',
+      'regulatory_affairs',
+      'medical_reviewer',
+      'privacy_officer',
+    ],
+  ),
   perm('core.audit.export', ['pv_head', 'qp_rsd', 'qa', 'read_only_auditor']),
   perm('core.audit.verify_chain', ['admin_system', 'qa', 'read_only_auditor']),
   perm(
     'core.pii.unmask',
-    ['pv_head', 'pv_specialist', 'qa', 'medical_reviewer', 'read_only_auditor'],
-    ['qa', 'read_only_auditor'],
+    ['pv_head', 'pv_specialist', 'qa', 'medical_reviewer', 'read_only_auditor', 'privacy_officer'],
+    ['qa', 'read_only_auditor', 'privacy_officer'],
   ),
   perm('core.document.read', ALL_BASE, ['admin_system', 'read_only_auditor']),
   perm('core.document.create', AUTHORS),
@@ -212,14 +249,14 @@ export const CORE_PERMISSIONS: readonly CorePermissionDef[] = [
   perm('core.template.manage', ['pv_head', 'qp_rsd', 'qa', 'regulatory_affairs']),
   perm('core.import.run', ['pv_head', 'pv_specialist', 'qp_rsd', 'qa', 'regulatory_affairs']),
   perm('core.import.review', ['pv_head', 'qp_rsd', 'qa', 'regulatory_affairs']),
-  perm('core.search.use', ALL_BASE, ['admin_system']),
-  perm('core.referential.read', ALL_BASE),
+  perm('core.search.use', [...ALL_BASE, 'executive_reader'], ['admin_system', 'executive_reader']),
+  perm('core.referential.read', [...ALL_BASE, 'executive_reader']),
   perm(
     'core.referential.write',
     ['pv_head', 'qp_rsd', 'qa', 'regulatory_affairs'],
     ['pv_head', 'qp_rsd'],
   ),
-  perm('core.deadline.read', ALL_BASE),
+  perm('core.deadline.read', [...ALL_BASE, 'executive_reader']),
   perm('core.deadline.waive', ['pv_head', 'qp_rsd', 'qa'], ['qp_rsd']),
   perm('core.task.assign', ['pv_head', 'qp_rsd', 'qa', 'regulatory_affairs']),
   perm('core.settings.propose', ['admin_system']),
@@ -229,7 +266,7 @@ export const CORE_PERMISSIONS: readonly CorePermissionDef[] = [
   perm('core.holiday.manage', ['admin_system', 'qa']),
   perm('core.system.info', ['admin_system', 'qa', 'read_only_auditor']),
   perm('core.inspection.manage', ['pv_head', 'qp_rsd', 'qa']),
-  perm('core.transfer_authorization.manage', ['pv_head', 'qa'], ['pv_head']),
+  perm('core.transfer_authorization.manage', ['pv_head', 'qa', 'privacy_officer'], ['pv_head']),
 ];
 
 /** Ressource évaluée par une décision d'autorisation. */

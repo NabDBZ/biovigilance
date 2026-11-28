@@ -17,12 +17,16 @@ import {
 } from './common.js';
 import {
   authorizationStatusSchema,
+  authorizationTypeSchema,
   dinSchema,
   dinStatusSchema,
   organizationRoleSchema,
+  partnerTypeSchema,
   productStatusSchema,
+  regulatoryRoleSchema,
   rsdScheduleSchema,
   rsdSymbolSchema,
+  type RegulatoryRole,
 } from './enums.js';
 
 /** Types de référentiels gérés par M0. */
@@ -40,18 +44,11 @@ export type ReferentialKind = (typeof REFERENTIAL_KINDS)[number];
 /** Schéma d'un {@link ReferentialKind}. */
 export const referentialKindSchema = z.enum(REFERENTIAL_KINDS);
 
-/** Désignations réglementaires interrogeables par `listPersonsByRole`. */
-export const PERSON_LOOKUP_ROLES = [
-  'rp',
-  'qp',
-  'aqp',
-  'pv_head',
-  'pv_head_alternate',
-  'qa_head',
-  'privacy_officer',
-] as const;
-/** Désignation réglementaire interrogeable. */
-export type PersonLookupRole = (typeof PERSON_LOOKUP_ROLES)[number];
+/**
+ * Désignation réglementaire interrogeable par `listPersonsByRole` : toute
+ * {@link RegulatoryRole}, y compris `qhp` (DC-M2-04, A19).
+ */
+export type PersonLookupRole = RegulatoryRole;
 
 /** Numéro d'entreprise du Québec (10 chiffres). */
 export const neqSchema = z.string().regex(/^\d{10}$/, 'NEQ à 10 chiffres attendu');
@@ -95,6 +92,12 @@ export const presentationSchema = z
     dinStatus: dinStatusSchema,
     marketDate: isoDateSchema.optional(),
     upcGtin: z.string().max(14).optional(),
+    /** Format de l'emballage (M4-00 (c)). */
+    unitsPerPack: z.number().int().positive().optional(),
+    /** Quantité de substance par unité, en mg (conversion du rapport mensuel RSD, M4-00 (c)). */
+    substanceAmountPerUnitMg: z.number().positive().optional(),
+    /** Unité de base (« mg » par défaut, M4-00 (c)). */
+    baseUnit: z.string().min(1).max(20).optional(),
   })
   .strict();
 /** Vue d'une teneur (DIN). */
@@ -142,7 +145,7 @@ export const partnerSchema = z
   .object({
     id: uuidSchema,
     organizationId: uuidSchema,
-    partnerType: z.string().min(1),
+    partnerType: partnerTypeSchema,
     active: z.boolean(),
   })
   .strict();
@@ -153,7 +156,7 @@ export type PartnerView = z.infer<typeof partnerSchema>;
 export const personRegulatoryRoleSchema = z
   .object({
     id: uuidSchema,
-    role: z.string().min(1),
+    role: regulatoryRoleSchema,
     siteRef: z.string().optional(),
     validFrom: isoDateSchema,
     validTo: isoDateSchema.optional(),
@@ -183,7 +186,7 @@ export type PersonView = z.infer<typeof personSchema>;
 export const authorizationSchema = z
   .object({
     id: uuidSchema,
-    type: z.string().min(1),
+    type: authorizationTypeSchema,
     number: z.string().optional(),
     status: authorizationStatusSchema,
     holderOrganizationId: uuidSchema,

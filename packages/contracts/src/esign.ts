@@ -23,8 +23,18 @@ import {
   type UUID,
 } from './common.js';
 
-/** Significations d'une signature. */
-export const SIGNATURE_MEANINGS = ['authored', 'reviewed', 'approved', 'submitted'] as const;
+/**
+ * Significations d'une signature. `acknowledged` = attestation de formation « lu et compris »
+ * (DC-M7-02) ; `witnessed` = témoin d'une destruction RSD (INT-07, RSD art. 71).
+ */
+export const SIGNATURE_MEANINGS = [
+  'authored',
+  'reviewed',
+  'approved',
+  'submitted',
+  'acknowledged',
+  'witnessed',
+] as const;
 /** Signification d'une signature. */
 export type SignatureMeaning = (typeof SIGNATURE_MEANINGS)[number];
 /** Schéma d'une {@link SignatureMeaning}. */
@@ -111,6 +121,33 @@ export const signInputSchema = z
     reason: z.string().max(2000).optional(),
   })
   .strict();
+
+/**
+ * Preuve de signature reçue par tout endpoint de module qui signe (décision DC-M0-ESIGN,
+ * `04_registres_transverses.md` §1).
+ *
+ * Convention : le défi est créé par un endpoint du module (`POST …/sign-challenge`, qui calcule
+ * l'instantané canonique côté serveur et appelle `createChallenge`), jamais par le navigateur
+ * avec un instantané fourni par le client ; l'endpoint qui signe appelle `esign.sign` dans sa
+ * transaction. Les champs `{password|mfa}`, `{mfa}`, `esignToken` et `signatureChallengeId` des
+ * specs de modules désignent tous `EsignProof`.
+ */
+export interface EsignProof {
+  challengeId: UUID;
+  idToken: string;
+}
+
+/** Schéma d'une {@link EsignProof}. */
+export const esignProofSchema = z
+  .object({ challengeId: uuidSchema, idToken: idTokenSchema })
+  .strict();
+
+/**
+ * Une seule signature `submitted` par `Submission` (INT-04) : apposée dans M6 sur le manifeste
+ * du paquet, sauf pour E2B où la signature `submitted` du `pv_head` dans M1 vaut pour la
+ * `Submission`.
+ */
+export const MAX_SUBMITTED_SIGNATURES_PER_SUBMISSION = 1;
 
 /** Vue d'une signature apposée. */
 export interface SignatureView {

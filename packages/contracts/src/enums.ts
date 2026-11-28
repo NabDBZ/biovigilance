@@ -327,3 +327,149 @@ export const HOLIDAY_CALENDARS = ['CA_FED', 'QC', 'ON'] as const;
 export type HolidayCalendar = (typeof HOLIDAY_CALENDARS)[number];
 /** Schéma d'un {@link HolidayCalendar}. */
 export const holidayCalendarSchema = z.enum(HOLIDAY_CALENDARS);
+
+// ───── Énumérations issues des décisions d'intégration (A19, `04_registres_transverses.md` §1) ─────
+
+/**
+ * Type de partenaire (`PartnerType`) ; `three_pl` est stocké `3pl` en base ; `it_vendor` :
+ * fournisseurs TI (DC-M7-04).
+ */
+export const PARTNER_TYPES = [
+  'licensor',
+  'cmo',
+  'three_pl',
+  'cro',
+  'distributor',
+  'pv_vendor',
+  'hosting_provider',
+  'it_vendor',
+] as const;
+/** Type de partenaire. */
+export type PartnerType = (typeof PARTNER_TYPES)[number];
+/** Schéma d'un {@link PartnerType}. */
+export const partnerTypeSchema = z.enum(PARTNER_TYPES);
+
+/**
+ * Type d'autorisation réglementaire (`AuthorizationType`) ; CR-M5-01 ajoute `del_amendment`,
+ * `pcpa_tpf`, `inesss_evaluation`, `market_notification`, `right_to_sell`,
+ * `small_business_status` (le détail reste dans `M5AuthorizationDetail.subtype`).
+ */
+export const AUTHORIZATION_TYPES = [
+  'din',
+  'noc',
+  'admin_submission',
+  'rsd_dealer_licence',
+  'del',
+  'import_permit',
+  'export_permit',
+  'ramq_listing',
+  'ramq_manufacturer_recognition',
+  'del_amendment',
+  'pcpa_tpf',
+  'inesss_evaluation',
+  'market_notification',
+  'right_to_sell',
+  'small_business_status',
+] as const;
+/** Type d'autorisation réglementaire. */
+export type AuthorizationType = (typeof AUTHORIZATION_TYPES)[number];
+/** Schéma d'un {@link AuthorizationType}. */
+export const authorizationTypeSchema = z.enum(AUTHORIZATION_TYPES);
+
+/**
+ * Désignation réglementaire (`RegulatoryRole`, portée par `PersonRegulatoryRole`, pas par le
+ * RBAC) ; `qhp` = PSQ, professionnel de la santé qualifié (DC-M2-04).
+ */
+export const REGULATORY_ROLES = [
+  'rp',
+  'qp',
+  'aqp',
+  'pv_head',
+  'pv_head_alternate',
+  'qa_head',
+  'privacy_officer',
+  'qhp',
+] as const;
+/** Désignation réglementaire. */
+export type RegulatoryRole = (typeof REGULATORY_ROLES)[number];
+/** Schéma d'un {@link RegulatoryRole}. */
+export const regulatoryRoleSchema = z.enum(REGULATORY_ROLES);
+
+/**
+ * Autorité destinataire d'une `Submission` (DC-M2-01, DC-M6-01, M4-00, DC-M7-05) ; `HC_OSIP`
+ * refusée (DC-M2-01).
+ */
+export const SUBMISSION_AUTHORITIES = [
+  'HC_CV',
+  'HC_MHPD',
+  'HC_PDD',
+  'HC_OCS',
+  'HC_ROEB',
+  'HC_SHORTAGES',
+  'RAMQ',
+  'INESSS',
+  'pCPA',
+  'CAI',
+] as const;
+/** Autorité destinataire d'une soumission. */
+export type SubmissionAuthority = (typeof SUBMISSION_AUTHORITIES)[number];
+/** Schéma d'une {@link SubmissionAuthority}. */
+export const submissionAuthoritySchema = z.enum(SUBMISSION_AUTHORITIES);
+
+/** Canal de transmission d'une `Submission` (DC-M6-01 : `CESG_WEBTRADER` remplacé par `CESG_USP`). */
+export const SUBMISSION_CHANNELS = [
+  'CESG_AS2',
+  'CESG_USP',
+  'CESG_API',
+  'CVP_AS2',
+  'email',
+  'portal',
+  'fax',
+  'mail',
+  'physical_media',
+] as const;
+/** Canal de transmission. */
+export type SubmissionChannel = (typeof SUBMISSION_CHANNELS)[number];
+/** Schéma d'un {@link SubmissionChannel}. */
+export const submissionChannelSchema = z.enum(SUBMISSION_CHANNELS);
+
+/** Statut d'une `Submission` (DC-M6-01, C-16 : énumération au lieu d'une chaîne libre). */
+export const SUBMISSION_STATUSES = [
+  'draft',
+  'packaging',
+  'ready',
+  'queued',
+  'sent',
+  'acknowledged',
+  'rejected',
+  'cancelled',
+] as const;
+/** Statut d'une soumission. */
+export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
+/** Schéma d'un {@link SubmissionStatus}. */
+export const submissionStatusSchema = z.enum(SUBMISSION_STATUSES);
+
+/** Source d'une recherche réglementaire tracée (`SearchRecordSource`, 17 valeurs ; CR-M5-02, DC-M3-03). */
+export const SEARCH_RECORD_SOURCES = [
+  'literature',
+  'bdpp',
+  'recalls',
+  'cv_database',
+  'web',
+  'foreign_authority',
+  'noc',
+  'gsur',
+  'patent_register',
+  'data_protection',
+  'shortages',
+  'gazette',
+  'regulatory_web',
+  'ramq',
+  'inesss',
+  'pcpa',
+  'internal_document',
+] as const;
+/** Source d'une recherche réglementaire. */
+export type SearchRecordSource = (typeof SEARCH_RECORD_SOURCES)[number];
+/** Schéma d'une {@link SearchRecordSource}. */
+export const searchRecordSourceSchema = z.enum(SEARCH_RECORD_SOURCES);

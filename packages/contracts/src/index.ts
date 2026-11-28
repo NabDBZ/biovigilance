@@ -22,7 +22,10 @@ export * from './referentials.js';
 export * from './settings.js';
 export * from './storage.js';
 export * from './security.js';
+export * from './search-records.js';
+export * from './submissions.js';
 export * from './events/index.js';
+export * from './registry/index.js';
 export * from './api/route.js';
 /** Schémas et catalogue des endpoints REST de M0. */
 export * as m0Api from './api/m0/index.js';

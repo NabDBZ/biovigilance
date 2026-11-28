@@ -117,6 +117,22 @@ export interface NavEntryDef {
   order?: number;
 }
 
+/** Abonnement déclaré d'un module consommateur à un événement (`bus.subscribe('<module>.<usage>', …)`). */
+export interface EventSubscriptionDef {
+  /** Nom du consommateur : `<module>.<usage>` (ex. `m4.rsd_incident_from_icsr`). */
+  consumer: string;
+  /** Nom de l'événement consommé (inscrit au registre 04 §3.3). */
+  event: string;
+}
+
+/** Schéma d'un {@link EventSubscriptionDef}. */
+export const eventSubscriptionDefSchema = z
+  .object({
+    consumer: z.string().regex(/^m[0-7]\.[a-z][a-z0-9_]*$/, 'consommateur `<module>.<usage>`'),
+    event: z.string().regex(/^[a-z]+\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/),
+  })
+  .strict();
+
 /** Manifeste d'un module BioVigil. */
 export interface BiovigilModuleManifest {
   module: ModuleCode;
@@ -128,6 +144,11 @@ export interface BiovigilModuleManifest {
   deadlineRules: DeadlineRuleDef[];
   /** Schémas Zod des événements publiés (registre 04 §3). */
   events: EventDef[];
+  /**
+   * Abonnements du module aux événements d'autres modules (« déclaration des deux côtés »,
+   * `04_registres_transverses.md` §3.2, règle 3).
+   */
+  subscriptions?: EventSubscriptionDef[];
   mergeFieldProviders?: MergeFieldProvider[];
   retentionClasses?: RetentionClassDef[];
   notificationTemplates?: NotificationTemplateDef[];

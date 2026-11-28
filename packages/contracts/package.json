@@ -1,6 +1,6 @@
 {
   "name": "@biovigil/contracts",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0",
   "description": "Contrats partagés de BioVigil : types, schémas Zod, manifestes, événements et registres (propriété de M0).",
   "private": true,
   "type": "module",

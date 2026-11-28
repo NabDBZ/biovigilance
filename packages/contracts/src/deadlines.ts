@@ -37,13 +37,39 @@ import {
   type HolidayCalendar,
 } from './enums.js';
 
+/**
+ * Formes de calcul d'une échéance (M0 §6.1 ; DC-M2-02 et M4-00 : `business_days` et
+ * `offset_before`).
+ */
+export const DEADLINE_COMPUTATION_KINDS = [
+  'hours',
+  'calendar_days',
+  'business_days',
+  'months',
+  'offset_before',
+  'anchor',
+  'explicit',
+] as const;
+/** Forme de calcul d'une échéance. */
+export type DeadlineComputationKind = (typeof DEADLINE_COMPUTATION_KINDS)[number];
+
 /** Forme de calcul d'une échéance (union discriminée par `kind`). */
 export type DeadlineComputation =
   | { kind: 'calendar_days'; days: number }
   | { kind: 'hours'; hours: number }
   | { kind: 'months'; months: number }
+  /**
+   * N jours ouvrables. **Défaut prudent** : comptés en jours civils tant que le flag
+   * `deadlines.business_days.<RULE_CODE>` n'est pas approuvé (DC-M2-02, M4-00).
+   */
+  | { kind: 'business_days'; days: number }
+  /**
+   * « Au moins N avant » la date cible fournie comme `day0` : échéance = 23:59:59 HE du jour
+   * `day0 − N`. Si elle est déjà passée à la planification : `dueAt = maintenant` + escalade.
+   */
+  | { kind: 'offset_before'; amount: number; unit: 'calendar_days' | 'months' }
   | { kind: 'anchor'; anchor: 'day_of_next_month' | 'fixed_annual'; day: number; month?: number }
-  /** Échéance fixée par l'autorité (`dueAt` fourni à la planification). */
+  /** Échéance fixée par l'autorité (`dueAt` fourni à la planification) : `fixedDueAt` de DC-M2-02. */
   | { kind: 'explicit' };
 
 const positiveInt = z.number().int().positive();
@@ -53,6 +79,14 @@ export const deadlineComputationSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('calendar_days'), days: positiveInt }).strict(),
   z.object({ kind: z.literal('hours'), hours: positiveInt }).strict(),
   z.object({ kind: z.literal('months'), months: positiveInt }).strict(),
+  z.object({ kind: z.literal('business_days'), days: positiveInt }).strict(),
+  z
+    .object({
+      kind: z.literal('offset_before'),
+      amount: positiveInt,
+      unit: z.enum(['calendar_days', 'months']),
+    })
+    .strict(),
   z
     .object({
       kind: z.literal('anchor'),
@@ -64,14 +98,18 @@ export const deadlineComputationSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('explicit') }).strict(),
 ]);
 
-/** Destinataire d'un rappel ou d'une escalade. */
-export type Recipient = { role: string } | { owner: true } | { userId: UUID };
+/**
+ * Destinataire d'un rappel ou d'une escalade. `oncall` désigne une liste d'astreinte tenue dans
+ * un paramètre M0 (ex. `m4.oncall.rsd` ; M4-00 (b)).
+ */
+export type Recipient = { role: string } | { owner: true } | { userId: UUID } | { oncall: string };
 
 /** Schéma d'un {@link Recipient}. */
 export const recipientSchema = z.union([
   z.object({ role: z.string().regex(/^[a-z][a-z0-9_]*$/) }).strict(),
   z.object({ owner: z.literal(true) }).strict(),
   z.object({ userId: uuidSchema }).strict(),
+  z.object({ oncall: z.string().regex(/^(core|m[1-7])\.[a-z0-9_.]+$/) }).strict(),
 ]);
 
 /** Décalage relatif à l'échéance : `P-5D`, `PT-4H`, `P0D`, `P1D`… */
@@ -79,13 +117,24 @@ export const deadlineOffsetSchema = z
   .string()
   .regex(/^P(?:-?\d+D|T-?\d+[HM])$/, 'décalage ISO 8601 signé attendu (ex. P-5D, PT-4H, P0D)');
 
-/** Rappel planifié avant ou à l'échéance. */
-export type DeadlineReminderDef = { offset: string } & { to: Recipient[] };
+/**
+ * Rappel planifié : décalage relatif à l'échéance (`P-5D`, `PT-4H`, `P0D`) ou **fraction du
+ * délai** écoulé (`atFraction: 0.5`, `0.75` ; M4-00 (b)).
+ */
+export type DeadlineReminderDef = ({ offset: string } | { atFraction: number }) & {
+  to: Recipient[];
+};
 
 /** Schéma d'un rappel. */
-export const deadlineReminderDefSchema = z
-  .object({ offset: deadlineOffsetSchema, to: z.array(recipientSchema).min(1) })
-  .strict();
+export const deadlineReminderDefSchema = z.union([
+  z.object({ offset: deadlineOffsetSchema, to: z.array(recipientSchema).min(1) }).strict(),
+  z
+    .object({
+      atFraction: z.number().gt(0).lt(1),
+      to: z.array(recipientSchema).min(1),
+    })
+    .strict(),
+]);
 
 /** Nature de la preuve de respect d'une échéance (`markMet`). */
 export const DEADLINE_EVIDENCE_KINDS = [

@@ -34,6 +34,7 @@ import { storedFileSchema } from '../../storage.js';
 import { configChangeInputSchema } from '../../settings.js';
 import { dataTransferAuthorizationInputSchema } from '../../security.js';
 import { referentialViewSchemas } from '../../referentials.js';
+import { searchRecordViewSchema, searchRecordsQuerySchema } from '../../search-records.js';
 import type { ApiResponseDef, ApiRouteDef, HttpMethod, RouteAccess } from '../route.js';
 import * as s from './schemas.js';
 
@@ -966,6 +967,15 @@ export const M0_ROUTES: readonly ApiRouteDef[] = [
     ok: s.dataTransferAuthorizationViewSchema,
     status: 201,
     tag: 'privacy',
+  }),
+  route('get', '/search-records', {
+    op: 'listSearchRecords',
+    summary:
+      'Trace des recherches réglementaires (écriture par SearchRecordService, sans endpoint public ; DC-M3-03)',
+    access: 'core.search.use',
+    query: searchRecordsQuerySchema,
+    ok: pageSchema(searchRecordViewSchema),
+    tag: 'search',
   }),
   route('get', '/privacy-notice', {
     op: 'getPrivacyNotice',
