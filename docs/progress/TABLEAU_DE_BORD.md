@@ -30,7 +30,7 @@
 | M0-02, 03, 59, 05 Contrats (C0) | agent M0-contrats | `feat/m0-02-contrats` | ✅ fusionné — `@biovigil/contracts@0.1.0` | — |
 | M0-04 `core.prisma` (C0) | agent M0-db | `feat/m0-04-core-prisma` | ✅ fusionné — 54 tables, 42 énumérations, 52 tests | — |
 | M0-10 Coquille web, i18n, UI | agent M0-web | `feat/m0-10-coquille-web` | ✅ fusionné — FR/EN, axe-core sans violation | — |
-| M1-05 à 12 `packages/e2b` | agent M1-e2b | `feat/m1-05-e2b` | 🔄 en cours | XSD ICH à obtenir |
+| M1-05 à 12 `packages/e2b` | agent M1-e2b | `feat/m1-05-e2b` | ✅ fusionné — 137 tests, 99 % lignes | ⚠️ XSD officielles ICH non obtenues (accès réseau refusé) : validé contre un schéma de test seulement ; correspondances HL7 marquées « non vérifiées » |
 | M0-06 → M0-08 Échéances, simulacres métier (C1) | agent M0-échéances | `feat/m0-06-echeances` | 🔄 en cours | — |
 | M0-07 → M0-09 Simulacres plateforme, coquille API (C1) | agent M0-plateforme | `feat/m0-07-simulacres-plateforme` | 🔄 en cours | — |
 | M1-01 Contrats M1 | agent M1-contrats | `feat/m1-01-contrats` | 🔄 en cours | — |
@@ -44,3 +44,10 @@
 
 ## Prérequis externes (03 §9)
 État inconnu pour P-01 à P-17 : à fournir par Biomed.
+
+## Blocages et risques
+| # | Sujet | Impact | Action attendue |
+|---|---|---|---|
+| B-01 | Paquet officiel ICH E2B(R3) (XSD, listes de codes, instances de référence) non téléchargeable depuis ce conteneur | La structure XML E2B n'est pas encore vérifiée contre la norme ; D2 en production impossible tant que ce n'est pas fait | Déposer le ZIP ICH dans `packages/e2b/ich-package/` puis lancer `scripts/fetch-ich-package.ts` |
+| B-02 | Pas de démon Docker dans le conteneur de construction | MinIO, Gotenberg, Tika non disponibles localement ; adaptateurs testés avec des doublures (LibreOffice local pour le PDF/A) | Rien à faire en dev ; à valider en environnement de validation (IQ) |
+| B-03 | Pas de dépôt GitHub distant | Le travail n'existe que dans ce conteneur éphémère ; la CI GitHub Actions n'a jamais tourné | Créer le dépôt et me le donner |
