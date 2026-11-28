@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BIOVIGIL — SCHÉMA DE TEST UNIQUEMENT. CE N'EST PAS UNE XSD OFFICIELLE ICH NI HL7.
+
+  Écrit par BioVigil (2026-11-28) pour tester le validateur de @biovigil/e2b pendant que les
+  schémas officiels ISO/HL7 27953-2:2011 (package ICH E2B(R3), Appendix I(C)) ne sont pas
+  disponibles (site de l'ICH inaccessible depuis l'environnement de construction).
+  Il ne contrôle que l'enveloppe du lot et du message ; il NE démontre PAS la conformité d'un
+  message E2B(R3) et ne doit jamais être utilisé pour autoriser une soumission.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:hl7-org:v3"
+           targetNamespace="urn:hl7-org:v3"
+           elementFormDefault="qualified">
+
+  <xs:complexType name="II">
+    <xs:attribute name="root" type="xs:string" use="required"/>
+    <xs:attribute name="extension" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:simpleType name="TSPattern">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{4}([0-9]{2}([0-9]{2}([0-9]{6}([+\-][0-9]{4})?)?)?)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="TSValue">
+    <xs:attribute name="value" type="TSPattern" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="AnyContent" mixed="true">
+    <xs:sequence>
+      <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+
+  <!-- Noms de types utilisés en xsi:type : contenu libre (aucun contrôle des types de données). -->
+  <xs:complexType name="BL" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="CE" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="ED" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="ST" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="PQ" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="TS" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="IVL_TS" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="IVL_PQ" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="PIVL_TS" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+  <xs:complexType name="SXPR_TS" mixed="true"><xs:complexContent><xs:extension base="AnyContent"/></xs:complexContent></xs:complexType>
+
+  <xs:complexType name="Message">
+    <xs:sequence>
+      <xs:element name="id" type="II"/>
+      <xs:element name="creationTime" type="TSValue"/>
+      <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="MCCI_IN200100UV01">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="II"/>
+        <xs:element name="creationTime" type="TSValue"/>
+        <xs:element name="responseModeCode" type="AnyContent"/>
+        <xs:element name="interactionId" type="AnyContent"/>
+        <xs:element name="name" type="AnyContent"/>
+        <xs:element name="PORR_IN049016UV" type="Message" maxOccurs="unbounded"/>
+        <xs:element name="receiver" type="AnyContent"/>
+        <xs:element name="sender" type="AnyContent"/>
+      </xs:sequence>
+      <xs:attribute name="ITSVersion" type="xs:string" fixed="XML_1.0" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

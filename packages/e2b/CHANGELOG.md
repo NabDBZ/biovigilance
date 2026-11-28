@@ -42,3 +42,23 @@ Toutes les données de test et fixtures sont SYNTHETIC (aucun patient ni déclar
 - Récit : H.1 dans `investigationEvent/text`, H.2, H.3.r, H.4, H.5.r (résumé en français, QO-08).
 - `serializeR3(batch)` : validation Zod puis XML déterministe.
 - REQ : REQ-M1-021, REQ-M1-024, REQ-M1-037.
+
+## M1-08 — Validateur (2026-11-28)
+
+- Rapport `{ ruleId, path, severity, message }` sans PII (`src/validation/report.ts`).
+- XSD : interface `XsdProvider` ; `FileSystemXsdProvider` (sommes SHA-256 vérifiées contre
+  `ich-package/manifest.json`, officiel seulement si le manifeste est `fetched`) ;
+  `ichXsdProvider()` (schémas officiels, absent tant que le package n'est pas récupéré) ;
+  validation par `xmllint-wasm` 5.3.0 avec masquage des valeurs citées par libxml2.
+- **Schéma de test** `schemas/test-only/BIOVIGIL-TEST-ONLY-minimal-icsr.xsd` : écrit par BioVigil,
+  NON officiel, ne contrôle que l'enveloppe ; tout rapport qui l'utilise porte l'avertissement
+  `XSD-NOT-OFFICIAL`. Les instances de référence ICH (Appendix I(D)) ne sont pas testées : test
+  conditionnel, ignoré tant que le package est absent (blocage réseau).
+- Règles métier `BV-*` (catalogue `RULES`, base REQ citée) : C.1.1, C.2.r.5 unique, C.1.11.2,
+  C.1.9.1, C.1.6.1, C.5 si étude, C.1.4/C.1.5, patient identifiable, références G.k.9.i, produit
+  suspect, causalité des cas sollicités, H.1 non vide et sans nom ni coordonnée, listes de codes,
+  version MedDRA active, C.1.8.1/C.1.8.2 inchangés en retransmission. Les identifiants des règles
+  officielles de l'IG seront mis en correspondance à la réception du package.
+- `generateAndValidateR3` : aucun XML n'est produit si une règle bloquante échoue.
+- 32 cas négatifs rejetés.
+- REQ : REQ-M1-006, REQ-M1-008, REQ-M1-020, REQ-M1-037, REQ-M1-038, REQ-M1-040.
