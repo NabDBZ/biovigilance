@@ -602,3 +602,36 @@ Toutes les corrections sont ciblées (pas de réécriture de module). Les script
 | C-21 | 38 événements émis par des endpoints (§7) mais absents du §8 de leur module inscrits au registre §3 (le registre fait foi) | §3 |
 | C-22 | M0 §8.2 : noms « à confirmer avec M6/M7 » alignés ; M0 ne marque plus les échéances d'un autre module | M0 |
 | C-23 | `01_architecture.md` §2 et §8 : région principale Canada Est (Québec), EFVP et entente avant production pour tout traitement hors Québec, Rusan (Inde), passerelle de la FDA (États-Unis), Microsoft | `01`, `CLAUDE.md`, M0, M7 |
+
+---
+
+## 7. Ajouts proposés pour M8 — Statistiques (en attente d'approbation de Biomed)
+
+> Ajout du 2026-11-28 (`modules/M8_statistiques.md`, v0.1). **Non actif** tant que la spec M8 n'est pas approuvée : le lint des registres (M0-59) ne lit pas encore cette section. À l'approbation, ces lignes sont déplacées aux §2, §3.1 et §3.3 et transcrites par le lot M8-01.
+
+### 7.1 Préfixe
+| Préfixe | Module | Schémas |
+|---|---|---|
+| `stats` | M8 | `m8.ts` |
+
+### 7.2 Règle d'échéance
+| RULE_CODE | Module | Jour 0 | Délai | Forme de calcul | Base légale | REQ |
+|---|---|---|---|---|---|---|
+| `M8_EXEC_MONTHLY_REPORT` | M8 | 1er du mois | 7 jours civils (paramètre) | calendar_days | interne | M8-009 |
+
+### 7.3 Événements publiés (traçabilité ; consommateur annoncé : M7)
+| Événement | Émetteur | Consommateurs déclarés | Consommateurs annoncés | Charge utile (sans PII) |
+|---|---|---|---|---|
+| `stats.export.generated` | M8 | — | M7 | `{exportId, format, audience, smallCellApplied, fileSha256}` |
+| `stats.snapshot.frozen` | M8 | — | M7 | `{snapshotId, number, asOf, hashSha256}` |
+| `stats.snapshot.signed` | M8 | — | M7 | `{snapshotId, number, signatureId}` |
+| `stats.snapshot.superseded` | M8 | — | M7 | `{snapshotId, supersededById}` |
+| `stats.exec_report.approved` | M8 | — | M7 | `{reportId, periodMonth, snapshotId}` |
+| `stats.exec_report.distributed` | M8 | — | M7 | `{reportId, periodMonth}` |
+| `stats.metric_definition.approved` | M8 | — | M7 | `{code, version, hashSha256}` |
+
+### 7.4 Événements consommés par M8
+Liste au §8 de `M8_statistiques.md` (61 événements existants de M0 à M7). À l'approbation, M8 est ajouté à la colonne « Consommateurs déclarés » de chaque ligne du §3.3.
+
+### 7.5 REQ et rôles
+REQ-M8-001 à 012 (12 ; 0 confirmé, 9 hérités, 3 internes). Matrice : `executive_reader` = L (tableaux M8, petits nombres masqués) ; détail au §4 de la spec M8.

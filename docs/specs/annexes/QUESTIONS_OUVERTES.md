@@ -121,3 +121,13 @@
 | QO-76 | Droit d'auteur des articles (copie interne à des fins de PV, conservation 25 ans, transmission à Santé Canada, indexation du texte intégral) | M3 Q6 ; REQ-M3-023 | Voie d'obtention obligatoire ; filigrane ; texte intégral non indexé ; partage avec SC journalisé | M3-11 |
 | QO-77 | Valeur probante : scellement PAdES par certificat d'organisation (LCCJTI art. 40) ; horodatage qualifié | M0 Q-08, Q-21 | Désactivés ; lien probant = enregistrement `Signature` + hachage + ancrage WORM | M0-27, M0-19 |
 | QO-78 | La confidentialité par défaut (art. 9.1, produits offerts au public) s'applique-t-elle à un système interne ? | REQ-M0-063 | Appliquée par prudence | M0-47, M0-53 |
+
+## 9. Module M8 — Statistiques (ajout du 2026-11-28, en attente d'approbation)
+
+| ID | Question | Sources | Valeur prudente appliquée | Module / lot |
+|---|---|---|---|---|
+| QO-79 | Seuil de petits nombres et périmètre d'application | M8 QO-M8-01 ; REQ-M8-002 | 5 ; exports externes et `executive_reader` | M8-06 |
+| QO-80 | Registre des études post-commercialisation et de bioéquivalence d'un façonnier : absent de M0 à M7 | M8 QO-M8-02 | « Non disponible » ; aucune donnée inventée | M8-13 |
+| QO-81 | Rapport mensuel à la direction : un rapport consolidé ou deux (M5 + M8) ? | M8 QO-M8-03 | Deux rapports ; renvoi sans duplication | M8-10 |
+| QO-82 | Taux par patients-années : DDD et source des ventes | M8 QO-M8-04 ; QO-65 | « Non disponible » sans jeu M2-05 validé | M8-03 |
+| QO-83 | Comités destinataires des instantanés signés et fréquence | M8 QO-M8-05 | Sur demande | M8-09 |
