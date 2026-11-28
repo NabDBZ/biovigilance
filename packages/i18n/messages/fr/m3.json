@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Veille bibliographique",
+    "description": "Recherches et tri de la littérature"
+  },
+  "nav": {
+    "main": "Veille bibliographique"
+  }
+}

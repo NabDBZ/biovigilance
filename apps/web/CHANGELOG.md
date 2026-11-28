@@ -1,0 +1,33 @@
+# Changelog — @biovigil/web
+
+## 0.1.0 — M0-10 Coquille web, i18n et UI (2026-11-28)
+
+- Next.js 15.5 (App Router), React 19.1, TypeScript strict, Tailwind 4, `next-intl` 4.
+- Langues `fr` (défaut) et `en`, toutes les routes sous `app/[locale]/` ; `/` redirige vers `/fr`
+  (détection Accept-Language désactivée : la langue préférée viendra du profil, lot M0-11).
+  `<html lang>` suit la langue ; fuseau d'affichage `America/Toronto`.
+- Coquille (`app/[locale]/(core)/_shell/`) : lien d'évitement, en-tête (nom, sélecteur de langue,
+  menu utilisateur factice), navigation latérale générée par le **registre de navigation**
+  (`registerNavItem`) et accueil alimenté par le **registre de widgets** (`registerWidget`).
+  Entrées M0 à M8 déclarées par clés i18n, filtrées selon les permissions des rôles.
+- Accueil : emplacement de la file « À faire aujourd'hui » (état « aucune tâche »).
+- Règle ESLint « aucun texte en dur » (`@biovigil/i18n/eslint`) sur `app/**/*.tsx` ; test Vitest
+  qui lint une fixture fautive avec la vraie configuration et vérifie l'échec.
+- Tests : Vitest (registres, règle ESLint) ; Playwright (navigation FR/EN, clavier) et
+  `@axe-core/playwright` (WCAG 2.1 A/AA + bonnes pratiques) sans violation, FR, EN et mobile.
+  Capture de référence : `tests/screenshots/accueil-fr.png` (`CAPTURE_SCREENSHOTS=1`).
+
+### Dettes et points à reprendre
+
+- **Rôles et permissions locaux** (`_shell/roles.ts`) : liste des 11 rôles (04 §5.1), permissions
+  de lecture M0 (M0 §4.2) et permissions provisoires `<module>.nav.view` (04 §5.2). À aligner sur
+  `@biovigil/contracts` (`authz/permissions.ts`) après le jalon C0, puis sur la session réelle
+  (`GET /api/v1/m0/me`, M0-11/M0-13). Le filtrage n'est qu'un confort d'affichage : l'API contrôle.
+- **Session factice** (`_shell/current-user.ts`, rôle `pv_head`) : remplacée au lot M0-11.
+- **Registres** : `NavItemDef` et `WidgetDef` préfigurent `NavEntryDef` et `DashboardWidgetDef`
+  du manifeste (M0 §7.1.2) ; les remplacer par les types de `@biovigil/contracts` après C0.
+- **Accueil** : `app/[locale]/page.tsx` est l'accueil de la coquille ; le lot M0-49 (propriétaire de
+  `app/(core)/page.tsx`, lu `app/[locale]/(core)/page.tsx`) devra le **déplacer** (les deux fichiers
+  résoudraient la même route).
+- La coquille est rendue dans `app/[locale]/layout.tsx` ; les écrans sans coquille (connexion E1)
+  demanderont un groupe de routes dédié (lot M0-11).

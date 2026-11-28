@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Qualité et conformité",
+    "description": "Validation, qualité, inspections et Loi 25"
+  },
+  "nav": {
+    "main": "Qualité et conformité"
+  }
+}

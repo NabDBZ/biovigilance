@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Submissions",
+    "description": "Submissions and electronic exchanges with Health Canada"
+  },
+  "nav": {
+    "main": "Submissions"
+  }
+}

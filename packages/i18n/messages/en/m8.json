@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Statistics",
+    "description": "Consolidated dashboards and statistics"
+  },
+  "nav": {
+    "main": "Statistics"
+  }
+}

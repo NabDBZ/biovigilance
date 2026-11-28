@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Soumissions",
+    "description": "Soumissions et échanges électroniques avec Santé Canada"
+  },
+  "nav": {
+    "main": "Soumissions"
+  }
+}

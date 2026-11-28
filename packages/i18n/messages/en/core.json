@@ -1,0 +1,91 @@
+{
+  "app": {
+    "name": "BioVigil",
+    "tagline": "Pharmacovigilance and regulatory affairs",
+    "metaTitle": "BioVigil — Pharmacovigilance and regulatory affairs",
+    "metaDescription": "Biomed's pharmacovigilance and regulatory affairs platform"
+  },
+  "skipLink": "Skip to main content",
+  "localeSwitcher": {
+    "label": "Interface language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "userMenu": {
+    "button": "User menu: {name}",
+    "profile": "My profile",
+    "preferences": "Preferences",
+    "signOut": "Sign out",
+    "demoUser": "Demo user",
+    "demoNotice": "Development stub session (Entra ID sign-in arrives with work package M0-11)",
+    "rolesLabel": "Roles"
+  },
+  "roles": {
+    "admin_system": "System administration",
+    "pv_head": "Head of pharmacovigilance",
+    "pv_specialist": "Pharmacovigilance specialist",
+    "qp_rsd": "Qualified person (CDSR)",
+    "qa": "Quality assurance",
+    "regulatory_affairs": "Regulatory affairs",
+    "medical_reviewer": "Medical reviewer",
+    "read_only_auditor": "Inspector (read only)",
+    "employee": "Employee",
+    "privacy_officer": "Privacy officer",
+    "executive_reader": "Executive (read only)"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "sections": {
+      "workspace": "Workspace",
+      "modules": "Modules",
+      "admin": "Administration"
+    },
+    "home": "Home",
+    "tasks": "Work queue",
+    "deadlines": "Deadlines",
+    "documents": "Documents",
+    "search": "Search",
+    "referentials": "Reference data",
+    "audit": "Audit trail",
+    "adminUsers": "Users and roles",
+    "adminConfig": "Settings and flags"
+  },
+  "home": {
+    "title": "Home",
+    "intro": "Your tasks, deadlines and documents to sign, sorted by due date."
+  },
+  "widgets": {
+    "today": {
+      "title": "To do today",
+      "description": "Tasks sorted by regulatory due date",
+      "empty": "No tasks for today.",
+      "emptyHint": "Tasks assigned to you or to your queues will appear here."
+    }
+  },
+  "countdown": {
+    "remaining": "D-{days}",
+    "dueToday": "D0",
+    "overdue": "Overdue",
+    "srRemaining": "{days, plural, one {# day} other {# days}} left before the {date} deadline",
+    "srDueToday": "Due today, {date}",
+    "srOverdue": "Overdue by {days, plural, one {# day} other {# days}} since the {date} deadline"
+  },
+  "status": {
+    "draft": "Draft",
+    "in_progress": "In progress",
+    "in_review": "In review",
+    "approved": "Approved",
+    "signed": "Signed",
+    "submitted": "Submitted",
+    "acknowledged": "Acknowledged",
+    "closed": "Closed",
+    "cancelled": "Cancelled",
+    "overdue": "Overdue"
+  },
+  "dialog": {
+    "close": "Close"
+  },
+  "timezone": {
+    "eastern": "ET"
+  }
+}

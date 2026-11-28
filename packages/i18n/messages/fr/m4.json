@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Rappels, pénuries et RSD",
+    "description": "Plaintes qualité, rappels, pénuries et substances désignées"
+  },
+  "nav": {
+    "main": "Rappels, pénuries et RSD"
+  }
+}

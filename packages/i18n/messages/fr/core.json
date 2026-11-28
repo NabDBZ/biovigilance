@@ -1,0 +1,91 @@
+{
+  "app": {
+    "name": "BioVigil",
+    "tagline": "Pharmacovigilance et affaires réglementaires",
+    "metaTitle": "BioVigil — Pharmacovigilance et affaires réglementaires",
+    "metaDescription": "Plateforme de pharmacovigilance et d'affaires réglementaires de Biomed"
+  },
+  "skipLink": "Aller au contenu principal",
+  "localeSwitcher": {
+    "label": "Langue de l'interface",
+    "fr": "Français",
+    "en": "English"
+  },
+  "userMenu": {
+    "button": "Menu utilisateur : {name}",
+    "profile": "Mon profil",
+    "preferences": "Préférences",
+    "signOut": "Se déconnecter",
+    "demoUser": "Utilisateur de démonstration",
+    "demoNotice": "Session factice de développement (la connexion Entra ID arrive au lot M0-11)",
+    "rolesLabel": "Rôles"
+  },
+  "roles": {
+    "admin_system": "Administration du système",
+    "pv_head": "Responsable de la pharmacovigilance",
+    "pv_specialist": "Spécialiste en pharmacovigilance",
+    "qp_rsd": "Responsable qualifié(e) RSD",
+    "qa": "Assurance qualité",
+    "regulatory_affairs": "Affaires réglementaires",
+    "medical_reviewer": "Réviseur(e) médical(e)",
+    "read_only_auditor": "Inspecteur ou inspectrice (lecture seule)",
+    "employee": "Employé(e)",
+    "privacy_officer": "Responsable de la protection des renseignements personnels",
+    "executive_reader": "Direction (lecture seule)"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "sections": {
+      "workspace": "Espace de travail",
+      "modules": "Modules",
+      "admin": "Administration"
+    },
+    "home": "Accueil",
+    "tasks": "File de travail",
+    "deadlines": "Échéances",
+    "documents": "Documents",
+    "search": "Recherche",
+    "referentials": "Référentiels",
+    "audit": "Piste d'audit",
+    "adminUsers": "Utilisateurs et rôles",
+    "adminConfig": "Paramètres et indicateurs"
+  },
+  "home": {
+    "title": "Accueil",
+    "intro": "Vos tâches, vos échéances et les documents à signer, triés par échéance."
+  },
+  "widgets": {
+    "today": {
+      "title": "À faire aujourd'hui",
+      "description": "Tâches triées par échéance réglementaire",
+      "empty": "Aucune tâche pour aujourd'hui.",
+      "emptyHint": "Les tâches assignées à vous ou à vos files apparaîtront ici."
+    }
+  },
+  "countdown": {
+    "remaining": "J-{days}",
+    "dueToday": "J0",
+    "overdue": "En retard",
+    "srRemaining": "{days, plural, one {# jour restant} other {# jours restants}} avant l'échéance du {date}",
+    "srDueToday": "Échéance aujourd'hui, le {date}",
+    "srOverdue": "En retard de {days, plural, one {# jour} other {# jours}} depuis l'échéance du {date}"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "in_progress": "En cours",
+    "in_review": "En révision",
+    "approved": "Approuvé",
+    "signed": "Signé",
+    "submitted": "Soumis",
+    "acknowledged": "Accusé reçu",
+    "closed": "Fermé",
+    "cancelled": "Annulé",
+    "overdue": "En retard"
+  },
+  "dialog": {
+    "close": "Fermer"
+  },
+  "timezone": {
+    "eastern": "HE"
+  }
+}
