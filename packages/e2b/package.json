@@ -21,6 +21,8 @@
     "fetch:ich-package": "node scripts/fetch-ich-package.ts"
   },
   "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "xmllint-wasm": "5.3.0",
     "zod": "3.25.76"
   }
 }

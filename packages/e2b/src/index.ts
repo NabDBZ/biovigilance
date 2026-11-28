@@ -4,3 +4,7 @@
  */
 export * from './model/index.js';
 export * from './codelists/index.js';
+export * from './time.js';
+export { el, toXml, escapeXml, type XmlElement, type XmlNode } from './xml/builder.js';
+export { parseXml, XmlParseError } from './xml/parser.js';
+export { HL7_MAPPING_STATUS } from './r3/hl7.js';

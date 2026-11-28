@@ -17,3 +17,16 @@ Toutes les données de test et fixtures sont SYNTHETIC (aucun patient ni déclar
 - **Blocage** : le site de l'ICH (ich.org, admin.ich.org, database.ich.org) est refusé par le proxy
   réseau de l'environnement de construction (2026-11-28) ; le manifeste reste `not-fetched`.
 - REQ : REQ-M1-024, REQ-M1-037 (C.1.1), REQ-M1-038 (traçabilité du package).
+
+## M1-06 — Sérialiseur R3 : enveloppe, sections C et D (2026-11-28)
+
+- Arbre XML minimal déterministe (`src/xml/builder.ts`) et analyseur sûr (`src/xml/parser.ts`,
+  `@xmldom/xmldom` 0.9.12, entités refusées, erreurs sans contenu du document).
+- Lot `MCCI_IN200100UV01` (N.1), message `PORR_IN049016UV` (N.2.r), `investigationEvent`,
+  section C (C.1 à C.5) et D (D.1 à D.10) ; nullFlavor (MSK, UNK…) ; HL7 TS avec fuseau
+  (`src/time.ts`).
+- Racines d'OID, systèmes et codes d'observation HL7 regroupés dans `src/r3/hl7.ts`, marqués
+  **non vérifiés** (`HL7_MAPPING_STATUS = 'unverified-pending-ich-package'`) : à confronter à
+  l'IG v5.03 et à la XSD officielle dès réception du package ICH.
+- Dépendances : `@xmldom/xmldom` 0.9.12, `xmllint-wasm` 5.3.0 (utilisé par M1-08).
+- REQ : REQ-M1-037 (un ICSR par message, C.2.r.5 unique, C.1.1).
