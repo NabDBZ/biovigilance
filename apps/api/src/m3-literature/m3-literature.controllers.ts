@@ -11,6 +11,7 @@ import { RunsController } from './runs/runs.controller.js';
 import { ArticlesController } from './articles/articles.controller.js';
 import { CopiesController } from './copies/copies.controller.js';
 import { OutcomesController } from './outcomes/outcomes.controller.js';
+import { PeriodSummaryController } from './period-summary/period-summary.controller.js';
 
 /** Contrôleurs de M3. */
 export const M3_CONTROLLERS: readonly Type[] = [
@@ -19,6 +20,7 @@ export const M3_CONTROLLERS: readonly Type[] = [
   ArticlesController,
   CopiesController,
   OutcomesController,
+  PeriodSummaryController,
   // lots suivants
 ];
 
@@ -32,5 +34,6 @@ export const M3_SERVICE_TOKENS: readonly (readonly [string, keyof M3Services])[]
   [M3_TOKENS.copies, 'copies'],
   [M3_TOKENS.outcomes, 'outcomes'],
   [M3_TOKENS.handoff, 'handoff'],
+  [M3_TOKENS.periodSummary, 'periodSummary'],
   // lots suivants
 ];

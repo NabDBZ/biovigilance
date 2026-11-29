@@ -251,6 +251,24 @@ export interface LocalReviewRow {
   evidenceAttachmentId: UUID | null;
 }
 
+/** Lot M3-14 : synthèse de période. */
+export interface PeriodSummaryRow {
+  id: UUID;
+  reportId: UUID | null;
+  substanceId: UUID;
+  periodStart: IsoDate;
+  periodEnd: IsoDate;
+  asOf: IsoInstant;
+  coverageOk: boolean;
+  gaps: JsonValue;
+  counts: JsonValue;
+  documentId: UUID | null;
+  documentVersionId: UUID | null;
+  deadlineId: UUID | null;
+  readyAt: IsoInstant | null;
+  createdAt: IsoInstant;
+}
+
 /** Tables de M3 et leur type de ligne. */
 export interface M3Tables {
   sources: SourceRow;
@@ -265,6 +283,7 @@ export interface M3Tables {
   copies: CopyRow;
   licences: LicenceRow;
   localReviews: LocalReviewRow;
+  periodSummaries: PeriodSummaryRow;
 }
 
 /** Nom d'une table de M3. */
@@ -307,4 +326,9 @@ export const M3_TABLE_DEFS: Record<
   },
   licences: { model: 'm3CopyrightLicence', dates: ['validFrom', 'validTo'] },
   localReviews: { model: 'm3LocalSourceReview', instants: ['reviewedAt'] },
+  periodSummaries: {
+    model: 'm3PeriodSummary',
+    dates: ['periodStart', 'periodEnd'],
+    instants: ['asOf', 'readyAt', 'createdAt'],
+  },
 };

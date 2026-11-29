@@ -1,5 +1,11 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-14] Synthèse de période (vers M2)
+
+- `PeriodSummaryService` : `GET /period-summary?substanceId&from&to&asOf` (compte de service M2 ; aucune PII ; reproductible à `asOf`) — couverture sans écart par source, exécutions avec `SearchRecord`, cas (jour 0, lien M1), signaux, constats RSA, études sur données secondaires ; consommation de `safety.report.data_locked` : échéance `M3_LIT_PERIOD_SUMMARY` (10 j), document `TPL-M3-PERIOD-SUMMARY` en FR et EN, `literature.period_summary.ready` (`coverageOk`) ; échéance satisfaite si la couverture est complète, sinon ouverte jusqu'à la régénération (`POST /period-summaries/:id/regenerate`).
+- Gabarit déclaratif `packages/documents/templates/m3/period-summary/template.json`.
+- Migration `m3_14_period_summary` : table `m3_period_summary` (FK substances, documents, versions, échéances ; aucune suppression).
+
 ## Non publié — [M3-10] Transmission à M1 et M2
 
 - `HandoffService` : `POST /api/v1/m1/cases/from-literature` (DC-M3-01, idempotent sur `m3OutcomeId`, seul chemin INT-06) après la confirmation du PSQ ; jour 0 et base (correspondance vers `LITERATURE_DAY0_BASES` de M1), mention « marque non identifiée » dans la citation (demande §7), auteur principal et contact déchiffré (PII, finalité `export`), copie et traduction jointes ; `handoffStatus` `sent`/`failed`/`linked_existing`, `m1IntakeId`, `m1CaseId`, `literature.case.handed_off`, `M3_LIT_CASE_HANDOFF` satisfaite ; file de réessai (passe quotidienne, `POST /outcomes/:id/handoff`) sans doublon ; `icsr.case.created` (`sourceRef`) lie le cas après une revue de doublon ; `icsr.case.nullified` annote l'issue (audit).

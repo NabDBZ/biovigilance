@@ -400,3 +400,25 @@ model M3LocalSourceReview {
   @@index([sourceId, reviewedAt])
   @@map("m3_local_source_review")
 }
+
+/// Lot M3-14 : synthèse de la littérature d'une période (à la DLP d'un rapport de M2).
+model M3PeriodSummary {
+  id                String    @id @db.Uuid
+  /// Rapport de M2 (identifiant d'un autre module : aucune clé étrangère).
+  reportId          String?   @map("report_id") @db.Uuid
+  substanceId       String    @map("substance_id") @db.Uuid
+  periodStart       DateTime  @map("period_start") @db.Date
+  periodEnd         DateTime  @map("period_end") @db.Date
+  asOf              DateTime  @map("as_of") @db.Timestamptz(6)
+  coverageOk        Boolean   @map("coverage_ok")
+  gaps              Json
+  counts            Json
+  documentId        String?   @map("document_id") @db.Uuid
+  documentVersionId String?   @map("document_version_id") @db.Uuid
+  deadlineId        String?   @map("deadline_id") @db.Uuid
+  readyAt           DateTime? @map("ready_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([substanceId, periodEnd])
+  @@map("m3_period_summary")
+}

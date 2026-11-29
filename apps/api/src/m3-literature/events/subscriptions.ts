@@ -14,6 +14,7 @@ import {
   coreDeadlineMissed,
   icsrCaseCreated,
   icsrCaseNullified,
+  safetyReportDataLocked,
   safetySignalValidated,
   type EventBus,
   type UUID,
@@ -33,6 +34,9 @@ export function registerM3Subscriptions(bus: EventBus, s: M3Services, p: M3Platf
     const substanceId = await p.signals?.substanceOf(evt.payload.signalId as UUID);
     if (substanceId)
       await s.strategies.scheduleReviewAfterSignal(tctx, substanceId, evt.payload.signalId as UUID);
+  });
+  bus.subscribe('m3.period_summary_on_lock', safetyReportDataLocked, async (evt, tctx) => {
+    await s.periodSummary.onDataLocked(tctx, evt.payload);
   });
   bus.subscribe('m3.deadline_missed_justification', coreDeadlineMissed, async () => undefined);
 }

@@ -38,6 +38,7 @@ const TABLES = [
   'm3_article_copy',
   'm3_copyright_licence',
   'm3_local_source_review',
+  'm3_period_summary',
 ];
 
 describe.skipIf(!hasDatabase)('M3-01 Prisma : veille bibliographique (PostgreSQL)', () => {
@@ -88,7 +89,7 @@ describe.skipIf(!hasDatabase)('M3-01 Prisma : veille bibliographique (PostgreSQL
     await db?.drop();
   });
 
-  it('crée les 12 tables de M3', async () => {
+  it('crée les 13 tables de M3 (M3-01 et M3-14)', async () => {
     const { rows } = await c.query<{ table_name: string }>(
       `SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE 'm3\\_%'`,
     );

@@ -18,6 +18,7 @@ import { CopyService } from './copies/copy.service.js';
 import { RefusingWatermarker } from './copies/watermark.js';
 import { OutcomeService } from './outcomes/outcome.service.js';
 import { HandoffService } from './handoff/handoff.service.js';
+import { PeriodSummaryService } from './period-summary/period-summary.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -39,6 +40,7 @@ export interface M3Services {
   copies: CopyService;
   outcomes: OutcomeService;
   handoff: HandoffService;
+  periodSummary: PeriodSummaryService;
 }
 
 /** Construit les services de M3. */
@@ -61,6 +63,7 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
   const handoff = new HandoffService(platform, store);
   outcomes.onCaseConfirmed = (ctx, o) => handoff.afterConfirm(ctx, o);
   daily.dailyHooks.push((ctx) => handoff.retryFailed(ctx).then(() => undefined));
+  const periodSummary = new PeriodSummaryService(platform, store, coverage);
   return {
     strategies,
     runs,
@@ -72,5 +75,6 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
     copies,
     outcomes,
     handoff,
+    periodSummary,
   };
 }
