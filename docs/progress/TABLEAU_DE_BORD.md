@@ -20,7 +20,7 @@
 | D3–D5 | INT-03 | 🔄 D3, D4 en acceptation M4 ; D5 côté API M2 ; INT-03 sur pile réelle en cours | — |
 | D6 | M5-28, M5-30, M5-32 | ✅ livré (API + écrans) ; données financières Biomed absentes : moteur VAN « non validé » | — |
 | D7 | M7-07, M7-10 | ✅ atteint (matrice en CI, barrière de déploiement active) | — |
-| D8 (ajout) | Premier tableau de bord M8 sur données synthétiques | à faire | — |
+| D8 (ajout) | Premier tableau de bord M8 sur données synthétiques | 🔄 M8 en construction sur la spec v0.1 (validation de Biomed attendue) | — |
 | RC / VSR | INT-04, M7-32, M7-33 | à faire | — |
 
 ## Lots
@@ -67,7 +67,7 @@
 État inconnu pour P-01 à P-17 : à fournir par Biomed.
 
 ## Qualité de `main`
-2026-11-29 (soir) : build 22/22, lint 24/24, tests 43/43, registres conformes ; M1 à M7 montés dans l'API. **Couverture des REQ confirmés : 224/320** ; barrière de traçabilité verte, 96 dérogations restantes.
+2026-11-29 (nuit) : M1 à M7 montés réellement dans l'API ; **M2, M3, M5, M7 complets (aucune dérogation)** ; M4 57/61 ; couverture des REQ confirmés **267/320** ; barrière verte.
 
 ## Blocages et risques
 | # | Sujet | Impact | Action attendue |
