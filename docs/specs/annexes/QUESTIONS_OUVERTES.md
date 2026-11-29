@@ -137,8 +137,8 @@
 | ID | Question | Sources | Valeur prudente appliquée | Module / lot |
 |---|---|---|---|---|
 | QO-84 | « 4 h ouvrables » (`M6_CESG_HC_ACK_OVERDUE`, accusé de `M1_RSD_ALERT_TO_M4`) : faut-il une forme « heures ouvrables » ? INT-05 dit que M4 n'envoie pas d'accusé, alors que le registre en attend un | 04 §2 ; INT-05 | Heures d'horloge (délai plus court) | M0-06, M1, M4, M6 |
-| QO-85 | `M1_HC_DOWNGRADE_STOP` est-elle une règle datée ou seulement la clôture (`waived`) d'une échéance ? | 04 §2 | Conservée comme règle active | M1-26 |
-| QO-86 | Forme `anchor` : « fin de mois » (`M4_RSD_MONTH_END_COUNT`) mal couverte par `day_of_next_month` / `fixed_annual` | 04 §2 ; M0 §6.1 | À trancher par demande de contrat M4/M5 avant M0-06 final | M0-06, M4-02 |
+| QO-85 (**tranchée 2026-11-28** : action, pas de calcul ; M0-59b) | `M1_HC_DOWNGRADE_STOP` est-elle une règle datée ou seulement la clôture (`waived`) d'une échéance ? | 04 §2 | Conservée comme règle active | M1-26 |
+| QO-86 (**tranchée 2026-11-28** : `anchor.atLocalTime` ; M0-59b) | Forme `anchor` : « fin de mois » (`M4_RSD_MONTH_END_COUNT`) mal couverte par `day_of_next_month` / `fixed_annual` | 04 §2 ; M0 §6.1 | À trancher par demande de contrat M4/M5 avant M0-06 final | M0-06, M4-02 |
 | QO-87 | Motifs en texte libre dans `core.user.deactivated` et `core.signature.invalidated` : risque de PII | M0 §8.1 | Limités à 500 caractères ; remplacement par un code de motif proposé | M0-05 |
 | QO-88 | Symbole RSD de la testostérone (annexe 2 partie 3) dans le référentiel | M0-04 seed ; M5 | « C » provisoire, à valider par `qp_rsd` | M0-04, M5 |
 | QO-89 | Invalidation d'une signature d'instantané d'entité (M1, M2) : permise ? | M0 §5.2 | Refusée | M0-25 |

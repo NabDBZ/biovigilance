@@ -266,7 +266,11 @@ describe('paramètres, stockage, référentiels, autorisation', () => {
     });
     const url = await core.storage.signedDownloadUrl(core.ctx, fileId, 60);
     expect(core.storage.resolveSignedUrl(url).bytes).toEqual(new Uint8Array([1, 2]));
-    expect(() => core.storage.resolveSignedUrl(url.replace(/sig=./, 'sig=0'))).toThrow();
+    expect(() =>
+      core.storage.resolveSignedUrl(
+        url.replace(/sig=(.)/, (_m, c: string) => `sig=${c === '0' ? '1' : '0'}`),
+      ),
+    ).toThrow();
     core.clock.advance({ seconds: 61 });
     expect(() => core.storage.resolveSignedUrl(url)).toThrow();
     core.storage.corruptForTest(fileId);

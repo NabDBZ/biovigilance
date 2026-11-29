@@ -1,5 +1,10 @@
 # Changelog — @biovigil/deadlines
 
+## 0.2.0 — Formes des contrats 0.2.0 (M0-59b)
+
+- `anchor.atLocalTime`, plafond `notAfter`, rappels `afterDay0` (`day0OffsetLabel`).
+- `UNSUPPORTED_REGISTRY_RULES` vide (`M4_RSD_MONTH_END_COUNT` désormais représentable) ; `registryShapeSupport` reconnaît `action` ; option `unsupportedRules`.
+
 ## 0.1.1
 
 ### Patch Changes
