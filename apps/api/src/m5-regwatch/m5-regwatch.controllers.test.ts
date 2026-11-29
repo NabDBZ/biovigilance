@@ -100,11 +100,47 @@ describe('Contrôleurs REST de M5', () => {
     expect(matched).toBeGreaterThanOrEqual(20);
   });
 
-  it('fabrique du registre : manifeste enregistré, routes non montées, avertissement', () => {
+  it('fabrique du registre : montage complet si la plateforme est montée, manifeste seul sinon', () => {
     const warnings: string[] = [];
-    const reg = m5Module({ warn: (m: string) => warnings.push(m) } as never);
-    expect(reg?.manifest.module).toBe('m5');
-    expect(reg?.nestModule).toBeUndefined();
-    expect(warnings[0]).toContain('non montées');
+    const warn = (m: string) => warnings.push(m);
+    const off = m5Module({ warn, platformMounted: false, env: {} } as never);
+    expect(off?.manifest.module).toBe('m5');
+    expect(off?.nestModule).toBeUndefined();
+    const on = m5Module({ warn, platformMounted: true, env: {}, db: {} } as never);
+    expect(on?.nestModule).toBeDefined();
+    expect(on?.routes).toBe(M5_ROUTES);
+    expect(on?.manifest.permissions.some((p) => 'conditionalRoles' in p)).toBe(true);
+  });
+
+  it('montage réel : contrôleurs résolus sur les jetons du socle (services facultatifs absents)', async () => {
+    const t = createM5TestBed('2027-01-15T15:00:00Z');
+    const { CORE_SERVICE_TOKENS: T } = await import('@biovigil/contracts');
+    const { Global, Module } = await import('@nestjs/common');
+    const values: Record<string, unknown> = {
+      [T.clock]: t.platform.clock,
+      [T.transactions]: t.platform.transactions,
+      [T.audit]: t.platform.audit,
+      [T.events]: { forModule: () => t.platform.events },
+      [T.authz]: t.platform.authz,
+      [T.deadlines]: { forModule: () => t.platform.deadlines },
+      [T.storage]: t.platform.storage,
+      [T.settings]: t.platform.settings,
+      [T.pii]: t.platform.pii,
+      [T.searchRecords]: t.platform.searchRecords,
+    };
+    const providers = Object.entries(values).map(([provide, useValue]) => ({ provide, useValue }));
+    @Global()
+    @Module({ providers, exports: providers.map((p) => p.provide) })
+    class FakeTokens {}
+    const { M5MountModule } = await import('../modules/m5.js');
+    const moduleRef = await Test.createTestingModule({
+      imports: [
+        FakeTokens,
+        M5MountModule.forRoot({ db: {}, biomedOrganizationId: t.core.ctx.actor.id }),
+      ],
+    }).compile();
+    await moduleRef.init();
+    expect(moduleRef.get(M5DashboardController)).toBeDefined();
+    await moduleRef.close();
   });
 });

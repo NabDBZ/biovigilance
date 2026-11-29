@@ -49,12 +49,6 @@ export const M5_ENTITY_TYPES: readonly EntityTypeDef[] = [
 /** Manifeste de M5 (validé au démarrage de l'API). */
 export const M5_API_MANIFEST: BiovigilModuleManifest = {
   ...M5_MANIFEST,
-  // Le schéma strict `permissionDefSchema` refuse `conditionalRoles` (porté par les contrats M5) :
-  // les conditions ABAC sont appliquées par les services (demande de contrat 2026-11-29-m5-api-d6).
-  permissions: M5_MANIFEST.permissions.map((p) => ({
-    code: p.code,
-    labelKey: p.labelKey,
-    defaultRoles: [...(p as { defaultRoles: string[] }).defaultRoles],
-  })),
+  // `conditionalRoles` est accepté par le validateur de manifestes (décision 2026-11-29b).
   entityTypes: [...M5_ENTITY_TYPES],
 };

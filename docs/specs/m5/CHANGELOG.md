@@ -62,3 +62,9 @@ prévus, les données réelles sont absentes.
   `m5.deal.financials` et lecture auditée (`view_pii` + `sensitive: financials` : l'action
   `view_sensitive` du §12 n'existe pas au catalogue de M0), comparaison des offres (coût effectif,
   seuils 45 % et 10 ans). Routes `/licensor-deals` et `/sources` montées dans les contrôleurs.
+- Montage réel de M5 (`apps/api/src/modules/m5.ts`, après fusion de `main` : `PlatformTokensModule`,
+  décision 2026-11-29b) : plateforme construite sur les jetons globaux du socle (dont
+  `searchRecords`), dépôt PostgreSQL, contrôleurs `/api/v1/m5` et `M5_ROUTES` ; règles de
+  signature des instantanés de M5 (`baseline`/`approved`, `regulatory_item`/`reviewed`) déclarées
+  à `@biovigil/esign` ; `conditionalRoles` rétabli au manifeste. Services facultatifs absents
+  (signatures, tâches, documents, référentiels) : appel refusé (`INVALID_STATE`), jamais ignoré.
