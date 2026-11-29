@@ -1,0 +1,48 @@
+req,test_file,test_title
+REQ-M3-001,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification
+REQ-M3-001,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-001 Scénario: Échéance du cycle de recherche
+REQ-M3-001,apps/web/tests/e2e/m3/m3.spec.ts,"@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action"
+REQ-M3-001,apps/worker/test/m3-scheduler.test.ts,"@REQ-M3-001 une passe par jour HE, à partir de 02 h HE"
+REQ-M3-002,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-002 @REQ-M3-022 Scénario: Revue d’une source locale sans résultat
+REQ-M3-003,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-003 @REQ-M3-004 Scénario: Termes obligatoires par catégorie
+REQ-M3-003,apps/web/tests/unit/m3-screening.test.ts,@REQ-M3-003 catégories obligatoires manquantes
+REQ-M3-004,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-003 @REQ-M3-004 Scénario: Termes obligatoires par catégorie
+REQ-M3-005,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-008 @REQ-M3-005 Scénario: Exécution sans résultat consignée
+REQ-M3-006,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-006 Scénario: Même PMID dans deux exécutions
+REQ-M3-006,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-006 Scénario: Cas déjà présent dans M1
+REQ-M3-006,apps/web/tests/e2e/m3/m3.spec.ts,@REQ-M3-006 @REQ-M3-007 tri L1 au clavier : surlignage et raccourci « N »
+REQ-M3-007,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-007 @REQ-M3-018 Scénario: Situation particulière et traduction transmises
+REQ-M3-007,apps/web/tests/e2e/m3/m3.spec.ts,@REQ-M3-006 @REQ-M3-007 tri L1 au clavier : surlignage et raccourci « N »
+REQ-M3-007,apps/web/tests/unit/m3-screening.test.ts,@REQ-M3-007 surligne les termes de la stratégie et les situations particulières
+REQ-M3-008,apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts,@REQ-M3-008 @REQ-M3-016 Scénario: Paquet de preuves d'inspection
+REQ-M3-008,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-008 Scénario: Fenêtres contiguës sans écart
+REQ-M3-008,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-008 @REQ-M3-005 Scénario: Exécution sans résultat consignée
+REQ-M3-008,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-021 @REQ-M3-008 Scénario: Import manuel Embase avec preuve
+REQ-M3-008,apps/web/tests/e2e/m3/m3.spec.ts,@REQ-M3-008 @REQ-M3-020 écran ${s.path} (${locale}) : rendu et accessibilité
+REQ-M3-008,apps/web/tests/e2e/m3/m3.spec.ts,"@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action"
+REQ-M3-009,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-009 Scénario: Un cas par patient identifiable
+REQ-M3-009,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-009 Scénario: Critère manquant
+REQ-M3-009,apps/web/tests/e2e/m3/m3.spec.ts,"@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1"
+REQ-M3-010,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-010 Scénario: Jour 0 à la récupération de la notice
+REQ-M3-010,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-010 @REQ-M3-017 Scénario: Jour 0 à la réception par un tiers
+REQ-M3-010,apps/web/tests/e2e/m3/m3.spec.ts,"@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1"
+REQ-M3-011,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,"@REQ-M3-011 Scénario: Cas étranger, marque non identifiée, hors du pays de commercialisation"
+REQ-M3-011,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,"@REQ-M3-011 @REQ-M3-012 Scénario: Cas canadien, marque non identifiée"
+REQ-M3-012,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,"@REQ-M3-011 @REQ-M3-012 Scénario: Cas canadien, marque non identifiée"
+REQ-M3-012,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-012 Scénario: Produit d'un autre titulaire suspecté par l'auteur
+REQ-M3-013,apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts,@REQ-M3-013 @REQ-M3-016 Scénario: Affichage avec filigrane et audit
+REQ-M3-014,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-014 @REQ-M3-015 Scénario: Étude sur données secondaires
+REQ-M3-015,apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts,@REQ-M3-015 Scénario: Synthèse de période pour le RSA
+REQ-M3-015,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-014 @REQ-M3-015 Scénario: Étude sur données secondaires
+REQ-M3-015,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-015 Scénario: Signal potentiel transmis à M2
+REQ-M3-016,apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts,@REQ-M3-013 @REQ-M3-016 Scénario: Affichage avec filigrane et audit
+REQ-M3-016,apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts,@REQ-M3-008 @REQ-M3-016 Scénario: Paquet de preuves d'inspection
+REQ-M3-017,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-010 @REQ-M3-017 Scénario: Jour 0 à la réception par un tiers
+REQ-M3-018,apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts,@REQ-M3-007 @REQ-M3-018 Scénario: Situation particulière et traduction transmises
+REQ-M3-019,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification
+REQ-M3-020,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-020 Scénario: Plus de 10 000 notices
+REQ-M3-020,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-020 Scénario: Respect des limites du NCBI
+REQ-M3-020,apps/web/tests/e2e/m3/m3.spec.ts,@REQ-M3-008 @REQ-M3-020 écran ${s.path} (${locale}) : rendu et accessibilité
+REQ-M3-021,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-021 @REQ-M3-008 Scénario: Import manuel Embase avec preuve
+REQ-M3-022,apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts,@REQ-M3-002 @REQ-M3-022 Scénario: Revue d’une source locale sans résultat
+REQ-M3-023,apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts,@REQ-M3-023 Scénario: Texte intégral sans voie d'obtention refusé
