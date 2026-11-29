@@ -1,0 +1,55 @@
+{
+  "code": "TPL-M3-PERIOD-SUMMARY",
+  "module": "m3",
+  "version": 1,
+  "title": {
+    "fr": "Synthèse de la littérature de la période",
+    "en": "Literature summary for the reporting period"
+  },
+  "basis": "M3 §10 ; REQ-M3-015 (RSA, ICH E2C(R2) §3.11)",
+  "signatures": ["authored", "reviewed"],
+  "outputs": ["docx", "pdfa"],
+  "sections": [
+    {
+      "key": "coverage",
+      "title": { "fr": "Couverture de la recherche", "en": "Search coverage" },
+      "fields": [
+        "{{substance.inn_fr}}",
+        "{{substance.inn_en}}",
+        "{{period.from}}",
+        "{{period.to}}",
+        "{{coverage.ok}}",
+        "{{coverage.gaps}}",
+        "{{runs[].sourceCode}}",
+        "{{runs[].windowFrom}}",
+        "{{runs[].windowTo}}",
+        "{{runs[].retrievedCount}}",
+        "{{runs[].searchRecordId}}"
+      ]
+    },
+    {
+      "key": "cases",
+      "title": { "fr": "Cas identifiés (liens M1)", "en": "Cases identified (M1 links)" },
+      "fields": ["{{cases[].outcomeId}}", "{{cases[].m1CaseId}}", "{{cases[].day0}}"]
+    },
+    {
+      "key": "findings",
+      "title": {
+        "fr": "Constats importants (études de groupe, classe)",
+        "en": "Significant findings (group studies, class)"
+      },
+      "fields": ["{{findings[].citation}}", "{{findings[].type}}"]
+    },
+    {
+      "key": "secondaryStudies",
+      "title": { "fr": "Études sur données secondaires", "en": "Secondary data studies" },
+      "fields": ["{{secondaryStudies[].citation}}"]
+    },
+    {
+      "key": "signals",
+      "title": { "fr": "Signaux transmis à M2", "en": "Signals forwarded to M2" },
+      "fields": ["{{signals[].citation}}", "{{signals[].m2SignalId}}"]
+    }
+  ],
+  "pii": "aucune (identifiants, comptes, citations bibliographiques)"
+}
