@@ -5,3 +5,7 @@
  */
 export * from './req-parser/index.js';
 export * from './test-collector/index.js';
+export * from './matrix/index.js';
+export * from './repo.js';
+export * from './generate.js';
+export * from './deploy-gate.js';

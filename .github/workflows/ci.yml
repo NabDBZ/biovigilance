@@ -40,4 +40,15 @@ jobs:
       - name: Lint des registres (04 §2-3)
         run: pnpm --if-present --filter @biovigil/tools-contracts lint:registry
       - name: Matrice de traçabilité REQ
-        run: pnpm --if-present --filter @biovigil/tools-traceability generate
+        # Barrière M7-07 : échec si un REQ confirmé n'a aucun test (hors dérogation transitoire),
+        # si un test cite un REQ inconnu ou si un REQ disparaît sans retrait explicite.
+        run: pnpm --filter @biovigil/tools-traceability generate
+      - name: Matrice de traçabilité (artefact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrice-tracabilite
+          path: |
+            docs/validation/matrice.md
+            docs/validation/traceability/matrix.json
+            docs/validation/traceability/matrix.csv

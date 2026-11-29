@@ -13,6 +13,9 @@ import {
   testTypeOf,
 } from '../src/test-collector/index.js';
 
+// Appels de test écrits en morceaux : le collecteur du dépôt ne doit pas les relever ici.
+const IT = ['i', 't'].join('');
+const TEST = ['te', 'st'].join('');
 const FIX = path.join(import.meta.dirname, 'fixtures/repo');
 const read = (p: string) => readFileSync(path.join(FIX, p), 'utf8');
 const FEATURE = 'apps/api/tests/acceptance/m4/rappels.feature';
@@ -54,8 +57,7 @@ describe('collecteur de tests (M7-06)', () => {
   });
 
   it('clés uniques pour des titres répétés ; types d’après le chemin', () => {
-    const src =
-      "it('REQ-M1-001 a', f);\nit('REQ-M1-001 a', f);\ntest.concurrent(`REQ-M1-002 b`, f);";
+    const src = `${IT}('REQ-M1-001 a', f);\n${IT}('REQ-M1-001 a', f);\n${TEST}.concurrent(\`REQ-M1-002 b\`, f);`;
     expect(collectFromTsTest('x.test.ts', src).map((c) => c.key)).toEqual([
       'x.test.ts::it::REQ-M1-001 a',
       'x.test.ts::it::REQ-M1-001 a#2',
