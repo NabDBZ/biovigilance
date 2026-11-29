@@ -10,6 +10,8 @@ import {
 import { M5Flags } from './common/flags.js';
 import type { M5Platform } from './common/platform.js';
 import { MilestoneService } from './milestones/milestone.service.js';
+import { StaticNpvConfigProvider, type NpvConfigProvider } from './npv/config.js';
+import { NpvService } from './npv/npv.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import type { M5Store } from './store/store.js';
 
@@ -18,6 +20,8 @@ export interface M5ServicesDeps {
   platform: M5Platform;
   store: M5Store;
   options: M5Options;
+  /** Configuration de la VAN (défaut : démonstration synthétique). */
+  npvConfig?: NpvConfigProvider;
 }
 
 /** Options de M5. */
@@ -29,6 +33,7 @@ export interface M5Services {
   reference: ReferenceService;
   authorizations: AuthorizationService;
   milestones: MilestoneService;
+  npv: NpvService;
 }
 
 /** Construit les services de M5. */
@@ -38,5 +43,13 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
   const reference = new ReferenceService(platform, store);
   const authorizations = new AuthorizationService(platform, store, reference, deps.options);
   const milestones = new MilestoneService(platform, store, flags, authorizations);
-  return { flags, reference, authorizations, milestones };
+  const npv = new NpvService(
+    platform,
+    store,
+    flags,
+    milestones,
+    deps.npvConfig ?? new StaticNpvConfigProvider(),
+  );
+  milestones.slipObservers.push((ctx, slips) => npv.onSlips(ctx, slips));
+  return { flags, reference, authorizations, milestones, npv };
 }
