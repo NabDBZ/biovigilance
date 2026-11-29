@@ -1,5 +1,16 @@
 # Changelog — @biovigil/web
 
+## Non publié — M2-21 Écrans de M2 (2026-11-29)
+
+- Groupe `(safety)/m2` : tableau de bord `/m2` (compteurs, dossiers ouverts avec état, échéance
+  et compte à rebours à la minute pour les règles en heures, responsable, prochaine action ;
+  indicateurs de la période), espace de travail d'un rapport `/m2/reports/[id]` (état,
+  échéances, conclusion sur le changement important, aperçu dans l'éditeur TipTap de M0 et lien
+  vers l'édition), paquet d'inspection `/m2/inspection`, veille étrangère `/m2/foreign-watch`.
+- Client typé `_lib/api-client.ts` (contrats `@biovigil/contracts/m2`), libellés
+  `packages/i18n/messages/{fr,en}/m2.json`.
+- Playwright `tests/e2e/m2/m2-safety.spec.ts` : axe-core sans violation en FR et en EN.
+
 ## Non publié — M0-29 Conservation (2026-11-29)
 
 - **E17** (`/admin/retention`) : règles de conservation en vigueur (version, approbation, export
