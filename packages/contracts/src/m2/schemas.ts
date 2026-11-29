@@ -203,6 +203,19 @@ export const m2ExposureDatasetCreateBodySchema = z
     method: e.m2ExposureMethodSchema,
     /** Méthode et limites (REQ-M2-034). */
     assumptions: text,
+    /**
+     * Méthode `patient_years_from_ddd` (M2-05) : DDD de l'OMS et teneur d'une unité, dans la même
+     * unité (`dddUnit`, ex. `mg`). Absentes : exposition « non disponible » (QO-65).
+     */
+    dddValue: z
+      .string()
+      .regex(/^\d+(?:\.\d+)?$/)
+      .optional(),
+    dddUnit: z.string().trim().min(1).max(16).optional(),
+    strengthPerUnit: z
+      .string()
+      .regex(/^\d+(?:\.\d+)?$/)
+      .optional(),
   })
   .strict()
   .refine((d) => d.periodEnd >= d.periodStart, {

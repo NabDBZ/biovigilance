@@ -6,6 +6,7 @@
 import type { UUID } from '@biovigil/contracts';
 import { corePresentationDinStatusChanged } from '@biovigil/contracts';
 import type { M2Platform } from './common/platform.js';
+import { ExposureService } from './exposure/exposure.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
 import type { M2Store } from './store/store.js';
@@ -20,6 +21,7 @@ export interface M2ServicesDeps {
 export interface M2Services {
   reference: ReferenceService;
   scheduler: AsrScheduler;
+  exposure: ExposureService;
 }
 
 /** Construit les services de M2. */
@@ -30,7 +32,8 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   reference.onApproved(async (tctx, s) => {
     await scheduler.planReports(tctx, s);
   });
-  return { reference, scheduler };
+  const exposure = new ExposureService(platform, store);
+  return { reference, scheduler, exposure };
 }
 
 /**

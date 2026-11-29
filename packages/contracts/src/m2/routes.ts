@@ -139,6 +139,21 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'exposure',
   }),
+  route('get', '/exposure-datasets/template.csv', {
+    op: 'm2GetExposureTemplate',
+    summary: 'Gabarit CSV `exposure_import_v1` (DIN, mois, unités ; patients et ordonnances)',
+    access: 'm2.exposure.read',
+    okContentType: 'text/csv',
+    tag: 'exposure',
+  }),
+  route('get', '/exposure-datasets/{id}', {
+    op: 'm2GetExposureDataset',
+    summary: 'Jeu d’exposition (mesures, méthode et limites)',
+    access: 'm2.exposure.read',
+    params: id,
+    ok: s.m2ExposureDatasetSchema,
+    tag: 'exposure',
+  }),
   route('post', '/exposure-datasets/{id}/validate', {
     op: 'm2ValidateExposureDataset',
     summary: 'Valider un jeu d’exposition',

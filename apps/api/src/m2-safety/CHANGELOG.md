@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M2-05] Jeux d'exposition
+
+- `ExposureService` : import d'un CSV `exposure_import_v1` (fichier WORM de M0, haché ; colonnes
+  `din,month,units` + `patients`, `prescriptions` facultatives ; refus global des colonnes
+  inconnues et des lignes malformées ou hors période), calcul en patients-années
+  (`unités × teneur ÷ DDD ÷ 365,25`), méthode et limites obligatoires, exposition « non
+  disponible » (mesure `null`) si une donnée manque (QO-65), validation par le pv_head.
+  Endpoints `POST /exposure-datasets`, `GET /exposure-datasets/{id}`,
+  `GET /exposure-datasets/template.csv`, `POST /exposure-datasets/{id}/validate`.
+- Contrats : `dddValue`, `dddUnit`, `strengthPerUnit` facultatifs à l'import ; deux routes GET.
+- Calculs vérifiés sur 3 cas (`exposure.test.ts`, REQ-M2-034).
+- Limite : les DIN du CSV ne sont pas rapprochés des présentations (port référentiel absent).
+
 ### [M2-04] Planificateur des RSA
 
 - `AsrScheduler` : création anticipée (horizon d'un an) et idempotente des rapports à

@@ -4,8 +4,13 @@
  * @packageDocumentation
  */
 import type { Type } from '@nestjs/common';
+import { ExposureController } from './exposure/exposure.controller.js';
 import { ReferenceController } from './reference/reference.controller.js';
 import { ReportLockController } from './reports/scheduler/scheduler.controller.js';
 
 /** Contrôleurs de M2. */
-export const M2_CONTROLLERS: readonly Type[] = [ReferenceController, ReportLockController];
+export const M2_CONTROLLERS: readonly Type[] = [
+  ReferenceController,
+  ReportLockController,
+  ExposureController,
+];
