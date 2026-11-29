@@ -15,7 +15,7 @@
 |---|---|---|---|
 | C0 | M0-01 → M0-04, M0-59 | ✅ atteint le 2026-11-28 | — |
 | C1 | M0-05 → M0-08 | ✅ atteint le 2026-11-29 | — |
-| D1 | M0-23 → M0-27, M0-35 | à faire | — |
+| D1 | M0-23 → M0-27, M0-35 | ✅ démontré le 2026-11-28 (API réelle, navigateur) — `docs/demos/D1/` | — |
 | D2 | INT-02 (premier cas grave E2B en bac à sable) | à faire | — |
 | D3–D5 | INT-03 | à faire | — |
 | D6 | M5-28, M5-30, M5-32 | à faire | — |
@@ -42,12 +42,15 @@
 | M2-02, M3-02, M5-02, M7-04 Contrats | `feat/contrats-m2-m3-m5-m7` | ✅ fusionné | 230/230 événements déclarés ; 2 règles en attente (formes) |
 | M0-45, 47 + `apps/worker` Échéances, notifications | `feat/m0-45-echeances-notifications` | ✅ fusionné | courriel désactivé (QO-52) |
 | M1-02, 03, 04, 17, 19 Domaine M1 | `feat/m1-02-domaine` | ✅ fusionné | 3 migrations M1 |
-| M1-22 → M1-21 → M1-26 (chaîne D2) | `feat/m1-02-domaine` | 🔄 reprise après limite d'utilisation | |
 | M0-23, 24, 27 Documents → PDF/A (D1) | `feat/m0-23-documents` | ✅ fusionné | veraPDF absent : contrôle minimal |
 | M0-25, 12, 15 Signatures, sessions, comptes de service (D1) | `feat/m0-25-signatures` | ✅ fusionné | |
 | M0-42, 46 Référentiels, tâches | `feat/m0-42-referentiels-taches` | ✅ fusionné | |
-| M0-35 UI bibliothèque et signature (D1) | `feat/m0-35-ui-documents` | 🔄 en cours | |
-| INT-D1 Intégration API, worker, démarrage local | `int/d1-integration` | 🔄 en cours | |
+| M0-35 UI bibliothèque et signature (D1) | `feat/m0-35-ui-documents` | ✅ fusionné | |
+| INT-D1 Intégration API, worker, démarrage local | `int/d1-integration` | ✅ fusionné | `pnpm dev:all` |
+| M0-59c Contrats 0.3.0 (D2) | `feat/m0-59c-contrats-d2` | ✅ fusionné | `markMet` avec `metAt` (INT-03) |
+| M1-13, 14, 15, 23, 24 MedDRA fictif, réception, récit, causalité | `feat/m1-13-meddra-reception` | ✅ fusionné | aucun code MedDRA réel (P-04) |
+| M1-22, 21, 26 RSI, triage, échéances M1 | `feat/m1-02-domaine` | ✅ fusionné | |
+| M6-01 → M6-16, M6-15 Chaîne des soumissions (D2) | `feat/m6-01-soumissions` | 🔄 en cours | aucune transmission réelle |
 
 ## Demandes de contrat ouvertes
 - `2026-11-28-m8-prefixe-stats.md` (en attente de l'approbation M8)
