@@ -54,6 +54,16 @@
     "title": "Home",
     "intro": "Your tasks, deadlines and documents to sign, sorted by due date."
   },
+  "session": {
+    "expired": {
+      "metaTitle": "Session expired — BioVigil",
+      "title": "Your session has expired",
+      "body": "For security reasons, the session closes after a period of inactivity. Unsaved changes are lost.",
+      "resume": "To continue, sign in again with your Biomed account and your authentication factor (MFA).",
+      "locked": "After several failed sign-in attempts, access is locked for 15 minutes.",
+      "signIn": "Sign in again"
+    }
+  },
   "widgets": {
     "today": {
       "title": "To do today",

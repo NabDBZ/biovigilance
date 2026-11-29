@@ -20,6 +20,7 @@
     "@biovigil/contracts": "workspace:*",
     "@biovigil/db": "workspace:*",
     "@biovigil/deadlines": "workspace:*",
+    "@biovigil/esign": "workspace:*",
     "@biovigil/identity": "workspace:*",
     "@biovigil/security": "workspace:*",
     "@biovigil/tasks": "workspace:*",

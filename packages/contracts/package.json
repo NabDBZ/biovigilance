@@ -26,6 +26,22 @@
     "./m1": {
       "types": "./dist/m1/index.d.ts",
       "default": "./dist/m1/index.js"
+    },
+    "./m2": {
+      "types": "./dist/m2/index.d.ts",
+      "default": "./dist/m2/index.js"
+    },
+    "./m3": {
+      "types": "./dist/m3/index.d.ts",
+      "default": "./dist/m3/index.js"
+    },
+    "./m5": {
+      "types": "./dist/m5/index.d.ts",
+      "default": "./dist/m5/index.js"
+    },
+    "./m7": {
+      "types": "./dist/m7/index.d.ts",
+      "default": "./dist/m7/index.js"
     }
   },
   "files": [

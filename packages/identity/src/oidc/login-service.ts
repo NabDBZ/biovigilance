@@ -34,7 +34,8 @@ export type LoginFailureReason =
   | 'account_disabled'
   | 'account_conflict'
   | 'profile_incomplete'
-  | 'provisioning_unavailable';
+  | 'provisioning_unavailable'
+  | 'account_locked';
 
 /** Résultat du retour OIDC. */
 export type LoginResult =
@@ -55,6 +56,20 @@ export interface OidcLoginOptions {
   absoluteTimeoutMs?: number;
   /** Clé HMAC des identifiants inconnus du journal (secret `@biovigil/config`). */
   subjectHashKey?: string;
+  /**
+   * Inactivité maximale lue à chaque requête, en ms (paramètre `session.idle_timeout_minutes`,
+   * lot M0-12) ; prioritaire sur `idleTimeoutMs`.
+   */
+  idleTimeout?: () => Promise<number>;
+  /** Verrouillage après échecs (lot M0-12 : 5 échecs en 15 min, `@biovigil/identity/session`). */
+  lockout?: LoginLockoutHook;
+}
+
+/** Verrouillage des connexions (implémentations : `@biovigil/identity/session`). */
+export interface LoginLockoutHook {
+  lockedUntil(key: string): Promise<Date | undefined>;
+  registerFailure(key: string): Promise<{ failures: number; lockedUntil?: Date }>;
+  reset(key: string): Promise<void>;
 }
 
 /** Dépendances. */
@@ -90,8 +105,10 @@ export function safeReturnTo(raw: unknown): string {
 /** Service de connexion OIDC. */
 export class OidcLoginService {
   private readonly now: () => Date;
-  private readonly o: Required<Omit<OidcLoginOptions, 'subjectHashKey'>> &
-    Pick<OidcLoginOptions, 'subjectHashKey'>;
+  private readonly o: Required<
+    Omit<OidcLoginOptions, 'subjectHashKey' | 'idleTimeout' | 'lockout'>
+  > &
+    Pick<OidcLoginOptions, 'subjectHashKey' | 'idleTimeout' | 'lockout'>;
 
   constructor(private readonly deps: OidcLoginDeps) {
     this.now = deps.now ?? (() => new Date());
@@ -128,6 +145,12 @@ export class OidcLoginService {
     who: { userId?: string; identity?: VerifiedIdentity } = {},
     kind: AuthEventKind = 'login_failure',
   ): Promise<LoginResult> {
+    const key = this.lockoutKey(who);
+    // Un refus pour verrouillage n'est pas un nouvel échec (le verrou n'est pas prolongé).
+    const outcome =
+      key && this.o.lockout && reason !== 'account_locked'
+        ? await this.o.lockout.registerFailure(key)
+        : undefined;
     await this.log(kind, meta, {
       ...(who.userId ? { userId: who.userId } : {}),
       ...(!who.userId && who.identity
@@ -139,9 +162,22 @@ export class OidcLoginService {
             ),
           }
         : {}),
-      detail: { reason },
+      detail: {
+        reason,
+        ...(outcome ? { failures: outcome.failures } : {}),
+        ...(outcome?.lockedUntil ? { lockedUntil: outcome.lockedUntil.toISOString() } : {}),
+      },
     });
     return { ok: false, reason };
+  }
+
+  /** Clé du verrouillage : utilisateur connu, sinon empreinte de l'identifiant IdP (sans PII). */
+  private lockoutKey(who: { userId?: string; identity?: VerifiedIdentity }): string | undefined {
+    if (who.userId) return `user:${who.userId}`;
+    if (who.identity) {
+      return `subject:${subjectHash(who.identity.issuer, who.identity.subject, this.o.subjectHashKey)}`;
+    }
+    return undefined;
   }
 
   /** Retour de l'IdP. `browserState` est l'état lu dans le cookie lié au navigateur. */
@@ -171,6 +207,10 @@ export class OidcLoginService {
         oidcIssuer_oidcSubject: { oidcIssuer: identity.issuer, oidcSubject: identity.subject },
       },
     });
+    const lockKey = this.lockoutKey(user ? { userId: user.id } : { identity });
+    if (lockKey && this.o.lockout && (await this.o.lockout.lockedUntil(lockKey))) {
+      return this.fail('account_locked', meta, { ...(user ? { userId: user.id } : {}), identity });
+    }
     if (this.o.requireMfa && !identity.mfa) {
       return this.fail(
         'mfa_missing',
@@ -188,6 +228,7 @@ export class OidcLoginService {
     }
     if (!this.accountUsable(user)) return this.fail('account_disabled', meta, { userId: user.id });
 
+    if (this.o.lockout) await this.o.lockout.reset(`user:${user.id}`);
     const at = this.now();
     const { token, session } = await this.deps.sessions.create({
       userId: user.id,
@@ -277,7 +318,8 @@ export class OidcLoginService {
     const session = await sessions.find(token);
     if (!session) return { ended: true };
     const now = this.now();
-    const idle = now.getTime() - session.lastSeenAt.getTime() > this.o.idleTimeoutMs;
+    const idleMs = this.o.idleTimeout ? await this.o.idleTimeout() : this.o.idleTimeoutMs;
+    const idle = now.getTime() - session.lastSeenAt.getTime() > idleMs;
     const tooOld = now.getTime() - session.createdAt.getTime() > this.o.absoluteTimeoutMs;
     if (idle || tooOld) {
       await sessions.destroy(token);

@@ -34,3 +34,7 @@ export * as m0Api from './api/m0/index.js';
 export * as m1 from './m1/index.js';
 export * as m4 from './m4/index.js';
 export * as m6 from './m6/index.js';
+export * as m2 from './m2/index.js';
+export * as m3 from './m3/index.js';
+export * as m5 from './m5/index.js';
+export * as m7 from './m7/index.js';

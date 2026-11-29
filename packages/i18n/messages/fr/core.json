@@ -54,6 +54,16 @@
     "title": "Accueil",
     "intro": "Vos tâches, vos échéances et les documents à signer, triés par échéance."
   },
+  "session": {
+    "expired": {
+      "metaTitle": "Session expirée — BioVigil",
+      "title": "Votre session a expiré",
+      "body": "Par mesure de sécurité, la session se ferme après une période d'inactivité. Les modifications non enregistrées sont perdues.",
+      "resume": "Pour reprendre, reconnectez-vous avec votre compte Biomed et votre facteur d'authentification (MFA).",
+      "locked": "Après plusieurs tentatives de connexion échouées, l'accès est verrouillé pendant 15 minutes.",
+      "signIn": "Se reconnecter"
+    }
+  },
   "widgets": {
     "today": {
       "title": "À faire aujourd'hui",

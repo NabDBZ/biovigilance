@@ -77,3 +77,13 @@
   l'outbox dans la même transaction ; erreurs d'unicité → `CONFLICT`, de référence →
   `VALIDATION` (sans valeur).
 - Le module n'est pas encore monté par `main.ts` (audit et bus réels non assemblés au démarrage).
+
+### M0-25 Signatures électroniques
+
+- `EsignApiModule.forRoot({ db, reauth, … })` (`m0-core/esign`) : `POST /api/v1/m0/esign/challenges`
+  (versions de document seulement : un instantané d'entité n'est jamais fourni par le navigateur),
+  `POST /api/v1/m0/esign/signatures`, `GET /api/v1/m0/esign/signatures/{id}/verify`,
+  `POST /api/v1/m0/me/esign-declaration` ; routes de réauthentification
+  `POST /api/v1/m0/esign/reauth/complete`, `GET /api/v1/m0/esign/declaration`,
+  `POST /api/v1/m0/esign/declaration/reauth` (demande de contrat
+  `2026-11-28-m0-esign-reauth`). Le module exige l'audit et le bus de `CoreModule`.

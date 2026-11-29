@@ -51,3 +51,43 @@
     (REQ-M0-013, REQ-M0-015) ;
   - préparation de M0-25 : `auth_time`, `amr`, `acrs` conservés ; `assertFreshMfa` (MFA + même
     utilisateur + `auth_time` ≤ 120 s, QO-51) ; demande `prompt=login&max_age=0` pour `reauth`.
+
+### M0-12 Inactivité, MFA, verrouillage
+
+- `@biovigil/identity/session` (nouvel export) :
+  - `RedisSessionStore` (même contrat que `InMemorySessionStore`) : clé = empreinte du jeton
+    (jamais le jeton), index par utilisateur, connexions en cours à usage unique (`GETDEL`,
+    10 min) ; plusieurs instances de l'API ;
+  - inactivité paramétrable `session.idle_timeout_minutes` (**15 min par défaut**, bornée à
+    [1, 60] min, valeur prudente sinon ; QO-61), relue à chaque requête (`idleTimeoutFromSettings`) ;
+  - verrouillage après **5 échecs en 15 min**, verrou de 15 min (`InMemoryLoginLockout`,
+    `RedisLoginLockout`, fenêtre glissante) ; remise à zéro à la connexion réussie ;
+  - `sessionPolicyOptions({ settings, lockout })` : MFA obligatoire (non désactivable),
+    inactivité, verrouillage pour `OidcLoginService`.
+- `OidcLoginService` (ajouts compatibles) : options `idleTimeout` et `lockout`
+  (`LoginLockoutHook`), motif `account_locked` ; chaque échec d'un compte connu (ou de l'empreinte
+  d'un identifiant inconnu) est compté ; `auth_events.detail` porte `failures` et `lockedUntil`.
+- Tests : jeton sans MFA refusé (`mfa_missing`), verrouillage puis reprise, inactivité de 15 min
+  et de 5 min (paramètre) avec `session_timeout`, sessions et verrouillage dans Redis.
+
+### M0-15 Comptes de service
+
+- `@biovigil/identity/service-accounts` (nouvel export) :
+  - `ServiceAccountService` : création par un humain qui a `core.user.manage` (motif, audit
+    `create`, `core.user.provisioned` avec `isServiceAccount: true`), compte = `User`
+    (`is_service_account`, `oidc_subject` = identifiant du client OIDC), permissions portées par
+    un rôle propre `svc_<nom>` attribué par `user_role_assignments` (historique, rapport des
+    accès) ; `setPermissions` (motif, audit), `deactivate` (irréversible, attributions révoquées,
+    `core.user.deactivated`) ;
+  - permissions **techniques nominatives** seulement (`technicalPermissionProblem`) : permission de
+    module non signante, ou lecture de M0 ; toute signature, approbation, démasquage ou gestion
+    est refusée, y compris si elle est ajoutée directement en base ;
+  - `ServiceTokenVerifier` + `ServiceAccountAuthenticator` : jeton d'accès `client_credentials`
+    (JWKS, `iss`, `aud`, `exp`, client `azp`/`appid`/`client_id`), jeton délégué d'utilisateur
+    refusé, `X-BioVigil-On-Behalf-Of` → `Actor.onBehalfOf` (utilisateur humain actif seulement) ;
+    échecs journalisés dans `auth_events` (empreinte du client inconnu) ;
+  - `serviceAccountCredentialsFromEnv` (`@biovigil/config`, variables `SVC_<NOM>_*`) et
+    `ClientCredentialsTokenSource` : jeton en cache, **rotation des secrets** (`CLIENT_SECRET` puis
+    `CLIENT_SECRET_NEXT`, relus à chaque demande, sans redémarrage), erreurs sans valeur.
+- Un compte de service ne signe jamais : refus de l'autorisation (`service_accounts_never_sign`) et
+  de `@biovigil/esign` (testés).
