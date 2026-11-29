@@ -364,6 +364,8 @@ model M2ReportingSchedule {
   contractedPartnerId       String?            @map("contracted_partner_id") @db.Uuid // → Partner (préparation déléguée)
   justification             String? // obligatoire si anchor ≠ ibd
   approvedDocumentVersionId String?            @map("approved_document_version_id") @db.Uuid // → DocumentVersion signée
+  approvedAt                DateTime?          @map("approved_at") @db.Timestamptz // M2-03 : approbation signée (pv_head)
+  approvedSignatureId       String?            @map("approved_signature_id") @db.Uuid // M2-03 : → Signature `approved`
   active                    Boolean            @default(true)
   createdAt                 DateTime           @default(now()) @map("created_at") @db.Timestamptz
   updatedAt                 DateTime           @updatedAt @map("updated_at") @db.Timestamptz

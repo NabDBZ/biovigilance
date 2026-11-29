@@ -2,11 +2,18 @@
 
 Versionnement sémantique ; propriété de M0.
 
+<<<<<<< HEAD
 ## Non publié — INT-D2 (2026-11-29, décision 2026-11-29b)
 
 - Un document créé depuis un fichier téléversé (`source.kind = upload`) reçoit une rendition
   « original » au format du fichier (`renditionFormatOfMime` : xml, pdf, docx, zip ;
   générateur `upload-original@1`), lue par M6 pour remettre le XML E2B tel quel.
+=======
+## Non publié — M7 (DECISIONS_2026-11-29b)
+
+- `DocumentService.getVersion(ctx, versionId)` : vue d'une version, lecture contrôlée comme celle du
+  document (`DocumentRepository.getVersion`).
+>>>>>>> feat/m7-suite
 
 ## Non publié — INT-D1
 

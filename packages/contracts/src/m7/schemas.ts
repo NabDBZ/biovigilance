@@ -67,6 +67,10 @@ export const m7IncidentActionParamsSchema = z
   .strict();
 /** Corps d'une signature seule. */
 export const m7EsignBodySchema = z.object({ esign: esignProofSchema }).strict();
+/** Corps de `POST /releases/{id}/vsr/sign` : preuve `approved` et version du VSR signée. */
+export const m7VsrSignBodySchema = z
+  .object({ esign: esignProofSchema, vsrVersionId: uuidSchema })
+  .strict();
 
 // ───────────────────────────── Inventaire et risques ─────────────────────────────
 
@@ -373,6 +377,26 @@ export const m7ChangeSchema = z
   })
   .strict();
 
+/** Corps de `POST /changes/:id/impact` : chemins modifiés par les PR liées (analyse d'impact, §3.2). */
+export const m7ChangeImpactBodySchema = z
+  .object({ changedPaths: z.array(z.string().trim().min(1).max(500)).min(1).max(2000) })
+  .strict();
+
+/** Résultat de l'analyse d'impact : REQ touchés et tests de régression proposés (REQ-M7-015). */
+export const m7ChangeImpactSchema = z
+  .object({
+    changeId: uuidSchema,
+    modules: z.array(z.string().regex(/^m[0-8]$/)),
+    impactedReqCodes: z.array(reqCodeSchema),
+    regressionTests: z.array(
+      z
+        .object({ key: z.string(), filePath: z.string(), reqCodes: z.array(reqCodeSchema) })
+        .strict(),
+    ),
+    ruleCodes: z.array(z.string()),
+  })
+  .strict();
+
 /** Corps de `POST /deviations` (aucune PII de patient dans la description). */
 export const m7DeviationCreateBodySchema = z
   .object({
@@ -415,10 +439,21 @@ export const m7DeviationSchema = z
     impactAssessment: z.string().nullable(),
     status: e.m7DeviationStatusSchema,
     approvedBeforeAt: isoInstantSchema.nullable(),
+    appliedAt: isoInstantSchema.nullable(),
     ownerId: uuidSchema,
     closedAt: isoInstantSchema.nullable(),
     ...audit,
   })
+  .strict();
+
+/** Paramètres d'une action sur une déviation planifiée (REQ-M7-027). */
+export const m7DeviationActionParamsSchema = z
+  .object({ id: uuidSchema, action: z.enum(['approve', 'apply']) })
+  .strict();
+
+/** Corps d'une action sur une déviation planifiée (`approve` : e-sign `approved` de l'AQ). */
+export const m7DeviationActionBodySchema = z
+  .object({ reason: reasonSchema.optional(), esign: esignProofSchema.optional() })
   .strict();
 
 /** Corps de `POST /capas`. */

@@ -1,0 +1,427 @@
+{
+  "_note": "Généré depuis apps/api/src/m5-regwatch/import/baselines/scenario-d.ts (spec M5 §5.5) — [estimation] à valider par le pilote (QO-67).",
+  "scenario": "D",
+  "name": "D — licence croisée (spec M5 §5.5, [estimation] à valider par le pilote)",
+  "day0": "2026-12-01",
+  "importedFrom": "docs/specs/modules/M5_veille_homologations.md#5.5",
+  "milestones": [
+    {
+      "planCode": "D01",
+      "name": "Lancement ; portée de la LEPP vérifiée par écrit",
+      "startMonth": 0,
+      "endMonth": 1,
+      "endOptMonth": 0.25,
+      "endPessMonth": 2,
+      "forecastMonth": 1,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 D01 (R2 §4 (1))"
+    },
+    {
+      "planCode": "D02",
+      "name": "RP, RQ et RQS désignés ; vérifications des casiers lancées",
+      "startMonth": 0,
+      "endMonth": 2,
+      "endOptMonth": 2,
+      "endPessMonth": 4,
+      "forecastMonth": 2,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D01"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 D02 (R2 §4 (2) ; timeline B04)"
+    },
+    {
+      "planCode": "D03",
+      "name": "1re entente de licence TDAH signée et LoA reçue",
+      "startMonth": 0,
+      "endMonth": 3,
+      "endOptMonth": 3,
+      "endPessMonth": 9,
+      "forecastMonth": 6,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D01"
+        }
+      ],
+      "critical": false,
+      "sourceRef": "spec M5 §5.5 D03 (NOTES §3 ; R2 §4)"
+    },
+    {
+      "planCode": "D04",
+      "name": "Installation (Biomed ou 3PL) et plan de sécurité",
+      "startMonth": 1,
+      "endMonth": 4,
+      "endOptMonth": 3,
+      "endPessMonth": 6,
+      "forecastMonth": 4,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D01"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 D04 (timeline B05)"
+    },
+    {
+      "planCode": "D05",
+      "name": "Dépôt de la licence RSD (dossier complet, toutes les substances)",
+      "startMonth": 4,
+      "endMonth": 5,
+      "endOptMonth": 5,
+      "endPessMonth": 7,
+      "forecastMonth": 6,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D02"
+        },
+        {
+          "planCode": "D04"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 D05 (NOTES §3 ; R1 B-1 ; R2)"
+    },
+    {
+      "planCode": "D06",
+      "name": "Délivrance de la licence RSD",
+      "startMonth": 5,
+      "endMonth": 16,
+      "endOptMonth": 16,
+      "endPessMonth": 22,
+      "forecastMonth": 18,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D05"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 D06 (Norme de 270 j ; R2)"
+    },
+    {
+      "planCode": "D07",
+      "name": "Dépôt des présentations administratives de la vague 1",
+      "startMonth": 3,
+      "endMonth": 4,
+      "endOptMonth": 4,
+      "endPessMonth": 9,
+      "forecastMonth": 7,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D03"
+        }
+      ],
+      "critical": false,
+      "sourceRef": "spec M5 §5.5 D07 (NOTES §3 ; R2)"
+    },
+    {
+      "planCode": "D08",
+      "name": "DIN de la vague 1 attribués",
+      "startMonth": 4,
+      "endMonth": 12,
+      "endOptMonth": 12,
+      "endPessMonth": 18,
+      "forecastMonth": 15.5,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D07"
+        }
+      ],
+      "critical": false,
+      "sourceRef": "spec M5 §5.5 D08 (NOTES §3 ; R2 ; M5Benchmark)"
+    },
+    {
+      "planCode": "D09",
+      "name": "Dépôt de la modification de la LEPP (avec les bâtiments étrangers)",
+      "startMonth": 6,
+      "endMonth": 6,
+      "endOptMonth": 6,
+      "endPessMonth": 8,
+      "forecastMonth": 6,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D03"
+        },
+        {
+          "planCode": "D05",
+          "soft": true
+        }
+      ],
+      "critical": false,
+      "sourceRef": "spec M5 §5.5 D09 (SPEC_refonte §3 ; R1 B-1)"
+    },
+    {
+      "planCode": "D10",
+      "name": "Modification de la LEPP accordée",
+      "startMonth": 6,
+      "endMonth": 17,
+      "endOptMonth": 17,
+      "endPessMonth": 28,
+      "forecastMonth": 22,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D09"
+        },
+        {
+          "planCode": "D06",
+          "soft": true
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 D10 (R2)"
+    },
+    {
+      "planCode": "D11",
+      "name": "Reconnaissance du fabricant (RAMQ) confirmée",
+      "startMonth": 0,
+      "endMonth": 3,
+      "endOptMonth": 1,
+      "endPessMonth": 12,
+      "forecastMonth": 3,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [],
+      "critical": false,
+      "sourceRef": "spec M5 §5.5 D11 (NOTES §3)"
+    },
+    {
+      "planCode": "D12",
+      "name": "Soumission à l’APP (TPF), vague 1",
+      "startMonth": 12,
+      "endMonth": 12.5,
+      "endOptMonth": 12.5,
+      "endPessMonth": 18.5,
+      "forecastMonth": 15.5,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D08"
+        }
+      ],
+      "critical": false,
+      "sourceRef": "spec M5 §5.5 D12 (Infolettre 242)"
+    },
+    {
+      "planCode": "D13",
+      "name": "INESSS puis inscription à la Liste, vague 1",
+      "startMonth": 12.5,
+      "endMonth": 15,
+      "endOptMonth": 15,
+      "endPessMonth": 21,
+      "forecastMonth": 18.5,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D08"
+        },
+        {
+          "planCode": "D11"
+        },
+        {
+          "planCode": "D12"
+        }
+      ],
+      "critical": false,
+      "sourceRef": "spec M5 §5.5 D13 (SPEC_refonte §3 ; R2)"
+    },
+    {
+      "planCode": "D14",
+      "name": "Permis d’importation, 1er lot et libération",
+      "startMonth": 16,
+      "endMonth": 17,
+      "endOptMonth": 17,
+      "endPessMonth": 30,
+      "forecastMonth": 21,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D06"
+        },
+        {
+          "planCode": "D10"
+        },
+        {
+          "planCode": "D08"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 D14 (R2)"
+    },
+    {
+      "planCode": "D15",
+      "name": "1re expédition contrôlée, vague 1 (TDAH)",
+      "startMonth": 17,
+      "endMonth": 18,
+      "endOptMonth": 17,
+      "endPessMonth": 30,
+      "forecastMonth": 22,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D13"
+        },
+        {
+          "planCode": "D14"
+        }
+      ],
+      "critical": true,
+      "wave": "tdah",
+      "sourceRef": "spec M5 §5.5 D15 (NOTES §3 ; R2)"
+    },
+    {
+      "planCode": "D16",
+      "name": "1re expédition, vague 2 (dépendance, testostérone)",
+      "startMonth": 18,
+      "endMonth": 21,
+      "endOptMonth": 21,
+      "endPessMonth": 33,
+      "forecastMonth": 25,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D15"
+        }
+      ],
+      "critical": true,
+      "wave": "dependance_sterile",
+      "sourceRef": "spec M5 §5.5 D16 (SPEC_refonte §2)"
+    },
+    {
+      "planCode": "D17",
+      "name": "1re expédition, vague 3 (tapentadol, hydromorphone inj.)",
+      "startMonth": 21,
+      "endMonth": 24,
+      "endOptMonth": 24,
+      "endPessMonth": 36,
+      "forecastMonth": 28,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D16"
+        }
+      ],
+      "critical": true,
+      "wave": "douleur_hopital",
+      "sourceRef": "spec M5 §5.5 D17 (SPEC_refonte §2)"
+    },
+    {
+      "planCode": "S01",
+      "name": "Sémaglutide : entente et LoA",
+      "startMonth": 0,
+      "endMonth": 3,
+      "endOptMonth": 3,
+      "endPessMonth": 7,
+      "forecastMonth": 5,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "D01"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 S01 (NOTES §3 ; R2)"
+    },
+    {
+      "planCode": "S02",
+      "name": "Sémaglutide : DIN attribué",
+      "startMonth": 3,
+      "endMonth": 12,
+      "endOptMonth": 10,
+      "endPessMonth": 18,
+      "forecastMonth": 14,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "S01"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 S02 (NOTES §3)"
+    },
+    {
+      "planCode": "S03",
+      "name": "Sémaglutide : avis d’activité stérile (60 j) et bâtiment étranger",
+      "startMonth": 3,
+      "endMonth": 12,
+      "endOptMonth": 10,
+      "endPessMonth": 18,
+      "forecastMonth": 14,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "S01"
+        }
+      ],
+      "critical": true,
+      "sourceRef": "spec M5 §5.5 S03 (README ; R2)"
+    },
+    {
+      "planCode": "S04",
+      "name": "Sémaglutide : 1re expédition",
+      "startMonth": 13,
+      "endMonth": 15,
+      "endOptMonth": 13,
+      "endPessMonth": 22,
+      "forecastMonth": 17.5,
+      "forecastNote": "R2 §4 (prévision initiale, cas central)",
+      "dependsOn": [
+        {
+          "planCode": "S02"
+        },
+        {
+          "planCode": "S03"
+        }
+      ],
+      "critical": true,
+      "wave": "semaglutide",
+      "sourceRef": "spec M5 §5.5 S04 (NOTES §3 ; R2)"
+    },
+    {
+      "planCode": "G0",
+      "name": "Porte G0 (aujourd’hui)",
+      "kind": "gate",
+      "endMonth": 0,
+      "forecastMonth": 0,
+      "forecastNote": "R2 §5.3",
+      "sourceRef": "spec M5 §5.5 G0-G3 (R2 §5.3)"
+    },
+    {
+      "planCode": "G1",
+      "name": "Porte G1 (M3-M5)",
+      "kind": "gate",
+      "endMonth": 5,
+      "forecastMonth": 5,
+      "forecastNote": "R2 §5.3",
+      "sourceRef": "spec M5 §5.5 G0-G3 (R2 §5.3)"
+    },
+    {
+      "planCode": "G2",
+      "name": "Porte G2 (délivrance RSD)",
+      "kind": "gate",
+      "endMonth": 16,
+      "forecastMonth": 18,
+      "forecastNote": "R2 §5.3",
+      "sourceRef": "spec M5 §5.5 G0-G3 (R2 §5.3)"
+    },
+    {
+      "planCode": "G3",
+      "name": "Porte G3 (M24+)",
+      "kind": "gate",
+      "endMonth": 24,
+      "forecastMonth": 24,
+      "forecastNote": "R2 §5.3",
+      "sourceRef": "spec M5 §5.5 G0-G3 (R2 §5.3)"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+# Journal des modifications — M4 (rappels, pénuries, plaintes qualité, substances désignées)
+
+## Non publié
+
+### [M4-15] Inventaire physique et rapport mensuel RSD
+
+- `RsdMonthlyService` : inventaire physique signé (deux personnes distinctes), génération par
+  présentation en **unités et en mg** (QO-35 ; conversion exacte `m4QtyBaseMg`), ouverture =
+  inventaire physique du mois précédent sinon théorique, rapport « néant », échéance du 15 (23 h 59
+  HE), rattachement des écarts aux incidents, signature `authored` refusée avec un écart non
+  rattaché, transmission par M6 (adresse de la SSN), révision versionnée (5 j, QO-35).
+- Travailleur : tâche `rsd-monthly` (inventaire le dernier jour du mois, brouillon le 3).
+- À faire : double calcul indépendant SQL/TS sur le jeu de référence de 12 mois (§12-2), rapport
+  final 85(2) déclenché par `homologation.authorization.status_changed`, export XLSX (M0).
+
+### [M4-16] Destructions et registres RSD
+
+- `DestructionService` : planification, demande signée `authored` par une personne désignée RQ
+  ou RQS (contrôle §4-1 par le port `persons`), transmise par M6 (destructions@, mode paquet),
+  autorisation ou refus (pièce jointe), exécution refusée sans autorisation
+  (`M4_DESTRUCTION_NOT_AUTHORIZED`) ou sans témoin RP/RQ/RQS sur place, RQ/RQS hors site
+  (`M4_WITNESS_NOT_QUALIFIED`), déclaration commune `witnessed` avec signature manuscrite
+  numérisée exigée (QO-33), échéance de déclaration (24 h), `supply.destruction.recorded` ;
+  quantités détruites par lot pour la réconciliation des rappels.
+- `RsdRegisterService` : registres des art. 75 à 84 (réceptions, ventes, entreposage, commandes,
+  livraisons, pertes explicables, destructions, retours) exportés en CSV horodaté avec SHA-256,
+  audit `export` et `supply.register.exported`. PDF/A : à produire par M0 (non fait).
+
+### [M4-12] Prévision des pénuries
+
+- `computeCoverage` (fonction pure, §11.3) : demande = prévision importée sinon moyenne mobile de
+  13 semaines (hors échantillons) + commandes en souffrance ; solde projeté avec les réceptions
+  planifiées, confirmées ou expédiées ; rupture = première semaine sous le stock de sécurité ;
+  signal à 26 semaines ou moins. `ShortageForecastService` (données importées d'un DIN, hors
+  quarantaine et retours ; signal enregistré) ; `GET /shortage-signals`.
+- Travailleur : tâche quotidienne `shortage-forecast` (06 h 30 HE).
+
+### [M4-13] Pénuries, cessations, absence de vente, demandes des autorités
+
+- `ShortageService` : confirmation (jour 0 = signal, QO-45 ; règle `selectShortageRule`, bascule
+  tardive), rejet signé `reviewed`, affichage HPS manuel avec preuve (n° + capture) et raisons FR/EN
+  exigées, champs a) à l) prêts à copier, mises à jour (2 j) et fin (2 j, jour 0 = fin réelle) ;
+  cessation signée `authored` (12 mois ou 5 jours), affichage, avis au ministre (30 j) par M6
+  (adresse prudente QO-45) ; surveillance de l'absence de vente (alerte à 10 mois, échéance 30 j
+  après 12 mois) ; demandes RAMQ (24 h) et du ministre (échéance fixée). Contrôleur `/shortages`,
+  `/discontinuations`, `/no-sale-watch`, `/authority-requests`.
+- À faire : avis aux grossistes, au CAG et à la RAMQ (REQ-M4-035, gabarit livré) ; vérification de
+  l'affichage par `regwatch.shortage.detected` (M5) ; DIN `cancelled` (M5).
+
+### [M4-11] Gabarits documentaires
+
+- `documents/templates.ts` : les gabarits du §10 (ERS, FRM-0356 — gabarit Biomed en attendant le
+  formulaire officiel, P-14 —, stratégie, lettre de rappel, formulaire de retour, rapport final,
+  champs HPS a) à l), avis C.01.014.7 et C.01.014.71, perte ou vol, transaction douteuse, rapport
+  mensuel XLSX + PDF en unités et mg, rapport « néant », demande et déclaration de destruction avec
+  signature manuscrite numérisée, commande écrite) en FR et en EN ; rendu refusé pour une valeur
+  qui ressemble à une PII dans un gabarit sans PII (§12-6).
+- `M4DocumentDataService` : FRM-0356 prérempli (`GET /recalls/{id}/frm0356?lang=`) et déclaration
+  de perte ou de vol depuis l'incident seulement (`GET /rsd/incidents/{id}/report?lang=`).
+- Écart : gabarits en TypeScript dans `apps/api/src/m4-recalls/documents/` et non dans
+  `packages/documents/templates/m4/` (paquet de M0 sans sous-chemin d'export pour des gabarits).
+
+### API REST, montage et intégration M6 (lots M4-05 à M4-14, M4-21)
+
+- Contrôleurs `/api/v1/m4` (plaintes, ERS, rappels, destinataires, efficacité, réconciliation,
+  rappels simulés, incidents RSD, seuils) ; défis de signature `…/challenge` (instantané calculé
+  côté serveur) ; accusé par lien unique public (`POST /recall-acks/{token}`, aucune PII rendue).
+  Routes ajoutées au §7 : voir la demande de contrat `2026-11-29-m4-routes-ajoutees`.
+- `M4RecallsModule.forRoot` et fabrique `apps/api/src/modules/m4.ts` (une ligne dans
+  `BUSINESS_MODULES`) : non monté sans plateforme ni `M4_DEFAULT_FACILITY_LICENCE_ID` ; soumissions
+  à M6 par HTTP (`M4_M6_BASE_URL`, `M4_SERVICE_TOKEN`), sinon refusées (mode dégradé manuel).
+- Test HTTP (garde de M0, filtre d'erreurs) : 401, 403, 409 `M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY`,
+  400 `M4_KNOWLEDGE_AFTER_CREATION`. Test D3 de bout en bout M4 ↔ M6 (services réels de M6 en
+  mémoire : demande, assemblage, signature, mode paquet, envoi manuel consigné → échéances `met`).
+
+### [M4-14] Incidents RSD
+
+- `RsdIncidentService` : création (jour 0 à la minute, jamais futur : `M4_KNOWLEDGE_AFTER_CREATION` ;
+  découverte antérieure du mandataire = jour 0, QO-34 ; motif au-delà d'une heure d'antériorité) ;
+  échéances programmées dès la création (indéterminé : police 24 h, ministre 72 h vol et perte,
+  `m4.rsd.treat_undetermined_as_theft`) ; qualification (perte explicable sous un seuil documenté,
+  approuvé et en vigueur, sinon `M4_EXPLAINED_LOSS_OVER_THRESHOLD` ; sans seuil : 0, QO-64) ;
+  `not_applicable` signé (INT-05) ; rapport de police ; rapport au ministre par le portail SSCP
+  (référence et document) ou par M6 en mode paquet (`HC_OCS`, adresses prudentes QO-32) ;
+  consignation, enquête, modification, clôture signée ; seuils `authored` (qp_rsd) / `approved`
+  (AQ, séparation des tâches). Échéances à déroger listées (dérogation par l'API de M0).
+- INT-05 : abonnement `m4.rsd_incident_from_icsr` (`icsr.case.special_situation_flagged` :
+  détournement ou contrefaçon d'une substance désignée) → incident `detected` immédiat,
+  `knowledge_at = intakeReceivedAt`, idempotent par intake ; plainte triée « substance désignée »
+  → incident lié. Jalon **D4** couvert par les tests d'acceptation de M4.
+- Écart : la qualification accepte `operationQtyUnits` (base du pourcentage de perte) hors du
+  schéma strict ; demande de contrat `2026-11-29-m4-qualification-quantite`.
+
+### [M4-09] Rappel : efficacité, réconciliation, rapport final
+
+- `RecallCloseoutService` : vérifications d'efficacité documentées (REQ-M4-009) ; réconciliation par
+  lot (distribué, retourné, détruit, introuvable ; sources des retours et des destructions
+  branchées par M4-10 et M4-16) ; rapport final (REQ-M4-010) : tous les destinataires avisés,
+  réconciliation figée dans `m4_recall_lot`, puis soumission `final_30d` à M6 ; la fin de type I
+  avec non-répondants est refusée sans dérogation (`M4_TYPE1_NON_RESPONDERS`).
+
+### [M4-08] Rappel : destinataires et communications
+
+- `ConsigneeService` : liste générée depuis les ventes importées (ventes, échantillons et envois en
+  transit au choix ; aucun oubli ni doublon ; quantités et dates par lot, REQ-M4-014), gel signé
+  `approved` (préalable au lancement), avis, accusés, réponses, quantités, relances ; accusé par
+  lien unique (jeton aléatoire, aucune PII) ; échéance d'avis aux clients de la classe respectée
+  quand **tous** les destinataires sont avisés (REQ-M4-007) ; relance par destinataire
+  (`M4_RECALL_FOLLOWUP_NONRESPONDER`, respectée à l'accusé) ; `supply.recall.consignee_updated`.
+- Travailleur : file `m4-jobs` (BullMQ, `apps/worker/src/m4/jobs.ts`) et tâche horaire des
+  relances (`recall-notices`, 2 j, 5 j, 10 j ; aucun envoi réel). **Aucun registre de modules
+  dans le travailleur** : la file n'est pas branchée dans `main.ts` (à faire par l'orchestrateur).
+
+### [M4-07] Rappel : domaine, états, échéances
+
+- `RecallService` : rappel créé à la signature de l'ERS (jour 0 = `decisionAt`), quantités par lot
+  depuis les mouvements importés ; échéances `M4_RECALL_HC_INITIAL_24H`, `_HC_STRATEGY_72H` (à la
+  minute) et `_COMMS_PRELAUNCH` (échéance = début prévu) ; rapports à Santé Canada demandés à M6
+  (`HC_ROEB`, courriel, mode paquet, adresse prudente QO-41 ; idempotents sur `sourceRef`) ;
+  l'envoi consigné par M6 (`submission.transmission.sent`) marque l'échéance `met` à l'instant
+  prouvé et fait avancer l'état (`hc_notified`, `ready_to_launch`, `final_report_submitted`) ;
+  avis aux clients par classe depuis l'envoi du FRM-0356 initial ; communications FR et EN exigées
+  pour la copie prélancement ; lancement signé et **bloqué** sans copie transmise
+  (`M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY`, 409) ; avis téléphonique exigé pour un type I (QO-41) ;
+  fin signée (type I : `M4_TYPE1_NON_RESPONDERS` sans dérogation), rapport final 30 j, clôture,
+  annulation motivée, rappel ordonné (24 h), rappel simulé annuel (12 mois, QO Q18).
+- Dépôt PostgreSQL : test d'aller-retour sur base jetable.
+
+### [M4-06] ERS
+
+- `HhaService` : création (classe proposée par l'assistant `proposeRecallClass`, REQ-M4-005),
+  modification motivée avant décision, décision signée `approved` par le responsable AQ
+  (`decidedAt` = instant de la signature = jour 0 du rappel), contrôles : 11 rubriques de
+  l'annexe A pour un rappel (REQ-M4-011), justification écrite si le niveau détaillant est exclu
+  (REQ-M4-008), date de l'ordre pour un rappel ordonné ; `supply.hha.decided`. Une ERS issue d'une
+  plainte la fait passer à `under_hha`.
+- Gabarit `m4.hha` : livré avec les gabarits du lot M4-11.
+
+### [M4-05] Plaintes : domaine et API
+
+- Socle du module : plateforme (`common/platform.ts` : UUID v7, erreurs typées `M4_ERROR_REASONS`,
+  écriture transactionnelle, audit, outbox `supply.*`, signature d'un instantané calculé côté
+  serveur), indicateurs prudents (`common/flags.ts`), numérotation `biovigil_number()`
+  (`common/numbering.ts`), échéances (`common/deadlines.ts`), soumissions vers M6 en mode paquet
+  (`common/submissions.ts`, INT-02) et destinations prudentes (QO-32, QO-41, QO-45), manifeste
+  applicatif avec les types d'entités (`common/manifest.ts`).
+- Dépôt générique par table (`store/`) : en mémoire et PostgreSQL (`PrismaM4Store`, conversions
+  déduites du DMMF de Prisma).
+- `ComplaintService` : réception (jour 0 = `receivedAt`, motif exigé au-delà de 24 h
+  d'antériorité), PII chiffrée (`PiiCrypto`) et masquée sans `m4.complaint.unmask_pii`, triage,
+  transfert à M1 (`supply.complaint.adverse_event_detected`, même jour 0, sans PII ; échéance
+  `M4_COMPLAINT_AE_HANDOFF_1D`), avis et réponse du concédant, CAPA, clôture signée `approved`,
+  annulation motivée. Échéances SOP `M4_COMPLAINT_TRIAGE_1BD` et `M4_COMPLAINT_INVESTIGATION_30D`.
+- Abonnements : `icsr.case.created` (lien du cas M1), `icsr.case.quality_issue_flagged` (plainte
+  `received` liée au cas, idempotente).
+- Écarts : numéros `BIO-<PRÉFIXE>-…` sans tiret dans le préfixe (contrainte de
+  `biovigil_number`) ; codes « 422 » de la spec rendus en `VALIDATION` (400) faute de code 422 au
+  socle ; canal `web` pour une plainte issue de M1 (aucune valeur dédiée dans l'énumération).

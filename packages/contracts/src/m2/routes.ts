@@ -12,6 +12,7 @@
  */
 import type { z } from 'zod';
 import { pageSchema } from '../common.js';
+import { signatureChallengeSchema } from '../esign.js';
 import type { ApiResponseDef, ApiRouteDef, HttpMethod } from '../api/route.js';
 import type { SafetyEventName } from '../events/m2.js';
 import type { M2PermissionCode } from './permissions.js';
@@ -108,6 +109,16 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     ok: s.m2PeriodsResponseSchema,
     tag: 'reference',
   }),
+  route('post', '/schedules/{id}/sign-challenge', {
+    op: 'm2CreateScheduleSignChallenge',
+    summary: 'Défi de signature `approved` du calendrier (instantané calculé par M2)',
+    access: 'm2.schedule.approve',
+    params: id,
+    body: s.m2SignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'reference',
+  }),
   route('post', '/schedules/{id}/approve', {
     op: 'm2ApproveSchedule',
     summary: 'Approuver un calendrier (e-sign `approved`) ; crée les rapports planifiés',
@@ -126,6 +137,21 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     body: s.m2ExposureDatasetCreateBodySchema,
     ok: s.m2ExposureDatasetSchema,
     status: 201,
+    tag: 'exposure',
+  }),
+  route('get', '/exposure-datasets/template.csv', {
+    op: 'm2GetExposureTemplate',
+    summary: 'Gabarit CSV `exposure_import_v1` (DIN, mois, unités ; patients et ordonnances)',
+    access: 'm2.exposure.read',
+    okContentType: 'text/csv',
+    tag: 'exposure',
+  }),
+  route('get', '/exposure-datasets/{id}', {
+    op: 'm2GetExposureDataset',
+    summary: 'Jeu d’exposition (mesures, méthode et limites)',
+    access: 'm2.exposure.read',
+    params: id,
+    ok: s.m2ExposureDatasetSchema,
     tag: 'exposure',
   }),
   route('post', '/exposure-datasets/{id}/validate', {
@@ -201,6 +227,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'reports',
   }),
+  route('post', '/reports/{id}/note-to-reviewer', {
+    op: 'm2CreateNoteToReviewer',
+    summary: 'Note au réviseur (`TPL-M2-ASR-NTR`) d’un RSA final lié à une demande, à signer',
+    access: 'm2.submission.transmit',
+    params: id,
+    status: 201,
+    tag: 'reports',
+  }),
   route('post', '/reports/{id}/significant-change', {
     op: 'm2ConcludeReportSignificantChange',
     summary: 'Conclure sur le changement important (crée l’avis si significatif)',
@@ -209,6 +243,16 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     body: s.m2SignificantChangeConclusionBodySchema,
     ok: s.m2SignificantChangeConclusionResultSchema,
     events: ['safety.significant_change.concluded'],
+    tag: 'reports',
+  }),
+  route('post', '/reports/{id}/sign-challenge', {
+    op: 'm2CreateReportSignChallenge',
+    summary: 'Défi de signature du document du rapport (`authored`, `reviewed`, `approved`)',
+    access: 'm2.report.edit',
+    params: id,
+    body: s.m2SignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
     tag: 'reports',
   }),
   route('post', '/reports/{id}/transition', {
@@ -285,6 +329,23 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     ok: s.m2SignalSchema,
     status: 201,
     events: ['safety.signal.detected'],
+    tag: 'signals',
+  }),
+  route('get', '/signals/{id}', {
+    op: 'm2GetSignal',
+    summary: 'Fiche signal (actions et échéances)',
+    access: 'm2.signal.read',
+    params: id,
+    tag: 'signals',
+  }),
+  route('post', '/signals/{id}/sign-challenge', {
+    op: 'm2CreateSignalSignChallenge',
+    summary: 'Défi de signature du signal (`reviewed` : validation PSQ ; `approved` : décision)',
+    access: 'm2.signal.read',
+    params: id,
+    body: s.m2SignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
     tag: 'signals',
   }),
   route('post', '/signals/{id}/validate', {
@@ -471,6 +532,22 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     events: ['safety.foreign_action.detected'],
     tag: 'foreign',
   }),
+  route('get', '/foreign-actions/{id}', {
+    op: 'm2GetForeignAction',
+    summary: 'Fiche mesure étrangère (minuterie 72 h calculée côté serveur)',
+    access: 'm2.foreign_action.read',
+    params: id,
+    tag: 'foreign',
+  }),
+  route('post', '/foreign-actions/{id}/sign-challenge', {
+    op: 'm2CreateForeignActionSignChallenge',
+    summary: 'Défi de signature du triage (« hors portée » : signature puis contre-signature PSQ)',
+    access: 'm2.foreign_action.triage',
+    params: id,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'foreign',
+  }),
   route('post', '/foreign-actions/{id}/triage', {
     op: 'm2TriageForeignAction',
     summary: 'Trier une mesure étrangère (hors portée : contre-signature PSQ)',
@@ -537,6 +614,23 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     ok: s.m2NoticeSchema,
     status: 201,
     events: ['safety.significant_change.concluded'],
+    tag: 'significant-change',
+  }),
+  route('get', '/significant-change-notices/{id}', {
+    op: 'm2GetNotice',
+    summary: 'Avis de changement important',
+    access: 'm2.report.read',
+    params: id,
+    ok: s.m2NoticeSchema,
+    tag: 'significant-change',
+  }),
+  route('post', '/significant-change-notices/{id}/document', {
+    op: 'm2CreateNoticeDocument',
+    summary: 'Contenu de l’avis (`TPL-M2-SIGCHANGE`), à signer `approved` par le pv_head',
+    access: 'm2.notice.edit',
+    params: id,
+    ok: s.m2DocumentCreatedSchema,
+    status: 201,
     tag: 'significant-change',
   }),
   route('post', '/significant-change-notices/{id}/submit', {

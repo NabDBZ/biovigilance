@@ -1,0 +1,187 @@
+{
+  "code": "TPL-M2-SIGCHANGE",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Avis de changement important (RAD C.01.018(4))"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné. Le formulaire officiel de Santé Canada s’obtient par courriel : à remplacer par le formulaire officiel dès sa réception (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Numéro : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Substance : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "substance.inn"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "DIN visés : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "presentations.dins"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Date et heure de la conclusion : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.conclusion_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Enjeu émergent : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.description"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fondement de la conclusion : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.basis"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Impact clinique : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.clinical_impact"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Évaluations canadiennes : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.canadian_assessments"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mesures et calendrier : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.planned_actions"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mesure étrangère liée (avis combiné) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.reference"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

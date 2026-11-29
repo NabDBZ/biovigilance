@@ -192,6 +192,8 @@ model M3LitStrategyTerm {
   value      String
   language   String?        @db.VarChar(2)
   createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// Lot M3-03 : terme retiré d'un brouillon (suppression logique).
+  deletedAt  DateTime?      @map("deleted_at") @db.Timestamptz(6)
 
   @@index([strategyId])
   @@map("m3_lit_strategy_term")
@@ -206,6 +208,8 @@ model M3LitStrategyQuery {
   queryHash  String        @map("query_hash") @db.Char(64)
   limits     Json?
   createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// Lot M3-03 : requête retirée d'un brouillon (suppression logique).
+  deletedAt  DateTime?     @map("deleted_at") @db.Timestamptz(6)
 
   @@unique([strategyId, sourceId])
   @@map("m3_lit_strategy_query")
@@ -335,6 +339,11 @@ model M3ArticleOutcome {
   handoffStatus      M3HandoffStatus?      @map("handoff_status")
   m1CaseId           String?               @map("m1_case_id") @db.Uuid
   m2SignalId         String?               @map("m2_signal_id") @db.Uuid
+  /// Lot M3-10 : intake M1 créé (DC-M3-01), tentatives et dernière erreur de transmission.
+  m1IntakeId         String?               @map("m1_intake_id") @db.Uuid
+  handoffAttempts    Int                   @default(0) @map("handoff_attempts")
+  handoffError       String?               @map("handoff_error") @db.VarChar(100)
+  handedOffAt        DateTime?             @map("handed_off_at") @db.Timestamptz(6)
   createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
   deletedAt          DateTime?             @map("deleted_at") @db.Timestamptz(6)
@@ -390,4 +399,26 @@ model M3LocalSourceReview {
 
   @@index([sourceId, reviewedAt])
   @@map("m3_local_source_review")
+}
+
+/// Lot M3-14 : synthèse de la littérature d'une période (à la DLP d'un rapport de M2).
+model M3PeriodSummary {
+  id                String    @id @db.Uuid
+  /// Rapport de M2 (identifiant d'un autre module : aucune clé étrangère).
+  reportId          String?   @map("report_id") @db.Uuid
+  substanceId       String    @map("substance_id") @db.Uuid
+  periodStart       DateTime  @map("period_start") @db.Date
+  periodEnd         DateTime  @map("period_end") @db.Date
+  asOf              DateTime  @map("as_of") @db.Timestamptz(6)
+  coverageOk        Boolean   @map("coverage_ok")
+  gaps              Json
+  counts            Json
+  documentId        String?   @map("document_id") @db.Uuid
+  documentVersionId String?   @map("document_version_id") @db.Uuid
+  deadlineId        String?   @map("deadline_id") @db.Uuid
+  readyAt           DateTime? @map("ready_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([substanceId, periodEnd])
+  @@map("m3_period_summary")
 }

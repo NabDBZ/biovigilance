@@ -5,5 +5,33 @@
   },
   "nav": {
     "main": "Qualité et conformité"
+  },
+  "errors": {
+    "not_found": "Enregistrement introuvable.",
+    "release_exists": "Cette version existe déjà.",
+    "release_not_candidate": "La version n’est plus candidate.",
+    "vsr_version_not_signed": "Le rapport de validation n’est pas figé (revue terminée).",
+    "vsr_signature_mismatch": "La signature ne porte pas sur ce rapport de validation ou n’a pas la signification « approuvé ».",
+    "matrix_missing": "Générez d’abord la matrice de traçabilité de la version.",
+    "connector_oq_missing": "Exécution OQ introuvable pour ce connecteur.",
+    "connector_oq_failed": "Une exécution OQ n’est pas réussie.",
+    "connector_self_approval": "L’exécutant d’un test ne peut pas en approuver la qualification.",
+    "spec_malformed": "Spécification mal formée : tableau des exigences invalide.",
+    "unknown_requirement": "Un test cite une exigence inconnue.",
+    "requirement_disappeared": "Une exigence a disparu sans retrait explicite.",
+    "invalid_input": "Données invalides.",
+    "esign_unavailable": "La signature électronique n’est pas disponible."
+  },
+  "entities": {
+    "requirement_registry": "Registre des exigences",
+    "test_registry": "Registre des tests",
+    "release": "Version",
+    "traceability_snapshot": "Instantané de la matrice",
+    "connector_qualification": "Qualification d’un connecteur"
+  },
+  "retention": {
+    "quality_records": {
+      "title": "Enregistrements de qualité et de validation (durée à fixer)"
+    }
   }
 }

@@ -1,5 +1,76 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M7-03] Schéma de la Loi 25 (M7)
+
+- `schema/m7_privacy.prisma` (M7 §5.3) : EFVP, communications hors Québec, registre des incidents de confidentialité (8 éléments du règlement, art. 7), avis.
+- Migration `20261129220000_m7_03_privacy` : textes libres d'un incident en `bytea` (PII chiffrées par l'application) ; conservation du registre ≥ 5 ans depuis `aware_at` (QO-75, contrôle SQL) ; EFVP approuvée = signée, responsable consulté, conclusion adéquate et régime juridique évalué hors Québec ; flux hors Québec actif seulement avec une EFVP approuvée (déclencheur `M7_ART17_EFVP_REQUIRED`) et une entente écrite (clé obligatoire) ; avis en ajout seulement ; aucune suppression physique.
+- Écarts : `approvedAt`, `approvedSignatureId`, `systemId` (barrière `M7_EFVP_BEFORE_GO_LIVE`) ; `M7CrossBorderTransfer.status` ; `M7PrivacyIncident.reportedById`.
+
+## Non publié — [M7-02] Schéma de la qualité (M7)
+
+- `schema/m7_quality.prisma` (M7 §5.2) : 17 tables (déviations, CAPA, PNF, matrice et attributions de formation, qualifications, fournisseurs, audits et constats, inspections, observations, demandes et sessions d'inspecteur, activations et tests de continuité, saisies rétrospectives).
+- Migration `20261129210000_m7_02_quality` : clés `_xfk` (dont `m7_test_execution.deviation_id` et `m7_audit_trail_review.deviation_id` vers `m7_deviation`), contrôles (déviation planifiée appliquée seulement après approbation, CAPA close seulement après une vérification d'efficacité concluante, attestation de formation signée, demande d'inspecteur ≤ 72 h, saisie rétrospective vérifiée par une autre personne), aucune suppression physique (sauf la matrice de formation, paramétrage audité).
+- Écarts : `inspectors` en Bytes chiffrés (PII professionnelles) ; `M7RetroEntry` ajoutée (§3.6) ; `M7Deviation.appliedAt`, `M7TrainingAssignment.waiverReason`, `M7InspectorSession.m0SessionId`, `M7ContinuityActivation.reconciliationSignedAt` ; `M7Sop.documentId`/`ownerId` facultatifs (les 49 PNF sont chargées avant la rédaction du document par Biomed).
+## Non publié — [M4-15] Rapport mensuel RSD de M4
+
+- `schema/m4_rsd.prisma` (ajouté après M4-16) : `M4RsdMonthlyReport`, `M4RsdMonthlyReportLine`.
+  Ajouts : `revision_reason`, `authored_signature_id`, `created_at`. Migration
+  `20261129201700_m4_15_rsd_monthly` : période, unité (`units`/`mg`), égalité du rapprochement
+  (théorique = ouverture + mouvements ; écart = physique − théorique), **aucun passage à la
+  signature avec un écart non rattaché** (`M4_MONTHLY_UNRECONCILED_VARIANCE`), aucune suppression.
+- Correctif des migrations M4-05, M4-07, M4-13, M4-14 (non fusionnées) : les contrôles « motif
+  non vide » utilisent `coalesce` (un motif NULL passait le CHECK). Test `test/m4/m4-verrous`.
+
+## Non publié — [M4-16] Destructions RSD de M4
+
+- `schema/m4_rsd.prisma` (ajouté après M4-14) : `M4Destruction`, `M4DestructionLine`. Ajouts :
+  `request_signature_id`, `performer_person_id`, `wet_ink_attachment_id` (QO-33), `created_at`.
+  Migration `20261129201600_m4_16_rsd_destruction` : témoins distincts entre eux et de l'exécutant,
+  exécution impossible sans autorisation, quantités positives, aucune suppression.
+
+## Non publié — [M4-13] Pénuries et cessations de M4
+
+- `schema/m4_shortages.prisma` : signaux, pénuries, mises à jour, cessations, surveillance de
+  l'absence de vente, demandes des autorités (M4 §5). Ajouts : `day0_at` (jour 0 retenu, QO-45),
+  `dismiss_signature_id`, `decision_signature_id`, `alert_at` (dernière vente + 10 mois),
+  `created_at`. Migration `20261129201450_m4_13_shortages` : clés étrangères `*_xfk` (dont
+  `m4_recall.shortage_id`), rejet signé, affichage HPS prouvé, échéance postérieure à la
+  réception, aucune suppression.
+
+## Non publié — [M4-14] Incidents RSD de M4
+
+- `schema/m4_rsd.prisma` (premier lot du fichier partagé) : `M4RsdIncident`, `M4RsdIncidentLine`,
+  `M4ExplainedLossThreshold`. Ajouts au §5 : `day0_at` (jour 0 effectif, QO-34), `m1_case_id`,
+  `m1_intake_id` (unique : idempotence INT-05), `not_applicable_reason`, `decision_signature_id`,
+  `backdated_reason`, `hc_document_version_id`, `created_at` ; seuils : signatures `authored` et
+  `approved`, auteur. Migration `20261129201400_m4_14_rsd_incidents` : `knowledge_at <= created_at`,
+  `day0_at <= knowledge_at`, rapport de police complet, `not_applicable` justifié et signé,
+  quantités positives, aucune suppression ; `m4_complaint.rsd_incident_id` → incident.
+
+## Non publié — [M4-07] Rappels de M4
+
+- `schema/m4_recalls.prisma` : rappels, lots visés, rapports à Santé Canada, destinataires,
+  communications, vérifications d'efficacité, rappels simulés (M4 §5). Ajouts : `consignees_frozen_at`,
+  `consignees_signature_id` (gel signé de la liste), `cancel_reason`, `ack_token` (accusé par lien
+  unique sans PII), `created_at`. Migration `20261129200700_m4_07_recalls` : clés étrangères
+  `*_xfk` ; contrôles (justification si le niveau détaillant est exclu, rappel ordonné daté,
+  lancement après la décision avec liste gelée, annulation motivée, langue FR/EN) ; **verrou du
+  lancement en base** sans rapport `comms_prelaunch` envoyé (REQ-M4-002) ; aucune suppression.
+
+## Non publié — [M4-06] ERS de M4
+
+- `schema/m4_complaints.prisma` (ajouté après M4-05) : `M4HealthHazardAssessment`, énumérations
+  `M4HhaDecision`, `M4RecallClass` ; ajout `decision_signature_id`, `created_at`. Migration
+  `20261129200600_m4_06_hha` : décision datée et signée, classe exigée pour un rappel, ERS décidée
+  immuable, aucune suppression ; `m4_complaint.hha_id` → ERS.
+
+## Non publié — [M4-05] Plaintes qualité de M4
+
+- `schema/m4_complaints.prisma` : modèle `M4Complaint` (M4 §5) ; ajout `ae_handoff_at`
+  (transfert à M1 publié, REQ-M4-019) et `created_at`. Migration `20261129200500_m4_05_complaints` :
+  clés étrangères `*_xfk`, contrôles (numéro `BIO-PQ-AAAA-NNNNNN`, clôture datée, motif de
+  suppression logique), aucune suppression physique (`m4_refuse_delete`).
+
 ## Non publié — [M4-01] Schéma des imports de M4
 
 - `schema/m4_imports.prisma` (M4 §5, §11.3) : lots d'import et erreurs, clients, lots de fabrication,

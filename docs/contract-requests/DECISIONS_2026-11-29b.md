@@ -11,3 +11,13 @@ Demande : `2026-11-29-int-api-montage-m1-m6.md` et `2026-11-29-m1-m6-ack-payload
 | `tests/*` dans `pnpm-workspace.yaml` | **A** | Ajouté si `tests/e2e-cross` devient un paquet. |
 | ACK : M1 relit ACK.B (n° AER) | **A** | M6 expose `GET /api/v1/m6/acks/{id}/content` (compte de service du module source, audité). |
 | Abonnement de M1 à `submission.receipt.confirmed` | **A** | M1 marque `met` sur `submission.e2b.ack_received` (porte `hcOfficialReceiptAt`) **ou** `receipt.confirmed`, idempotent ; le registre 04 §3.3 est complété. |
+
+## M7 (2026-11-29)
+
+| Point | Décision | Détail |
+|---|---|---|
+| Dérogations de la barrière CI (`docs/validation/traceability/derogations.json`) | **A** | Cliquet accepté : la liste ne peut que diminuer ; tout ajout exige l'accord de l'AQ ; la **barrière de déploiement** les ignore (aucune mise en production avec un REQ confirmé non testé). Objectif : liste vide avant INT-04. |
+| `vsrVersionId` dans le corps de `/vsr/sign` | **A** | Contrat M7. |
+| `DocumentService.getVersion` | **A** | Contrat socle (lecture seule), implémenté par `@biovigil/documents`. |
+| `conditionalRoles` dans `permissionDefSchema` | **A** | Contrat socle ; le chargeur de l'API l'accepte ; M7 rétablit ses permissions complètes. |
+| Classe de conservation des enregistrements M7 | **AM** | `M7_QUALITY_RECORDS_INDEFINITE` (conservation indéterminée, prudent, QO-64) inscrite au registre 04 comme classe de conservation (INT-10) en attendant la SOP de Biomed. |

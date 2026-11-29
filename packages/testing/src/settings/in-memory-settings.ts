@@ -226,6 +226,53 @@ export class InMemorySettingsService implements SettingsService {
     return { ...req };
   }
 
+  /** Rejette une demande (audité) ; mêmes permissions que l'approbation. */
+  async rejectChange(
+    ctx: RequestContext,
+    changeRequestId: UUID,
+    reason: string,
+  ): Promise<ConfigChangeRequestRecord> {
+    const req = this.requests.get(changeRequestId);
+    if (!req)
+      throw new BiovigilError('NOT_FOUND', 'errors.settings.change_not_found', { changeRequestId });
+    if (req.status !== 'proposed')
+      throw new BiovigilError('INVALID_STATE', 'errors.settings.change_closed');
+    await this.deps.authz().assert(ctx, CONFIG_CHANGE_PERMISSIONS[req.targetKind].approve);
+    await this.deps.transactions.run(ctx, async (tctx) => {
+      await this.deps.audit().record(tctx, {
+        action: 'update',
+        entity: { module: 'm0', type: 'config_change_request', id: req.id },
+        before: { status: 'proposed' },
+        after: { status: 'rejected' },
+        reason,
+      });
+      await this.deps.transactions.afterCommit(tctx.tx, () => {
+        req.status = 'rejected';
+        req.approvedBy = ctx.actor.id;
+      });
+    });
+    return { ...req };
+  }
+
+  /** Demandes de changement, les plus récentes d'abord (hors contrat). */
+  listChanges(): ConfigChangeRequestRecord[] {
+    return [...this.requests.values()].reverse().map((r) => ({ ...r }));
+  }
+
+  /** Paramètres en vigueur (hors contrat). */
+  allSettings(): Record<string, JsonValue> {
+    return Object.fromEntries(
+      [...this.settings.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => [k, structuredClone(v)]),
+    );
+  }
+
+  /** Flags approuvés (hors contrat). */
+  approvedFlags(): Record<string, JsonValue> {
+    return Object.fromEntries([...this.flags.entries()].map(([k, v]) => [k, structuredClone(v)]));
+  }
+
   /** Demande de changement. */
   changeRequest(id: UUID): ConfigChangeRequestRecord | undefined {
     const r = this.requests.get(id);

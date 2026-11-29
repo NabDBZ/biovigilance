@@ -157,9 +157,15 @@ export class InMemoryDocumentService implements DocumentService {
     return [...this.docs.values()].map((d) => this.view(d));
   }
 
-  /** Version (vue) par identifiant, sans contrôle d'accès. */
-  getVersion(versionId: UUID): VersionView {
-    return this.versionView(this.requireVersion(versionId));
+  /** Version (vue) par identifiant : sans contrôle d'accès (un argument) ou `DocumentService.getVersion`. */
+  getVersion(versionId: UUID): VersionView;
+  getVersion(ctx: RequestContext, versionId: UUID): Promise<VersionView>;
+  getVersion(a: UUID | RequestContext, b?: UUID): VersionView | Promise<VersionView> {
+    if (typeof a === 'string') return this.versionView(this.requireVersion(a));
+    return Promise.resolve().then(() => {
+      const v = this.requireVersion(b as UUID);
+      return this.get(a, v.documentId).then(() => this.versionView(v));
+    });
   }
 
   /** Document (vue) par identifiant, sans contrôle d'accès. */

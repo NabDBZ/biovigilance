@@ -1,0 +1,91 @@
+{
+  "code": "TPL-M2-LINELIST",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": false,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Line listings and tabulations (appendix, no personal information)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template. To be replaced by the official Health Canada form or template upon receipt (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Number: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Compilation snapshot (SHA-256): "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.sha256"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.tabulations",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.line_listing",
+              "block": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

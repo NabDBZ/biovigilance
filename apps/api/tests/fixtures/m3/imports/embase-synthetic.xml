@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Export Embase SYNTHÉTIQUE (structure à confirmer à la livraison de la licence). -->
+<records>
+  <record>
+    <pui>L2027000101</pui>
+    <titletext>Hépatotoxicité synthétique après méthylphénidate</titletext>
+    <authors><author><surname>Côté-Synth</surname><given-name>Émilie</given-name></author></authors>
+    <doi>10.9999/synthetic.101</doi>
+    <source><title>Revue synthétique de pharmacologie</title><year>2027</year></source>
+    <language>French</language>
+    <abstract>Cas fictif décrit à des fins de test.</abstract>
+    <publication-types><type>Article</type></publication-types>
+  </record>
+  <record>
+    <pui>L2027000104</pui>
+    <titletext>Synthetic lisdexamfetamine cohort</titletext>
+    <authors><author><surname>Doe-Synth</surname></author></authors>
+    <source><title>Synthetic Epidemiology</title><year>2027</year></source>
+  </record>
+</records>

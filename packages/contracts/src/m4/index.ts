@@ -11,5 +11,6 @@ export * from './import/index.js';
 export * from './api/index.js';
 export * from '../events/m4/index.js';
 export * from '../deadlines/m4.js';
+export * from './errors.js';
 export * from './flags.js';
 export * from './manifest.js';
