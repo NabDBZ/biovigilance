@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### API REST, montage et intégration M6 (lots M4-05 à M4-14, M4-21)
+
+- Contrôleurs `/api/v1/m4` (plaintes, ERS, rappels, destinataires, efficacité, réconciliation,
+  rappels simulés, incidents RSD, seuils) ; défis de signature `…/challenge` (instantané calculé
+  côté serveur) ; accusé par lien unique public (`POST /recall-acks/{token}`, aucune PII rendue).
+  Routes ajoutées au §7 : voir la demande de contrat `2026-11-29-m4-routes-ajoutees`.
+- `M4RecallsModule.forRoot` et fabrique `apps/api/src/modules/m4.ts` (une ligne dans
+  `BUSINESS_MODULES`) : non monté sans plateforme ni `M4_DEFAULT_FACILITY_LICENCE_ID` ; soumissions
+  à M6 par HTTP (`M4_M6_BASE_URL`, `M4_SERVICE_TOKEN`), sinon refusées (mode dégradé manuel).
+- Test HTTP (garde de M0, filtre d'erreurs) : 401, 403, 409 `M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY`,
+  400 `M4_KNOWLEDGE_AFTER_CREATION`. Test D3 de bout en bout M4 ↔ M6 (services réels de M6 en
+  mémoire : demande, assemblage, signature, mode paquet, envoi manuel consigné → échéances `met`).
+
 ### [M4-14] Incidents RSD
 
 - `RsdIncidentService` : création (jour 0 à la minute, jamais futur : `M4_KNOWLEDGE_AFTER_CREATION` ;
