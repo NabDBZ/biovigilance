@@ -7,6 +7,8 @@
 import { CapaService } from './capa/capa.service.js';
 import { ChangesService } from './changes/changes.service.js';
 import type { M7Platform } from './common/platform.js';
+import { IncidentsService } from './privacy/incidents/incidents.service.js';
+import { EfvpService } from './privacy/efvp/efvp.service.js';
 import { ReviewsService } from './reviews/reviews.service.js';
 import { AuditsService } from './audits/audits.service.js';
 import { SuppliersService } from './suppliers/suppliers.service.js';
@@ -29,6 +31,8 @@ export interface M7Services {
   suppliers: SuppliersService;
   audits: AuditsService;
   reviews: ReviewsService;
+  efvp: EfvpService;
+  incidents: IncidentsService;
 }
 
 /** Clés des services (une par jeton de {@link M7_TOKENS}). */
@@ -43,6 +47,8 @@ export const M7_SERVICE_KEYS = [
   'suppliers',
   'audits',
   'reviews',
+  'efvp',
+  'incidents',
 ] as const satisfies readonly (keyof M7Services)[];
 
 /** Construit les services de M7. */
@@ -57,6 +63,8 @@ export function createM7Services(p: M7Platform, store: M7Store): M7Services {
   const suppliers = new SuppliersService(p, store);
   const audits = new AuditsService(p, store, capas);
   const reviews = new ReviewsService(p, store, deviations);
+  const efvp = new EfvpService(p, store);
+  const incidents = new IncidentsService(p, store);
   return {
     validation,
     changes,
@@ -68,5 +76,7 @@ export function createM7Services(p: M7Platform, store: M7Store): M7Services {
     suppliers,
     audits,
     reviews,
+    efvp,
+    incidents,
   };
 }

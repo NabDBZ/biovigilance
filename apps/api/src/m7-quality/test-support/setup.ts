@@ -98,6 +98,7 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
     settings: core.settings,
     documents,
     deadlines: biz.deadlines.forModule('m7'),
+    pii: core.pii,
     directory: { usersWithRole: async (role) => [...(directory.get(role) ?? [])] },
   };
   const store = new InMemoryM7Store((tx, fn) => core.transactions.onRollback(tx, fn));

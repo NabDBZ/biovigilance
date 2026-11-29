@@ -20,6 +20,7 @@ import {
   type EsignService,
   type EventBus,
   type EventDef,
+  type PiiCrypto,
   type JsonValue,
   type RequestContext,
   type SettingsService,
@@ -62,6 +63,8 @@ export interface M7Platform {
   /** Moteur d'échéances de M0 (`@biovigil/deadlines`) : M7 planifie et marque `met` ses règles. */
   deadlines: Pick<DeadlineService, 'schedule' | 'markMet' | 'listForEntity'>;
   directory: M7Directory;
+  /** Chiffrement des champs PII (registre Loi 25, inspecteurs). */
+  pii: Pick<PiiCrypto, 'encrypt' | 'decrypt'>;
 }
 
 /** Codes d'erreur métier de M7 (clé i18n `m7.errors.<reason>`). */

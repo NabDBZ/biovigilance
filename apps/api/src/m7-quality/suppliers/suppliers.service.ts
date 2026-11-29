@@ -168,7 +168,7 @@ export class SuppliersService {
       });
       if (qualifying) {
         await meetRule(this.p, tctx, ref, 'M7_SUPPLIER_REVIEW', {
-          kind: 'entity_state',
+          kind: 'document_signed',
           ref: `supplier:${to}`,
         });
         await scheduleRule(this.p, tctx, 'M7_SUPPLIER_REVIEW', ref, now, { owner: { role: 'qa' } });

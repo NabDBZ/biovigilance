@@ -16,6 +16,13 @@ import {
 import type { M7Platform } from './common/platform.js';
 import { M7_TOKENS } from './common/tokens.js';
 import { ValidationController } from './releases/validation.controller.js';
+import { IncidentsController } from './privacy/incidents/incidents.controller.js';
+import {
+  EfvpApproveController,
+  EfvpCrudController,
+  M7_TRANSFERS_TOKEN,
+  TransfersController,
+} from './privacy/efvp/efvp.controller.js';
 import { ReviewsController } from './reviews/reviews.controller.js';
 import { AuditFindingsController, AuditsController } from './audits/audits.controller.js';
 import { SuppliersController } from './suppliers/suppliers.controller.js';
@@ -61,6 +68,10 @@ export const M7_CONTROLLERS: Type[] = [
   AuditsController,
   AuditFindingsController,
   ReviewsController,
+  EfvpApproveController,
+  EfvpCrudController,
+  TransfersController,
+  IncidentsController,
 ];
 
 /** Jeton de chaque service exposé (clé de {@link M7Services}). */
@@ -88,6 +99,11 @@ export class M7QualityModule {
           useFactory: (all: M7Services) => all[key as keyof M7Services],
         }),
       ),
+      {
+        provide: M7_TRANSFERS_TOKEN,
+        inject: [M7_TOKENS.services],
+        useFactory: (all: M7Services) => all.efvp.transfers,
+      },
     ];
     return {
       module: M7QualityModule,

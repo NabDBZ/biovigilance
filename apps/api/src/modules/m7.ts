@@ -17,6 +17,7 @@ import type {
   DeadlineService,
   DocumentService,
   EsignService,
+  PiiCrypto,
   EventBus,
   SettingsService,
 } from '@biovigil/contracts';
@@ -52,6 +53,11 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
       throw new BiovigilError('INVALID_STATE', 'm7.errors.deadlines_unavailable');
     },
   });
+  const noPii = new Proxy({} as PiiCrypto, {
+    get: () => async () => {
+      throw new BiovigilError('INVALID_STATE', 'm7.errors.pii_unavailable');
+    },
+  });
   return {
     manifest: M7_API_MANIFEST,
     routes: M7_ROUTES,
@@ -66,6 +72,7 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           { token: t.settings, optional: true },
           { token: t.documents, optional: true },
           { token: t.deadlines, optional: true },
+          { token: t.pii, optional: true },
         ] as unknown as string[],
         useFactory: ((
           audit: AuditService,
@@ -75,6 +82,7 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           settings: SettingsService | undefined,
           documents: DocumentService | undefined,
           deadlines: DeadlineService | undefined,
+          pii: PiiCrypto | undefined,
         ): M7Platform => ({
           clock,
           transactions,
@@ -87,6 +95,8 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
               deadlines)
             : noDeadlines,
           settings: settings ?? { flag: async () => true },
+          /** Sans chiffrement de M0 : aucun champ PII n'est écrit (incidents refusés). */
+          pii: pii ?? noPii,
           directory: {
             /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
             usersWithRole: async (role) => {
