@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 254,
+    "covered": 259,
     "failing": 0,
-    "uncovered": 82,
+    "uncovered": 77,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 73,
-    "confirmedWithAnyTest": 247,
-    "confirmedWithExecutableTest": 247
+    "derogated": 68,
+    "confirmedWithAnyTest": 252,
+    "confirmedWithExecutableTest": 252
   },
   "byModule": {
     "m0": {
@@ -117,16 +117,16 @@
     },
     "m2": {
       "reqTotal": 36,
-      "covered": 28,
+      "covered": 33,
       "failing": 0,
-      "uncovered": 8,
+      "uncovered": 3,
       "toConfirm": 0,
       "confirmed": 36,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 8,
-      "confirmedWithAnyTest": 28,
-      "confirmedWithExecutableTest": 28
+      "derogated": 3,
+      "confirmedWithAnyTest": 33,
+      "confirmedWithExecutableTest": 33
     },
     "m3": {
       "reqTotal": 23,
@@ -4793,6 +4793,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m2-safety/dashboard/dashboard.test.ts::it::@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m2/planification.acceptance.test.ts::it::@REQ-M2-012 Scénario: Conservation de 25 ans",
           "type": "acceptance",
           "executable": true,
@@ -4826,6 +4832,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m2-safety/dashboard/dashboard.test.ts::it::@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m2/compilation.acceptance.test.ts::it::@REQ-M2-007 @REQ-M2-013 Scénario: Compilation reproductible",
           "type": "acceptance",
@@ -4901,6 +4913,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m2/pile-reelle.acceptance.test.ts::it::@REQ-M2-015 @REQ-M2-016 Scénario: Signal validé par un PSQ avec une signature réelle, réunion et ordre du jour",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m2/signaux.acceptance.test.ts::it::@REQ-M2-015 @REQ-M2-016 Scénario: Validation datée et signée avec justification",
           "type": "acceptance",
           "executable": true,
@@ -4928,6 +4946,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m2/pile-reelle.acceptance.test.ts::it::@REQ-M2-015 @REQ-M2-016 Scénario: Signal validé par un PSQ avec une signature réelle, réunion et ordre du jour",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m2/signaux.acceptance.test.ts::it::@REQ-M2-015 @REQ-M2-016 Scénario: Validation datée et signée avec justification",
           "type": "acceptance",
@@ -5139,6 +5163,18 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m2-safety/foreign-watch/foreign-watch.test.ts::it::@REQ-M2-022 Scénario: Chaque cycle de veille laisse une preuve, même vide",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/foreign-watch/foreign-watch.test.ts::it::@REQ-M2-022 connecteur RSS réel : éléments retenus, SearchRecord, cycle satisfait",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m2/events.test.ts::it::REQ-M2-022 cycle de veille ≤ 72 h ; signal validé avec priorité",
           "type": "unit",
           "executable": true,
@@ -5275,9 +5311,16 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/guidance-submission-risk-management-plans-policy-overview.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-028",
@@ -5290,9 +5333,16 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/guidance-submission-risk-management-plans-policy-overview/preparing-submitting.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-028 engagements : preuve obligatoire, échéance satisfaite, alerte de retard",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-029",
@@ -5320,9 +5370,16 @@
       "sourceUrl": "https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.,_ch._870/section-C.01.014.21.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-031",
@@ -5357,9 +5414,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/guidance-market-authorization-holders-on-issuing-health-product-risk-communications/timelines.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 refus d’utiliser le gabarit CRPS sans approbation de Santé Canada",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-033",
@@ -5454,9 +5524,16 @@
       "sourceUrl": "https://database.ich.org/sites/default/files/E2E_Guideline.pdf",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M3-001",
@@ -13076,6 +13153,15 @@
       "reqCodes": ["REQ-M2-006"]
     },
     {
+      "key": "apps/api/src/m2-safety/dashboard/dashboard.test.ts::it::@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/dashboard/dashboard.test.ts",
+      "title": "@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+      "reqCodes": ["REQ-M2-012", "REQ-M2-013"]
+    },
+    {
       "key": "apps/api/src/m2-safety/exposure/exposure.test.ts::it::REQ-M2-034 : patients-années, cas 1 — 36 525 comprimés de 10 mg, DDD 30 mg",
       "type": "unit",
       "executable": true,
@@ -13112,6 +13198,24 @@
       "reqCodes": ["REQ-M2-024"]
     },
     {
+      "key": "apps/api/src/m2-safety/foreign-watch/foreign-watch.test.ts::it::@REQ-M2-022 Scénario: Chaque cycle de veille laisse une preuve, même vide",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/foreign-watch/foreign-watch.test.ts",
+      "title": "@REQ-M2-022 Scénario: Chaque cycle de veille laisse une preuve, même vide",
+      "reqCodes": ["REQ-M2-022"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/foreign-watch/foreign-watch.test.ts::it::@REQ-M2-022 connecteur RSS réel : éléments retenus, SearchRecord, cycle satisfait",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/foreign-watch/foreign-watch.test.ts",
+      "title": "@REQ-M2-022 connecteur RSS réel : éléments retenus, SearchRecord, cycle satisfait",
+      "reqCodes": ["REQ-M2-022"]
+    },
+    {
       "key": "apps/api/src/m2-safety/hc-requests/hc-request.test.ts::it::REQ-M2-031 : ordre de la loi de Vanessa : règle propre et escalade dès la réception",
       "type": "unit",
       "executable": true,
@@ -13146,6 +13250,51 @@
       "filePath": "apps/api/src/m2-safety/reports/workflow/report-workflow.test.ts",
       "title": "REQ-M2-020 : signataire non PSQ refusé ; séparation des tâches bloquante",
       "reqCodes": ["REQ-M2-020"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts",
+      "title": "@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "reqCodes": ["REQ-M2-032"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 refus d’utiliser le gabarit CRPS sans approbation de Santé Canada",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts",
+      "title": "@REQ-M2-032 refus d’utiliser le gabarit CRPS sans approbation de Santé Canada",
+      "reqCodes": ["REQ-M2-032"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/rmp/rmp.test.ts",
+      "title": "@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+      "reqCodes": ["REQ-M2-027", "REQ-M2-036"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-028 engagements : preuve obligatoire, échéance satisfaite, alerte de retard",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/rmp/rmp.test.ts",
+      "title": "@REQ-M2-028 engagements : preuve obligatoire, échéance satisfaite, alerte de retard",
+      "reqCodes": ["REQ-M2-028"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/rmp/rmp.test.ts",
+      "title": "@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+      "reqCodes": ["REQ-M2-030"]
     },
     {
       "key": "apps/api/src/m2-safety/significant-change/notice.test.ts::it::REQ-M2-004 : avis signé déposé via M6 sans le RSA, échéance satisfaite à l’accusé",
@@ -14987,6 +15136,15 @@
       "filePath": "apps/api/tests/acceptance/m2/mesures-etrangeres.feature",
       "title": "Scénario: Hors portée seulement avec motif et contre-signature",
       "reqCodes": ["REQ-M2-020", "REQ-M2-023"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pile-reelle.acceptance.test.ts::it::@REQ-M2-015 @REQ-M2-016 Scénario: Signal validé par un PSQ avec une signature réelle, réunion et ordre du jour",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M2-015 @REQ-M2-016 Scénario: Signal validé par un PSQ avec une signature réelle, réunion et ordre du jour",
+      "reqCodes": ["REQ-M2-015", "REQ-M2-016"]
     },
     {
       "key": "apps/api/tests/acceptance/m2/planification.acceptance.test.ts::it::@REQ-M2-009 Scénario: Échéance de finalisation à 70 jours de la DLP",

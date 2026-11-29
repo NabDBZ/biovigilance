@@ -22,6 +22,19 @@ import { ReportWorkflowService } from './reports/workflow/report-workflow.servic
 import { SignificantChangeService } from './significant-change/notice.service.js';
 import { SignalService, type LicensingPort } from './signals/signal.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
+import { M2JobsService } from './jobs/jobs.service.js';
+import { DetectionService } from './detection/detection.service.js';
+import { SafetyMeetingService } from './meetings/meeting.service.js';
+import { RmpService } from './rmp/rmp.service.js';
+import { CommitmentService } from './rmp/commitments/commitment.service.js';
+import { RiskCommunicationService } from './risk-comms/risk-comm.service.js';
+import { DashboardService } from './dashboard/dashboard.service.js';
+import { InspectionPackageService } from './inspection/inspection.service.js';
+import {
+  ForeignWatchService,
+  type ForeignWatchDeps,
+  type IngredientPort,
+} from './foreign-watch/foreign-watch.service.js';
 import type { M2Store } from './store/store.js';
 
 /** Dépendances de l'assemblage. */
@@ -36,6 +49,10 @@ export interface M2ServicesDeps {
   m6?: M6SubmissionPort;
   /** Licence croisée des produits (REQ-M2-019) ; absente : vrai (valeur prudente). */
   licensing?: LicensingPort;
+  /** Noms des ingrédients actifs (filtre de la veille étrangère) ; absent : aucun. */
+  ingredients?: IngredientPort;
+  /** Options des connecteurs de veille (tests). */
+  foreignWatch?: Omit<ForeignWatchDeps, 'ingredients'>;
 }
 
 /** Services de M2. */
@@ -50,6 +67,24 @@ export interface M2Services {
   hcRequests: HcRequestService;
   signals: SignalService;
   foreignActions: ForeignActionService;
+  /** Tâches de fond déclenchées par le travailleur. */
+  jobs: M2JobsService;
+  /** Moteur de détection (M2-12). */
+  detection: DetectionService;
+  /** Réunions d'innocuité (M2-14). */
+  meetings: SafetyMeetingService;
+  /** Veille des autorités étrangères (M2-15). */
+  foreignWatch: ForeignWatchService;
+  /** PGR (M2-18). */
+  rmps: RmpService;
+  /** Engagements de PGR et CSO-tRMP (M2-19). */
+  commitments: CommitmentService;
+  /** Communications sur les risques (M2-20). */
+  riskComms: RiskCommunicationService;
+  /** Tableau de bord et indicateurs (M2-21). */
+  dashboard: DashboardService;
+  /** Paquet d'inspection (M2-21). */
+  inspection: InspectionPackageService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -92,6 +127,20 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     notices,
     deps.m6 ? { m6: deps.m6 } : {},
   );
+  const jobs = new M2JobsService(platform);
+  jobs.register('asr_tick', async (ctx) => ({ ...(await scheduler.tick(ctx)) }));
+  const detection = new DetectionService(platform, store, signals, m1);
+  jobs.register('detection_due', async (ctx) => ({ ...(await detection.runDue(ctx)) }));
+  const foreignWatch = new ForeignWatchService(platform, store, {
+    ingredients: deps.ingredients ?? { list: async () => [] },
+    ...deps.foreignWatch,
+  });
+  jobs.register('foreign_watch_due', (ctx) => foreignWatch.runDue(ctx));
+  const rmps = new RmpService(platform, store, deps.m6 ? { m6: deps.m6 } : {});
+  const commitments = new CommitmentService(platform, store, rmps);
+  jobs.register('commitments_overdue', async (ctx) => ({
+    ...(await commitments.markOverdue(ctx)),
+  }));
   return {
     reference,
     scheduler,
@@ -103,6 +152,15 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     hcRequests,
     signals,
     foreignActions,
+    jobs,
+    detection,
+    meetings: new SafetyMeetingService(platform, store),
+    foreignWatch,
+    rmps,
+    commitments,
+    riskComms: new RiskCommunicationService(platform, store),
+    dashboard: new DashboardService(platform, store),
+    inspection: new InspectionPackageService(platform, store, platform.exports),
     state,
   };
 }

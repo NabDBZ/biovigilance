@@ -653,6 +653,28 @@ model M2ForeignWatchRun {
   @@map("m2_foreign_watch_run")
 }
 
+/// Élément de veille étrangère retenu par le filtre des ingrédients (lot M2-15) : boîte de tri.
+model M2ForeignWatchItem {
+  id                  String    @id @db.Uuid
+  watchRunId          String    @map("watch_run_id") @db.Uuid
+  authorityId         String    @map("authority_id") @db.Uuid
+  title               String
+  sourceUrl           String?   @map("source_url")
+  publishedAt         DateTime? @map("published_at") @db.Timestamptz
+  matchedSubstanceIds String[]  @map("matched_substance_ids") @db.Uuid
+  /// Mesure étrangère créée à partir de l'élément (tri terminé).
+  foreignActionId     String?   @map("foreign_action_id") @db.Uuid
+  /// Écarté au tri (motif obligatoire, audité).
+  dismissedAt         DateTime? @map("dismissed_at") @db.Timestamptz
+  dismissReason       String?   @map("dismiss_reason")
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  deletedAt           DateTime? @map("deleted_at") @db.Timestamptz
+  deletedReason       String?   @map("deleted_reason")
+
+  @@index([authorityId, createdAt])
+  @@map("m2_foreign_watch_item")
+}
+
 model M2ForeignAction {
   id                      String              @id @db.Uuid
   number                  String              @unique // BIO-FA-2027-0001

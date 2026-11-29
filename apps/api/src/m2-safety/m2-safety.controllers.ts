@@ -14,6 +14,13 @@ import { NoticesController } from './significant-change/notices.controller.js';
 import { ForeignActionsController } from './foreign-actions/foreign-actions.controller.js';
 import { ReferenceController } from './reference/reference.controller.js';
 import { ReportLockController } from './reports/scheduler/scheduler.controller.js';
+import { M2JobsController } from './jobs/jobs.controller.js';
+import { DetectionController } from './detection/detection.controller.js';
+import { SafetyMeetingsController } from './meetings/meetings.controller.js';
+import { ForeignWatchController } from './foreign-watch/foreign-watch.controller.js';
+import { RmpController } from './rmp/rmp.controller.js';
+import { RiskCommunicationsController } from './risk-comms/risk-comms.controller.js';
+import { DashboardController } from './dashboard/dashboard.controller.js';
 
 /** Contrôleurs de M2. */
 export const M2_CONTROLLERS: readonly Type[] = [
@@ -27,4 +34,11 @@ export const M2_CONTROLLERS: readonly Type[] = [
   SignalsController,
   NoticesController,
   ForeignActionsController,
+  M2JobsController,
+  DetectionController,
+  SafetyMeetingsController,
+  ForeignWatchController,
+  RmpController,
+  RiskCommunicationsController,
+  DashboardController,
 ];

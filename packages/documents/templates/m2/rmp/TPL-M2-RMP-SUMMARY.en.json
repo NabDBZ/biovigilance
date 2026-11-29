@@ -1,0 +1,110 @@
+{
+  "code": "TPL-M2-RMP-SUMMARY",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Risk management plan summary"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template (synthetic data in tests). Replace with the official Health Canada template or form upon receipt, where applicable (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "RMP: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.number"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — version "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.version"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Safety concerns"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.concerns",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Pharmacovigilance plan and risk minimisation measures"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.commitments",
+              "block": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

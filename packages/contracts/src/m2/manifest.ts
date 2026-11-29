@@ -56,6 +56,8 @@ export const M2_ENTITY_TYPES: readonly EntityTypeDef[] = [
   entity('m2_risk_management_plan', (id) => `/m2/rmps/${id}`),
   entity('m2_rmp_commitment', (id) => `/m2/rmps/commitments/${id}`, false),
   entity('m2_risk_communication', (id) => `/m2/risk-communications/${id}`),
+  entity('m2_inspection_package', (id) => `/m2/inspection/${id}`, false),
+  entity('m2_foreign_watch_item', (id) => `/m2/foreign-watch/inbox/${id}`, false),
 ];
 
 /**

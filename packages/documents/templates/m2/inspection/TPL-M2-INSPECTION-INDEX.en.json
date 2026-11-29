@@ -1,0 +1,111 @@
+{
+  "code": "TPL-M2-INSPECTION-INDEX",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Inspection package index — M2"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template (synthetic data in tests). Replace with the official Health Canada template or form upon receipt, where applicable (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.from"
+            }
+          },
+          {
+            "type": "text",
+            "text": " to "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.to"
+            }
+          },
+          {
+            "type": "text",
+            "text": "; substance: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.substance"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Generated on (ET): "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.generated_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Items"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.items",
+              "block": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

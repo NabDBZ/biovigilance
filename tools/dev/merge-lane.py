@@ -90,6 +90,7 @@ def main():
     )
     unresolved = [p for p in git("diff", "--name-only", "--diff-filter=U").split() if p]
     lock = False
+    regen = False
     for p in unresolved:
         if p.endswith("CHANGELOG.md"):
             resolve_changelog(p, branch)
@@ -100,6 +101,14 @@ def main():
             resolve_json(p)
         elif p == "apps/api/src/modules/index.ts":
             resolve_registry(p)
+        elif p == "docs/validation/traceability/derogations.json":
+            # Cliquet : la liste de main ne fait que diminuer ; la régénération retire les inutiles.
+            git("checkout", "--ours", p)
+            regen = True
+        elif p.startswith("docs/validation/"):
+            # Fichiers générés : régénérés après la fusion.
+            git("checkout", "--theirs", p)
+            regen = True
         else:
             print(f"CONFLIT NON RÉSOLU : {p}")
             sys.exit(2)
@@ -107,6 +116,12 @@ def main():
     if lock or "pnpm-lock.yaml" in unresolved:
         git("checkout", "--theirs", "pnpm-lock.yaml", check=False)
     subprocess.run(["pnpm", "install"], capture_output=True, text=True)
+    if regen:
+        subprocess.run(
+            ["pnpm", "--filter", "@biovigil/tools-traceability", "exec", "tsx", "src/cli.ts",
+             "generate", "--prune-derogations"],
+            capture_output=True, text=True,
+        )
     git("add", "-A")
     if r.returncode != 0 and not unresolved:
         print(r.stdout + r.stderr)
