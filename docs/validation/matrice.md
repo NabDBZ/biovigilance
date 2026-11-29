@@ -9,7 +9,7 @@
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 229 / 320 (71.6 %)** ; par un test exécutable : 229 / 320 (71.6 %).
 - Tous REQ : couverts 236, en échec 0, Gherkin seul 0, non couverts 100 (dont 91 sous dérogation transitoire).
-- Tests citant au moins un REQ : 738.
+- Tests citant au moins un REQ : 739.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -159,8 +159,8 @@
 | REQ-M2-009 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-010 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-011 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-012 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-013 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-012 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-013 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-014 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-015 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-016 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |

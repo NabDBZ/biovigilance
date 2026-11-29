@@ -28,6 +28,8 @@ import { SafetyMeetingService } from './meetings/meeting.service.js';
 import { RmpService } from './rmp/rmp.service.js';
 import { CommitmentService } from './rmp/commitments/commitment.service.js';
 import { RiskCommunicationService } from './risk-comms/risk-comm.service.js';
+import { DashboardService } from './dashboard/dashboard.service.js';
+import { InspectionPackageService } from './inspection/inspection.service.js';
 import {
   ForeignWatchService,
   type ForeignWatchDeps,
@@ -79,6 +81,10 @@ export interface M2Services {
   commitments: CommitmentService;
   /** Communications sur les risques (M2-20). */
   riskComms: RiskCommunicationService;
+  /** Tableau de bord et indicateurs (M2-21). */
+  dashboard: DashboardService;
+  /** Paquet d'inspection (M2-21). */
+  inspection: InspectionPackageService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -153,6 +159,8 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     rmps,
     commitments,
     riskComms: new RiskCommunicationService(platform, store),
+    dashboard: new DashboardService(platform, store),
+    inspection: new InspectionPackageService(platform, store, platform.exports),
     state,
   };
 }

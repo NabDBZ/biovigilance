@@ -2,6 +2,17 @@
 
 ## Non publié
 
+### [M2-21] Tableau de bord, indicateurs et paquet d'inspection (API)
+
+- `DashboardService` : `GET /dashboard` (compteurs, échéances à 30 j, **dossiers ouverts** avec
+  état, échéance la plus proche — à la minute pour les règles en heures —, responsable et
+  prochaine action ; mesures étrangères en tête) ; `GET /kpis` (10 indicateurs du §9 en
+  numérateur et dénominateur, vérifiés sur un jeu fixe).
+- `InspectionPackageService` : `POST /inspection-packages` (index horodaté `TPL-M2-INSPECTION-INDEX`
+  des rapports, signaux, mesures, avis, PGR, CRPS, exécutions de veille et réunions de la
+  période ; ZIP PDF/A par `ExportService.buildPackage` si le service d'export est monté),
+  `GET /inspection-packages/{id}` relu depuis la piste d'audit (`export`, sans PII).
+
 ### [M2-20] Communications sur les risques
 
 - `RiskCommunicationService` : `BIO-HPRC-AAAA-NNNN`, jour 0 = accord avec Santé Canada, chemin

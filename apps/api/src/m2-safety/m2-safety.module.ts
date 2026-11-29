@@ -65,6 +65,8 @@ const SERVICE_TOKENS: [string, (s: M2Services) => unknown][] = [
   [M2_TOKENS.rmps, (s) => s.rmps],
   [M2_TOKENS.commitments, (s) => s.commitments],
   [M2_TOKENS.riskComms, (s) => s.riskComms],
+  [M2_TOKENS.dashboard, (s) => s.dashboard],
+  [M2_TOKENS.inspection, (s) => s.inspection],
 ];
 
 /** Module Nest de M2. */

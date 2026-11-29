@@ -28,6 +28,7 @@ import {
   type DocumentService,
   type EsignService,
   type EventBus,
+  type ExportService,
   type ModuleCode,
   type ObjectStore,
   type RequestContext,
@@ -187,6 +188,7 @@ export class M2MountModule {
           CORE_SERVICE_TOKENS.documents,
           CORE_SERVICE_TOKENS.settings,
           { token: CORE_SERVICE_TOKENS.searchRecords, optional: true },
+          { token: CORE_SERVICE_TOKENS.exports, optional: true },
         ],
         useFactory: ((
           clock: Clock,
@@ -201,6 +203,7 @@ export class M2MountModule {
           documents: DocumentService,
           settings: SettingsService,
           searchRecords: SearchRecordService | undefined,
+          exports: ExportService | undefined,
         ): M2Platform => ({
           clock,
           transactions,
@@ -214,6 +217,7 @@ export class M2MountModule {
           documents,
           settings,
           ...(searchRecords ? { searchRecords } : {}),
+          ...(exports ? { exports } : {}),
         })) as never,
       },
     });

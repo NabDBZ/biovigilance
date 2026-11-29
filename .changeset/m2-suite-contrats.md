@@ -12,4 +12,6 @@
 `POST /rmps/{id}/documents` (`m2RmpDocumentBodySchema`, `M2_RMP_DOCUMENT_KINDS`),
 `POST /rmps/{id}/sign-challenge`. ; CRPS
 `GET/PATCH /risk-communications/{id}` (`m2RiskCommPatchBodySchema`), `POST /risk-communications/{id}/draft`
-(`m2RiskCommDraftBodySchema`), `POST /risk-communications/{id}/sign-challenge`.
+(`m2RiskCommDraftBodySchema`), `POST /risk-communications/{id}/sign-challenge`. ; tableau de bord `dossiers`
+(état, échéance, responsable, prochaine action), `GET /inspection-packages/{id}`
+(`m2InspectionPackageSchema`), types d'entités `m2_inspection_package` et `m2_foreign_watch_item`.

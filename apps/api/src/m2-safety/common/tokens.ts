@@ -24,4 +24,6 @@ export const M2_TOKENS = {
   rmps: 'biovigil:m2:RmpService',
   commitments: 'biovigil:m2:CommitmentService',
   riskComms: 'biovigil:m2:RiskCommunicationService',
+  dashboard: 'biovigil:m2:DashboardService',
+  inspection: 'biovigil:m2:InspectionPackageService',
 } as const;

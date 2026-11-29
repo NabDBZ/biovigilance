@@ -51,6 +51,7 @@ export const M2_TEMPLATE_FOLDERS: Readonly<Record<string, string>> = {
   'TPL-M2-CSO-TRMP': 'cso-trmp',
   'TPL-M2-HPRC': 'hprc',
   'TPL-M2-HPRC-DIST': 'hprc',
+  'TPL-M2-INSPECTION-INDEX': 'inspection',
 };
 
 /** Marqueur d'une justification à fournir par l'auteur. */

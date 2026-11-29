@@ -877,6 +877,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     events: ['safety.inspection_package.generated'],
     tag: 'inspection',
   }),
+  route('get', '/inspection-packages/{id}', {
+    op: 'm2GetInspectionPackage',
+    summary: 'Paquet d’inspection (index horodaté, ZIP PDF/A)',
+    access: 'm2.inspection_package.generate',
+    params: id,
+    ok: s.m2InspectionPackageSchema,
+    tag: 'inspection',
+  }),
   // ───────── Tâches de fond (travailleur) ─────────
   route('post', '/jobs/{job}/run', {
     op: 'm2RunJob',

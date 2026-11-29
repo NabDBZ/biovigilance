@@ -23,6 +23,7 @@ import {
   type EsignService,
   type EventBus,
   type EventDef,
+  type ExportService,
   type JsonValue,
   type ObjectStore,
   type SearchRecordService,
@@ -58,6 +59,8 @@ export interface M2Platform {
   settings: Pick<SettingsService, 'flag'>;
   /** Trace des recherches (`SearchRecord`, DC-M3-03) : veille étrangère (M2-15). */
   searchRecords?: SearchRecordService;
+  /** Export DOCX, PDF/A et paquets ZIP (paquet d'inspection, M2-21). */
+  exports?: ExportService;
 }
 
 /** UUID v7 (horodatage ms + aléa), généré côté application (QO-69). */

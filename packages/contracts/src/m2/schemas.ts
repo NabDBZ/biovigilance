@@ -1245,6 +1245,35 @@ export const m2DashboardSchema = z
       })
       .strict(),
     upcomingDeadlines: z.array(deadlineViewSchema),
+    /**
+     * Dossiers ouverts (§9 écran 1) : état, échéance la plus proche (compte à rebours), responsable
+     * et prochaine action (clé i18n `m2.next_actions.*`).
+     */
+    dossiers: z.array(
+      z
+        .object({
+          kind: z.enum([
+            'report',
+            'hc_request',
+            'signal',
+            'foreign_action',
+            'notice',
+            'rmp',
+            'risk_communication',
+          ]),
+          id: uuidSchema,
+          number: m2NumberSchema,
+          title: z.string(),
+          status: z.string().regex(/^[a-z][a-z0-9_]*$/),
+          dueAt: isoInstantSchema.nullable(),
+          rule: m2RuleCodeSchema.nullable(),
+          /** Règle en heures : compte à rebours à la minute. */
+          hourly: z.boolean(),
+          ownerRole: z.string().regex(/^[a-z][a-z0-9_]*$/),
+          nextAction: z.string().regex(/^[a-z][a-z0-9_]*$/),
+        })
+        .strict(),
+    ),
   })
   .strict();
 
@@ -1282,6 +1311,33 @@ export const m2JobRunResultSchema = z
     job: e.m2JobSchema,
     ranAt: isoInstantSchema,
     counts: z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), count),
+  })
+  .strict();
+
+/** Vue `GET /inspection-packages/:id` (index et paquet). */
+export const m2InspectionPackageSchema = z
+  .object({
+    jobId: uuidSchema,
+    status: z.enum(['completed', 'index_only']),
+    from: isoDateSchema,
+    to: isoDateSchema,
+    substanceId: uuidSchema.nullable(),
+    generatedAt: isoInstantSchema,
+    indexDocumentId: uuidSchema,
+    /** ZIP PDF/A (service d'export de M0) ; absent si le service n'est pas monté. */
+    packageFileId: uuidSchema.nullable(),
+    packageSha256: sha256HexSchema.nullable(),
+    items: z.array(
+      z
+        .object({
+          kind: z.string().regex(/^[a-z][a-z0-9_]*$/),
+          number: z.string(),
+          status: z.string(),
+          at: isoInstantSchema,
+          documentVersionId: uuidSchema.nullable(),
+        })
+        .strict(),
+    ),
   })
   .strict();
 

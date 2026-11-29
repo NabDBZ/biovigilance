@@ -4793,6 +4793,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m2-safety/dashboard/dashboard.test.ts::it::@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m2/planification.acceptance.test.ts::it::@REQ-M2-012 Scénario: Conservation de 25 ans",
           "type": "acceptance",
           "executable": true,
@@ -4826,6 +4832,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m2-safety/dashboard/dashboard.test.ts::it::@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m2/compilation.acceptance.test.ts::it::@REQ-M2-007 @REQ-M2-013 Scénario: Compilation reproductible",
           "type": "acceptance",
@@ -12402,6 +12414,15 @@
       "filePath": "apps/api/src/m2-safety/adapters/m6/m6.test.ts",
       "title": "REQ-M2-006 : note au réviseur signée exigée, puis soumission en paquet par M6",
       "reqCodes": ["REQ-M2-006"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/dashboard/dashboard.test.ts::it::@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/dashboard/dashboard.test.ts",
+      "title": "@REQ-M2-012 @REQ-M2-013 paquet d’inspection : index horodaté relu depuis l’audit",
+      "reqCodes": ["REQ-M2-012", "REQ-M2-013"]
     },
     {
       "key": "apps/api/src/m2-safety/exposure/exposure.test.ts::it::REQ-M2-034 : patients-années, cas 1 — 36 525 comprimés de 10 mg, DDD 30 mg",
