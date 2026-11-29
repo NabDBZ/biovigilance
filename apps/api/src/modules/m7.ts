@@ -14,6 +14,7 @@ import type {
   AuditService,
   AuthzService,
   Clock,
+  DeadlineService,
   DocumentService,
   EsignService,
   EventBus,
@@ -45,6 +46,12 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
       throw new BiovigilError('INVALID_STATE', 'm7.errors.esign_unavailable');
     },
   });
+  /** Sans moteur d'échéances : toute écriture qui planifie une échéance est refusée (prudent). */
+  const noDeadlines = new Proxy({} as DeadlineService, {
+    get: () => async () => {
+      throw new BiovigilError('INVALID_STATE', 'm7.errors.deadlines_unavailable');
+    },
+  });
   return {
     manifest: M7_API_MANIFEST,
     routes: M7_ROUTES,
@@ -58,6 +65,7 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           { token: t.esign, optional: true },
           { token: t.settings, optional: true },
           { token: t.documents, optional: true },
+          { token: t.deadlines, optional: true },
         ] as unknown as string[],
         useFactory: ((
           audit: AuditService,
@@ -66,6 +74,7 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           esign: EsignService | undefined,
           settings: SettingsService | undefined,
           documents: DocumentService | undefined,
+          deadlines: DeadlineService | undefined,
         ): M7Platform => ({
           clock,
           transactions,
@@ -73,6 +82,10 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           events,
           authz,
           esign: esign ?? noEsign,
+          deadlines: deadlines
+            ? ((deadlines as { forModule?: (m: 'm7') => DeadlineService }).forModule?.('m7') ??
+              deadlines)
+            : noDeadlines,
           settings: settings ?? { flag: async () => true },
           documents: {
             getVersion: async (rctx, id) => {

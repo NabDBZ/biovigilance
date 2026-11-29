@@ -1400,6 +1400,12 @@
           "result": "not_run"
         },
         {
+          "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/lifecycle/state-machine.test.ts::describe::REQ-M0-030 REQ-M0-033 : machine à états des versions (M0 §3.2)",
           "type": "unit",
           "executable": true,
@@ -2632,6 +2638,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/echeances.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 Scénario: Cas grave canadien reçu par le concédant avant Biomed",
           "type": "acceptance",
           "executable": true,
@@ -2644,9 +2656,27 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AA — échéance respectée à la réception officielle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/e2b/test/ack.test.ts::it::REQ-M1-039 @REQ-M1-002 : ACK « AA » avec « CA » rapproché → message accepté",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d2-icsr-e2b/d2.feature::Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -2806,6 +2836,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/echeances.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 Scénario: Cas grave canadien reçu par le concédant avant Biomed",
           "type": "acceptance",
           "executable": true,
@@ -2833,6 +2869,12 @@
           "key": "packages/db/test/m1/m1-02-core.test.ts::it::@REQ-M1-005 refuse un intake « valid » sans jour 0",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d2-icsr-e2b/d2.feature::Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -3342,6 +3384,30 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-019 Scénario: Message invalide — aucune soumission",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AA — échéance respectée à la réception officielle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: Message invalide — aucune soumission",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/e2b/test/fixtures.test.ts::it::REQ-M1-019 : import R2 vers le modèle canonique (projection R2)",
           "type": "unit",
@@ -3895,6 +3961,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/recit.acceptance.test.ts::it::@REQ-M1-037 @REQ-M1-032 Scénario: Récit contenant le nom du déclarant",
           "type": "acceptance",
           "executable": true,
@@ -3914,6 +3986,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m1/recit.feature::Scénario: Récit contenant le nom du déclarant",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AA — échéance respectée à la réception officielle",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -3971,6 +4055,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d2-icsr-e2b/d2.feature::Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -4023,6 +4113,36 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-039 Scénario: ACK AE ou AR — tâche critique et nouvel envoi (${code})",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AA — échéance respectée à la réception officielle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AE ou AR — tâche critique et nouvel envoi",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m1/m1-04-exchanges.test.ts::it::@REQ-M1-039 interdit un message approuvé sans signature et toute suppression de message",
           "type": "unit",
           "executable": true,
@@ -4056,6 +4176,12 @@
           "key": "packages/e2b/test/ack.test.ts::it::REQ-M1-039 @REQ-M1-002 : ACK « AA » avec « CA » rapproché → message accepté",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d2-icsr-e2b/d2.feature::Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -6922,6 +7048,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/accuses.feature::Scénario: L'ACK Receipt de Santé Canada fixe la date officielle de réception",
           "type": "acceptance",
           "executable": false,
@@ -6943,6 +7075,12 @@
           "key": "packages/gateway/test/acks.test.ts::it::@REQ-M6-008 accusé FDA (Core ID), ACK Receipt (heure officielle), rapport (REQ-M6-014)",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d2-icsr-e2b/d2.feature::Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -7464,7 +7602,19 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d2-icsr-e2b/d2.feature::Scénario: D2 de bout en bout",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -10111,6 +10261,22 @@
       "reqCodes": ["REQ-M1-008"]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts",
+      "title": "@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+      "reqCodes": [
+        "REQ-M1-002",
+        "REQ-M1-005",
+        "REQ-M1-037",
+        "REQ-M1-039",
+        "REQ-M6-008",
+        "REQ-M6-025"
+      ]
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/echeances.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 Scénario: Cas grave canadien reçu par le concédant avant Biomed",
       "type": "acceptance",
       "executable": true,
@@ -10289,6 +10455,60 @@
       "filePath": "apps/api/tests/acceptance/m1/recit.feature",
       "title": "Scénario: Récit contenant le nom du déclarant",
       "reqCodes": ["REQ-M1-032", "REQ-M1-037"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts",
+      "title": "@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
+      "reqCodes": ["REQ-M1-002", "REQ-M1-019", "REQ-M1-037", "REQ-M1-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-019 Scénario: Message invalide — aucune soumission",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts",
+      "title": "@REQ-M1-019 Scénario: Message invalide — aucune soumission",
+      "reqCodes": ["REQ-M1-019"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-039 Scénario: ACK AE ou AR — tâche critique et nouvel envoi (${code})",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts",
+      "title": "@REQ-M1-039 Scénario: ACK AE ou AR — tâche critique et nouvel envoi (${code})",
+      "reqCodes": ["REQ-M1-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AA — échéance respectée à la réception officielle",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/soumission-e2b.feature",
+      "title": "Scénario: ACK AA — échéance respectée à la réception officielle",
+      "reqCodes": ["REQ-M1-002", "REQ-M1-019", "REQ-M1-037", "REQ-M1-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AE ou AR — tâche critique et nouvel envoi",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/soumission-e2b.feature",
+      "title": "Scénario: ACK AE ou AR — tâche critique et nouvel envoi",
+      "reqCodes": ["REQ-M1-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: Message invalide — aucune soumission",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/soumission-e2b.feature",
+      "title": "Scénario: Message invalide — aucune soumission",
+      "reqCodes": ["REQ-M1-019"]
     },
     {
       "key": "apps/api/tests/acceptance/m1/triage.acceptance.test.ts::it::@REQ-M1-003 @REQ-M1-004 Scénario: Cas étranger grave mais prévu",
@@ -11578,6 +11798,15 @@
       "reqCodes": ["REQ-M0-027"]
     },
     {
+      "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/lifecycle/service-get-version.test.ts",
+      "title": "REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
+      "reqCodes": ["REQ-M0-030"]
+    },
+    {
       "key": "packages/documents/test/lifecycle/state-machine.test.ts::describe::REQ-M0-027 : hachage canonique et échéance des étapes",
       "type": "unit",
       "executable": true,
@@ -12413,6 +12642,22 @@
       "filePath": "packages/testing/src/core/core.test.ts",
       "title": "REQ-M0-005 : changement à deux personnes, audité et publié",
       "reqCodes": ["REQ-M0-005"]
+    },
+    {
+      "key": "tests/e2e-cross/d2-icsr-e2b/d2.feature::Scénario: D2 de bout en bout",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/d2-icsr-e2b/d2.feature",
+      "title": "Scénario: D2 de bout en bout",
+      "reqCodes": [
+        "REQ-M1-002",
+        "REQ-M1-005",
+        "REQ-M1-037",
+        "REQ-M1-039",
+        "REQ-M6-008",
+        "REQ-M6-025"
+      ]
     },
     {
       "key": "tools/dev/e2e/documents-real-api.spec.ts::test::REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",

@@ -9,7 +9,7 @@
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 136 / 320 (42.5 %)** ; par un test exécutable : 136 / 320 (42.5 %).
 - Tous REQ : couverts 142, en échec 0, Gherkin seul 0, non couverts 194 (dont 184 sous dérogation transitoire).
-- Tests citant au moins un REQ : 411.
+- Tests citant au moins un REQ : 420.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -69,7 +69,7 @@
 | REQ-M0-027 | confirmé    | couvert                      | 13 (13 exéc.) | e2e, unit        | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-028 | confirmé    | couvert                      | 3 (3 exéc.)   | e2e, unit        | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-029 | confirmé    | couvert                      | 2 (2 exéc.)   | unit             | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-030 | confirmé    | couvert                      | 7 (7 exéc.)   | e2e, unit        | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-030 | confirmé    | couvert                      | 8 (8 exéc.)   | e2e, unit        | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-031 | à confirmer | couvert                      | 10 (10 exéc.) | e2e, unit        | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-032 | à confirmer | couvert                      | 10 (10 exéc.) | e2e, unit        | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-033 | confirmé    | couvert                      | 11 (11 exéc.) | unit             | `M0_socle.md` (775e3af7)                  |
@@ -107,10 +107,10 @@
 | REQ-M0-065 | confirmé    | couvert                      | 6 (6 exéc.)   | unit             | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-066 | confirmé    | couvert                      | 2 (2 exéc.)   | unit             | `M0_socle.md` (775e3af7)                  |
 | REQ-M1-001 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-002 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-002 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-003 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-004 | confirmé    | couvert                      | 8 (7 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-005 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-005 | confirmé    | couvert                      | 12 (9 exéc.)  | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-006 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-007 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-008 | confirmé    | couvert                      | 9 (6 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
@@ -124,7 +124,7 @@
 | REQ-M1-016 | confirmé    | couvert                      | 1 (1 exéc.)   | unit             | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-017 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-018 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-019 | à confirmer | couvert                      | 3 (3 exéc.)   | unit             | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-019 | à confirmer | couvert                      | 7 (5 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-020 | confirmé    | couvert                      | 8 (5 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-021 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-022 | confirmé    | couvert                      | 2 (2 exéc.)   | unit             | `M1_cas_individuels.md` (bbb93a5d)        |
@@ -142,9 +142,9 @@
 | REQ-M1-034 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-035 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-036 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-037 | confirmé    | couvert                      | 17 (15 exéc.) | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-037 | confirmé    | couvert                      | 21 (17 exéc.) | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-038 | confirmé    | couvert                      | 2 (2 exéc.)   | unit             | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-039 | confirmé    | couvert                      | 7 (7 exéc.)   | unit             | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-039 | confirmé    | couvert                      | 13 (10 exéc.) | acceptance, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-040 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-041 | confirmé    | couvert                      | 1 (1 exéc.)   | unit             | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-042 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M1_cas_individuels.md` (bbb93a5d)        |
@@ -304,7 +304,7 @@
 | REQ-M6-005 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-006 | confirmé    | couvert                      | 2 (2 exéc.)   | unit             | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-007 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-008 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-008 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-009 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-010 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-011 | confirmé    | couvert                      | 7 (6 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
@@ -321,7 +321,7 @@
 | REQ-M6-022 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-023 | à confirmer | **non couvert**              | 0             | —                | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-024 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-025 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-025 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-026 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-027 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-028 | confirmé    | **non couvert** (dérogation) | 0             | —                | `M6_soumissions.md` (860f7e3a)            |

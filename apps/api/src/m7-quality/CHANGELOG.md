@@ -1,5 +1,14 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-13] Gestion des changements
+
+- `ChangesService` et `ChangesController` (`/api/v1/m7/changes`) : création (numéro `BIO-CR-AAAA-NNN`, garde contre la PII en texte libre), rédaction, analyse d'impact (`PATCH` avec `m7.change.assess`), `POST /changes/:id/impact` (modules des chemins modifiés, REQ des règles d'échéance du registre 04 §2, REQ des tests situés sous ces chemins, tests de régression proposés), actions `submit`, `approve`, `reject`, `verify`, `implement`, `close` (§3.2, `quality.change.status_changed`).
+- Approbation : signatures `approved` dans l'ordre `pv_head` (PV touchée), `qp_rsd` (RSD), `privacy_officer` (RP), puis `qa` ; le demandeur ne signe pas sa demande.
+- Urgence : `implement` d'un changement `emergency` hors flux → `emergency_implemented` (`m7.change.emergency`), échéance `M7_EMERGENCY_CHANGE_RETRO` marquée `met` par l'approbation rétrospective.
+- `verify` refuse si un test des REQ touchés échoue dans la version cible ; `implement` exige une version `validated`.
+- Plateforme : port `deadlines` (moteur de M0 vu par le module `m7`) ; services construits par `createM7Services`.
+- Écart : la route d'analyse d'impact `POST /changes/{id}/impact` est ajoutée aux contrats M7 (la spec ne la nomme pas ; le §13 la décrit).
+
 ## Non publié — [M7] Décisions DECISIONS_2026-11-29b
 
 - Permissions complètes (`conditionalRoles`) déclarées dans le manifeste de l'API.

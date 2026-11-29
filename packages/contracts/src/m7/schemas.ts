@@ -377,6 +377,26 @@ export const m7ChangeSchema = z
   })
   .strict();
 
+/** Corps de `POST /changes/:id/impact` : chemins modifiés par les PR liées (analyse d'impact, §3.2). */
+export const m7ChangeImpactBodySchema = z
+  .object({ changedPaths: z.array(z.string().trim().min(1).max(500)).min(1).max(2000) })
+  .strict();
+
+/** Résultat de l'analyse d'impact : REQ touchés et tests de régression proposés (REQ-M7-015). */
+export const m7ChangeImpactSchema = z
+  .object({
+    changeId: uuidSchema,
+    modules: z.array(z.string().regex(/^m[0-8]$/)),
+    impactedReqCodes: z.array(reqCodeSchema),
+    regressionTests: z.array(
+      z
+        .object({ key: z.string(), filePath: z.string(), reqCodes: z.array(reqCodeSchema) })
+        .strict(),
+    ),
+    ruleCodes: z.array(z.string()),
+  })
+  .strict();
+
 /** Corps de `POST /deviations` (aucune PII de patient dans la description). */
 export const m7DeviationCreateBodySchema = z
   .object({

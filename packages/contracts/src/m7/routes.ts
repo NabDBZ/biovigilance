@@ -261,6 +261,15 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
       patch: s.m7ChangePatchBodySchema,
     },
   ),
+  route('post', '/changes/{id}/impact', {
+    op: 'm7AnalyzeChangeImpact',
+    summary: 'Analyse d’impact : REQ touchés et tests de régression (matrice, registre 04 §2)',
+    access: 'm7.change.assess',
+    params: id,
+    body: s.m7ChangeImpactBodySchema,
+    ok: s.m7ChangeImpactSchema,
+    tag: 'changes',
+  }),
   route('post', '/changes/{id}/{action}', {
     op: 'm7ActOnChange',
     summary: 'Soumettre, approuver, refuser, vérifier, mettre en production ou clore (§3.2)',
