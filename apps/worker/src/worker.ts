@@ -28,6 +28,7 @@ import type { DeadlineAlertDispatcher, TickReport } from '@biovigil/deadlines';
 import { CORE_NOTIFICATION_TEMPLATES, type EmailTransport } from '@biovigil/notifications';
 import { createDeadlinesWorker, type DeadlinesWorker } from './m0-core/deadlines/index.js';
 import { MODULE_MANIFESTS, m0WorkerManifest } from './m0-core/manifest.js';
+import { workerModules } from './modules/index.js';
 import { AuditJobsRunner, type AuditJobTarget } from './m0-core/audit/index.js';
 import {
   createNotificationsWorker,
@@ -151,6 +152,16 @@ export function createWorker(opts: WorkerOptions): Worker {
     ...(opts.onTick ? { onTick: opts.onTick } : {}),
     ...(opts.onError ? { onError: opts.onError } : {}),
   });
+  // Tâches de fond des modules métier (registre `apps/worker/src/modules`).
+  const modules = workerModules({
+    prisma: opts.prisma,
+    bus: events.bus,
+    audit,
+    connection,
+    queuePrefix: prefix,
+    env: process.env,
+    ...(opts.onError ? { onError: opts.onError } : {}),
+  });
   let started = false;
   return {
     events,
@@ -165,8 +176,10 @@ export function createWorker(opts: WorkerOptions): Worker {
       await deadlines.runner.start();
       await notifications.runner.start();
       await auditJobs?.start();
+      for (const m of modules) await m.start();
     },
     async close() {
+      for (const m of [...modules].reverse()) await m.close();
       await deadlines.runner.close();
       await notifications.runner.close();
       await auditJobs?.close();
