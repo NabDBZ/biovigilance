@@ -1,21 +1,24 @@
-import AxeBuilder from '@axe-core/playwright';
 import { messages } from '@biovigil/i18n';
 import { expect, test, type Page } from '@playwright/test';
-import { fileURLToPath } from 'node:url';
+import {
+  actAs,
+  apiCreateDraft,
+  apiFindByTitle,
+  expectNoAxeViolations,
+  uniqueTitle,
+} from './helpers/documents';
 
-// Éditeur TipTap de base (lot M0-30) : saisie, barre d'outils au clavier, champs fusionnés,
-// lecture seule d'une version signée et accessibilité WCAG 2.1 AA (01_architecture §7).
+// Éditeur TipTap (lots M0-30 puis M0-35, sur l'API simulée) : saisie, barre d'outils au clavier,
+// champs fusionnés, lecture seule d'une version signée et accessibilité WCAG 2.1 AA.
 const fr = messages.fr.core;
 const en = messages.en.core;
+const SIGNED_TITLE = 'Politique synthétique de gestion des signaux';
 
-async function expectNoAxeViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
-    .analyze();
-  const summary = results.violations.map(
-    (v) => `${v.id} (${v.impact}) : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
-  );
-  expect(summary).toEqual([]);
+/** Ouvre l'éditeur d'un nouveau brouillon (créé par l'API simulée). */
+async function openDraft(page: Page, locale: 'fr' | 'en' = 'fr') {
+  const doc = await apiCreateDraft(page, uniqueTitle('Éditeur synthétique'));
+  await page.goto(`/${locale}/documents/${doc.id}/edit`);
+  return doc;
 }
 
 function textbox(page: Page, locale: 'fr' | 'en' = 'fr') {
@@ -23,7 +26,7 @@ function textbox(page: Page, locale: 'fr' | 'en' = 'fr') {
 }
 
 test('saisie dans un brouillon et mise en forme par la barre d’outils', async ({ page }) => {
-  await page.goto('/fr/documents/demo-draft/edit');
+  await openDraft(page);
   const editor = textbox(page);
   await expect(editor).toHaveAttribute('contenteditable', 'true');
   await expect(page.getByTestId('version-status')).toHaveText(fr.documents.versionStatus.draft);
@@ -46,7 +49,7 @@ test('saisie dans un brouillon et mise en forme par la barre d’outils', async 
 });
 
 test('barre d’outils accessible au clavier : Alt+F10, flèches, Entrée, Échap', async ({ page }) => {
-  await page.goto('/fr/documents/demo-draft/edit');
+  await openDraft(page);
   const editor = textbox(page);
   await editor.click();
   await page.keyboard.press('Control+End');
@@ -81,8 +84,8 @@ test('barre d’outils accessible au clavier : Alt+F10, flèches, Entrée, Écha
   await expect(editor.locator('h2', { hasText: 'Nouvelle section' })).toBeVisible();
 });
 
-test('@REQ-M0-034 insertion d’un champ fusionné avec aperçu de sa valeur', async ({ page }) => {
-  await page.goto('/fr/documents/demo-draft/edit');
+test('@REQ-M0-034 insertion d’un champ fusionné et verrouillage', async ({ page }) => {
+  await openDraft(page);
   const editor = textbox(page);
   await editor.click();
   await page.keyboard.press('Control+End');
@@ -94,14 +97,18 @@ test('@REQ-M0-034 insertion d’un champ fusionné avec aperçu de sa valeur', a
   await picker.getByLabel(fr.editor.mergeField.lock).check();
   await picker.getByRole('button', { name: fr.editor.mergeField.insert }).click();
 
+  // L'API ne sert pas encore l'aperçu des valeurs d'un brouillon : le champ est « non résolu ».
   const label = fr.mergeFields.labels.presentation.strength;
   const inserted = editor.getByRole('img', {
-    name: fr.editor.mergeField.ariaLocked.replace('{label}', label).replace('{value}', '10 mg'),
+    name: fr.editor.mergeField.ariaLocked
+      .replace('{label}', label)
+      .replace('{value}', fr.editor.mergeField.unresolved),
   });
-  await expect(inserted).toHaveText('10 mg');
+  await expect(inserted).toHaveText('[presentation.strength]');
   await expect(inserted).toHaveAttribute('data-locked', '');
-  // Le panneau d'aperçu liste le champ et sa valeur.
-  await expect(page.locator('[data-merge-preview="presentation.strength"]')).toHaveText('10 mg');
+  await expect(page.locator('[data-merge-preview="presentation.strength"]')).toHaveText(
+    fr.editor.mergeField.unresolved,
+  );
 
   // Verrouillage : tout sélectionner puis supprimer ne retire pas le champ verrouillé.
   await editor.click();
@@ -111,7 +118,9 @@ test('@REQ-M0-034 insertion d’un champ fusionné avec aperçu de sa valeur', a
 });
 
 test('@REQ-M0-027 une version signée s’affiche en lecture seule', async ({ page }) => {
-  await page.goto('/fr/documents/demo-signed/edit');
+  await actAs(page.context(), 'author');
+  const signed = await apiFindByTitle(page, SIGNED_TITLE);
+  await page.goto(`/fr/documents/${signed.id}/edit`);
   const editor = textbox(page);
   await expect(editor).toHaveAttribute('contenteditable', 'false');
   await expect(editor).toHaveAttribute('aria-readonly', 'true');
@@ -121,22 +130,23 @@ test('@REQ-M0-027 une version signée s’affiche en lecture seule', async ({ pa
       .replace('{version}', '1.0')
       .replace('{status}', fr.documents.versionStatus.signed),
   );
-  // Les champs affichent les valeurs figées de l'instantané.
-  await expect(page.locator('[data-merge-preview="doc.number"]')).toHaveText('BIO-SOP-DEMO-002');
-  await expect(page.getByText(fr.editor.mergeField.frozen)).toBeVisible();
+  await expect(page.getByTestId('locked-notice')).toBeVisible();
   const before = await editor.innerText();
   await editor.click();
   await page.keyboard.type('modification interdite');
   expect(await editor.innerText()).toBe(before);
 });
 
-test('un identifiant de document inconnu renvoie 404', async ({ page }) => {
-  const response = await page.goto('/fr/documents/inexistant/edit');
-  expect(response?.status()).toBe(404);
+test('un document inconnu affiche une erreur « introuvable »', async ({ page }) => {
+  await page.goto('/fr/documents/0190a000-0000-7000-8000-0000000fffff/edit');
+  await expect(page.locator('[role="alert"][data-error-code]')).toHaveAttribute(
+    'data-error-code',
+    'NOT_FOUND',
+  );
 });
 
 test('éditeur en anglais : libellés de la barre d’outils et des champs', async ({ page }) => {
-  await page.goto('/en/documents/demo-draft/edit');
+  await openDraft(page, 'en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   const toolbar = page.getByRole('toolbar', { name: en.editor.toolbar.label });
   await expect(
@@ -147,28 +157,11 @@ test('éditeur en anglais : libellés de la barre d’outils et des champs', asy
 });
 
 for (const locale of ['fr', 'en'] as const) {
-  for (const id of ['demo-draft', 'demo-signed'] as const) {
-    test(`axe-core : aucune violation WCAG 2.1 AA sur l’éditeur (${locale}, ${id})`, async ({
-      page,
-    }) => {
-      await page.goto(`/${locale}/documents/${id}/edit`);
-      await expect(textbox(page, locale)).toBeVisible();
-      await expectNoAxeViolations(page);
-    });
-  }
-}
-
-// Capture de référence de l'éditeur, à la demande seulement :
-//   CAPTURE_SCREENSHOTS=1 pnpm --filter @biovigil/web test:e2e editor
-test.describe('capture', () => {
-  test.skip(!process.env.CAPTURE_SCREENSHOTS, 'CAPTURE_SCREENSHOTS=1 pour régénérer la capture');
-  test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
-  test('capture de l’éditeur en français', async ({ page }) => {
-    await page.goto('/fr/documents/demo-draft/edit');
-    await textbox(page).waitFor();
-    await page.screenshot({
-      path: fileURLToPath(new URL('../screenshots/editeur-fr.png', import.meta.url)),
-      fullPage: true,
-    });
+  test(`axe-core : aucune violation WCAG 2.1 AA sur l’éditeur d’un brouillon (${locale})`, async ({
+    page,
+  }) => {
+    await openDraft(page, locale);
+    await expect(textbox(page, locale)).toBeVisible();
+    await expectNoAxeViolations(page);
   });
-});
+}

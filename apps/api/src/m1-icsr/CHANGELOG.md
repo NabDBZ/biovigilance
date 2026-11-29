@@ -2,6 +2,69 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-26] Échéances M1 — 2026-11-29
+
+### Ajouté
+
+- `deadlines/m1-deadlines.service.ts` : `M1DeadlineScheduler` (port du triage) sur l'interface
+  `DeadlineService` des contrats, vue `m1` (production : `PrismaDeadlineService.forModule('m1')` ;
+  tests : simulacre M0-08, même calcul pur) :
+  - règles §6 du manifeste (`RULE_CODE` du registre) avec jour 0 = date HE du `day0At` de la
+    version (amendement : date de création) ; aucun report (Q-07) ;
+  - échanges avec le concédant : délai de l'entente en vigueur plafonné par la valeur prudente
+    (2 j grave, 30 j non grave) via `notAfter` ; ponctualité d'un partenaire (indicateur, retard en
+    jours civils HE) ;
+  - jalons internes J+1, J+10, J+13 en tâches datées rattachées à l'échéance de 15 j ;
+  - dérogation `M1_HC_DOWNGRADE_STOP` : défi signé `approved` sur l'instantané de l'échéance et du
+    motif, `waive` par `pv_head`, audit sur le cas ;
+  - ACK attendu (2 jours ouvrables comptés civils), nouvel envoi après rejet plafonné par
+    l'échéance d'origine, `markMet` par M1 (preuve `submission_ack`, INT-03), tentatives de suivi
+    (J+3, J+14, J+28), issue de grossesse (+30 j), alerte RSD vers M4 (4 h).
+- Tests calendaires (changement d'heure en mars et novembre, fin d'année, 29 février, jour 0 à
+  23 h 30 HE, échéance un samedi, suivi le jour même) et acceptation `echeances.{feature,acceptance.test.ts}`.
+
+### Écarts
+
+- Le simulacre `InMemoryDeadlineService` (M0-08) ignore `notAfter` à la planification (le calcul
+  pur et `PrismaDeadlineService` l'appliquent) : les tests vérifient l'entrée transmise et
+  l'échéance effective par `DeadlineService.compute`.
+- `markMet` du contrat ne reçoit pas l'instant officiel de réception (`hcOfficialReceiptAt`,
+  INT-03) : `metAt` = maintenant ; à traiter avec M0 pour le lot M1-27.
+
+## [M1-21] Triage et déclarabilité — 2026-11-29
+
+### Ajouté
+
+- `rules/reportability-rules.ts` (pur, version `m1-hc-reportability@1.0.0` tracée dans chaque
+  décision, REQ-M1-033) : gravité RAD (E.i.3.2f = grave, QO-03), cas graves canadiens quel que soit
+  le caractère prévu, cas étrangers graves et imprévus non exclus par l'Avis 4.3 (produit du
+  concédant vendu à l'étranger présumé Biomed, QO-05), manque d'efficacité inhabituel pour tous les
+  DIN (QO-23), cas sollicités sans possibilité raisonnable non déclarables (REQ-M1-008), suivis
+  importants, amendements et annulations de cas soumis (délais internes), reclassement non grave
+  (`M1_HC_DOWNGRADE_STOP`), cas connus seulement par Canada Vigilance (échéance prudente, revue
+  manuelle, QO-04), échanges sortants avec le concédant.
+- `triage/triage.service.ts` : confirmation humaine (`m1.assessment.confirm`) de la gravité (sans
+  déclasser le déclarant), du caractère prévu (proposition RSI recalculée, motif si différent ;
+  imprévu sans RSI), du pays (inconnu ⇒ canadien), des situations spéciales ; mention « marque non
+  identifiée » au récit ; décisions enregistrées, échéances programmées, audit, `icsr.case.triaged`.
+- `triage/scheduler.ts` : port `ReportabilityScheduler` et programmation de base par
+  `DeadlineService.schedule` (vue `m1`).
+- Matrice exhaustive (48 combinaisons gravité × caractère prévu × pays × source × licence) et
+  tests d'acceptation `triage.{feature,acceptance.test.ts}`.
+
+## [M1-22] RSI et monographies — 2026-11-29
+
+### Ajouté
+
+- `rsi/expectedness.ts` (pur) : RSI active en vigueur à une date d'évaluation, proposition du
+  caractère prévu par couple (produit suspect ou interactif de Biomed, réaction) : PT listé = prévu,
+  PT absent = imprévu, décès non mentionné = imprévu (`FATAL_NOT_LISTED_IS_UNEXPECTED`), aucune RSI
+  en vigueur = imprévu (valeur prudente) ; REQ-M1-004.
+- `rsi/rsi.service.ts` : création (brouillon), termes, activation signée `approved` (instantané de
+  la RSI calculé par M1, contrôle du hachage signé), bornage de la RSI précédente à la date d'effet
+  de la nouvelle, refus des chevauchements, termes figés après activation, `icsr.rsi.activated`,
+  audit de chaque écriture.
+
 ## [M1-19] Service des cas versionné — 2026-11-29
 
 ### Ajouté

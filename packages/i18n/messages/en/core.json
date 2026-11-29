@@ -183,6 +183,310 @@
       },
       "hashLabel": "SHA-256 hash of the signed version:",
       "notice": "This PDF is not a signature in itself: the evidentiary link is the record of each electronic signature and the version hash, verifiable in BioVigil."
+    },
+    "common": {
+      "loading": "Loading…",
+      "retry": "Try again",
+      "notFound": "Document not found.",
+      "backToLibrary": "Back to the library",
+      "backToDocument": "Back to the document record",
+      "dateTime": "{date} {zone}",
+      "none": "—",
+      "types": {
+        "template": "Template",
+        "sop": "Standard operating procedure (SOP)",
+        "policy": "Policy",
+        "form": "Form",
+        "report": "Report",
+        "correspondence": "Correspondence",
+        "evidence": "Supporting evidence",
+        "publication": "Publication",
+        "agreement": "Agreement",
+        "submission_package": "Submission package",
+        "validation_record": "Validation record",
+        "certificate": "Certificate",
+        "legacy": "Legacy document",
+        "other": "Other"
+      },
+      "languages": {
+        "fr": "French",
+        "en": "English",
+        "bilingual": "Bilingual"
+      },
+      "confidentialities": {
+        "internal": "Internal",
+        "confidential": "Confidential",
+        "restricted_pii": "Restricted (personal information)"
+      },
+      "meanings": {
+        "authored": "Authoring",
+        "reviewed": "Review",
+        "approved": "Approval",
+        "submitted": "Submission",
+        "acknowledged": "Read and understood",
+        "witnessed": "Witness"
+      },
+      "stepStatus": {
+        "pending": "Pending",
+        "signed": "Signed"
+      },
+      "errors": {
+        "CONFLICT": "The document was changed in the meantime (stale revision). Reload it before continuing; your unsaved changes would be lost.",
+        "FORBIDDEN": "You are not allowed to perform this action.",
+        "NOT_FOUND": "Item not found.",
+        "VALIDATION": "The data entered is invalid or incomplete.",
+        "REASON_REQUIRED": "A reason is required.",
+        "INVALID_STATE": "This action is not possible in the document’s current state.",
+        "LOCKED": "This version is locked.",
+        "HASH_MISMATCH": "The content changed since the signature challenge: start again.",
+        "REAUTH_REQUIRED": "Re-authentication failed or expired: start the signature again.",
+        "REAUTH_FAILED": "Re-authentication failed: start the signature again.",
+        "NETWORK": "The service cannot be reached. Check your connection and try again.",
+        "CONTRACT": "Unexpected response from the service (contract mismatch).",
+        "generic": "An error occurred ({code})."
+      }
+    },
+    "library": {
+      "title": "Document library",
+      "intro": "Native and imported documents, with their status and current version.",
+      "newDocument": "New document",
+      "filters": {
+        "legend": "Filter documents",
+        "search": "Search (number or title)",
+        "type": "Type",
+        "status": "Status",
+        "product": "Product",
+        "din": "DIN",
+        "language": "Language",
+        "all": "All",
+        "reset": "Reset filters"
+      },
+      "results": "{count, plural, =0 {No documents} one {# document} other {# documents}}",
+      "table": {
+        "caption": "Documents matching the filters",
+        "number": "Number",
+        "title": "Title",
+        "type": "Type",
+        "status": "Status",
+        "version": "Version",
+        "language": "Language"
+      },
+      "empty": "No document matches the filters.",
+      "dinOption": "{din} — {strength}"
+    },
+    "create": {
+      "title": "New document",
+      "intro": "Create a document from a signed template or from a blank document. It is created as a draft.",
+      "source": {
+        "legend": "Starting point",
+        "template": "From a template",
+        "blank": "Blank document"
+      },
+      "template": "Template",
+      "templateNone": "No signed template is available.",
+      "docType": "Document type",
+      "docTitle": "Title",
+      "language": "Document language",
+      "confidentiality": "Confidentiality",
+      "classification": "File plan code",
+      "classificationHint": "File plan node (the retention class derives from it), for example CORE-SOP.",
+      "product": "Linked product (optional)",
+      "productNone": "None",
+      "plan": {
+        "legend": "Signature plan",
+        "hint": "Steps signed in order after submission for review. The author cannot review or approve their own document.",
+        "step": "Step {order}",
+        "meaning": "Meaning of step {order}",
+        "role": "Signing role of step {order}",
+        "add": "Add a step",
+        "remove": "Remove step {order}"
+      },
+      "submit": "Create the draft",
+      "creating": "Creating…",
+      "cancel": "Cancel"
+    },
+    "detail": {
+      "title": "{number} — {title}",
+      "metadata": {
+        "title": "Metadata",
+        "number": "Number",
+        "type": "Type",
+        "language": "Language",
+        "confidentiality": "Confidentiality",
+        "classification": "File plan",
+        "retention": "Retention class",
+        "retentionUntil": "Retain until",
+        "legalHold": "Legal hold",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "progress": {
+        "title": "Progress tracking",
+        "status": "Status",
+        "deadline": "Signature deadline",
+        "noDeadline": "No open deadline",
+        "responsible": "Responsible",
+        "nextAction": "Next action",
+        "responsibleAuthors": "Document authors",
+        "responsibleSystem": "System (rendering and locking)",
+        "responsibleUser": "Designated signer",
+        "next": {
+          "edit": "Write, then submit for review",
+          "sign": "“{meaning}” signature",
+          "render": "PDF/A rendering and locking",
+          "none": "None: version locked"
+        }
+      },
+      "actions": {
+        "edit": "Edit the draft",
+        "view": "View the content",
+        "sign": "Sign: {meaning}"
+      },
+      "locked": "Version {version} signed and locked on {date}: it can no longer be changed. To change it, create a new version.",
+      "versions": {
+        "title": "Versions",
+        "caption": "Document versions",
+        "version": "Version",
+        "status": "Status",
+        "hash": "SHA-256 hash",
+        "lockedAt": "Locked on",
+        "role": "Role",
+        "current": "Current version",
+        "effective": "Effective version",
+        "currentAndEffective": "Current and effective version"
+      },
+      "plan": {
+        "title": "Signature plan",
+        "caption": "Signature steps of version {version}",
+        "order": "Order",
+        "meaning": "Meaning",
+        "assignee": "Signer",
+        "status": "Status",
+        "empty": "No signature step."
+      },
+      "signatures": {
+        "title": "Signatures",
+        "caption": "Signatures applied to version {version}",
+        "signer": "Printed name",
+        "meaning": "Meaning",
+        "signedAt": "Date and time",
+        "hash": "Signed hash",
+        "state": "Validity",
+        "valid": "Valid",
+        "invalidated": "Invalidated on {date}",
+        "empty": "No signature on this version."
+      },
+      "links": {
+        "title": "Links",
+        "caption": "Entities linked to the document",
+        "entity": "Entity",
+        "role": "Role",
+        "roles": {
+          "subject": "Subject",
+          "evidence": "Supporting evidence",
+          "reference": "Reference"
+        },
+        "product": "Product {name}",
+        "presentation": "DIN {din} ({strength})",
+        "other": "{module} · {type}",
+        "empty": "No links."
+      },
+      "renditions": {
+        "title": "Renditions",
+        "intro": "The DOCX of an unsigned version carries the “DRAFT — NOT APPROVED” watermark. The PDF/A is produced at the final signature, with the signature page.",
+        "docx": "Download the DOCX",
+        "pdfa": "Download the PDF/A",
+        "pdfaPending": "The PDF/A will be available after the approval signature.",
+        "preparing": "Preparing the file…",
+        "fileHash": "{format} ({conformance}) — SHA-256 {hash}"
+      },
+      "audit": {
+        "title": "Audit history",
+        "caption": "Audit events of the document (read only)",
+        "at": "Date and time",
+        "actor": "Actor",
+        "action": "Action",
+        "detail": "Detail",
+        "empty": "No audit event.",
+        "changes": "{count, plural, =0 {—} one {# field changed} other {# fields changed}}",
+        "actions": {
+          "create": "Creation",
+          "update": "Update",
+          "soft_delete": "Soft deletion",
+          "restore": "Restoration",
+          "status_change": "Status change",
+          "sign": "Signature",
+          "signature_invalidated": "Signature invalidated",
+          "export": "Export",
+          "submit": "Submission",
+          "view_pii": "Personal information viewed",
+          "grant": "Grant",
+          "revoke": "Revocation",
+          "config_change": "Configuration change",
+          "dispose": "Disposal",
+          "import": "Import",
+          "link": "Link",
+          "unlink": "Link removed",
+          "legal_hold": "Legal hold",
+          "login": "Login",
+          "reauth": "Re-authentication",
+          "verify_second_person": "Second-person verification"
+        }
+      }
+    },
+    "edit": {
+      "title": "Edit: {title}",
+      "metadata": "Document {number}, version {version}",
+      "statusLabel": "Status:",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved (revision {revision}).",
+      "unsaved": "Unsaved changes.",
+      "upToDate": "No changes since the last save.",
+      "reload": "Reload the document",
+      "submit": "Submit for review",
+      "submitDialog": {
+        "title": "Submit for review",
+        "intro": "The content will be frozen: merge fields are resolved and frozen, the SHA-256 hash is computed and the signature steps below are created.",
+        "confirm": "Confirm submission",
+        "cancel": "Cancel"
+      }
+    },
+    "sign": {
+      "title": "Electronic signature",
+      "intro": "Check what you are signing. The signature is inseparably linked to this version through its hash; it requires re-authentication with MFA.",
+      "manifestation": "Signature manifestation",
+      "meaning": "Meaning",
+      "statement": "Statement",
+      "printedName": "Printed name",
+      "target": "Signed document",
+      "targetValue": "{number}, version {version} — {title}",
+      "hash": "SHA-256 hash of the version",
+      "hashShort": "Short hash: {hash}",
+      "expires": "Challenge valid until",
+      "declaration": "By signing electronically, I acknowledge that my signature has the same value as my handwritten signature.",
+      "reauth": "Re-authenticate and sign",
+      "reauthHint": "You will be redirected to the identity provider (sign-in and MFA), then brought back here.",
+      "preparing": "Preparing the signature challenge…",
+      "notSignable": "No signature step is assigned to you on this version.",
+      "reject": {
+        "legend": "Decline to sign",
+        "reason": "Reason for rejection",
+        "reasonHint": "The document returns to draft and its signatures are invalidated.",
+        "submit": "Reject the version",
+        "done": "Version rejected and returned to draft."
+      },
+      "callback": {
+        "title": "Back from re-authentication",
+        "working": "Checking the re-authentication and applying the signature…",
+        "missing": "Return parameters missing or invalid: start the signature again from the document record."
+      },
+      "result": {
+        "success": "“{meaning}” signature applied.",
+        "signedBy": "Signed by {name} on {date}",
+        "hash": "Signed hash: {hash}",
+        "failed": "The signature was not applied."
+      }
     }
   },
   "mergeFields": {
@@ -304,12 +608,6 @@
     }
   },
   "editor": {
-    "demo": {
-      "title": "Editor: {title}",
-      "intro": "Synthetic demonstration document. Changes are not saved.",
-      "metadata": "Document {number}, version {version}",
-      "statusLabel": "Status:"
-    },
     "content": "Document content",
     "readOnly": "Version {version} {status}: read-only. To change it, create a new version.",
     "toolbar": {
