@@ -1,5 +1,16 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-41 Recherche (2026-11-29)
+
+- **E12** (`/search`) : termes (syntaxe guillemets, `OR`, `-`), DIN, langue, tri ; résultats
+  avec extraits surlignés (`<mark>`, rendus par segments, sans `innerHTML`), facettes (type,
+  état, module, langue) en cases à cocher, « Afficher plus » ; recherches sauvegardées
+  (nom, partage, ouverture, suppression). Requête dans l'URL (lien partageable).
+- **Barre globale** dans l'en-tête : Ctrl+K / ⌘K place le focus, la validation ouvre `/search`.
+- API simulée : entrées d'index de démonstration (dont une inaccessible à la rédactrice).
+- Tests : unitaires (`search.test.ts`), Playwright `search.spec.ts` (REQ-M0-043, ⌘K, recherche
+  partagée entre deux utilisateurs, axe-core FR/EN).
+
 ## Non publié — M0-14 Utilisateurs et rôles (2026-11-29)
 
 - **E15** (`/admin/users`) : comptes (nom, courriel **masqué** par défaut, statut, rôles et

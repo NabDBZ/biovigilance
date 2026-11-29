@@ -1012,5 +1012,91 @@
     "sod_admin_cannot_sign": "L'administration du système ne signe pas",
     "sod_requester_cannot_approve": "Le demandeur ne peut pas approuver sa demande",
     "notifications_email_enabled": "Envoi de courriels (QO-52)"
+  },
+  "search": {
+    "title": "Recherche",
+    "intro": "Recherche plein texte dans la documentation et les dossiers auxquels vous avez accès (français et anglais, accents ignorés).",
+    "formLabel": "Recherche dans BioVigil",
+    "query": "Termes recherchés",
+    "syntaxHint": "Guillemets pour une expression exacte, OR pour une alternative, - pour exclure un terme.",
+    "din": "DIN (8 chiffres, séparés par des virgules)",
+    "language": "Langue",
+    "languages": {
+      "auto": "Français et anglais",
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "sort": "Tri",
+    "sorts": {
+      "relevance": "Pertinence",
+      "date_desc": "Plus récents d’abord",
+      "date_asc": "Plus anciens d’abord"
+    },
+    "submit": "Rechercher",
+    "facetsLabel": "Filtres et recherches sauvegardées",
+    "facets": {
+      "docType": "Type",
+      "status": "État",
+      "module": "Module",
+      "language": "Langue"
+    },
+    "facetValues": {
+      "language": {
+        "fr": "Français",
+        "en": "Anglais",
+        "bilingual": "Bilingue",
+        "other": "Autre"
+      },
+      "status": {
+        "draft": "Brouillon",
+        "in_review": "En revue",
+        "approved": "Approuvé",
+        "signed": "Signé",
+        "superseded": "Remplacé",
+        "retired": "Retiré",
+        "submitted": "Soumis"
+      },
+      "docType": {
+        "sop": "Procédure (PNF)",
+        "policy": "Politique",
+        "report": "Rapport",
+        "form": "Formulaire",
+        "template": "Gabarit",
+        "memo": "Note",
+        "import_item": "Item d’import"
+      }
+    },
+    "modules": {
+      "m0": "Socle",
+      "m1": "Pharmacovigilance",
+      "m2": "Signaux",
+      "m3": "Littérature",
+      "m4": "Approvisionnement",
+      "m5": "Homologation",
+      "m6": "Soumissions",
+      "m7": "Qualité",
+      "m8": "Statistiques"
+    },
+    "results": "Résultats",
+    "resultsCount": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+    "empty": "Saisissez des termes ou choisissez un filtre pour lancer une recherche.",
+    "noResults": "Aucun résultat accessible ne correspond à cette recherche.",
+    "more": "Afficher plus de résultats",
+    "saved": {
+      "title": "Recherches sauvegardées",
+      "empty": "Aucune recherche sauvegardée.",
+      "name": "Nom de la recherche",
+      "shared": "Partager avec mes collègues",
+      "save": "Sauvegarder cette recherche",
+      "done": "Recherche « {name} » sauvegardée.",
+      "removed": "Recherche « {name} » supprimée.",
+      "sharedBadge": "(partagée)",
+      "remove": "Supprimer la recherche « {name} »",
+      "removeShort": "Supprimer"
+    },
+    "global": {
+      "label": "Recherche globale",
+      "placeholder": "Rechercher (Ctrl+K)"
+    }
   }
 }

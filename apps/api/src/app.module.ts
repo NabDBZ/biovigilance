@@ -41,6 +41,7 @@ import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tas
 import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/index.js';
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
 import { AccessReportModule } from './m0-core/access-report/index.js';
+import { SearchApiModule } from './m0-core/search/index.js';
 import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
 import { DOCUMENT_SERVICE } from './m0-core/documents/tokens.js';
@@ -104,6 +105,11 @@ export interface ApiAppOptions {
    * `platform` et `db`, sauf `services.settings` explicite ; `false` pour ne pas les monter.
    */
   settings?: boolean;
+  /**
+   * Recherche unifiée (M0-41, `@biovigil/search`) : montée par défaut avec `platform` et `db` ;
+   * `false` pour ne pas la monter.
+   */
+  search?: boolean;
 }
 
 /** Module racine. */
@@ -248,6 +254,7 @@ export class AppModule {
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
         ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
         ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
+        ...(platform && options.db && options.search !== false ? [SearchApiModule.forRoot()] : []),
         ...(esignModule ? [esignModule] : []),
         ...(referentialsModule ? [referentialsModule] : []),
         ...(options.db && (deadlineService || notificationService)

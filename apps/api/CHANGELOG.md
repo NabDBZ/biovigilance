@@ -1,5 +1,16 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-41, M0-44 Recherche (2026-11-29)
+
+- `SearchApiModule` (`m0-core/search`) : `PrismaSearchService` de `@biovigil/search` sous
+  `CORE_SERVICE_TOKENS.search` (exporté), monté par défaut avec `platform` et `db`
+  (`ApiAppOptions.search: false` pour le retirer). Endpoints `GET /search` (ACL, facettes,
+  extraits), `GET|POST /saved-searches`, `DELETE /saved-searches/{id}` (auteur seulement).
+- `reindexDocuments(db, reindex)` : réindexation complète des documents par lots (après
+  migration ou restauration).
+- Acceptation : `tests/acceptance/m0/recherche.feature` (REQ-M0-043 : FR/EN, DIN, < 2 s, aucun
+  document inaccessible, `restricted_pii` visible du seul démasquage ; recherche partagée).
+
 ## Non publié — M0-14 Utilisateurs et rapport d'accès (2026-11-29)
 
 - `GET /users`, `GET /users/{id}` (`core.user.manage`) : comptes, statuts, attributions de rôles
@@ -23,6 +34,7 @@
   approbateurs (permissions de proposition **ou** d'approbation), le catalogue indique
   `core.settings.propose`.
 - `/system/info` : migrations appliquées (`_prisma_migrations`).
+
 ## Non publié — INT-D2 socle (2026-11-29, décision 2026-11-29b)
 
 - `PlatformTokensModule` (global) : `CORE_SERVICE_TOKENS.transactions`, `clock`, `pii`

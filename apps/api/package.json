@@ -29,6 +29,7 @@
     "@biovigil/identity": "workspace:*",
     "@biovigil/notifications": "workspace:*",
     "@biovigil/security": "workspace:*",
+    "@biovigil/search": "workspace:*",
     "@biovigil/tasks": "workspace:*",
     "@biovigil/tools-traceability": "workspace:*",
     "@fastify/multipart": "9.4.0",

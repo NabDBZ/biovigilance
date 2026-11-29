@@ -1,0 +1,44 @@
+{
+  "name": "@biovigil/search",
+  "version": "0.1.0",
+  "description": "Recherche unifiée de BioVigil (M0-40, M0-41, M0-44) : index plein texte FR/EN (PostgreSQL, unaccent), filtre ACL, facettes, recherches sauvegardées, indexeurs et réindexation.",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@biovigil/contracts": "workspace:*",
+    "@biovigil/db": "workspace:*",
+    "@biovigil/security": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@biovigil/testing": "workspace:*",
+    "@types/node": "^22.10.0",
+    "@types/pg": "8.15.6",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "pg": "8.16.3",
+    "prisma": "6.19.3",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

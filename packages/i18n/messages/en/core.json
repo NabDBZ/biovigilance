@@ -1012,5 +1012,91 @@
     "sod_admin_cannot_sign": "System administrators do not sign",
     "sod_requester_cannot_approve": "Requesters cannot approve their own request",
     "notifications_email_enabled": "Email sending (QO-52)"
+  },
+  "search": {
+    "title": "Search",
+    "intro": "Full-text search across the documentation and records you can access (French and English, accents ignored).",
+    "formLabel": "Search BioVigil",
+    "query": "Search terms",
+    "syntaxHint": "Quotes for an exact phrase, OR for an alternative, - to exclude a term.",
+    "din": "DIN (8 digits, comma-separated)",
+    "language": "Language",
+    "languages": {
+      "auto": "French and English",
+      "fr": "French",
+      "en": "English"
+    },
+    "sort": "Sort",
+    "sorts": {
+      "relevance": "Relevance",
+      "date_desc": "Newest first",
+      "date_asc": "Oldest first"
+    },
+    "submit": "Search",
+    "facetsLabel": "Filters and saved searches",
+    "facets": {
+      "docType": "Type",
+      "status": "Status",
+      "module": "Module",
+      "language": "Language"
+    },
+    "facetValues": {
+      "language": {
+        "fr": "French",
+        "en": "English",
+        "bilingual": "Bilingual",
+        "other": "Other"
+      },
+      "status": {
+        "draft": "Draft",
+        "in_review": "In review",
+        "approved": "Approved",
+        "signed": "Signed",
+        "superseded": "Superseded",
+        "retired": "Retired",
+        "submitted": "Submitted"
+      },
+      "docType": {
+        "sop": "Procedure (SOP)",
+        "policy": "Policy",
+        "report": "Report",
+        "form": "Form",
+        "template": "Template",
+        "memo": "Memo",
+        "import_item": "Import item"
+      }
+    },
+    "modules": {
+      "m0": "Core",
+      "m1": "Pharmacovigilance",
+      "m2": "Signals",
+      "m3": "Literature",
+      "m4": "Supply",
+      "m5": "Registration",
+      "m6": "Submissions",
+      "m7": "Quality",
+      "m8": "Statistics"
+    },
+    "results": "Results",
+    "resultsCount": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "empty": "Enter search terms or choose a filter to start a search.",
+    "noResults": "No accessible result matches this search.",
+    "more": "Show more results",
+    "saved": {
+      "title": "Saved searches",
+      "empty": "No saved searches.",
+      "name": "Search name",
+      "shared": "Share with my colleagues",
+      "save": "Save this search",
+      "done": "Search “{name}” saved.",
+      "removed": "Search “{name}” deleted.",
+      "sharedBadge": "(shared)",
+      "remove": "Delete search “{name}”",
+      "removeShort": "Delete"
+    },
+    "global": {
+      "label": "Global search",
+      "placeholder": "Search (Ctrl+K)"
+    }
   }
 }

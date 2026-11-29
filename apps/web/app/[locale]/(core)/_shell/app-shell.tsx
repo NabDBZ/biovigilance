@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Link } from '../../../../i18n/navigation';
 import { ensureShellEntries } from './entries';
+import { GlobalSearch } from './global-search';
 import { LocaleSwitcher } from './locale-switcher';
 import { navRegistry } from './nav-registry';
 import { SessionProvider } from './session';
@@ -45,6 +46,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
               </span>
             </Link>
             <div className="flex items-center gap-3">
+              <GlobalSearch />
               <LocaleSwitcher />
               <UserMenu />
             </div>
