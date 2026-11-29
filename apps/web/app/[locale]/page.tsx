@@ -3,8 +3,8 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '../../i18n/routing';
-import { getCurrentUser } from './(core)/_shell/current-user';
 import { ensureShellEntries } from './(core)/_shell/entries';
+import { PermissionGate } from './(core)/_shell/session';
 import { widgetRegistry } from './(core)/_shell/widget-registry';
 
 /**
@@ -18,8 +18,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   ensureShellEntries();
   const t = await getTranslations('core.home');
-  const user = getCurrentUser();
-  const widgets = widgetRegistry.visibleFor(user.permissions);
+  // Filtrage par les permissions de la session (`GET /me`), côté client.
+  const widgets = widgetRegistry.all();
   const now = new Date();
 
   return (
@@ -29,10 +29,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <p className="text-muted-foreground">{t('intro')}</p>
       </div>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {widgets.map(({ id, component: Widget, size }) => (
-          <div key={id} className={cn(size === 'full' && 'lg:col-span-2')}>
-            <Widget now={now} />
-          </div>
+        {widgets.map(({ id, component: Widget, size, requiredPermissions }) => (
+          <PermissionGate key={id} required={requiredPermissions}>
+            <div className={cn(size === 'full' && 'lg:col-span-2')}>
+              <Widget now={now} />
+            </div>
+          </PermissionGate>
         ))}
       </div>
     </div>

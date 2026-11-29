@@ -11,6 +11,8 @@ import {
   type UUID,
 } from '@biovigil/contracts';
 import {
+  closeSignatureStepDeadline,
+  submitWithSignatureDeadlines,
   createInMemoryBusiness,
   createInMemoryCore,
   FakeClock,
@@ -62,52 +64,9 @@ export interface MockState {
   contextFor(user: MockUserKey): RequestContext;
 }
 
-const versionRef = (id: UUID) => ({ module: 'm0' as const, type: 'document_version', id });
-
-/**
- * Soumission en revue, puis une échéance `CORE_SIGNATURE_STEP` rattachée à la version (le
- * simulacre de documents ne la planifie pas ; le service réel en crée une par étape, rattachée à
- * l'entité `signature_step`, que la vue publique d'une version n'expose pas encore).
- */
-export async function submitWithDeadlines(
-  biz: InMemoryBusiness,
-  ctx: RequestContext,
-  versionId: UUID,
-) {
-  const view = await biz.documents.submitForReview(ctx, versionId);
-  const next = view.steps.find((s) => s.status === 'pending');
-  await biz.core.transaction(ctx, async (tctx) => {
-    await biz.deadlines.schedule(tctx, {
-      rule: CORE_SIGNATURE_STEP.code,
-      entity: versionRef(versionId),
-      day0: biz.core.clock.today(),
-      day0Evidence: { note: `soumission en revue, version ${view.version}` },
-      owner: next?.assignee ? { role: next.assignee } : { userId: ctx.actor.id },
-    });
-  });
-  return view;
-}
-
-/** Échéance ouverte d'une version, marquée respectée quand plus aucune étape n'est en attente. */
-export async function closeStepDeadline(
-  biz: InMemoryBusiness,
-  ctx: RequestContext,
-  versionId: UUID,
-  signatureId: UUID,
-) {
-  if (biz.documents.getVersion(versionId).status === 'in_review') return;
-  const open = (await biz.deadlines.listForEntity(versionRef(versionId)))
-    .filter((d) => d.rule === CORE_SIGNATURE_STEP.code && d.status === 'open' && !d.metAt)
-    .sort((a, b) => a.dueAt.localeCompare(b.dueAt));
-  const first = open[0];
-  if (!first) return;
-  await biz.core.transaction(ctx, (tctx) =>
-    biz.deadlines.markMet(tctx, first.id, {
-      kind: 'document_signed',
-      ref: signatureId,
-    }),
-  );
-}
+/** Aides remontées dans `@biovigil/testing` (demande de contrat m0-documents-ui, point 7). */
+export const submitWithDeadlines = submitWithSignatureDeadlines;
+export const closeStepDeadline = closeSignatureStepDeadline;
 
 const text = (value: string, marks?: string[]): JsonValue => ({
   type: 'text',

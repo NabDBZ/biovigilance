@@ -1,5 +1,15 @@
 # Changelog — @biovigil/web
 
+## Non publié — défauts de la démo D1 (2026-11-29)
+
+- **En-tête** : la coquille affiche l'utilisateur connecté (`GET /api/v1/m0/me` : nom, courriel,
+  rôles) au lieu de « Utilisateur de démonstration » ; sans session, lien « Se connecter » (OIDC) ;
+  « Se déconnecter » appelle `POST /auth/logout`. Session factice `current-user.ts` retirée.
+- **Navigation et widgets** filtrés côté client par les permissions effectives de la session
+  (`SessionProvider`, `PermissionGate`) : permissions de l'API + table provisoire `<m>.nav.view`.
+- API simulée : gestionnaires de plateforme repris de `@biovigil/testing`
+  (`createPlatformHandlers`).
+
 ## 0.3.0 — M0-35 Bibliothèque, fiche document, signature (2026-11-29)
 
 - **E5 Bibliothèque** (`/documents`) : filtres type, statut, produit, DIN, langue et recherche

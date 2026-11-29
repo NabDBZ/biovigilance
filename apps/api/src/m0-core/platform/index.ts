@@ -10,6 +10,7 @@
  * @packageDocumentation
  */
 import type {
+  UUID,
   AuditService,
   AuthzService,
   BiovigilModuleManifest,
@@ -21,7 +22,7 @@ import {
   auditSystemContext,
 } from '@biovigil/audit';
 import { PrismaObjectStore, type ObjectBackend } from '@biovigil/documents/storage';
-import { PrismaEventBus } from '@biovigil/events';
+import { PrismaEventBus, SYSTEM_ACTOR_ID } from '@biovigil/events';
 import {
   EnvelopeEncryption,
   EnvelopePiiJsonSealer,
@@ -77,6 +78,36 @@ function lateAudit(get: () => AuditService): AuditService {
   };
 }
 
+/** Nom affiché de l'acteur système dans l'historique d'audit. */
+export const SYSTEM_ACTOR_DISPLAY_NAME = 'BioVigil (système)';
+
+/**
+ * Nom imprimé des acteurs de l'audit (défaut n° 2 de la démo D1) : `users.display_name` (comptes
+ * de personne et de service), l'acteur système, sinon la fin de l'identifiant (jamais une PII).
+ * Cache en mémoire de courte durée (5 min) : un historique ne relit pas la base à chaque ligne.
+ */
+export function userDisplayNameResolver(
+  db: Pick<PrismaClient, 'user'>,
+  now: () => Date = () => new Date(),
+  ttlMs = 5 * 60_000,
+): (actorId: UUID) => Promise<string> {
+  const cache = new Map<string, { name: string; until: number }>();
+  return async (actorId) => {
+    if (actorId === SYSTEM_ACTOR_ID) return SYSTEM_ACTOR_DISPLAY_NAME;
+    const hit = cache.get(actorId);
+    const t = now().getTime();
+    if (hit && hit.until > t) return hit.name;
+    const user = await db.user.findUnique({
+      where: { id: actorId },
+      select: { displayName: true },
+    });
+    const name = user?.displayName ?? `acteur …${actorId.slice(-12)}`;
+    if (cache.size > 10_000) cache.clear();
+    cache.set(actorId, { name, until: t + ttlMs });
+    return name;
+  };
+}
+
 /** Construit l'audit, le bus et le stockage objet sur la base de l'API. */
 export function createPlatformServices(options: PlatformServicesOptions): PlatformServices {
   const manifests = options.manifests ?? [];
@@ -109,6 +140,7 @@ export function createPlatformServices(options: PlatformServicesOptions): Platfo
     storage: store,
     events,
     systemContext: () => auditSystemContext('api'),
+    displayName: userDisplayNameResolver(options.db, options.now),
     ...(options.now ? { now: options.now } : {}),
   });
   holder.audit = audit;

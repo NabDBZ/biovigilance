@@ -2,6 +2,15 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+## Non publié — gestionnaires de plateforme (2026-11-29)
+
+- `createPlatformHandlers(biz, { context, origin, reauthRedirectUri })` (demande
+  `2026-11-29-m0-documents-ui` §7) : `GET /me`, `GET /document-versions/{id}/content`,
+  `GET /audit-events/entity/…`, `GET /referentials/{kind}`, soumission avec
+  `CORE_SIGNATURE_STEP`, réauthentification OIDC simulée (IdP fictif `/mock-idp/authorize`,
+  `POST /esign/reauth/complete`), URL de téléchargement servie en HTTP ; aides
+  `submitWithSignatureDeadlines`, `closeSignatureStepDeadline`, `guardedResponse`.
+
 ## Non publié — M0-59c Contrats 0.3.0 (2026-11-29)
 
 - Échéances : le simulacre applique `notAfter` (comme `compute` et `PrismaDeadlineService`) ; `markMet` valide la preuve par le contrat et prend `metAt` (instant de la preuve ; ni futur ni antérieur au jour 0 : `resolveMetAt` de `@biovigil/deadlines`) ; retard en minutes entamées (arrondi au-dessus, comme l'implémentation réelle).

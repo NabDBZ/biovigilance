@@ -1,5 +1,15 @@
 # Changelog — @biovigil/api
 
+## Non publié — défauts de la démo D1 (2026-11-29)
+
+- `GET /templates`, `POST /templates` (type `template` seulement) et `GET /merge-fields`
+  (`TemplatesController`).
+- `PrismaM0MergeSources` : adaptateur Prisma du port `M0MergeSources` ; le registre des champs
+  fusionnés de M0 est branché par défaut sur la base (`documents.merge`, `false` pour le retirer) :
+  la soumission en revue résout et fige les champs fusionnés sur l'API réelle.
+- Audit : nom imprimé de l'acteur (`users.display_name`, acteur système nommé) au lieu d'un
+  identifiant tronqué (`userDisplayNameResolver`, cache 5 min).
+
 ## Non publié — M0-59c Contrats 0.3.0 (2026-11-29)
 
 - Jetons : `CORE_SERVICE_TOKENS` et `TASK_SERVICE` viennent de `@biovigil/contracts`.

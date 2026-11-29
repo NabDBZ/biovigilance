@@ -3,24 +3,21 @@
 import { buttonClasses } from '@biovigil/ui';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Link } from '../../../../i18n/navigation';
-
-export interface UserMenuProps {
-  /** Nom affiché, déjà traduit. */
-  name: string;
-  /** Libellés traduits des rôles de l'utilisateur. */
-  roles: string[];
-}
+import { Link, usePathname } from '../../../../i18n/navigation';
+import { isRole } from './roles';
+import { loginUrl, useSession } from './session';
 
 /**
- * Menu utilisateur FACTICE (bouton de divulgation, WAI-ARIA « disclosure ») : profil, préférences,
- * déconnexion. Les actions réelles arrivent avec la session OIDC (lot M0-11).
+ * Menu de l'utilisateur connecté (bouton de divulgation, WAI-ARIA « disclosure ») : nom et rôles
+ * lus par `GET /me`, profil, préférences, déconnexion. Sans session : lien de connexion OIDC.
  */
-export function UserMenu({ name, roles }: UserMenuProps) {
+export function UserMenu() {
   const t = useTranslations('core.userMenu');
+  const tRoles = useTranslations('core.roles');
+  const { state, signOut } = useSession();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const panelId = useId();
-  const noticeId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -43,6 +40,30 @@ export function UserMenu({ name, roles }: UserMenuProps) {
     };
   }, [open]);
 
+  if (state.status === 'loading') {
+    return (
+      <p role="status" className="text-sm text-muted-foreground">
+        {t('loading')}
+      </p>
+    );
+  }
+  if (state.status !== 'ready') {
+    return (
+      <div className="flex items-center gap-2">
+        {state.status === 'error' ? (
+          <p role="status" className="text-sm text-danger">
+            {t('sessionError')}
+          </p>
+        ) : null}
+        <a href={loginUrl(pathname)} className={buttonClasses('secondary', 'sm')}>
+          {t('signIn')}
+        </a>
+      </div>
+    );
+  }
+
+  const name = state.me.displayName;
+  const roles = state.me.roles.filter(isRole).map((role) => tRoles(role));
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
@@ -77,17 +98,19 @@ export function UserMenu({ name, roles }: UserMenuProps) {
         className="absolute right-0 z-40 mt-2 w-72 rounded-lg border border-border bg-surface p-4 shadow-lg"
       >
         <p className="font-semibold">{name}</p>
+        <p className="text-sm text-muted-foreground">{state.me.email}</p>
         <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {t('rolesLabel')}
         </p>
-        <ul className="mt-1 text-sm">
-          {roles.map((role) => (
-            <li key={role}>{role}</li>
-          ))}
-        </ul>
-        <p id={noticeId} className="mt-3 rounded-md bg-warning-soft p-2 text-xs text-warning">
-          {t('demoNotice')}
-        </p>
+        {roles.length > 0 ? (
+          <ul className="mt-1 text-sm">
+            {roles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-1 text-sm">{t('noRole')}</p>
+        )}
         <ul className="mt-3 flex flex-col gap-1 border-t border-border pt-3 text-sm">
           <li>
             <Link href="/profile" className="block rounded-md px-2 py-1.5 hover:bg-muted">
@@ -102,8 +125,10 @@ export function UserMenu({ name, roles }: UserMenuProps) {
           <li>
             <button
               type="button"
-              disabled
-              aria-describedby={noticeId}
+              onClick={() => {
+                setOpen(false);
+                void signOut();
+              }}
               className={buttonClasses('secondary', 'sm', 'mt-1 w-full')}
             >
               {t('signOut')}

@@ -28,7 +28,10 @@ import type { PlatformServices } from '../platform/index.js';
 import { DocumentsController } from './documents.controller.js';
 import { DocumentExportsController } from './exports.controller.js';
 import { DocumentLifecycleController } from './lifecycle.controller.js';
+import { createPrismaMergeRegistry } from './merge-sources.js';
+import { TemplatesController } from './templates.controller.js';
 import {
+  DOCUMENT_MERGE_REGISTRY,
   DOCUMENT_LIFECYCLE,
   DOCUMENT_RENDITION_QUEUE,
   DOCUMENT_RENDITIONS,
@@ -39,14 +42,19 @@ import {
 export { DocumentsController } from './documents.controller.js';
 export { DocumentExportsController } from './exports.controller.js';
 export { DocumentLifecycleController } from './lifecycle.controller.js';
+export { TemplatesController } from './templates.controller.js';
+export * from './merge-sources.js';
 export * from './tokens.js';
 
 /** Options documentaires de l'application. */
 export interface DocumentsOptions {
   /** Service d'échéances (M0-45, ou simulacre) : `CORE_SIGNATURE_STEP`. */
   deadlines?: DeadlineService;
-  /** Champs fusionnés (M0-30). */
-  merge?: MergeFieldRegistry;
+  /**
+   * Champs fusionnés (M0-30). Par défaut : les fournisseurs de M0 branchés sur la base
+   * (`PrismaM0MergeSources`) ; `false` : aucun registre.
+   */
+  merge?: MergeFieldRegistry | false;
   /** Signatures (`EsignService` réel de M0-25) ; par défaut, la table `signatures`. */
   signatures?: SignatureRecords;
   /** Version approuvée (notification supplémentaire, après la mise en file du rendu). */
@@ -78,6 +86,8 @@ export interface DocumentsServices {
   renditions?: PdfRenditionService;
   /** File de rendu en processus (absente sans moteur PDF/A). */
   queue?: InProcessRenditionQueue;
+  /** Registre des champs fusionnés (absent si désactivé). */
+  merge?: MergeFieldRegistry;
 }
 
 /** Contexte système du rendu (travailleur ou file en processus). */
@@ -110,19 +120,24 @@ export function createDocumentsServices(deps: DocumentsDependencies): DocumentsS
     entityTypes: platform.entityTypes,
     ...(deps.now ? { now: deps.now } : {}),
   });
+  const merge =
+    options.merge === false
+      ? undefined
+      : (options.merge ??
+        createPrismaMergeRegistry({ db: deps.db, ...(deps.now ? { now: deps.now } : {}) }));
   const holder: { queue?: InProcessRenditionQueue } = {};
   const lifecycle = new DocumentLifecycle({
     repository,
     designations: new PrismaDesignationResolver(deps.db),
     ...(options.deadlines ? { deadlines: options.deadlines } : {}),
-    ...(options.merge ? { merge: options.merge } : {}),
+    ...(merge ? { merge } : {}),
     onApproved: (versionId) => {
       holder.queue?.enqueue(versionId);
       options.onApproved?.(versionId);
     },
   });
   const service = new PrismaDocumentService(repository, lifecycle);
-  if (!options.renderer) return { repository, lifecycle, service };
+  if (!options.renderer) return { repository, lifecycle, service, ...(merge ? { merge } : {}) };
   const renditions = new PdfRenditionService({
     repository,
     lifecycle,
@@ -131,7 +146,14 @@ export function createDocumentsServices(deps: DocumentsDependencies): DocumentsS
     systemContext: renditionSystemContext,
   });
   holder.queue = new InProcessRenditionQueue(() => renditions, options.renditionQueue);
-  return { repository, lifecycle, service, renditions, queue: holder.queue };
+  return {
+    repository,
+    lifecycle,
+    service,
+    renditions,
+    queue: holder.queue,
+    ...(merge ? { merge } : {}),
+  };
 }
 
 /** Module Nest des documents. */
@@ -145,6 +167,7 @@ export class ApiDocumentsModule {
       controllers: [
         DocumentsController,
         DocumentLifecycleController,
+        TemplatesController,
         ...(services.renditions ? [DocumentExportsController] : []),
       ],
       providers: [
@@ -153,6 +176,7 @@ export class ApiDocumentsModule {
         { provide: DOCUMENT_SERVICE, useValue: services.service },
         { provide: DOCUMENT_RENDITIONS, useValue: services.renditions ?? null },
         { provide: DOCUMENT_RENDITION_QUEUE, useValue: services.queue ?? null },
+        { provide: DOCUMENT_MERGE_REGISTRY, useValue: services.merge ?? null },
       ],
       exports: [
         DOCUMENT_REPOSITORY,

@@ -16,9 +16,11 @@
     "profile": "My profile",
     "preferences": "Preferences",
     "signOut": "Sign out",
-    "demoUser": "Demo user",
-    "demoNotice": "Development stub session (Entra ID sign-in arrives with work package M0-11)",
-    "rolesLabel": "Roles"
+    "rolesLabel": "Roles",
+    "loading": "Loading session…",
+    "sessionError": "Session unavailable",
+    "signIn": "Sign in",
+    "noRole": "No role assigned"
   },
   "roles": {
     "admin_system": "System administration",
