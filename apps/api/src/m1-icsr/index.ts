@@ -22,4 +22,5 @@ export * from './rsi/rsi.service.js';
 export * from './rules/reportability-rules.js';
 export * from './triage/scheduler.js';
 export * from './triage/triage.service.js';
+export * from './deadlines/m1-deadlines.service.js';
 export * from './m1-icsr.module.js';

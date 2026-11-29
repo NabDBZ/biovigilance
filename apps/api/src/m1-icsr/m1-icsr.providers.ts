@@ -14,7 +14,7 @@ import type { IcsrRepository } from './store/repository.js';
 import type { IntakeService } from './validity/intake.service.js';
 import { RsiService } from './rsi/rsi.service.js';
 import { TriageService } from './triage/triage.service.js';
-import { BasicReportabilityScheduler } from './triage/scheduler.js';
+import { M1DeadlineScheduler } from './deadlines/m1-deadlines.service.js';
 import type { CaseService as CaseServiceType } from './cases/case.service.js';
 import type { M1Flags } from './common/flags.js';
 
@@ -45,8 +45,8 @@ export const M1_SERVICE_FACTORIES: Provider[] = [
   },
   {
     provide: M1_TOKENS.deadlines,
-    inject: [M1_TOKENS.platform],
-    useFactory: (p: M1Platform) => new BasicReportabilityScheduler(p),
+    inject: [M1_TOKENS.platform, M1_TOKENS.repository],
+    useFactory: (p: M1Platform, repo: IcsrRepository) => new M1DeadlineScheduler(p, repo),
   },
   {
     provide: M1_TOKENS.triage,
@@ -64,7 +64,7 @@ export const M1_SERVICE_FACTORIES: Provider[] = [
       cases: CaseServiceType,
       rsi: RsiService,
       flags: M1Flags,
-      scheduler: BasicReportabilityScheduler,
+      scheduler: M1DeadlineScheduler,
     ) => new TriageService(p, repo, cases, rsi, flags, scheduler),
   },
 ];
