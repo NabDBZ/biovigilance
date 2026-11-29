@@ -56,3 +56,9 @@ prévus, les données réelles sont absentes.
   téléversement en mode dégradé, configuration auditée), observations GSUR, AC, pénuries,
   brevets, protection des données, extrait Canada Vigilance, réconciliation, propositions de
   référentiel détectées (S14). Module désactivé sous `NODE_ENV=test` (sauf `M5_WORKER=on`).
+- [M5-06] Pipeline des concédants (`licensors/`) : fiches, étapes (P3 ; entente signée et LoA
+  exigent le document, abandon motivé, aucun retour en arrière), liste de diligence (10 éléments),
+  contacts **chiffrés** (`pii:`) et **masqués**, conditions financières filtrées par
+  `m5.deal.financials` et lecture auditée (`view_pii` + `sensitive: financials` : l'action
+  `view_sensitive` du §12 n'existe pas au catalogue de M0), comparaison des offres (coût effectif,
+  seuils 45 % et 10 ans). Routes `/licensor-deals` et `/sources` montées dans les contrôleurs.

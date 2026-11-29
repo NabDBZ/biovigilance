@@ -23,6 +23,7 @@ import {
   type M5IngestionDispatcher,
 } from './sources/source.service.js';
 import { WatchService } from './watch/watch.service.js';
+import { LicensorService } from './licensors/licensor.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import type { M5Store } from './store/store.js';
 
@@ -55,6 +56,7 @@ export interface M5Services {
   ingestion: IngestionService;
   sources: SourceService;
   watch: WatchService;
+  licensors: LicensorService;
 }
 
 /** Construit les services de M5. */
@@ -90,6 +92,7 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     deps.dispatcher ?? new UnavailableIngestionDispatcher(),
   );
   const watch = new WatchService(platform, store);
+  const licensors = new LicensorService(platform, store);
   return {
     flags,
     reference,
@@ -102,5 +105,6 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     ingestion,
     sources,
     watch,
+    licensors,
   };
 }
