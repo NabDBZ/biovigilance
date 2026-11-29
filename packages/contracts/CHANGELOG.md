@@ -18,6 +18,13 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 - `deadlines/m3.ts` : 10 règles `M3_*` depuis `RULE_CODE_REGISTRY`, classe `M3_LIT_RETENTION_25Y`, `nextWindow`, `coverageGaps`, `splitWindowIfOver`.
 - `M3_MANIFEST` : 9 abonnements (6 de la colonne 3, 3 de la colonne 4) ; lint des registres vert.
 
+### M5-02 Contrats de M5 (changeset `m5-contrats`)
+
+- `m5/` (sous-chemin `./m5` à exposer par M0) : 28 énumérations (M5 §5.1, CR-M5-01), DTO stricts (`/api/v1/m5` ; seule PII : contacts des concédants, marqués `pii()` et masqués ; conditions financières réservées à `m5.deal.financials` ; tableau de bord et indicateurs agrégés avec `asOf`), 55 routes `M5_ROUTES` (§7), 31 permissions `m5.*` (CR-M5-03 : `executive_reader` en lecture seule), 5 flags `m5.*`.
+- `events/m5/` : 35 événements (20 `homologation.*`, 15 `regwatch.*`, CR-M5-04).
+- `deadlines/m5.ts` : 21 règles `M5_*` depuis `RULE_CODE_REGISTRY` (`offset_before`, `anchor` annuelle, `business_days`), gabarit `m5HcClockRule` (`M5_HC_CLOCK_<code>`), `M5_PENDING_RULES` (`M5_RSD_IMPORT_PERMIT_EXPIRY`, demande `2026-11-28-m5-formes-echeance`), `M5_RULE_VARIANTS`.
+- `M5_MANIFEST` : 28 abonnements (6 de la colonne 3, 22 de la colonne 4) ; lint des registres vert.
+
 ## 0.2.0 — M0-59b Contrats 0.2.0 : décisions de la vague 0 (2026-11-28)
 
 Publie les changesets `m0-05-catalogue-evenements`, `m1-01-contrats`, `m4-00-contrats`, `m6-02-contrats` et `m0-59b-contrats-0-2` (décisions de `docs/contract-requests/DECISIONS_2026-11-28.md`). Version **mineure** : ajouts compatibles (voir « Compatibilité »).
