@@ -26,6 +26,7 @@ import { RequirePermission, toServiceContext } from '@biovigil/identity/guard';
 import { parseInput } from './common/platform.js';
 import type { M5Services } from './services.js';
 import { M5_VEILLE_CONTROLLERS } from './m5-regwatch.veille.controllers.js';
+import { productRegistration } from './authorizations/product-registration.js';
 
 /** Jeton des services de M5. */
 export const M5_SERVICES = 'biovigil:m5:Services';
@@ -52,6 +53,24 @@ export class M5DashboardController {
   @RequirePermission('m5.dashboard.read')
   kpis(@Query() q: unknown, @Req() req: unknown) {
     return this.s.kpis.series(toServiceContext(req), parseInput(m5KpiQuerySchema, q));
+  }
+}
+
+/** Fiche d'enregistrement d'un produit (E2). */
+@Controller('api/v1/m5/products')
+export class M5ProductsController {
+  constructor(@Inject(M5_SERVICES) private readonly s: M5Services) {}
+
+  @Get(':id/registration')
+  @RequirePermission('m5.authorization.read')
+  registration(@Param() p: unknown, @Req() req: unknown) {
+    return productRegistration(
+      this.s.platform,
+      this.s.store,
+      this.s.authorizations,
+      toServiceContext(req),
+      id(p),
+    );
   }
 }
 
@@ -270,6 +289,7 @@ export class M5ReportingController {
 /** Contrôleurs de M5. */
 export const M5_CONTROLLERS = [
   M5DashboardController,
+  M5ProductsController,
   M5AuthorizationsController,
   M5ReferenceController,
   M5TimelineController,

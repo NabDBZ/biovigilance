@@ -106,3 +106,12 @@ prévus, les données réelles sont absentes.
   30,8, favorable 55,7, lancements + 6 mois 19,4 ; oxycodone, sémaglutide et leviers restent à
   contrôler avec `model_d.json`). Tests des valeurs du référentiel et des règles (REQ-M5-006, -010,
   -011, -012, -014, -016, -017, -019, -021) ; plus aucune dérogation de traçabilité pour M5.
+- [M5-35/36/37/38, E2] Écrans : pipeline des concédants (E5, kanban par étape) et fiche
+  concédant (E6 : diligence, contacts masqués, conditions financières masquées sans permission,
+  avancement et abandon motivé) ; veille par molécule (E7) et boîte d'alertes (E8, triage de bout
+  en bout) ; veille réglementaire (E9, présélection et clôture motivée) et questions aux autorités
+  (E13) ; registre des recherches (E10, recherche manuelle), sources (E11, exécution et
+  téléversement de bout en bout par `POST /api/v1/m0/files` puis `/sources/:code/upload`),
+  référentiel (E12), import initial (E15, essai à blanc) ; fiche produit (E2, route
+  `GET /products/:id/registration` livrée côté API). Navigation interne de M5 (`M5Nav`) ;
+  libellés FR/EN ; Playwright et axe-core sans violation en FR et en EN.

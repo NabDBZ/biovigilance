@@ -9,7 +9,7 @@
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 267 / 320 (83.4 %)** ; par un test exécutable : 267 / 320 (83.4 %).
 - Tous REQ : couverts 274, en échec 0, Gherkin seul 0, non couverts 62 (dont 53 sous dérogation transitoire).
-- Tests citant au moins un REQ : 868.
+- Tests citant au moins un REQ : 869.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -266,7 +266,7 @@
 | REQ-M4-063 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-070 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-071 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M5-001 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-001 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-002 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-003 | confirmé    | couvert                      | 4 (4 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-004 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |

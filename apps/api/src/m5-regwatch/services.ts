@@ -52,6 +52,8 @@ export type M5Options = AuthorizationOptions;
 
 /** Services de M5. */
 export interface M5Services {
+  platform: M5Platform;
+  store: M5Store;
   flags: M5Flags;
   reference: ReferenceService;
   authorizations: AuthorizationService;
@@ -114,6 +116,8 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     deps.legacyFiles ?? new MemoryLegacyFileSource(),
   );
   return {
+    platform,
+    store,
     flags,
     reference,
     authorizations,
