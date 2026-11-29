@@ -10,6 +10,31 @@ Versionnement sémantique ; propriété de M0.
   par `@fastify/multipart` (Fastify) ou délègue à Multer (Express, chargé à la demande) ; filtre
   d'erreurs et téléchargement local compatibles avec `FastifyReply` (`header`, `send`).
 
+### M0-23 Dépôt documentaire
+
+- Sous-chemin `./repository` : `DocumentRepository` (`create` depuis un gabarit signé, un document
+  vide, un fichier déposé ou un contenu généré ; `get`, `list`, `listForEntity` ; `updateContent`
+  avec révision optimiste, `LOCKED` hors brouillon ; `newVersion` mineure ou majeure depuis la
+  version en vigueur, motif obligatoire ; `link`/`unlink` avec motif ; `search` plein texte).
+- Numérotation métier par motif de politique (`BIO-SOP-{area}-{seq:3}`, défaut
+  `BIO-DOC-{year}-{seq:6}`) sur `biovigil_number` (transactionnel, sans trou) ; un motif sans
+  année utilise un compteur perpétuel (année sentinelle 2000).
+- Plan de classement (nœud actif obligatoire) ; confidentialité héritée du nœud, jamais
+  inférieure ; classe de conservation du nœud (sinon de la politique), `retention_until` calculé
+  pour le déclencheur `created` (permanent si la durée est nulle).
+- Plans de signatures (`required_steps` : signification, rôle, désignation, `minSigners`) ou
+  remplacement explicite ; étapes créées avec la version, recopiées dans une nouvelle version.
+- Audit de chaque écriture dans sa transaction (`create`, `update` avec motif
+  `draft_checkpoint`, `link`, `unlink`, `status_change`) ; empreinte du contenu seulement, jamais
+  le contenu ; événements `core.document.created`, `core.document.linked`,
+  `core.document_version.created`, `core.document_version.status_changed` par l'outbox.
+- Index `search_entries` (titre, texte de la version courante sauf `restricted_pii`, produits,
+  DIN des présentations rattachées, type, statut, confidentialité).
+- `PrismaSignatureRecords` : lecture et invalidation des enregistrements `Signature` (en attendant
+  `EsignService` de M0-25) ; types d'entités `DOCUMENT_ENTITY_TYPES`.
+- Écart : retrait physique audité d'un rattachement (demande de contrat
+  `2026-11-29-m0-document-links-suppression-logique`).
+
 ## 0.3.0 — Fusion des lots M0-18 et M0-26/M0-30 (2026-11-29)
 
 - Réunion des sous-chemins `./storage`, `./storage/nest`, `./render/docx`, `./merge`, `./editor`, `./editor/react` et `./editor/editor.css` dans un seul paquet.

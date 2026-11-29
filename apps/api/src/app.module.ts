@@ -18,6 +18,7 @@ import { CoreModule, type ApiConfig, type CoreModuleOptions } from './m0-core/co
 import { ApiFilesModule } from './m0-core/files/index.js';
 import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
 import type { PlatformServices } from './m0-core/platform/index.js';
+import { ApiDocumentsModule, createDocumentsServices } from './m0-core/documents/index.js';
 import { createDatabaseAuthz } from './m0-core/roles/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
@@ -74,6 +75,15 @@ export class AppModule {
       );
       platform = options.platform({ authz: options.authz ?? databaseAuthz });
     }
+    const documents =
+      platform && options.db
+        ? createDocumentsServices({
+            db: options.db,
+            authz: options.authz ?? (databaseAuthz as AuthzService),
+            platform,
+            ...(options.now ? { now: options.now } : {}),
+          })
+        : undefined;
     const services: CoreModuleOptions['services'] = {
       ...(platform ? { audit: platform.audit, events: platform.events } : {}),
       ...options.services,
@@ -95,6 +105,7 @@ export class AppModule {
         ...(platform
           ? [auditApiModule(platform.audit), ApiFilesModule.forRoot(platform.store)]
           : []),
+        ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],

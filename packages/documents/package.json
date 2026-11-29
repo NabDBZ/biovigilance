@@ -13,6 +13,10 @@
       "types": "./dist/storage/nest/index.d.ts",
       "default": "./dist/storage/nest/index.js"
     },
+    "./repository": {
+      "types": "./dist/repository/index.d.ts",
+      "default": "./dist/repository/index.js"
+    },
     "./render/docx": {
       "types": "./dist/render/docx/index.d.ts",
       "default": "./dist/render/docx/index.js"

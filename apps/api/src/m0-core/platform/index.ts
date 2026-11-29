@@ -28,6 +28,7 @@ import {
 } from '@biovigil/documents/storage';
 import { PrismaEventBus } from '@biovigil/events';
 import { IDENTITY_ENTITY_TYPES } from '@biovigil/identity/authz';
+import { DOCUMENT_ENTITY_TYPES } from '@biovigil/documents/repository';
 import {
   EnvelopeEncryption,
   EnvelopePiiJsonSealer,
@@ -50,9 +51,22 @@ const m0 = (
   searchable: false,
 });
 
+/** Référentiels de M0 (cibles des rattachements de documents), en attendant le lot M0-42. */
+const REFERENTIAL_TYPES = [
+  'product',
+  'presentation',
+  'substance',
+  'organization',
+  'partner',
+  'authorization',
+].map((t) =>
+  m0(t, { retentionClass: 'CORE_REFERENTIALS', url: (id) => `/referentials/${t}/${id}` }),
+);
+
 /**
  * Types d'entités de M0 connus de la piste d'audit (en attendant le manifeste de M0) : fichiers
- * stockés, utilisateurs (nom et courriel PII, Loi 25) et attributions de rôles.
+ * stockés, utilisateurs (nom et courriel PII, Loi 25), attributions de rôles, référentiels,
+ * documents, versions, étapes de signature, signatures et rendus.
  */
 export const M0_CORE_ENTITY_TYPES: readonly EntityTypeDef[] = [
   m0(STORED_FILE_ENTITY_TYPE, { retentionClass: 'CORE_FILES', url: (id) => `/files/${id}` }),
@@ -61,7 +75,14 @@ export const M0_CORE_ENTITY_TYPES: readonly EntityTypeDef[] = [
     retentionClass: 'CORE_ACCESS_RECORDS',
     url: (id) => `/admin/users/${id}`,
   }),
+  m0('person', {
+    piiPaths: ['fullName', 'workEmail'],
+    retentionClass: 'CORE_REFERENTIALS',
+    url: (id) => `/referentials/person/${id}`,
+  }),
+  ...REFERENTIAL_TYPES,
   ...IDENTITY_ENTITY_TYPES,
+  ...DOCUMENT_ENTITY_TYPES,
 ];
 
 /** Options de {@link createPlatformServices}. */

@@ -48,3 +48,11 @@
 - `main.ts` : KEK locales (`PII_LOCAL_KEKS`, `PII_LOCAL_KEK_CURRENT`, `PII_BLIND_INDEX_KEY`) et
   stockage (`STORAGE_DRIVER=local` + `STORAGE_LOCAL_*` en développement) ; en production, les
   services ne sont pas montés tant que le coffre de clés n'est pas livré (valeur prudente).
+
+### M0-23 Dépôt documentaire
+
+- `ApiDocumentsModule` (`m0-core/documents`) monté avec les services de plateforme :
+  `POST/GET /api/v1/m0/documents`, `GET /documents/{id}`, `PUT /document-versions/{id}/content`,
+  `POST /documents/{id}/versions`, `POST`/`DELETE /documents/{id}/links`.
+- Types d'entités : documents, versions, étapes de signature, signatures, rendus ; référentiels de
+  M0 (cibles des rattachements, en attendant M0-42).

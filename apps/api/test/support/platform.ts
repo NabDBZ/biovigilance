@@ -93,6 +93,10 @@ export async function createPlatformTestEnv(
           email: `api.${n}@example.test`,
           displayName: name ?? `Utilisateur fictif ${n}`,
           status: 'active',
+          // Compte d'inspecteur : date de fin d'accès obligatoire (M0 §4.1).
+          ...(role === 'read_only_auditor'
+            ? { accessExpiresAt: new Date(Date.now() + 10 * 86_400_000) }
+            : {}),
         },
       });
       if (role) {
