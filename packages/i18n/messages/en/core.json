@@ -51,7 +51,8 @@
     "audit": "Audit trail",
     "adminUsers": "Users and roles",
     "adminConfig": "Settings and flags",
-    "adminSystem": "System"
+    "adminSystem": "System",
+    "inspection": "Inspector workspace"
   },
   "home": {
     "title": "Home",
@@ -1249,6 +1250,46 @@
     }
   },
   "audit": {
+    "title": "Audit trail",
+    "intro": "Multi-criteria search of the chained audit trail, chain verification, exports and risk-based review. Read-only.",
+    "noAccess": "You do not have access to the audit trail.",
+    "filters": {
+      "label": "Audit trail filters",
+      "module": "Module",
+      "entityType": "Entity type",
+      "entityId": "Entity identifier",
+      "actorId": "Actor identifier",
+      "action": "Action",
+      "from": "From (ET)",
+      "to": "To (ET)",
+      "any": "All",
+      "submit": "Search"
+    },
+    "chain": {
+      "title": "Chain integrity",
+      "intro": "Recomputes the chained hashes and compares them with the anchors.",
+      "verify": "Verify the chain",
+      "ok": "Chain intact: events {from} to {to}, {anchors} matching anchor(s).",
+      "broken": "Chain broken at number {seq}."
+    },
+    "search": {
+      "title": "Events",
+      "caption": "Audit events, oldest first",
+      "more": "Show more events"
+    },
+    "export": {
+      "button": "Export as {format}",
+      "done": "{format} export created ({id}) and audited."
+    },
+    "review": {
+      "title": "Audit trail review",
+      "intro": "Reproducible random sample (recorded seed) and counts of risk actions for the period.",
+      "size": "Sample size",
+      "draw": "Draw a sample",
+      "summary": "{population} event(s) in the period; seed {seed}.",
+      "targeted": "{action}: {count}",
+      "caption": "Review sample"
+    },
     "timeline": {
       "seq": "No.",
       "at": "Date and time (ET)",
@@ -1259,5 +1300,39 @@
       "beforeAfter": "{before} → {after}",
       "empty": "No audit events."
     }
+  },
+  "inspection": {
+    "title": "Inspector workspace",
+    "introManage": "Inspection sessions: read-only inspector accounts, items provided, closure.",
+    "introInspector": "Your inspection sessions. Everything is read-only; your exports are added to the items provided.",
+    "sessions": "Inspection sessions",
+    "mySessions": "My sessions",
+    "empty": "No sessions.",
+    "window": "From {from} to {to}",
+    "open": "open",
+    "closed": "closed",
+    "itemsCount": "{count, plural, =0 {no items provided} one {# item provided} other {# items provided}}",
+    "openTitle": "Open a session",
+    "openButton": "Open the session",
+    "opened": "Session opened (audited).",
+    "form": {
+      "authority": "Authority (e.g. Health Canada)",
+      "inspectors": "Inspector account identifiers (comma-separated)",
+      "from": "Start",
+      "to": "End"
+    },
+    "breadcrumb": "Breadcrumb",
+    "back": "Back to sessions",
+    "readOnly": "Read-only access.",
+    "items": "Items provided",
+    "noItems": "No items provided.",
+    "itemExport": "Audit trail export {id} — {at}",
+    "itemVersion": "Document version {id} — {at}",
+    "auditTitle": "Audit trail",
+    "auditCaption": "Audit events (preview)",
+    "exportButton": "Export as {format} and provide",
+    "exported": "Export {id} provided and audited.",
+    "close": "Close the session",
+    "closedNotice": "Session closed (audited)."
   }
 }

@@ -1,5 +1,20 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-22 Espace inspecteur et revue de l'audit (2026-11-29)
+
+- `InspectionApiModule` (`m0-core/inspection`, monté avec `platform` et `db`) :
+  `GET|POST /inspection-sessions`, `POST /inspection-sessions/{id}/items`, `/close`
+  (`core.inspection.manage`) ; inspecteurs `read_only_auditor` actifs dont la fin d'accès couvre
+  la session (valeur prudente) ; écritures auditées (`inspection_session`, ajouté au manifeste de
+  M0) et `core.inspection.opened|closed` dans la transaction.
+- Endpoints ajoutés (`INSPECTION_EXTRA_ROUTES`, OpenAPI ; demande de contrat
+  `2026-11-29-m0-inspection-ui`) : `GET /inspection-sessions/mine`, `GET /inspection-sessions/{id}`
+  (gestionnaire ou inspecteur), `POST /inspection-sessions/{id}/audit-exports` (export CSV/JSONL
+  remis automatiquement, session ouverte seulement), `GET /audit-review/sample` (REQ-M0-024 :
+  échantillon pseudo-aléatoire reproductible à graine consignée, comptes des actions à risque).
+- Acceptation : `tests/acceptance/m0/audit-inspection.feature` (REQ-M0-023, 024, 047).
+- Écart : export PDF de la chronologie toujours refusé par `@biovigil/audit` (CSV et JSONL).
+
 ## Non publié — M0-41, M0-44 Recherche (2026-11-29)
 
 - `SearchApiModule` (`m0-core/search`) : `PrismaSearchService` de `@biovigil/search` sous

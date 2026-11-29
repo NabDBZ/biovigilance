@@ -4,7 +4,7 @@ import { expect, type BrowserContext, type Page } from '@playwright/test';
 /** API simulée servie par `tests/mock-api/server.ts` (voir `playwright.config.ts`). */
 export const MOCK_API = `http://127.0.0.1:${process.env.MOCK_API_PORT ?? 4010}/api/v1/m0`;
 
-export type MockUser = 'author' | 'reviewer' | 'approver' | 'admin';
+export type MockUser = 'author' | 'reviewer' | 'approver' | 'admin' | 'inspector';
 
 /** Choisit l'utilisateur fictif de l'API simulée (témoin `bv_mock_user`, partagé entre ports). */
 export async function actAs(context: BrowserContext, user: MockUser): Promise<void> {

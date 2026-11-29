@@ -55,6 +55,12 @@ export const MOCK_USERS = {
     displayName: 'Lou Administration (synthétique)',
     email: 'admin@exemple.test',
   },
+  inspector: {
+    id: '0190a000-0000-7000-8000-00000000d106' as UUID,
+    roles: ['read_only_auditor'],
+    displayName: 'Inspecteur fictif (synthétique)',
+    email: 'inspection@exemple.test',
+  },
   templateManager: {
     id: '0190a000-0000-7000-8000-00000000d104' as UUID,
     roles: ['regulatory_affairs'],

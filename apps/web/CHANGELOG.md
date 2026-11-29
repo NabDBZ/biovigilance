@@ -1,5 +1,18 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-22 Piste d'audit et espace inspecteur (2026-11-29)
+
+- **E14** (`/audit`) : recherche multicritère (module, entité, acteur, action, période HE),
+  chronologie avant → après et motif, « Afficher plus », vérification de la chaîne (état et
+  ancrages), exports CSV/JSONL audités, **revue** (échantillon reproductible et filtres ciblés).
+- **Espace inspecteur** (`/inspection`, `/inspection/[id]`) : sessions (ouverture par l'AQ, le
+  responsable PV ou la PQ RSD), « Mes sessions » de l'inspecteur, éléments remis, export de la
+  piste d'audit remis à la session, clôture ; inspecteur en lecture seule. Entrée de navigation
+  « Espace inspecteur ».
+- API simulée : piste d'audit et sessions (`tests/mock-api/audit.ts`), utilisateur fictif
+  `inspector` (`read_only_auditor`).
+- Tests : Playwright `audit.spec.ts` (REQ-M0-020, 023, 024, 047 ; axe-core FR/EN).
+
 ## Non publié — M0-43 Référentiels : UI (2026-11-29)
 
 - **E13** (`/referentials`, `/referentials/[kind]`, `/referentials/[kind]/[id]`) : listes par

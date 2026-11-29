@@ -51,7 +51,8 @@
     "audit": "Piste d'audit",
     "adminUsers": "Utilisateurs et rôles",
     "adminConfig": "Paramètres et indicateurs",
-    "adminSystem": "Système"
+    "adminSystem": "Système",
+    "inspection": "Espace inspecteur"
   },
   "home": {
     "title": "Accueil",
@@ -1249,6 +1250,46 @@
     }
   },
   "audit": {
+    "title": "Piste d’audit",
+    "intro": "Recherche multicritère dans la piste d’audit chaînée, vérification de la chaîne, exports et revue fondée sur le risque. Lecture seule.",
+    "noAccess": "Vous n’avez pas accès à la piste d’audit.",
+    "filters": {
+      "label": "Filtres de la piste d’audit",
+      "module": "Module",
+      "entityType": "Type d’entité",
+      "entityId": "Identifiant de l’entité",
+      "actorId": "Identifiant de l’acteur",
+      "action": "Action",
+      "from": "Du (HE)",
+      "to": "Au (HE)",
+      "any": "Tous",
+      "submit": "Rechercher"
+    },
+    "chain": {
+      "title": "Intégrité de la chaîne",
+      "intro": "Recalcule les hachages chaînés et les compare aux ancrages.",
+      "verify": "Vérifier la chaîne",
+      "ok": "Chaîne intègre : événements {from} à {to}, {anchors} ancrage(s) concordant(s).",
+      "broken": "Chaîne rompue au numéro {seq}."
+    },
+    "search": {
+      "title": "Événements",
+      "caption": "Événements d’audit, du plus ancien au plus récent",
+      "more": "Afficher plus d’événements"
+    },
+    "export": {
+      "button": "Exporter en {format}",
+      "done": "Export {format} créé ({id}) et audité."
+    },
+    "review": {
+      "title": "Revue de la piste d’audit",
+      "intro": "Échantillon aléatoire reproductible (graine consignée) et comptes des actions à risque de la période.",
+      "size": "Taille de l’échantillon",
+      "draw": "Tirer un échantillon",
+      "summary": "{population} événement(s) dans la période ; graine {seed}.",
+      "targeted": "{action} : {count}",
+      "caption": "Échantillon de revue"
+    },
     "timeline": {
       "seq": "N°",
       "at": "Date et heure (HE)",
@@ -1259,5 +1300,39 @@
       "beforeAfter": "{before} → {after}",
       "empty": "Aucun événement d’audit."
     }
+  },
+  "inspection": {
+    "title": "Espace inspecteur",
+    "introManage": "Sessions d’inspection : comptes d’inspecteurs en lecture seule, éléments remis, clôture.",
+    "introInspector": "Vos sessions d’inspection. Tout est en lecture seule ; vos exports sont ajoutés aux éléments remis.",
+    "sessions": "Sessions d’inspection",
+    "mySessions": "Mes sessions",
+    "empty": "Aucune session.",
+    "window": "Du {from} au {to}",
+    "open": "ouverte",
+    "closed": "close",
+    "itemsCount": "{count, plural, =0 {aucun élément remis} one {# élément remis} other {# éléments remis}}",
+    "openTitle": "Ouvrir une session",
+    "openButton": "Ouvrir la session",
+    "opened": "Session ouverte (auditée).",
+    "form": {
+      "authority": "Autorité (ex. Santé Canada)",
+      "inspectors": "Identifiants des comptes inspecteurs (séparés par des virgules)",
+      "from": "Début",
+      "to": "Fin"
+    },
+    "breadcrumb": "Fil d’Ariane",
+    "back": "Retour aux sessions",
+    "readOnly": "Accès en lecture seule.",
+    "items": "Éléments remis",
+    "noItems": "Aucun élément remis.",
+    "itemExport": "Export de la piste d’audit {id} — {at}",
+    "itemVersion": "Version de document {id} — {at}",
+    "auditTitle": "Piste d’audit",
+    "auditCaption": "Événements d’audit (aperçu)",
+    "exportButton": "Exporter en {format} et remettre",
+    "exported": "Export {id} remis et audité.",
+    "close": "Clore la session",
+    "closedNotice": "Session close (auditée)."
   }
 }

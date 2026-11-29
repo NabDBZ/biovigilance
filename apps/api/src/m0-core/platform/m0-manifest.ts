@@ -75,6 +75,11 @@ export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
   }),
   ...IDENTITY_ENTITY_TYPES,
   ...DOCUMENT_ENTITY_TYPES,
+  // Sessions d'inspection (M0-22).
+  m0('inspection_session', {
+    retentionClass: 'CORE_AUDIT_TRAIL',
+    url: (id) => `/inspection/${id}`,
+  }),
 ]);
 
 /**

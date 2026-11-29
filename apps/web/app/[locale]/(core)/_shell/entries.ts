@@ -79,6 +79,14 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
   },
   {
     module: 'm0',
+    href: '/inspection',
+    labelKey: 'core.nav.inspection',
+    requiredPermission: ['core.inspection.manage', 'core.audit.export'],
+    section: 'admin',
+    order: 15,
+  },
+  {
+    module: 'm0',
     href: '/admin/users',
     labelKey: 'core.nav.adminUsers',
     requiredPermission: 'core.user.manage',

@@ -15,6 +15,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { createM0MergeFieldProviders, MergeFieldRegistry } from '@biovigil/documents/merge';
 import { createBusinessHandlers, createPlatformHandlers } from '@biovigil/testing';
 import { getResponse } from 'msw';
+import { createAuditHandlers } from './audit';
 import { createReferentialHandlers } from './referentials';
 import { createMockState, type MockUserKey } from './seed';
 
@@ -31,7 +32,7 @@ const { biz } = state;
 
 function userOf(request: Request): MockUserKey {
   const cookie = request.headers.get('cookie') ?? '';
-  const m = /(?:^|;\s*)bv_mock_user=(author|reviewer|approver|admin)/.exec(cookie);
+  const m = /(?:^|;\s*)bv_mock_user=(author|reviewer|approver|admin|inspector)/.exec(cookie);
   return (m?.[1] as MockUserKey | undefined) ?? 'author';
 }
 const contextOf = (request: Request) => state.contextFor(userOf(request));
@@ -59,6 +60,7 @@ function m0MergeFields() {
 
 const handlers = [
   ...createReferentialHandlers(biz, contextOf),
+  ...createAuditHandlers(biz, contextOf),
   ...createPlatformHandlers(biz, {
     context: contextOf,
     origin: ORIGIN,

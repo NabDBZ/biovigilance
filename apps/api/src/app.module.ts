@@ -42,6 +42,7 @@ import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/i
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
 import { AccessReportModule } from './m0-core/access-report/index.js';
 import { SearchApiModule } from './m0-core/search/index.js';
+import { INSPECTION_EXTRA_ROUTES, InspectionApiModule } from './m0-core/inspection/index.js';
 import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
 import { DOCUMENT_SERVICE } from './m0-core/documents/tokens.js';
@@ -239,6 +240,7 @@ export class AppModule {
             ...(referentials ? REFERENTIAL_ROUTES : []),
             ...(tasks ? TASK_ROUTES : []),
             ...(documents ? m0Api.M0_VERSION_CONTENT_ROUTES : []),
+            ...(platform && options.db ? INSPECTION_EXTRA_ROUTES : []),
             ...modules.flatMap((m) => m.routes ?? []),
           ],
           ...(options.authz ? { authz: options.authz } : {}),
@@ -255,6 +257,15 @@ export class AppModule {
         ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
         ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
         ...(platform && options.db && options.search !== false ? [SearchApiModule.forRoot()] : []),
+        ...(platform && options.db
+          ? [
+              InspectionApiModule.forRoot({
+                db: options.db,
+                audit: platform.audit,
+                events: platform.events,
+              }),
+            ]
+          : []),
         ...(esignModule ? [esignModule] : []),
         ...(referentialsModule ? [referentialsModule] : []),
         ...(options.db && (deadlineService || notificationService)
