@@ -13,10 +13,12 @@ import type { PrismaClient } from '@prisma/client';
 import type { Redis } from 'ioredis';
 import type { ApiModuleRegistration } from '../app.module.js';
 import type { ApiConfig } from '../m0-core/core.module/index.js';
+import { m1Module } from './m1.js';
 import { m2Module } from './m2.js';
 import { m3Module } from './m3.js';
 import { m4Module } from './m4.js';
 import { m5Module } from './m5.js';
+import { m6Module } from './m6.js';
 import { m7Module } from './m7.js';
 
 /** Ce que l'assemblage fournit à une fabrique de module. */
@@ -38,10 +40,12 @@ export type BusinessModuleFactory = (
 /** Modules métier montés, dans l'ordre. Une ligne par module. */
 export const BUSINESS_MODULES: readonly BusinessModuleFactory[] = [
   // Une ligne par module, dans l'ordre M1 → M8 (évite les conflits de fusion).
+  m1Module,
   m2Module,
   m3Module,
   m4Module,
   m5Module,
+  m6Module,
   m7Module,
 ];
 

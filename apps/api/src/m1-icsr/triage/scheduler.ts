@@ -54,6 +54,8 @@ export class BasicReportabilityScheduler implements ReportabilityScheduler {
         entity: m1Ref('icsr_case', st.case.id as UUID),
         day0: torontoIsoDate(day0At),
         day0At: new Date(day0At).toISOString().replace('.000Z', 'Z'),
+        // Preuve du jour 0 (sans PII) : connaissance des 4 critères, version du cas (REQ-M1-005).
+        day0Evidence: { note: `icsr_case_version:${st.version.id}:day0` },
       });
       out.push({ ...d, deadlineId: view.id });
     }

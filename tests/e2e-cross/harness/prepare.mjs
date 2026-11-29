@@ -20,6 +20,7 @@ function run(argv) {
 
 run(['--filter', '@biovigil/db', 'exec', 'prisma', 'migrate', 'deploy']);
 run(['--filter', '@biovigil/db', 'exec', 'tsx', 'seed/synthetic/index.ts']);
+run(['--filter', '@biovigil/db', 'exec', 'tsx', 'seed/synthetic-cross/index.ts']);
 mkdirSync(certDir, { recursive: true });
 const cert = path.join(certDir, 'biovigil.cert.pem');
 if (!existsSync(cert)) {
