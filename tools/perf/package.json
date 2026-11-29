@@ -1,0 +1,29 @@
+{
+  "name": "@biovigil/tools-perf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Outils de performance de BioVigil (M0-44) : jeu synthétique de 10 ans pour l'index de recherche et test de charge (p95 < 2 s, 01_architecture.md §7).",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "perf:search": "tsx search/cli.ts"
+  },
+  "dependencies": {
+    "@biovigil/contracts": "workspace:*",
+    "@biovigil/db": "workspace:*",
+    "@biovigil/search": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "pg": "8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "8.15.6",
+    "eslint": "9.39.5",
+    "prisma": "6.19.3",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

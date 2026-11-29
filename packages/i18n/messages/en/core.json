@@ -51,7 +51,9 @@
     "audit": "Audit trail",
     "adminUsers": "Users and roles",
     "adminConfig": "Settings and flags",
-    "adminSystem": "System"
+    "adminSystem": "System",
+    "inspection": "Inspector workspace",
+    "adminRetention": "Retention"
   },
   "home": {
     "title": "Home",
@@ -1012,5 +1014,375 @@
     "sod_admin_cannot_sign": "System administrators do not sign",
     "sod_requester_cannot_approve": "Requesters cannot approve their own request",
     "notifications_email_enabled": "Email sending (QO-52)"
+  },
+  "search": {
+    "title": "Search",
+    "intro": "Full-text search across the documentation and records you can access (French and English, accents ignored).",
+    "formLabel": "Search BioVigil",
+    "query": "Search terms",
+    "syntaxHint": "Quotes for an exact phrase, OR for an alternative, - to exclude a term.",
+    "din": "DIN (8 digits, comma-separated)",
+    "language": "Language",
+    "languages": {
+      "auto": "French and English",
+      "fr": "French",
+      "en": "English"
+    },
+    "sort": "Sort",
+    "sorts": {
+      "relevance": "Relevance",
+      "date_desc": "Newest first",
+      "date_asc": "Oldest first"
+    },
+    "submit": "Search",
+    "facetsLabel": "Filters and saved searches",
+    "facets": {
+      "docType": "Type",
+      "status": "Status",
+      "module": "Module",
+      "language": "Language"
+    },
+    "facetValues": {
+      "language": {
+        "fr": "French",
+        "en": "English",
+        "bilingual": "Bilingual",
+        "other": "Other"
+      },
+      "status": {
+        "draft": "Draft",
+        "in_review": "In review",
+        "approved": "Approved",
+        "signed": "Signed",
+        "superseded": "Superseded",
+        "retired": "Retired",
+        "submitted": "Submitted"
+      },
+      "docType": {
+        "sop": "Procedure (SOP)",
+        "policy": "Policy",
+        "report": "Report",
+        "form": "Form",
+        "template": "Template",
+        "memo": "Memo",
+        "import_item": "Import item"
+      }
+    },
+    "modules": {
+      "m0": "Core",
+      "m1": "Pharmacovigilance",
+      "m2": "Signals",
+      "m3": "Literature",
+      "m4": "Supply",
+      "m5": "Registration",
+      "m6": "Submissions",
+      "m7": "Quality",
+      "m8": "Statistics"
+    },
+    "results": "Results",
+    "resultsCount": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "empty": "Enter search terms or choose a filter to start a search.",
+    "noResults": "No accessible result matches this search.",
+    "more": "Show more results",
+    "saved": {
+      "title": "Saved searches",
+      "empty": "No saved searches.",
+      "name": "Search name",
+      "shared": "Share with my colleagues",
+      "save": "Save this search",
+      "done": "Search “{name}” saved.",
+      "removed": "Search “{name}” deleted.",
+      "sharedBadge": "(shared)",
+      "remove": "Delete search “{name}”",
+      "removeShort": "Delete"
+    },
+    "global": {
+      "label": "Global search",
+      "placeholder": "Search (Ctrl+K)"
+    }
+  },
+  "referentials": {
+    "title": "Reference data",
+    "intro": "Products, strengths and DINs, substances, organizations, partners, persons and designations, authorizations. Every change requires a reason and is audited.",
+    "kindsLabel": "Reference data types",
+    "kinds": {
+      "product": "Products",
+      "presentation": "Strengths and DINs",
+      "substance": "Substances",
+      "organization": "Organizations",
+      "partner": "Partners",
+      "person": "Persons",
+      "authorization": "Authorizations"
+    },
+    "caption": "{count, plural, one {# item} other {# items}}",
+    "empty": "No items.",
+    "createTitle": "Add: {kind}",
+    "create": "Create",
+    "created": "Item created (audited).",
+    "updated": "Change saved (audited).",
+    "editTitle": "Edit",
+    "reason": "Reason for the change (required)",
+    "save": "Save",
+    "detailsTitle": "Current values",
+    "breadcrumb": "Breadcrumb",
+    "backTo": "Back to the list: {kind}",
+    "presentations": "Strengths and DINs",
+    "dinLine": "— DIN {din}, {status}",
+    "history": "History",
+    "historyCaption": "Audit history of the item (before, after, reason)",
+    "requiredMark": "(required)",
+    "yes": "Yes",
+    "no": "No",
+    "pii": {
+      "show": "Show personal information",
+      "hide": "Hide personal information"
+    },
+    "designations": {
+      "title": "Regulatory designations",
+      "empty": "No designations.",
+      "line": "{role}: from {from} to {to}",
+      "open": "ongoing",
+      "role": "Designation",
+      "validFrom": "Effective date",
+      "add": "Add the designation",
+      "added": "Designation added (audited)."
+    },
+    "fields": {
+      "brandName": "Brand name",
+      "dosageForm": "Dosage form",
+      "route": "Route of administration",
+      "sterile": "Sterile",
+      "storageCondition": "Storage",
+      "status": "Status",
+      "productId": "Product",
+      "strength": "Strength",
+      "din": "DIN",
+      "dinStatus": "DIN status",
+      "marketDate": "Market date",
+      "upcGtin": "UPC/GTIN",
+      "unitsPerPack": "Units per pack",
+      "innFr": "INN (French)",
+      "innEn": "INN (English)",
+      "rsdSchedule": "CSR schedule",
+      "symbol": "Symbol",
+      "atcCode": "ATC code",
+      "legalName": "Legal name",
+      "neq": "NEQ",
+      "delNumber": "DEL number",
+      "countryCode": "Country",
+      "provinceCode": "Province",
+      "organizationId": "Organization",
+      "partnerType": "Partner type",
+      "active": "Active",
+      "fullName": "Name",
+      "title": "Title",
+      "workEmail": "Work email",
+      "type": "Type",
+      "number": "Number",
+      "holderOrganizationId": "Holder",
+      "issuedAt": "Issued on",
+      "expiresAt": "Expires on",
+      "conditions": "Conditions"
+    },
+    "values": {
+      "status": {
+        "development": "In development",
+        "submitted": "Submitted",
+        "authorized": "Authorized",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "discontinued": "Discontinued",
+        "draft": "Draft",
+        "pending": "Pending",
+        "active": "Active",
+        "suspended": "Suspended",
+        "expired": "Expired",
+        "cancelled": "Cancelled"
+      },
+      "dinStatus": {
+        "pending": "Pending",
+        "assigned": "Assigned",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "cancelled": "Cancelled"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Schedule 1 (narcotic)",
+        "annex2_part1_controlled": "Schedule 2, part 1 (controlled)",
+        "annex2_part3_anabolic": "Schedule 2, part 3 (anabolic)",
+        "targeted": "Targeted",
+        "restricted": "Restricted",
+        "none": "Not scheduled"
+      },
+      "symbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "None"
+      },
+      "partnerType": {
+        "licensor": "Licensor",
+        "cmo": "Contract manufacturer",
+        "three_pl": "Third-party logistics (3PL)",
+        "cro": "Contract research organization",
+        "distributor": "Distributor",
+        "pv_vendor": "PV vendor",
+        "hosting_provider": "Hosting provider",
+        "it_vendor": "IT vendor"
+      },
+      "role": {
+        "rp": "Senior person in charge (SPIC)",
+        "qp": "Qualified person in charge (QPIC)",
+        "aqp": "Alternate qualified person in charge",
+        "pv_head": "PV head",
+        "pv_head_alternate": "Alternate PV head",
+        "qa_head": "QA head",
+        "privacy_officer": "Privacy officer",
+        "qhp": "Qualified health professional"
+      },
+      "type": {
+        "din": "DIN",
+        "noc": "Notice of compliance",
+        "del": "Drug establishment licence (DEL)",
+        "rsd_dealer_licence": "Licensed dealer licence (CSR)",
+        "import_permit": "Import permit",
+        "export_permit": "Export permit"
+      }
+    }
+  },
+  "audit": {
+    "title": "Audit trail",
+    "intro": "Multi-criteria search of the chained audit trail, chain verification, exports and risk-based review. Read-only.",
+    "noAccess": "You do not have access to the audit trail.",
+    "filters": {
+      "label": "Audit trail filters",
+      "module": "Module",
+      "entityType": "Entity type",
+      "entityId": "Entity identifier",
+      "actorId": "Actor identifier",
+      "action": "Action",
+      "from": "From (ET)",
+      "to": "To (ET)",
+      "any": "All",
+      "submit": "Search"
+    },
+    "chain": {
+      "title": "Chain integrity",
+      "intro": "Recomputes the chained hashes and compares them with the anchors.",
+      "verify": "Verify the chain",
+      "ok": "Chain intact: events {from} to {to}, {anchors} matching anchor(s).",
+      "broken": "Chain broken at number {seq}."
+    },
+    "search": {
+      "title": "Events",
+      "caption": "Audit events, oldest first",
+      "more": "Show more events"
+    },
+    "export": {
+      "button": "Export as {format}",
+      "done": "{format} export created ({id}) and audited."
+    },
+    "review": {
+      "title": "Audit trail review",
+      "intro": "Reproducible random sample (recorded seed) and counts of risk actions for the period.",
+      "size": "Sample size",
+      "draw": "Draw a sample",
+      "summary": "{population} event(s) in the period; seed {seed}.",
+      "targeted": "{action}: {count}",
+      "caption": "Review sample"
+    },
+    "timeline": {
+      "seq": "No.",
+      "at": "Date and time (ET)",
+      "actor": "Actor",
+      "action": "Action",
+      "changes": "Before → after",
+      "reason": "Reason",
+      "beforeAfter": "{before} → {after}",
+      "empty": "No audit events."
+    }
+  },
+  "inspection": {
+    "title": "Inspector workspace",
+    "introManage": "Inspection sessions: read-only inspector accounts, items provided, closure.",
+    "introInspector": "Your inspection sessions. Everything is read-only; your exports are added to the items provided.",
+    "sessions": "Inspection sessions",
+    "mySessions": "My sessions",
+    "empty": "No sessions.",
+    "window": "From {from} to {to}",
+    "open": "open",
+    "closed": "closed",
+    "itemsCount": "{count, plural, =0 {no items provided} one {# item provided} other {# items provided}}",
+    "openTitle": "Open a session",
+    "openButton": "Open the session",
+    "opened": "Session opened (audited).",
+    "form": {
+      "authority": "Authority (e.g. Health Canada)",
+      "inspectors": "Inspector account identifiers (comma-separated)",
+      "from": "Start",
+      "to": "End"
+    },
+    "breadcrumb": "Breadcrumb",
+    "back": "Back to sessions",
+    "readOnly": "Read-only access.",
+    "items": "Items provided",
+    "noItems": "No items provided.",
+    "itemExport": "Audit trail export {id} — {at}",
+    "itemVersion": "Document version {id} — {at}",
+    "auditTitle": "Audit trail",
+    "auditCaption": "Audit events (preview)",
+    "exportButton": "Export as {format} and provide",
+    "exported": "Export {id} provided and audited.",
+    "close": "Close the session",
+    "closedNotice": "Session closed (audited)."
+  },
+  "retention": {
+    "title": "Retention and disposal",
+    "intro": "Current retention rules, eligible documents, legal holds and disposal requests (two signatures, including QA).",
+    "classes": {
+      "title": "Retention rules",
+      "export": "Export the current rules (CSV)",
+      "caption": "Retention classes (version and approval)",
+      "code": "Code",
+      "label": "Class",
+      "duration": "Duration",
+      "basis": "Legal basis",
+      "version": "Version",
+      "permanent": "Permanent",
+      "years": "{count, plural, one {# year} other {# years}}",
+      "versionLine": "v{version} — approved: {approved}",
+      "notApproved": "not approved"
+    },
+    "eligible": {
+      "title": "Documents eligible for disposal",
+      "empty": "No eligible documents (retention not elapsed or legal hold).",
+      "line": "{number} — {title} (retention ended on {until})"
+    },
+    "reason": "Reason or justification (required)",
+    "requestDisposal": "Propose disposal",
+    "requested": "Request {number} created (audited).",
+    "placeHold": "Place a legal hold",
+    "holdPlaced": "Legal hold placed (audited).",
+    "releaseHold": "Release the hold",
+    "holdReleased": "Legal hold released (audited).",
+    "holds": {
+      "title": "Legal holds",
+      "empty": "No legal holds.",
+      "line": "{reason} — placed on {at} ({count, plural, one {# document} other {# documents}})",
+      "released": "released on {at}"
+    },
+    "disposals": {
+      "title": "Disposal requests",
+      "empty": "No requests.",
+      "signatureNote": "Approval and execution require an electronic signature (re-authentication) by two different people, including QA.",
+      "line": "{number} — {status} ({count, plural, one {# document} other {# documents}})",
+      "statuses": {
+        "proposed": "proposed",
+        "under_review": "under approval",
+        "approved": "approved",
+        "executed": "executed",
+        "rejected": "rejected"
+      }
+    }
   }
 }

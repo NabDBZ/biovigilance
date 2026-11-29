@@ -55,6 +55,12 @@ export const MOCK_USERS = {
     displayName: 'Lou Administration (synthétique)',
     email: 'admin@exemple.test',
   },
+  inspector: {
+    id: '0190a000-0000-7000-8000-00000000d106' as UUID,
+    roles: ['read_only_auditor'],
+    displayName: 'Inspecteur fictif (synthétique)',
+    email: 'inspection@exemple.test',
+  },
   templateManager: {
     id: '0190a000-0000-7000-8000-00000000d104' as UUID,
     roles: ['regulatory_affairs'],
@@ -304,5 +310,55 @@ export async function createMockState(): Promise<MockState> {
     entity: memoVersion,
   });
 
+  // Index de recherche (E12) : documents d'exemple et un rappel inaccessible à la rédactrice.
+  const searchEntries = [
+    {
+      id: policy.id,
+      title: `${policy.number} ${policy.title}`,
+      body: 'Gestion des signaux de pharmacovigilance pour le méthylphénidate (synthétique).',
+      language: 'fr' as const,
+      docType: 'policy',
+      status: 'signed',
+      requiredPermission: 'core.document.read',
+      occurredAt: '2024-03-01T15:00:00Z',
+    },
+    {
+      id: memo.id,
+      title: `${memo.number} ${memo.title}`,
+      body: 'Pharmacovigilance memo about methylphenidate labelling (synthetic).',
+      language: 'en' as const,
+      docType: 'correspondence',
+      status: 'in_review',
+      requiredPermission: 'core.document.read',
+      occurredAt: '2026-05-01T15:00:00Z',
+    },
+  ];
+  for (const e of searchEntries) {
+    await biz.search.index(contexts.approver, {
+      source: { module: 'm0', type: 'document', id: e.id },
+      title: e.title,
+      body: e.body,
+      language: e.language,
+      docType: e.docType,
+      status: e.status,
+      dins: ['99000001'],
+      confidentiality: 'internal',
+      requiredPermission: e.requiredPermission,
+      occurredAt: e.occurredAt,
+      urlPath: `/documents/${e.id}`,
+    });
+  }
+  await biz.search.index(contexts.approver, {
+    source: { module: 'm4', type: 'recall', id: '0190a000-0000-7000-8000-00000000e401' as UUID },
+    title: 'Rappel synthétique de pharmacovigilance',
+    body: 'Rappel volontaire synthétique, méthylphénidate.',
+    language: 'fr',
+    docType: 'recall',
+    status: 'open',
+    confidentiality: 'confidential',
+    requiredPermission: 'm4.recall.read',
+    occurredAt: '2025-01-01T15:00:00Z',
+    urlPath: '/m4/recalls/synthetique',
+  });
   return state;
 }

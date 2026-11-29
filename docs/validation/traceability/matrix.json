@@ -77,30 +77,30 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 259,
+    "covered": 263,
     "failing": 0,
-    "uncovered": 77,
+    "uncovered": 73,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 68,
-    "confirmedWithAnyTest": 252,
-    "confirmedWithExecutableTest": 252
+    "derogated": 64,
+    "confirmedWithAnyTest": 256,
+    "confirmedWithExecutableTest": 256
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 43,
+      "covered": 45,
       "failing": 0,
-      "uncovered": 23,
+      "uncovered": 21,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 22,
-      "confirmedWithAnyTest": 40,
-      "confirmedWithExecutableTest": 40
+      "derogated": 20,
+      "confirmedWithAnyTest": 42,
+      "confirmedWithExecutableTest": 42
     },
     "m1": {
       "reqTotal": 43,
@@ -156,16 +156,16 @@
     },
     "m5": {
       "reqTotal": 28,
-      "covered": 13,
+      "covered": 15,
       "failing": 0,
-      "uncovered": 15,
+      "uncovered": 13,
       "toConfirm": 2,
       "confirmed": 26,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 13,
-      "confirmedWithAnyTest": 13,
-      "confirmedWithExecutableTest": 13
+      "derogated": 11,
+      "confirmedWithAnyTest": 15,
+      "confirmedWithExecutableTest": 15
     },
     "m6": {
       "reqTotal": 37,
@@ -901,6 +901,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/referentials.spec.ts::test::@REQ-M0-019 @REQ-M0-021 modification d’un produit avec motif, historique avant/après",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/audit/test/query-api.db.test.ts::it::REQ-M0-019 REQ-M0-021 REQ-M0-060 : historique reconstitué, valeurs avant/après, PII masquées",
           "type": "unit",
           "executable": true,
@@ -928,6 +934,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/web/tests/e2e/audit.spec.ts::test::@REQ-M0-020 @REQ-M0-024 piste d’audit : recherche, chaîne vérifiée, échantillon de revue",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "packages/audit/test/record.db.test.ts::it::REQ-M0-020 : refuse un enregistrement hors transaction (ctx.tx absent ou client racine)",
           "type": "unit",
@@ -971,6 +983,12 @@
         {
           "key": "apps/api/test/referentials.test.ts::it::REQ-M0-018 REQ-M0-019 REQ-M0-021 : CRUD audité avec motif et événements par l’outbox",
           "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/referentials.spec.ts::test::@REQ-M0-019 @REQ-M0-021 modification d’un produit avec motif, historique avant/après",
+          "type": "e2e",
           "executable": true,
           "result": "not_run"
         },
@@ -1157,6 +1175,24 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::@REQ-M0-023 @REQ-M0-047 Scénario: Export de la piste d'audit pour un inspecteur",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/audit-inspection.feature::Scénario: Export de la piste d'audit pour un inspecteur",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/audit.spec.ts::test::@REQ-M0-023 @REQ-M0-047 session d’inspection : l’inspecteur exporte, l’export est remis",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/audit/test/query-api.db.test.ts::it::REQ-M0-023 : export CSV d’inspection déposé, audité et annoncé, sans PII",
           "type": "unit",
           "executable": true,
@@ -1175,9 +1211,34 @@
       "sourceUrl": "[PICS]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::@REQ-M0-024 Scénario: Revue de la piste d'audit",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::REQ-M0-024 : tirage reproductible, sans remise, ordre conservé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/audit-inspection.feature::Scénario: Revue de la piste d'audit",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/audit.spec.ts::test::@REQ-M0-020 @REQ-M0-024 piste d’audit : recherche, chaîne vérifiée, échantillon de revue",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-025",
@@ -1971,6 +2032,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -1989,7 +2062,55 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts::it::@REQ-M0-043 Scénario: Recherche plein texte en français avec filtres",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts::it::@REQ-M0-043 Scénario: Recherche sauvegardée partagée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/recherche.feature::Scénario: Recherche plein texte en français avec filtres",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/recherche.feature::Scénario: Recherche sauvegardée partagée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/search.spec.ts::test::@REQ-M0-043 recherche FR/EN avec extraits surlignés, sans résultat inaccessible",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/render/docx/render.test.ts::it::@REQ-M0-043 le document sort dans la langue choisie (w:lang, libellés)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/search/test/search.db.test.ts::it::REQ-M0-043 : français avec accents et pluriels (« reaction indesirable » trouve « réactions indésirables »)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/search/test/search.db.test.ts::it::REQ-M0-043 : un document sans accès n’est jamais renvoyé, ni compté dans les facettes",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/perf/search/search-perf.test.ts::it::REQ-M0-043 : p95 < 2 s sur 10 ans, ACL et facettes comprises",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -2068,6 +2189,24 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::@REQ-M0-023 @REQ-M0-047 Scénario: Export de la piste d'audit pour un inspecteur",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/audit-inspection.feature::Scénario: Export de la piste d'audit pour un inspecteur",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/audit.spec.ts::test::@REQ-M0-023 @REQ-M0-047 session d’inspection : l’inspecteur exporte, l’export est remis",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/web/tests/e2e/documents.spec.ts::test::@REQ-M0-027 @REQ-M0-028 @REQ-M0-031 @REQ-M0-032 @REQ-M0-047 créer → réviser → approuver → PDF/A",
           "type": "e2e",
           "executable": true,
@@ -2092,9 +2231,58 @@
       "sourceUrl": "[PICS] ; [TI]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-048 Scénario: Un gel juridique bloque la destruction",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-048 : admissibilité (échéance, durée indéterminée, permanente, gel)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Un gel juridique bloque la destruction",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/retention.spec.ts::test::@REQ-M0-048 règles exportables, gel juridique, demande de destruction",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-049",
@@ -2250,6 +2438,24 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-058 Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-058 : chemins sûrs dans le ZIP et SHA256SUMS",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -2349,6 +2555,12 @@
           "result": "not_run"
         },
         {
+          "key": "packages/search/test/search.db.test.ts::it::REQ-M0-060 : le texte indexé exclut les chemins PII",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/security/test/envelope.test.ts::it::REQ-M0-010 REQ-M0-060 : une clé de données par enregistrement, aucun texte clair",
           "type": "unit",
           "executable": true,
@@ -2394,6 +2606,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/audit/test/verify-anchor.db.test.ts::it::REQ-M0-061 : après effacement cryptographique, la chaîne reste vérifiable et les PII illisibles",
           "type": "unit",
@@ -8947,6 +9171,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/src/m5-regwatch/licensors/licensors.test.ts::it::@REQ-M5-001 champs financiers : absents sans permission, présents et audités avec",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/licensors/licensors.test.ts::it::@REQ-M5-001 étapes : entente signée exige le document ; LoA après l’entente ; abandon motivé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts::it::@REQ-M5-001 Scénario: Dépôt bloqué sans lettre d’autorisation du concédant",
           "type": "acceptance",
           "executable": true,
@@ -9015,6 +9251,24 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-003 evaluate_clocks : passe des horloges de norme",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-003 passe des horloges : commande « evaluate_clocks »",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-003 une seule passe par jour (heure de l’Est)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m5/manifest.test.ts::it::REQ-M5-003 horloge de norme : gabarit `M5_HC_CLOCK_<code>`, informative, sans escalade",
           "type": "unit",
           "executable": true,
@@ -9052,6 +9306,12 @@
           "key": "apps/api/tests/acceptance/m5/homologations.feature::Scénario: Frais attendu avec réduction PME et crédit de 25 %",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-004 @REQ-M5-028 changement de frais : proposition de référentiel extraite",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -9405,9 +9665,22 @@
       "sourceUrl": "[RDI] ; page de téléchargement du registre des brevets ; [R1] B-1",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-022 chargement des 3 tables, jointure par Drug_ID",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-022 sans extracteur PDF : échec, puis mode manuel (CSV)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-023",
@@ -9481,9 +9754,16 @@
       "sourceUrl": "FAQ du site Lois de Justice",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-025 diff d’article sur 2 versions figées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-026",
@@ -9500,6 +9780,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m5-regwatch/regchange/regchange.test.ts::it::@REQ-M5-026 présélection, évaluation `critical` signée par QA, plan, clôture",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-026 Scénario: Classement d’un projet de règlement",
           "type": "acceptance",
           "executable": true,
@@ -9509,6 +9795,12 @@
           "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Classement d'un projet de règlement",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-026 dédoublonnage par URL entre la page et le flux Atom",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -9533,6 +9825,60 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/import/legacy-import.test.ts::it::@REQ-M5-027 essai à blanc puis application ; 2e import : 0 création",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/regchange/regchange.test.ts::it::@REQ-M5-027 liste de veille, produits observés, alertes et échéance de tri",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/searches/searches.test.ts::it::@REQ-M5-027 hachage revérifié à la lecture : altération détectée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/searches/searches.test.ts::it::@REQ-M5-027 lien vers un fait de référence : échéance M5_FACT_REVALIDATION_90D",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/searches/searches.test.ts::it::@REQ-M5-027 recherche manuelle : SearchRecord, détail, preuve hachée, attribuée à l’utilisateur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 apply_run : identifiant réservé et curseur conservés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 exécution manuelle : mise en file, audit ; configuration par l’administration",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 téléversement : attribué à l’utilisateur, sans nouvelle vérification",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 téléversement : fichier lu dans le stockage de M0, transmis au travailleur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts::it::@REQ-M5-027 Scénario: Conversion des mois du plan de référence en dates",
           "type": "acceptance",
@@ -9630,7 +9976,43 @@
           "result": "not_run"
         },
         {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-027 ajouts et disparitions (liste complète)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-027 extrait chargé pour la liste de veille ; réconciliation ≥ 99 % sur jeu figé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-027 nouvel AC détecté sur un ingrédient suivi ; détail par l’API",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m5/connectors.test.ts::it::@REQ-M5-027 nouveau drug_code « Marketed » : observation nouvelle, réponse brute hachée, SearchRecord",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-027 exécution manuelle sans réseau : échec transmis à l’API (disjoncteur côté API)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-027 tâche répétée pour une source active seulement ; exécution manuelle en file",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-027 téléversement (mode dégradé) : statut « manual », utilisateur et curseur",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -9667,6 +10049,12 @@
           "key": "apps/api/tests/acceptance/m5/homologations.feature::Scénario: Double vérification du référentiel des frais",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-004 @REQ-M5-028 changement de frais : proposition de référentiel extraite",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -13648,6 +14036,123 @@
       "reqCodes": ["REQ-M5-028"]
     },
     {
+      "key": "apps/api/src/m5-regwatch/import/legacy-import.test.ts::it::@REQ-M5-027 essai à blanc puis application ; 2e import : 0 création",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/import/legacy-import.test.ts",
+      "title": "@REQ-M5-027 essai à blanc puis application ; 2e import : 0 création",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/licensors/licensors.test.ts::it::@REQ-M5-001 champs financiers : absents sans permission, présents et audités avec",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/licensors/licensors.test.ts",
+      "title": "@REQ-M5-001 champs financiers : absents sans permission, présents et audités avec",
+      "reqCodes": ["REQ-M5-001"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/licensors/licensors.test.ts::it::@REQ-M5-001 étapes : entente signée exige le document ; LoA après l’entente ; abandon motivé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/licensors/licensors.test.ts",
+      "title": "@REQ-M5-001 étapes : entente signée exige le document ; LoA après l’entente ; abandon motivé",
+      "reqCodes": ["REQ-M5-001"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/regchange/regchange.test.ts::it::@REQ-M5-026 présélection, évaluation `critical` signée par QA, plan, clôture",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/regchange/regchange.test.ts",
+      "title": "@REQ-M5-026 présélection, évaluation `critical` signée par QA, plan, clôture",
+      "reqCodes": ["REQ-M5-026"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/regchange/regchange.test.ts::it::@REQ-M5-027 liste de veille, produits observés, alertes et échéance de tri",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/regchange/regchange.test.ts",
+      "title": "@REQ-M5-027 liste de veille, produits observés, alertes et échéance de tri",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/searches/searches.test.ts::it::@REQ-M5-027 hachage revérifié à la lecture : altération détectée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/searches/searches.test.ts",
+      "title": "@REQ-M5-027 hachage revérifié à la lecture : altération détectée",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/searches/searches.test.ts::it::@REQ-M5-027 lien vers un fait de référence : échéance M5_FACT_REVALIDATION_90D",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/searches/searches.test.ts",
+      "title": "@REQ-M5-027 lien vers un fait de référence : échéance M5_FACT_REVALIDATION_90D",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/searches/searches.test.ts::it::@REQ-M5-027 recherche manuelle : SearchRecord, détail, preuve hachée, attribuée à l’utilisateur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/searches/searches.test.ts",
+      "title": "@REQ-M5-027 recherche manuelle : SearchRecord, détail, preuve hachée, attribuée à l’utilisateur",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-003 evaluate_clocks : passe des horloges de norme",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/sources/sources.test.ts",
+      "title": "@REQ-M5-003 evaluate_clocks : passe des horloges de norme",
+      "reqCodes": ["REQ-M5-003"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 apply_run : identifiant réservé et curseur conservés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/sources/sources.test.ts",
+      "title": "@REQ-M5-027 apply_run : identifiant réservé et curseur conservés",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 exécution manuelle : mise en file, audit ; configuration par l’administration",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/sources/sources.test.ts",
+      "title": "@REQ-M5-027 exécution manuelle : mise en file, audit ; configuration par l’administration",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 téléversement : attribué à l’utilisateur, sans nouvelle vérification",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/sources/sources.test.ts",
+      "title": "@REQ-M5-027 téléversement : attribué à l’utilisateur, sans nouvelle vérification",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/sources/sources.test.ts::it::@REQ-M5-027 téléversement : fichier lu dans le stockage de M0, transmis au travailleur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/sources/sources.test.ts",
+      "title": "@REQ-M5-027 téléversement : fichier lu dans le stockage de M0, transmis au travailleur",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
       "key": "apps/api/src/m7-quality/changes/changes.service.test.ts::describe::REQ-M7-015 changements : modules touchés et machine à états",
       "type": "unit",
       "executable": true,
@@ -14456,6 +14961,177 @@
       "filePath": "apps/api/test/tasks.test.ts",
       "title": "REQ-M0-035 : tâches par l’API (PostgreSQL)",
       "reqCodes": ["REQ-M0-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::@REQ-M0-023 @REQ-M0-047 Scénario: Export de la piste d'audit pour un inspecteur",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts",
+      "title": "@REQ-M0-023 @REQ-M0-047 Scénario: Export de la piste d'audit pour un inspecteur",
+      "reqCodes": ["REQ-M0-023", "REQ-M0-047"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::@REQ-M0-024 Scénario: Revue de la piste d'audit",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts",
+      "title": "@REQ-M0-024 Scénario: Revue de la piste d'audit",
+      "reqCodes": ["REQ-M0-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::REQ-M0-024 : tirage reproductible, sans remise, ordre conservé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts",
+      "title": "REQ-M0-024 : tirage reproductible, sans remise, ordre conservé",
+      "reqCodes": ["REQ-M0-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/audit-inspection.feature::Scénario: Export de la piste d'audit pour un inspecteur",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/audit-inspection.feature",
+      "title": "Scénario: Export de la piste d'audit pour un inspecteur",
+      "reqCodes": ["REQ-M0-023", "REQ-M0-047"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/audit-inspection.feature::Scénario: Revue de la piste d'audit",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/audit-inspection.feature",
+      "title": "Scénario: Revue de la piste d'audit",
+      "reqCodes": ["REQ-M0-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+      "reqCodes": ["REQ-M0-042", "REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-048 Scénario: Un gel juridique bloque la destruction",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-048 Scénario: Un gel juridique bloque la destruction",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-058 Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-058 Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "reqCodes": ["REQ-M0-058"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+      "reqCodes": ["REQ-M0-048", "REQ-M0-061"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-048 : admissibilité (échéance, durée indéterminée, permanente, gel)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "REQ-M0-048 : admissibilité (échéance, durée indéterminée, permanente, gel)",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-058 : chemins sûrs dans le ZIP et SHA256SUMS",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "REQ-M0-058 : chemins sûrs dans le ZIP et SHA256SUMS",
+      "reqCodes": ["REQ-M0-058"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction contrôlée avec effacement cryptographique",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Destruction contrôlée avec effacement cryptographique",
+      "reqCodes": ["REQ-M0-048", "REQ-M0-061"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction refusée avant l'échéance",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Destruction refusée avant l'échéance",
+      "reqCodes": ["REQ-M0-042", "REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "reqCodes": ["REQ-M0-058"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Un gel juridique bloque la destruction",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Un gel juridique bloque la destruction",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts::it::@REQ-M0-043 Scénario: Recherche plein texte en français avec filtres",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts",
+      "title": "@REQ-M0-043 Scénario: Recherche plein texte en français avec filtres",
+      "reqCodes": ["REQ-M0-043"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts::it::@REQ-M0-043 Scénario: Recherche sauvegardée partagée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts",
+      "title": "@REQ-M0-043 Scénario: Recherche sauvegardée partagée",
+      "reqCodes": ["REQ-M0-043"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/recherche.feature::Scénario: Recherche plein texte en français avec filtres",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/recherche.feature",
+      "title": "Scénario: Recherche plein texte en français avec filtres",
+      "reqCodes": ["REQ-M0-043"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/recherche.feature::Scénario: Recherche sauvegardée partagée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/recherche.feature",
+      "title": "Scénario: Recherche sauvegardée partagée",
+      "reqCodes": ["REQ-M0-043"]
     },
     {
       "key": "apps/api/tests/acceptance/m1/cas-et-validite.acceptance.test.ts::it::@REQ-M1-006 Scénario: Descripteur présent seulement dans le récit",
@@ -17622,6 +18298,24 @@
       "reqCodes": ["REQ-M0-005"]
     },
     {
+      "key": "apps/web/tests/e2e/audit.spec.ts::test::@REQ-M0-020 @REQ-M0-024 piste d’audit : recherche, chaîne vérifiée, échantillon de revue",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/audit.spec.ts",
+      "title": "@REQ-M0-020 @REQ-M0-024 piste d’audit : recherche, chaîne vérifiée, échantillon de revue",
+      "reqCodes": ["REQ-M0-020", "REQ-M0-024"]
+    },
+    {
+      "key": "apps/web/tests/e2e/audit.spec.ts::test::@REQ-M0-023 @REQ-M0-047 session d’inspection : l’inspecteur exporte, l’export est remis",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/audit.spec.ts",
+      "title": "@REQ-M0-023 @REQ-M0-047 session d’inspection : l’inspecteur exporte, l’export est remis",
+      "reqCodes": ["REQ-M0-023", "REQ-M0-047"]
+    },
+    {
       "key": "apps/web/tests/e2e/documents.spec.ts::test::@REQ-M0-027 @REQ-M0-028 @REQ-M0-031 @REQ-M0-032 @REQ-M0-047 créer → réviser → approuver → PDF/A",
       "type": "e2e",
       "executable": true,
@@ -17710,6 +18404,33 @@
       "filePath": "apps/web/tests/e2e/m7-quality.spec.ts",
       "title": "REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
       "reqCodes": ["REQ-M7-027", "REQ-M7-037"]
+    },
+    {
+      "key": "apps/web/tests/e2e/referentials.spec.ts::test::@REQ-M0-019 @REQ-M0-021 modification d’un produit avec motif, historique avant/après",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/referentials.spec.ts",
+      "title": "@REQ-M0-019 @REQ-M0-021 modification d’un produit avec motif, historique avant/après",
+      "reqCodes": ["REQ-M0-019", "REQ-M0-021"]
+    },
+    {
+      "key": "apps/web/tests/e2e/retention.spec.ts::test::@REQ-M0-048 règles exportables, gel juridique, demande de destruction",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/retention.spec.ts",
+      "title": "@REQ-M0-048 règles exportables, gel juridique, demande de destruction",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/web/tests/e2e/search.spec.ts::test::@REQ-M0-043 recherche FR/EN avec extraits surlignés, sans résultat inaccessible",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/search.spec.ts",
+      "title": "@REQ-M0-043 recherche FR/EN avec extraits surlignés, sans résultat inaccessible",
+      "reqCodes": ["REQ-M0-043"]
     },
     {
       "key": "apps/web/tests/e2e/users.spec.ts::test::@REQ-M0-012 liste des comptes, courriels masqués, rapport d’accès CSV",
@@ -17829,6 +18550,78 @@
       "reqCodes": ["REQ-M4-009"]
     },
     {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-004 @REQ-M5-028 changement de frais : proposition de référentiel extraite",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-004 @REQ-M5-028 changement de frais : proposition de référentiel extraite",
+      "reqCodes": ["REQ-M5-004", "REQ-M5-028"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-022 chargement des 3 tables, jointure par Drug_ID",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-022 chargement des 3 tables, jointure par Drug_ID",
+      "reqCodes": ["REQ-M5-022"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-022 sans extracteur PDF : échec, puis mode manuel (CSV)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-022 sans extracteur PDF : échec, puis mode manuel (CSV)",
+      "reqCodes": ["REQ-M5-022"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-025 diff d’article sur 2 versions figées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-025 diff d’article sur 2 versions figées",
+      "reqCodes": ["REQ-M5-025"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-026 dédoublonnage par URL entre la page et le flux Atom",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-026 dédoublonnage par URL entre la page et le flux Atom",
+      "reqCodes": ["REQ-M5-026"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-027 ajouts et disparitions (liste complète)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-027 ajouts et disparitions (liste complète)",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-027 extrait chargé pour la liste de veille ; réconciliation ≥ 99 % sur jeu figé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-027 extrait chargé pour la liste de veille ; réconciliation ≥ 99 % sur jeu figé",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-027 nouvel AC détecté sur un ingrédient suivi ; détail par l’API",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-027 nouvel AC détecté sur un ingrédient suivi ; détail par l’API",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
       "key": "apps/worker/test/m5/connectors.test.ts::it::@REQ-M5-024 filtre « Médicaments et produits de santé », classe de rappel conservée",
       "type": "unit",
       "executable": true,
@@ -17853,6 +18646,51 @@
       "result": "not_run",
       "filePath": "apps/worker/test/m5/connectors.test.ts",
       "title": "@REQ-M5-027 nouveau drug_code « Marketed » : observation nouvelle, réponse brute hachée, SearchRecord",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-003 passe des horloges : commande « evaluate_clocks »",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/ingestion.test.ts",
+      "title": "@REQ-M5-003 passe des horloges : commande « evaluate_clocks »",
+      "reqCodes": ["REQ-M5-003"]
+    },
+    {
+      "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-003 une seule passe par jour (heure de l’Est)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/ingestion.test.ts",
+      "title": "@REQ-M5-003 une seule passe par jour (heure de l’Est)",
+      "reqCodes": ["REQ-M5-003"]
+    },
+    {
+      "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-027 exécution manuelle sans réseau : échec transmis à l’API (disjoncteur côté API)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/ingestion.test.ts",
+      "title": "@REQ-M5-027 exécution manuelle sans réseau : échec transmis à l’API (disjoncteur côté API)",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-027 tâche répétée pour une source active seulement ; exécution manuelle en file",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/ingestion.test.ts",
+      "title": "@REQ-M5-027 tâche répétée pour une source active seulement ; exécution manuelle en file",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/worker/test/m5/ingestion.test.ts::it::@REQ-M5-027 téléversement (mode dégradé) : statut « manual », utilisateur et curseur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/ingestion.test.ts",
+      "title": "@REQ-M5-027 téléversement (mode dégradé) : statut « manual », utilisateur et curseur",
       "reqCodes": ["REQ-M5-027"]
     },
     {
@@ -19638,6 +20476,33 @@
       "reqCodes": ["REQ-M0-060", "REQ-M0-063"]
     },
     {
+      "key": "packages/search/test/search.db.test.ts::it::REQ-M0-043 : français avec accents et pluriels (« reaction indesirable » trouve « réactions indésirables »)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/search/test/search.db.test.ts",
+      "title": "REQ-M0-043 : français avec accents et pluriels (« reaction indesirable » trouve « réactions indésirables »)",
+      "reqCodes": ["REQ-M0-043"]
+    },
+    {
+      "key": "packages/search/test/search.db.test.ts::it::REQ-M0-043 : un document sans accès n’est jamais renvoyé, ni compté dans les facettes",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/search/test/search.db.test.ts",
+      "title": "REQ-M0-043 : un document sans accès n’est jamais renvoyé, ni compté dans les facettes",
+      "reqCodes": ["REQ-M0-043"]
+    },
+    {
+      "key": "packages/search/test/search.db.test.ts::it::REQ-M0-060 : le texte indexé exclut les chemins PII",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/search/test/search.db.test.ts",
+      "title": "REQ-M0-060 : le texte indexé exclut les chemins PII",
+      "reqCodes": ["REQ-M0-060"]
+    },
+    {
       "key": "packages/security/test/envelope.test.ts::it::REQ-M0-010 : rotation de la KEK sans rechiffrer les données",
       "type": "unit",
       "executable": true,
@@ -19814,6 +20679,15 @@
       "filePath": "tools/m6-simulator/test/simulator.test.ts",
       "title": "@REQ-M6-022 CVP : ACK E2B AA, AE, AR rapprochables du lot N.1.2",
       "reqCodes": ["REQ-M6-022"]
+    },
+    {
+      "key": "tools/perf/search/search-perf.test.ts::it::REQ-M0-043 : p95 < 2 s sur 10 ans, ACL et facettes comprises",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/perf/search/search-perf.test.ts",
+      "title": "REQ-M0-043 : p95 < 2 s sur 10 ans, ACL et facettes comprises",
+      "reqCodes": ["REQ-M0-043"]
     },
     {
       "key": "tools/traceability/test/matrix.test.ts::it::@REQ-M7-001 refuse en cas de doute (statut HTTP, réponse invalide, réseau)",

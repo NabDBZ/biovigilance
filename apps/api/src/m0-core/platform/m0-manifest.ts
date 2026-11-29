@@ -77,6 +77,18 @@ export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
   ...DOCUMENT_ENTITY_TYPES,
   // Trace des recherches réglementaires (DC-M3-03) : preuve de veille, conservation PV.
   m0('search_record', { retentionClass: 'PV_RECORDS_25Y', url: () => '/search-records' }),
+  // Sessions d'inspection (M0-22).
+  m0('inspection_session', {
+    retentionClass: 'CORE_AUDIT_TRAIL',
+    url: (id) => `/inspection/${id}`,
+  }),
+  // Conservation et paquets (M0-28, M0-29).
+  m0('legal_hold', { retentionClass: 'CORE_RECORDS', url: () => '/admin/retention' }),
+  m0('disposal_request', {
+    retentionClass: 'CORE_RECORDS',
+    url: (id) => `/admin/retention?disposal=${id}`,
+  }),
+  m0('package', { retentionClass: 'CORE_RECORDS', url: () => '/documents' }),
 ]);
 
 /**
