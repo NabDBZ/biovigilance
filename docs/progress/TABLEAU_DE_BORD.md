@@ -51,7 +51,13 @@
 | M1-13, 14, 15, 23, 24 MedDRA fictif, réception, récit, causalité | `feat/m1-13-meddra-reception` | ✅ fusionné | aucun code MedDRA réel (P-04) |
 | M1-22, 21, 26 RSI, triage, échéances M1 | `feat/m1-02-domaine` | ✅ fusionné | |
 | M6-01, 04, 12, 13a, 14, 05, 13, 16, 15 Chaîne des soumissions (D2) | `feat/m6-01-soumissions` | ✅ fusionné | AS2 vers le simulateur seulement ; moteur AS2 de production non choisi (DC-M6-03) |
-| **Reste pour D2** : M1-27 (génération, envoi, ACK), montage M1 et M6 dans l'API, INT-01, INT-02 | — | ⏳ prêt | |
+| D2 + M1 restant : M1-27, montage M1/M6, INT-01, INT-02, écrans M1, M1-28 à 38 | `feat/d2-m1` | 🔄 en cours | |
+| M2 Rapports et signaux (M2-01, 03 → 22), priorité D5 | `feat/m2-rapports` | 🔄 en cours | |
+| M3 Veille bibliographique (M3-01, 03 → 16), priorité D5 | `feat/m3-veille` | 🔄 en cours | PubMed désactivé (P-15) |
+| M4 Rappels, pénuries, RSD (M4-01 → 22), priorité D3/D4 | `feat/m4-supply` | 🔄 en cours | chemin critique |
+| M5 Homologations et veille (M5-01, 03 → 40), priorité D6 | `feat/m5-homologations` | 🔄 en cours | données financières Biomed absentes |
+| M7 Qualité, validation, Loi 25 (M7-01 → 31), priorité D7 | `feat/m7-qualite` | 🔄 en cours | |
+| M0 suite : défauts D1, M0-48/49, lots restants | `feat/m0-suite` | 🔄 en cours | |
 
 ## Demandes de contrat ouvertes
 - `2026-11-28-m8-prefixe-stats.md` (en attente de l'approbation M8)
