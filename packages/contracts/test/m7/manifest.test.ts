@@ -172,7 +172,7 @@ describe('manifeste M7 et lint des registres', () => {
     });
     const count = Object.values(doc.paths).reduce((n, p) => n + Object.keys(p).length, 0);
     expect(count).toBe(m7.M7_ROUTES.length);
-    expect(m7.M7_ROUTES).toHaveLength(94);
+    expect(m7.M7_ROUTES).toHaveLength(98);
   });
 });
 

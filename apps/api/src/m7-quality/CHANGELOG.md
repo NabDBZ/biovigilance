@@ -1,5 +1,12 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-26] Continuité
+
+- `ContinuityService` et `ContinuityController` (`/continuity/...`) : activation N1 à N3, une seule ouverte à la fois (`continuity.plan.activated` / `.deactivated`) ; au retour d'un N2 ou N3, déviation `continuity` ouverte d'office ; saisie rétrospective `retro_entry` vérifiée par une seconde personne (`verify_second_person`) ; rapport de rapprochement signé seulement quand toutes les saisies sont vérifiées (`retro_not_verified`) ; test du plan (`M7_CONTINUITY_TEST`, 365 j ; échec → déviation) ; trousse hors ligne (manifeste daté et haché : formulaires, canaux de repli, liste de travail, PNF ; export audité).
+- Travailleur : `apps/worker/src/m7/offline-kit` (export quotidien de la trousse, file `m7-jobs`).
+- Contrats M7 : `m7RetroEntryBodySchema`, `m7RetroEntrySchema`, `m7ReconciliationBodySchema`, `m7ContinuityTestBodySchema`, `m7OfflineKitSchema` et 4 routes (`retro-entries`, `verify`, `reconciliation`, `tests`).
+- Écarts : le rendu PDF/A chiffré de la trousse attend le rendu de M0 (manifeste JSON seulement) ; la proposition d'activation sur `submission.channel.outage_declared` (flag `m7.continuity.propose_on_outage`) n'est pas encore consommée.
+
 ## Non publié — [M7-21] Inspections ; [M7-22] Mode inspecteur ; [M7-23] Tableau GUI-0063
 
 - `InspectionsService` (`/inspections`, `/inspections/:id/requests`, `/inspections/:id/observations`, `/inspector-requests/:id/provide`) : déroulement §3.5 (inspecteurs chiffrés et masqués), demande de l'inspecteur due à 72 h (`M7_INSPECTOR_REQUEST`, rappels +4 h et +24 h, `met` quand fournie), avis de fin : `M7_INSPECTION_RESPONSE` au délai de la lettre ou à 15 j par défaut, `met` par la soumission M6 de la réponse ; chaque observation reçoit une CAPA (risque 1 : 5 j), `inspection.observation.recorded` ; clôture refusée tant qu'une CAPA est ouverte.

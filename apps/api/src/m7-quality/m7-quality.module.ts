@@ -16,6 +16,7 @@ import {
 import type { M7Platform } from './common/platform.js';
 import { M7_TOKENS } from './common/tokens.js';
 import { ValidationController } from './releases/validation.controller.js';
+import { ContinuityController } from './continuity/continuity.controller.js';
 import { GvpDashboardController } from './dashboards/gvp-dashboard.controller.js';
 import { InspectorController } from './inspector/inspector.controller.js';
 import {
@@ -86,6 +87,7 @@ export const M7_CONTROLLERS: Type[] = [
   ProvideRequestController,
   InspectorController,
   GvpDashboardController,
+  ContinuityController,
 ];
 
 /** Jeton de chaque service exposé (clé de {@link M7Services}). */

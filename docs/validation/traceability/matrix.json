@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 229,
+    "covered": 231,
     "failing": 0,
-    "uncovered": 107,
+    "uncovered": 105,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 97,
-    "confirmedWithAnyTest": 223,
-    "confirmedWithExecutableTest": 223
+    "derogated": 95,
+    "confirmedWithAnyTest": 225,
+    "confirmedWithExecutableTest": 225
   },
   "byModule": {
     "m0": {
@@ -182,16 +182,16 @@
     },
     "m7": {
       "reqTotal": 42,
-      "covered": 36,
+      "covered": 38,
       "failing": 0,
-      "uncovered": 6,
+      "uncovered": 4,
       "toConfirm": 0,
       "confirmed": 42,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 6,
-      "confirmedWithAnyTest": 36,
-      "confirmedWithExecutableTest": 36
+      "derogated": 4,
+      "confirmedWithAnyTest": 38,
+      "confirmedWithExecutableTest": 38
     }
   },
   "requirements": [
@@ -10600,9 +10600,34 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-021",
@@ -10708,6 +10733,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-024 : la saisie rétrospective est vérifiée par une seconde personne",
           "type": "unit",
@@ -10985,9 +11022,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-032",
@@ -15183,6 +15233,42 @@
       "filePath": "apps/api/tests/acceptance/m7/changes.feature",
       "title": "Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
       "reqCodes": ["REQ-M7-005", "REQ-M7-015", "REQ-M7-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts",
+      "title": "@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts",
+      "title": "@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-031"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.feature",
+      "title": "Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-031"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Retour après une panne et saisie rétrospective",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.feature",
+      "title": "Scénario: Retour après une panne et saisie rétrospective",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-024"]
     },
     {
       "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",

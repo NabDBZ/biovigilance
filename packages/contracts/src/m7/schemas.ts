@@ -1023,3 +1023,52 @@ export const m7ContinuityActivationSchema = z
     deviationId: uuidSchema.nullable(),
   })
   .strict();
+
+/** Corps de `POST /continuity/activations/:id/retro-entries` (saisie rétrospective, §3.6). */
+export const m7RetroEntryBodySchema = z
+  .object({
+    entityRef: z.string().regex(/^[a-z][a-z0-9_]*:[0-9a-f-]{36}$/),
+    originalScanVersionId: uuidSchema.optional(),
+  })
+  .strict();
+
+/** Vue d'une saisie rétrospective (`retro_entry`). */
+export const m7RetroEntrySchema = z
+  .object({
+    id: uuidSchema,
+    activationId: uuidSchema,
+    entityRef: z.string(),
+    enteredById: uuidSchema,
+    enteredAt: isoInstantSchema,
+    originalScanVersionId: uuidSchema.nullable(),
+    verifiedById: uuidSchema.nullable(),
+    verifiedAt: isoInstantSchema.nullable(),
+  })
+  .strict();
+
+/** Corps de `POST /continuity/activations/:id/reconciliation` (rapport signé). */
+export const m7ReconciliationBodySchema = z
+  .object({ reconciliationVersionId: uuidSchema, esign: esignProofSchema })
+  .strict();
+
+/** Corps de `POST /continuity/tests` (test annuel du plan). */
+export const m7ContinuityTestBodySchema = z
+  .object({
+    type: e.m7ContinuityTestTypeSchema,
+    result: z.enum(['pass', 'pass_with_findings', 'fail']),
+    reportVersionId: uuidSchema.optional(),
+  })
+  .strict();
+
+/** Trousse hors ligne (manifeste ; le rendu PDF/A chiffré est produit par M0). */
+export const m7OfflineKitSchema = z
+  .object({
+    version: z.string(),
+    generatedAt: isoInstantSchema,
+    sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    forms: z.array(z.string()),
+    fallbackChannels: z.array(z.string()),
+    worklist: z.object({ openDeadlines: z.number().int().nonnegative() }).strict(),
+    sopCodes: z.array(z.string()),
+  })
+  .strict();

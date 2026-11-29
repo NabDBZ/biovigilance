@@ -7,6 +7,7 @@
 import { CapaService } from './capa/capa.service.js';
 import { ChangesService } from './changes/changes.service.js';
 import type { M7Platform } from './common/platform.js';
+import { ContinuityService } from './continuity/continuity.service.js';
 import { GvpDashboardService } from './dashboards/gvp-dashboard.service.js';
 import { InspectorService } from './inspector/inspector.service.js';
 import { InspectionsService } from './inspections/inspections.service.js';
@@ -39,6 +40,7 @@ export interface M7Services {
   inspections: InspectionsService;
   inspector: InspectorService;
   dashboards: GvpDashboardService;
+  continuity: ContinuityService;
 }
 
 /** Clés des services (une par jeton de {@link M7_TOKENS}). */
@@ -58,6 +60,7 @@ export const M7_SERVICE_KEYS = [
   'inspections',
   'inspector',
   'dashboards',
+  'continuity',
 ] as const satisfies readonly (keyof M7Services)[];
 
 /** Construit les services de M7. */
@@ -77,6 +80,7 @@ export function createM7Services(p: M7Platform, store: M7Store): M7Services {
   const inspections = new InspectionsService(p, store, capas);
   const inspector = new InspectorService(p, store, inspections);
   const dashboards = new GvpDashboardService(p, store, personnel);
+  const continuity = new ContinuityService(p, store, deviations);
   return {
     validation,
     changes,
@@ -93,5 +97,6 @@ export function createM7Services(p: M7Platform, store: M7Store): M7Services {
     inspections,
     inspector,
     dashboards,
+    continuity,
   };
 }
