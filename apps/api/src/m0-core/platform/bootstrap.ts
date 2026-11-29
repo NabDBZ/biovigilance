@@ -43,6 +43,8 @@ import { ManifestRegistry } from '../manifest-loader/index.js';
 import { createPlatformServices } from './index.js';
 import { M0_MANIFEST } from './m0-manifest.js';
 import { businessModules } from '../../modules/index.js';
+import { connectionFromUrl, createModuleConsumers } from '@biovigil/events';
+import type { PlatformServices } from './index.js';
 
 /** API assemblée. */
 export interface ApiRuntime {
@@ -167,19 +169,21 @@ export async function assembleApi(
     // Audit, bus et stockage réels. Hors production : KEK locales (`PII_LOCAL_KEKS`) et stockage
     // local WORM simulé possible (`STORAGE_DRIVER=local`). En production, le fournisseur de KEK
     // du coffre de clés n'est pas encore livré : services non montés (valeur prudente).
+    const created: { platform?: PlatformServices } = {};
     const platform = production
       ? undefined
       : (() => {
           const security = localSecurityFromEnv(env);
           const storage = loadStorageConfig(env);
           return (deps: { authz: Parameters<typeof createPlatformServices>[0]['authz'] }) =>
-            createPlatformServices({
+            (created.platform = createPlatformServices({
               db,
               authz: deps.authz,
               manifests: modules.map((m) => m.manifest),
               keyProvider: security.keyProvider,
+              blindIndexKey: security.blindIndexKey,
               objectBackend: createObjectBackend(storage),
-            });
+            }));
         })();
     if (!platform) logger.warn('services de plateforme non montés (coffre de clés à livrer)');
     // Moteur PDF/A : `PDF_RENDERER=libreoffice` en développement, Gotenberg ailleurs.
@@ -207,11 +211,34 @@ export async function assembleApi(
         : {}),
       ...(provider ? { auth: { identityProvider: provider, ...(redis ? { redis } : {}) } } : {}),
     });
+    // Consommateurs des modules métier (décision 2026-11-29b) : une file par module, relais unique
+    // dans le travailleur. `API_EVENT_CONSUMERS=off` les désactive (tests de la coquille).
+    const consumerModules = [
+      ...new Set(
+        modules
+          .filter((m) => m.manifest.module !== 'm0' && (m.manifest.subscriptions?.length ?? 0) > 0)
+          .map((m) => m.manifest.module),
+      ),
+    ];
+    const consumers =
+      created.platform &&
+      config.REDIS_URL &&
+      env.API_EVENT_CONSUMERS !== 'off' &&
+      consumerModules.length
+        ? createModuleConsumers({
+            bus: created.platform.events,
+            connection: connectionFromUrl(config.REDIS_URL),
+            modules: consumerModules,
+            ...(env.EVENTS_QUEUE_NAME ? { queueName: env.EVENTS_QUEUE_NAME } : {}),
+          })
+        : undefined;
+    consumers?.start();
     return {
       config,
       app,
       db,
       async close() {
+        await consumers?.close();
         await app.close();
         await closeAll();
       },

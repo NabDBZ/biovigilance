@@ -10,7 +10,7 @@ import type { EventPrefixEntry, EventRegistryEntry, RetiredEventEntry } from './
 
 /** Empreinte SHA-256 du §3 au moment de la génération. */
 export const EVENT_REGISTRY_SOURCE_SHA256 =
-  'cdb1eb98cefa54ae76f16813a2d5f0dc7b70b69a250d1031e6c62afb6456d596';
+  '910a25e852af1e21986d572700f1251447a3d092bbfb0e2a887e91940687da81';
 
 /** Préfixes d'événements : un préfixe = un seul module émetteur (§3.1). */
 export const EVENT_PREFIXES: readonly EventPrefixEntry[] = [
@@ -1189,7 +1189,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     declaredConsumers: ['m1'],
     announcedConsumers: [],
     payloadSummary:
-      '`{submissionId, icsrMessageId, ackCode, ackFileId, hcOfficialReceiptAt?}` (pas de PII) : consommé par M1',
+      '`{submissionId, icsrMessageId, ackCode, ackFileId, ackId?, hcOfficialReceiptAt?}` (pas de PII) : consommé par M1 ; contenu par `GET /api/v1/m6/acks/{ackId}/content` (décision 2026-11-29b)',
   },
   {
     name: 'submission.enrollment.status_changed',
@@ -1240,7 +1240,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'submission.receipt.confirmed',
     emitter: 'm6',
-    declaredConsumers: ['m0', 'm2', 'm4', 'm5', 'm7'],
+    declaredConsumers: ['m0', 'm1', 'm2', 'm4', 'm5', 'm7'],
     announcedConsumers: [],
     payloadSummary:
       '`{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** …',

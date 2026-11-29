@@ -443,14 +443,14 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `submission.contact.changed` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.dossier.created` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.dossier_id.requested` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `submission.e2b.ack_received` | M6 | M1 | — | `{submissionId, icsrMessageId, ackCode, ackFileId, hcOfficialReceiptAt?}` (pas de PII) : consommé par M1 |
+| `submission.e2b.ack_received` | M6 | M1 | — | `{submissionId, icsrMessageId, ackCode, ackFileId, ackId?, hcOfficialReceiptAt?}` (pas de PII) : consommé par M1 ; contenu par `GET /api/v1/m6/acks/{ackId}/content` (décision 2026-11-29b) |
 | `submission.enrollment.status_changed` | M6 | — | — | `{kind, environment, status}` |
 | `submission.hc.validation_rejected` | M6 | M2 | — | `{submissionId, transmissionId, reportAckId}` |
 | `submission.package.assembled` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.signed` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.validated` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.validation_failed` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
-| `submission.receipt.confirmed` | M6 | M0, M2, M4, M5, M7 | — | `{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** … |
+| `submission.receipt.confirmed` | M6 | M0, M1, M2, M4, M5, M7 | — | `{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** … |
 | `submission.reconciliation.reviewed` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.request.received` | M6 | — | — | `{submissionId, authority, sourceModule, sourceRef, deadlineId?}` |
 | `submission.transmission.cancelled` | M6 | — | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |

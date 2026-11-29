@@ -103,7 +103,7 @@ describe('manifeste M1 et lint des registres', () => {
       .sort();
     const subscribed = m1.M1_SUBSCRIPTIONS.map((s) => s.event).sort();
     expect(subscribed).toEqual(expected);
-    expect(subscribed).toHaveLength(17);
+    expect(subscribed).toHaveLength(18);
     const consumers = m1.M1_SUBSCRIPTIONS.map((s) => s.consumer);
     expect(new Set(consumers).size).toBe(consumers.length);
     for (const s of m1.M1_SUBSCRIPTIONS) expect(eventSubscriptionDefSchema.parse(s)).toBeTruthy();

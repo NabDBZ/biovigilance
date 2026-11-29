@@ -238,8 +238,13 @@ export function createD2TestBed(
       },
     },
     ackFiles: {
-      read: async (ctx, fileId) => {
-        const f = await core.storage.get(ctx, fileId);
+      // Contenu déchiffré par M6 (`GET /acks/{id}/content`, compte de service de M1).
+      read: async (ctx, ref) => {
+        if (ref.ackId) {
+          const out = await m6.acks.content(m1Service(), ref.ackId);
+          return new TextDecoder().decode(out.bytes);
+        }
+        const f = await core.storage.get(ctx, ref.fileId);
         return new Response(f.stream).text();
       },
     },

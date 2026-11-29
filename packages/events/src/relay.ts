@@ -28,6 +28,15 @@ export interface DeliveryJobData {
   consumer: string;
 }
 
+/**
+ * File des livraisons d'un module consommateur (`<base>-<module>`, ex. `biovigil-events-m1`) :
+ * un seul relais (travailleur) ; chaque processus consomme les files des modules qu'il héberge
+ * (M0 dans le travailleur, M1 à M8 dans l'API). Les `:` sont interdits dans les noms BullMQ.
+ */
+export function moduleQueueName(module: string, base: string = EVENTS_QUEUE): string {
+  return `${base}-${module}`;
+}
+
 /** Identifiant BullMQ d'une livraison (les `:` sont interdits par BullMQ). */
 export function deliveryJobId(eventId: string, consumer: string): string {
   return `${eventId}__${consumer}`;
@@ -38,6 +47,12 @@ export interface OutboxRelayOptions {
   prisma: PrismaClient;
   bus: PrismaEventBus;
   queue: Queue<DeliveryJobData>;
+  /**
+   * Routage par module consommateur : chaque livraison va dans la file de son module
+   * ({@link moduleQueueName}), pour les abonnements locaux **et** ceux déclarés par les
+   * manifestes (servis par un autre processus). Absent : une seule file, abonnements locaux.
+   */
+  queueFor?: (module: string) => Queue<DeliveryJobData>;
   /** Événements par cycle (défaut 100). */
   batchSize?: number;
   /** Intervalle entre deux cycles quand l'outbox est vide, en ms (défaut 500). */
@@ -93,10 +108,23 @@ export class OutboxRelay {
         for (const row of rows) {
           const eventId = row.id as UUID;
           try {
-            const subs = this.opts.bus.subscriptionsFor(row.name);
-            if (subs.length > 0) {
-              await this.opts.queue.addBulk(
-                subs.map((s) => ({
+            const subs: { consumer: string; module: string; retries: number; backoffMs: number }[] =
+              this.opts.queueFor
+                ? this.opts.bus.routedConsumersFor(row.name)
+                : this.opts.bus.subscriptionsFor(row.name).map((s) => ({
+                    consumer: s.consumer,
+                    module: s.consumerModule,
+                    retries: s.retries,
+                    backoffMs: s.backoffMs,
+                  }));
+            const byQueue = new Map<Queue<DeliveryJobData>, typeof subs>();
+            for (const s of subs) {
+              const q = this.opts.queueFor ? this.opts.queueFor(s.module) : this.opts.queue;
+              byQueue.set(q, [...(byQueue.get(q) ?? []), s]);
+            }
+            for (const [queue, group] of byQueue) {
+              await queue.addBulk(
+                group.map((s) => ({
                   name: row.name,
                   data: { eventId, consumer: s.consumer },
                   opts: {

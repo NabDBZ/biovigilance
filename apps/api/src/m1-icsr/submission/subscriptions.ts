@@ -8,6 +8,7 @@
 import type { EventBus, RequestContext, UUID } from '@biovigil/contracts';
 import {
   submissionE2bAckReceived,
+  submissionReceiptConfirmed,
   submissionTransmissionFailed,
   submissionTransmissionSent,
 } from '@biovigil/contracts/m6';
@@ -18,6 +19,7 @@ export const M1_SUBMISSION_EVENTS = [
   submissionTransmissionSent.name,
   submissionTransmissionFailed.name,
   submissionE2bAckReceived.name,
+  submissionReceiptConfirmed.name,
 ] as const;
 
 /**
@@ -53,7 +55,18 @@ export async function handleM6Event(
       icsrMessageId: p.icsrMessageId as UUID,
       ackCode: p.ackCode,
       ackFileId: p.ackFileId as UUID,
+      ...(p.ackId ? { ackId: p.ackId as UUID } : {}),
       ...(p.hcOfficialReceiptAt ? { hcOfficialReceiptAt: p.hcOfficialReceiptAt } : {}),
+    });
+    return true;
+  }
+  if (name === submissionReceiptConfirmed.name) {
+    const p = submissionReceiptConfirmed.payload.parse(payload);
+    if (p.sourceModule !== 'm1') return true;
+    await service.onReceiptConfirmed(ctx, {
+      submissionId: p.submissionId as UUID,
+      ...(p.deadlineId ? { deadlineId: p.deadlineId as UUID } : {}),
+      hcOfficialReceiptAt: p.hcOfficialReceiptAt,
     });
     return true;
   }
@@ -73,6 +86,9 @@ export function registerM1SubmissionSubscriptions(
     await handleM6Event(service, systemContext(), evt.name, evt.payload);
   });
   bus.subscribe('m1.e2b_ack_reconciliation', submissionE2bAckReceived, async (evt) => {
+    await handleM6Event(service, systemContext(), evt.name, evt.payload);
+  });
+  bus.subscribe('m1.receipt_confirmed', submissionReceiptConfirmed, async (evt) => {
     await handleM6Event(service, systemContext(), evt.name, evt.payload);
   });
 }

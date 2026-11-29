@@ -206,6 +206,37 @@ export class PrismaEventBus implements EventBus {
     };
   }
 
+  /**
+   * Consommateurs à servir pour un événement quand les livraisons sont routées par module : les
+   * abonnements de ce processus et ceux **déclarés** par les manifestes chargés (servis par un autre
+   * processus, ex. l'API pour les modules métier). Module = préfixe du consommateur.
+   */
+  routedConsumersFor(
+    eventName: string,
+  ): { consumer: string; module: ModuleCode; retries: number; backoffMs: number }[] {
+    const out = new Map<
+      string,
+      { consumer: string; module: ModuleCode; retries: number; backoffMs: number }
+    >();
+    for (const d of this.manifests.subscribersOf(eventName)) {
+      out.set(d.consumer, {
+        consumer: d.consumer,
+        module: d.consumer.split('.')[0] as ModuleCode,
+        retries: DEFAULT_RETRIES,
+        backoffMs: DEFAULT_BACKOFF_MS,
+      });
+    }
+    for (const s of this.subscriptionsFor(eventName)) {
+      out.set(s.consumer, {
+        consumer: s.consumer,
+        module: s.consumerModule,
+        retries: s.retries,
+        backoffMs: s.backoffMs,
+      });
+    }
+    return [...out.values()];
+  }
+
   /** Abonnements d'un événement (répartition par le relais). */
   subscriptionsFor(eventName: string): readonly Subscription[] {
     return this.subscriptions.filter((s) => s.def.name === eventName);
