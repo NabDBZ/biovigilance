@@ -81,6 +81,10 @@ function translate(e: unknown, context: Record<string, string> = {}): never {
   if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
     const target = JSON.stringify(e.meta?.target ?? '');
     if (target.includes('dossier_code')) m6Fail('DOSSIER_CODE_TAKEN', context);
+    // Index partiel « une transmission en vol par dossier » (cible : `dossier_id` ou son nom).
+    if (target.includes('dossier_id') || target.includes('one_in_flight')) {
+      m6Fail('DOSSIER_TRANSMISSION_IN_FLIGHT', context);
+    }
     if (target.includes('fingerprint')) m6Fail('CERTIFICATE_DUPLICATE', context);
     m6Fail('IDEMPOTENCY_CONFLICT', context);
   }
