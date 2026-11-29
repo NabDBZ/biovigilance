@@ -9,6 +9,8 @@ export * from './routes.js';
 export * from './esign-reauth.js';
 /** Tâches : endpoints ajoutés par M0-46 (`GET /tasks/today`, `POST /tasks`). */
 export * from './tasks.js';
+/** Contenu d'une version : endpoint ajouté pour l'éditeur (M0-35). */
+export * from './version-content.js';
 /**
  * Endpoints ajoutés au catalogue de M0 (référentiels, tâches, réauthentification), hors de
  * `M0_ROUTES` : à servir dans l'OpenAPI de l'API.

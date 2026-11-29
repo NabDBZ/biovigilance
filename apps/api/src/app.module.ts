@@ -14,7 +14,12 @@ import fastifyMultipart from '@fastify/multipart';
 import type { ApiRouteDef, AuthzService, BiovigilModuleManifest } from '@biovigil/contracts';
 import { m0Api } from '@biovigil/contracts';
 import { auditApiModule } from './m0-core/audit/index.js';
-import { CoreModule, type ApiConfig, type CoreModuleOptions } from './m0-core/core.module/index.js';
+import {
+  CoreModule,
+  corsOrigins,
+  type ApiConfig,
+  type CoreModuleOptions,
+} from './m0-core/core.module/index.js';
 import { ApiFilesModule } from './m0-core/files/index.js';
 import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
 import type { PlatformServices } from './m0-core/platform/index.js';
@@ -178,6 +183,7 @@ export class AppModule {
             ...(esignModule ? ESIGN_ROUTES : []),
             ...(referentials ? REFERENTIAL_ROUTES : []),
             ...(tasks ? TASK_ROUTES : []),
+            ...(documents ? m0Api.M0_VERSION_CONTENT_ROUTES : []),
             ...modules.flatMap((m) => m.routes ?? []),
           ],
           ...(options.authz ? { authz: options.authz } : {}),
@@ -224,6 +230,27 @@ export async function createApiApplication(
     { logger: logLevels(options.config), abortOnError: false },
   );
   app.enableShutdownHooks();
+  // CORS avec témoins pour les seules origines admises (application web sur une autre origine).
+  const origins = new Set(corsOrigins(options.config));
+  if (origins.size > 0) {
+    const fastify = app.getHttpAdapter().getInstance();
+    fastify.addHook('onRequest', async (req, reply) => {
+      const origin = req.headers.origin;
+      if (!origin || !origins.has(origin)) return;
+      reply.header('access-control-allow-origin', origin);
+      reply.header('access-control-allow-credentials', 'true');
+      reply.header('vary', 'Origin');
+      if (req.method === 'OPTIONS') {
+        reply.header('access-control-allow-methods', 'GET,POST,PUT,PATCH,DELETE');
+        reply.header(
+          'access-control-allow-headers',
+          'content-type,accept,accept-language,x-correlation-id',
+        );
+        reply.header('access-control-max-age', '600');
+        await reply.code(204).send();
+      }
+    });
+  }
   // Téléversements `multipart/form-data` (`POST /api/v1/m0/files`) ; la taille est contrôlée par
   // l'intercepteur des fichiers (`MAX_UPLOAD_BYTES`).
   await app.register(fastifyMultipart as never, {

@@ -688,6 +688,9 @@ export class PrismaDeadlineService {
     if (filter.status?.length) where.status = { in: filter.status };
     if (filter.module) where.module = filter.module;
     if (filter.ownerUserId) where.ownerUserId = filter.ownerUserId;
+    if (filter.rule) where.ruleCode = filter.rule;
+    if (filter.entityType) where.entityType = filter.entityType;
+    if (filter.entityId) where.entityId = filter.entityId;
     const and: Prisma.DeadlineWhereInput[] = [];
     if (filter.dueBefore) and.push({ dueAt: { lt: new Date(filter.dueBefore) } });
     if (page.cursor) {

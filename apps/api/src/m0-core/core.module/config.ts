@@ -37,9 +37,15 @@ export const apiEnvSchema = baseEnvSchema
     AUTH_EVENT_HMAC_KEY: z.string().min(32).optional(),
     /**
      * Page de retour de la réauthentification de signature (application web, enregistrée auprès
-     * de l'IdP) ; défaut : `<WEB_BASE_URL>/fr/esign/return`.
+     * de l'IdP ; écran E9 de M0-35) ; défaut : `<WEB_BASE_URL>/fr/documents/sign/callback`.
      */
     ESIGN_REAUTH_REDIRECT_URI: z.string().url().optional(),
+    /**
+     * Origines admises en CORS avec témoins (application web servie sur une autre origine que
+     * l'API, ex. `pnpm dev:all`), séparées par des virgules. Défaut : `WEB_BASE_URL` en
+     * développement et en test ; aucune ailleurs (même origine derrière le mandataire inverse).
+     */
+    API_CORS_ORIGINS: z.string().optional(),
     /** Émetteur des jetons `client_credentials` des comptes de service (lot M0-15). */
     SERVICE_ACCOUNT_ISSUER: z.string().url().optional(),
     /** Audience attendue de ces jetons (identifiant de l'API BioVigil chez l'IdP). */
@@ -82,4 +88,16 @@ export function configHash(config: ApiConfig): string {
     OIDC_MODE: config.OIDC_MODE,
   };
   return createHash('sha256').update(JSON.stringify(safe)).digest('hex');
+}
+
+/** Origines admises en CORS (voir `API_CORS_ORIGINS`). */
+export function corsOrigins(config: ApiConfig): string[] {
+  const raw =
+    config.API_CORS_ORIGINS ??
+    (isDevelopmentLike(config) ? new URL(config.WEB_BASE_URL).origin : '');
+  return raw
+    .split(',')
+    .map((o) => o.trim())
+    .filter((o) => o.length > 0)
+    .map((o) => new URL(o).origin);
 }

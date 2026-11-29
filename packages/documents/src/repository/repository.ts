@@ -26,6 +26,7 @@ import {
   type Confidentiality,
   type CreateDocumentInput,
   type DocumentLinkRole,
+  type DocLanguage,
   type DocumentType,
   type DocumentVersionStatus,
   type DocumentView,
@@ -89,6 +90,10 @@ export interface DocumentListQuery {
   entity?: EntityRef;
   types?: DocumentType[];
   status?: DocumentVersionStatus[];
+  /** Langue du document. */
+  language?: DocLanguage;
+  /** Recherche dans le numéro et le titre (sans distinction de casse). */
+  q?: string;
   cursor?: string;
   limit?: number;
 }
@@ -235,6 +240,7 @@ export class DocumentRepository {
       })),
       signatures,
       steps: version.signatureSteps.map((s) => ({
+        id: s.id as UUID,
         order: s.order,
         meaning: s.meaning,
         ...(s.assigneeUserId || s.assigneeRole
@@ -300,6 +306,15 @@ export class DocumentRepository {
       where: {
         deletedAt: null,
         ...(query.types?.length ? { type: { in: query.types } } : {}),
+        ...(query.language ? { language: query.language } : {}),
+        ...(query.q
+          ? {
+              OR: [
+                { number: { contains: query.q, mode: 'insensitive' as const } },
+                { title: { contains: query.q, mode: 'insensitive' as const } },
+              ],
+            }
+          : {}),
         ...(query.entity
           ? {
               links: {
@@ -667,6 +682,46 @@ export class DocumentRepository {
   }
 
   /** `DocumentService.updateContent` : brouillon seulement (`LOCKED` sinon), révision optimiste. */
+  /**
+   * Contenu d'une version (`GET /document-versions/{id}/content`) : brouillon en cours et sa
+   * révision, ou contenu figé et instantané des champs fusionnés à partir de `in_review`.
+   * Lecture contrôlée comme celle du document (confidentialité, politiques ABAC).
+   */
+  async getContent(
+    ctx: RequestContext,
+    versionId: UUID,
+  ): Promise<{
+    tiptapJson: JsonValue;
+    revision: number;
+    mergeSnapshot?: Record<
+      string,
+      { value: string | null; resolvedAt?: string; sourceRef?: EntityRef }
+    >;
+  }> {
+    const { version, document } = await this.requireVersion(versionId);
+    await this.assertRead(ctx, document);
+    if (version.contentFormat !== 'tiptap_json') {
+      throw new BiovigilError('VALIDATION', 'core.documents.errors.binaryContent');
+    }
+    const frozen = version.status !== 'draft';
+    const content = (
+      frozen ? (version.frozenContent ?? version.contentRef) : version.contentRef
+    ) as JsonValue | null;
+    const snapshot = frozen ? (version.mergeSnapshot as Record<string, unknown> | null) : null;
+    return {
+      tiptapJson: content ?? { type: 'doc', content: [] },
+      revision: version.revision,
+      ...(snapshot && Object.keys(snapshot).length > 0
+        ? {
+            mergeSnapshot: snapshot as Record<
+              string,
+              { value: string | null; resolvedAt?: string; sourceRef?: EntityRef }
+            >,
+          }
+        : {}),
+    };
+  }
+
   async updateContent(
     ctx: RequestContext,
     versionId: UUID,

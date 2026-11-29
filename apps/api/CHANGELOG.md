@@ -4,6 +4,11 @@
 
 ### INT-D1 Intégration D1
 
+- **Écran documentaire (M0-35)** : `GET /document-versions/{id}/content` (OpenAPI), filtres des
+  documents (`language`, `q`) et des échéances (`rule`, `entityType`, `entityId`), `steps[].id` ;
+  CORS avec témoins pour l'application web (`API_CORS_ORIGINS`, défaut `WEB_BASE_URL` en
+  développement et en test) ; retour de réauthentification par défaut
+  `<WEB_BASE_URL>/fr/documents/sign/callback`.
 - **Signatures (M0-25)** : `ApiAppOptions.esign` monte `EsignApiModule` sur les services de
   plateforme réels ; le service injecte le cycle de vie (`biovigil:api:DocumentLifecycle`,
   `ApiDocumentsModule` global) : `assertCanSign` au défi, `onSignatureApplied` dans la transaction
@@ -11,7 +16,7 @@
   (`lateSignatureRecords`) : l'accès direct provisoire `PrismaSignatureRecords` n'est plus utilisé
   quand les signatures sont montées. `ESIGN_ENTITY_TYPES` au registre des types d'audit (doublon
   `signature` du dépôt retiré). Variable `ESIGN_REAUTH_REDIRECT_URI` (défaut
-  `<WEB_BASE_URL>/fr/esign/return`) ; réauthentification en attente et preuves de déclaration dans
+  `<WEB_BASE_URL>/fr/documents/sign/callback`, page de retour de l'écran E9) ; réauthentification en attente et preuves de déclaration dans
   Redis si `REDIS_URL` est défini. Routes de réauthentification à l'OpenAPI
   (`m0Api.M0_ESIGN_REAUTH_ROUTES`).
 - **Sessions (M0-12)** : politique `sessionPolicyOptions(...)` appliquée à la connexion (MFA

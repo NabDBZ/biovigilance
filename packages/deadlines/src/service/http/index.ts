@@ -96,6 +96,9 @@ export class DeadlinesController {
         ...(q.dueBefore ? { dueBefore: q.dueBefore } : {}),
         ...(q.module ? { module: q.module } : {}),
         ...(q.ownerUserId ? { ownerUserId: q.ownerUserId } : {}),
+        ...(q.rule ? { rule: q.rule } : {}),
+        ...(q.entityType ? { entityType: q.entityType } : {}),
+        ...(q.entityId ? { entityId: q.entityId as UUID } : {}),
       },
       { ...(q.cursor ? { cursor: q.cursor } : {}), ...(q.limit ? { limit: q.limit } : {}) },
     );

@@ -255,6 +255,10 @@ export const documentsQuerySchema = pageRequestQuerySchema.extend({
   entityId: uuidSchema.optional(),
   type: csvQuery(documentTypeSchema).optional(),
   status: csvQuery(documentVersionStatusSchema).optional(),
+  /** Langue du document (demande `2026-11-29-m0-documents-ui` §4). */
+  language: docLanguageSchema.optional(),
+  /** Recherche dans le numéro et le titre (sans distinction de casse). */
+  q: z.string().trim().min(1).max(200).optional(),
 });
 
 /** Corps de `PUT /document-versions/{id}/content`. */
@@ -505,6 +509,14 @@ export const deadlinesQuerySchema = pageRequestQuerySchema.extend({
   dueBefore: isoInstantSchema.optional(),
   module: moduleCodeSchema.optional(),
   ownerUserId: uuidSchema.optional(),
+  /** Code de la règle (ex. `CORE_SIGNATURE_STEP`). */
+  rule: z
+    .string()
+    .regex(/^(CORE|M[1-8])_[A-Z0-9_]+$/)
+    .optional(),
+  /** Entité de l'échéance (ex. `signature_step` et son identifiant). */
+  entityType: entityTypeSchema.optional(),
+  entityId: uuidSchema.optional(),
 });
 
 /** Corps de `POST /deadlines/{id}/waive`. */

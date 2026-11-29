@@ -64,7 +64,8 @@ export interface AssembleApiOptions {
 /** Page de retour de la réauthentification de signature. */
 export function esignReauthRedirectUri(config: ApiConfig): string {
   return (
-    config.ESIGN_REAUTH_REDIRECT_URI ?? `${config.WEB_BASE_URL.replace(/\/$/, '')}/fr/esign/return`
+    config.ESIGN_REAUTH_REDIRECT_URI ??
+    `${config.WEB_BASE_URL.replace(/\/$/, '')}/fr/documents/sign/callback`
   );
 }
 

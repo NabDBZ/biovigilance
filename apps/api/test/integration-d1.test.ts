@@ -5,7 +5,7 @@
  */
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CORE_DEADLINE_RULES, type UUID } from '@biovigil/contracts';
+import { CORE_DEADLINE_RULES, m0Api, versionViewSchema, type UUID } from '@biovigil/contracts';
 import { ManifestRegistry } from '../src/m0-core/manifest-loader/index.js';
 import { M0_ENTITY_TYPES, M0_MANIFEST } from '../src/m0-core/platform/index.js';
 import { hasDatabase } from './support/scratch-db.js';
@@ -152,6 +152,90 @@ describe.skipIf(!hasDatabase)(
         where: { ruleCode: 'CORE_SIGNATURE_STEP' },
       });
       expect(closed.every((r) => r.status !== 'open')).toBe(true);
+    });
+
+    it('REQ-M0-025 REQ-M0-033 : écran documentaire (M0-35) — contenu d’une version, étapes identifiées, échéances filtrées, CORS', async () => {
+      const writer = env.as(ids.writer!, ['pv_specialist']);
+      const created = await request(server())
+        .post('/api/v1/m0/documents')
+        .set(writer)
+        .send({
+          type: 'sop',
+          title: 'SOP fictive de l’éditeur',
+          module: 'm0',
+          language: 'fr',
+          classificationCode: NODE_CODE,
+          source: { kind: 'generated', tiptapJson: sopContent('Brouillon synthétique.') },
+        });
+      expect(created.status).toBe(201);
+      const versionId = created.body.currentVersion.id as string;
+      // Filtres de la bibliothèque : texte (titre ou numéro) et langue.
+      const found = await request(server())
+        .get('/api/v1/m0/documents')
+        .query({ q: 'ÉDITEUR', language: 'fr' })
+        .set(writer);
+      expect(found.body.items.map((d: { id: string }) => d.id)).toEqual([created.body.id]);
+      const english = await request(server())
+        .get('/api/v1/m0/documents')
+        .query({ q: 'éditeur', language: 'en' })
+        .set(writer);
+      expect(english.body.items).toEqual([]);
+      const draft = await request(server())
+        .get(`/api/v1/m0/document-versions/${versionId}/content`)
+        .set(writer);
+      expect(draft.status).toBe(200);
+      const content = m0Api.versionContentSchema.parse(draft.body);
+      expect(content.revision).toBe(0);
+      expect(JSON.stringify(content.tiptapJson)).toContain('Brouillon synthétique.');
+      expect(content.mergeSnapshot).toBeUndefined();
+      const saved = await request(server())
+        .put(`/api/v1/m0/document-versions/${versionId}/content`)
+        .set(writer)
+        .send({ tiptapJson: sopContent('Brouillon révisé.'), revision: content.revision });
+      expect(saved.body).toEqual({ revision: 1 });
+      const review = await request(server())
+        .post(`/api/v1/m0/document-versions/${versionId}/submit-for-review`)
+        .set(writer);
+      expect(review.status).toBe(200);
+      const steps = versionViewSchema.parse(review.body).steps;
+      expect(steps.every((st) => typeof st.id === 'string')).toBe(true);
+      const frozen = await request(server())
+        .get(`/api/v1/m0/document-versions/${versionId}/content`)
+        .set(writer);
+      expect(JSON.stringify(frozen.body.tiptapJson)).toContain('Brouillon révisé.');
+      // Sans identité : refusé (401).
+      const anonymous = await request(server()).get(
+        `/api/v1/m0/document-versions/${versionId}/content`,
+      );
+      expect(anonymous.status).toBe(401);
+      // Échéance de l'étape 1, retrouvée par la règle et l'entité `signature_step`.
+      const filtered = await request(server())
+        .get('/api/v1/m0/deadlines')
+        .query({
+          rule: 'CORE_SIGNATURE_STEP',
+          entityType: 'signature_step',
+          entityId: steps[0]?.id,
+        })
+        .set(env.as(ids.qa!, ['qa']));
+      expect(filtered.status).toBe(200);
+      expect(filtered.body.items).toHaveLength(1);
+      expect(filtered.body.items[0].entity).toMatchObject({
+        type: 'signature_step',
+        id: steps[0]?.id,
+      });
+
+      // CORS : l'application web (`WEB_BASE_URL`, autre origine en développement) seulement.
+      const preflight = await request(server())
+        .options('/api/v1/m0/documents')
+        .set('origin', 'http://localhost:3000')
+        .set('access-control-request-method', 'POST');
+      expect(preflight.status).toBe(204);
+      expect(preflight.headers['access-control-allow-origin']).toBe('http://localhost:3000');
+      expect(preflight.headers['access-control-allow-credentials']).toBe('true');
+      const foreign = await request(server())
+        .get('/api/v1/health')
+        .set('origin', 'https://autre.example.test');
+      expect(foreign.headers['access-control-allow-origin']).toBeUndefined();
     });
   },
 );
