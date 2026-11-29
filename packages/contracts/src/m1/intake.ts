@@ -167,6 +167,12 @@ export const intakeViewSchema = z
     specialSituations: z.array(specialSituationSchema),
     exclusionRationale: z.string().max(2000).optional(),
     caseId: uuidSchema.optional(),
+    /**
+     * Compte à rebours de la boîte de réception (§9.2) : aperçu par le moteur d'échéances de
+     * l'échéance la plus courte (`M1_HC_SERIOUS_DOMESTIC_ADR_15D`) depuis le jour 0, ou depuis la
+     * réception tant que le jour 0 n'est pas fixé (valeur prudente).
+     */
+    dueAt: isoInstantSchema.optional(),
     createdAt: isoInstantSchema,
   })
   .strict();
@@ -398,3 +404,62 @@ export const literatureCaseSearchResultSchema = z.array(
 
 /** Référence de l'origine d'un cas (issue M3 ou plainte M4), reprise dans `icsr.case.created`. */
 export const caseSourceRefSchema = entityRefSchema;
+
+// ───────────────────────────── Formulaires de réception (§9.1) ─────────────────────────────
+
+const formText = (max: number) => z.string().trim().min(1).max(max);
+
+/** Déclarant d'un formulaire de réception (formulaire interne, appel). */
+export const aeFormReporterSchema = z
+  .object({
+    /** L'employé est lui-même le déclarant (ex. effet qu'il a observé ou subi). */
+    isSelf: z.boolean().default(false),
+    name: piiTextInput(200, 'nom du déclarant').optional(),
+    contact: piiTextInput(500, 'coordonnées du déclarant').optional(),
+    qualification: reporterQualificationSchema.optional(),
+    consentToContact: z.boolean().optional(),
+  })
+  .strict();
+
+/** Patient d'un formulaire de réception. */
+export const aeFormPatientSchema = z
+  .object({
+    initials: piiTextInput(20, 'initiales du patient').optional(),
+    age: piiTextInput(50, 'âge du patient').optional(),
+    sex: sexSchema.optional(),
+    descriptor: piiTextInput(500, 'autre descripteur du patient').optional(),
+  })
+  .strict();
+
+/** Produit d'un formulaire de réception. */
+export const aeFormProductSchema = z
+  .object({
+    name: formText(200),
+    din: z
+      .string()
+      .regex(/^\d{8}$/)
+      .optional(),
+    lot: formText(50).optional(),
+  })
+  .strict();
+
+/** Effet décrit dans un formulaire de réception. */
+export const aeFormEventSchema = z
+  .object({ description: piiTextInput(5000, 'description de l’effet') })
+  .strict();
+
+/** Corps de `POST /intakes/internal-form` (formulaire « Déclarer un effet indésirable », §9.1). */
+export const internalAeFormSchema = z
+  .object({
+    /** Date et heure de connaissance par l'employé (donc par Biomed), UTC. */
+    awareAt: isoInstantSchema,
+    reporter: aeFormReporterSchema,
+    patient: aeFormPatientSchema.default({}),
+    products: z.array(aeFormProductSchema).min(1).max(10),
+    event: aeFormEventSchema,
+    additionalInfo: piiTextInput(5000, 'renseignements complémentaires').optional(),
+    attachmentIds: z.array(uuidSchema).max(20).default([]),
+  })
+  .strict();
+/** Corps du formulaire interne. */
+export type InternalAeFormBody = z.infer<typeof internalAeFormSchema>;

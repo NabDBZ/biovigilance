@@ -4,13 +4,15 @@
  *
  * @packageDocumentation
  */
-import { Body, Controller, Get, HttpCode, Inject, Param, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, Req } from '@nestjs/common';
 import type { UUID } from '@biovigil/contracts';
 import {
   caseIdParamsSchema,
   caseVersionParamsSchema,
   m1SignChallengeResultSchema,
   messageGenerateBodySchema,
+  messageListQuerySchema,
+  messageListResultSchema,
   messageSubmitBodySchema,
   messageSubmitResultSchema,
   messageViewSchema,
@@ -47,6 +49,17 @@ export class SubmissionController {
     return (await this.service.listForCase(toServiceContext(req), id)).map((m) =>
       messageViewSchema.parse(m),
     );
+  }
+
+  @Get('messages')
+  @RequirePermission('m1.message.read')
+  async listAll(@Query() query: unknown, @Req() req: unknown) {
+    const q = messageListQuerySchema.parse(query ?? {});
+    const items = await this.service.list(toServiceContext(req), {
+      ...(q.status ? { status: q.status.split(',') } : {}),
+      ...(q.limit ? { limit: q.limit } : {}),
+    });
+    return messageListResultSchema.parse({ items });
   }
 
   @Get('messages/:id')

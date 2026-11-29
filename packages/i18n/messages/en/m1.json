@@ -4,6 +4,355 @@
     "description": "Adverse reaction reports and E2B(R3)"
   },
   "nav": {
-    "main": "Individual cases (ICSR)"
+    "main": "Individual cases (ICSR)",
+    "section": "Pharmacovigilance",
+    "intake": "Intake",
+    "cases": "Cases",
+    "acks": "Acknowledgements",
+    "dashboard": "Dashboard"
+  },
+  "common": {
+    "loading": "Loading…",
+    "empty": "—",
+    "masked": "•••• (masked)",
+    "errors": {
+      "FORBIDDEN": "You do not have the required permission.",
+      "NOT_FOUND": "Item not found.",
+      "VALIDATION": "The data entered is invalid.",
+      "CONFLICT": "Conflict with the current state; reload the page.",
+      "INVALID_STATE": "Action not possible in the current case state.",
+      "LOCKED": "The version is locked (signed).",
+      "NETWORK": "Service unreachable.",
+      "CONTRACT": "Unexpected response from the service.",
+      "generic": "An error occurred."
+    },
+    "countdown": {
+      "none": "No deadline",
+      "remaining": "{days} d {hours} h {minutes} min left",
+      "overdue": "Overdue by {days} d {hours} h {minutes} min"
+    }
+  },
+  "intake": {
+    "title": "Adverse event intake",
+    "form": {
+      "title": "Report an adverse event",
+      "intro": "Any Biomed employee forwards here, without delay, any adverse event they learn of. The four minimum criteria guide the entry; do not try to assess the case.",
+      "awareAt": "Date and time of awareness",
+      "awareAtHint": "When you learned of the event (Eastern time).",
+      "criteria": {
+        "reporter": "Identifiable reporter",
+        "patient": "Identifiable patient",
+        "product": "Suspect product",
+        "event": "Adverse event"
+      },
+      "reporterName": "Reporter name or role",
+      "qualification": "Qualification",
+      "choose": "— Choose —",
+      "qualifications": {
+        "physician": "Physician",
+        "pharmacist": "Pharmacist",
+        "other_hcp": "Other health professional",
+        "lawyer": "Lawyer",
+        "consumer": "Consumer or patient"
+      },
+      "initials": "Initials",
+      "age": "Age",
+      "sex": "Sex",
+      "sexes": { "female": "Female", "male": "Male", "unknown": "Unknown" },
+      "product": "Product name",
+      "event": "Event description",
+      "submit": "Send to pharmacovigilance",
+      "ack": "Thank you. Your report is recorded under number {number}.",
+      "another": "Report another event"
+    },
+    "inbox": {
+      "title": "PV inbox",
+      "empty": "No intake.",
+      "caption": "Intakes, most recent first; countdown to day 0 + 15 days.",
+      "number": "Number",
+      "channel": "Channel",
+      "status": "Status",
+      "receivedAt": "Received",
+      "due": "Indicative deadline",
+      "case": "Case",
+      "openCase": "Open case",
+      "noCase": "No case"
+    }
+  },
+  "channels": {
+    "web_form": "Internal form",
+    "email": "Email",
+    "phone": "Phone",
+    "partner": "Partner",
+    "literature": "Literature",
+    "quality_complaint": "Quality complaint",
+    "canada_vigilance": "Canada Vigilance",
+    "hospital": "Hospital",
+    "social_media": "Social media",
+    "patient_support_program": "Patient support program",
+    "market_research": "Market research",
+    "regulatory_foreign": "Foreign authority",
+    "other": "Other"
+  },
+  "intakeStatuses": {
+    "received": "Received",
+    "incomplete": "Incomplete",
+    "valid": "Valid",
+    "non_case_information": "Non-case information",
+    "linked_new_case": "Linked to a new case",
+    "linked_followup": "Linked to a follow-up",
+    "duplicate": "Duplicate",
+    "out_of_scope": "Out of scope"
+  },
+  "statuses": {
+    "data_entry": "Data entry",
+    "coding": "Coding",
+    "triage": "Triage",
+    "medical_review": "Medical review",
+    "approval": "Approval",
+    "submission_pending": "To submit",
+    "submitted": "Submitted",
+    "submission_rejected": "Submission rejected",
+    "acknowledged": "Acknowledged",
+    "closed_pending_followup": "Closed, follow-up pending",
+    "nullification_pending": "Nullification pending",
+    "nullified": "Nullified",
+    "closed": "Closed"
+  },
+  "roles": {
+    "pv_specialist": "PV specialist",
+    "medical_reviewer": "Medical reviewer",
+    "pv_head": "Head of PV",
+    "none": "None"
+  },
+  "next": {
+    "complete_data_entry": "Complete data entry",
+    "code_meddra": "Code with MedDRA",
+    "confirm_triage": "Confirm triage",
+    "sign_review": "Sign the medical review",
+    "sign_approval": "Sign the approval",
+    "generate_and_submit": "Generate and submit the E2B",
+    "await_ack": "Await acknowledgement",
+    "correct_and_resubmit": "Correct and resubmit",
+    "followup_or_close": "Follow up or close",
+    "await_nullification_ack": "Await nullification acknowledgement",
+    "none": "None"
+  },
+  "rules": {
+    "M1_HC_SERIOUS_DOMESTIC_ADR_15D": "Serious domestic ADR: 15 days",
+    "M1_HC_SERIOUS_UNEXPECTED_FOREIGN_ADR_15D": "Serious unexpected foreign ADR: 15 days",
+    "M1_HC_DOMESTIC_UNUSUAL_LOE_15D": "Unusual domestic lack of efficacy: 15 days",
+    "M1_HC_SIGNIFICANT_FOLLOWUP_15D": "Significant follow-up: 15 days",
+    "M1_HC_NULLIFICATION_INTERNAL_15D": "Nullification (internal timeline)",
+    "M1_HC_AMENDMENT_INTERNAL_30D": "Amendment (internal timeline)",
+    "M1_HC_ACK_EXPECTED_2BD": "Acknowledgement expected",
+    "M1_HC_ACK_REJECT_RESUBMIT_1BD": "Resubmission after rejection",
+    "M1_PARTNER_OUTBOUND_SERIOUS": "Send to partner (serious)",
+    "M1_PARTNER_OUTBOUND_NONSERIOUS": "Send to partner (non-serious)",
+    "M1_PARTNER_INBOUND_TIMELINESS": "Partner timeliness",
+    "M1_PARTNER_RECONCILIATION": "Partner reconciliation",
+    "M1_INT_FOLLOWUP_ATTEMPTS": "Follow-up attempts",
+    "M1_INT_PREGNANCY_OUTCOME": "Pregnancy outcome",
+    "M1_RSD_ALERT_TO_M4": "Designated substance alert",
+    "M1_MEDDRA_UPVERSION": "MedDRA version change"
+  },
+  "sexes": { "male": "Male", "female": "Female", "unknown": "Unknown", "masked": "Masked" },
+  "versionKinds": {
+    "initial": "initial",
+    "followup": "follow-up",
+    "amendment": "amendment",
+    "nullification": "nullification"
+  },
+  "messageStatuses": {
+    "generated": "Generated",
+    "validation_failed": "Validation failed",
+    "valid": "Valid",
+    "approved_for_submission": "Approved for submission",
+    "queued": "Queued",
+    "sent": "Sent",
+    "ack_accepted": "Accepted (AA)",
+    "ack_error": "Error (AE)",
+    "ack_rejected": "Rejected (AR)",
+    "superseded": "Superseded"
+  },
+  "ackCodes": { "AA": "AA — accepted", "AE": "AE — error", "AR": "AR — rejected" },
+  "cases": {
+    "title": "Individual cases",
+    "empty": "No case.",
+    "caption": "Cases, most recent first; nearest deadline, owner and next action.",
+    "number": "Number",
+    "status": "Status",
+    "seriousness": "Seriousness",
+    "due": "Deadline",
+    "owner": "Owner",
+    "nextAction": "Next action",
+    "serious": "Serious",
+    "nonSerious": "Non-serious"
+  },
+  "workspace": {
+    "title": "Case {number}",
+    "loadingTitle": "Case",
+    "banner": "Case summary",
+    "status": "Status",
+    "deadline": "Deadline",
+    "owner": "Owner",
+    "nextAction": "Next action",
+    "seriousness": "Seriousness",
+    "country": "Country of occurrence",
+    "tabs": {
+      "label": "Case sections",
+      "general": "General",
+      "coding": "MedDRA coding",
+      "triage": "Triage",
+      "narrative": "Narrative",
+      "causality": "Causality",
+      "review": "Review and signature",
+      "e2b": "E2B submission",
+      "acks": "Acknowledgements"
+    },
+    "general": {
+      "caseNumber": "Case number",
+      "day0": "Day 0",
+      "version": "Version",
+      "versionValue": "{no} ({kind})",
+      "meddra": "MedDRA version",
+      "reporters": "Reporters",
+      "patient": "Patient",
+      "fields": {
+        "givenName": "Given name",
+        "familyName": "Family name",
+        "phone": "Phone",
+        "email": "Email",
+        "initials": "Initials",
+        "birthDate": "Date of birth",
+        "sex": "Sex"
+      },
+      "unmaskedNotice": "Personal information displayed (reason: {reason}). This access is recorded in the audit trail.",
+      "mask": "Mask again",
+      "unmaskReason": "Reason for unmasking",
+      "unmaskHint": "Personal information is masked by default; unmasking requires a reason and is audited.",
+      "unmask": "Unmask",
+      "reasons": {
+        "medical_assessment": "Medical assessment",
+        "followup_contact": "Follow-up contact",
+        "duplicate_assessment": "Duplicate assessment",
+        "regulatory_request": "Authority or partner request",
+        "data_quality_check": "Data quality check"
+      }
+    },
+    "coding": {
+      "caption": "Reactions and MedDRA terms (version {version})",
+      "verbatim": "Reporter's term",
+      "llt": "LLT",
+      "pt": "PT",
+      "soc": "Primary SOC",
+      "notCoded": "Not coded",
+      "target": "Reaction to code",
+      "search": "Search an LLT",
+      "searchButton": "Search",
+      "noHit": "No term found.",
+      "hits": "Terms found",
+      "hit": "{llt} → PT {pt} ({soc})",
+      "nonCurrent": "Non-current LLT",
+      "use": "Use this term",
+      "coded": "Term saved."
+    },
+    "triage": {
+      "caption": "Seriousness by reaction (E.i.3.2 criteria)",
+      "reaction": "Reaction",
+      "criteria": "Seriousness criteria",
+      "source": "Source",
+      "serious": {
+        "seriousDeath": "Death",
+        "seriousLifeThreat": "Life-threatening",
+        "seriousHospital": "Hospitalisation",
+        "seriousDisability": "Disability",
+        "seriousCongenital": "Congenital anomaly",
+        "seriousOtherMedical": "Other medically important"
+      },
+      "nonSerious": "Non-serious",
+      "sources": { "reporter": "Reporter", "company": "Biomed", "both": "Reporter and Biomed" },
+      "hint": "The seriousness given by the reporter is never downgraded. Confirming schedules the regulatory deadlines.",
+      "decisions": "Reportability decisions",
+      "decision": "Reportable: {rule}",
+      "notReportable": "Not expedited",
+      "confirm": "Confirm triage",
+      "confirmed": "Triage confirmed."
+    },
+    "narrative": {
+      "hint": "H.1 narrative: do not enter any name, date of birth or record number.",
+      "en": "Narrative (English)",
+      "fr": "Narrative (French)",
+      "draft": "Propose a draft",
+      "save": "Save narrative",
+      "drafted": "Draft proposed from the structured fields.",
+      "saved": "Narrative saved."
+    },
+    "causality": {
+      "implicit": "Spontaneous case: implied causality.",
+      "explicit": "Solicited case: an assessment is required for each pair.",
+      "caption": "Suspect product × reaction matrix",
+      "pair": "Pair",
+      "current": "Reasonable possibility",
+      "whoUmc": "WHO-UMC assessment",
+      "pairValue": "Product {product} × reaction {reaction}",
+      "missing": "Assessment missing",
+      "possible": "Yes",
+      "notPossible": "No",
+      "whoUmcFor": "WHO-UMC assessment of product {product} and reaction {reaction}",
+      "none": "— None —",
+      "categories": {
+        "certain": "Certain",
+        "probable_likely": "Probable",
+        "possible": "Possible",
+        "unlikely": "Unlikely",
+        "conditional_unclassified": "Conditional",
+        "unassessable_unclassifiable": "Unassessable"
+      },
+      "save": "Save assessment",
+      "saved": "Assessment saved."
+    },
+    "review": {
+      "hint": "Move the case forward, then sign: signing requires re-authentication with multi-factor authentication.",
+      "toCoding": "Move to coding",
+      "toTriage": "Move to triage",
+      "toReview": "Send to medical review",
+      "signReviewed": "Sign the medical review",
+      "signApproved": "Sign the approval",
+      "statement": "By signing, you attest that you reviewed the displayed case version; the signature is bound to its snapshot.",
+      "moved": "Case status updated."
+    },
+    "e2b": {
+      "status": "Status:",
+      "errors": "Validation errors: {count}",
+      "generate": "Generate the E2B message",
+      "submit": "Submit to Health Canada (signature)",
+      "none": "No message.",
+      "generated": "Message generated and validated."
+    },
+    "acks": {
+      "title": "Acknowledgements",
+      "ack": "ACK {code} / {message} received on",
+      "none": "No message sent."
+    }
+  },
+  "acks": {
+    "title": "E2B acknowledgement tracking",
+    "empty": "No message.",
+    "caption": "E2B messages, most recent first, and their latest acknowledgement.",
+    "case": "Case",
+    "message": "Message",
+    "status": "Status",
+    "sentAt": "Sent",
+    "ack": "Acknowledgement",
+    "pending": "Pending"
+  },
+  "sign": {
+    "title": "Electronic signature",
+    "working": "Signing…",
+    "missing": "Invalid or expired re-authentication return; start again from the case.",
+    "doneCase": "Case version signed.",
+    "doneMessage": "E2B message signed and submitted.",
+    "back": "Back to the case"
   }
 }

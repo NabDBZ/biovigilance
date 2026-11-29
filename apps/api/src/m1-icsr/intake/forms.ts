@@ -6,68 +6,28 @@
  * composé dans le texte libre initial de l'intake (`summaryFree`), **chiffré** par le codec de M1.
  * Seuls des booléens « critère renseigné » sortent du texte, pour l'audit (sans PII).
  *
- * Les corps de `POST /intakes/internal-form`, `/intakes/phone` et `/intakes/email` sont définis
- * ici (demande de contrat pour les verser à `@biovigil/contracts/m1`) ; `POST /intakes` garde
- * `intakeCreateDtoSchema`.
+ * Le corps de `POST /intakes/internal-form` est au contrat (`internalAeFormSchema`, utilisé par
+ * l'écran §9.1) ; ceux de `/intakes/phone` et `/intakes/email` sont définis ici ; `POST /intakes`
+ * garde `intakeCreateDtoSchema`.
  *
  * @packageDocumentation
  */
 import { isoInstantSchema, uuidSchema } from '@biovigil/contracts';
-import { piiTextInput, reporterQualificationSchema, sexSchema } from '@biovigil/contracts/m1';
+import {
+  aeFormEventSchema,
+  aeFormPatientSchema,
+  aeFormProductSchema,
+  aeFormReporterSchema,
+  internalAeFormSchema,
+  piiTextInput,
+} from '@biovigil/contracts/m1';
 import { z } from 'zod';
 
-const shortText = (max: number) => z.string().trim().min(1).max(max);
-
-/** Déclarant décrit dans un formulaire (PII). */
-const reporterSchema = z
-  .object({
-    /** L'employé est lui-même le déclarant (ex. effet qu'il a observé ou subi). */
-    isSelf: z.boolean().default(false),
-    name: piiTextInput(200, 'nom du déclarant').optional(),
-    contact: piiTextInput(500, 'coordonnées du déclarant').optional(),
-    qualification: reporterQualificationSchema.optional(),
-    consentToContact: z.boolean().optional(),
-  })
-  .strict();
-
-/** Patient décrit dans un formulaire (au moins un descripteur, REQ-M1-006). */
-const patientSchema = z
-  .object({
-    initials: piiTextInput(20, 'initiales du patient').optional(),
-    age: piiTextInput(50, 'âge du patient').optional(),
-    sex: sexSchema.optional(),
-    descriptor: piiTextInput(500, 'autre descripteur du patient').optional(),
-  })
-  .strict();
-
-const productSchema = z
-  .object({
-    name: shortText(200),
-    din: z
-      .string()
-      .regex(/^\d{8}$/)
-      .optional(),
-    lot: shortText(50).optional(),
-  })
-  .strict();
-
-const eventSchema = z
-  .object({ description: piiTextInput(5000, 'description de l’effet') })
-  .strict();
-
-/** Corps du formulaire interne (`POST /intakes/internal-form`, tout employé). */
-export const internalAeFormSchema = z
-  .object({
-    /** Date et heure de connaissance par l'employé (donc par Biomed), UTC. */
-    awareAt: isoInstantSchema,
-    reporter: reporterSchema,
-    patient: patientSchema.default({}),
-    products: z.array(productSchema).min(1).max(10),
-    event: eventSchema,
-    additionalInfo: piiTextInput(5000, 'renseignements complémentaires').optional(),
-    attachmentIds: z.array(uuidSchema).max(20).default([]),
-  })
-  .strict();
+const reporterSchema = aeFormReporterSchema;
+const patientSchema = aeFormPatientSchema;
+const productSchema = aeFormProductSchema;
+const eventSchema = aeFormEventSchema;
+export { internalAeFormSchema };
 /** Entrée du formulaire interne. */
 export type InternalAeForm = z.infer<typeof internalAeFormSchema>;
 

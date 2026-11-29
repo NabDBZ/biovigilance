@@ -20,7 +20,11 @@ import {
 } from '@nestjs/common';
 import type { RequestContext, UUID } from '@biovigil/contracts';
 import {
+  M1_UNMASK_REASONS,
+  caseGetQuerySchema,
   caseIdParamsSchema,
+  caseListResultSchema,
+  caseWorkspaceSchema,
   caseSignBodySchema,
   caseSignChallengeBodySchema,
   caseTransitionBodySchema,
@@ -28,10 +32,16 @@ import {
   intakeLinkBodySchema,
   intakeValidityBodySchema,
   type CaseStatus,
+  type M1UnmaskReason,
 } from '@biovigil/contracts/m1';
 import { RequirePermission, toServiceContext } from '@biovigil/identity/guard';
 import { z } from 'zod';
+import { compute } from '@biovigil/deadlines';
+import { M1_DEADLINE_RULES, intakeListQuerySchema, intakeViewSchema } from '@biovigil/contracts/m1';
 import { fail, m1Ref, type M1Platform } from '../common/platform.js';
+import { torontoIsoDate } from '../common/time.js';
+import type { IntakeRecord } from '../store/model.js';
+import { caseScope } from '../crypto/pii-fields.js';
 import { M1_TOKENS } from '../common/tokens.js';
 import type { CaseRecord } from '../store/model.js';
 import type { IcsrRepository } from '../store/repository.js';
@@ -70,6 +80,54 @@ export const NEXT_ACTION: Record<CaseStatus, string> = {
   closed: 'none',
 };
 
+/** Rôle responsable de la prochaine action selon l'état (§3.3, §4). */
+export const NEXT_OWNER: Record<
+  CaseStatus,
+  'pv_specialist' | 'medical_reviewer' | 'pv_head' | 'none'
+> = {
+  data_entry: 'pv_specialist',
+  coding: 'pv_specialist',
+  triage: 'pv_specialist',
+  medical_review: 'medical_reviewer',
+  approval: 'pv_head',
+  submission_pending: 'pv_head',
+  submitted: 'pv_specialist',
+  submission_rejected: 'pv_specialist',
+  acknowledged: 'pv_specialist',
+  closed_pending_followup: 'pv_specialist',
+  nullification_pending: 'pv_specialist',
+  nullified: 'none',
+  closed: 'none',
+};
+
+/**
+ * Déchiffre récursivement les champs PII (octets) d'une version (démasquage motivé : chaque
+ * déchiffrement est audité `view_pii` par `PiiCrypto`, finalité `display_unmasked`).
+ */
+async function unmaskPii(
+  p: M1Platform,
+  ctx: RequestContext,
+  caseId: UUID,
+  value: unknown,
+): Promise<unknown> {
+  if (value instanceof Uint8Array) {
+    return p.pii.decrypt(ctx, caseScope(caseId), value, 'display_unmasked');
+  }
+  if (Array.isArray(value)) {
+    const out: unknown[] = [];
+    for (const v of value) out.push(await unmaskPii(p, ctx, caseId, v));
+    return out;
+  }
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (!k.endsWith('Hmac')) out[k] = await unmaskPii(p, ctx, caseId, v);
+    }
+    return out;
+  }
+  return value;
+}
+
 /** Remplace récursivement les champs chiffrés (octets) par un masque (PII masquée par défaut). */
 export function maskPii(value: unknown): unknown {
   if (value instanceof Uint8Array) return { masked: true };
@@ -98,8 +156,43 @@ function summary(c: CaseRecord) {
     initialReceiptAt: c.initialReceiptAt,
     occurrenceCountry: c.occurrenceCountry ?? null,
     nextAction: NEXT_ACTION[c.status],
+    ownerRole: NEXT_OWNER[c.status],
     updatedAt: c.updatedAt,
   };
+}
+
+/** Règle la plus courte (15 j civils) : compte à rebours de la boîte de réception (§9.2). */
+const INTAKE_CLOCK_RULE = M1_DEADLINE_RULES.find(
+  (r) => r.code === 'M1_HC_SERIOUS_DOMESTIC_ADR_15D',
+);
+
+/** Vue d'une réception (PII masquée ; échéance indicative calculée par le moteur). */
+export function intakeView(i: IntakeRecord) {
+  const from = i.day0At ?? i.receivedAt;
+  const dueAt = INTAKE_CLOCK_RULE
+    ? compute(INTAKE_CLOCK_RULE, { day0: torontoIsoDate(from), day0At: from }).dueAt
+    : undefined;
+  return intakeViewSchema.parse({
+    id: i.id,
+    intakeNumber: i.intakeNumber,
+    channel: i.channel,
+    sourceNature: i.sourceNature,
+    status: i.status,
+    receivedAt: i.receivedAt,
+    ...(i.receivedByUserId ? { receivedByUserId: i.receivedByUserId } : {}),
+    awarenessPartyOrgId: i.awarenessPartyOrgId,
+    ...(i.partnerReceivedAt ? { partnerReceivedAt: i.partnerReceivedAt } : {}),
+    ...(i.day0At ? { day0At: i.day0At } : {}),
+    ...(i.externalRef ? { externalRef: i.externalRef } : {}),
+    ...(i.externalRefType ? { externalRefType: i.externalRefType } : {}),
+    ...(i.rawAttachmentId ? { rawAttachmentId: i.rawAttachmentId } : {}),
+    ...(i.summaryFree ? { summaryFree: { masked: true } } : {}),
+    specialSituations: i.specialSituations,
+    ...(i.exclusionRationale ? { exclusionRationale: i.exclusionRationale } : {}),
+    ...(i.caseId ? { caseId: i.caseId } : {}),
+    ...(dueAt && !i.caseId && i.status !== 'out_of_scope' ? { dueAt } : {}),
+    createdAt: i.createdAt,
+  });
 }
 
 /** Cycle de vie d'un cas. */
@@ -112,6 +205,19 @@ export class CasesController {
     @Inject(M1_TOKENS.cases) private readonly cases: CaseService,
     @Inject(M1_TOKENS.triage) private readonly triage: TriageService,
   ) {}
+
+  @Get('intakes')
+  @RequirePermission('m1.intake.read')
+  async listIntakes(@Query() query: unknown, @Req() req: unknown) {
+    await this.p.authz.assert(toServiceContext(req), 'm1.intake.read');
+    const q = intakeListQuerySchema.parse(query ?? {});
+    const items = await this.repo.listIntakes({
+      ...(q.status ? { status: q.status } : {}),
+      ...(q.channel ? { channel: q.channel } : {}),
+      ...(q.limit ? { limit: q.limit } : {}),
+    });
+    return { items: items.map(intakeView) };
+  }
 
   @Post('intakes/:id/validity')
   @HttpCode(200)
@@ -151,16 +257,37 @@ export class CasesController {
     });
     const out = [];
     for (const c of items) out.push({ ...summary(c), deadline: await this.nearestDeadline(c.id) });
-    return { items: out };
+    return caseListResultSchema.parse({ items: out });
   }
 
   @Get('cases/:id')
   @RequirePermission('m1.case.read')
-  async get(@Param() params: unknown, @Req() req: unknown) {
+  async get(@Param() params: unknown, @Query() query: unknown, @Req() req: unknown) {
     const ctx = toServiceContext(req);
     const { id } = caseIdParamsSchema.parse(params);
+    const q = caseGetQuerySchema.parse(query ?? {});
     await this.p.authz.assert(ctx, 'm1.case.read', { entity: m1Ref('icsr_case', id) });
-    return this.view(await this.cases.state(id));
+    if (q.unmask === undefined)
+      return caseWorkspaceSchema.parse(await this.view(await this.cases.state(id)));
+    // Démasquage : motif d'une liste paramétrée, permission dédiée, audit de la consultation.
+    if (!(M1_UNMASK_REASONS as readonly string[]).includes(q.unmask)) {
+      fail('VALIDATION', 'unmask_reason_unknown', { reason: q.unmask });
+    }
+    const reason = q.unmask as M1UnmaskReason;
+    const entity = m1Ref('icsr_case', id);
+    await this.p.authz.assert(ctx, 'm1.pii.unmask', { entity });
+    const st = await this.cases.state(id);
+    const sections = await this.p.transactions.run(ctx, async (tctx) => {
+      await this.p.audit.record(tctx, {
+        action: 'view_pii',
+        entity,
+        reason: `unmask:${reason}`,
+        metadata: { reason, versionNo: st.version.versionNo },
+      });
+      return unmaskPii(this.p, tctx, id, st.sections);
+    });
+    const base = await this.view(st);
+    return caseWorkspaceSchema.parse({ ...base, sections, unmasked: true, unmaskReason: reason });
   }
 
   @Patch('cases/:id/versions/:v')
@@ -236,6 +363,7 @@ export class CasesController {
       sections: maskPii(st.sections),
       deadlines,
       nearestDeadline: await this.nearestDeadline(st.case.id),
+      unmasked: false,
     };
   }
 }

@@ -267,6 +267,49 @@ const CASES: Case[] = [
   ],
   ['caseSummary', m1.caseSummarySchema, summary, { ...summary, status: 'open' }],
   [
+    'caseListResult',
+    m1.caseListResultSchema,
+    {
+      items: [
+        {
+          id: ID,
+          caseNumber: CASE_NO,
+          safetyReportId: 'CA-BIOMED-2026000123',
+          status: 'triage',
+          isSerious: true,
+          isDomestic: true,
+          reportType: 'spontaneous',
+          day0At: AT,
+          initialReceiptAt: AT,
+          occurrenceCountry: 'CA',
+          nextAction: 'confirm_triage',
+          ownerRole: 'pv_specialist',
+          updatedAt: AT,
+          deadline: null,
+        },
+      ],
+    },
+    { items: [{ id: ID }] },
+  ],
+  [
+    'causalityAssessBody',
+    m1.causalityAssessBodySchema,
+    {
+      causalities: [
+        { productSeq: 1, reactionSeq: 1, source: 'company', method: 'who_umc', whoUmc: 'possible' },
+      ],
+    },
+    { causalities: [{ productSeq: 1, reactionSeq: 1, source: 'company', whoUmc: 'maybe' }] },
+  ],
+  [
+    'caseDeadlineSummary',
+    m1.caseDeadlineSummarySchema,
+    { id: ID, rule: 'M1_HC_SERIOUS_DOMESTIC_ADR_15D', dueAt: AT, status: 'open' },
+    { id: ID, rule: 'X', dueAt: AT, status: 'late' },
+  ],
+  ['messageListQuery', m1.messageListQuerySchema, { status: 'sent', limit: '20' }, { x: 1 }],
+  ['messageListResult', m1.messageListResultSchema, { items: [] }, { items: [{ id: ID }] }],
+  [
     'caseView',
     m1.caseViewSchema,
     {

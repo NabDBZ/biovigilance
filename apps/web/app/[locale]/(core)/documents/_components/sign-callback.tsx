@@ -49,6 +49,13 @@ export function SignCallback() {
       return;
     }
     const ctx = readSignContext(state);
+    // Signature d'un module métier : son propre retour complète la réauthentification.
+    if (ctx?.returnTo && /^\/[a-z0-9/-]+$/.test(ctx.returnTo)) {
+      window.location.replace(
+        `/${ctx.locale}${ctx.returnTo}?${new URLSearchParams({ state, code }).toString()}`,
+      );
+      return;
+    }
     // Retour sur la langue de départ (l'adresse de retour enregistrée auprès de l'IdP est unique).
     if (ctx && ctx.locale !== locale) {
       window.location.replace(

@@ -13,12 +13,11 @@
  */
 import type { JsonValue, RequestContext, UUID } from '@biovigil/contracts';
 import {
-  causalityMethodSchema,
-  causalitySourceSchema,
+  causalityAssessBodySchema,
+  causalityAssessmentInputSchema,
   icsrCaseUpdated,
-  rechallengeSchema,
 } from '@biovigil/contracts/m1';
-import { z } from 'zod';
+import type { z } from 'zod';
 import type { CaseService, CaseVersionState } from '../cases/case.service.js';
 import {
   audit,
@@ -40,42 +39,11 @@ import {
   type WhoUmcCategory,
 } from './methods.js';
 
-const amount = z
-  .object({ value: z.number().nonnegative(), unit: z.string().min(1).max(50) })
-  .strict();
-
-/** Évaluation saisie pour un couple produit × réaction et une source. */
-export const causalityAssessmentSchema = z
-  .object({
-    productSeq: z.number().int().positive(),
-    reactionSeq: z.number().int().positive(),
-    source: causalitySourceSchema,
-    method: causalityMethodSchema.default('who_umc'),
-    /** Résultat (G.k.9.i.2.r.3) ; dérivé pour OMS-UMC et Naranjo. */
-    result: z.string().trim().min(1).max(100).optional(),
-    whoUmc: z.enum(WHO_UMC_CATEGORIES).optional(),
-    naranjoAnswers: z
-      .array(z.enum(['yes', 'no', 'unknown']))
-      .length(10)
-      .optional(),
-    /** Seulement plus prudent que la méthode (oui quand elle donne non), jamais l'inverse. */
-    reasonablePossibility: z.boolean().optional(),
-    onsetFromStart: amount.optional(),
-    onsetFromLastDose: amount.optional(),
-    rechallenge: rechallengeSchema.optional(),
-    dechallenge: z.enum(['positive', 'negative', 'unknown', 'na']).optional(),
-  })
-  .strict();
+/** Évaluation saisie (contrat `causalityAssessmentInputSchema`). */
+export const causalityAssessmentSchema = causalityAssessmentInputSchema;
 /** Évaluation saisie. */
 export type CausalityAssessmentInput = z.input<typeof causalityAssessmentSchema>;
-
-/** Corps de `PUT /cases/{id}/versions/{v}/causality` (extension de `causalityPutBodySchema`). */
-export const causalityAssessBodySchema = z
-  .object({
-    causalities: z.array(causalityAssessmentSchema).max(500),
-    reason: z.string().trim().min(1).max(2000).optional(),
-  })
-  .strict();
+export { causalityAssessBodySchema };
 
 /** Cellule de la matrice produit × réaction. */
 export interface CausalityMatrixCell {

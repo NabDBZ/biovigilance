@@ -17,6 +17,7 @@ import * as c from './case.js';
 import * as i from './intake.js';
 import * as r from './reporting.js';
 import * as w from './workflow.js';
+import * as ws from './workspace.js';
 
 const BASE = '/api/v1/m1';
 
@@ -98,6 +99,15 @@ export const M1_ROUTES: readonly ApiRouteDef[] = [
     events: ['icsr.intake.received'],
     tag: 'intakes',
   }),
+  route('post', '/intakes/internal-form', {
+    op: 'm1SubmitInternalForm',
+    summary: 'Déclarer un effet indésirable (formulaire interne, tout employé, §9.1)',
+    access: 'm1.intake.submit',
+    body: i.internalAeFormSchema,
+    ok: i.intakeCreatedSchema,
+    status: 201,
+    tag: 'intakes',
+  }),
   route('get', '/intakes', {
     op: 'm1ListIntakes',
     summary: 'Boîte de réception PV (PII masquée)',
@@ -169,7 +179,7 @@ export const M1_ROUTES: readonly ApiRouteDef[] = [
     summary: 'Lister les cas (statut, produit, DIN, gravité, échéance, partenaire)',
     access: 'm1.case.read',
     query: c.caseListQuerySchema,
-    ok: pageSchema(c.caseSummarySchema),
+    ok: ws.caseListResultSchema,
     tag: 'cases',
   }),
   route('get', '/cases/{id}', {
@@ -178,7 +188,7 @@ export const M1_ROUTES: readonly ApiRouteDef[] = [
     access: 'm1.case.read',
     params: id,
     query: c.caseGetQuerySchema,
-    ok: c.caseViewSchema,
+    ok: ws.caseWorkspaceSchema,
     tag: 'cases',
   }),
   route('patch', '/cases/{id}/versions/{v}', {
@@ -231,7 +241,7 @@ export const M1_ROUTES: readonly ApiRouteDef[] = [
     summary: 'Enregistrer la matrice de causalité produit × réaction',
     access: 'm1.assessment.confirm',
     params: version,
-    body: c.causalityPutBodySchema,
+    body: c.causalityAssessBodySchema,
     tag: 'cases',
   }),
   route('post', '/cases/{id}/versions/{v}/narrative/draft', {
@@ -295,6 +305,14 @@ export const M1_ROUTES: readonly ApiRouteDef[] = [
     ok: w.messageViewSchema,
     status: 201,
     events: ['icsr.message.generated', 'icsr.message.validated', 'icsr.message.validation_failed'],
+    tag: 'messages',
+  }),
+  route('get', '/messages', {
+    op: 'm1ListMessages',
+    summary: 'Messages E2B et accusés (suivi des ACK, §9.8)',
+    access: 'm1.message.read',
+    query: ws.messageListQuerySchema,
+    ok: ws.messageListResultSchema,
     tag: 'messages',
   }),
   route('get', '/messages/{id}', {

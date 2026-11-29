@@ -67,8 +67,11 @@ D2_TRACE_DIR=$PWD/docs/demos/D2 pnpm --filter @biovigil/api exec vitest run \
    plateforme dont ils dépendent (signatures, échéances, tâches, PII, exécuteur de transactions) ne
    sont pas exposés aux modules métier, et les abonnements de M1/M6 (handlers dans l'API) ne sont
    pas répartis par le travailleur. Demande `docs/contract-requests/2026-11-29-int-api-montage-m1-m6.md`.
-2. **Aucune capture d'écran** : les écrans du poste de travail M1 (M1-20, M1-36) ne sont pas livrés ;
-   la démo est menée par l'API HTTP.
+2. ~~Aucune capture d'écran~~ (levé : écrans M1-20/M1-36, captures dans `ecrans/`). Les captures
+   sont prises contre l'API de M1 **simulée** (gestionnaires MSW de `apps/web/tests/m1/handlers.ts`,
+   données synthétiques), pas contre la pile réelle : le harnais utilise des ports fixes (3000,
+   4000, 4080) et la base `biovigil_dev`, partagés entre agents. Régénération :
+   `CAPTURE_SCREENSHOTS=1 E2E_PORT=<port> MOCK_API_PORT=<port> pnpm --filter @biovigil/web test:e2e d2-screenshots`.
 3. L'ACK est conservé par M6 sous sa forme AS2 chiffrée : M1 retient le code et la réception
    officielle de l'événement (demande `2026-11-29-m1-m6-ack-payload.md`).
 4. XSD de **test** (`BIOVIGIL-TEST-ONLY-minimal-icsr.xsd`) : la XSD ICH officielle et le profil du
@@ -76,3 +79,19 @@ D2_TRACE_DIR=$PWD/docs/demos/D2 pnpm --filter @biovigil/api exec vitest run \
    `HC-CVP-SIM`).
 5. Dépôts Prisma de M1 (`IcsrRepository`, `meddra_*`) non livrés : la démo tourne sur les dépôts en
    mémoire (mêmes invariants que la base).
+
+## Captures du parcours (FR, densité 2)
+
+| Étape | Capture |
+|---|---|
+| Réception (formulaire interne, boîte PV avec compte à rebours) | `ecrans/01-reception.png` |
+| Liste des cas (échéance, responsable, prochaine action) | `ecrans/02-liste-des-cas.png` |
+| Fiche du cas (bandeau, PII masquées, démasquage par motif) | `ecrans/03-fiche-du-cas.png` |
+| Codage MedDRA (LLT non courant signalé) | `ecrans/04-codage-meddra.png` |
+| Triage | `ecrans/05-triage.png` |
+| Récit FR/EN | `ecrans/06-recit.png` |
+| Causalité (matrice OMS-UMC) | `ecrans/07-causalite.png` |
+| Revue et signature (réauthentification) | `ecrans/08-revue-et-signature.png` |
+| Envoi E2B | `ecrans/09-envoi-e2b.png` |
+| Signature `submitted` et soumission | `ecrans/10-signature-soumission.png` |
+| Suivi des accusés (AA) | `ecrans/11-accuses.png` |

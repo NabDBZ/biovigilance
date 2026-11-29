@@ -149,6 +149,17 @@ export class IcsrSubmissionService {
     return Promise.all((await this.deps.messages.listForCase(caseId)).map((m) => this.toView(m)));
   }
 
+  /** Tous les messages (suivi des ACK, §9.8), les plus récents d'abord. */
+  async list(
+    ctx: RequestContext,
+    filter: { status?: readonly string[]; limit?: number } = {},
+  ): Promise<MessageView[]> {
+    await this.p.authz.assert(ctx, 'm1.message.read');
+    const out: MessageView[] = [];
+    for (const m of await this.deps.messages.listMessages(filter)) out.push(await this.toView(m));
+    return out;
+  }
+
   private async toView(m: MessageRecord): Promise<MessageView> {
     const c = await this.cases.requireCase(m.caseId);
     const acks = await this.deps.messages.listAcks(m.id);
