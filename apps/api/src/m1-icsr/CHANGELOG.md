@@ -2,6 +2,23 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-19b] Endpoints REST du cycle d'un cas — 2026-11-29
+
+### Ajouté
+
+- `cases/cases.controller.ts` (`CasesController`, dans `M1_CONTROLLERS`) : `POST
+  /intakes/{id}/validity`, `POST /intakes/{id}/link` (`new_case`), `GET /cases` (liste, échéance
+  la plus proche, prochaine action), `GET /cases/{id}` (fiche : PII masquée par défaut, index
+  aveugles retirés, échéances), `PATCH /cases/{id}/versions/{v}`, `POST …/transition`, `POST
+  …/triage`, `POST …/sign-challenge`, `POST …/sign`.
+- `IcsrRepository.listCases` (liste sans PII).
+
+### Écarts
+
+- `GET /cases` ne filtre que par état (produit, DIN, gravité, partenaire : à faire) ; réponses non
+  encore validées par `caseSummarySchema` / `caseViewSchema` (formes de M1-19 différentes).
+- `link` en `followup` et `duplicate` : lots M1-18 et M1-25.
+
 ## [M1-27] Génération, envoi, ACK, rapprochement — 2026-11-29
 
 ### Ajouté
@@ -12,16 +29,16 @@ Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et mi
   `buildHcMessage` (profil Santé Canada, `HC_CV_FORMAT` = R2 par défaut, QO-01 ; XSD pour R3),
   XML déposé (WORM) et remis comme version de document ; message précédent `superseded` ;
   signature `submitted` du `pv_head` sur l'instantané du message (INT-04) ; `POST
-  /api/v1/m6/submissions` par le compte de service de M1 avec l'échéance de 15 jours (INT-02,
+/api/v1/m6/submissions` par le compte de service de M1 avec l'échéance de 15 jours (INT-02,
   idempotent sur `icsr-message:<id>`) ; abonnements `submission.transmission.sent` (cas
   `submitted`, `icsr.case.submitted`, `M1_HC_ACK_EXPECTED_2BD`), `submission.transmission.failed`
   (tâche critique), `submission.e2b.ack_received` (rapprochement ; AA → `markMet` avec `metAt =
-  hcOfficialReceiptAt`, INT-03, cas `acknowledged` ; AE/AR → tâche critique, `M1_HC_ACK_REJECT_
-  RESUBMIT_1BD` plafonnée, cas `submission_rejected`) ; idempotence (livraison au moins une fois).
+hcOfficialReceiptAt`, INT-03, cas `acknowledged` ; AE/AR → tâche critique, `M1_HC_ACK_REJECT_
+RESUBMIT_1BD` plafonnée, cas `submission_rejected`) ; idempotence (livraison au moins une fois).
 - `submission/message-store.ts` (port `IcsrMessageRepository`, mémoire), `ports.ts` (client M6,
   dépôt du XML, lecture des ACK), `subscriptions.ts`, `submission.controller.ts` (routes
   `m1GenerateMessage`, `m1GetMessage`, `m1CreateSubmitSignChallenge`, `m1SubmitMessage`, et `GET
-  /cases/{id}/messages`), `M1IcsrModuleConfig.submission`.
+/cases/{id}/messages`), `M1IcsrModuleConfig.submission`.
 - `CaseService.applySystemTransition` (transition système dans une transaction ouverte) ;
   `M1DeadlineScheduler.markAcknowledged(…, metAt)`.
 - Banc D2 en processus (`submission/test-support/bed.ts` : M1 + M6 sur un même cœur) ;
