@@ -907,6 +907,8 @@ model M5MonthlyReport {
   npvRunId          String         @map("npv_run_id") @db.Uuid
   snapshotAt        DateTime       @map("snapshot_at") @db.Timestamptz(6)
   documentVersionId String?        @map("document_version_id") @db.Uuid // version signée (M0)
+  contentFileId     String?        @map("content_file_id") @db.Uuid // contenu généré (WORM, M5-32)
+  contentSha256     String?        @map("content_sha256") // SHA-256 du contenu généré
   createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
 

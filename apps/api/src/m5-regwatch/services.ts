@@ -14,6 +14,8 @@ import type { M5Platform } from './common/platform.js';
 import { MilestoneService } from './milestones/milestone.service.js';
 import { StaticNpvConfigProvider, type NpvConfigProvider } from './npv/config.js';
 import { NpvService } from './npv/npv.service.js';
+import { TextPdfRenderer, type ReportRenderer } from './report/renderer.js';
+import { MonthlyReportService } from './report/report.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import type { M5Store } from './store/store.js';
 
@@ -24,6 +26,8 @@ export interface M5ServicesDeps {
   options: M5Options;
   /** Configuration de la VAN (défaut : démonstration synthétique). */
   npvConfig?: NpvConfigProvider;
+  /** Rendu PDF du rapport (défaut : doublure texte). */
+  renderer?: ReportRenderer;
 }
 
 /** Options de M5. */
@@ -38,6 +42,7 @@ export interface M5Services {
   npv: NpvService;
   baselineImport: BaselineImportService;
   kpis: KpiService;
+  reports: MonthlyReportService;
 }
 
 /** Construit les services de M5. */
@@ -57,5 +62,14 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
   milestones.slipObservers.push((ctx, slips) => npv.onSlips(ctx, slips));
   const baselineImport = new BaselineImportService(platform, store, milestones);
   const kpis = new KpiService(platform, store, authorizations, milestones, npv);
-  return { flags, reference, authorizations, milestones, npv, baselineImport, kpis };
+  const reports = new MonthlyReportService(
+    platform,
+    store,
+    flags,
+    kpis,
+    milestones,
+    npv,
+    deps.renderer ?? new TextPdfRenderer(),
+  );
+  return { flags, reference, authorizations, milestones, npv, baselineImport, kpis, reports };
 }
