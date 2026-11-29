@@ -10,8 +10,15 @@ import 'reflect-metadata';
 import { Module, type DynamicModule, type LogLevel, type Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
+import fastifyMultipart from '@fastify/multipart';
 import type { ApiRouteDef, AuthzService, BiovigilModuleManifest } from '@biovigil/contracts';
+import { m0Api } from '@biovigil/contracts';
+import { auditApiModule } from './m0-core/audit/index.js';
 import { CoreModule, type ApiConfig, type CoreModuleOptions } from './m0-core/core.module/index.js';
+import { ApiFilesModule } from './m0-core/files/index.js';
+import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
+import type { PlatformServices } from './m0-core/platform/index.js';
+import { createDatabaseAuthz } from './m0-core/roles/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -38,6 +45,13 @@ export interface ApiAppOptions {
   now?: () => Date;
   /** Authentification OIDC (fournisseur d'identité, sessions). */
   auth?: CoreModuleOptions['auth'];
+  /**
+   * Services transverses réels (audit PostgreSQL, bus à outbox, stockage WORM), construits avec
+   * l'autorisation sur la base (exige `db`). Ils fournissent `services.audit` et
+   * `services.events` (sauf remplacement explicite) et montent les endpoints de l'audit et des
+   * fichiers sous `/api/v1/m0`.
+   */
+  platform?: (deps: { authz: AuthzService }) => PlatformServices;
 }
 
 /** Module racine. */
@@ -45,19 +59,42 @@ export interface ApiAppOptions {
 export class AppModule {
   static forRoot(options: ApiAppOptions): DynamicModule {
     const modules = options.modules ?? [];
+    const manifests = modules.map((m) => m.manifest);
+    let databaseAuthz: ReturnType<typeof createDatabaseAuthz> | undefined;
+    let platform: PlatformServices | undefined;
+    if (options.platform) {
+      if (!options.db) throw new Error('services de plateforme sans base de données');
+      databaseAuthz = createDatabaseAuthz(
+        {
+          db: options.db,
+          ...(options.services?.settings ? { settings: options.services.settings } : {}),
+          ...(options.now ? { now: options.now } : {}),
+        },
+        new ManifestRegistry(manifests),
+      );
+      platform = options.platform({ authz: options.authz ?? databaseAuthz });
+    }
+    const services: CoreModuleOptions['services'] = {
+      ...(platform ? { audit: platform.audit, events: platform.events } : {}),
+      ...options.services,
+    };
     return {
       module: AppModule,
       imports: [
         CoreModule.forRoot({
           config: options.config,
-          manifests: modules.map((m) => m.manifest),
+          manifests,
           routes: modules.flatMap((m) => m.routes ?? []),
           ...(options.authz ? { authz: options.authz } : {}),
           ...(options.db ? { db: options.db } : {}),
-          ...(options.services ? { services: options.services } : {}),
+          ...(databaseAuthz ? { databaseAuthz } : {}),
+          services,
           ...(options.now ? { now: options.now } : {}),
           ...(options.auth ? { auth: options.auth } : {}),
         }),
+        ...(platform
+          ? [auditApiModule(platform.audit), ApiFilesModule.forRoot(platform.store)]
+          : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],
@@ -80,6 +117,11 @@ export async function createApiApplication(
     { logger: logLevels(options.config), abortOnError: false },
   );
   app.enableShutdownHooks();
+  // Téléversements `multipart/form-data` (`POST /api/v1/m0/files`) ; la taille est contrôlée par
+  // l'intercepteur des fichiers (`MAX_UPLOAD_BYTES`).
+  await app.register(fastifyMultipart as never, {
+    limits: { fileSize: m0Api.MAX_UPLOAD_BYTES, files: 1 },
+  });
   await app.init();
   await app.getHttpAdapter().getInstance().ready();
   return app;

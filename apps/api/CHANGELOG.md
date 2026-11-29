@@ -33,3 +33,18 @@
 - Variables : `WEB_BASE_URL`, `OIDC_REDIRECT_URI`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`,
   `ENTRA_TENANT_ID`, `ENTRA_MFA_AUTH_CONTEXT`, `AUTH_EVENT_HMAC_KEY` (les trois premières
   d'Entra ID exigées en mode `entra-id`).
+
+### Intégration de l'audit et des fichiers (flux C)
+
+- `createPlatformServices` (`m0-core/platform`) : piste d'audit PostgreSQL chaînée
+  (`PostgresAuditService`, chiffrement des PII en enveloppe), bus à outbox (`PrismaEventBus`),
+  stockage objet WORM (`PrismaObjectStore`) ; types d'entités de M0 (`M0_CORE_ENTITY_TYPES`).
+- `createApiApplication({ platform })` : l'audit et le bus réels sont fournis à l'API, ce qui
+  active les écritures de rôles et le provisionnement au premier login ; montage de
+  `AuditApiModule` (`/api/v1/m0/audit-events`, `audit-chain/verify`, `auth-events`, accès
+  `session` puis permission contrôlée par le service) et de `FilesModule`
+  (`/api/v1/m0/files`, téléchargement local public par URL signée HMAC).
+- `@fastify/multipart` 9.4.0 enregistré pour les téléversements.
+- `main.ts` : KEK locales (`PII_LOCAL_KEKS`, `PII_LOCAL_KEK_CURRENT`, `PII_BLIND_INDEX_KEY`) et
+  stockage (`STORAGE_DRIVER=local` + `STORAGE_LOCAL_*` en développement) ; en production, les
+  services ne sont pas montés tant que le coffre de clés n'est pas livré (valeur prudente).

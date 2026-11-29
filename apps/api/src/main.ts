@@ -5,11 +5,14 @@
  * @packageDocumentation
  */
 import { Logger } from '@nestjs/common';
+import { createObjectBackend, loadStorageConfig } from '@biovigil/documents/storage';
 import { syncRoleCatalog } from '@biovigil/identity/authz';
+import { localSecurityFromEnv } from '@biovigil/security';
 import { PrismaClient } from '@prisma/client';
 import { createApiApplication, type ApiModuleRegistration } from './app.module.js';
 import { loadApiConfig } from './m0-core/core.module/index.js';
 import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
+import { createPlatformServices } from './m0-core/platform/index.js';
 
 async function bootstrap(): Promise<void> {
   const config = loadApiConfig();
@@ -28,9 +31,31 @@ async function bootstrap(): Promise<void> {
       `catalogue des rôles non aligné (${changes.length} rôle(s)) : synchronisation auditée requise`,
     );
   }
-  // Audit et bus réels (M0-17, M0-20) : tant qu'ils manquent, les endpoints d'écriture des rôles
-  // ne sont pas montés.
-  const app = await createApiApplication({ config, modules, db });
+  // Audit, bus et stockage réels (M0-17/19, M0-20, M0-18). Hors production : KEK locales
+  // (`PII_LOCAL_KEKS`) et stockage local WORM simulé possible (`STORAGE_DRIVER=local`). En
+  // production, le fournisseur de KEK du coffre de clés n'est pas encore livré : les services ne
+  // sont pas montés et les écritures auditées restent désactivées (valeur prudente).
+  const platform = production
+    ? undefined
+    : (() => {
+        const security = localSecurityFromEnv();
+        const storage = loadStorageConfig();
+        return (deps: { authz: Parameters<typeof createPlatformServices>[0]['authz'] }) =>
+          createPlatformServices({
+            db,
+            authz: deps.authz,
+            manifests: modules.map((m) => m.manifest),
+            keyProvider: security.keyProvider,
+            objectBackend: createObjectBackend(storage),
+          });
+      })();
+  if (!platform) logger.warn('services de plateforme non montés (coffre de clés à livrer)');
+  const app = await createApiApplication({
+    config,
+    modules,
+    db,
+    ...(platform ? { platform } : {}),
+  });
   await app.listen({ port: config.API_PORT, host: config.API_HOST });
   logger.log(
     `API à l'écoute sur ${config.API_HOST}:${config.API_PORT} (région ${config.DATA_REGION}, OIDC ${config.OIDC_MODE})`,

@@ -7,3 +7,4 @@ export * from './files.module.js';
 export * from './files.controller.js';
 export * from './error.filter.js';
 export * from './tokens.js';
+export * from './multipart.js';

@@ -2,6 +2,14 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié
+
+### Intégration dans `apps/api` (flux C)
+
+- `./storage/nest` fonctionne aussi sous **Fastify** : `MultipartFileInterceptor` lit le fichier
+  par `@fastify/multipart` (Fastify) ou délègue à Multer (Express, chargé à la demande) ; filtre
+  d'erreurs et téléchargement local compatibles avec `FastifyReply` (`header`, `send`).
+
 ## 0.3.0 — Fusion des lots M0-18 et M0-26/M0-30 (2026-11-29)
 
 - Réunion des sous-chemins `./storage`, `./storage/nest`, `./render/docx`, `./merge`, `./editor`, `./editor/react` et `./editor/editor.css` dans un seul paquet.

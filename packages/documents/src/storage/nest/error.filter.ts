@@ -7,8 +7,15 @@
 import { Catch, HttpException, type ArgumentsHost, type ExceptionFilter } from '@nestjs/common';
 import { isBiovigilError } from '@biovigil/contracts';
 
+/** Réponse commune à Express (`json`) et à Fastify (`send`). */
 interface HttpResponse {
-  status(code: number): { json(body: unknown): void };
+  status(code: number): { json?(body: unknown): void; send(body: unknown): void };
+}
+
+function reply(res: HttpResponse, code: number, body: unknown): void {
+  const r = res.status(code);
+  if (typeof r.json === 'function') r.json(body);
+  else r.send(body);
 }
 
 /** Traduit les `BiovigilError` en réponses REST normalisées. */
@@ -21,16 +28,16 @@ export class BiovigilErrorFilter implements ExceptionFilter {
     const header = req.headers?.['x-correlation-id'];
     const correlationId = (Array.isArray(header) ? header[0] : header) ?? 'unknown';
     if (isBiovigilError(exception)) {
-      res.status(exception.httpStatus).json(exception.toResponse(correlationId));
+      reply(res, exception.httpStatus, exception.toResponse(correlationId));
       return;
     }
     if (exception instanceof HttpException) {
-      res.status(exception.getStatus()).json({
+      reply(res, exception.getStatus(), {
         error: { code: exception.getStatus() === 413 ? 'VALIDATION' : 'HTTP', correlationId },
       });
       return;
     }
     // Jamais le message d'une erreur inattendue (il pourrait contenir une PII).
-    res.status(500).json({ error: { code: 'INTERNAL', correlationId } });
+    reply(res, 500, { error: { code: 'INTERNAL', correlationId } });
   }
 }
