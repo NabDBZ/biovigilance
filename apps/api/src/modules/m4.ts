@@ -35,6 +35,7 @@ import {
   type EsignService,
   type EventBus,
   type PiiCrypto,
+  type ObjectStore,
   type ReferentialService,
   type RequestContext,
   type SettingsService,
@@ -194,6 +195,23 @@ class M4MountInit implements OnModuleInit {
         esign.rules.registerSnapshotRule(rule);
       }
     }
+    // Codes de concédant → partenaires de M0 (`licensor_supply`) : paramètre approuvé
+    // `m4.import.licensor_codes` (objet code → Partner.id) ; absent : code inconnu, rejet prudent.
+    const settings = get<SettingsService>(CORE_SERVICE_TOKENS.settings);
+    this.services.imports.licensors = {
+      partnerIdByCode: async (code) => {
+        try {
+          const map = await settings?.value('m4.import.licensor_codes');
+          const id =
+            map && typeof map === 'object' && !Array.isArray(map)
+              ? (map as Record<string, unknown>)[code]
+              : undefined;
+          return typeof id === 'string' && UUID_RE.test(id) ? (id as UUID) : undefined;
+        } catch {
+          return undefined;
+        }
+      },
+    };
     const referentials = get<ReferentialService>(CORE_SERVICE_TOKENS.referentials);
     if (referentials) {
       this.services.imports.presentations = {
@@ -252,6 +270,7 @@ export class M4MountModule {
           T.tasks,
           T.settings,
           T.referentials,
+          T.storage,
         ],
         useFactory: ((
           audit: AuditService,
@@ -263,6 +282,7 @@ export class M4MountModule {
           tasks: TaskService,
           settings: SettingsService,
           referentials: ReferentialService,
+          storage: ObjectStore | undefined,
         ): M4Platform => ({
           clock: { now: () => new Date() },
           transactions: {
@@ -280,6 +300,7 @@ export class M4MountModule {
           submissions,
           options: { defaultFacilityLicenceId: licence },
           ...referentialPorts(referentials),
+          ...(storage ? { storage } : {}),
         })) as never,
       },
       store: new PrismaM4Store(db),

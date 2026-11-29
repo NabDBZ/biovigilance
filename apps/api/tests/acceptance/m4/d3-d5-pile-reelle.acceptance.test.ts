@@ -345,6 +345,42 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3 et D4 sur la pile ré
     );
     expect(accepted.body.status).toBe('accepted');
     const lot = await db.prisma.m4Lot.findFirstOrThrow({ where: { lotNumber: 'SYNTH-D3-L1' } });
+    // Dépôt d'un fichier JSONL + manifeste (multipart, écran E16) : lignes et fichier en WORM.
+    const jsonl = `${JSON.stringify({ ...rows[0], erp_movement_id: 'D3-MV-3', lot_number: 'SYNTH-D3-L2' })}\n`;
+    const bytes = new TextEncoder().encode(jsonl);
+    const form = new FormData();
+    form.append(
+      'file',
+      new Blob([jsonl], { type: 'application/x-ndjson' }),
+      'stock_movements_20261129_1.jsonl',
+    );
+    form.append(
+      'manifest',
+      new Blob(
+        [
+          JSON.stringify({
+            schemaVersion: 'm4-import/1.0',
+            kind: 'stock_movements',
+            periodStart: day(30),
+            periodEnd: day(0),
+            periodClosed: false,
+            rowCount: 1,
+            sha256: sha256Hex(bytes),
+          }),
+        ],
+        { type: 'application/json' },
+      ),
+      'stock_movements_20261129_1.jsonl.manifest.json',
+    );
+    const up = await fetch(`${base}/api/v1/m4/imports`, {
+      method: 'POST',
+      headers: { authorization: auth('regulatory_affairs') },
+      body: form,
+    });
+    expect(up.status).toBe(202);
+    const fileBatch = (await up.json()) as { status: string; fileRef: string | null };
+    expect(fileBatch.status).toBe('validating');
+    expect(fileBatch.fileRef).toBeTruthy();
 
     // 2. ERS et décision signée (approved, responsable AQ) : rappel de type I, jour 0.
     const hha = await call<{ id: UUID }>('qa', 'post', '/api/v1/m4/hha', {

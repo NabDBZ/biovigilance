@@ -2,6 +2,23 @@
 
 ## Non publié
 
+### [M4-28] Imports : WORM, multipart, matérialisation, double calcul du rapport mensuel
+
+- Lignes validées en attente conservées en **WORM** (stockage objet de M0, JSON canonique, au
+  moins « DLU la plus tardive + 1 an » et « 2 ans », REQ-M4-071) dans `fileRef` ; l'acceptation
+  relit l'objet WORM (plus de perte au redémarrage) ; le fichier source d'un dépôt de fichier est
+  aussi conservé (identifiants dans l'audit).
+- `POST /imports` en **multipart** (`file` CSV ou JSONL + `manifest`) et `createFromFile` (relève
+  SFTP) : nom conforme, type, SHA-256 des octets et nombre de lignes contrôlés contre le
+  manifeste, `supersedes` résolu par l'empreinte ; même validation que le dépôt JSON.
+- Matérialisation de `licensor_supply` (code du concédant → `Partner` par le paramètre
+  `m4.import.licensor_codes` ; inconnu : `E_UNKNOWN_LICENSOR`, rejet), `backorders` (client
+  inconnu : `E_UNKNOWN_CUSTOMER`) et `inventory_snapshot` (inventaire importé consigné, jamais
+  retenu comme inventaire physique signé du rapport mensuel).
+- `rsd/monthly/sql-units.ts` : calcul SQL indépendant des mouvements du rapport mensuel et
+  comparaison au calcul TypeScript ; test sur base réelle, jeu de référence de 12 mois (§12-2).
+- Reste : rapprochement de clôture automatique (`periodClosed`) avec l'inventaire importé.
+
 ### [M4-26] Les 4 exigences non couvertes
 
 - REQ-M4-026 : une pénurie confirmée pour un DIN qui fait l'objet d'une décision de cesser la vente
