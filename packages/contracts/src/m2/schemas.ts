@@ -1169,6 +1169,27 @@ export const m2RiskCommCreateBodySchema = z
 /** Corps de `POST /risk-communications/:id/transition`. */
 export const m2RiskCommTransitionBodySchema = m2TransitionBodySchema(e.m2RiskCommStatusSchema);
 
+/** Corps de `PATCH /risk-communications/:id` (versions finales FR et EN, plans). */
+export const m2RiskCommPatchBodySchema = z
+  .object({
+    finalFrVersionId: uuidSchema.optional(),
+    finalEnVersionId: uuidSchema.optional(),
+    distributionPlan: z
+      .object({
+        groups: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).min(1),
+        methods: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).min(1),
+      })
+      .strict()
+      .optional(),
+    effectivenessPlan: text.optional(),
+  })
+  .strict();
+
+/** Corps de `POST /risk-communications/:id/draft` (brouillon `TPL-M2-HPRC`, filigrane ÉBAUCHE). */
+export const m2RiskCommDraftBodySchema = z
+  .object({ language: localeSchema.default('fr') })
+  .strict();
+
 /** Corps de `POST /risk-communications/:id/distribution-report`. */
 export const m2DistributionReportBodySchema = z
   .object({

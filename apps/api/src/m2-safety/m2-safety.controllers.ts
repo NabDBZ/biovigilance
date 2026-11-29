@@ -19,6 +19,7 @@ import { DetectionController } from './detection/detection.controller.js';
 import { SafetyMeetingsController } from './meetings/meetings.controller.js';
 import { ForeignWatchController } from './foreign-watch/foreign-watch.controller.js';
 import { RmpController } from './rmp/rmp.controller.js';
+import { RiskCommunicationsController } from './risk-comms/risk-comms.controller.js';
 
 /** Contrôleurs de M2. */
 export const M2_CONTROLLERS: readonly Type[] = [
@@ -37,4 +38,5 @@ export const M2_CONTROLLERS: readonly Type[] = [
   SafetyMeetingsController,
   ForeignWatchController,
   RmpController,
+  RiskCommunicationsController,
 ];

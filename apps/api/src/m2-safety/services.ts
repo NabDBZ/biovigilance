@@ -27,6 +27,7 @@ import { DetectionService } from './detection/detection.service.js';
 import { SafetyMeetingService } from './meetings/meeting.service.js';
 import { RmpService } from './rmp/rmp.service.js';
 import { CommitmentService } from './rmp/commitments/commitment.service.js';
+import { RiskCommunicationService } from './risk-comms/risk-comm.service.js';
 import {
   ForeignWatchService,
   type ForeignWatchDeps,
@@ -76,6 +77,8 @@ export interface M2Services {
   rmps: RmpService;
   /** Engagements de PGR et CSO-tRMP (M2-19). */
   commitments: CommitmentService;
+  /** Communications sur les risques (M2-20). */
+  riskComms: RiskCommunicationService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -149,6 +152,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     foreignWatch,
     rmps,
     commitments,
+    riskComms: new RiskCommunicationService(platform, store),
     state,
   };
 }

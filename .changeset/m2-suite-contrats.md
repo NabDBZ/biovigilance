@@ -10,4 +10,6 @@
 `POST /foreign-watch/inbox/{id}/dismiss` (`m2ForeignWatchItemDismissBodySchema`), `lastRunAt`,
 `lastRunStatus`, `nextDueAt` facultatifs dans la vue `ForeignAuthority`. ; PGR `GET /rmps/{id}`,
 `POST /rmps/{id}/documents` (`m2RmpDocumentBodySchema`, `M2_RMP_DOCUMENT_KINDS`),
-`POST /rmps/{id}/sign-challenge`.
+`POST /rmps/{id}/sign-challenge`. ; CRPS
+`GET/PATCH /risk-communications/{id}` (`m2RiskCommPatchBodySchema`), `POST /risk-communications/{id}/draft`
+(`m2RiskCommDraftBodySchema`), `POST /risk-communications/{id}/sign-challenge`.

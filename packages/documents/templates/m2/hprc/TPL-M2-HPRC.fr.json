@@ -1,0 +1,179 @@
+{
+  "code": "TPL-M2-HPRC",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "ÉBAUCHE — Communication sur les risques liés aux produits de santé"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Le gabarit normalisé de Santé Canada est obligatoire et doit être importé ; ce brouillon ne peut pas être diffusé ni utilisé pour une communication non approuvée.",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Numéro : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.number"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — version de travail du "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.draft_date"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Type : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.type"
+            }
+          },
+          {
+            "type": "text",
+            "text": " ; priorité : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.priority"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Résumé"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.summary"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Enjeu"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.issue"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Produits visés"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.presentations"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Information à l’intention des professionnels de la santé ou du public"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.advice"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

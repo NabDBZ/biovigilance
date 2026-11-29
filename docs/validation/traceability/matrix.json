@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 235,
+    "covered": 236,
     "failing": 0,
-    "uncovered": 101,
+    "uncovered": 100,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 92,
-    "confirmedWithAnyTest": 228,
-    "confirmedWithExecutableTest": 228
+    "derogated": 91,
+    "confirmedWithAnyTest": 229,
+    "confirmedWithExecutableTest": 229
   },
   "byModule": {
     "m0": {
@@ -117,16 +117,16 @@
     },
     "m2": {
       "reqTotal": 36,
-      "covered": 32,
+      "covered": 33,
       "failing": 0,
-      "uncovered": 4,
+      "uncovered": 3,
       "toConfirm": 0,
       "confirmed": 36,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 4,
-      "confirmedWithAnyTest": 32,
-      "confirmedWithExecutableTest": 32
+      "derogated": 3,
+      "confirmedWithAnyTest": 33,
+      "confirmedWithExecutableTest": 33
     },
     "m3": {
       "reqTotal": 23,
@@ -5402,9 +5402,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/guidance-market-authorization-holders-on-issuing-health-product-risk-communications/timelines.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 refus d’utiliser le gabarit CRPS sans approbation de Santé Canada",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-033",
@@ -12479,6 +12492,24 @@
       "filePath": "apps/api/src/m2-safety/reports/workflow/report-workflow.test.ts",
       "title": "REQ-M2-020 : signataire non PSQ refusé ; séparation des tâches bloquante",
       "reqCodes": ["REQ-M2-020"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts",
+      "title": "@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "reqCodes": ["REQ-M2-032"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts::it::@REQ-M2-032 refus d’utiliser le gabarit CRPS sans approbation de Santé Canada",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/risk-comms/risk-comm.test.ts",
+      "title": "@REQ-M2-032 refus d’utiliser le gabarit CRPS sans approbation de Santé Canada",
+      "reqCodes": ["REQ-M2-032"]
     },
     {
       "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",

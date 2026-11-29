@@ -2,6 +2,21 @@
 
 ## Non publié
 
+### [M2-20] Communications sur les risques
+
+- `RiskCommunicationService` : `BIO-HPRC-AAAA-NNNN`, jour 0 = accord avec Santé Canada, chemin
+  critique S26 (`M2_HC_HPRC_STANDARD` 25 j, `EXPEDITED` 10 j — jours civils tant que
+  `m2.hprc.use_business_days` est faux —, `URGENT_48H`), brouillon `TPL-M2-HPRC` « ÉBAUCHE »
+  (**refusé pour une communication non approuvée**), cycle §3.8 (révisions motivées, version
+  bilingue FR et EN exigée, copies signées `approved` du pv_head après approbation de SC, liste
+  de diffusion exigée), diffusion (`safety.risk_communication.disseminated`,
+  `M2_HC_HPRC_DISTRIBUTION_14D`), rapport de diffusion à 14 j (`TPL-M2-HPRC-DIST`, groupes,
+  méthodes, destinataires ; `safety.risk_communication.distribution_reported`), clôture.
+- Endpoints `GET/POST /risk-communications`, `GET/PATCH /risk-communications/{id}`,
+  `POST /risk-communications/{id}/draft`, `/sign-challenge`, `/transition`,
+  `/distribution-report`.
+- Gabarits `packages/documents/templates/m2/hprc/` (le gabarit normalisé de SC reste à importer).
+
 ### [M2-18] PGR : registre et documents
 
 - `RmpService` : registre `BIO-RMP-AAAA-NNNN`, versions (`previousVersionId` ; l'ancienne passe à
