@@ -44,7 +44,7 @@ describe('Fonctionnalité: Rappels de drogues', () => {
     expect(Date.parse(d72!.dueAt)).toBe(Date.parse('2027-03-13T14:05:00-05:00'));
     // Prélancement : échéance = début prévu ; lots et quantités repris des ventes importées.
     const pre = await deadline(t, recallId, 'M4_RECALL_COMMS_PRELAUNCH');
-    expect(Date.parse(pre!.dueAt)).toBe(Date.parse('2027-03-12T13:00:00Z'));
+    expect(Date.parse(pre!.dueAt)).toBe(Date.parse('2027-03-14T13:00:00Z'));
     expect(recall.lots[0]).toMatchObject({
       qtyManufacturedOrImported: 1000,
       qtyDistributedCa: 652,

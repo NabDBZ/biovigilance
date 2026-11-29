@@ -174,6 +174,34 @@ export async function letters(t: M4TestBed, recallId: UUID) {
   }
 }
 
+/** Mène un rappel décidé jusqu'à `ready_to_launch` (FRM-0356, stratégie, copie des communications). */
+export async function toReadyToLaunch(t: M4TestBed, recallId: UUID, sentAt: string) {
+  await report(t, recallId, 'initial_24h', DOC.frm0356, sentAt);
+  await report(t, recallId, 'strategy_72h', DOC.strategy, sentAt);
+  await letters(t, recallId);
+  await report(t, recallId, 'comms_prelaunch', DOC.commsCover, sentAt);
+}
+
+/** Génère (ventes et échantillons) puis gèle la liste des destinataires. */
+export async function freezeConsignees(t: M4TestBed, recallId: UUID) {
+  const qa = t.as('qa');
+  await t.consignees.generate(qa, recallId, {
+    lotIds: [SYNTH_LOT],
+    includeSamples: true,
+    includeInTransit: false,
+  });
+  const challenge = await t.consignees.freezeChallenge(qa, recallId);
+  return t.consignees.freeze(qa, recallId, { esign: t.proof(qa, challenge) });
+}
+
+/** Lance le rappel (avis téléphonique consigné pour un type I, signature `approved`). */
+export async function launch(t: M4TestBed, recallId: UUID) {
+  const qa = t.as('qa');
+  await t.recalls.recordPhoneNotice(qa, recallId, t.clock.now().toISOString());
+  const challenge = await t.recalls.actionChallenge(qa, recallId, 'launch');
+  return t.recalls.launch(qa, recallId, { esign: t.proof(qa, challenge) });
+}
+
 /** Versions de documents synthétiques (identifiants fictifs ; vérifiées par M6 en intégration). */
 export const DOC = {
   frm0356: '019acb00-0000-7000-9000-000000430001' as UUID,
@@ -220,7 +248,7 @@ export function recallDecision(
       levels: ['wholesaler', 'retail_pharmacy', 'hospital'],
       reason: 'Contamination particulaire (synthétique).',
       problemIdentifiedAt: '2027-03-09T15:00:00Z',
-      plannedStartAt: '2027-03-12T13:00:00Z',
+      plannedStartAt: '2027-03-14T13:00:00Z',
       plannedEndAt: '2027-04-30T21:00:00Z',
       causesShortage: false,
       orderedByMinister: false,

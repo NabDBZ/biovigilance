@@ -86,7 +86,8 @@ export function createM4TestBed(
   const numbers = new InMemoryM4NumberAllocator((tctx, fn) =>
     core.transactions.onRollback(tctx.tx, fn),
   );
-  const services = createM4Services({ platform, store, numbers });
+  const system = () => core.context({ actor: { kind: 'system', roles: [], permissions: [] } });
+  const services = createM4Services({ platform, store, numbers, systemContext: system });
   const users = new Map<string, RequestContext>();
   const as = (...roles: string[]) => {
     const key = [...roles].sort().join(',');
@@ -121,7 +122,7 @@ export function createM4TestBed(
     flagSource,
     submissions,
     as,
-    system: () => core.context({ actor: { kind: 'system', roles: [], permissions: [] } }),
+    system,
     proof,
     signSnapshot: async (ctx, entity, snapshot, meaning) => {
       const challenge = await biz.esign.createChallenge(ctx, {

@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### [M4-08] Rappel : destinataires et communications
+
+- `ConsigneeService` : liste générée depuis les ventes importées (ventes, échantillons et envois en
+  transit au choix ; aucun oubli ni doublon ; quantités et dates par lot, REQ-M4-014), gel signé
+  `approved` (préalable au lancement), avis, accusés, réponses, quantités, relances ; accusé par
+  lien unique (jeton aléatoire, aucune PII) ; échéance d'avis aux clients de la classe respectée
+  quand **tous** les destinataires sont avisés (REQ-M4-007) ; relance par destinataire
+  (`M4_RECALL_FOLLOWUP_NONRESPONDER`, respectée à l'accusé) ; `supply.recall.consignee_updated`.
+- Travailleur : file `m4-jobs` (BullMQ, `apps/worker/src/m4/jobs.ts`) et tâche horaire des
+  relances (`recall-notices`, 2 j, 5 j, 10 j ; aucun envoi réel). **Aucun registre de modules
+  dans le travailleur** : la file n'est pas branchée dans `main.ts` (à faire par l'orchestrateur).
+
 ### [M4-07] Rappel : domaine, états, échéances
 
 - `RecallService` : rappel créé à la signature de l'ERS (jour 0 = `decisionAt`), quantités par lot
