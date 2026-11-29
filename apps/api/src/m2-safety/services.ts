@@ -13,6 +13,7 @@ import { registerM6Receipts } from './adapters/m6/receipts.js';
 import { CompilationService } from './compilation/compilation.service.js';
 import { fail, type M2Platform } from './common/platform.js';
 import { ExposureService } from './exposure/exposure.service.js';
+import { ForeignActionService } from './foreign-actions/foreign-action.service.js';
 import { HcRequestService } from './hc-requests/hc-request.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import { ReportDocumentService } from './reports/document.service.js';
@@ -47,6 +48,7 @@ export interface M2Services {
   reports: ReportWorkflowService;
   hcRequests: HcRequestService;
   signals: SignalService;
+  foreignActions: ForeignActionService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -83,6 +85,12 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   });
   const hcRequests = new HcRequestService(platform, store);
   const signals = new SignalService(platform, store, deps.licensing);
+  const foreignActions = new ForeignActionService(
+    platform,
+    store,
+    notices,
+    deps.m6 ? { m6: deps.m6 } : {},
+  );
   return {
     reference,
     scheduler,
@@ -93,6 +101,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     reports,
     hcRequests,
     signals,
+    foreignActions,
     state,
   };
 }

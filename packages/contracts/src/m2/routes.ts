@@ -532,6 +532,22 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     events: ['safety.foreign_action.detected'],
     tag: 'foreign',
   }),
+  route('get', '/foreign-actions/{id}', {
+    op: 'm2GetForeignAction',
+    summary: 'Fiche mesure étrangère (minuterie 72 h calculée côté serveur)',
+    access: 'm2.foreign_action.read',
+    params: id,
+    tag: 'foreign',
+  }),
+  route('post', '/foreign-actions/{id}/sign-challenge', {
+    op: 'm2CreateForeignActionSignChallenge',
+    summary: 'Défi de signature du triage (« hors portée » : signature puis contre-signature PSQ)',
+    access: 'm2.foreign_action.triage',
+    params: id,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'foreign',
+  }),
   route('post', '/foreign-actions/{id}/triage', {
     op: 'm2TriageForeignAction',
     summary: 'Trier une mesure étrangère (hors portée : contre-signature PSQ)',

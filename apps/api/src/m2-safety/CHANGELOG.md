@@ -2,6 +2,23 @@
 
 ## Non publié
 
+### [M2-16] Mesures étrangères (72 h)
+
+- `ForeignActionService` (§3.5, §3.8) : fiche `BIO-FA-AAAA-NNNN`, heure 0 = `awarenessAt`,
+  `M2_HC_FOREIGN_ACTION_72H` en heures réelles (heure d'été incluse ; minuterie `dueAt` calculée
+  côté serveur), `safety.foreign_action.detected` ; triage par liste fermée (« hors portée » :
+  motif, justification, signature, statut `triaged` jusqu'à la contre-signature d'un PSQ) ;
+  évaluation PSQ (DIN touchés obligatoires ; BPF ou qualité : tâche `m2.foreign_action.notify_m4`) ;
+  avis `TPL-M2-FOREIGN` avec « Décision à venir. », avis combiné (un seul document partagé avec
+  l'avis de changement important, une seule soumission) ; dépôt via M6 (justification au-delà de
+  72 h ; courriel de secours versé en preuve, `M2_HC_FOREIGN_EMAIL_FALLBACK_ESG`) ;
+  `M2_HC_FOREIGN_FOLLOWUP` et tâche de suivi ; formulaire de suivi et clôture.
+- Endpoints `/foreign-actions`, `/{id}`, `/sign-challenge`, `/triage`, `/qhp-assessment`,
+  `/notice`, `/submit`, `/follow-up`.
+- Acceptation : `mesures-etrangeres.feature` (REQ-M2-020, 021, 023, 025, 026).
+- Limites : veille des 22 autorités (M2-15) non livrée — les autorités viennent de l'amorçage
+  M2-01 ; modification motivée de `awarenessAt` sans endpoint.
+
 ### [M2-17] Avis de changement important
 
 - `SignificantChangeService` : création par l'API (`POST /significant-change-notices`, origine
