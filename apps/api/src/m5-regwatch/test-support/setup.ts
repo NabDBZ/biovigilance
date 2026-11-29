@@ -8,7 +8,7 @@
  */
 import type { RequestContext, UUID } from '@biovigil/contracts';
 import { M5_DEADLINE_RULES, M5_TASK_TYPES } from '@biovigil/contracts/m5';
-import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
+import { FakeClock, SEED_IDS, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
 import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing/business';
 import { M5_API_MANIFEST } from '../common/manifest.js';
 import type { M5Platform } from '../common/platform.js';
@@ -68,7 +68,11 @@ export function createM5TestBed(now = '2026-12-01T15:00:00Z'): M5TestBed {
     searchRecords,
   };
   const store = createMemoryM5Store(onRollback);
-  const services = createM5Services({ platform, store });
+  const services = createM5Services({
+    platform,
+    store,
+    options: { biomedOrganizationId: SEED_IDS.orgBiomed },
+  });
   const users = new Map<string, RequestContext>();
   const make = (key: string, roles: string[]) => {
     let ctx = users.get(key);

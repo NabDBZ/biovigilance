@@ -3,6 +3,10 @@
  *
  * @packageDocumentation
  */
+import {
+  AuthorizationService,
+  type AuthorizationOptions,
+} from './authorizations/authorization.service.js';
 import { M5Flags } from './common/flags.js';
 import type { M5Platform } from './common/platform.js';
 import { ReferenceService } from './reference/reference.service.js';
@@ -12,12 +16,17 @@ import type { M5Store } from './store/store.js';
 export interface M5ServicesDeps {
   platform: M5Platform;
   store: M5Store;
+  options: M5Options;
 }
+
+/** Options de M5. */
+export type M5Options = AuthorizationOptions;
 
 /** Services de M5. */
 export interface M5Services {
   flags: M5Flags;
   reference: ReferenceService;
+  authorizations: AuthorizationService;
 }
 
 /** Construit les services de M5. */
@@ -25,5 +34,6 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
   const { platform, store } = deps;
   const flags = new M5Flags(platform.settings);
   const reference = new ReferenceService(platform, store);
-  return { flags, reference };
+  const authorizations = new AuthorizationService(platform, store, reference, deps.options);
+  return { flags, reference, authorizations };
 }
