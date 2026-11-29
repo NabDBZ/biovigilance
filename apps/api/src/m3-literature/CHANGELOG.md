@@ -1,5 +1,12 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-04] Connecteur PubMed
+
+- Interface `PubmedConnector` ; `EutilsPubmedConnector` (ESearch avec historique et `datetype=edat`, EFetch XML en POST par lots de 200, `tool`/`email`/`api_key` dans chaque appel, limiteur à fenêtre glissante 8/s avec clé et 2/s sans clé, reprises 429/5xx à 30 s, 2 min, 10 min) ; `createPubmedConnector` **désactivé par défaut** (aucune clé, aucun appel réseau) ; `FakePubmedConnector` (doublure, notices synthétiques).
+- Analyseur XML minimal sans DTD ni entité externe ; analyseur XML PubMed (accents, entités, auteurs collectifs, résumé absent ou structuré, rétractation, résumé de congrès, `MedlineDate`) ; fichier fixe synthétique `tests/fixtures/m3/pubmed/efetch-synthetic.xml`.
+- `edat` : sémantique non vérifiable (réseau restreint) ; valeur prudente du §11 : requête élargie de 7 j avant `windowFrom` (`PUBMED_EDAT_OVERLAP_DAYS`).
+- Travailleur : `apps/worker/src/m3/pubmed/off-peak.ts` (heures creuses du NCBI, exécutions à 02 h HE).
+
 ## Non publié — [M3-03] Stratégies versionnées
 
 - Plateforme (`common/platform.ts`), dépôt générique par table (`store/`, en mémoire et PostgreSQL), manifeste applicatif, module Nest `M3LiteratureModule`, fabrique `apps/api/src/modules/m3.ts` (manifeste seul tant que la coquille ne publie pas les services M0 requis).

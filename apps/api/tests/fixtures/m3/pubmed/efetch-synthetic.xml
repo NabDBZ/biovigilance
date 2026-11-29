@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+<!-- Notices PubMed 100 % SYNTHÉTIQUES (articles fictifs, PMID 99xxxxxx) pour M3-04. -->
+<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2025//EN" "https://dtd.nlm.nih.gov/ncbi/pubmed/out/pubmed_250101.dtd">
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">99000001</PMID>
+    <Article PubModel="Print">
+      <Journal><Title>Revue synthétique de pharmacologie</Title>
+        <JournalIssue CitedMedium="Print"><PubDate><Year>2027</Year><Month>Jan</Month></PubDate></JournalIssue></Journal>
+      <ArticleTitle>Hépatite après méthylphénidate : cas synthétique chez un adolescent</ArticleTitle>
+      <Abstract>
+        <AbstractText Label="CONTEXTE">Cas fictif décrit à des fins de test.</AbstractText>
+        <AbstractText Label="CAS">Un patient synthétique a présenté une élévation des transaminases &amp; un ictère.</AbstractText>
+      </Abstract>
+      <AuthorList CompleteYN="Y">
+        <Author ValidYN="Y"><LastName>Tremblay-Synth</LastName><ForeName>Éloïse</ForeName><Initials>É</Initials>
+          <AffiliationInfo><Affiliation>Hôpital fictif, Montréal, Canada.</Affiliation></AffiliationInfo></Author>
+        <Author ValidYN="Y"><LastName>Ng</LastName><Initials>K</Initials></Author>
+      </AuthorList>
+      <Language>fre</Language>
+      <PublicationTypeList><PublicationType UI="D002363">Case Reports</PublicationType><PublicationType UI="D016428">Journal Article</PublicationType></PublicationTypeList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData>
+    <History><PubMedPubDate PubStatus="entrez"><Year>2027</Year><Month>01</Month><Day>05</Day></PubMedPubDate></History>
+    <ArticleIdList><ArticleId IdType="pubmed">99000001</ArticleId><ArticleId IdType="doi">10.9999/synthetic.001</ArticleId></ArticleIdList>
+  </PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation Status="PubMed-not-MEDLINE" Owner="NLM">
+    <PMID Version="1">99000002</PMID>
+    <Article PubModel="Electronic">
+      <Journal><Title>Synthetic Safety Letters</Title>
+        <JournalIssue><PubDate><MedlineDate>2026 Dec-2027 Jan</MedlineDate></PubDate></JournalIssue></Journal>
+      <ArticleTitle>Oxycodone exposure registry: synthetic consortium report</ArticleTitle>
+      <AuthorList><Author><CollectiveName>SYNTH Opioid Safety Consortium</CollectiveName></Author></AuthorList>
+      <Language>eng</Language>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000002</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID Version="1">99000003</PMID>
+    <Article>
+      <Journal><Title>Synthetic Journal</Title><JournalIssue><PubDate><Year>2025</Year></PubDate></JournalIssue></Journal>
+      <ArticleTitle>Retracted: synthetic tapentadol series</ArticleTitle>
+      <Abstract><AbstractText>Fictitious abstract &#233;&#x00E8;.</AbstractText></Abstract>
+      <AuthorList><Author><LastName>Doe-Synth</LastName><ForeName>Jane</ForeName></Author></AuthorList>
+      <Language>eng</Language>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType><PublicationType>Retracted Publication</PublicationType></PublicationTypeList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000003</ArticleId><ArticleId IdType="doi">10.9999/synthetic.003</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID Version="1">99000004</PMID>
+    <Article>
+      <Journal><Title>Synthetic Congress Abstracts</Title><JournalIssue><PubDate><Year>2027</Year></PubDate></JournalIssue></Journal>
+      <ArticleTitle><i>Methadone</i> QT prolongation: synthetic congress abstract</ArticleTitle>
+      <Abstract><AbstractText><![CDATA[Synthetic <abstract> with CDATA.]]></AbstractText></Abstract>
+      <AuthorList><Author><LastName>Roy-Synth</LastName></Author></AuthorList>
+      <Language>eng</Language>
+      <PublicationTypeList><PublicationType>Congress</PublicationType></PublicationTypeList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000004</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>
