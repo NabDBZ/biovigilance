@@ -2,6 +2,11 @@
 
 ## Non publié
 
+### [M2-04] Branchement du travailleur
+
+- `M2JobsService` et `POST /api/v1/m2/jobs/:job/run` (accès `service_account`) : le travailleur
+  ordonnance, l'API exécute ; `asr_tick` = `AsrScheduler.tick` (création anticipée, gel à la DLP).
+
 ### [M2-13] Consommateurs d'événements
 
 - `consumers/consumers.ts` : `literature.signal_candidate.raised` → signal `literature` ;

@@ -109,7 +109,10 @@ describe('manifeste M2 et lint des registres', () => {
     const ops = new Set<string>();
     for (const r of m2.M2_ROUTES) {
       expect(r.path.startsWith('/api/v1/m2/'), r.path).toBe(true);
-      expect(codes.has(r.access), r.operationId).toBe(true);
+      expect(
+        (codes as Set<string>).has(r.access) || r.access === 'service_account',
+        r.operationId,
+      ).toBe(true);
       expect(ops.has(r.operationId), r.operationId).toBe(false);
       ops.add(r.operationId);
       for (const ev of r.events ?? []) {
@@ -119,7 +122,7 @@ describe('manifeste M2 et lint des registres', () => {
         ).toBe(true);
       }
     }
-    expect(m2.M2_ROUTES).toHaveLength(78);
+    expect(m2.M2_ROUTES).toHaveLength(79);
     const doc = generateOpenApiDocument(m2.M2_ROUTES, {
       title: 'BioVigil — API M2',
       version: '0.2.0',

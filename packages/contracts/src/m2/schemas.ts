@@ -1196,5 +1196,17 @@ export const m2InspectionPackageBodySchema = z
   .object({ substanceId: uuidSchema.optional(), from: isoDateSchema, to: isoDateSchema })
   .strict();
 
+/** Paramètre `:job` de `POST /jobs/:job/run`. */
+export const m2JobParamsSchema = z.object({ job: e.m2JobSchema }).strict();
+
+/** Bilan d'une tâche de fond (compteurs nommés, jamais de PII). */
+export const m2JobRunResultSchema = z
+  .object({
+    job: e.m2JobSchema,
+    ranAt: isoInstantSchema,
+    counts: z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), count),
+  })
+  .strict();
+
 /** Réponse `202` de `POST /inspection-packages` (ZIP PDF/A + index produit par un travail). */
 export const m2JobAcceptedSchema = z.object({ jobId: uuidSchema }).strict();

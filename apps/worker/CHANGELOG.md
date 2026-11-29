@@ -1,5 +1,13 @@
 # Changelog — @biovigil/worker
 
+## Non publié — M2 suite (2026-11-29)
+
+- `modules/m2.ts` (`m2WorkerModule`, une ligne dans `WORKER_MODULES`) : `M2AsrQueue` dont le
+  processeur est `AsrScheduler.tick` de l'API (appel `POST /api/v1/m2/jobs/asr_tick/run`, compte
+  de service), et files répétées `m2-detection`, `m2-foreign-watch`, `m2-rmp-commitments`
+  (`M2RepeatQueue`, `m2/api-jobs.ts`). Configuration : `M2_INTERNAL_API_URL`,
+  `M2_WORKER_SERVICE_TOKEN` (absents : non démarré), `M2_JOBS_EVERY_MS`.
+
 ## Non publié — INT-D2 (2026-11-29)
 
 - Relais unique de l'outbox routé par module consommateur ; le travailleur ne consomme que la file

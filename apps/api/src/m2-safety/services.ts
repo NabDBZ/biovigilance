@@ -22,6 +22,7 @@ import { ReportWorkflowService } from './reports/workflow/report-workflow.servic
 import { SignificantChangeService } from './significant-change/notice.service.js';
 import { SignalService, type LicensingPort } from './signals/signal.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
+import { M2JobsService } from './jobs/jobs.service.js';
 import type { M2Store } from './store/store.js';
 
 /** Dépendances de l'assemblage. */
@@ -50,6 +51,8 @@ export interface M2Services {
   hcRequests: HcRequestService;
   signals: SignalService;
   foreignActions: ForeignActionService;
+  /** Tâches de fond déclenchées par le travailleur. */
+  jobs: M2JobsService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -92,6 +95,8 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     notices,
     deps.m6 ? { m6: deps.m6 } : {},
   );
+  const jobs = new M2JobsService(platform);
+  jobs.register('asr_tick', async (ctx) => ({ ...(await scheduler.tick(ctx)) }));
   return {
     reference,
     scheduler,
@@ -103,6 +108,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     hcRequests,
     signals,
     foreignActions,
+    jobs,
     state,
   };
 }

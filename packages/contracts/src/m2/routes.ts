@@ -23,7 +23,8 @@ const BASE = '/api/v1/m2';
 interface RouteSpec {
   op: string;
   summary: string;
-  access: M2PermissionCode;
+  /** Permission de M2, ou `service_account` (tâches de fond du travailleur). */
+  access: M2PermissionCode | 'service_account';
   params?: z.AnyZodObject;
   query?: z.AnyZodObject;
   body?: z.ZodTypeAny;
@@ -780,5 +781,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 202,
     events: ['safety.inspection_package.generated'],
     tag: 'inspection',
+  }),
+  // ───────── Tâches de fond (travailleur) ─────────
+  route('post', '/jobs/{job}/run', {
+    op: 'm2RunJob',
+    summary: 'Exécuter une tâche de fond de M2 (compte de service du travailleur)',
+    access: 'service_account',
+    params: s.m2JobParamsSchema,
+    ok: s.m2JobRunResultSchema,
+    tag: 'jobs',
   }),
 ];
