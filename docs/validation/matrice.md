@@ -7,16 +7,16 @@
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7 — **336 REQ** (320 confirmés, 16 à confirmer, 0 retirés).
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
-- **REQ confirmés couverts par au moins un test : 207 / 320 (64.7 %)** ; par un test exécutable : 207 / 320 (64.7 %).
-- Tous REQ : couverts 213, en échec 0, Gherkin seul 0, non couverts 123 (dont 113 sous dérogation transitoire).
-- Tests citant au moins un REQ : 670.
+- **REQ confirmés couverts par au moins un test : 208 / 320 (65.0 %)** ; par un test exécutable : 208 / 320 (65.0 %).
+- Tous REQ : couverts 214, en échec 0, Gherkin seul 0, non couverts 122 (dont 112 sous dérogation transitoire).
+- Tests citant au moins un REQ : 681.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
 
 | Module | REQ | Confirmés | À confirmer | Couverts | Gherkin seul | Non couverts | Dérogations | Confirmés avec test |
 | ------ | --- | --------- | ----------- | -------- | ------------ | ------------ | ----------- | ------------------- |
-| M0     | 66  | 62        | 4           | 44       | 0            | 22           | 21          | 66.1 %              |
+| M0     | 66  | 62        | 4           | 45       | 0            | 21           | 20          | 67.7 %              |
 | M1     | 43  | 41        | 2           | 29       | 0            | 14           | 13          | 68.3 %              |
 | M2     | 36  | 36        | 0           | 25       | 0            | 11           | 11          | 69.4 %              |
 | M3     | 23  | 22        | 1           | 19       | 0            | 4            | 4           | 81.8 %              |
@@ -27,7 +27,7 @@
 
 ## REQ confirmés sans test
 
-- **M0** (21) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-036, REQ-M0-038, REQ-M0-039, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-048, REQ-M0-049, REQ-M0-050, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
+- **M0** (20) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-036, REQ-M0-038, REQ-M0-039, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-050, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
 - **M1** (13) : REQ-M1-001, REQ-M1-009, REQ-M1-010, REQ-M1-012, REQ-M1-018, REQ-M1-027, REQ-M1-028, REQ-M1-029, REQ-M1-030, REQ-M1-035, REQ-M1-036, REQ-M1-040, REQ-M1-042
 - **M2** (11) : REQ-M2-008, REQ-M2-024, REQ-M2-027, REQ-M2-028, REQ-M2-029, REQ-M2-030, REQ-M2-031, REQ-M2-032, REQ-M2-033, REQ-M2-035, REQ-M2-036
 - **M3** (4) : REQ-M3-017, REQ-M3-018, REQ-M3-019, REQ-M3-022
@@ -81,13 +81,13 @@
 | REQ-M0-039 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-040 | confirmé    | couvert                      | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-041 | confirmé    | couvert                      | 4 (4 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-042 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-042 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-043 | confirmé    | couvert                      | 9 (7 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-044 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-045 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-046 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-047 | confirmé    | couvert                      | 7 (6 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-048 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-048 | confirmé    | couvert                      | 8 (5 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-049 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-050 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-051 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
@@ -97,10 +97,10 @@
 | REQ-M0-055 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-056 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-057 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-058 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-058 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-059 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-060 | confirmé    | couvert                      | 17 (17 exéc.) | unit                  | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-061 | confirmé    | couvert                      | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-061 | confirmé    | couvert                      | 7 (6 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-062 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-063 | à confirmer | couvert                      | 6 (6 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-064 | confirmé    | couvert                      | 7 (7 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |

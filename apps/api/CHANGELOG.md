@@ -1,5 +1,18 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-28/29 Paquets, garde de transfert, conservation et destruction (2026-11-29)
+
+- `RetentionApiModule` (`m0-core/retention`, monté avec les documents) : `POST /packages`,
+  `POST /legal-holds`, `/legal-holds/{id}/release`, `GET|POST /disposals`,
+  `/disposals/{id}/approve|execute` ; ajoutés (`RETENTION_EXTRA_ROUTES`, demande de contrat
+  `2026-11-29-m0-retention-ui`) : `GET /legal-holds`, `GET /retention/eligible`,
+  `GET /retention-classes` (JSON ou CSV).
+- **Correctif** : le stockage objet de la plateforme reçoit le chiffrement d'enveloppe
+  (`envelopeObjectEncryption`) ; un `put` avec `encryptionScope` (DOCX ou ZIP d'un document
+  `restricted_pii`) n'échoue plus en `errors.storage.encryption_unavailable`.
+- Manifeste de M0 : types `legal_hold`, `disposal_request`, `package`.
+- Acceptation : `tests/acceptance/m0/conservation.feature` (REQ-M0-042, 048, 058, 061).
+
 ## Non publié — M0-22 Espace inspecteur et revue de l'audit (2026-11-29)
 
 - `InspectionApiModule` (`m0-core/inspection`, monté avec `platform` et `db`) :

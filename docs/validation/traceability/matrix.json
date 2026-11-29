@@ -77,30 +77,30 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 213,
+    "covered": 214,
     "failing": 0,
-    "uncovered": 123,
+    "uncovered": 122,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 113,
-    "confirmedWithAnyTest": 207,
-    "confirmedWithExecutableTest": 207
+    "derogated": 112,
+    "confirmedWithAnyTest": 208,
+    "confirmedWithExecutableTest": 208
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 44,
+      "covered": 45,
       "failing": 0,
-      "uncovered": 22,
+      "uncovered": 21,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 21,
-      "confirmedWithAnyTest": 41,
-      "confirmedWithExecutableTest": 41
+      "derogated": 20,
+      "confirmedWithAnyTest": 42,
+      "confirmedWithExecutableTest": 42
     },
     "m1": {
       "reqTotal": 43,
@@ -2026,6 +2026,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -2213,9 +2225,58 @@
       "sourceUrl": "[PICS] ; [TI]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-048 Scénario: Un gel juridique bloque la destruction",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-048 : admissibilité (échéance, durée indéterminée, permanente, gel)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction refusée avant l'échéance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Un gel juridique bloque la destruction",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/retention.spec.ts::test::@REQ-M0-048 règles exportables, gel juridique, demande de destruction",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-049",
@@ -2371,6 +2432,24 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-058 Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-058 : chemins sûrs dans le ZIP et SHA256SUMS",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -2521,6 +2600,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction contrôlée avec effacement cryptographique",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/audit/test/verify-anchor.db.test.ts::it::REQ-M0-061 : après effacement cryptographique, la chaîne reste vérifiable et les PII illisibles",
           "type": "unit",
@@ -12915,6 +13006,96 @@
       "reqCodes": ["REQ-M0-024"]
     },
     {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
+      "reqCodes": ["REQ-M0-042", "REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-048 Scénario: Un gel juridique bloque la destruction",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-048 Scénario: Un gel juridique bloque la destruction",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-058 Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-058 Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "reqCodes": ["REQ-M0-058"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "@REQ-M0-061 @REQ-M0-048 Scénario: Destruction contrôlée avec effacement cryptographique",
+      "reqCodes": ["REQ-M0-048", "REQ-M0-061"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-048 : admissibilité (échéance, durée indéterminée, permanente, gel)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "REQ-M0-048 : admissibilité (échéance, durée indéterminée, permanente, gel)",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::REQ-M0-058 : chemins sûrs dans le ZIP et SHA256SUMS",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts",
+      "title": "REQ-M0-058 : chemins sûrs dans le ZIP et SHA256SUMS",
+      "reqCodes": ["REQ-M0-058"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction contrôlée avec effacement cryptographique",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Destruction contrôlée avec effacement cryptographique",
+      "reqCodes": ["REQ-M0-048", "REQ-M0-061"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction refusée avant l'échéance",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Destruction refusée avant l'échéance",
+      "reqCodes": ["REQ-M0-042", "REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Paquet contenant des PII vers un partenaire hors Québec",
+      "reqCodes": ["REQ-M0-058"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Un gel juridique bloque la destruction",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
+      "title": "Scénario: Un gel juridique bloque la destruction",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts::it::@REQ-M0-043 Scénario: Recherche plein texte en français avec filtres",
       "type": "acceptance",
       "executable": true,
@@ -15143,6 +15324,15 @@
       "filePath": "apps/web/tests/e2e/referentials.spec.ts",
       "title": "@REQ-M0-019 @REQ-M0-021 modification d’un produit avec motif, historique avant/après",
       "reqCodes": ["REQ-M0-019", "REQ-M0-021"]
+    },
+    {
+      "key": "apps/web/tests/e2e/retention.spec.ts::test::@REQ-M0-048 règles exportables, gel juridique, demande de destruction",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/retention.spec.ts",
+      "title": "@REQ-M0-048 règles exportables, gel juridique, demande de destruction",
+      "reqCodes": ["REQ-M0-048"]
     },
     {
       "key": "apps/web/tests/e2e/search.spec.ts::test::@REQ-M0-043 recherche FR/EN avec extraits surlignés, sans résultat inaccessible",

@@ -2,6 +2,20 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — M0-28 Paquets et garde de transfert ; M0-29 Conservation et destruction (2026-11-29)
+
+- `./package` : `PrismaTransferGuard` (contrat `TransferGuard` ; PII vers une organisation hors
+  Québec → `DataTransferAuthorization` en vigueur exigée, sinon `TRANSFER_NOT_AUTHORIZED` ;
+  province inconnue = hors Québec), `PackageBuilder` (`buildPackage` : contrôle
+  `core.document.export` par élément, PDF/A WORM, DOCX rendu, original déposé ; chemins sûrs ;
+  `manifest.json` et `SHA256SUMS` ; ZIP chiffré s'il contient des PII ; audit `export` avec la
+  destination et l'autorisation ; `core.export.generated` `zip`).
+- `./retention` : `disposalEligibility`, `PrismaRetentionService` (gels juridiques par documents
+  ou entité, demandes `BIO-DSP-…`, approbation par deux signatures dont l'AQ, exécution : purge
+  des fichiers, effacement du contenu des versions, effacement cryptographique, retrait de
+  l'index, fiche résiduelle, certificat `certificate`, `core.retention.disposal_executed`).
+- `jszip` passe en dépendance d'exécution.
+
 <<<<<<< HEAD
 ## Non publié — INT-D2 (2026-11-29, décision 2026-11-29b)
 

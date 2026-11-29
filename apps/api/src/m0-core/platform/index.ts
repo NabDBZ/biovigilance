@@ -9,6 +9,7 @@
  *
  * @packageDocumentation
  */
+import { BiovigilError } from '@biovigil/contracts';
 import type {
   UUID,
   AuditService,
@@ -21,7 +22,11 @@ import {
   StaticEntityTypeRegistry,
   auditSystemContext,
 } from '@biovigil/audit';
-import { PrismaObjectStore, type ObjectBackend } from '@biovigil/documents/storage';
+import {
+  PrismaObjectStore,
+  type ObjectBackend,
+  type ObjectEncryption,
+} from '@biovigil/documents/storage';
 import { PrismaEventBus, SYSTEM_ACTOR_ID } from '@biovigil/events';
 import {
   BlindIndexer,
@@ -118,6 +123,29 @@ export function userDisplayNameResolver(
   };
 }
 
+/**
+ * Chiffrement des objets stockés par la clé de données de leur entité (M0-29 : effacement
+ * cryptographique, REQ-M0-061) : enveloppe AES-256-GCM de `@biovigil/security`.
+ */
+export function envelopeObjectEncryption(
+  encryption: EnvelopeEncryption,
+  keys: SqlDataKeyStore,
+): ObjectEncryption {
+  return {
+    async encrypt(scope, plaintext) {
+      const ciphertext = await encryption.encrypt(scope, plaintext);
+      return { ciphertext, encryptionKeyId: encryption.keyIdOf(ciphertext) };
+    },
+    async decrypt(encryptionKeyId, ciphertext) {
+      const record = await keys.findById(encryptionKeyId);
+      if (!record || record.destroyedAt) {
+        throw new BiovigilError('INVALID_STATE', 'errors.pii.key_shredded');
+      }
+      return encryption.decrypt(record.scope, ciphertext);
+    },
+  };
+}
+
 /** Construit l'audit, le bus et le stockage objet sur la base de l'API. */
 export function createPlatformServices(options: PlatformServicesOptions): PlatformServices {
   const manifests = options.manifests ?? [];
@@ -125,10 +153,8 @@ export function createPlatformServices(options: PlatformServicesOptions): Platfo
     ...M0_CORE_ENTITY_TYPES,
     ...manifests.flatMap((m) => m.entityTypes),
   ]);
-  const encryption = new EnvelopeEncryption({
-    keys: options.keyProvider,
-    store: new SqlDataKeyStore(options.db),
-  });
+  const keyStore = new SqlDataKeyStore(options.db);
+  const encryption = new EnvelopeEncryption({ keys: options.keyProvider, store: keyStore });
   const events = new PrismaEventBus({
     prisma: options.db,
     manifests,
@@ -138,6 +164,7 @@ export function createPlatformServices(options: PlatformServicesOptions): Platfo
   const store = new PrismaObjectStore({
     prisma: options.db,
     backend: options.objectBackend,
+    encryption: envelopeObjectEncryption(encryption, keyStore),
     audit: lateAudit(() => holder.audit as PostgresAuditService),
     ...(options.now ? { now: options.now } : {}),
   });

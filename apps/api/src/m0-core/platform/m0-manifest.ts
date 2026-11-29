@@ -80,6 +80,13 @@ export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
     retentionClass: 'CORE_AUDIT_TRAIL',
     url: (id) => `/inspection/${id}`,
   }),
+  // Conservation et paquets (M0-28, M0-29).
+  m0('legal_hold', { retentionClass: 'CORE_RECORDS', url: () => '/admin/retention' }),
+  m0('disposal_request', {
+    retentionClass: 'CORE_RECORDS',
+    url: (id) => `/admin/retention?disposal=${id}`,
+  }),
+  m0('package', { retentionClass: 'CORE_RECORDS', url: () => '/documents' }),
 ]);
 
 /**

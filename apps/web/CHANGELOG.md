@@ -1,5 +1,14 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-29 Conservation (2026-11-29)
+
+- **E17** (`/admin/retention`) : règles de conservation en vigueur (version, approbation, export
+  CSV), documents admissibles, gels juridiques (placer, lever avec motif), demandes de
+  destruction (statut ; approbation et exécution par signature électronique). Entrée de
+  navigation « Conservation ».
+- API simulée : `tests/mock-api/retention.ts`. Playwright `retention.spec.ts` (REQ-M0-048,
+  axe-core FR/EN).
+
 ## Non publié — M0-22 Piste d'audit et espace inspecteur (2026-11-29)
 
 - **E14** (`/audit`) : recherche multicritère (module, entité, acteur, action, période HE),

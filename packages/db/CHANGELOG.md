@@ -1,5 +1,13 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — M0-29 Destruction contrôlée (2026-11-29)
+
+- Migration `20261130010000_m0_29_disposal_purge` : la garde `biovigil_document_version_guard`
+  admet l'effacement du seul contenu d'une version (`content_ref`, `frozen_content`,
+  `merge_snapshot`, `yjs_state` → NULL) pendant l'exécution d'une demande de destruction
+  **approuvée** qui vise le document (`biovigil.disposal_request_id`) ; tout le reste demeure
+  immuable.
+
 ## Non publié — [M7-03] Schéma de la Loi 25 (M7)
 
 - `schema/m7_privacy.prisma` (M7 §5.3) : EFVP, communications hors Québec, registre des incidents de confidentialité (8 éléments du règlement, art. 7), avis.
@@ -11,6 +19,7 @@
 - `schema/m7_quality.prisma` (M7 §5.2) : 17 tables (déviations, CAPA, PNF, matrice et attributions de formation, qualifications, fournisseurs, audits et constats, inspections, observations, demandes et sessions d'inspecteur, activations et tests de continuité, saisies rétrospectives).
 - Migration `20261129210000_m7_02_quality` : clés `_xfk` (dont `m7_test_execution.deviation_id` et `m7_audit_trail_review.deviation_id` vers `m7_deviation`), contrôles (déviation planifiée appliquée seulement après approbation, CAPA close seulement après une vérification d'efficacité concluante, attestation de formation signée, demande d'inspecteur ≤ 72 h, saisie rétrospective vérifiée par une autre personne), aucune suppression physique (sauf la matrice de formation, paramétrage audité).
 - Écarts : `inspectors` en Bytes chiffrés (PII professionnelles) ; `M7RetroEntry` ajoutée (§3.6) ; `M7Deviation.appliedAt`, `M7TrainingAssignment.waiverReason`, `M7InspectorSession.m0SessionId`, `M7ContinuityActivation.reconciliationSignedAt` ; `M7Sop.documentId`/`ownerId` facultatifs (les 49 PNF sont chargées avant la rédaction du document par Biomed).
+
 ## Non publié — [M4-15] Rapport mensuel RSD de M4
 
 - `schema/m4_rsd.prisma` (ajouté après M4-16) : `M4RsdMonthlyReport`, `M4RsdMonthlyReportLine`.

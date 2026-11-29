@@ -52,7 +52,8 @@
     "adminUsers": "Utilisateurs et rôles",
     "adminConfig": "Paramètres et indicateurs",
     "adminSystem": "Système",
-    "inspection": "Espace inspecteur"
+    "inspection": "Espace inspecteur",
+    "adminRetention": "Conservation"
   },
   "home": {
     "title": "Accueil",
@@ -1334,5 +1335,54 @@
     "exported": "Export {id} remis et audité.",
     "close": "Clore la session",
     "closedNotice": "Session close (auditée)."
+  },
+  "retention": {
+    "title": "Conservation et destruction",
+    "intro": "Règles de conservation en vigueur, documents admissibles, gels juridiques et demandes de destruction (deux signatures, dont l’AQ).",
+    "classes": {
+      "title": "Règles de conservation",
+      "export": "Exporter les règles en vigueur (CSV)",
+      "caption": "Classes de conservation (version et approbation)",
+      "code": "Code",
+      "label": "Classe",
+      "duration": "Durée",
+      "basis": "Base légale",
+      "version": "Version",
+      "permanent": "Permanente",
+      "years": "{count, plural, one {# an} other {# ans}}",
+      "versionLine": "v{version} — approuvée : {approved}",
+      "notApproved": "non approuvée"
+    },
+    "eligible": {
+      "title": "Documents admissibles à la destruction",
+      "empty": "Aucun document admissible (conservation non échue ou gel juridique).",
+      "line": "{number} — {title} (conservation échue le {until})"
+    },
+    "reason": "Motif ou justification (obligatoire)",
+    "requestDisposal": "Proposer la destruction",
+    "requested": "Demande {number} créée (auditée).",
+    "placeHold": "Placer un gel juridique",
+    "holdPlaced": "Gel juridique placé (audité).",
+    "releaseHold": "Lever le gel",
+    "holdReleased": "Gel juridique levé (audité).",
+    "holds": {
+      "title": "Gels juridiques",
+      "empty": "Aucun gel juridique.",
+      "line": "{reason} — placé le {at} ({count, plural, one {# document} other {# documents}})",
+      "released": "levé le {at}"
+    },
+    "disposals": {
+      "title": "Demandes de destruction",
+      "empty": "Aucune demande.",
+      "signatureNote": "L’approbation et l’exécution exigent une signature électronique (réauthentification) de deux personnes distinctes, dont l’AQ.",
+      "line": "{number} — {status} ({count, plural, one {# document} other {# documents}})",
+      "statuses": {
+        "proposed": "proposée",
+        "under_review": "en approbation",
+        "approved": "approuvée",
+        "executed": "exécutée",
+        "rejected": "rejetée"
+      }
+    }
   }
 }

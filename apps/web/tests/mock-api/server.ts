@@ -17,6 +17,7 @@ import { createBusinessHandlers, createPlatformHandlers } from '@biovigil/testin
 import { getResponse } from 'msw';
 import { createAuditHandlers } from './audit';
 import { createReferentialHandlers } from './referentials';
+import { createRetentionHandlers } from './retention';
 import { createMockState, type MockUserKey } from './seed';
 
 const PORT = Number(process.env.MOCK_API_PORT ?? 4010);
@@ -61,6 +62,7 @@ function m0MergeFields() {
 const handlers = [
   ...createReferentialHandlers(biz, contextOf),
   ...createAuditHandlers(biz, contextOf),
+  ...createRetentionHandlers(contextOf),
   ...createPlatformHandlers(biz, {
     context: contextOf,
     origin: ORIGIN,

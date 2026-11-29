@@ -52,7 +52,8 @@
     "adminUsers": "Users and roles",
     "adminConfig": "Settings and flags",
     "adminSystem": "System",
-    "inspection": "Inspector workspace"
+    "inspection": "Inspector workspace",
+    "adminRetention": "Retention"
   },
   "home": {
     "title": "Home",
@@ -1334,5 +1335,54 @@
     "exported": "Export {id} provided and audited.",
     "close": "Close the session",
     "closedNotice": "Session closed (audited)."
+  },
+  "retention": {
+    "title": "Retention and disposal",
+    "intro": "Current retention rules, eligible documents, legal holds and disposal requests (two signatures, including QA).",
+    "classes": {
+      "title": "Retention rules",
+      "export": "Export the current rules (CSV)",
+      "caption": "Retention classes (version and approval)",
+      "code": "Code",
+      "label": "Class",
+      "duration": "Duration",
+      "basis": "Legal basis",
+      "version": "Version",
+      "permanent": "Permanent",
+      "years": "{count, plural, one {# year} other {# years}}",
+      "versionLine": "v{version} — approved: {approved}",
+      "notApproved": "not approved"
+    },
+    "eligible": {
+      "title": "Documents eligible for disposal",
+      "empty": "No eligible documents (retention not elapsed or legal hold).",
+      "line": "{number} — {title} (retention ended on {until})"
+    },
+    "reason": "Reason or justification (required)",
+    "requestDisposal": "Propose disposal",
+    "requested": "Request {number} created (audited).",
+    "placeHold": "Place a legal hold",
+    "holdPlaced": "Legal hold placed (audited).",
+    "releaseHold": "Release the hold",
+    "holdReleased": "Legal hold released (audited).",
+    "holds": {
+      "title": "Legal holds",
+      "empty": "No legal holds.",
+      "line": "{reason} — placed on {at} ({count, plural, one {# document} other {# documents}})",
+      "released": "released on {at}"
+    },
+    "disposals": {
+      "title": "Disposal requests",
+      "empty": "No requests.",
+      "signatureNote": "Approval and execution require an electronic signature (re-authentication) by two different people, including QA.",
+      "line": "{number} — {status} ({count, plural, one {# document} other {# documents}})",
+      "statuses": {
+        "proposed": "proposed",
+        "under_review": "under approval",
+        "approved": "approved",
+        "executed": "executed",
+        "rejected": "rejected"
+      }
+    }
   }
 }
