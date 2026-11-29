@@ -2,6 +2,22 @@
 
 ## Non publié
 
+### [M4-20] Tableau de bord de conformité et file de travail
+
+- `M4DashboardService` : `GET /dashboard` (indicateurs : échéances manquées et dues dans 24 h,
+  rappels ouverts, % destinataires avisés et répondants, pénuries, plaintes, incidents RSD, retours
+  en quarantaine, fraîcheur des imports ; échéances ouvertes) et `GET /work-items` (route
+  ajoutée, schéma `m4WorkItemListSchema`) : chaque dossier ouvert avec son état, sa prochaine
+  échéance (`hourly` : compte à rebours à la minute pour 24 h et 72 h), son responsable et sa
+  prochaine action ; incidents RSD visibles avec `m4.rsd_incident.read` seulement.
+- Écrans (lots M4-17 à M4-19, version de démonstration) : `apps/web/app/[locale]/(supply)/m4` —
+  tableau de bord et file de travail (`/m4`), plaintes (`/m4/complaints`), pénuries
+  (`/m4/shortages`), incidents RSD (`/m4/rsd`), poste de commande d'un rappel
+  (`/m4/recalls/{id}` : échéances avec compte à rebours, rapports à SC, lancement verrouillé sans
+  copie des communications). Libellés `m4.json` FR/EN. Playwright + axe-core sans violation (FR,
+  EN). À faire : formulaires (triage, ERS, destinataires, qualification, preuves HPS), E4, E6, E7,
+  E9, E11 à E17, export PDF/A signé du tableau de bord.
+
 ### [M4-04] Pipeline d'import
 
 - `ImportService` : dépôt JSON (`POST /imports`), intégrité (SHA-256 du contenu canonique, unique :
