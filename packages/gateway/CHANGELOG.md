@@ -2,6 +2,12 @@
 
 ## Non publié
 
+### [M6-17] Courriel
+
+- `email/index.ts` : `composeEml` (RFC 5322 déterministe), `emailBody` (sans PII),
+  `validateRecipients`, `EmailTransport` avec `DisabledEmailTransport` (défaut) et la doublure
+  `RecordingEmailTransport`. Aucun envoi SMTP ni Graph.
+
 ### [M6-11] Verrouillage
 
 - `lock/index.ts` : `sealManifest`, `canonicalize`, `verifyAgainstManifest`, `signBlock`,

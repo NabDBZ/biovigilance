@@ -155,6 +155,9 @@ export interface TransmissionRow {
   initiatedById: UUID;
   fallbackOfId?: UUID;
   outageId?: UUID;
+  /** Pièce générée (`.eml`, page de garde de télécopie), objet WORM. */
+  artifactRef?: string;
+  artifactSha256?: string;
 }
 
 /** Accusé (`m6_acknowledgement`). */
@@ -216,6 +219,10 @@ export interface ChannelConfigRow {
   certificateId?: UUID;
   partnerCertificateId?: UUID;
   validationRecordId?: string;
+  /** Destinataires (courriels, télécopieurs) : vides par défaut, validés (M6-17, M6-19). */
+  recipients?: { emails?: string[]; faxNumbers?: string[] };
+  /** URL du portail (assistance, M6-18) : vide par défaut. */
+  portalUrl?: string;
   approvedById?: UUID;
   approvedAt?: Date;
   qaApprovedById?: UUID;

@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 265,
+    "covered": 266,
     "failing": 0,
-    "uncovered": 71,
+    "uncovered": 70,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 63,
-    "confirmedWithAnyTest": 257,
-    "confirmedWithExecutableTest": 257
+    "derogated": 62,
+    "confirmedWithAnyTest": 258,
+    "confirmedWithExecutableTest": 258
   },
   "byModule": {
     "m0": {
@@ -169,16 +169,16 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 22,
+      "covered": 23,
       "failing": 0,
-      "uncovered": 15,
+      "uncovered": 14,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 12,
-      "confirmedWithAnyTest": 20,
-      "confirmedWithExecutableTest": 20
+      "derogated": 11,
+      "confirmedWithAnyTest": 21,
+      "confirmedWithExecutableTest": 21
     },
     "m7": {
       "reqTotal": 42,
@@ -11259,6 +11259,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-024 courriel refusé pour Canada Vigilance",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel refusé pour Canada Vigilance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
           "type": "acceptance",
           "executable": false,
@@ -11359,9 +11371,58 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/applications-controlled-drugs-substances-dealers-licences.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 destinataires validés ; envoi par la doublure seulement avec le flag ; réponse automatique rapprochée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 par défaut : .eml préparé en WORM, Message-ID, tâche et preuve attendue ; aucun envoi",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 sans réponse automatique après 1 h : une alerte, une seule fois",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-028 canal : destinataires et portail ; transmission : pièce générée (M6-17)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel préparé sans envoi réel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Réponse automatique rapprochée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 .eml déterministe avec Message-ID, objet et pièce jointe",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 réponse automatique rapprochée par In-Reply-To",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-029",
@@ -15442,6 +15503,42 @@
       "reqCodes": ["REQ-M6-022"]
     },
     {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-024 courriel refusé pour Canada Vigilance",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-024 courriel refusé pour Canada Vigilance",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 destinataires validés ; envoi par la doublure seulement avec le flag ; réponse automatique rapprochée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-028 destinataires validés ; envoi par la doublure seulement avec le flag ; réponse automatique rapprochée",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 par défaut : .eml préparé en WORM, Message-ID, tâche et preuve attendue ; aucun envoi",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-028 par défaut : .eml préparé en WORM, Message-ID, tâche et preuve attendue ; aucun envoi",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 sans réponse automatique après 1 h : une alerte, une seule fois",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-028 sans réponse automatique après 1 h : une alerte, une seule fois",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -15458,6 +15555,15 @@
       "filePath": "apps/api/test/m6/m6-suite-prisma-store.test.ts",
       "title": "@REQ-M6-016 dossiers et demandes de numéro",
       "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-028 canal : destinataires et portail ; transmission : pièce générée (M6-17)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-suite-prisma-store.test.ts",
+      "title": "@REQ-M6-028 canal : destinataires et portail ; transmission : pièce générée (M6-17)",
+      "reqCodes": ["REQ-M6-028"]
     },
     {
       "key": "apps/api/test/platform-tokens.test.ts::it::@REQ-M0-003 trace des recherches : création auditée dans la transaction, lecture paginée",
@@ -18316,6 +18422,33 @@
       "filePath": "apps/api/tests/acceptance/m6/assembleur.feature",
       "title": "Scénario: Paquet non-eCTD avec XML RT",
       "reqCodes": ["REQ-M6-013", "REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel préparé sans envoi réel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-courriel.feature",
+      "title": "Scénario: Courriel préparé sans envoi réel",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel refusé pour Canada Vigilance",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-courriel.feature",
+      "title": "Scénario: Courriel refusé pour Canada Vigilance",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Réponse automatique rapprochée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-courriel.feature",
+      "title": "Scénario: Réponse automatique rapprochée",
+      "reqCodes": ["REQ-M6-028"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/canal-cvp.feature::Plan du scénario: ACK E2B rejeté",
@@ -21196,6 +21329,24 @@
       "filePath": "packages/gateway/test/ectd.test.ts",
       "title": "@REQ-M6-018 règles à confirmer : avertissements sans flag, erreurs avec flag",
       "reqCodes": ["REQ-M6-018"]
+    },
+    {
+      "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 .eml déterministe avec Message-ID, objet et pièce jointe",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/email.test.ts",
+      "title": "@REQ-M6-028 .eml déterministe avec Message-ID, objet et pièce jointe",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 réponse automatique rapprochée par In-Reply-To",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/email.test.ts",
+      "title": "@REQ-M6-028 réponse automatique rapprochée par In-Reply-To",
+      "reqCodes": ["REQ-M6-028"]
     },
     {
       "key": "packages/gateway/test/gate.test.ts::it::@REQ-M6-002 @REQ-M6-007 inscription non en production (P-01)",

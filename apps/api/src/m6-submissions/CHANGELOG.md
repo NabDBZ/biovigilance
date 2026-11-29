@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M6-17] Canal courriel
+
+- `OffCesgChannelService` (branché à l'entrée en `manual_pending`) : `.eml` composé
+  (destinataires du canal, corps sans PII, pièces du paquet) et conservé en WORM, Message-ID
+  sur la transmission, tâche `m6.email.send_manual`, échéance `M6_PORTAL_PROOF` ; envoi par
+  `EmailTransport` **seulement** si `m6.email.enabled` est approuvé, qu'un transport actif est
+  branché (aucun en production, QO-52) et que les destinataires sont valides ; preuve `.eml`
+  consignée (`manual_recorded`). Réponse automatique rapprochée par In-Reply-To ; alerte unique
+  sans réponse après 1 h (`checkEmailAutoReplies`). `GET /transmissions/{id}/assistance`.
+- `ChannelConfigService` : `PUT /channels/{id}` (hors mode) pour les destinataires et l'URL du
+  portail — vides par défaut, validés, audités (`config_change`).
+- Migration `m6_17_transmission_artifact` : `artifact_ref`, `artifact_sha256`.
+
 ### [M6-11] Signature et verrouillage du paquet
 
 - `packages/sign.ts` : signature refusée sans validation (`PACKAGE_INVALID_STATE`), avec une

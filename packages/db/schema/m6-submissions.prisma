@@ -459,6 +459,9 @@ model M6Transmission {
   initiatedById       String               @map("initiated_by_id") @db.Uuid
   fallbackOfId        String?              @map("fallback_of_id") @db.Uuid
   outageId            String?              @map("outage_id") @db.Uuid
+  /// pièce générée pour un envoi hors CESG (.eml, page de garde de télécopie), objet WORM (M6-17)
+  artifactRef         String?              @map("artifact_ref")
+  artifactSha256      String?              @map("artifact_sha256") @db.Char(64)
   createdAt           DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt           DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
   package             M6SubmissionPackage? @relation(fields: [packageId], references: [id], onDelete: Restrict)

@@ -35,3 +35,5 @@ export * from './packages/hc-rules.js';
 export * from './packages/biovigil-rules.js';
 export * from './packages/pdf-rules.js';
 export * from './packages/sign.js';
+export * from './channels/off-cesg.service.js';
+export * from './channels/channel-config.service.js';

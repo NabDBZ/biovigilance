@@ -16,6 +16,7 @@ import { RequirePermission, toServiceContext } from '@biovigil/identity/guard';
 import { M6_TOKENS } from '../common/tokens.js';
 import type { M6Store } from '../store/store.js';
 import type { EnrollmentService } from './enrollment.service.js';
+import { ChannelConfigService } from '../channels/channel-config.service.js';
 
 /** Démarches externes et canaux. */
 @Controller('api/v1/m6')
@@ -23,6 +24,7 @@ export class EnrollmentsController {
   constructor(
     @Inject(M6_TOKENS.enrollments) private readonly enrollments: EnrollmentService,
     @Inject(M6_TOKENS.store) private readonly store: M6Store,
+    @Inject(M6_TOKENS.channelConfig) private readonly channelConfig: ChannelConfigService,
   ) {}
 
   @Get('enrollments')
@@ -64,6 +66,11 @@ export class EnrollmentsController {
     const ctx = toServiceContext(req);
     if (input.mode === 'direct') {
       const row = await this.enrollments.requestDirectMode(ctx, id as UUID, input.reason);
+      return { id: row.id, mode: row.mode, raApproved: Boolean(row.approvedById) };
+    }
+    // Paramètres hors mode : destinataires, portail, activation (M6-17 à M6-19).
+    if (ChannelConfigService.isSettingsUpdate(body)) {
+      const row = await this.channelConfig.update(ctx, id as UUID, body);
       return { id: row.id, mode: row.mode, raApproved: Boolean(row.approvedById) };
     }
     const row = await this.store.getChannel(id as UUID);

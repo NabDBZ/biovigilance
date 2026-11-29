@@ -115,4 +115,54 @@ describe.skipIf(!hasDatabase)('M6 suite — PrismaM6Store (PostgreSQL)', () => {
     });
     expect(await store.listDossierIdRequests()).toHaveLength(1);
   });
+
+  it('@REQ-M6-028 canal : destinataires et portail ; transmission : pièce générée (M6-17)', async () => {
+    const chId = id();
+    await tx((t) =>
+      store.saveChannel(t, {
+        id: chId,
+        channel: 'email',
+        authority: 'HC_OCS',
+        environment: 'production',
+        mode: 'package',
+        enabled: false,
+        recipients: { emails: ['a@exemple.test'] },
+        portalUrl: 'https://portail.exemple.test',
+        healthStatus: 'unknown',
+      }),
+    );
+    expect(await store.getChannel(chId)).toMatchObject({
+      recipients: { emails: ['a@exemple.test'] },
+      portalUrl: 'https://portail.exemple.test',
+    });
+    const submissionId = id();
+    const tId = id();
+    await tx(async (t) => {
+      await store.insertSubmission(t, {
+        id: submissionId,
+        authority: 'HC_OCS',
+        channel: 'email',
+        payloadDocumentVersionIds: [],
+        status: 'queued',
+        sourceModule: 'm4',
+        sourceRef: 'synth:artifact',
+        createdAt: now,
+      });
+      await store.insertTransmission(t, {
+        id: tId,
+        submissionId,
+        channel: 'email',
+        environment: 'production',
+        mode: 'package',
+        attempt: 1,
+        idempotencyKey: `${submissionId}:1:email`,
+        status: 'manual_pending',
+        queuedAt: now,
+        initiatedById: userId,
+        artifactRef: id(),
+        artifactSha256: 'c'.repeat(64),
+      });
+    });
+    expect((await store.getTransmission(tId))?.artifactSha256).toBe('c'.repeat(64));
+  });
 });

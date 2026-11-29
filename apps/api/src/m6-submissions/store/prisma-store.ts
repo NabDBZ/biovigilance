@@ -423,6 +423,8 @@ export class PrismaM6Store implements M6Store {
       initiatedById: r.initiatedById as UUID,
       ...(r.fallbackOfId ? { fallbackOfId: r.fallbackOfId as UUID } : {}),
       ...(r.outageId ? { outageId: r.outageId as UUID } : {}),
+      ...(r.artifactRef ? { artifactRef: r.artifactRef } : {}),
+      ...(r.artifactSha256 ? { artifactSha256: r.artifactSha256 } : {}),
     };
   }
   private transmissionData(row: TransmissionRow) {
@@ -449,6 +451,8 @@ export class PrismaM6Store implements M6Store {
       initiatedById: row.initiatedById,
       fallbackOfId: row.fallbackOfId ?? null,
       outageId: row.outageId ?? null,
+      artifactRef: row.artifactRef ?? null,
+      artifactSha256: row.artifactSha256 ?? null,
     };
   }
   async getTransmission(id: UUID) {
@@ -654,6 +658,10 @@ export class PrismaM6Store implements M6Store {
       ...(r.certificateId ? { certificateId: r.certificateId as UUID } : {}),
       ...(r.partnerCertificateId ? { partnerCertificateId: r.partnerCertificateId as UUID } : {}),
       ...(r.validationRecordId ? { validationRecordId: r.validationRecordId } : {}),
+      ...(r.recipients && typeof r.recipients === 'object'
+        ? { recipients: r.recipients as { emails?: string[]; faxNumbers?: string[] } }
+        : {}),
+      ...(r.portalUrl ? { portalUrl: r.portalUrl } : {}),
       ...(r.approvedById ? { approvedById: r.approvedById as UUID } : {}),
       ...(r.approvedAt ? { approvedAt: r.approvedAt } : {}),
       ...(r.qaApprovedById ? { qaApprovedById: r.qaApprovedById as UUID } : {}),
@@ -694,6 +702,8 @@ export class PrismaM6Store implements M6Store {
       certificateId: row.certificateId ?? null,
       partnerCertificateId: row.partnerCertificateId ?? null,
       validationRecordId: row.validationRecordId ?? null,
+      recipients: row.recipients ?? Prisma.DbNull,
+      portalUrl: row.portalUrl ?? null,
       approvedById: row.approvedById ?? null,
       approvedAt: row.approvedAt ?? null,
       qaApprovedById: row.qaApprovedById ?? null,

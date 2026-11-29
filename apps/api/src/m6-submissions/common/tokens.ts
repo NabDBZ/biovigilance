@@ -23,4 +23,6 @@ export const M6_TOKENS = {
   dossiers: 'biovigil:m6:DossierService',
   rep: 'biovigil:m6:RepXmlService',
   validation: 'biovigil:m6:ValidationService',
+  offCesg: 'biovigil:m6:OffCesgChannelService',
+  channelConfig: 'biovigil:m6:ChannelConfigService',
 } as const;

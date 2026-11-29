@@ -196,3 +196,50 @@ export function esignProof(
   });
   return { challengeId: challenge.challengeId, idToken };
 }
+
+/**
+ * Parcours jusqu'à la transmission en file d'un envoi hors CESG (paquet sans dossier) : demande
+ * du module amont, assemblage, avertissements acceptés, signature (`qp_rsd` pour le BSC).
+ */
+export async function queueOffCesg(
+  t: M6TestBed,
+  input: {
+    authority: SubmissionRow['authority'];
+    channel: SubmissionRow['channel'];
+    sourceModule?: 'm4' | 'm1' | 'm2' | 'm5' | 'm7';
+    signerRoles?: string[];
+    deadlineId?: UUID;
+    pdf?: Uint8Array;
+  },
+) {
+  const module = input.sourceModule ?? 'm4';
+  const docId = await t.documents.add({
+    bytes: input.pdf ?? new TextEncoder().encode('%PDF-1.7 SYNTH formulaire'),
+    filename: 'formulaire.pdf',
+    mime: 'application/pdf',
+  });
+  const { body } = await t.submissions.request(t.service(module), {
+    sourceModule: module,
+    sourceRef: `${module}:synth:${randomUUID()}`,
+    authority: input.authority,
+    channelHint: input.channel,
+    documentVersionIds: [docId],
+    ...(input.deadlineId ? { deadlineId: input.deadlineId } : {}),
+  });
+  const signer = t.as(...(input.signerRoles ?? ['regulatory_affairs']));
+  const pkg = await t.packages.assemble(signer, body.package.id as UUID, { format: 'non_ectd' });
+  await acceptAllWarnings(t, pkg.id, input.signerRoles);
+  await t.packages.sign(signer, pkg.id, {
+    esign: esignProof(t, signer, await t.packages.signChallenge(signer, pkg.id)),
+  });
+  const { transmission } = await t.transmissions.queue(signer, pkg.id, {
+    channel: input.channel,
+    environment: 'production',
+  });
+  return {
+    submissionId: body.submission.id as UUID,
+    packageId: pkg.id,
+    transmissionId: transmission.id as UUID,
+    signer,
+  };
+}
