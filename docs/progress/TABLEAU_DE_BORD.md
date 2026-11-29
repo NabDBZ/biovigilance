@@ -50,7 +50,8 @@
 | M0-59c Contrats 0.3.0 (D2) | `feat/m0-59c-contrats-d2` | ✅ fusionné | `markMet` avec `metAt` (INT-03) |
 | M1-13, 14, 15, 23, 24 MedDRA fictif, réception, récit, causalité | `feat/m1-13-meddra-reception` | ✅ fusionné | aucun code MedDRA réel (P-04) |
 | M1-22, 21, 26 RSI, triage, échéances M1 | `feat/m1-02-domaine` | ✅ fusionné | |
-| M6-01 → M6-16, M6-15 Chaîne des soumissions (D2) | `feat/m6-01-soumissions` | 🔄 en cours | aucune transmission réelle |
+| M6-01, 04, 12, 13a, 14, 05, 13, 16, 15 Chaîne des soumissions (D2) | `feat/m6-01-soumissions` | ✅ fusionné | AS2 vers le simulateur seulement ; moteur AS2 de production non choisi (DC-M6-03) |
+| **Reste pour D2** : M1-27 (génération, envoi, ACK), montage M1 et M6 dans l'API, INT-01, INT-02 | — | ⏳ prêt | |
 
 ## Demandes de contrat ouvertes
 - `2026-11-28-m8-prefixe-stats.md` (en attente de l'approbation M8)
