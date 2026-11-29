@@ -122,15 +122,15 @@
 | QO-77 | Valeur probante : scellement PAdES par certificat d'organisation (LCCJTI art. 40) ; horodatage qualifié | M0 Q-08, Q-21 | Désactivés ; lien probant = enregistrement `Signature` + hachage + ancrage WORM | M0-27, M0-19 |
 | QO-78 | La confidentialité par défaut (art. 9.1, produits offerts au public) s'applique-t-elle à un système interne ? | REQ-M0-063 | Appliquée par prudence | M0-47, M0-53 |
 
-## 9. Module M8 — Statistiques (ajout du 2026-11-28, en attente d'approbation)
+## 9. Module M8 — Statistiques (ajout du 2026-11-28 ; spec v0.2 en vigueur le 2026-11-29, valeurs prudentes appliquées, validation de Biomed attendue)
 
 | ID | Question | Sources | Valeur prudente appliquée | Module / lot |
 |---|---|---|---|---|
-| QO-79 | Seuil de petits nombres et périmètre d'application | M8 QO-M8-01 ; REQ-M8-002 | 5 ; exports externes et `executive_reader` | M8-06 |
-| QO-80 | Registre des études post-commercialisation et de bioéquivalence d'un façonnier : absent de M0 à M7 | M8 QO-M8-02 | « Non disponible » ; aucune donnée inventée | M8-13 |
-| QO-81 | Rapport mensuel à la direction : un rapport consolidé ou deux (M5 + M8) ? | M8 QO-M8-03 | Deux rapports ; renvoi sans duplication | M8-10 |
-| QO-82 | Taux par patients-années : DDD et source des ventes | M8 QO-M8-04 ; QO-65 | « Non disponible » sans jeu M2-05 validé | M8-03 |
-| QO-83 | Comités destinataires des instantanés signés et fréquence | M8 QO-M8-05 | Sur demande | M8-09 |
+| QO-79 | Seuil de petits nombres et périmètre d'application | M8 QO-M8-01 ; REQ-M8-002 | **Appliquée** : 5 ; exports externes, instantanés externes et `executive_reader` (flags `m8.small_cell.*`) ; masquage primaire et complémentaire | M8-06 |
+| QO-80 | Registre des études post-commercialisation et de bioéquivalence d'un façonnier : absent de M0 à M7 | M8 QO-M8-02 | **Appliquée** : section E2 (c) « non disponible » ; aucune donnée inventée (flag `m8.post_market_studies.enabled = false`) | M8-13 |
+| QO-81 | Rapport mensuel à la direction : un rapport consolidé ou deux (M5 + M8) ? | M8 QO-M8-03 | **Appliquée** : deux rapports ; le rapport M8 renvoie à `M5_MONTHLY_REPORT` sans le dupliquer (flag `m8.exec_report.consolidate_m5 = false`) | M8-10 |
+| QO-82 | Taux par patients-années : DDD et source des ventes | M8 QO-M8-04 ; QO-65 | **Appliquée** : KPI-M8-007 « non disponible » sans jeu M2-05 validé couvrant l'intervalle | M8-03 |
+| QO-83 | Comités destinataires des instantanés signés et fréquence | M8 QO-M8-05 | **Appliquée** : instantanés sur demande ; aucun calendrier imposé | M8-09 |
 
 ## 10. Questions soulevées pendant la vague 0 (2026-11-28)
 

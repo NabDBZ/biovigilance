@@ -24,7 +24,7 @@ export function asUuid(value: string): UUID {
 }
 
 /** Codes des modules BioVigil (M0 = socle). */
-export const MODULE_CODES = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'] as const;
+export const MODULE_CODES = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'] as const;
 /** Code d'un module BioVigil. */
 export type ModuleCode = (typeof MODULE_CODES)[number];
 /** Schéma d'un {@link ModuleCode}. */

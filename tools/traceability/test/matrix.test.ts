@@ -45,12 +45,13 @@ describe('matrice et barrière CI (M7-07)', () => {
   it('@REQ-M7-007 résultat attendu figé sur le corpus de référence (statistiques, couverture)', async () => {
     const res = await generate({ root: copyFixture(), write: false, junitDir: 'junit' });
     const m = res.matrix;
+    // M8 est dans le périmètre depuis la spec v0.2 (2026-11-29) : son REQ « hérité » compte.
     expect(m.stats).toEqual({
-      reqTotal: 7,
+      reqTotal: 8,
       covered: 3,
       failing: 1,
-      uncovered: 2,
-      toConfirm: 1,
+      uncovered: 3,
+      toConfirm: 2,
       confirmed: 5,
       declaredOnly: 0,
       withdrawn: 1,
@@ -68,12 +69,12 @@ describe('matrice et barrière CI (M7-07)', () => {
       'REQ-M4-014': ['uncovered', true],
       'REQ-M4-015': ['withdrawn', true],
       'REQ-M4-020': ['covered', true],
-      'REQ-M8-001': ['uncovered', false],
+      'REQ-M8-001': ['uncovered', true],
     });
-    expect(m.scope.excluded.map((e) => e.module)).toEqual(['m8']);
+    expect(m.scope.excluded).toEqual([]);
     expect(m.specs.map((s) => [s.path, s.requirements, s.inScope])).toEqual([
       ['docs/specs/modules/M4_reference.md', 7, true],
-      ['docs/specs/modules/M8_reference.md', 1, false],
+      ['docs/specs/modules/M8_reference.md', 1, true],
     ]);
     // Avec JUnit : le test en échec de REQ-M4-013 fait échouer la barrière.
     expect(res.gate.failures.map((f) => [f.kind, f.code])).toEqual([

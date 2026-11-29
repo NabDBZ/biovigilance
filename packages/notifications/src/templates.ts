@@ -89,7 +89,7 @@ export class NotificationTemplateRegistry {
 
   private register(module: ModuleCode, t: NotificationTemplateDef): void {
     const code = String(t?.code);
-    if (!/^(core|m[1-7])\.[a-z][a-z0-9_]*$/.test(code)) throw invalid(code, 'code');
+    if (!/^(core|m[1-8])\.[a-z][a-z0-9_]*$/.test(code)) throw invalid(code, 'code');
     if (t.module !== module || !code.startsWith(templatePrefixFor(module))) {
       throw invalid(code, 'module');
     }

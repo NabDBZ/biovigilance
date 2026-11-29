@@ -133,7 +133,7 @@ export const recipientSchema = z.union([
   z.object({ role: z.string().regex(/^[a-z][a-z0-9_]*$/) }).strict(),
   z.object({ owner: z.literal(true) }).strict(),
   z.object({ userId: uuidSchema }).strict(),
-  z.object({ oncall: z.string().regex(/^(core|m[1-7])\.[a-z0-9_.]+$/) }).strict(),
+  z.object({ oncall: z.string().regex(/^(core|m[1-8])\.[a-z0-9_.]+$/) }).strict(),
 ]);
 
 /** Décalage relatif à l'échéance : `P-5D`, `PT-4H`, `P0D`, `P1D`… */
@@ -192,7 +192,7 @@ export const HOLIDAY_POLICIES = ['none', 'extend_to_next_business_day'] as const
 export type HolidayPolicy = (typeof HOLIDAY_POLICIES)[number];
 
 /** Format d'un code de règle : `CORE_…` (M0) ou `M<n>_…`, en majuscules. */
-export const RULE_CODE_PATTERN = /^(CORE|M[1-7])_[A-Z0-9_]+$/;
+export const RULE_CODE_PATTERN = /^(CORE|M[1-8])_[A-Z0-9_]+$/;
 
 /** Préfixe obligatoire du code de règle d'un module (`CORE_` pour M0). */
 export function ruleCodePrefixFor(module: ModuleCode): string {

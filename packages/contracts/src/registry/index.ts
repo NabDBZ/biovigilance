@@ -71,7 +71,7 @@ export interface RegistryIssue {
   message: string;
 }
 
-const RULE_FORMAT = /^(CORE|M[1-7])_[A-Z0-9_]+(<[^>]+>)?$/;
+const RULE_FORMAT = /^(CORE|M[1-8])_[A-Z0-9_]+(<[^>]+>)?$/;
 
 /**
  * Contrôles d'intégrité des registres (INT-12) : préfixe `CORE_`/`M<n>_` du module et unicité

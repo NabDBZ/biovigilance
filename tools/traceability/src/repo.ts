@@ -28,17 +28,11 @@ import type { SpecRef } from './matrix/index.js';
 
 export { gitBlobHash } from './req-parser/index.js';
 
-/** Modules couverts par la barrière (M0 à M7). */
-export const DEFAULT_SCOPE = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'] as const;
+/** Modules couverts par la barrière (M0 à M8 ; M8 inclus depuis la spec v0.2, 2026-11-29). */
+export const DEFAULT_SCOPE = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'] as const;
 
-/** Modules exclus du périmètre, avec le motif. */
-export const DEFAULT_EXCLUDED = [
-  {
-    module: 'm8',
-    reason:
-      'spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas',
-  },
-] as const;
+/** Modules exclus du périmètre, avec le motif (aucun depuis l'activation de M8). */
+export const DEFAULT_EXCLUDED: readonly { module: string; reason: string }[] = [];
 
 /** Chemins jamais collectés (corpus de référence de l'outil, dépendances, sorties). */
 export const IGNORED = [

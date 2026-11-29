@@ -49,7 +49,8 @@ describe('authz', () => {
   it('valide le format des permissions', () => {
     expect(permissionCodeSchema.safeParse('m6.submission.mark_sent').success).toBe(true);
     expect(permissionCodeSchema.safeParse('core.user').success).toBe(false);
-    expect(permissionCodeSchema.safeParse('m8.case.read').success).toBe(false);
+    expect(permissionCodeSchema.safeParse('m9.case.read').success).toBe(false);
+    expect(permissionCodeSchema.safeParse('m8.dashboard.read').success).toBe(true);
   });
 
   it('le catalogue M0 est complet, unique, valide et ne cite que des rôles connus', () => {

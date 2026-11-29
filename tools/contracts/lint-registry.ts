@@ -6,7 +6,7 @@
  *    préfixe du module émetteur et inscription au registre 04 §3.3 ;
  * 3. registre généré synchronisé avec `docs/specs/04_registres_transverses.md` ;
  * 4. lignes « Synthèse » du §2 et du §3.3 exactes ;
- * 5. manifestes réels de M1 à M7 conformes (règles, événements, abonnements, flags).
+ * 5. manifestes réels de M1 à M8 conformes (règles, événements, abonnements, flags).
  * Sortie non nulle si un contrôle échoue.
  */
 import * as contracts from '../../packages/contracts/src/index.js';
@@ -17,6 +17,7 @@ import * as m4 from '../../packages/contracts/src/m4/index.js';
 import * as m5 from '../../packages/contracts/src/m5/index.js';
 import * as m6 from '../../packages/contracts/src/m6/index.js';
 import * as m7 from '../../packages/contracts/src/m7/index.js';
+import * as m8 from '../../packages/contracts/src/m8/index.js';
 import { readRegistryMarkdown } from './src/generate.js';
 import {
   collectEventDefs,
@@ -28,7 +29,10 @@ import {
   registryStats,
 } from './src/lint.js';
 
-const namespaces = [contracts, m1, m2, m3, m4, m5, m6, m7] as unknown as Record<string, unknown>[];
+const namespaces = [contracts, m1, m2, m3, m4, m5, m6, m7, m8] as unknown as Record<
+  string,
+  unknown
+>[];
 const defs = [
   ...new Map(namespaces.flatMap(collectEventDefs).map((d) => [d.name, d] as const)).values(),
 ];
@@ -40,6 +44,7 @@ const manifests = [
   m5.M5_MANIFEST,
   m6.M6_CONTRACT_MANIFEST,
   m7.M7_MANIFEST,
+  m8.M8_MANIFEST,
 ];
 const markdown = await readRegistryMarkdown();
 const errors = [

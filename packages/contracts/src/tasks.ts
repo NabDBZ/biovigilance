@@ -38,7 +38,7 @@ export interface TaskTypeDef {
 /** Schéma d'un {@link TaskTypeDef}. */
 export const taskTypeDefSchema = z
   .object({
-    code: z.string().regex(/^(core|m[1-7])\.[a-z0-9_.]+$/),
+    code: z.string().regex(/^(core|m[1-8])\.[a-z0-9_.]+$/),
     module: moduleCodeSchema,
     titleKey: z.string().min(1),
     defaultRole: z.string().optional(),

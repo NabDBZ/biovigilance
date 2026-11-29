@@ -129,7 +129,7 @@ export function isSigningPermission(permission: string): boolean {
   }
   const action = permission.split('.')[2] ?? '';
   return (
-    /^m[1-7]$/.test(permission.split('.')[0] ?? '') && /^(sign|review|approve|submit)/.test(action)
+    /^m[1-8]$/.test(permission.split('.')[0] ?? '') && /^(sign|review|approve|submit)/.test(action)
   );
 }
 
