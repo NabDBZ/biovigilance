@@ -27,7 +27,10 @@ interface SessionContextValue {
 const SessionContext = createContext<SessionContextValue | null>(null);
 
 /** Permissions effectives : celles de l'API, plus les permissions de navigation des rôles. */
-export function effectivePermissions(me: Pick<MeView, 'roles' | 'permissions'>): Set<string> {
+export function effectivePermissions(me: {
+  roles: readonly string[];
+  permissions: readonly string[];
+}): Set<string> {
   const granted = new Set<string>(me.permissions);
   for (const p of permissionsForRoles(me.roles.filter(isRole))) granted.add(p);
   return granted;

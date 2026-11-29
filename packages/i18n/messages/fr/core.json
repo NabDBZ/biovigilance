@@ -72,6 +72,43 @@
       "description": "Tâches triées par échéance réglementaire",
       "empty": "Aucune tâche pour aujourd'hui.",
       "emptyHint": "Les tâches assignées à vous ou à vos files apparaîtront ici."
+    },
+    "deadlines": {
+      "title": "Échéances proches",
+      "description": "Échéances ouvertes à J-5 ou moins, retards compris",
+      "empty": "Aucune échéance dans les 5 prochains jours."
+    },
+    "toSign": {
+      "title": "Documents à réviser ou signer",
+      "description": "Étapes de signature qui vous reviennent",
+      "empty": "Aucun document en attente de votre signature.",
+      "item": "{number} — {title}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "unread": "{count, plural, =0 {Aucune notification non lue} one {# notification non lue} other {# notifications non lues}}",
+      "open": "Ouvrir la boîte de réception"
+    },
+    "recent": {
+      "title": "Documents récents",
+      "empty": "Aucun document.",
+      "item": "{number} — {title}"
+    },
+    "qa": {
+      "title": "Indicateurs de l'assurance qualité",
+      "description": "Respect des échéances et points de contrôle",
+      "compliance30": "Taux de respect (30 jours)",
+      "compliance90": "Taux de respect (90 jours)",
+      "pendingSignatures": "Signatures en attente depuis plus de 3 jours",
+      "chain": "Dernière vérification de la chaîne d'audit",
+      "restore": "Jours depuis le dernier test de restauration",
+      "imports": "Items d'import en attente",
+      "unavailable": "Non disponible",
+      "unavailableHint": "« Non disponible » : indicateur fourni par un lot du socle à venir (vérification de la chaîne M0-22, restauration M0-52, imports M0-39).",
+      "noData": "Aucune échéance arrivée à terme",
+      "overdueByModule": "Échéances en retard par module",
+      "noOverdue": "Aucune échéance en retard.",
+      "moduleCount": "{module} : {count}"
     }
   },
   "countdown": {
@@ -697,5 +734,171 @@
       "link": "Ouvrir la boîte de réception :"
     },
     "rule_untitled": "Échéance réglementaire"
+  },
+  "work": {
+    "common": {
+      "due": "Échéance",
+      "task": "Tâche",
+      "module": "Module",
+      "responsible": "Responsable",
+      "status": "État",
+      "nextAction": "Prochaine action",
+      "priority": "Priorité",
+      "me": "Moi",
+      "role": "File : {role}",
+      "otherUser": "Autre personne",
+      "unassigned": "Non attribuée",
+      "noDue": "Sans échéance",
+      "reload": "Actualiser",
+      "all": "Tous",
+      "close": "Fermer",
+      "cancel": "Annuler"
+    },
+    "modules": {
+      "m0": "Socle",
+      "m1": "M1",
+      "m2": "M2",
+      "m3": "M3",
+      "m4": "M4",
+      "m5": "M5",
+      "m6": "M6",
+      "m7": "M7",
+      "m8": "M8"
+    },
+    "taskStatus": {
+      "open": "À faire",
+      "in_progress": "En cours",
+      "blocked": "Bloquée",
+      "done": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "priority": {
+      "low": "Basse",
+      "normal": "Normale",
+      "high": "Haute",
+      "critical": "Critique"
+    },
+    "taskTypes": {
+      "second_person_check": "Double vérification par une seconde personne",
+      "deadline_late_justification": "Justifier un retard d'échéance",
+      "signature_step": "Signer un document",
+      "import_review": "Revoir les items d'un import"
+    },
+    "actions": {
+      "claim": "Prendre",
+      "complete": "Terminer",
+      "block": "Bloquer",
+      "claimLabel": "Prendre la tâche {number}",
+      "completeLabel": "Terminer la tâche {number}",
+      "waitBlocked": "Bloquée : lever le blocage",
+      "waitOther": "En cours par une autre personne",
+      "none": "Aucune",
+      "claimed": "Tâche {number} prise.",
+      "completed": "Tâche {number} terminée.",
+      "completeTitle": "Terminer la tâche {number}",
+      "completeDescription": "Le résultat est consigné dans la piste d'audit.",
+      "outcome": "Résultat (facultatif)",
+      "confirm": "Terminer la tâche"
+    },
+    "tasks": {
+      "title": "File de travail",
+      "intro": "Vos tâches et celles de vos rôles, triées par échéance réglementaire (heure de l'Est).",
+      "tabsLabel": "Vues de la file de travail",
+      "tabs": {
+        "mine": "Mes tâches",
+        "roles": "Files de mes rôles",
+        "overdue": "En retard"
+      },
+      "filterModule": "Module",
+      "filterPriority": "Priorité",
+      "caption": "{count, plural, =0 {Aucune tâche} one {# tâche} other {# tâches}}",
+      "empty": "Aucune tâche dans cette vue."
+    },
+    "today": {
+      "overdueCount": "{count, plural, =0 {Aucune tâche en retard} one {# tâche en retard} other {# tâches en retard}}",
+      "seeAll": "Voir toute la file de travail",
+      "caption": "Tâches à faire au plus tard aujourd'hui, {date}"
+    },
+    "deadlines": {
+      "title": "Échéances",
+      "intro": "Échéances calculées par le moteur d'échéances (jour 0 non compté, fin de journée, heure de l'Est).",
+      "filterStatus": "État",
+      "statuses": {
+        "open": "Ouverte",
+        "met": "Respectée",
+        "missed": "Manquée",
+        "waived": "Dispensée",
+        "superseded": "Remplacée"
+      },
+      "caption": "{count, plural, =0 {Aucune échéance} one {# échéance} other {# échéances}}",
+      "empty": "Aucune échéance pour ce filtre.",
+      "rule": "Règle",
+      "entity": "Entité",
+      "day0": "Jour 0",
+      "dueAt": "Échéance",
+      "escalation": "Escalade",
+      "escalationLevel": "Niveau {level}",
+      "noEscalation": "Aucune",
+      "details": "Détails de l'échéance",
+      "showDetails": "Détails de {rule}",
+      "legalBasis": "Base légale",
+      "ruleVersion": "Version de la règle : {version}",
+      "computation": "Calcul",
+      "reminders": "Rappels prévus",
+      "noReminders": "Aucun rappel déclaré",
+      "metAt": "Respectée le {date}",
+      "lateBy": "Retard : {minutes, plural, one {# minute} other {# minutes}}",
+      "waiveHint": "La dispense exige une justification et une signature électronique ; elle se fait depuis l'entité concernée.",
+      "computationKinds": {
+        "hours": "{value} h",
+        "calendar_days": "{value} jours civils",
+        "business_days": "{value} jours ouvrables (comptés en jours civils tant que le flag n'est pas approuvé)",
+        "months": "{value} mois",
+        "offset_before": "Au moins {value} {unit, select, months {mois} other {jours civils}} avant la date cible",
+        "explicit": "Date fixée (autorité ou entente)",
+        "anchor": "Date d'ancrage"
+      },
+      "preview": {
+        "title": "Aperçu du calcul d'une échéance",
+        "intro": "Choisissez une règle et un jour 0 : l'échéance est calculée par le serveur, sans rien enregistrer.",
+        "rule": "Règle",
+        "day0": "Jour 0",
+        "submit": "Calculer",
+        "result": "Échéance calculée : {date}",
+        "reminders": "Rappels"
+      },
+      "versionShort": "v{version}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "Notifications internes (sans renseignement personnel).",
+      "inbox": "Boîte de réception",
+      "caption": "{count, plural, =0 {Aucune notification} one {# notification} other {# notifications}}",
+      "empty": "Aucune notification.",
+      "unread": "Non lue",
+      "read": "Lue",
+      "receivedAt": "Reçue",
+      "message": "Message",
+      "state": "État",
+      "markRead": "Marquer comme lue",
+      "markReadLabel": "Marquer comme lue la notification du {date}",
+      "markAllRead": "Tout marquer comme lu",
+      "allRead": "Notifications marquées comme lues.",
+      "preferences": "Préférences",
+      "template": "Notification",
+      "email": "Courriel",
+      "emailDisabled": "Courriel désactivé (QO-52) : notifications internes seulement.",
+      "digest": "Fréquence",
+      "digestImmediate": "Immédiate",
+      "digestDaily": "Résumé quotidien",
+      "save": "Enregistrer les préférences",
+      "saved": "Préférences enregistrées.",
+      "noPreferences": "Aucune préférence enregistrée : valeurs par défaut (immédiate, sans courriel).",
+      "templates": {
+        "core_deadline_reminder": "Rappel d'échéance",
+        "core_deadline_escalated": "Escalade d'échéance",
+        "core_daily_digest": "Résumé quotidien"
+      }
+    }
   }
 }

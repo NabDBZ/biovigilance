@@ -1,4 +1,11 @@
 import { navRegistry, type NavItemDef, type NavRegistry } from './nav-registry';
+import {
+  DeadlinesWidget,
+  NotificationsWidget,
+  QaIndicatorsWidget,
+  RecentDocumentsWidget,
+  ToSignWidget,
+} from '../_widgets/widgets';
 import { TodayQueue } from './today-queue';
 import { widgetRegistry, type WidgetDef, type WidgetRegistry } from './widget-registry';
 
@@ -97,6 +104,46 @@ export const SHELL_WIDGETS: readonly WidgetDef[] = [
     size: 'full',
     order: 0,
     component: TodayQueue,
+  },
+  {
+    id: 'core.qa',
+    module: 'm0',
+    titleKey: 'core.widgets.qa.title',
+    requiredPermission: 'core.qa.dashboard',
+    size: 'full',
+    order: 5,
+    component: QaIndicatorsWidget,
+  },
+  {
+    id: 'core.deadlines',
+    module: 'm0',
+    titleKey: 'core.widgets.deadlines.title',
+    requiredPermission: 'core.deadline.read',
+    order: 10,
+    component: DeadlinesWidget,
+  },
+  {
+    id: 'core.toSign',
+    module: 'm0',
+    titleKey: 'core.widgets.toSign.title',
+    requiredPermission: 'core.document.read',
+    order: 20,
+    component: ToSignWidget,
+  },
+  {
+    id: 'core.notifications',
+    module: 'm0',
+    titleKey: 'core.widgets.notifications.title',
+    order: 30,
+    component: NotificationsWidget,
+  },
+  {
+    id: 'core.recent',
+    module: 'm0',
+    titleKey: 'core.widgets.recent.title',
+    requiredPermission: 'core.document.read',
+    order: 40,
+    component: RecentDocumentsWidget,
   },
 ];
 

@@ -1,5 +1,24 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-48 File de travail, échéances, notifications ; M0-49 Accueil (2026-11-29)
+
+- **E3 File de travail** (`/tasks`) : onglets « Mes tâches », « Files de mes rôles », « En retard »
+  (WAI-ARIA `tablist`, flèches), filtres module et priorité, tri par échéance (retards d'abord),
+  compte à rebours (`Countdown`, HE), responsable, prochaine action (« Prendre », « Terminer » avec
+  résultat facultatif).
+- **E4 Échéances** (`/deadlines`) : filtre d'état, liste (règle, version, entité, jour 0,
+  escalade), détails (base légale, calcul, rappels déclarés), **aperçu du calcul**
+  (`POST /deadline-rules/preview`). La dispense (motif + signature) se fait depuis l'entité.
+- **E19 Notifications** (`/notifications`) : boîte de réception, « Marquer comme lue », « Tout
+  marquer comme lu », préférences (fréquence) ; courriel désactivé (QO-52, valeur prudente).
+- **E2 Accueil** : widgets filtrés par les permissions de la session — « À faire aujourd'hui »
+  (`GET /tasks/today`), échéances à J-5, documents à réviser ou signer, notifications non lues,
+  documents récents, **indicateurs AQ** (retards par module, taux de respect 30 et 90 jours,
+  signatures en attente > 3 jours ; chaîne d'audit, restauration et imports « non disponibles »
+  jusqu'aux lots M0-22, M0-52, M0-39). Permission d'affichage provisoire `core.qa.dashboard`.
+- Client `workApi` (`tasks/_lib/work-api.ts`) typé par les contrats ; `request` exporté du client
+  documentaire.
+
 ## Non publié — défauts de la démo D1 (2026-11-29)
 
 - **En-tête** : la coquille affiche l'utilisateur connecté (`GET /api/v1/m0/me` : nom, courriel,

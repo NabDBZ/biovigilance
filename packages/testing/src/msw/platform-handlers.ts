@@ -10,13 +10,15 @@
  *   `CORE_SIGNATURE_STEP`, puis échéance marquée respectée à la dernière signature ;
  * - réauthentification OIDC simulée (`POST /esign/challenges` → IdP fictif
  *   `/mock-idp/authorize` → `POST /esign/reauth/complete` → `POST /esign/signatures`) ;
- * - URL de téléchargement servie en HTTP (`/mock-files/{id}`).
+ * - URL de téléchargement servie en HTTP (`/mock-files/{id}`) ;
+ * - `GET /tasks/today` et `POST /tasks` (endpoints ajoutés par M0-46, hors `M0_ROUTES`).
  *
  * À placer **avant** {@link createBusinessHandlers} (les routes communes sont remplacées).
  * Données synthétiques seulement ; aucun secret.
  *
  * @packageDocumentation
  */
+import { endOfTorontoDay, formatInstant, torontoDateOf } from '@biovigil/deadlines';
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { z } from 'zod';
 import {
@@ -91,6 +93,12 @@ export async function closeSignatureStepDeadline(
   );
 }
 
+/** Date civile `AAAA-MM-JJ` d'une date de `@biovigil/deadlines`. */
+function isoDateOf(d: { year: number; month: number; day: number }): string {
+  const p = (n: number, w = 2) => String(n).padStart(w, '0');
+  return `${p(d.year, 4)}-${p(d.month)}-${p(d.day)}`;
+}
+
 /** Exécute un gestionnaire et convertit les erreurs BioVigil en réponse d'erreur du contrat. */
 export async function guardedResponse(
   request: Request,
@@ -121,6 +129,43 @@ export function createPlatformHandlers(
   const reauthCodes = new Map<string, { challengeId: UUID; userId: UUID }>();
 
   return [
+    http.get(`*${API}/tasks/today`, ({ request }) =>
+      guarded(request, async () => {
+        const ctx = contextOf(request);
+        const url = new URL(request.url);
+        const q = m0Api.todayTasksQuerySchema.parse(Object.fromEntries(url.searchParams));
+        const nowMs = biz.core.clock.now().getTime();
+        const today = torontoDateOf(nowMs);
+        const end = endOfTorontoDay(today);
+        const page = await biz.tasks.myQueue(ctx, {
+          includeRoleQueues: q.includeRoleQueues ?? true,
+        });
+        const items = page.items
+          .filter((x) => !q.module || x.module === q.module)
+          .filter((x) => x.dueAt !== undefined && Date.parse(x.dueAt) <= end);
+        return HttpResponse.json(
+          m0Api.todayTasksResponseSchema.parse({
+            date: isoDateOf(today),
+            endOfDay: formatInstant(end),
+            overdueCount: items.filter((x) => Date.parse(x.dueAt as string) < nowMs).length,
+            page: { items },
+          }),
+        );
+      }),
+    ),
+    http.post(`*${API}/tasks`, ({ request }) =>
+      guarded(request, async () => {
+        const ctx = contextOf(request);
+        const body = m0Api.createTaskBodySchema.parse(await request.json());
+        if (!ctx.actor.permissions.has('core.task.assign')) {
+          return HttpResponse.json(
+            { error: { code: 'FORBIDDEN', i18nKey: 'errors.forbidden' } },
+            { status: 403 },
+          );
+        }
+        return HttpResponse.json(await biz.tasks.create(ctx, body), { status: 201 });
+      }),
+    ),
     http.get(`*${API}/me`, ({ request }) =>
       guarded(request, async () => {
         const ctx = contextOf(request);

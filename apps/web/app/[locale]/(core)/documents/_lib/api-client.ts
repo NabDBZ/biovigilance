@@ -85,7 +85,7 @@ export function apiBaseUrl(): string {
 
 const BASE_PATH = '/api/v1/m0';
 
-type Query = Record<string, string | number | boolean | readonly string[] | undefined>;
+export type Query = Record<string, string | number | boolean | readonly string[] | undefined>;
 
 function buildUrl(path: string, query?: Query): string {
   const url = `${apiBaseUrl()}${BASE_PATH}${path}`;
@@ -109,8 +109,8 @@ const errorBodySchema = z.object({
   }),
 });
 
-async function request<S extends z.ZodTypeAny>(
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE',
+export async function request<S extends z.ZodTypeAny>(
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
   path: string,
   options: { query?: Query; body?: unknown; schema: S },
 ): Promise<z.output<S>> {
@@ -263,7 +263,7 @@ export const documentsApi = {
     }),
 };
 
-function parseInput<T>(schema: z.ZodTypeAny, value: T): T {
+export function parseInput<T>(schema: z.ZodTypeAny, value: T): T {
   const r = schema.safeParse(value);
   if (!r.success) throw new ApiError('VALIDATION', 0);
   return r.data as T;

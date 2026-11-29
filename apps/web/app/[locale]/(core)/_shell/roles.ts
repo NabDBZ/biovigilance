@@ -54,6 +54,8 @@ export const PERMISSION_ROLES: Readonly<Record<string, readonly Role[]>> = {
   'core.user.manage': ['admin_system'],
   'core.settings.propose': ['admin_system'],
   'core.settings.approve': ['pv_head', 'qp_rsd', 'qa'],
+  /** Indicateurs AQ de l'accueil (E2, M0-49) : permission d'affichage provisoire. */
+  'core.qa.dashboard': ['qa', 'pv_head', 'qp_rsd'],
   'm1.nav.view': REGULATED_READERS,
   'm2.nav.view': REGULATED_READERS,
   'm3.nav.view': REGULATED_READERS,
