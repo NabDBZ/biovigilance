@@ -7,9 +7,9 @@
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7 — **336 REQ** (320 confirmés, 16 à confirmer, 0 retirés).
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
-- **REQ confirmés couverts par au moins un test : 259 / 320 (80.9 %)** ; par un test exécutable : 259 / 320 (80.9 %).
-- Tous REQ : couverts 266, en échec 0, Gherkin seul 0, non couverts 70 (dont 61 sous dérogation transitoire).
-- Tests citant au moins un REQ : 871.
+- **REQ confirmés couverts par au moins un test : 270 / 320 (84.4 %)** ; par un test exécutable : 270 / 320 (84.4 %).
+- Tous REQ : couverts 277, en échec 0, Gherkin seul 0, non couverts 59 (dont 50 sous dérogation transitoire).
+- Tests citant au moins un REQ : 885.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -21,7 +21,7 @@
 | M2     | 36  | 36        | 0           | 36       | 0            | 0            | 0           | 100.0 %             |
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
 | M4     | 61  | 59        | 2           | 56       | 0            | 5            | 4           | 93.2 %              |
-| M5     | 28  | 26        | 2           | 15       | 0            | 13           | 11          | 57.7 %              |
+| M5     | 28  | 26        | 2           | 26       | 0            | 2            | 0           | 100.0 %             |
 | M6     | 37  | 32        | 5           | 20       | 0            | 17           | 13          | 59.4 %              |
 | M7     | 42  | 42        | 0           | 42       | 0            | 0            | 0           | 100.0 %             |
 
@@ -30,7 +30,6 @@
 - **M0** (20) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-036, REQ-M0-038, REQ-M0-039, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-050, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
 - **M1** (13) : REQ-M1-001, REQ-M1-009, REQ-M1-010, REQ-M1-012, REQ-M1-018, REQ-M1-027, REQ-M1-028, REQ-M1-029, REQ-M1-030, REQ-M1-035, REQ-M1-036, REQ-M1-040, REQ-M1-042
 - **M4** (4) : REQ-M4-026, REQ-M4-034, REQ-M4-053, REQ-M4-071
-- **M5** (11) : REQ-M5-006, REQ-M5-010, REQ-M5-011, REQ-M5-012, REQ-M5-014, REQ-M5-016, REQ-M5-017, REQ-M5-019, REQ-M5-020, REQ-M5-021, REQ-M5-023
 - **M6** (13) : REQ-M6-004, REQ-M6-015, REQ-M6-020, REQ-M6-021, REQ-M6-026, REQ-M6-027, REQ-M6-028, REQ-M6-029, REQ-M6-031, REQ-M6-032, REQ-M6-033, REQ-M6-034, REQ-M6-035
 
 ## Matrice
@@ -266,34 +265,34 @@
 | REQ-M4-063 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-070 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-071 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M5-001 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-001 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-002 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-003 | confirmé    | couvert                      | 4 (4 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-004 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-004 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-005 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-006 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-006 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-007 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-008 | à confirmer | **non couvert**              | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-009 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-010 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-011 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-012 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-010 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-011 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-012 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-013 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-014 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-014 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-015 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-016 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-017 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-016 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-017 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-018 | à confirmer | **non couvert**              | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-019 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-020 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-021 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-019 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-020 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-021 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-022 | confirmé    | couvert                      | 2 (2 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-023 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-023 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-024 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-025 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-026 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-027 | confirmé    | couvert                      | 32 (24 exéc.) | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M5-028 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-027 | confirmé    | couvert                      | 34 (25 exéc.) | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
+| REQ-M5-028 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M6-001 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-002 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-003 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M6_soumissions.md` (860f7e3a)            |

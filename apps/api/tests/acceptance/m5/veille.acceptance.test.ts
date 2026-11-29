@@ -258,4 +258,96 @@ describe('Fonctionnalité: Veille concurrentielle et réglementaire du module M5
     expect(dl?.rule).toBe('M5_REGCHANGE_COMMENT');
     expect(torontoDay(dl?.dueAt ?? '')).toBe('2027-02-24');
   });
+  it('@REQ-M5-027 Scénario: Disparition d’une entrée de la GSUR', async () => {
+    const t = createM5TestBed('2026-10-31T15:00:00Z');
+    await t.watch.addEntry(t.as('regulatory_affairs'), {
+      kind: 'ingredient',
+      value: 'semaglutide',
+      label: 'Sémaglutide',
+      role: 'our_molecule',
+    });
+    const entry = {
+      rowHash: 'f'.repeat(64),
+      ingredients: 'Semaglutide',
+      companyName: 'SYNTH Pharmacare Canada Inc.',
+      therapeuticArea: 'A10',
+      acceptedYearMonth: '2026-09',
+      listAsOf: '2026-09-30',
+    };
+    const obs = (kind: 'new' | 'removed') => ({
+      observation: {
+        table: 'genericsUnderReview',
+        key: entry.rowHash,
+        normalized: entry,
+        contentHash: SHA,
+      },
+      change: { kind },
+    });
+    await t.ingestion.applyRun(sys(t), 'S05', run({ connectorKey: 'gsur', changes: [obs('new')] }));
+    const loaded = (await t.store.genericsUnderReview.list())[0];
+    expect(loaded?.firstListAsOf.toISOString().slice(0, 10)).toBe('2026-09-30');
+    expect(await t.store.alerts.list({ type: 'gsur_added' })).toHaveLength(1);
+    // Liste suivante (moteur : liste complète, clé précédente absente → `removed`).
+    await t.ingestion.applyRun(
+      sys(t),
+      'S05',
+      run({ connectorKey: 'gsur', changes: [obs('removed')] }),
+    );
+    const removed = (await t.store.genericsUnderReview.list())[0];
+    expect(removed?.removedFromListAsOf).toBeInstanceOf(Date);
+    const alerts = await t.store.alerts.list({ type: 'gsur_removed' });
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0]?.severity).toBe('high');
+  });
+
+  it('@REQ-M5-004 @REQ-M5-028 Scénario: Changement de frais détecté', async () => {
+    const t = createM5TestBed('2027-03-20T15:00:00Z');
+    await t.seedReference();
+    const before = await t.reference.feeAt('HC_FEE_ADMIN_SUB', '2027-04-02');
+    const url = 'https://www.canada.ca/fr/sante-canada/frais-synth.html';
+    await t.ingestion.applyRun(
+      sys(t),
+      'S14',
+      run({
+        connectorKey: 'html_watch',
+        changes: [
+          {
+            observation: {
+              table: 'regulatoryItems',
+              key: url,
+              contentHash: 'e'.repeat(64),
+              normalized: {
+                externalId: url,
+                title: "Frais d'examen des présentations de drogues",
+                url,
+                docKind: 'fee',
+                publishedAt: '2027-03-20',
+                matchedKeywords: ['frais'],
+                referenceProposals: [
+                  {
+                    kind: 'fee',
+                    code: 'HC_FEE_ADMIN_SUB',
+                    amountCad: '1099.00',
+                    effectiveFrom: '2027-04-01',
+                    sourceUrl: url,
+                  },
+                ],
+              },
+            },
+            change: { kind: 'changed' },
+          },
+        ],
+      }),
+    );
+    const versions = await t.store.feeSchedules.list({ code: 'HC_FEE_ADMIN_SUB' });
+    const proposed = versions.find((v) => v.status === 'proposed');
+    expect(proposed?.amountCad).toBe(1099);
+    expect(proposed?.verification).toBe('to_confirm');
+    // Non utilisée dans les calculs tant qu'une 2e personne ne l'a pas vérifiée.
+    const after = await t.reference.feeAt('HC_FEE_ADMIN_SUB', '2027-04-02');
+    expect(after?.id).toBe(before?.id);
+    expect(after?.amountCad).not.toBe(1099);
+    await t.reference.verify(t.as('qa'), 'fees', proposed?.id ?? '', { decision: 'confirmed' });
+    expect((await t.reference.feeAt('HC_FEE_ADMIN_SUB', '2027-04-02'))?.amountCad).toBe(1099);
+  });
 });

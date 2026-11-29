@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 266,
+    "covered": 277,
     "failing": 0,
-    "uncovered": 70,
+    "uncovered": 59,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 61,
-    "confirmedWithAnyTest": 259,
-    "confirmedWithExecutableTest": 259
+    "derogated": 50,
+    "confirmedWithAnyTest": 270,
+    "confirmedWithExecutableTest": 270
   },
   "byModule": {
     "m0": {
@@ -156,16 +156,16 @@
     },
     "m5": {
       "reqTotal": 28,
-      "covered": 15,
+      "covered": 26,
       "failing": 0,
-      "uncovered": 13,
+      "uncovered": 2,
       "toConfirm": 2,
       "confirmed": 26,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 11,
-      "confirmedWithAnyTest": 15,
-      "confirmedWithExecutableTest": 15
+      "derogated": 0,
+      "confirmedWithAnyTest": 26,
+      "confirmedWithExecutableTest": 26
     },
     "m6": {
       "reqTotal": 37,
@@ -9354,6 +9354,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/src/m5-regwatch/authorizations/product-registration.test.ts::it::@REQ-M5-001 une ligne par teneur (DIN à attribuer), autorisations et jalons du produit",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/src/m5-regwatch/licensors/licensors.test.ts::it::@REQ-M5-001 champs financiers : absents sans permission, présents et audités avec",
           "type": "unit",
           "executable": true,
@@ -9492,6 +9498,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-004 @REQ-M5-028 Scénario: Changement de frais détecté",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Changement de frais détecté",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-004 @REQ-M5-028 changement de frais : proposition de référentiel extraite",
           "type": "unit",
           "executable": true,
@@ -9556,9 +9574,16 @@
       "sourceUrl": "[R1] B-3 ; [RévE]",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-006 droit de vendre : 5 626 $ puis 5 784 $ au 1er avril 2027, PME 25 %, paiement 30 j",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-007",
@@ -9636,9 +9661,16 @@
       "sourceUrl": "[NSL]",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-010 @REQ-M5-011 normes du BSC : licence 270 j, renouvellement 90 j, modification et permis 45 j ; avis d’intention de refuser 10 j",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-011",
@@ -9651,9 +9683,16 @@
       "sourceUrl": "[RévE]",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-010 @REQ-M5-011 normes du BSC : licence 270 j, renouvellement 90 j, modification et permis 45 j ; avis d’intention de refuser 10 j",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-012",
@@ -9666,9 +9705,16 @@
       "sourceUrl": "[FL] ; [RévE]",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-012 @REQ-M5-017 frais de licence de distributeur et de LEPP (bâtiment étranger)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-013",
@@ -9721,9 +9767,16 @@
       "sourceUrl": "[RévE]",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-014 avis de cessation au moins 30 j avant (RSD art. 29) et avis de nouveau produit",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-015",
@@ -9758,9 +9811,16 @@
       "sourceUrl": "[R1] B-1 ; [RévE] A-19",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-016 LEPP : réponse à un avis de lacunes (jours civils, prudent) et examen annuel avant le 1er avril",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-017",
@@ -9773,9 +9833,16 @@
       "sourceUrl": "[FL] ; [R1] B-3",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-012 @REQ-M5-017 frais de licence de distributeur et de LEPP (bâtiment étranger)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-018",
@@ -9803,9 +9870,16 @@
       "sourceUrl": "[RévE] A-13 à A-16",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-019 RAMQ : statistiques semestrielles et rapport annuel des génériques",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-020",
@@ -9818,9 +9892,16 @@
       "sourceUrl": "Page APP ; communiqué du 11 juin 2026",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-020 S17 et S18 : pages surveillées sur jeux figés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-021",
@@ -9833,9 +9914,16 @@
       "sourceUrl": "Pages INESSS (§16)",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-021 INESSS : 0 $ pour un générique multisource, 10 542 $ pour une nouvelle teneur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-022",
@@ -9876,9 +9964,16 @@
       "sourceUrl": "[R1] B-1 ; bulletin LEPP 193",
       "specPath": "docs/specs/modules/M5_veille_homologations.md",
       "specGitBlob": "8cf5311eaca383a162f39ebffff419d829a68ce4",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-023 jeton renouvelé sur 401 ; URL de base configurable ; compte de service",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-024",
@@ -10087,7 +10182,7 @@
           "result": "not_run"
         },
         {
-          "key": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts::it::@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle — valeurs de contrôle de Biomed (model_d.json) à importer",
+          "key": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts::it::@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle",
           "type": "acceptance",
           "executable": true,
           "result": "not_run"
@@ -10135,9 +10230,21 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-027 Scénario: Disparition d’une entrée de la GSUR",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-027 Scénario: Échec d’un connecteur et mode dégradé",
           "type": "acceptance",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Disparition d'une entrée de la GSUR",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -10230,6 +10337,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m5/homologations.feature::Scénario: Double vérification du référentiel des frais",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-004 @REQ-M5-028 Scénario: Changement de frais détecté",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Changement de frais détecté",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -14246,6 +14365,15 @@
       "reqCodes": ["REQ-M5-028"]
     },
     {
+      "key": "apps/api/src/m5-regwatch/authorizations/product-registration.test.ts::it::@REQ-M5-001 une ligne par teneur (DIN à attribuer), autorisations et jalons du produit",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/authorizations/product-registration.test.ts",
+      "title": "@REQ-M5-001 une ligne par teneur (DIN à attribuer), autorisations et jalons du produit",
+      "reqCodes": ["REQ-M5-001"]
+    },
+    {
       "key": "apps/api/src/m5-regwatch/import/legacy-import.test.ts::it::@REQ-M5-027 essai à blanc puis application ; 2e import : 0 création",
       "type": "unit",
       "executable": true,
@@ -14271,6 +14399,69 @@
       "filePath": "apps/api/src/m5-regwatch/licensors/licensors.test.ts",
       "title": "@REQ-M5-001 étapes : entente signée exige le document ; LoA après l’entente ; abandon motivé",
       "reqCodes": ["REQ-M5-001"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-006 droit de vendre : 5 626 $ puis 5 784 $ au 1er avril 2027, PME 25 %, paiement 30 j",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/reference/req-values.test.ts",
+      "title": "@REQ-M5-006 droit de vendre : 5 626 $ puis 5 784 $ au 1er avril 2027, PME 25 %, paiement 30 j",
+      "reqCodes": ["REQ-M5-006"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-010 @REQ-M5-011 normes du BSC : licence 270 j, renouvellement 90 j, modification et permis 45 j ; avis d’intention de refuser 10 j",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/reference/req-values.test.ts",
+      "title": "@REQ-M5-010 @REQ-M5-011 normes du BSC : licence 270 j, renouvellement 90 j, modification et permis 45 j ; avis d’intention de refuser 10 j",
+      "reqCodes": ["REQ-M5-010", "REQ-M5-011"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-012 @REQ-M5-017 frais de licence de distributeur et de LEPP (bâtiment étranger)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/reference/req-values.test.ts",
+      "title": "@REQ-M5-012 @REQ-M5-017 frais de licence de distributeur et de LEPP (bâtiment étranger)",
+      "reqCodes": ["REQ-M5-012", "REQ-M5-017"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-014 avis de cessation au moins 30 j avant (RSD art. 29) et avis de nouveau produit",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/reference/req-values.test.ts",
+      "title": "@REQ-M5-014 avis de cessation au moins 30 j avant (RSD art. 29) et avis de nouveau produit",
+      "reqCodes": ["REQ-M5-014"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-016 LEPP : réponse à un avis de lacunes (jours civils, prudent) et examen annuel avant le 1er avril",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/reference/req-values.test.ts",
+      "title": "@REQ-M5-016 LEPP : réponse à un avis de lacunes (jours civils, prudent) et examen annuel avant le 1er avril",
+      "reqCodes": ["REQ-M5-016"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-019 RAMQ : statistiques semestrielles et rapport annuel des génériques",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/reference/req-values.test.ts",
+      "title": "@REQ-M5-019 RAMQ : statistiques semestrielles et rapport annuel des génériques",
+      "reqCodes": ["REQ-M5-019"]
+    },
+    {
+      "key": "apps/api/src/m5-regwatch/reference/req-values.test.ts::it::@REQ-M5-021 INESSS : 0 $ pour un générique multisource, 10 542 $ pour une nouvelle teneur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m5-regwatch/reference/req-values.test.ts",
+      "title": "@REQ-M5-021 INESSS : 0 $ pour un générique multisource, 10 542 $ pour une nouvelle teneur",
+      "reqCodes": ["REQ-M5-021"]
     },
     {
       "key": "apps/api/src/m5-regwatch/regchange/regchange.test.ts::it::@REQ-M5-026 présélection, évaluation `critical` signée par QA, plan, clôture",
@@ -17752,12 +17943,12 @@
       "reqCodes": ["REQ-M5-027"]
     },
     {
-      "key": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts::it::@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle — valeurs de contrôle de Biomed (model_d.json) à importer",
+      "key": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts::it::@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle",
       "type": "acceptance",
       "executable": true,
       "result": "not_run",
       "filePath": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts",
-      "title": "@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle — valeurs de contrôle de Biomed (model_d.json) à importer",
+      "title": "@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle",
       "reqCodes": ["REQ-M5-027"]
     },
     {
@@ -17896,6 +18087,15 @@
       "reqCodes": ["REQ-M5-002"]
     },
     {
+      "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-004 @REQ-M5-028 Scénario: Changement de frais détecté",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts",
+      "title": "@REQ-M5-004 @REQ-M5-028 Scénario: Changement de frais détecté",
+      "reqCodes": ["REQ-M5-004", "REQ-M5-028"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-024 @REQ-M5-027 Scénario: Rappel de type I sur une de nos molécules",
       "type": "acceptance",
       "executable": true,
@@ -17914,6 +18114,15 @@
       "reqCodes": ["REQ-M5-026"]
     },
     {
+      "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-027 Scénario: Disparition d’une entrée de la GSUR",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts",
+      "title": "@REQ-M5-027 Scénario: Disparition d’une entrée de la GSUR",
+      "reqCodes": ["REQ-M5-027"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m5/veille.acceptance.test.ts::it::@REQ-M5-027 Scénario: Échec d’un connecteur et mode dégradé",
       "type": "acceptance",
       "executable": true,
@@ -17923,6 +18132,15 @@
       "reqCodes": ["REQ-M5-027"]
     },
     {
+      "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Changement de frais détecté",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m5/veille.feature",
+      "title": "Scénario: Changement de frais détecté",
+      "reqCodes": ["REQ-M5-004", "REQ-M5-028"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Classement d'un projet de règlement",
       "type": "acceptance",
       "executable": false,
@@ -17930,6 +18148,15 @@
       "filePath": "apps/api/tests/acceptance/m5/veille.feature",
       "title": "Scénario: Classement d'un projet de règlement",
       "reqCodes": ["REQ-M5-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Disparition d'une entrée de la GSUR",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m5/veille.feature",
+      "title": "Scénario: Disparition d'une entrée de la GSUR",
+      "reqCodes": ["REQ-M5-027"]
     },
     {
       "key": "apps/api/tests/acceptance/m5/veille.feature::Scénario: Mise à jour des étiquettes du titulaire",
@@ -18958,6 +19185,15 @@
       "reqCodes": ["REQ-M5-004", "REQ-M5-028"]
     },
     {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-020 S17 et S18 : pages surveillées sur jeux figés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-020 S17 et S18 : pages surveillées sur jeux figés",
+      "reqCodes": ["REQ-M5-020"]
+    },
+    {
       "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-022 chargement des 3 tables, jointure par Drug_ID",
       "type": "unit",
       "executable": true,
@@ -18974,6 +19210,15 @@
       "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
       "title": "@REQ-M5-022 sans extracteur PDF : échec, puis mode manuel (CSV)",
       "reqCodes": ["REQ-M5-022"]
+    },
+    {
+      "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-023 jeton renouvelé sur 401 ; URL de base configurable ; compte de service",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m5/connectors-suite.test.ts",
+      "title": "@REQ-M5-023 jeton renouvelé sur 401 ; URL de base configurable ; compte de service",
+      "reqCodes": ["REQ-M5-023"]
     },
     {
       "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-025 diff d’article sur 2 versions figées",

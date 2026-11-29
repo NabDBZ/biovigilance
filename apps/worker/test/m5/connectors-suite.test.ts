@@ -330,7 +330,7 @@ describe('M5-17 shortages (S10)', () => {
     status: 'active_confirmed',
     en_drug_brand_name: 'SYNTH-GEN',
   };
-  it('jeton renouvelé sur 401 ; URL de base configurable ; compte de service', async () => {
+  it('@REQ-M5-023 jeton renouvelé sur 401 ; URL de base configurable ; compte de service', async () => {
     let n = 0;
     const http = new FixtureHttpClient({
       [`POST ${base}/login`]: { status: 200, body: '{}', headers: { 'auth-token': 't' } },
@@ -543,7 +543,7 @@ describe('M5-23 à M5-25 configurations RAMQ, INESSS, APP, LégisQuébec', () =>
     });
   });
 
-  it('S17 et S18 : pages surveillées sur jeux figés', async () => {
+  it('@REQ-M5-020 S17 et S18 : pages surveillées sur jeux figés', async () => {
     for (const code of ['S17', 'S18']) {
       const cfg = htmlWatchDefaults(code)!;
       const fx = Object.fromEntries(

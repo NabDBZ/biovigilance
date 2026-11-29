@@ -8,8 +8,21 @@
  *
  * @packageDocumentation
  */
-import { pageSchema, referentialViewSchemas } from '@biovigil/contracts';
+import { pageSchema, referentialViewSchemas, storedFileSchema } from '@biovigil/contracts';
 import {
+  m5AlertSchema,
+  m5AuthorityQuestionSchema,
+  m5ExternalProductSchema,
+  m5IngestionRunSchema,
+  m5LegacyImportReportSchema,
+  m5LicensorDealSchema,
+  m5ProductRegistrationSchema,
+  m5ReferenceVersionSchema,
+  m5RegulatoryItemSchema,
+  m5RunStartedSchema,
+  m5SearchSchema,
+  m5SourceSchema,
+  m5WatchlistEntrySchema,
   m5AuthorizationSchema,
   m5BaselineSchema,
   m5DashboardSchema,
@@ -28,6 +41,16 @@ export type M5Milestone = z.infer<typeof m5MilestoneSchema>;
 export type M5NpvRun = z.infer<typeof m5NpvRunSchema>;
 export type M5Report = z.infer<typeof m5MonthlyReportSchema>;
 export type M5Product = z.infer<typeof referentialViewSchemas.product>;
+export type M5Deal = z.infer<typeof m5LicensorDealSchema>;
+export type M5Alert = z.infer<typeof m5AlertSchema>;
+export type M5WatchEntry = z.infer<typeof m5WatchlistEntrySchema>;
+export type M5ExternalProduct = z.infer<typeof m5ExternalProductSchema>;
+export type M5RegItem = z.infer<typeof m5RegulatoryItemSchema>;
+export type M5Question = z.infer<typeof m5AuthorityQuestionSchema>;
+export type M5Search = z.infer<typeof m5SearchSchema>;
+export type M5Source = z.infer<typeof m5SourceSchema>;
+export type M5ReferenceVersion = z.infer<typeof m5ReferenceVersionSchema>;
+export type M5LegacyReport = z.infer<typeof m5LegacyImportReportSchema>;
 
 /** Erreur d'API (code normalisé, sans PII). */
 export class M5ApiError extends Error {
@@ -115,4 +138,71 @@ export const m5Api = {
   generateReport: (period: string) =>
     request('POST', '/reports/monthly', { body: { period }, schema: m5MonthlyReportSchema }),
   reportPdfUrl: (id: string) => `${apiBaseUrl()}/api/v1/m5/reports/monthly/${id}/pdf`,
+  productRegistration: (id: string) =>
+    request('GET', `/products/${id}/registration`, { schema: m5ProductRegistrationSchema }),
+  deals: () => request('GET', '/licensor-deals', { schema: listOf(m5LicensorDealSchema) }),
+  deal: (id: string) => request('GET', `/licensor-deals/${id}`, { schema: m5LicensorDealSchema }),
+  patchDeal: (id: string, body: Record<string, unknown>) =>
+    request('PATCH', `/licensor-deals/${id}`, { body, schema: m5LicensorDealSchema }),
+  watchlist: () => request('GET', '/watchlist', { schema: listOf(m5WatchlistEntrySchema) }),
+  addWatch: (body: Record<string, unknown>) =>
+    request('POST', '/watchlist', { body, schema: m5WatchlistEntrySchema }),
+  watchProducts: (ingredient?: string) =>
+    request('GET', '/watch/products', {
+      query: { ingredient },
+      schema: listOf(m5ExternalProductSchema),
+    }),
+  alerts: (severity?: string) =>
+    request('GET', '/alerts', { query: { severity }, schema: listOf(m5AlertSchema) }),
+  triage: (id: string, body: { decision: string; reason?: string; createTask?: boolean }) =>
+    request('POST', `/alerts/${id}/triage`, { body, schema: m5AlertSchema }),
+  regItems: (impact?: string) =>
+    request('GET', '/regulatory-items', {
+      query: { impact },
+      schema: listOf(m5RegulatoryItemSchema),
+    }),
+  regAction: (id: string, action: string, body: Record<string, unknown>) =>
+    request('POST', `/regulatory-items/${id}/${action}`, { body, schema: m5RegulatoryItemSchema }),
+  questions: () =>
+    request('GET', '/authority-questions', { schema: listOf(m5AuthorityQuestionSchema) }),
+  patchQuestion: (id: string, body: Record<string, unknown>) =>
+    request('PATCH', `/authority-questions/${id}`, { body, schema: m5AuthorityQuestionSchema }),
+  searches: (q?: string) =>
+    request('GET', '/searches', { query: { q }, schema: listOf(m5SearchSchema) }),
+  createSearch: (body: Record<string, unknown>) =>
+    request('POST', '/searches', { body, schema: m5SearchSchema }),
+  sources: () => request('GET', '/sources', { schema: listOf(m5SourceSchema) }),
+  sourceRuns: (code: string) =>
+    request('GET', `/sources/${code}/runs`, { schema: listOf(m5IngestionRunSchema) }),
+  runSource: (code: string) =>
+    request('POST', `/sources/${code}/run`, {
+      body: { trigger: 'manual' },
+      schema: m5RunStartedSchema,
+    }),
+  uploadSource: (code: string, body: { fileId: string; retrievedAt: string; sourceUrl?: string }) =>
+    request('POST', `/sources/${code}/upload`, { body, schema: m5RunStartedSchema }),
+  reference: (kind: 'fees' | 'standards') =>
+    request('GET', `/reference/${kind}`, { schema: z.array(m5ReferenceVersionSchema) }),
+  legacyImport: (body: { files: string[]; mappingVersion: string; dryRun: boolean }) =>
+    request('POST', '/imports/legacy', { body, schema: m5LegacyImportReportSchema }),
+  /** Dépôt d'un fichier dans le stockage de M0 (`POST /api/v1/m0/files`, multipart). */
+  uploadFile: async (file: File) => {
+    const form = new FormData();
+    form.set('file', file);
+    let response: Response;
+    try {
+      response = await fetch(`${apiBaseUrl()}/api/v1/m0/files`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'x-correlation-id': crypto.randomUUID() },
+        body: form,
+      });
+    } catch {
+      throw new M5ApiError('NETWORK', 0);
+    }
+    if (!response.ok) throw new M5ApiError('UNKNOWN', response.status);
+    const parsed = storedFileSchema.safeParse(await response.json());
+    if (!parsed.success) throw new M5ApiError('CONTRACT', response.status);
+    return parsed.data;
+  },
 };

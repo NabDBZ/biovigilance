@@ -23,6 +23,7 @@ import {
   useApi,
   useFormatDate,
 } from '../../_components/common';
+import { M5Nav } from '../../_components/m5-nav';
 
 /** Écran E1 « Tableau des homologations » : matrice, dossiers, prochains jalons, indicateurs. */
 export function RegistrationDashboard() {
@@ -60,14 +61,7 @@ export function RegistrationDashboard() {
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('title')} intro={t('intro')} />
-      <nav aria-label={t('subnav')} className="flex flex-wrap gap-4 text-sm">
-        <Link href="/timeline" className="underline">
-          {t('links.timeline')}
-        </Link>
-        <Link href="/reporting" className="underline">
-          {t('links.reporting')}
-        </Link>
-      </nav>
+      <M5Nav current="registration" />
       <div className="flex flex-col gap-1">
         <label htmlFor={`${id}-scenario`} className="text-sm font-medium">
           {t('scenario')}
@@ -133,7 +127,9 @@ export function RegistrationDashboard() {
               {dash.data.matrix.map((row) => (
                 <TableRow key={row.productId}>
                   <TableHead scope="row">
-                    {names.get(row.productId)?.name ?? t('unknownProduct')}
+                    <Link href={`/registration/products/${row.productId}`} className="underline">
+                      {names.get(row.productId)?.name ?? t('unknownProduct')}
+                    </Link>
                   </TableHead>
                   {row.cells.map((c) => (
                     <TableCell key={c.subtype}>
