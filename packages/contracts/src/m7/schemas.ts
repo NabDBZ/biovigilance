@@ -439,10 +439,21 @@ export const m7DeviationSchema = z
     impactAssessment: z.string().nullable(),
     status: e.m7DeviationStatusSchema,
     approvedBeforeAt: isoInstantSchema.nullable(),
+    appliedAt: isoInstantSchema.nullable(),
     ownerId: uuidSchema,
     closedAt: isoInstantSchema.nullable(),
     ...audit,
   })
+  .strict();
+
+/** Paramètres d'une action sur une déviation planifiée (REQ-M7-027). */
+export const m7DeviationActionParamsSchema = z
+  .object({ id: uuidSchema, action: z.enum(['approve', 'apply']) })
+  .strict();
+
+/** Corps d'une action sur une déviation planifiée (`approve` : e-sign `approved` de l'AQ). */
+export const m7DeviationActionBodySchema = z
+  .object({ reason: reasonSchema.optional(), esign: esignProofSchema.optional() })
   .strict();
 
 /** Corps de `POST /capas`. */

@@ -16,9 +16,11 @@ import {
 import type { M7Platform } from './common/platform.js';
 import { M7_TOKENS } from './common/tokens.js';
 import { ValidationController } from './releases/validation.controller.js';
-import { createM7Services, type M7Services } from './services.js';
+import { createM7Services, M7_SERVICE_KEYS, type M7Services } from './services.js';
 import type { M7Store } from './store/store.js';
+import { CapaController } from './capa/capa.controller.js';
 import { ChangesController } from './changes/changes.controller.js';
+import { DeviationsController } from './deviations/deviations.controller.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
 export interface M7FactoryDef<T> {
@@ -41,13 +43,18 @@ function provider<T>(token: string, def: T | M7FactoryDef<T>): Provider {
 }
 
 /** Contrôleurs de M7 (un par lot). */
-export const M7_CONTROLLERS: Type[] = [ValidationController, ChangesController];
+export const M7_CONTROLLERS: Type[] = [
+  ValidationController,
+  ChangesController,
+  DeviationsController,
+  CapaController,
+];
 
 /** Jeton de chaque service exposé (clé de {@link M7Services}). */
-const SERVICE_TOKENS: Record<keyof M7Services, string> = {
-  validation: M7_TOKENS.validation,
-  changes: M7_TOKENS.changes,
-};
+const SERVICE_TOKENS = Object.fromEntries(M7_SERVICE_KEYS.map((k) => [k, M7_TOKENS[k]])) as Record<
+  keyof M7Services,
+  string
+>;
 
 /** Module Nest de M7. */
 @Module({})
