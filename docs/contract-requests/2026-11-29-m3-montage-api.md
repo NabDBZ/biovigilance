@@ -27,4 +27,12 @@ Les endpoints qui signent reçoivent `esign: EsignProof` ; le défi est créé c
 
 Le filigrane des textes intégraux (§3.5, REQ-M3-013, REQ-M3-023) est apposé côté serveur sur chaque page. `pdf-lib` (1.17.1) est déjà une dépendance de `@biovigil/documents`, pas de `apps/api` (fichier non possédé par M3). **Proposé** : ajouter `pdf-lib` à `apps/api/package.json` (M3 livre alors `PdfLibWatermarker` derrière l'interface `M3Watermarker`), ou exposer une fonction de filigrane dans `@biovigil/documents/render/pdf`. En attendant, `RefusingWatermarker` refuse l'affichage (jamais de copie sans filigrane).
 
+## 6. Proposition d'issue : attribution du produit
+
+`m3OutcomeProposalSchema` (strict) ne porte ni `presumedOwnProduct` ni l'entrée de l'assistant d'attribution : par l'API, un `valid_case` est donc toujours « présumé Biomed, marque non identifiée » (valeur prudente, REQ-M3-011). **Proposé** : champ facultatif `attribution: M3AttributionInput` (le serveur calcule `presumedOwnProduct` et le critère d'exclusion par `attributeProduct`). Le service l'accepte déjà en option.
+
+## 7. Mention « marque non identifiée » vers M1
+
+`literatureCaseCreateBodySchema` n'a pas de champ pour la mention : M3 l'ajoute à la fin de `literatureReference.citation` (« [marque non identifiée — produit présumé Biomed] ») en plus de `presumedOwnProduct`. **Proposé** (M1) : champ `brandUnidentified: boolean` (même nom que le triage M1).
+
 - **Décision M0** : _à trancher._

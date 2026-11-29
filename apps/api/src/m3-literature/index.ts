@@ -20,6 +20,7 @@ export * from './articles/article.service.js';
 export * from './screening/l1/screening.service.js';
 export * from './copies/copy.service.js';
 export * from './copies/watermark.js';
+export * from './outcomes/outcome.service.js';
 export * from './coverage/coverage.service.js';
 export * from './connectors/pubmed/eutils.js';
 export * from './connectors/pubmed/fake.js';

@@ -110,3 +110,70 @@ export function synthRecord(
     ...extra,
   };
 }
+
+/**
+ * Article récupéré par une exécution PubMed puis trié en L1 (`potential_icsr` par défaut) et en
+ * L2 avec `patients` patients identifiables (4 critères réunis).
+ */
+export async function articleInL2(
+  t: M3TestBed,
+  substanceId: UUID,
+  opts: {
+    pmid?: string;
+    patients?: number;
+    l1?: 'potential_icsr' | 'needs_full_text';
+    retrievedAt?: string;
+    record?: Partial<FakePubmedRecord>;
+  } = {},
+) {
+  const { pubmedOnly: _p } = { pubmedOnly };
+  void _p;
+  await pubmedOnly(t);
+  const s = await approvedStrategy(t, substanceId, { effectiveFrom: '2027-01-01' });
+  const pmid = opts.pmid ?? '99000301';
+  t.pubmed.records = [synthRecord(pmid, '2027-01-03', opts.record ?? {})];
+  t.clock.set(new Date(opts.retrievedAt ?? '2027-01-08T07:00:00Z'));
+  await t.runs.create(t.as('pv_specialist'), {
+    strategyId: s.strategy.id,
+    sourceId: SYNTH_SOURCES.pubmed,
+  });
+  const [found] = await t.store.list('articles', { pmid });
+  if (!found) throw new Error('article synthétique absent');
+  const article = found;
+  const spec = t.as('pv_specialist', 'trieur');
+  await t.screening.decide(spec, {
+    articleId: article.id,
+    substanceId,
+    level: 'L1',
+    l1Decision: opts.l1 ?? 'potential_icsr',
+    rationale: 'SYNTH cas possible',
+  });
+  const n = opts.patients ?? 1;
+  if (n > 0) {
+    await t.screening.decide(spec, {
+      articleId: article.id,
+      substanceId,
+      level: 'L2',
+      rationale: 'SYNTH grille des critères',
+      criteriaChecklist: Array.from({ length: n }, (_, i) => ({
+        patientIndex: i + 1,
+        reporter: true,
+        patient: true,
+        product: true,
+        reaction: true,
+      })),
+    });
+  }
+  return { article, strategy: s, spec };
+}
+
+/** Confirmation d'une issue par un PSQ (e-sign `reviewed`). */
+export async function confirmOutcome(
+  t: M3TestBed,
+  outcomeId: UUID,
+  extra: { day0Override?: string; reason?: string } = {},
+  psq = t.as('medical_reviewer', 'psq'),
+) {
+  const ch = await t.outcomes.signChallenge(psq, outcomeId);
+  return t.outcomes.confirm(psq, outcomeId, { ...extra, esign: proofFor(t, psq, ch) });
+}

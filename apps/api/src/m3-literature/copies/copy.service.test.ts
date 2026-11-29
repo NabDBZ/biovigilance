@@ -34,6 +34,7 @@ describe('M3-11 textes intégraux et droits d’auteur', () => {
   it('REQ-M3-023 : texte intégral sans voie d’obtention refusé ; accès libre sans licence refusé', async () => {
     const { t, article, fileId } = await bed();
     const spec = t.as('pv_specialist');
+    t.clock.set(new Date('2027-01-09T20:00:00Z'));
     await expect(t.copies.create(spec, article.id, { fileId })).rejects.toMatchObject({
       code: 'VALIDATION',
     });

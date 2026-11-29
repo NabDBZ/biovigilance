@@ -10,6 +10,7 @@ import { StrategiesController } from './strategies/strategies.controller.js';
 import { RunsController } from './runs/runs.controller.js';
 import { ArticlesController } from './articles/articles.controller.js';
 import { CopiesController } from './copies/copies.controller.js';
+import { OutcomesController } from './outcomes/outcomes.controller.js';
 
 /** Contrôleurs de M3. */
 export const M3_CONTROLLERS: readonly Type[] = [
@@ -17,6 +18,7 @@ export const M3_CONTROLLERS: readonly Type[] = [
   RunsController,
   ArticlesController,
   CopiesController,
+  OutcomesController,
   // lots suivants
 ];
 
@@ -28,5 +30,6 @@ export const M3_SERVICE_TOKENS: readonly (readonly [string, keyof M3Services])[]
   [M3_TOKENS.articles, 'articles'],
   [M3_TOKENS.screening, 'screening'],
   [M3_TOKENS.copies, 'copies'],
+  [M3_TOKENS.outcomes, 'outcomes'],
   // lots suivants
 ];

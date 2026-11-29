@@ -1,5 +1,12 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-09] Tri de niveau 2 et issues
+
+- Tri L2 (`POST /screening`, `level: L2`) : exige une décision L1 `potential_icsr` ou `needs_full_text` et la grille des 4 critères par patient.
+- `OutcomeService` : issues multiples ; `valid_case` = un patient identifiable dont les 4 critères sont réunis (un seul cas par patient) ; jour 0 calculé par le serveur (`computeLiteratureDay0` : notice, texte intégral si L1 `needs_full_text`, tiers sous contrat, résumé de congrès) ; assistant d'attribution (`attributeProduct`) ; sans assistant, produit présumé Biomed (prudent) ; contrôle croisé M1 → `linked_existing` ; confirmation par le PSQ (e-sign `reviewed`, `TPL-M3-L2-FORM`), jour 0 modifié avec motif et `m3.day0.override` (audité) ; renvoi par le PSQ (suppression logique) ; événements `literature.case.identified` (+ `M3_LIT_CASE_HANDOFF`), `literature.signal_candidate.raised`, `literature.asr_finding.recorded` (citation sans PII) ; `M3_LIT_L2_REVIEW` satisfaite.
+- Routes locales : `POST /outcomes/:id/sign-challenge`, `POST /articles/:id/attribution`, `GET /outcomes` (demande §3, §4). Écart : `presumedOwnProduct` et l'entrée de l'assistant absents de `m3OutcomeProposalSchema` (option de service ; demande §6).
+- Copies : dates de demande et de réception futures refusées.
+
 ## Non publié — [M3-11] Textes intégraux et droits d'auteur
 
 - `CopyService` : copie avec voie d'obtention obligatoire (licence notée pour l'accès libre, licence référencée vérifiée, devise du coût), demande et réception (`M3_LIT_FULLTEXT_REQUEST` satisfaite, `M3_LIT_L2_REVIEW` planifiée au jour de réception, base du jour 0 « texte intégral »), affichage et téléchargement filigranés sur chaque page (« Copie à usage interne de pharmacovigilance — Biomed — {utilisateur} — {date} »), audités (`export`, `kind: view|download`), réservés à `m3.copy.view` ; fourniture à Santé Canada journalisée (demande, licence, fondement) ; registre des licences avec conflit de conservation (< 25 ans) signalé.

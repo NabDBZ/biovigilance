@@ -16,6 +16,7 @@ import { ArticleService } from './articles/article.service.js';
 import { ScreeningService } from './screening/l1/screening.service.js';
 import { CopyService } from './copies/copy.service.js';
 import { RefusingWatermarker } from './copies/watermark.js';
+import { OutcomeService } from './outcomes/outcome.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -35,6 +36,7 @@ export interface M3Services {
   articles: ArticleService;
   screening: ScreeningService;
   copies: CopyService;
+  outcomes: OutcomeService;
 }
 
 /** Construit les services de M3. */
@@ -53,5 +55,6 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
     store,
     platform.watermarker ?? new RefusingWatermarker(),
   );
-  return { strategies, runs, coverage, daily, dedupe, articles, screening, copies };
+  const outcomes = new OutcomeService(platform, store, articles, dedupe);
+  return { strategies, runs, coverage, daily, dedupe, articles, screening, copies, outcomes };
 }

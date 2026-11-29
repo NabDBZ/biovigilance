@@ -73,6 +73,10 @@ export class CopyService {
       }
       if (input.cost && !input.currency) m3Fail('VALIDATION', 'currency_required');
       if (input.receivedAt && !input.fileId) m3Fail('VALIDATION', 'file_required_on_receipt');
+      const limit = this.p.clock.now().getTime() + 60_000;
+      for (const at of [input.requestedAt, input.receivedAt]) {
+        if (at && Date.parse(at) > limit) m3Fail('VALIDATION', 'date_in_future');
+      }
       const row: CopyRow = {
         id: newId(this.p.clock),
         articleId,
