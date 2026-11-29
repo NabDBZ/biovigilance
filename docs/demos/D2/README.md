@@ -1,0 +1,59 @@
+# Démonstration D2 — Premier cas grave déclaré en E2B de bout en bout (bac à sable)
+
+> Jalon `03_plan_agents.md` §11, D2. Exécutée le 2026-11-29 sur l'**API HTTP** de M1 et M6
+> (contrôleurs réels, garde des permissions et filtre d'erreurs de la coquille) assemblée sur les
+> **simulacres de plateforme** (`@biovigil/testing`), avec le **simulateur M6** (AS2 signé et
+> chiffré, MDN, ACK E2B) sur la boucle locale. Aucune transmission réelle ; données **100 %
+> synthétiques** ; MedDRA : fichiers fictifs « SYNTHETIC — NOT MedDRA » (codes 19999xxx).
+
+## Résultat
+
+| # | Étape | Acteur (compte synthétique) | Résultat |
+|---|---|---|---|
+| 1 | Formulaire d'effet indésirable (`POST /m1/intakes/internal-form`) | `employee` | ✅ `BIO-INT-2027-000001`, texte libre chiffré |
+| 2 | Validité et jour 0 (`POST /m1/intakes/{id}/validity`) | `pv_specialist` | ✅ `valid`, jour 0 = 2027-03-04 (connaissance par Biomed) |
+| 3 | Création du cas (`POST /m1/intakes/{id}/link`) | `pv_specialist` | ✅ `BIO-ICSR-2027-000001`, C.1.1 `CA-BIOMED-2027000001` |
+| 4 | Codage MedDRA (`POST /m1/meddra/versions`, `GET /m1/meddra/search`) | `admin_system`, `pv_specialist` | ✅ LLT 19999001 « SYNTH Drowsiness » → PT, SOC primaire |
+| 5 | Triage « grave, canadien » (`POST …/triage`) | `medical_reviewer` | ✅ décision HC déclarable |
+| 6 | Échéance `M1_HC_SERIOUS_DOMESTIC_ADR_15D` | système | ✅ échéance 2027-03-19 23 h 59 HE (15 jours civils) |
+| 7 | Revue `reviewed` et approbation `approved` (`POST …/sign-challenge`, `…/sign`) | `medical_reviewer`, `pv_head` | ✅ OIDC frais (MFA simulée), version verrouillée et hachée |
+| 8 | XML E2B (`POST …/messages`) | `pv_specialist` | ✅ R3 valide : XSD de test + règles ICH et Santé Canada ; déclarant et initiales en `MSK` |
+| 9 | Signature `submitted` + `POST /m6/submissions` (`POST /m1/messages/{id}/submit`) | `pv_head` → compte de service `svc_m1_icsr` | ✅ soumission idempotente, échéance amont transmise (INT-02, INT-04) |
+| 10 | Canal CVP vers le simulateur | travailleur (file M6) | ✅ AS2 signé et chiffré, MDN synchrone |
+| 11 | ACK AA | simulateur → `/m6/inbound/as2` | ✅ `submission.e2b.ack_received` → M1 rapproche le message |
+| 12 | `markMet` | M1 | ✅ échéance `met`, `metAt` = 2027-03-05 14:00:05 UTC = réception officielle (INT-03) |
+
+Traces : `trace.json` (appels HTTP et statuts, sans PII) et `message-e2b-r3.xml` (message transmis
+au simulateur, sans PII).
+
+Variantes couvertes par `apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts` : ACK AE et
+AR (tâche critique `pv_head`, échéance de nouvel envoi plafonnée, message remplacé), message
+invalide (identifiants BGRPC absents : `validation_failed`, aucune signature possible), profil R2 par
+défaut (QO-01).
+
+## Rejouer
+
+```bash
+bash tools/dev/services.sh && pnpm install
+pnpm turbo run build --filter=@biovigil/api^...
+pnpm --filter @biovigil/api exec vitest run tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts
+# Traces régénérées :
+D2_TRACE_DIR=$PWD/docs/demos/D2 pnpm --filter @biovigil/api exec vitest run \
+  tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts
+```
+
+## Limites (à lever avant une D2 sur la pile complète)
+
+1. **M1 et M6 ne sont pas montés dans l'API réelle** (`apps/api/src/modules/`) : les services de
+   plateforme dont ils dépendent (signatures, échéances, tâches, PII, exécuteur de transactions) ne
+   sont pas exposés aux modules métier, et les abonnements de M1/M6 (handlers dans l'API) ne sont
+   pas répartis par le travailleur. Demande `docs/contract-requests/2026-11-29-int-api-montage-m1-m6.md`.
+2. **Aucune capture d'écran** : les écrans du poste de travail M1 (M1-20, M1-36) ne sont pas livrés ;
+   la démo est menée par l'API HTTP.
+3. L'ACK est conservé par M6 sous sa forme AS2 chiffrée : M1 retient le code et la réception
+   officielle de l'événement (demande `2026-11-29-m1-m6-ack-payload.md`).
+4. XSD de **test** (`BIOVIGIL-TEST-ONLY-minimal-icsr.xsd`) : la XSD ICH officielle et le profil du
+   BGRPC (QO-01) restent à obtenir ; identifiants N.1.3/N.1.4 synthétiques (`BIOMED-SYNTH`,
+   `HC-CVP-SIM`).
+5. Dépôts Prisma de M1 (`IcsrRepository`, `meddra_*`) non livrés : la démo tourne sur les dépôts en
+   mémoire (mêmes invariants que la base).

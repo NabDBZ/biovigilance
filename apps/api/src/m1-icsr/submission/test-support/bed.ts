@@ -43,6 +43,7 @@ import {
   ACK_REJECTED_TASK_TYPE,
   IcsrSubmissionService,
   TRANSMISSION_FAILED_TASK_TYPE,
+  type M1SubmissionDeps,
   type M1SubmissionOptions,
 } from '../submission.service.js';
 import { registerM1SubmissionSubscriptions } from '../subscriptions.js';
@@ -84,6 +85,8 @@ export interface D2TestBed extends M1TestBed {
   documents: InMemoryDocumentVersions;
   messages: InMemoryIcsrMessageRepository;
   submission: IcsrSubmissionService;
+  /** Dépendances de la soumission (partagées avec l'application HTTP du bac à sable). */
+  submissionDeps: M1SubmissionDeps;
   /** Compte de service de M1 (`svc_m1_icsr`). */
   m1Service(): RequestContext;
   system(): RequestContext;
@@ -218,7 +221,7 @@ export function createD2TestBed(
       : {}),
   };
   const messages = new InMemoryIcsrMessageRepository(onRollback);
-  const submission = new IcsrSubmissionService(platform, cases, scheduler, {
+  const submissionDeps: M1SubmissionDeps = {
     messages,
     m6: client,
     documents: {
@@ -245,7 +248,8 @@ export function createD2TestBed(
       xsd: testOnlyXsdProvider(),
       ...opts.submission,
     },
-  });
+  };
+  const submission = new IcsrSubmissionService(platform, cases, scheduler, submissionDeps);
   registerM1SubmissionSubscriptions(platform.events, submission, system);
 
   const users = new Map<string, RequestContext>();
@@ -270,6 +274,7 @@ export function createD2TestBed(
     documents,
     messages,
     submission,
+    submissionDeps,
     m1Service,
     system,
     async deliver() {

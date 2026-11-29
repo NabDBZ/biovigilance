@@ -10,3 +10,4 @@ export * from './submission.service.js';
 export * from './submission.providers.js';
 export * from './submission.controller.js';
 export * from './subscriptions.js';
+export * from './m6-http-client.js';
