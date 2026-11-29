@@ -2,6 +2,20 @@
 
 ## Non publié
 
+### [M4-25] Montage complet sur la pile réelle (M4 ↔ M6)
+
+- `modules/m4.ts` : `M4MountModule` — soumissions à M6 par l'API réelle (`M4_M6_BASE_URL` +
+  `M4_SERVICE_TOKEN`) ou **en processus** (`SubmissionService` de M6 résolu à l'initialisation,
+  compte de service `svc_m4_supply` : `M4_SERVICE_ACCOUNT_ID`, défaut hors production : compte du
+  jeu `synthetic-cross`), sinon mode dégradé manuel ; règles de signature des instantanés de M4
+  (`common/signing-rules.ts`, `M4_SIGNING_RULES`) déclarées à `@biovigil/esign` ; référentiels de
+  M0 branchés (DIN → présentation des imports, substance désignée et teneur en mg, désignations
+  RSD d'une personne).
+- Corrections révélées par la pile réelle : preuve du jour 0 transmise à chaque échéance (note sans
+  PII par défaut, `day0_evidence_required`) ; `biovigil_number($1, $2::integer, $3::integer)`.
+- Jeu `seed/synthetic-cross` : licence RSD fictive de Biomed (`M4_FACILITY_LICENCE_ID`), nœud
+  `QA-M4-SUPPLY`, classe `M4_SUPPLY_RETENTION_NO_PURGE`.
+
 ### [M4-24] Travailleur de M4
 
 - `M4JobsService` et `M4JobsController` (`/api/v1/m4/jobs/...`, permission `m4.job.run`,

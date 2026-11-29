@@ -41,7 +41,8 @@ export class SqlM4NumberAllocator implements M4NumberAllocator {
 
   async next(tctx: TxRequestContext, prefix: M4NumberPrefix, year: number): Promise<string> {
     const { rows } = await this.sql(tctx).query<{ n: string }>(
-      'SELECT biovigil_number($1, $2, $3) AS n',
+      // Prisma transmet les entiers en `bigint` : année et largeur typées pour la fonction SQL.
+      'SELECT biovigil_number($1, $2::integer, $3::integer) AS n',
       [prefix, year, M4_NUMBER_PREFIXES[prefix]],
     );
     const n = rows[0]?.n;
