@@ -1,5 +1,13 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-10] Retours et commandes écrites de M4
+
+- `schema/m4_returns.prisma` : `M4WrittenOrder`, `M4Return`, `M4ReturnLine`. Ajouts : `signature_id`,
+  `lines` (commande écrite), `incident_id`, `created_at` ; `document_version_id` de la commande
+  facultatif (rendu PDF/A par M0). Migration `20261129201800_m4_10_returns` : commande écrite exigée
+  pour une substance désignée hors de l'état `requested`, RQ/RQS présent à la réception,
+  conservation ≥ 2 ans, `m4_destruction_line.return_id` → retour, aucune suppression.
+
 ## Non publié — [M4-15] Rapport mensuel RSD de M4
 
 - `schema/m4_rsd.prisma` (ajouté après M4-16) : `M4RsdMonthlyReport`, `M4RsdMonthlyReportLine`.

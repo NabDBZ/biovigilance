@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### [M4-10] Retours et commandes écrites
+
+- `ReturnService` : demande, commande écrite signée `approved` par une personne désignée RQ/RQS
+  (art. 92(3), 56 ; conservation 2 ans), autorisation refusée sans commande écrite pour une
+  substance désignée (`M4_RETURN_MISSING_WRITTEN_ORDER`, QO-36), réception en présence du RQ/RQS
+  avec emballage inviolable, écart ou emballage non intact → incident RSD, quarantaine, décision AQ
+  signée (destruction par défaut sans évaluation écrite, REQ-M4-018) ; quantités reçues par lot
+  pour la réconciliation des rappels. Contrôleur `/returns`, `/written-orders`.
+
 ### [M4-15] Inventaire physique et rapport mensuel RSD
 
 - `RsdMonthlyService` : inventaire physique signé (deux personnes distinctes), génération par
