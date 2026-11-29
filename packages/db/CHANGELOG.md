@@ -18,6 +18,12 @@
 - Migration `20261129200000_m2_01_init` : DDL généré, 72 clés étrangères `_xfk` (substances, users, partners, documents, document_versions, deadlines, submissions, signatures, search_records, file_objects) et entre tables M2 ; contrôles (périodes ordonnées, méthode d'exposition obligatoire, hors portée motivé, rapport final signé et conclu, cycle de veille ≤ 72 h, formats des numéros) ; déclencheur anti-chevauchement des périodes d'un calendrier ; instantanés de compilation et exécutions de veille en ajout seulement ; DELETE et TRUNCATE refusés sur les 19 tables.
 - Écarts : les « → Attachment » de la spec référencent `file_objects` (aucune API d'Attachment publiée) ; l'exclusion des chevauchements est un déclencheur au lieu de `EXCLUDE USING gist` (btree_gist non déclarée par `core.prisma`).
 - `seed/m2/` : 13 autorités étrangères nommées par la spec M2 (§11), idempotent. **La liste officielle S14 (22 autorités) n'a pas pu être consultée** : les 9 autres restent à saisir par le paramétrage (M2-15). Aucun script `package.json` ajouté (fichier de M0) : `tsx seed/m2/index.ts`.
+## Non publié — [M3-01] Schéma Prisma de M3 (veille bibliographique)
+
+- `schema/m3.prisma` : 12 tables `m3_*` (sources, stratégies versionnées, termes, requêtes, exécutions, articles, notices par exécution, tris, issues, copies, licences, revues de sources locales), 15 énumérations.
+- Migration `20261129200100_m3_01_init` : clés étrangères SQL vers le socle (`_xfk`) ; contrôles (fenêtre, fréquence ≤ 14 j sans justification, exécution terminée ⇒ `SearchRecord`, critère manquant, critère d'exclusion, jour 0 d'un cas valide, voie d'obtention d'un texte intégral, séparation des tâches du contrôle qualité) ; index unique partiel (une stratégie active par substance) ; index `pg_trgm` du titre ; suppression physique interdite, notices et revues locales en ajout seulement.
+- `seed/m3` : sources PubMed, Embase (import manuel) et liste provisoire de revues locales et de congrès (à confirmer par Biomed).
+- Écart à la spec §5 : les pièces désignent un `FileObject` (`POST /api/v1/m0/files`).
 
 ## Non publié — [M0-59c] Corrections de contrat pour la démo D2
 
