@@ -1,0 +1,13 @@
+# Décisions de l'orchestrateur (arbitre M0) — montage des modules métier (2026-11-29)
+
+Demande : `2026-11-29-int-api-montage-m1-m6.md` et `2026-11-29-m1-m6-ack-payload.md`.
+
+| Point | Décision | Détail |
+|---|---|---|
+| Jetons globaux (signatures, échéances, tâches, PII, transactions, jours fériés) | **A** | `CoreModule` exporte globalement tous les `CORE_SERVICE_TOKENS` (dont `TransactionRunner`, `HolidayProvider`, `PiiCrypto`). Les modules métier les injectent ; aucun module métier ne construit lui-même un service du socle. |
+| Où s'exécutent les consommateurs d'événements des modules métier | **AM** | **Un seul relais d'outbox** (dans le travailleur). Le relais route chaque livraison vers une **file BullMQ par module consommateur** (`events:<module>`). Le **processus API** héberge les consommateurs des modules métier (M1 à M8) ; le travailleur héberge ceux de M0. Aucun relais dans l'API. Variable `API_EVENT_CONSUMERS=on` (défaut `on` hors tests). |
+| Processeur de `M6TransmissionQueue` | **AM** | Hébergé par le processus API (même raison : le code M6 vit dans `apps/api`). Le travailleur garde les tâches planifiées du socle. Une extraction en paquets de modules (`packages/m6-…`) est **différée** (D). |
+| Rendu d'un document M0 téléversé (XML E2B) | **A** | Un fichier déposé (`source.kind = upload`) reçoit une rendition `original` (format du fichier) ; M6 lit le XML par cette rendition. |
+| `tests/*` dans `pnpm-workspace.yaml` | **A** | Ajouté si `tests/e2e-cross` devient un paquet. |
+| ACK : M1 relit ACK.B (n° AER) | **A** | M6 expose `GET /api/v1/m6/acks/{id}/content` (compte de service du module source, audité). |
+| Abonnement de M1 à `submission.receipt.confirmed` | **A** | M1 marque `met` sur `submission.e2b.ack_received` (porte `hcOfficialReceiptAt`) **ou** `receipt.confirmed`, idempotent ; le registre 04 §3.3 est complété. |
