@@ -4,8 +4,12 @@
  * @packageDocumentation
  */
 import type { UUID } from '@biovigil/contracts';
-import { corePresentationDinStatusChanged } from '@biovigil/contracts';
-import type { M2Platform } from './common/platform.js';
+import { corePresentationDinStatusChanged, icsrMeddraVersionActivated } from '@biovigil/contracts';
+import { literaturePeriodSummaryReady } from '@biovigil/contracts/m3';
+import type { M1CasePort } from './adapters/m1/m1-client.js';
+import type { M3LiteraturePort } from './adapters/m3/m3-client.js';
+import { CompilationService } from './compilation/compilation.service.js';
+import { fail, type M2Platform } from './common/platform.js';
 import { ExposureService } from './exposure/exposure.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
@@ -15,6 +19,10 @@ import type { M2Store } from './store/store.js';
 export interface M2ServicesDeps {
   platform: M2Platform;
   store: M2Store;
+  /** API agrégée de M1 (DC-M2-03) ; absente : la compilation est refusée. */
+  m1?: M1CasePort;
+  /** Synthèse de période de M3 ; absente : section « non disponible ». */
+  m3?: M3LiteraturePort;
 }
 
 /** Services de M2. */
@@ -22,6 +30,15 @@ export interface M2Services {
   reference: ReferenceService;
   scheduler: AsrScheduler;
   exposure: ExposureService;
+  compilation: CompilationService;
+  /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
+  state: M2RuntimeState;
+}
+
+/** État tenu par les abonnements. */
+export interface M2RuntimeState {
+  meddraVersion?: string;
+  literatureReady: { substanceId: string; from: string; to: string; documentVersionId: string }[];
 }
 
 /** Construit les services de M2. */
@@ -33,7 +50,16 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     await scheduler.planReports(tctx, s);
   });
   const exposure = new ExposureService(platform, store);
-  return { reference, scheduler, exposure };
+  const state: M2RuntimeState = { literatureReady: [] };
+  const m1: M1CasePort = deps.m1 ?? {
+    fetchCases: async () => fail('INVALID_STATE', 'm1_not_connected'),
+  };
+  const compilation = new CompilationService(platform, store, exposure, {
+    m1,
+    ...(deps.m3 ? { m3: deps.m3 } : {}),
+    meddraVersion: () => state.meddraVersion,
+  });
+  return { reference, scheduler, exposure, compilation, state };
 }
 
 /**
@@ -49,6 +75,27 @@ export function registerM2Subscriptions(platform: M2Platform, services: M2Servic
         presentationId: evt.payload.presentationId as UUID,
         from: evt.payload.from,
         to: evt.payload.to,
+      });
+    },
+  );
+  platform.events.subscribe(
+    'm2.meddra_version_activated',
+    icsrMeddraVersionActivated,
+    async (evt) => {
+      services.state.meddraVersion = evt.payload.version;
+    },
+  );
+  platform.events.subscribe(
+    'm2.literature_period_summary',
+    literaturePeriodSummaryReady,
+    async (evt) => {
+      // La synthèse est relue par l'API de M3 à la compilation (même `asOf`) ; l'annonce est
+      // gardée pour l'écran du rapport (« synthèse de la littérature prête »).
+      services.state.literatureReady.push({
+        substanceId: evt.payload.substanceId,
+        from: evt.payload.from,
+        to: evt.payload.to,
+        documentVersionId: evt.payload.documentVersionId,
       });
     },
   );

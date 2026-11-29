@@ -2,6 +2,26 @@
 
 ## Non publié
 
+### [M2-06] Adaptateur M1 et compilation
+
+- `HttpM1AggregateClient` (`GET /api/v1/m1/aggregate/cases`, DC-M2-03) : requête et pages
+  validées par le contrat strict de M1 (un champ hors contrat, PII comprise, est refusé sans être
+  recopié), pagination par curseur. Simulacre `M1AggregateFake` (validation de la requête,
+  filtre de période, versions verrouillées à `asOf`, pagination, réponse revalidée) : l'API réelle
+  (M1-32) n'est pas encore montée ; msw n'est pas une dépendance de `apps/api`.
+- `HttpM3LiteratureClient` (`GET /api/v1/m3/period-summary`) et simulacre `M3PeriodSummaryFake` ;
+  abonnements `m2.literature_period_summary` (`literature.period_summary.ready`, annonce gardée
+  pour l'écran) et `m2.meddra_version_activated`.
+- `CompilationService` : instantané haché et reproductible (`asOf` = horodatage de gel ;
+  tabulations SOC/PT × gravité × attendu × origine × source, totaux, issues fatales, situations
+  particulières, listing sans PII, cumul depuis la 1re période, exposition validée ou « non
+  disponible » justifiée, littérature M3 ou « non disponible » avec motif, signaux nouveaux, en
+  cours et clos, mesures étrangères, avis, PGR) ; contrôle anti-PII par motifs avant écriture ;
+  `safety.report.compiled`. Endpoints `POST /reports/{id}/compile`,
+  `GET /reports/{id}/compilation/{snapshotId}` (JSON ; DOCX et PDF/A par le document du rapport).
+- Fabrique : clients HTTP sur `M2_INTERNAL_API_URL` (jeton `M2_SERVICE_TOKEN` facultatif).
+- Acceptation : `compilation.feature` (REQ-M2-007, 013, 017).
+
 ### [M2-05] Jeux d'exposition
 
 - `ExposureService` : import d'un CSV `exposure_import_v1` (fichier WORM de M0, haché ; colonnes

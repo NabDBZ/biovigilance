@@ -23,15 +23,26 @@
     "exposure_other_substance": "The exposure dataset covers another substance.",
     "gap_detected": "Gap between periods: the new period must start the day after the previous one.",
     "invalid_input": "Invalid input.",
+    "m1_contract_mismatch": "Aggregate case API (M1) response does not match the contract.",
+    "m1_not_connected": "The aggregate case API (M1) is not connected.",
+    "m1_unavailable": "The aggregate case API (M1) is unavailable.",
+    "m3_contract_mismatch": "Literature summary (M3) does not match the contract.",
+    "m3_unavailable": "The literature summary (M3) is unavailable.",
+    "meddra_version_unknown": "MedDRA version unknown for the compilation.",
     "not_found": "Record not found.",
     "period_overlap": "This period overlaps an existing period of the schedule.",
     "platform_service_missing": "Platform service unavailable.",
     "reference_date_not_found": "No reference date for this substance.",
+    "report_changed": "The report changed during compilation; try again.",
     "report_not_found": "Report not found.",
+    "report_not_locked": "The report data are not locked.",
     "report_not_scheduled": "The report is no longer scheduled.",
     "schedule_already_approved": "This schedule is already approved.",
     "schedule_changed": "The schedule changed since the signature challenge was created.",
     "schedule_inactive": "This schedule is no longer active.",
-    "schedule_not_found": "Schedule not found."
+    "schedule_not_found": "Schedule not found.",
+    "snapshot_format_unavailable": "Format not offered for the snapshot (use the report document).",
+    "snapshot_not_found": "Snapshot not found.",
+    "snapshot_pii_detected": "Snapshot refused: a field looks like personal information."
   }
 }

@@ -13,6 +13,8 @@
  */
 import { BiovigilError, CORE_SERVICE_TOKENS, type Clock } from '@biovigil/contracts';
 import { M2_MANIFEST, M2_ROUTES } from '@biovigil/contracts/m2';
+import { HttpM1AggregateClient } from '../m2-safety/adapters/m1/m1-client.js';
+import { HttpM3LiteratureClient } from '../m2-safety/adapters/m3/m3-client.js';
 import type { M2Platform } from '../m2-safety/common/platform.js';
 import { PrismaM2Transactions } from '../m2-safety/common/prisma-transactions.js';
 import { M2SafetyModule } from '../m2-safety/m2-safety.module.js';
@@ -54,11 +56,26 @@ export const m2Module: BusinessModuleFactory = (ctx) => {
     return undefined;
   }
   const transactions = new PrismaM2Transactions(ctx.db);
+  // API de M1 et M3 (lecture par l'API publique, jamais par la base) ; sans URL, la compilation
+  // est refusée explicitement (`m2.errors.m1_not_connected`).
+  const apiUrl = ctx.env['M2_INTERNAL_API_URL'];
+  const serviceToken = ctx.env['M2_SERVICE_TOKEN'];
+  const headers = () =>
+    serviceToken ? { authorization: `Bearer ${serviceToken}` } : ({} as Record<string, string>);
+  if (!apiUrl) ctx.warn('M2 : M2_INTERNAL_API_URL absent, compilation des RSA indisponible.');
   return {
     manifest: M2_MANIFEST,
     routes: M2_ROUTES,
     nestModule: M2SafetyModule.forRoot({
       store: new PrismaM2Store(ctx.db),
+      ...(apiUrl
+        ? {
+            deps: {
+              m1: new HttpM1AggregateClient({ baseUrl: apiUrl, headers }),
+              m3: new HttpM3LiteratureClient({ baseUrl: apiUrl, headers }),
+            },
+          }
+        : {}),
       platform: {
         inject: PLATFORM_TOKENS.map((token) => ({ token, optional: true })),
         useFactory: ((...deps: unknown[]): M2Platform => {

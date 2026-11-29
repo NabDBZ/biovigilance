@@ -221,3 +221,11 @@ export function must<T>(value: T | undefined | null, what: string): T {
   }
   return value;
 }
+
+/** Début de journée (00:00:00) d'une date civile en heure de l'Est, en UTC ISO. */
+export function startOfEasternDay(date: string): string {
+  const prev = new Date(`${date}T12:00:00.000Z`);
+  prev.setUTCDate(prev.getUTCDate() - 1);
+  const end = Date.parse(endOfEasternDay(prev.toISOString().slice(0, 10)));
+  return new Date(end + 1000).toISOString();
+}
