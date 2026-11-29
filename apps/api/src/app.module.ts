@@ -40,6 +40,7 @@ import { REFERENTIAL_ROUTES, ReferentialsModule } from './m0-core/referentials/i
 import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tasks/index.js';
 import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/index.js';
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
+import { AccessReportModule } from './m0-core/access-report/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -221,6 +222,7 @@ export class AppModule {
           : []),
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
         ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
+        ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
         ...(esignModule ? [esignModule] : []),
         ...(referentials ? [ReferentialsModule.forRoot()] : []),
         ...(options.db && (deadlineService || notificationService)

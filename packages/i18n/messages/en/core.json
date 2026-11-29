@@ -855,9 +855,10 @@
         "calendar_days": "{value} calendar days",
         "business_days": "{value} business days (counted as calendar days until the flag is approved)",
         "months": "{value} months",
-        "offset_before": "At least {value} {unit, select, months {months} other {calendar days}} before the target date",
         "explicit": "Fixed date (authority or agreement)",
-        "anchor": "Anchor date"
+        "anchor": "Anchor date",
+        "offset_before_days": "At least {value} calendar days before the target date",
+        "offset_before_months": "At least {value} months before the target date"
       },
       "preview": {
         "title": "Deadline computation preview",
@@ -968,6 +969,41 @@
       "components": "Components",
       "migrations": "{count, plural, =0 {No applied migrations} one {# applied migration} other {# applied migrations}}",
       "export": "Export the inventory (JSON)"
+    },
+    "users": {
+      "title": "Users and roles",
+      "intro": "Accounts, statuses, roles and validity; privileged roles require a second person's approval.",
+      "reportTitle": "Authorized users report",
+      "reportIntro": "Dated list of authorized users (REQ-M0-012), exported and recorded in the audit trail. The PDF/A format will come with the signed template.",
+      "reportCsv": "Download the report (CSV)",
+      "noAccess": "The account list is reserved to system administration.",
+      "pendingTitle": "Roles awaiting approval",
+      "pendingItem": "{user}: {role}",
+      "reason": "Approval reason",
+      "approve": "Approve",
+      "approved": "Role {role} approved.",
+      "caption": "{count, plural, one {# account} other {# accounts}}",
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "roles": "Roles",
+      "lastLogin": "Last sign-in",
+      "serviceAccount": "Service account",
+      "maskedEmail": "Masked email (personal information)",
+      "never": "Never",
+      "until": "until {date}",
+      "statuses": {
+        "pending_activation": "Pending activation",
+        "active": "Active",
+        "suspended": "Suspended",
+        "deactivated": "Deactivated"
+      },
+      "roleStates": {
+        "pending_approval": "pending approval",
+        "active": "active",
+        "revoked": "revoked",
+        "expired": "expired"
+      }
     }
   },
   "flags": {

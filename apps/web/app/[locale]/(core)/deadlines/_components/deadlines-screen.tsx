@@ -58,7 +58,9 @@ function useComputation() {
       case 'months':
         return t('months', { value: c.months });
       case 'offset_before':
-        return t('offset_before', { value: c.amount, unit: c.unit });
+        return t(c.unit === 'months' ? 'offset_before_months' : 'offset_before_days', {
+          value: c.amount,
+        });
       case 'anchor':
         return t('anchor');
       default:

@@ -855,9 +855,10 @@
         "calendar_days": "{value} jours civils",
         "business_days": "{value} jours ouvrables (comptés en jours civils tant que le flag n'est pas approuvé)",
         "months": "{value} mois",
-        "offset_before": "Au moins {value} {unit, select, months {mois} other {jours civils}} avant la date cible",
         "explicit": "Date fixée (autorité ou entente)",
-        "anchor": "Date d'ancrage"
+        "anchor": "Date d'ancrage",
+        "offset_before_days": "Au moins {value} jours civils avant la date cible",
+        "offset_before_months": "Au moins {value} mois avant la date cible"
       },
       "preview": {
         "title": "Aperçu du calcul d'une échéance",
@@ -968,6 +969,41 @@
       "components": "Composants",
       "migrations": "{count, plural, =0 {Aucune migration appliquée} one {# migration appliquée} other {# migrations appliquées}}",
       "export": "Exporter l'inventaire (JSON)"
+    },
+    "users": {
+      "title": "Utilisateurs et rôles",
+      "intro": "Comptes, statuts, rôles et validité ; les rôles privilégiés exigent l'approbation d'une seconde personne.",
+      "reportTitle": "Rapport des personnes autorisées",
+      "reportIntro": "Liste datée des personnes autorisées (REQ-M0-012), exportée et consignée dans la piste d'audit. Le format PDF/A arrivera avec le gabarit signé.",
+      "reportCsv": "Télécharger le rapport (CSV)",
+      "noAccess": "La liste des comptes est réservée à l'administration du système.",
+      "pendingTitle": "Rôles en attente d'approbation",
+      "pendingItem": "{user} : {role}",
+      "reason": "Motif de l'approbation",
+      "approve": "Approuver",
+      "approved": "Rôle {role} approuvé.",
+      "caption": "{count, plural, one {# compte} other {# comptes}}",
+      "name": "Nom",
+      "email": "Courriel",
+      "status": "Statut",
+      "roles": "Rôles",
+      "lastLogin": "Dernière connexion",
+      "serviceAccount": "Compte de service",
+      "maskedEmail": "Courriel masqué (renseignement personnel)",
+      "never": "Jamais",
+      "until": "jusqu'au {date}",
+      "statuses": {
+        "pending_activation": "En attente d'activation",
+        "active": "Actif",
+        "suspended": "Suspendu",
+        "deactivated": "Désactivé"
+      },
+      "roleStates": {
+        "pending_approval": "en attente d'approbation",
+        "active": "actif",
+        "revoked": "révoqué",
+        "expired": "expiré"
+      }
     }
   },
   "flags": {

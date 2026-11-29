@@ -2,6 +2,10 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+## Non publié — M0-14 (2026-11-29)
+
+- `createPlatformHandlers` : `GET /users` et `GET /access-report` (CSV synthétique).
+
 ## Non publié — M0-50 (2026-11-29)
 
 - `InMemorySettingsService` : `rejectChange`, `listChanges`, `allSettings`, `approvedFlags`.

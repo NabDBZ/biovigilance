@@ -1,5 +1,11 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-14 Utilisateurs et rôles (2026-11-29)
+
+- **E15** (`/admin/users`) : comptes (nom, courriel **masqué** par défaut, statut, rôles et
+  validité, dernière connexion), rôles en attente d'approbation (approbation motivée par une
+  seconde personne), lien du rapport d'accès CSV (REQ-M0-012).
+
 ## Non publié — M0-50 Paramètres et système (2026-11-29)
 
 - **E16** (`/admin/config`) : paramètres en vigueur, flags (valeur effective, valeur prudente),

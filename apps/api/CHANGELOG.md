@@ -1,5 +1,13 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-14 Utilisateurs et rapport d'accès (2026-11-29)
+
+- `GET /users`, `GET /users/{id}` (`core.user.manage`) : comptes, statuts, attributions de rôles
+  et leur état (`pending_approval`, `active`, `revoked`, `expired`).
+- `GET /access-report?format=csv` (`core.access.report`, REQ-M0-012) : liste datée des personnes
+  autorisées (`listAuthorizedUsers`), CSV UTF-8 (cellules échappées, formules neutralisées),
+  export audité (`export`). `format=pdf` refusé tant que le gabarit signé n'existe pas (M0-27/34).
+
 ## Non publié — M0-50 Paramètres, flags, inventaire (2026-11-29)
 
 - `PrismaSettingsService` (contrat `SettingsService`) : paramètres (`settings`, défauts prudents,

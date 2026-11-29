@@ -13,7 +13,8 @@
  * - URL de téléchargement servie en HTTP (`/mock-files/{id}`) ;
  * - `GET /tasks/today` et `POST /tasks` (endpoints ajoutés par M0-46, hors `M0_ROUTES`) ;
  * - configuration (M0-50) : `GET /settings`, `GET /feature-flags`, `GET|POST /config-changes`,
- *   approbation à deux personnes et rejet, `GET /system/info` (inventaire synthétique).
+ *   approbation à deux personnes et rejet, `GET /system/info` (inventaire synthétique) ;
+ * - utilisateurs (M0-14) : `GET /users` (annuaire synthétique) et `GET /access-report` (CSV).
  *
  * À placer **avant** {@link createBusinessHandlers} (les routes communes sont remplacées).
  * Données synthétiques seulement ; aucun secret.
@@ -155,6 +156,50 @@ export function createPlatformHandlers(
   const settings = biz.core.settings;
 
   return [
+    http.get(`*${API}/users`, ({ request }) =>
+      guarded(request, async () => {
+        if (!has(request, 'core.user.manage')) return forbidden();
+        const rows = await biz.core.authz.listAuthorizedUsers();
+        const items = rows.map((u) =>
+          m0Api.userViewSchema.parse({
+            id: u.userId,
+            email: u.email,
+            displayName: u.displayName,
+            locale: 'fr',
+            status: u.status,
+            isServiceAccount: false,
+            roles: u.roles.map((r, i) => ({
+              id: `${u.userId.slice(0, 24)}${String(i).padStart(12, '0')}`,
+              userId: u.userId,
+              roleCode: r.code,
+              validFrom: r.validFrom,
+              ...(r.validTo ? { validTo: r.validTo } : {}),
+              requestedBy: u.userId,
+              state: 'active',
+            })),
+          }),
+        );
+        return HttpResponse.json({ items });
+      }),
+    ),
+    http.get(`*${API}/access-report`, ({ request }) =>
+      guarded(request, async () => {
+        if (!has(request, 'core.access.report')) return forbidden();
+        const rows = await biz.core.authz.listAuthorizedUsers();
+        const lines = [
+          'user_id,display_name,email,status,role',
+          ...rows.flatMap((u) =>
+            u.roles.map((r) => [u.userId, u.displayName, u.email, u.status, r.code].join(',')),
+          ),
+        ];
+        return new HttpResponse(`${lines.join('\r\n')}\r\n`, {
+          headers: {
+            'content-type': 'text/csv; charset=utf-8',
+            'content-disposition': 'attachment; filename="biovigil-acces-simule.csv"',
+          },
+        });
+      }),
+    ),
     http.get(`*${API}/settings`, ({ request }) =>
       guarded(request, async () =>
         has(request, 'core.settings.propose')
@@ -219,7 +264,8 @@ export function createPlatformHandlers(
           body.proposed,
           body.reason,
         );
-        return HttpResponse.json(changeView(settings.changeRequest(changeRequestId)!), {
+        const created = settings.changeRequest(changeRequestId) as ConfigChangeRequestRecord;
+        return HttpResponse.json(changeView(created), {
           status: 201,
         });
       }),
