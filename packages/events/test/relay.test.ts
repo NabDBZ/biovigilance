@@ -122,7 +122,11 @@ describe.skipIf(!hasDatabase || !hasRedis)(
       expect(t.seen.m1.sort()).toEqual([...ids].sort());
       const rows = await prisma.eventOutbox.findMany({ where: { id: { in: ids } } });
       expect(rows.every((r) => r.publishedAt !== null && r.attempts === 1)).toBe(true);
-      expect(await prisma.processedEvent.count({ where: { eventId: { in: ids } } })).toBe(6);
+      // Le consommateur voit l'événement avant la validation de la transaction qui inscrit
+      // `processed_events` : attendre l'état en base plutôt que de le lire aussitôt.
+      await waitFor(
+        async () => (await prisma.processedEvent.count({ where: { eventId: { in: ids } } })) === 6,
+      );
     });
 
     it('panne du relais (Redis indisponible) puis reprise : rien n’est perdu, tentatives comptées', async () => {
@@ -285,8 +289,10 @@ describe.skipIf(!hasDatabase || !hasRedis)(
           referentialPayload(),
         ),
       );
-      await waitFor(() => seen.includes(eventId));
-      expect(runtime.metrics.snapshot().delivered).toBeGreaterThanOrEqual(1);
+      // Sous charge (suite complète en parallèle), le relais peut mettre plus de 10 s ; le compteur
+      // `delivered` n'est incrémenté qu'après le retour du consommateur : l'attendre aussi.
+      await waitFor(() => seen.includes(eventId), 30_000);
+      await waitFor(() => runtime.metrics.snapshot().delivered >= 1, 30_000);
     });
   },
 );
