@@ -23,6 +23,7 @@
   approbateurs (permissions de proposition **ou** d'approbation), le catalogue indique
   `core.settings.propose`.
 - `/system/info` : migrations appliquées (`_prisma_migrations`).
+
 ## Non publié — INT-D2 socle (2026-11-29, décision 2026-11-29b)
 
 - `PlatformTokensModule` (global) : `CORE_SERVICE_TOKENS.transactions`, `clock`, `pii`
