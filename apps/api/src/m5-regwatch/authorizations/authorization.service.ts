@@ -41,7 +41,6 @@ import {
   addDays,
   addMonths,
   dateToDay,
-  dayToDate,
   diffDays,
   endOfTorontoDay,
   torontoDay,
@@ -623,14 +622,50 @@ export class AuthorizationService {
     });
   }
 
+  /**
+   * 1re vente d'un DIN (REQ-M5-007) : échéance `M5_MARKET_NOTIFICATION_30D` (jour 0 = date de la
+   * 1re vente) sur la déclaration de mise en marché de la teneur (créée si absente).
+   */
+  async recordFirstSale(ctx: RequestContext, presentationId: string, saleDay: IsoDay) {
+    const pres = await this.findPresentation(presentationId);
+    if (!pres) fail('NOT_FOUND', 'presentation_not_found', { presentationId });
+    await this.p.authz.assert(ctx, 'm5.authorization.write');
+    return this.p.transactions.run(ctx, async (tctx) => {
+      let target: AuthorizationDetailRow | undefined;
+      for (const r of await this.store.authorizations.list({ subtype: 'market_notification' })) {
+        if (!r.deletedAt && (await this.presentationIds(r.id)).includes(presentationId)) target = r;
+      }
+      target ??= await this.insert(tctx, {
+        subtype: 'market_notification',
+        presentationIds: [presentationId],
+        scenario: 'D',
+        substanceIds: [],
+      });
+      const dl = await this.p.deadlines.schedule(tctx, {
+        rule: 'M5_MARKET_NOTIFICATION_30D',
+        entity: m5Ref('authorization', target.id),
+        day0: saleDay,
+        day0Evidence: { note: 'Date de la 1re vente du DIN' },
+      });
+      await audit(this.p, tctx, {
+        action: 'update',
+        entity: m5Ref('authorization', target.id),
+        after: { firstSaleDay: saleDay, deadlineId: dl.id },
+        reason: 'first_sale_recorded',
+      });
+      return dl;
+    });
+  }
+
   /** Expiration par défaut à l'activation : licence RSD au plus 3 ans (al. 12(1)g)). */
   private defaultExpiry(r: AuthorizationDetailRow): Date | null {
     if (!r.issuedAt) return null;
     const day = torontoDay(r.issuedAt);
-    if (r.subtype === 'rsd_dealer_licence') return dayToDate(addMonths(day, 36));
-    if (r.subtype === 'small_business_status') return dayToDate(addMonths(day, 12));
+    // Fin de journée (heure de l'Est) de la date d'expiration.
+    if (r.subtype === 'rsd_dealer_licence') return endOfTorontoDay(addMonths(day, 36));
+    if (r.subtype === 'small_business_status') return endOfTorontoDay(addMonths(day, 12));
     if (r.subtype === 'import_permit' || r.subtype === 'export_permit') {
-      return dayToDate(addDays(day, 180));
+      return endOfTorontoDay(addDays(day, 180));
     }
     return null;
   }

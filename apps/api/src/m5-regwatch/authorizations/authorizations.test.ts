@@ -3,6 +3,7 @@
 import { SEED_IDS } from '@biovigil/testing';
 import { describe, expect, it } from 'vitest';
 import { authorizationAt, dealAt, smeStatus } from '../test-support/authorizations.js';
+import { torontoDay } from '../common/dates.js';
 import { createM5TestBed } from '../test-support/setup.js';
 
 describe('M5-05 Autorisations', () => {
@@ -106,14 +107,14 @@ describe('M5-05 Autorisations', () => {
       ],
     });
     expect(a.status).toBe('active');
-    expect(a.expiresAt?.slice(0, 10)).toBe('2031-03-31');
+    expect(torontoDay(a.expiresAt ?? '')).toBe('2031-03-31');
     const dls = await t.platform.deadlines.listForEntity({
       module: 'm5',
       type: 'authorization',
       id: a.id as never,
     });
     const dl = dls.find((d) => d.rule === 'M5_RSD_RENEWAL_PREP');
-    expect(dl?.dueAt.slice(0, 10)).toBe('2030-12-01');
+    expect(torontoDay(dl?.dueAt ?? '')).toBe('2030-12-01');
   });
 
   it('REQ-M5-028 : numéro délivré saisi deux fois ; lettre jointe obligatoire', async () => {
