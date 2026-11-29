@@ -209,7 +209,8 @@ export const M4_SHORTAGE_RULES_DEFS: readonly DeadlineRuleDef[] = [
 
 /** Règles d'échéance RSD (12). */
 export const M4_RSD_RULES: readonly DeadlineRuleDef[] = [
-  m4Rule('M4_RSD_THEFT_POLICE_24H', h(24), PROOF, HOURS_RSD),
+  // Preuve : `policeReportedAt` + n° de dossier (état de l'incident) ou pièce du rapport de police.
+  m4Rule('M4_RSD_THEFT_POLICE_24H', h(24), ['entity_state', 'manual_with_document'], HOURS_RSD),
   m4Rule('M4_RSD_THEFT_MINISTER_72H', h(72), ACK_OR_PROOF, HOURS_RSD),
   m4Rule('M4_RSD_LOSS_MINISTER_72H', h(72), ACK_OR_PROOF, HOURS_RSD),
   m4Rule('M4_RSD_LICENCE_PERMIT_LOSS_72H', h(72), ACK, HOURS_RSD),

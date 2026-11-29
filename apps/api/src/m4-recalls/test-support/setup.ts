@@ -93,7 +93,9 @@ export function createM4TestBed(
     const key = [...roles].sort().join(',');
     let ctx = users.get(key);
     if (!ctx) {
-      ctx = core.context({ actor: { roles } });
+      // Un utilisateur synthétique distinct par jeu de rôles (séparation des tâches).
+      const id = `019acb00-0000-7000-9000-${(0x4a0000 + users.size + 1).toString(16).padStart(12, '0')}`;
+      ctx = core.context({ actor: { id: id as UUID, roles } });
       core.authz.registerUser({
         userId: ctx.actor.id,
         displayName: `SYNTH ${key}`,

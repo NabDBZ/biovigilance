@@ -2,6 +2,24 @@
 
 ## Non publié
 
+### [M4-14] Incidents RSD
+
+- `RsdIncidentService` : création (jour 0 à la minute, jamais futur : `M4_KNOWLEDGE_AFTER_CREATION` ;
+  découverte antérieure du mandataire = jour 0, QO-34 ; motif au-delà d'une heure d'antériorité) ;
+  échéances programmées dès la création (indéterminé : police 24 h, ministre 72 h vol et perte,
+  `m4.rsd.treat_undetermined_as_theft`) ; qualification (perte explicable sous un seuil documenté,
+  approuvé et en vigueur, sinon `M4_EXPLAINED_LOSS_OVER_THRESHOLD` ; sans seuil : 0, QO-64) ;
+  `not_applicable` signé (INT-05) ; rapport de police ; rapport au ministre par le portail SSCP
+  (référence et document) ou par M6 en mode paquet (`HC_OCS`, adresses prudentes QO-32) ;
+  consignation, enquête, modification, clôture signée ; seuils `authored` (qp_rsd) / `approved`
+  (AQ, séparation des tâches). Échéances à déroger listées (dérogation par l'API de M0).
+- INT-05 : abonnement `m4.rsd_incident_from_icsr` (`icsr.case.special_situation_flagged` :
+  détournement ou contrefaçon d'une substance désignée) → incident `detected` immédiat,
+  `knowledge_at = intakeReceivedAt`, idempotent par intake ; plainte triée « substance désignée »
+  → incident lié. Jalon **D4** couvert par les tests d'acceptation de M4.
+- Écart : la qualification accepte `operationQtyUnits` (base du pourcentage de perte) hors du
+  schéma strict ; demande de contrat `2026-11-29-m4-qualification-quantite`.
+
 ### [M4-09] Rappel : efficacité, réconciliation, rapport final
 
 - `RecallCloseoutService` : vérifications d'efficacité documentées (REQ-M4-009) ; réconciliation par

@@ -328,6 +328,70 @@ export interface MockRecallRow {
   documentVersionId: UUID;
 }
 
+// ───────────────────────────── Substances désignées (M4-14 à M4-16) ─────────────────────────────
+
+export interface RsdIncidentRow {
+  id: UUID;
+  number: string;
+  facilityLicenceId: UUID;
+  type: string;
+  knowledgeAt: Iso;
+  agentDiscoveredAt: Iso | null;
+  /** Jour 0 effectif (connaissance, ou découverte par le mandataire si antérieure, QO-34). */
+  day0At: Iso;
+  agentPartnerId: UUID | null;
+  inTransit: boolean;
+  carrierName: string | null;
+  trackingNumber: string | null;
+  counterpartyCustomerId: UUID | null;
+  description: string;
+  explanation: string | null;
+  thresholdId: UUID | null;
+  policeService: string | null;
+  policeFileNumber: string | null;
+  policeReportedAt: Iso | null;
+  hcChannel: string | null;
+  hcReportedAt: Iso | null;
+  hcReference: string | null;
+  hcDocumentVersionId: UUID | null;
+  submissionId: UUID | null;
+  rootCause: string | null;
+  capaRef: string | null;
+  complaintId: UUID | null;
+  m1CaseId: UUID | null;
+  m1IntakeId: UUID | null;
+  notApplicableReason: string | null;
+  decisionSignatureId: UUID | null;
+  backdatedReason: string | null;
+  status: string;
+  closedAt: Iso | null;
+  createdAt: Iso;
+}
+
+export interface RsdIncidentLineRow {
+  id: UUID;
+  incidentId: UUID;
+  substanceId: UUID;
+  lotId: UUID | null;
+  qtyUnits: number;
+  qtyBase: Dec;
+}
+
+export interface ExplainedLossThresholdRow {
+  id: UUID;
+  scope: string;
+  productPresentationId: UUID | null;
+  maxPercent: Dec;
+  maxUnits: number | null;
+  justificationDocVersionId: UUID;
+  validFrom: Day;
+  validTo: Day | null;
+  authoredSignatureId: UUID;
+  authoredById: UUID;
+  approvedSignatureId: UUID | null;
+  approvedAt: Iso | null;
+}
+
 /** Tables de M4 (nom du délégué Prisma → ligne). */
 export interface M4Tables {
   m4ImportBatch: ImportBatchRow;
@@ -349,6 +413,9 @@ export interface M4Tables {
   m4RecallCommunication: RecallCommunicationRow;
   m4EffectivenessCheck: EffectivenessCheckRow;
   m4MockRecall: MockRecallRow;
+  m4RsdIncident: RsdIncidentRow;
+  m4RsdIncidentLine: RsdIncidentLineRow;
+  m4ExplainedLossThreshold: ExplainedLossThresholdRow;
 }
 
 /** Nom d'une table de M4. */

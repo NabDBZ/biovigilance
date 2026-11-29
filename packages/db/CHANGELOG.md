@@ -1,5 +1,15 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-14] Incidents RSD de M4
+
+- `schema/m4_rsd.prisma` (premier lot du fichier partagé) : `M4RsdIncident`, `M4RsdIncidentLine`,
+  `M4ExplainedLossThreshold`. Ajouts au §5 : `day0_at` (jour 0 effectif, QO-34), `m1_case_id`,
+  `m1_intake_id` (unique : idempotence INT-05), `not_applicable_reason`, `decision_signature_id`,
+  `backdated_reason`, `hc_document_version_id`, `created_at` ; seuils : signatures `authored` et
+  `approved`, auteur. Migration `20261129201400_m4_14_rsd_incidents` : `knowledge_at <= created_at`,
+  `day0_at <= knowledge_at`, rapport de police complet, `not_applicable` justifié et signé,
+  quantités positives, aucune suppression ; `m4_complaint.rsd_incident_id` → incident.
+
 ## Non publié — [M4-07] Rappels de M4
 
 - `schema/m4_recalls.prisma` : rappels, lots visés, rapports à Santé Canada, destinataires,

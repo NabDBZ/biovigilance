@@ -14,6 +14,7 @@ import type { TxRequestContext, UUID } from '@biovigil/contracts';
 import {
   icsrCaseCreated,
   icsrCaseQualityIssueFlagged,
+  icsrCaseSpecialSituationFlagged,
   submissionTransmissionSent,
 } from '@biovigil/contracts';
 import { iso, type M4Platform } from './common/platform.js';
@@ -68,6 +69,23 @@ export function registerM4Subscriptions(p: M4Platform, store: M4Store, services:
       m1CaseId: evt.payload.caseId as UUID,
     });
   });
+
+  // INT-05 : vol, perte, détournement ou contrefaçon d'une substance désignée signalé par M1 →
+  // incident RSD `detected` immédiat (knowledge_at = intakeReceivedAt) ; échéances 24 h et 72 h.
+  p.events.subscribe(
+    'm4.rsd_incident_from_icsr',
+    icsrCaseSpecialSituationFlagged,
+    async (evt, ctx) => {
+      await services.rsd.fromM1Alert(ctx as TxRequestContext, {
+        ...(evt.payload.caseId ? { caseId: evt.payload.caseId as UUID } : {}),
+        intakeId: evt.payload.intakeId as UUID,
+        intakeReceivedAt: evt.payload.intakeReceivedAt,
+        situations: evt.payload.situations,
+        substanceIds: evt.payload.substanceIds as UUID[],
+        rsdSchedules: evt.payload.rsdSchedules,
+      });
+    },
+  );
 
   // Envoi consigné par M6 (mode paquet : enregistrement manuel de la preuve) → échéances `met`.
   p.events.subscribe('m4.submission_sent', submissionTransmissionSent, async (evt, ctx) => {

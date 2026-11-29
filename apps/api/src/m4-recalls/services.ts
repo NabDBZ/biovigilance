@@ -14,6 +14,7 @@ import { HhaService } from './hha/hha.service.js';
 import { RecallService } from './recalls/core/recall.service.js';
 import { ConsigneeService } from './recalls/consignees/consignee.service.js';
 import { RecallCloseoutService } from './recalls/closeout/closeout.service.js';
+import { RsdIncidentService } from './rsd/incidents/incident.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -42,6 +43,7 @@ export interface M4Services {
   recalls: RecallService;
   consignees: ConsigneeService;
   closeout: RecallCloseoutService;
+  rsd: RsdIncidentService;
 }
 
 /** Construit les services de M4. */
@@ -55,13 +57,31 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
   const consignees = new ConsigneeService(platform, store);
   if (deps.systemContext) consignees.systemContext = deps.systemContext;
   const closeout = new RecallCloseoutService(platform, store, recalls);
+  const rsd = new RsdIncidentService(platform, store, numbers);
+  // Plainte « substance désignée » au triage : incident RSD lié, même jour 0 (§3.1 A-2).
+  complaints.rsdHook = async (tctx, c) =>
+    (
+      await rsd.createInTx(tctx, {
+        facilityLicenceId: platform.options.defaultFacilityLicenceId,
+        knowledgeAt: c.receivedAt,
+        type: 'undetermined',
+        description: `Plainte qualité ${c.number} (substance désignée). Aucune PII : voir la plainte.`,
+        complaintId: c.id,
+        lines: [],
+        backdatedReason: 'jour 0 = réception de la plainte',
+      } as unknown as Parameters<typeof rsd.createInTx>[1])
+    ).id;
   const services: M4Services = {
     complaints,
     closeout,
     hha,
     recalls,
     consignees,
-    submissionHandlers: () => [(tctx, id, at) => recalls.onSubmissionSent(tctx, id, at)],
+    rsd,
+    submissionHandlers: () => [
+      (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
+      (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),
+    ],
   };
   if (deps.subscribe !== false) registerM4Subscriptions(platform, store, services);
   return services;

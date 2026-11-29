@@ -1,0 +1,98 @@
+// packages/db/schema/m4_rsd.prisma — propriété de M4 (lots M4-14, puis M4-16, puis M4-15, dans cet
+// ordre). Transcription de M4_rappels_penuries_rsd.md §5 (« m4_rsd »). Conventions : voir
+// m4_imports.prisma. Aucune PII de patient (REQ-M4-048, REQ-M4-070).
+
+// ═════════════════════════ Incidents et seuils (lot M4-14) ═════════════════════════
+
+enum M4RsdIncidentType {
+  theft
+  unexplained_loss
+  explained_loss
+  inventory_discrepancy
+  transit_loss
+  licence_permit_loss
+  suspicious_transaction
+  undetermined
+}
+
+enum M4RsdIncidentStatus {
+  detected
+  qualified
+  police_reported
+  hc_reported
+  recorded
+  investigated
+  amendment_submitted
+  closed
+  not_applicable
+}
+
+model M4RsdIncident {
+  id                     String              @id @default(uuid(7)) @db.Uuid
+  number                 String              @unique
+  facilityLicenceId      String              @map("facility_licence_id") @db.Uuid
+  type                   M4RsdIncidentType   @default(undetermined)
+  knowledgeAt            DateTime            @map("knowledge_at") @db.Timestamptz(6)
+  agentDiscoveredAt      DateTime?           @map("agent_discovered_at") @db.Timestamptz(6)
+  day0At                 DateTime            @map("day0_at") @db.Timestamptz(6)
+  agentPartnerId         String?             @map("agent_partner_id") @db.Uuid
+  inTransit              Boolean             @default(false) @map("in_transit")
+  carrierName            String?             @map("carrier_name")
+  trackingNumber         String?             @map("tracking_number")
+  counterpartyCustomerId String?             @map("counterparty_customer_id") @db.Uuid
+  description            String
+  explanation            String?
+  thresholdId            String?             @map("threshold_id") @db.Uuid
+  policeService          String?             @map("police_service")
+  policeFileNumber       String?             @map("police_file_number")
+  policeReportedAt       DateTime?           @map("police_reported_at") @db.Timestamptz(6)
+  hcChannel              String?             @map("hc_channel")
+  hcReportedAt           DateTime?           @map("hc_reported_at") @db.Timestamptz(6)
+  hcReference            String?             @map("hc_reference")
+  hcDocumentVersionId    String?             @map("hc_document_version_id") @db.Uuid
+  submissionId           String?             @map("submission_id") @db.Uuid
+  rootCause              String?             @map("root_cause")
+  capaRef                String?             @map("capa_ref")
+  complaintId            String?             @map("complaint_id") @db.Uuid
+  m1CaseId               String?             @map("m1_case_id") @db.Uuid
+  m1IntakeId             String?             @unique @map("m1_intake_id") @db.Uuid
+  notApplicableReason    String?             @map("not_applicable_reason")
+  decisionSignatureId    String?             @map("decision_signature_id") @db.Uuid
+  backdatedReason        String?             @map("backdated_reason")
+  status                 M4RsdIncidentStatus @default(detected)
+  closedAt               DateTime?           @map("closed_at") @db.Timestamptz(6)
+  createdAt              DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  lines                  M4RsdIncidentLine[]
+
+  @@index([facilityLicenceId, status])
+  @@map("m4_rsd_incident")
+}
+
+model M4RsdIncidentLine {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  incidentId  String        @map("incident_id") @db.Uuid
+  incident    M4RsdIncident @relation(fields: [incidentId], references: [id])
+  substanceId String        @map("substance_id") @db.Uuid
+  lotId       String?       @map("lot_id") @db.Uuid
+  qtyUnits    Int           @map("qty_units")
+  qtyBase     Decimal       @map("qty_base") @db.Decimal(18, 6)
+
+  @@map("m4_rsd_incident_line")
+}
+
+model M4ExplainedLossThreshold {
+  id                        String    @id @default(uuid(7)) @db.Uuid
+  scope                     String
+  productPresentationId     String?   @map("product_presentation_id") @db.Uuid
+  maxPercent                Decimal   @map("max_percent") @db.Decimal(6, 4)
+  maxUnits                  Int?      @map("max_units")
+  justificationDocVersionId String    @map("justification_doc_version_id") @db.Uuid
+  validFrom                 DateTime  @map("valid_from") @db.Date
+  validTo                   DateTime? @map("valid_to") @db.Date
+  authoredSignatureId       String    @map("authored_signature_id") @db.Uuid
+  authoredById              String    @map("authored_by_id") @db.Uuid
+  approvedSignatureId       String?   @map("approved_signature_id") @db.Uuid
+  approvedAt                DateTime? @map("approved_at") @db.Timestamptz(6)
+
+  @@map("m4_explained_loss_threshold")
+}
