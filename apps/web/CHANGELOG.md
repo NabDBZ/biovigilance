@@ -1,5 +1,20 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-43 Référentiels : UI (2026-11-29)
+
+- **E13** (`/referentials`, `/referentials/[kind]`, `/referentials/[kind]/[id]`) : listes par
+  type (produits, teneurs et DIN, substances, organisations, partenaires, personnes,
+  autorisations), fiches (valeurs en vigueur, teneurs et DIN d'un produit, désignations datées
+  d'une personne), modification avec **motif obligatoire** (`REASON_REQUIRED` affiché), création
+  des produits et substances, ajout d'une désignation, **historique d'audit** avant → après et
+  motif. Nom et courriel des personnes masqués par défaut (bouton « Afficher »).
+- `AuditTimeline` / `AuditEventsTable` (`(core)/audit/_components`) : chronologie d'audit
+  réutilisable (E13, E14).
+- API simulée : gestionnaires des référentiels (`tests/mock-api/referentials.ts`) sur le
+  simulacre (validation, motif, audit).
+- Tests : unitaires (`referentials.test.ts`), Playwright `referentials.spec.ts` (motif,
+  historique, masquage, lecture seule, axe-core FR/EN sur liste et fiche).
+
 ## Non publié — M0-41 Recherche (2026-11-29)
 
 - **E12** (`/search`) : termes (syntaxe guillemets, `OR`, `-`), DIN, langue, tri ; résultats

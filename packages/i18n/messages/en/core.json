@@ -1098,5 +1098,166 @@
       "label": "Global search",
       "placeholder": "Search (Ctrl+K)"
     }
+  },
+  "referentials": {
+    "title": "Reference data",
+    "intro": "Products, strengths and DINs, substances, organizations, partners, persons and designations, authorizations. Every change requires a reason and is audited.",
+    "kindsLabel": "Reference data types",
+    "kinds": {
+      "product": "Products",
+      "presentation": "Strengths and DINs",
+      "substance": "Substances",
+      "organization": "Organizations",
+      "partner": "Partners",
+      "person": "Persons",
+      "authorization": "Authorizations"
+    },
+    "caption": "{count, plural, one {# item} other {# items}}",
+    "empty": "No items.",
+    "createTitle": "Add: {kind}",
+    "create": "Create",
+    "created": "Item created (audited).",
+    "updated": "Change saved (audited).",
+    "editTitle": "Edit",
+    "reason": "Reason for the change (required)",
+    "save": "Save",
+    "detailsTitle": "Current values",
+    "breadcrumb": "Breadcrumb",
+    "backTo": "Back to the list: {kind}",
+    "presentations": "Strengths and DINs",
+    "dinLine": "— DIN {din}, {status}",
+    "history": "History",
+    "historyCaption": "Audit history of the item (before, after, reason)",
+    "requiredMark": "(required)",
+    "yes": "Yes",
+    "no": "No",
+    "pii": {
+      "show": "Show personal information",
+      "hide": "Hide personal information"
+    },
+    "designations": {
+      "title": "Regulatory designations",
+      "empty": "No designations.",
+      "line": "{role}: from {from} to {to}",
+      "open": "ongoing",
+      "role": "Designation",
+      "validFrom": "Effective date",
+      "add": "Add the designation",
+      "added": "Designation added (audited)."
+    },
+    "fields": {
+      "brandName": "Brand name",
+      "dosageForm": "Dosage form",
+      "route": "Route of administration",
+      "sterile": "Sterile",
+      "storageCondition": "Storage",
+      "status": "Status",
+      "productId": "Product",
+      "strength": "Strength",
+      "din": "DIN",
+      "dinStatus": "DIN status",
+      "marketDate": "Market date",
+      "upcGtin": "UPC/GTIN",
+      "unitsPerPack": "Units per pack",
+      "innFr": "INN (French)",
+      "innEn": "INN (English)",
+      "rsdSchedule": "CSR schedule",
+      "symbol": "Symbol",
+      "atcCode": "ATC code",
+      "legalName": "Legal name",
+      "neq": "NEQ",
+      "delNumber": "DEL number",
+      "countryCode": "Country",
+      "provinceCode": "Province",
+      "organizationId": "Organization",
+      "partnerType": "Partner type",
+      "active": "Active",
+      "fullName": "Name",
+      "title": "Title",
+      "workEmail": "Work email",
+      "type": "Type",
+      "number": "Number",
+      "holderOrganizationId": "Holder",
+      "issuedAt": "Issued on",
+      "expiresAt": "Expires on",
+      "conditions": "Conditions"
+    },
+    "values": {
+      "status": {
+        "development": "In development",
+        "submitted": "Submitted",
+        "authorized": "Authorized",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "discontinued": "Discontinued",
+        "draft": "Draft",
+        "pending": "Pending",
+        "active": "Active",
+        "suspended": "Suspended",
+        "expired": "Expired",
+        "cancelled": "Cancelled"
+      },
+      "dinStatus": {
+        "pending": "Pending",
+        "assigned": "Assigned",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "cancelled": "Cancelled"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Schedule 1 (narcotic)",
+        "annex2_part1_controlled": "Schedule 2, part 1 (controlled)",
+        "annex2_part3_anabolic": "Schedule 2, part 3 (anabolic)",
+        "targeted": "Targeted",
+        "restricted": "Restricted",
+        "none": "Not scheduled"
+      },
+      "symbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "None"
+      },
+      "partnerType": {
+        "licensor": "Licensor",
+        "cmo": "Contract manufacturer",
+        "three_pl": "Third-party logistics (3PL)",
+        "cro": "Contract research organization",
+        "distributor": "Distributor",
+        "pv_vendor": "PV vendor",
+        "hosting_provider": "Hosting provider",
+        "it_vendor": "IT vendor"
+      },
+      "role": {
+        "rp": "Senior person in charge (SPIC)",
+        "qp": "Qualified person in charge (QPIC)",
+        "aqp": "Alternate qualified person in charge",
+        "pv_head": "PV head",
+        "pv_head_alternate": "Alternate PV head",
+        "qa_head": "QA head",
+        "privacy_officer": "Privacy officer",
+        "qhp": "Qualified health professional"
+      },
+      "type": {
+        "din": "DIN",
+        "noc": "Notice of compliance",
+        "del": "Drug establishment licence (DEL)",
+        "rsd_dealer_licence": "Licensed dealer licence (CSR)",
+        "import_permit": "Import permit",
+        "export_permit": "Export permit"
+      }
+    }
+  },
+  "audit": {
+    "timeline": {
+      "seq": "No.",
+      "at": "Date and time (ET)",
+      "actor": "Actor",
+      "action": "Action",
+      "changes": "Before → after",
+      "reason": "Reason",
+      "beforeAfter": "{before} → {after}",
+      "empty": "No audit events."
+    }
   }
 }

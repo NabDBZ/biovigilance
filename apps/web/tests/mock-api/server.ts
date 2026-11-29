@@ -15,6 +15,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { createM0MergeFieldProviders, MergeFieldRegistry } from '@biovigil/documents/merge';
 import { createBusinessHandlers, createPlatformHandlers } from '@biovigil/testing';
 import { getResponse } from 'msw';
+import { createReferentialHandlers } from './referentials';
 import { createMockState, type MockUserKey } from './seed';
 
 const PORT = Number(process.env.MOCK_API_PORT ?? 4010);
@@ -57,6 +58,7 @@ function m0MergeFields() {
 }
 
 const handlers = [
+  ...createReferentialHandlers(biz, contextOf),
   ...createPlatformHandlers(biz, {
     context: contextOf,
     origin: ORIGIN,

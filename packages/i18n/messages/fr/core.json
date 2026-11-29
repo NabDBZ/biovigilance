@@ -1098,5 +1098,166 @@
       "label": "Recherche globale",
       "placeholder": "Rechercher (Ctrl+K)"
     }
+  },
+  "referentials": {
+    "title": "Référentiels",
+    "intro": "Produits, teneurs et DIN, substances, organisations, partenaires, personnes et désignations, autorisations. Toute modification exige un motif et est auditée.",
+    "kindsLabel": "Types de référentiels",
+    "kinds": {
+      "product": "Produits",
+      "presentation": "Teneurs et DIN",
+      "substance": "Substances",
+      "organization": "Organisations",
+      "partner": "Partenaires",
+      "person": "Personnes",
+      "authorization": "Autorisations"
+    },
+    "caption": "{count, plural, one {# élément} other {# éléments}}",
+    "empty": "Aucun élément.",
+    "createTitle": "Ajouter : {kind}",
+    "create": "Créer",
+    "created": "Élément créé (audité).",
+    "updated": "Modification enregistrée (auditée).",
+    "editTitle": "Modifier",
+    "reason": "Motif de la modification (obligatoire)",
+    "save": "Enregistrer",
+    "detailsTitle": "Valeurs en vigueur",
+    "breadcrumb": "Fil d’Ariane",
+    "backTo": "Retour à la liste : {kind}",
+    "presentations": "Teneurs et DIN",
+    "dinLine": "— DIN {din}, {status}",
+    "history": "Historique",
+    "historyCaption": "Historique d’audit de l’élément (avant, après, motif)",
+    "requiredMark": "(obligatoire)",
+    "yes": "Oui",
+    "no": "Non",
+    "pii": {
+      "show": "Afficher les renseignements personnels",
+      "hide": "Masquer les renseignements personnels"
+    },
+    "designations": {
+      "title": "Désignations réglementaires",
+      "empty": "Aucune désignation.",
+      "line": "{role} : du {from} au {to}",
+      "open": "en cours",
+      "role": "Désignation",
+      "validFrom": "Date d’effet",
+      "add": "Ajouter la désignation",
+      "added": "Désignation ajoutée (auditée)."
+    },
+    "fields": {
+      "brandName": "Nom de marque",
+      "dosageForm": "Forme posologique",
+      "route": "Voie d’administration",
+      "sterile": "Stérile",
+      "storageCondition": "Conservation",
+      "status": "Statut",
+      "productId": "Produit",
+      "strength": "Teneur",
+      "din": "DIN",
+      "dinStatus": "Statut du DIN",
+      "marketDate": "Date de commercialisation",
+      "upcGtin": "UPC/GTIN",
+      "unitsPerPack": "Unités par emballage",
+      "innFr": "DCI (français)",
+      "innEn": "DCI (anglais)",
+      "rsdSchedule": "Classement RSD",
+      "symbol": "Symbole",
+      "atcCode": "Code ATC",
+      "legalName": "Raison sociale",
+      "neq": "NEQ",
+      "delNumber": "Numéro de LEPP",
+      "countryCode": "Pays",
+      "provinceCode": "Province",
+      "organizationId": "Organisation",
+      "partnerType": "Type de partenaire",
+      "active": "Actif",
+      "fullName": "Nom",
+      "title": "Titre",
+      "workEmail": "Courriel professionnel",
+      "type": "Type",
+      "number": "Numéro",
+      "holderOrganizationId": "Titulaire",
+      "issuedAt": "Délivrée le",
+      "expiresAt": "Expire le",
+      "conditions": "Conditions"
+    },
+    "values": {
+      "status": {
+        "development": "En développement",
+        "submitted": "Soumis",
+        "authorized": "Autorisé",
+        "marketed": "Commercialisé",
+        "dormant": "Dormant",
+        "discontinued": "Abandonné",
+        "draft": "Brouillon",
+        "pending": "En attente",
+        "active": "Active",
+        "suspended": "Suspendue",
+        "expired": "Expirée",
+        "cancelled": "Annulée"
+      },
+      "dinStatus": {
+        "pending": "En attente",
+        "assigned": "Attribué",
+        "marketed": "Commercialisé",
+        "dormant": "Dormant",
+        "cancelled": "Annulé"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Annexe 1 (stupéfiant)",
+        "annex2_part1_controlled": "Annexe 2, partie 1 (contrôlée)",
+        "annex2_part3_anabolic": "Annexe 2, partie 3 (anabolisant)",
+        "targeted": "Ciblée",
+        "restricted": "D’usage restreint",
+        "none": "Non désignée"
+      },
+      "symbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "Aucun"
+      },
+      "partnerType": {
+        "licensor": "Concédant de licence",
+        "cmo": "Fabricant à façon",
+        "three_pl": "Logisticien (3PL)",
+        "cro": "Organisation de recherche (CRO)",
+        "distributor": "Distributeur",
+        "pv_vendor": "Fournisseur de PV",
+        "hosting_provider": "Hébergeur",
+        "it_vendor": "Fournisseur informatique"
+      },
+      "role": {
+        "rp": "Responsable principal (RP)",
+        "qp": "Responsable qualifié (RQ)",
+        "aqp": "Responsable qualifié suppléant (RQS)",
+        "pv_head": "Responsable de la PV",
+        "pv_head_alternate": "Responsable suppléant de la PV",
+        "qa_head": "Responsable de l’AQ",
+        "privacy_officer": "Responsable de la protection des RP",
+        "qhp": "Professionnel de la santé qualifié (PSQ)"
+      },
+      "type": {
+        "din": "DIN",
+        "noc": "Avis de conformité",
+        "del": "Licence d’établissement (LEPP)",
+        "rsd_dealer_licence": "Licence de distributeur autorisé (RSD)",
+        "import_permit": "Permis d’importation",
+        "export_permit": "Permis d’exportation"
+      }
+    }
+  },
+  "audit": {
+    "timeline": {
+      "seq": "N°",
+      "at": "Date et heure (HE)",
+      "actor": "Acteur",
+      "action": "Action",
+      "changes": "Avant → après",
+      "reason": "Motif",
+      "beforeAfter": "{before} → {after}",
+      "empty": "Aucun événement d’audit."
+    }
   }
 }
