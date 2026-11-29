@@ -17,6 +17,7 @@ import {
 import type { DocumentLifecycle } from '@biovigil/documents/lifecycle';
 import { M0_DEADLINE_RULES } from '../src/m0-core/platform/index.js';
 import { InMemoryDeadlineService } from '@biovigil/testing/business';
+import { createInMemoryCore, FakeClock } from '@biovigil/testing';
 import { devStubToken } from '../src/m0-core/context/authenticator.js';
 import { simulateSignature, userContext } from './support/esign.js';
 import { hasDatabase } from './support/scratch-db.js';
@@ -27,7 +28,10 @@ describe.skipIf(!hasDatabase)('M0-24 cycle de vie et plans de signatures', () =>
   let env: PlatformTestEnv;
   let lifecycle: DocumentLifecycle;
   // Règles de M0 de l'API (`CORE_SIGNATURE_STEP` avec la preuve `entity_state` des remises à zéro).
+  // Horloge du simulacre à l'instant réel : le cycle de vie calcule le jour 0 sur l'horloge
+  // réelle ; une horloge fixe (défaut 2026-11-28) rendait `markMet` antérieur au jour 0.
   const deadlines = new InMemoryDeadlineService({
+    core: createInMemoryCore({ clock: new FakeClock(new Date()) }),
     rules: M0_DEADLINE_RULES.filter((r) => r.code === 'CORE_SIGNATURE_STEP'),
   });
   const approved: UUID[] = [];

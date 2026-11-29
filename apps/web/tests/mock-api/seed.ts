@@ -6,6 +6,7 @@
 import {
   CORE_SIGNATURE_STEP,
   type JsonValue,
+  type NotificationTemplateDef,
   type RequestContext,
   type SignatureMeaning,
   type UUID,
@@ -48,6 +49,12 @@ export const MOCK_USERS = {
     displayName: 'Alex Responsable PV (synthétique)',
     email: 'pv@exemple.test',
   },
+  admin: {
+    id: '0190a000-0000-7000-8000-00000000d105' as UUID,
+    roles: ['admin_system'],
+    displayName: 'Lou Administration (synthétique)',
+    email: 'admin@exemple.test',
+  },
   templateManager: {
     id: '0190a000-0000-7000-8000-00000000d104' as UUID,
     roles: ['regulatory_affairs'],
@@ -67,6 +74,41 @@ export interface MockState {
 /** Aides remontées dans `@biovigil/testing` (demande de contrat m0-documents-ui, point 7). */
 export const submitWithDeadlines = submitWithSignatureDeadlines;
 export const closeStepDeadline = closeSignatureStepDeadline;
+
+const versionRef = (id: UUID) => ({ module: 'm0' as const, type: 'document_version', id });
+
+/** Gabarit « rappel d'échéance » de M0 (copie synthétique de `@biovigil/notifications`). */
+const DEADLINE_REMINDER_TEMPLATE: NotificationTemplateDef = {
+  code: 'core.deadline_reminder',
+  module: 'm0',
+  channels: ['in_app', 'email'],
+  params: { rule: 'enum', dueAt: 'date' },
+  subjectKey: 'core.notifications.templates.deadline_reminder.subject',
+  bodyKey: 'core.notifications.templates.deadline_reminder.body',
+};
+
+/** 23:59 HE du jour courant (approximation d'affichage pour les données de démonstration). */
+function endOfTodayToronto(nowMs: number): number {
+  const day = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date(nowMs));
+  for (const offset of ['-05:00', '-04:00']) {
+    const t = Date.parse(`${day}T23:59:00${offset}`);
+    const back = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Toronto',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      hourCycle: 'h23',
+    }).format(new Date(t));
+    if (back.startsWith(day) && back.endsWith('23')) return t;
+  }
+  return nowMs + 3_600_000;
+}
 
 const text = (value: string, marks?: string[]): JsonValue => ({
   type: 'text',
@@ -117,7 +159,28 @@ function simpleContent(title: string, body: string): JsonValue {
 /** Construit l'état initial : utilisateurs, gabarit signé et documents d'exemple. */
 export async function createMockState(): Promise<MockState> {
   const core = createInMemoryCore({ clock: new LiveClock() });
-  const biz = createInMemoryBusiness({ core, rules: [CORE_SIGNATURE_STEP] });
+  const biz = createInMemoryBusiness({
+    core,
+    rules: [CORE_SIGNATURE_STEP],
+    notificationTemplates: [
+      DEADLINE_REMINDER_TEMPLATE,
+      {
+        ...DEADLINE_REMINDER_TEMPLATE,
+        code: 'core.deadline_escalated',
+        params: { rule: 'enum', dueAt: 'date', level: 'count' },
+        subjectKey: 'core.notifications.templates.deadline_escalated.subject',
+        bodyKey: 'core.notifications.templates.deadline_escalated.body',
+      },
+      {
+        ...DEADLINE_REMINDER_TEMPLATE,
+        code: 'core.daily_digest',
+        channels: ['email'],
+        params: { count: 'count' },
+        subjectKey: 'core.notifications.templates.daily_digest.subject',
+        bodyKey: 'core.notifications.templates.daily_digest.body',
+      },
+    ],
+  });
   for (const u of Object.values(MOCK_USERS)) {
     core.authz.registerUser({
       userId: u.id,
@@ -204,6 +267,42 @@ export async function createMockState(): Promise<MockState> {
     signaturePlanOverride: plan,
   });
   await submitWithDeadlines(biz, contexts.author, memo.currentVersion.id);
+
+  // File de travail de l'AQ (lot M0-48) : une tâche en retard qui lui est attribuée, une tâche
+  // de la file « qa » échue ce soir, une autre dans trois jours. L'auteur n'a aucune tâche.
+  const memoVersion = versionRef(memo.currentVersion.id);
+  const policyVersion = versionRef(policy.currentVersion.id);
+  const nowMs = Date.now();
+  const iso = (ms: number) => new Date(ms).toISOString();
+  await biz.tasks.create(contexts.approver, {
+    type: 'core.signature.step',
+    entity: policyVersion,
+    assigneeUserId: MOCK_USERS.reviewer.id,
+    dueAt: iso(nowMs - 2 * 3_600_000),
+    priority: 'high',
+  });
+  await biz.tasks.create(contexts.approver, {
+    type: 'core.signature.step',
+    entity: memoVersion,
+    assigneeRole: 'qa',
+    dueAt: iso(Math.max(nowMs + 60_000, endOfTodayToronto(nowMs) - 60_000)),
+  });
+  await biz.tasks.create(contexts.approver, {
+    type: 'core.import.review',
+    entity: memoVersion,
+    assigneeRole: 'qa',
+    dueAt: iso(nowMs + 3 * 86_400_000),
+    priority: 'low',
+  });
+  await biz.notifications.notify(contexts.approver, {
+    template: DEADLINE_REMINDER_TEMPLATE.code,
+    to: [{ userId: MOCK_USERS.reviewer.id }],
+    params: {
+      rule: { kind: 'enum', value: 'core_signature_step' },
+      dueAt: { kind: 'date', value: iso(nowMs + 86_400_000) },
+    },
+    entity: memoVersion,
+  });
 
   return state;
 }

@@ -17,6 +17,8 @@ import { CORE_MODULE_OPTIONS } from './tokens.js';
 export interface PlatformControllerOptions {
   config: ApiConfig;
   routes?: readonly ApiRouteDef[];
+  /** Base (inventaire des migrations appliquées). */
+  db?: { $queryRaw<T = unknown>(query: TemplateStringsArray, ...values: unknown[]): Promise<T> };
 }
 
 type Health = z.infer<typeof m0Api.healthResponseSchema>;
@@ -46,7 +48,22 @@ export class PlatformController {
     return { status: 'ok', checks: { api: 'ok' } };
   }
 
-  private systemInfo(): SystemInfo {
+  /** Migrations appliquées (`_prisma_migrations`), dans l'ordre ; vide sans base. */
+  private async migrations(): Promise<string[]> {
+    const db = this.options.db;
+    if (!db) return [];
+    try {
+      const rows = await db.$queryRaw<{ migration_name: string }[]>`
+        SELECT migration_name FROM _prisma_migrations
+        WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL
+        ORDER BY finished_at, migration_name`;
+      return rows.map((r) => r.migration_name);
+    } catch {
+      return [];
+    }
+  }
+
+  private async systemInfo(): Promise<SystemInfo> {
     const { config } = this.options;
     return m0Api.systemInfoResponseSchema.parse({
       application: {
@@ -55,8 +72,7 @@ export class PlatformController {
       },
       contractsVersion: CONTRACTS_VERSION,
       components: componentVersions(),
-      // Inventaire des migrations : lot M0-50.
-      migrations: [],
+      migrations: await this.migrations(),
       configHash: configHash(config),
       dataRegion: config.DATA_REGION,
     });
@@ -65,14 +81,14 @@ export class PlatformController {
   /** Inventaire (REQ-M0-003) : versions, région déclarée, empreinte de configuration ; aucun secret. */
   @Get('system/info')
   @RequirePermission('core.system.info')
-  info(): SystemInfo {
+  info(): Promise<SystemInfo> {
     return this.systemInfo();
   }
 
   /** Chemin du catalogue M0 (`GET /api/v1/m0/system/info`). */
   @Get('m0/system/info')
   @RequirePermission('core.system.info')
-  infoM0(): SystemInfo {
+  infoM0(): Promise<SystemInfo> {
     return this.systemInfo();
   }
 

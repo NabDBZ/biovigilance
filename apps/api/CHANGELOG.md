@@ -1,5 +1,29 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-14 Utilisateurs et rapport d'accès (2026-11-29)
+
+- `GET /users`, `GET /users/{id}` (`core.user.manage`) : comptes, statuts, attributions de rôles
+  et leur état (`pending_approval`, `active`, `revoked`, `expired`).
+- `GET /access-report?format=csv` (`core.access.report`, REQ-M0-012) : liste datée des personnes
+  autorisées (`listAuthorizedUsers`), CSV UTF-8 (cellules échappées, formules neutralisées),
+  export audité (`export`). `format=pdf` refusé tant que le gabarit signé n'existe pas (M0-27/34).
+
+## Non publié — M0-50 Paramètres, flags, inventaire (2026-11-29)
+
+- `PrismaSettingsService` (contrat `SettingsService`) : paramètres (`settings`, défauts prudents,
+  validation par clé ; `privacy.officer` sans défaut), flags (`feature_flags`) dont `flag()` rend
+  la valeur approuvée, sinon la **valeur prudente du manifeste** (`featureFlags`), sinon celle de
+  M0 ; demandes de changement à deux personnes (`config_change_requests`, audit `config_change`
+  avant/après, `core.config.changed` dans la même transaction ; une seule demande ouverte par clé).
+- Monté par défaut avec `platform` et `db` (`settings: false` pour le retirer) et fourni à
+  `CoreModule` (`CORE_SERVICE_TOKENS.settings`) : autorisation, sessions, signatures et modules
+  lisent désormais les paramètres réels.
+- Endpoints `GET /settings`, `GET /feature-flags`, `GET|POST /config-changes`,
+  `POST /config-changes/{id}/approve|reject`. Écart : `GET /config-changes` est ouvert aux
+  approbateurs (permissions de proposition **ou** d'approbation), le catalogue indique
+  `core.settings.propose`.
+- `/system/info` : migrations appliquées (`_prisma_migrations`).
+
 ## Non publié — défauts de la démo D1 (2026-11-29)
 
 - `GET /templates`, `POST /templates` (type `template` seulement) et `GET /merge-fields`

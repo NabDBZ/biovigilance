@@ -10,13 +10,20 @@
  *   `CORE_SIGNATURE_STEP`, puis échéance marquée respectée à la dernière signature ;
  * - réauthentification OIDC simulée (`POST /esign/challenges` → IdP fictif
  *   `/mock-idp/authorize` → `POST /esign/reauth/complete` → `POST /esign/signatures`) ;
- * - URL de téléchargement servie en HTTP (`/mock-files/{id}`).
+ * - URL de téléchargement servie en HTTP (`/mock-files/{id}`) ;
+ * - `GET /tasks/today` et `POST /tasks` (endpoints ajoutés par M0-46, hors `M0_ROUTES`) ;
+ * - configuration (M0-50) : `GET /settings`, `GET /feature-flags`, `GET|POST /config-changes`,
+ *   approbation à deux personnes et rejet, `GET /system/info` (inventaire synthétique) ;
+ * - utilisateurs (M0-14) : `GET /users` (annuaire synthétique) et `GET /access-report` (CSV).
  *
  * À placer **avant** {@link createBusinessHandlers} (les routes communes sont remplacées).
  * Données synthétiques seulement ; aucun secret.
  *
  * @packageDocumentation
  */
+import { endOfTorontoDay, formatInstant, torontoDateOf } from '@biovigil/deadlines';
+import { KNOWN_FLAGS } from '../settings/defaults.js';
+import type { ConfigChangeRequestRecord } from '../settings/in-memory-settings.js';
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { z } from 'zod';
 import {
@@ -91,6 +98,12 @@ export async function closeSignatureStepDeadline(
   );
 }
 
+/** Date civile `AAAA-MM-JJ` d'une date de `@biovigil/deadlines`. */
+function isoDateOf(d: { year: number; month: number; day: number }): string {
+  const p = (n: number, w = 2) => String(n).padStart(w, '0');
+  return `${p(d.year, 4)}-${p(d.month)}-${p(d.day)}`;
+}
+
 /** Exécute un gestionnaire et convertit les erreurs BioVigil en réponse d'erreur du contrat. */
 export async function guardedResponse(
   request: Request,
@@ -120,7 +133,211 @@ export function createPlatformHandlers(
   /** Codes de réauthentification en attente (code → défi, utilisateur). */
   const reauthCodes = new Map<string, { challengeId: UUID; userId: UUID }>();
 
+  const changeView = (r: ConfigChangeRequestRecord) =>
+    m0Api.configChangeViewSchema.parse({
+      id: r.id,
+      target: { kind: r.targetKind, key: r.targetKey },
+      proposed: r.proposed,
+      ...(r.current !== null ? { current: r.current } : {}),
+      reason: r.reason,
+      status: r.status,
+      proposedBy: r.proposedBy,
+      ...(r.approvedBy ? { approvedBy: r.approvedBy } : {}),
+      ...(r.appliedAt ? { appliedAt: r.appliedAt } : {}),
+      createdAt: r.createdAt,
+    });
+  const forbidden = () =>
+    HttpResponse.json(
+      { error: { code: 'FORBIDDEN', i18nKey: 'errors.forbidden' } },
+      { status: 403 },
+    );
+  const has = (request: Request, ...perms: string[]) =>
+    perms.some((p) => contextOf(request).actor.permissions.has(p));
+  const settings = biz.core.settings;
+
   return [
+    http.get(`*${API}/users`, ({ request }) =>
+      guarded(request, async () => {
+        if (!has(request, 'core.user.manage')) return forbidden();
+        const rows = await biz.core.authz.listAuthorizedUsers();
+        const items = rows.map((u) =>
+          m0Api.userViewSchema.parse({
+            id: u.userId,
+            email: u.email,
+            displayName: u.displayName,
+            locale: 'fr',
+            status: u.status,
+            isServiceAccount: false,
+            roles: u.roles.map((r, i) => ({
+              id: `${u.userId.slice(0, 24)}${String(i).padStart(12, '0')}`,
+              userId: u.userId,
+              roleCode: r.code,
+              validFrom: r.validFrom,
+              ...(r.validTo ? { validTo: r.validTo } : {}),
+              requestedBy: u.userId,
+              state: 'active',
+            })),
+          }),
+        );
+        return HttpResponse.json({ items });
+      }),
+    ),
+    http.get(`*${API}/access-report`, ({ request }) =>
+      guarded(request, async () => {
+        if (!has(request, 'core.access.report')) return forbidden();
+        const rows = await biz.core.authz.listAuthorizedUsers();
+        const lines = [
+          'user_id,display_name,email,status,role',
+          ...rows.flatMap((u) =>
+            u.roles.map((r) => [u.userId, u.displayName, u.email, u.status, r.code].join(',')),
+          ),
+        ];
+        return new HttpResponse(`${lines.join('\r\n')}\r\n`, {
+          headers: {
+            'content-type': 'text/csv; charset=utf-8',
+            'content-disposition': 'attachment; filename="biovigil-acces-simule.csv"',
+          },
+        });
+      }),
+    ),
+    http.get(`*${API}/settings`, ({ request }) =>
+      guarded(request, async () =>
+        has(request, 'core.settings.propose')
+          ? HttpResponse.json(m0Api.settingsResponseSchema.parse(settings.allSettings()))
+          : forbidden(),
+      ),
+    ),
+    http.get(`*${API}/feature-flags`, ({ request }) =>
+      guarded(request, async () => {
+        const approved = settings.approvedFlags();
+        const declared = [
+          ...KNOWN_FLAGS.map((f) => ({ ...f, prudentDefault: f.prudentDefault as unknown })),
+          ...settings.declaredFlags().map((f) => ({
+            key: f.key,
+            prudentDefault: f.prudentDefault as unknown,
+            ownerModule: f.key.split('.')[0] as 'm0',
+            descriptionKey: f.descriptionKey,
+          })),
+        ];
+        return HttpResponse.json(
+          declared
+            .sort((a, b) => a.key.localeCompare(b.key))
+            .map((f) => {
+              const value = f.key in approved ? approved[f.key] : f.prudentDefault;
+              return m0Api.featureFlagViewSchema.parse({
+                key: f.key,
+                enabled: typeof value === 'boolean' ? value : true,
+                prudentDefault: f.prudentDefault,
+                ownerModule: f.ownerModule,
+                descriptionKey: f.descriptionKey,
+                version: 1,
+              });
+            }),
+        );
+      }),
+    ),
+    http.get(`*${API}/config-changes`, ({ request }) =>
+      guarded(request, async () => {
+        if (
+          !has(
+            request,
+            'core.settings.propose',
+            'core.settings.approve',
+            'core.flags.propose',
+            'core.flags.approve',
+          )
+        )
+          return forbidden();
+        return HttpResponse.json({ items: settings.listChanges().map(changeView) });
+      }),
+    ),
+    http.post(`*${API}/config-changes`, ({ request }) =>
+      guarded(request, async () => {
+        const body = (await request.json()) as {
+          target: { kind: never; key: string };
+          proposed: never;
+          reason: string;
+        };
+        const { changeRequestId } = await settings.proposeChange(
+          contextOf(request),
+          body.target,
+          body.proposed,
+          body.reason,
+        );
+        const created = settings.changeRequest(changeRequestId) as ConfigChangeRequestRecord;
+        return HttpResponse.json(changeView(created), {
+          status: 201,
+        });
+      }),
+    ),
+    http.post(`*${API}/config-changes/:id/approve`, ({ request, params }) =>
+      guarded(request, async () =>
+        HttpResponse.json(
+          changeView(await settings.approveChange(contextOf(request), params.id as UUID)),
+        ),
+      ),
+    ),
+    http.post(`*${API}/config-changes/:id/reject`, ({ request, params }) =>
+      guarded(request, async () => {
+        const { reason } = m0Api.reasonBodySchema.parse(await request.json());
+        return HttpResponse.json(
+          changeView(await settings.rejectChange(contextOf(request), params.id as UUID, reason)),
+        );
+      }),
+    ),
+    http.get(`*${API}/system/info`, ({ request }) =>
+      guarded(request, async () =>
+        has(request, 'core.system.info')
+          ? HttpResponse.json(
+              m0Api.systemInfoResponseSchema.parse({
+                application: { version: '0.0.0-simulee', commitSha: 'simule' },
+                contractsVersion: '0.3.0',
+                components: [{ name: 'api-simulee', version: '0.0.0' }],
+                migrations: ['0001_core'],
+                configHash: '0'.repeat(64),
+                dataRegion: 'canadaeast',
+              }),
+            )
+          : forbidden(),
+      ),
+    ),
+    http.get(`*${API}/tasks/today`, ({ request }) =>
+      guarded(request, async () => {
+        const ctx = contextOf(request);
+        const url = new URL(request.url);
+        const q = m0Api.todayTasksQuerySchema.parse(Object.fromEntries(url.searchParams));
+        const nowMs = biz.core.clock.now().getTime();
+        const today = torontoDateOf(nowMs);
+        const end = endOfTorontoDay(today);
+        const page = await biz.tasks.myQueue(ctx, {
+          includeRoleQueues: q.includeRoleQueues ?? true,
+        });
+        const items = page.items
+          .filter((x) => !q.module || x.module === q.module)
+          .filter((x) => x.dueAt !== undefined && Date.parse(x.dueAt) <= end);
+        return HttpResponse.json(
+          m0Api.todayTasksResponseSchema.parse({
+            date: isoDateOf(today),
+            endOfDay: formatInstant(end),
+            overdueCount: items.filter((x) => Date.parse(x.dueAt as string) < nowMs).length,
+            page: { items },
+          }),
+        );
+      }),
+    ),
+    http.post(`*${API}/tasks`, ({ request }) =>
+      guarded(request, async () => {
+        const ctx = contextOf(request);
+        const body = m0Api.createTaskBodySchema.parse(await request.json());
+        if (!ctx.actor.permissions.has('core.task.assign')) {
+          return HttpResponse.json(
+            { error: { code: 'FORBIDDEN', i18nKey: 'errors.forbidden' } },
+            { status: 403 },
+          );
+        }
+        return HttpResponse.json(await biz.tasks.create(ctx, body), { status: 201 });
+      }),
+    ),
     http.get(`*${API}/me`, ({ request }) =>
       guarded(request, async () => {
         const ctx = contextOf(request);

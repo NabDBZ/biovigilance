@@ -30,7 +30,7 @@ const { biz } = state;
 
 function userOf(request: Request): MockUserKey {
   const cookie = request.headers.get('cookie') ?? '';
-  const m = /(?:^|;\s*)bv_mock_user=(author|reviewer|approver)/.exec(cookie);
+  const m = /(?:^|;\s*)bv_mock_user=(author|reviewer|approver|admin)/.exec(cookie);
   return (m?.[1] as MockUserKey | undefined) ?? 'author';
 }
 const contextOf = (request: Request) => state.contextFor(userOf(request));

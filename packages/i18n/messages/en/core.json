@@ -50,7 +50,8 @@
     "referentials": "Reference data",
     "audit": "Audit trail",
     "adminUsers": "Users and roles",
-    "adminConfig": "Settings and flags"
+    "adminConfig": "Settings and flags",
+    "adminSystem": "System"
   },
   "home": {
     "title": "Home",
@@ -72,6 +73,43 @@
       "description": "Tasks sorted by regulatory due date",
       "empty": "No tasks for today.",
       "emptyHint": "Tasks assigned to you or to your queues will appear here."
+    },
+    "deadlines": {
+      "title": "Upcoming deadlines",
+      "description": "Open deadlines due within 5 days, overdue included",
+      "empty": "No deadline in the next 5 days."
+    },
+    "toSign": {
+      "title": "Documents to review or sign",
+      "description": "Signature steps assigned to you",
+      "empty": "No document awaiting your signature.",
+      "item": "{number} — {title}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "unread": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}",
+      "open": "Open the inbox"
+    },
+    "recent": {
+      "title": "Recent documents",
+      "empty": "No documents.",
+      "item": "{number} — {title}"
+    },
+    "qa": {
+      "title": "Quality assurance indicators",
+      "description": "Deadline compliance and control points",
+      "compliance30": "Compliance rate (30 days)",
+      "compliance90": "Compliance rate (90 days)",
+      "pendingSignatures": "Signatures pending for more than 3 days",
+      "chain": "Last audit chain verification",
+      "restore": "Days since the last restore test",
+      "imports": "Pending import items",
+      "unavailable": "Not available",
+      "unavailableHint": "“Not available”: indicator provided by an upcoming core work package (chain verification M0-22, restore M0-52, imports M0-39).",
+      "noData": "No deadline came due",
+      "overdueByModule": "Overdue deadlines by module",
+      "noOverdue": "No overdue deadline.",
+      "moduleCount": "{module}: {count}"
     }
   },
   "countdown": {
@@ -697,5 +735,282 @@
       "link": "Open the inbox:"
     },
     "rule_untitled": "Regulatory deadline"
+  },
+  "work": {
+    "common": {
+      "due": "Due",
+      "task": "Task",
+      "module": "Module",
+      "responsible": "Responsible",
+      "status": "Status",
+      "nextAction": "Next action",
+      "priority": "Priority",
+      "me": "Me",
+      "role": "Queue: {role}",
+      "otherUser": "Another person",
+      "unassigned": "Unassigned",
+      "noDue": "No due date",
+      "reload": "Refresh",
+      "all": "All",
+      "close": "Close",
+      "cancel": "Cancel"
+    },
+    "modules": {
+      "m0": "Core",
+      "m1": "M1",
+      "m2": "M2",
+      "m3": "M3",
+      "m4": "M4",
+      "m5": "M5",
+      "m6": "M6",
+      "m7": "M7",
+      "m8": "M8"
+    },
+    "taskStatus": {
+      "open": "To do",
+      "in_progress": "In progress",
+      "blocked": "Blocked",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "taskTypes": {
+      "second_person_check": "Second-person verification",
+      "deadline_late_justification": "Justify a late deadline",
+      "signature_step": "Sign a document",
+      "import_review": "Review import items"
+    },
+    "actions": {
+      "claim": "Take",
+      "complete": "Complete",
+      "block": "Block",
+      "claimLabel": "Take task {number}",
+      "completeLabel": "Complete task {number}",
+      "waitBlocked": "Blocked: lift the block",
+      "waitOther": "In progress by another person",
+      "none": "None",
+      "claimed": "Task {number} taken.",
+      "completed": "Task {number} completed.",
+      "completeTitle": "Complete task {number}",
+      "completeDescription": "The outcome is recorded in the audit trail.",
+      "outcome": "Outcome (optional)",
+      "confirm": "Complete the task"
+    },
+    "tasks": {
+      "title": "Work queue",
+      "intro": "Your tasks and your roles' queues, sorted by regulatory due date (Eastern time).",
+      "tabsLabel": "Work queue views",
+      "tabs": {
+        "mine": "My tasks",
+        "roles": "My role queues",
+        "overdue": "Overdue"
+      },
+      "filterModule": "Module",
+      "filterPriority": "Priority",
+      "caption": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
+      "empty": "No tasks in this view."
+    },
+    "today": {
+      "overdueCount": "{count, plural, =0 {No overdue tasks} one {# overdue task} other {# overdue tasks}}",
+      "seeAll": "See the whole work queue",
+      "caption": "Tasks due today at the latest, {date}"
+    },
+    "deadlines": {
+      "title": "Deadlines",
+      "intro": "Deadlines computed by the deadline engine (day 0 not counted, end of day, Eastern time).",
+      "filterStatus": "Status",
+      "statuses": {
+        "open": "Open",
+        "met": "Met",
+        "missed": "Missed",
+        "waived": "Waived",
+        "superseded": "Superseded"
+      },
+      "caption": "{count, plural, =0 {No deadlines} one {# deadline} other {# deadlines}}",
+      "empty": "No deadlines for this filter.",
+      "rule": "Rule",
+      "entity": "Entity",
+      "day0": "Day 0",
+      "dueAt": "Due",
+      "escalation": "Escalation",
+      "escalationLevel": "Level {level}",
+      "noEscalation": "None",
+      "details": "Deadline details",
+      "showDetails": "Details of {rule}",
+      "legalBasis": "Legal basis",
+      "ruleVersion": "Rule version: {version}",
+      "computation": "Computation",
+      "reminders": "Planned reminders",
+      "noReminders": "No reminder declared",
+      "metAt": "Met on {date}",
+      "lateBy": "Late by: {minutes, plural, one {# minute} other {# minutes}}",
+      "waiveHint": "A waiver requires a justification and an electronic signature; it is done from the related record.",
+      "computationKinds": {
+        "hours": "{value} h",
+        "calendar_days": "{value} calendar days",
+        "business_days": "{value} business days (counted as calendar days until the flag is approved)",
+        "months": "{value} months",
+        "explicit": "Fixed date (authority or agreement)",
+        "anchor": "Anchor date",
+        "offset_before_days": "At least {value} calendar days before the target date",
+        "offset_before_months": "At least {value} months before the target date"
+      },
+      "preview": {
+        "title": "Deadline computation preview",
+        "intro": "Choose a rule and a day 0: the server computes the due date without saving anything.",
+        "rule": "Rule",
+        "day0": "Day 0",
+        "submit": "Compute",
+        "result": "Computed due date: {date}",
+        "reminders": "Reminders"
+      },
+      "versionShort": "v{version}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "Internal notifications (no personal information).",
+      "inbox": "Inbox",
+      "caption": "{count, plural, =0 {No notifications} one {# notification} other {# notifications}}",
+      "empty": "No notifications.",
+      "unread": "Unread",
+      "read": "Read",
+      "receivedAt": "Received",
+      "message": "Message",
+      "state": "Status",
+      "markRead": "Mark as read",
+      "markReadLabel": "Mark the notification of {date} as read",
+      "markAllRead": "Mark all as read",
+      "allRead": "Notifications marked as read.",
+      "preferences": "Preferences",
+      "template": "Notification",
+      "email": "Email",
+      "emailDisabled": "Email disabled (QO-52): internal notifications only.",
+      "digest": "Frequency",
+      "digestImmediate": "Immediate",
+      "digestDaily": "Daily digest",
+      "save": "Save preferences",
+      "saved": "Preferences saved.",
+      "noPreferences": "No saved preference: defaults apply (immediate, no email).",
+      "templates": {
+        "core_deadline_reminder": "Deadline reminder",
+        "core_deadline_escalated": "Deadline escalation",
+        "core_daily_digest": "Daily digest"
+      }
+    }
+  },
+  "admin": {
+    "config": {
+      "title": "Settings and flags",
+      "intro": "Every change follows change control: a justified proposal, approval by a second person, audit trail (REQ-M0-005).",
+      "settingsTitle": "Current settings",
+      "flagsTitle": "Configuration indicators (flags)",
+      "flagsIntro": "Without approval, a flag takes its prudent default (declared in the module manifest or by the core).",
+      "flagsCaption": "{count, plural, one {# flag} other {# flags}}",
+      "module": "Module",
+      "effective": "Effective value",
+      "prudentDefault": "Prudent default",
+      "on": "On",
+      "off": "Off",
+      "proposeTitle": "Propose a change",
+      "proposeIntro": "The value is applied only after another person approves it.",
+      "kind": "Kind",
+      "kinds": {
+        "setting": "Setting",
+        "flag": "Flag",
+        "role": "Role",
+        "retention_class": "Retention class",
+        "holiday": "Holiday",
+        "template_policy": "Template policy"
+      },
+      "key": "Key",
+      "value": "Proposed value",
+      "valueHint": "JSON (e.g. 10, true, [\"P-5D\"]) or text.",
+      "reason": "Reason",
+      "submit": "Propose",
+      "proposed": "Request recorded: awaiting approval.",
+      "changesTitle": "Change requests",
+      "changesCaption": "{count, plural, one {# request} other {# requests}}",
+      "noChanges": "No requests.",
+      "createdAt": "Proposed on",
+      "current": "Current value",
+      "status": "Status",
+      "actions": "Decision",
+      "statuses": {
+        "proposed": "Pending",
+        "approved": "Approved",
+        "applied": "Applied",
+        "rejected": "Rejected"
+      },
+      "decisionReason": "Reason for the decision",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveLabel": "Approve the change to {key}",
+      "rejectLabel": "Reject the change to {key}",
+      "ownRequest": "Your request: another person must decide",
+      "approved": "Change to {key} approved and applied.",
+      "rejected": "Change to {key} rejected."
+    },
+    "system": {
+      "title": "System",
+      "intro": "Installation inventory (REQ-M0-003): versions, applied migrations, configuration fingerprint; no secrets.",
+      "version": "Application version",
+      "validatedRelease": "Validated release",
+      "notValidated": "No validated release declared",
+      "contracts": "Contracts version",
+      "region": "Data region",
+      "configHash": "Configuration fingerprint",
+      "lastRestoreTest": "Last restore test",
+      "noRestoreTest": "No test recorded (work package M0-52)",
+      "components": "Components",
+      "migrations": "{count, plural, =0 {No applied migrations} one {# applied migration} other {# applied migrations}}",
+      "export": "Export the inventory (JSON)"
+    },
+    "users": {
+      "title": "Users and roles",
+      "intro": "Accounts, statuses, roles and validity; privileged roles require a second person's approval.",
+      "reportTitle": "Authorized users report",
+      "reportIntro": "Dated list of authorized users (REQ-M0-012), exported and recorded in the audit trail. The PDF/A format will come with the signed template.",
+      "reportCsv": "Download the report (CSV)",
+      "noAccess": "The account list is reserved to system administration.",
+      "pendingTitle": "Roles awaiting approval",
+      "pendingItem": "{user}: {role}",
+      "reason": "Approval reason",
+      "approve": "Approve",
+      "approved": "Role {role} approved.",
+      "caption": "{count, plural, one {# account} other {# accounts}}",
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "roles": "Roles",
+      "lastLogin": "Last sign-in",
+      "serviceAccount": "Service account",
+      "maskedEmail": "Masked email (personal information)",
+      "never": "Never",
+      "until": "until {date}",
+      "statuses": {
+        "pending_activation": "Pending activation",
+        "active": "Active",
+        "suspended": "Suspended",
+        "deactivated": "Deactivated"
+      },
+      "roleStates": {
+        "pending_approval": "pending approval",
+        "active": "active",
+        "revoked": "revoked",
+        "expired": "expired"
+      }
+    }
+  },
+  "flags": {
+    "sod_author_cannot_review": "Authors cannot review their own document",
+    "sod_author_cannot_approve": "Authors cannot approve their own document",
+    "sod_admin_cannot_sign": "System administrators do not sign",
+    "sod_requester_cannot_approve": "Requesters cannot approve their own request",
+    "notifications_email_enabled": "Email sending (QO-52)"
   }
 }
