@@ -1,5 +1,12 @@
 # Changelog — @biovigil/deadlines
 
+## Non publié — INT-D1
+
+- `DEADLINE_ENTITY_TYPES` (`m0:deadline`, sans PII) pour le manifeste de M0 (API et travailleur).
+- `DeadlinesHttpOptions.holidays` (défaut `true`) : `GET/POST /holidays` dans un contrôleur
+  distinct (`DeadlineHolidaysController`), non monté par l'API, qui sert déjà les jours fériés par
+  les référentiels (M0-42).
+
 ## 0.3.1 — M0-47 (2026-11-29)
 
 - `DeadlineSchedulerRunner.start` attend que le consommateur BullMQ soit prêt ; erreurs de la file transmises à `onError`.

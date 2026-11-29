@@ -68,6 +68,9 @@ importers:
       '@biovigil/identity':
         specifier: workspace:*
         version: link:../../packages/identity
+      '@biovigil/notifications':
+        specifier: workspace:*
+        version: link:../../packages/notifications
       '@biovigil/security':
         specifier: workspace:*
         version: link:../../packages/security

@@ -2,7 +2,7 @@
  * Manifeste de M0 (socle) assemblé par l'API : types d'entités audités des paquets du socle
  * (fichiers, identité, référentiels, documents, signatures, tâches), règles d'échéance `CORE_*`
  * (registre 04 §2, `packages/contracts/src/deadlines/m0.ts`), événements `core.*`, types de
- * tâches de M0. Les permissions de M0 viennent du catalogue (`CORE_PERMISSIONS`), pas du
+ * tâches et gabarits de notification de M0. Les permissions de M0 viennent du catalogue (`CORE_PERMISSIONS`), pas du
  * manifeste.
  *
  * Un même type déclaré par deux paquets n'est gardé qu'une fois : celui du paquet propriétaire
@@ -20,7 +20,9 @@ import {
 } from '@biovigil/contracts';
 import { STORED_FILE_ENTITY_TYPE } from '@biovigil/documents/storage';
 import { DOCUMENT_ENTITY_TYPES } from '@biovigil/documents/repository';
+import { DEADLINE_ENTITY_TYPES } from '@biovigil/deadlines';
 import { ESIGN_ENTITY_TYPES } from '@biovigil/esign';
+import { CORE_NOTIFICATION_TEMPLATES } from '@biovigil/notifications';
 import { IDENTITY_ENTITY_TYPES } from '@biovigil/identity/authz';
 import { CORE_TASK_TYPES, TASK_ENTITY_TYPES } from '@biovigil/tasks';
 import { REFERENTIAL_ENTITY_TYPES } from '../referentials/entity-types.js';
@@ -55,13 +57,14 @@ const m0 = (
 /**
  * Types d'entités de M0 connus de la piste d'audit : signatures (M0-25), fichiers stockés,
  * utilisateurs (nom et courriel PII, Loi 25), référentiels (M0-42, dont les personnes), tâches
- * (M0-46), attributions de rôles, documents, versions, étapes de signature et rendus.
+ * (M0-46), échéances (M0-45), attributions de rôles, documents, versions, étapes de signature et rendus.
  */
 export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
   // Les paquets propriétaires d'abord.
   ...ESIGN_ENTITY_TYPES,
   ...REFERENTIAL_ENTITY_TYPES,
   ...TASK_ENTITY_TYPES,
+  ...DEADLINE_ENTITY_TYPES,
   m0(STORED_FILE_ENTITY_TYPE, { retentionClass: 'CORE_FILES', url: (id) => `/files/${id}` }),
   m0('user', {
     piiPaths: ['displayName', 'email'],
@@ -81,4 +84,5 @@ export const M0_MANIFEST: BiovigilModuleManifest = defineManifest({
   deadlineRules: [...CORE_DEADLINE_RULES],
   events: [...CORE_EVENTS],
   taskTypes: [...CORE_TASK_TYPES],
+  notificationTemplates: [...CORE_NOTIFICATION_TEMPLATES],
 });

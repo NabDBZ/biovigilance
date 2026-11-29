@@ -168,8 +168,10 @@ export async function assembleApi(
       ...(platform ? { platform } : {}),
       ...(renderer ? { documents: { renderer } } : {}),
       ...(esign ? { esign } : {}),
-      // Référentiels et tâches (M0-42, M0-46) : écritures auditées, donc avec la plateforme.
-      ...(platform ? { referentials: true, tasks: true } : {}),
+      // Référentiels, tâches, échéances et notifications : écritures auditées (plateforme exigée).
+      ...(platform
+        ? { referentials: true, tasks: true, deadlines: true, notifications: true }
+        : {}),
       ...(provider ? { auth: { identityProvider: provider, ...(redis ? { redis } : {}) } } : {}),
     });
     return {

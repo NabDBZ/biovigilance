@@ -25,6 +25,7 @@
     "@biovigil/esign": "workspace:*",
     "@biovigil/events": "workspace:*",
     "@biovigil/identity": "workspace:*",
+    "@biovigil/notifications": "workspace:*",
     "@biovigil/security": "workspace:*",
     "@biovigil/tasks": "workspace:*",
     "@fastify/multipart": "9.4.0",

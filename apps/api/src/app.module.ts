@@ -33,6 +33,7 @@ import {
 import { PrismaDesignationResolver } from '@biovigil/identity/authz';
 import { REFERENTIAL_ROUTES, ReferentialsModule } from './m0-core/referentials/index.js';
 import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tasks/index.js';
+import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -81,6 +82,13 @@ export interface ApiAppOptions {
   referentials?: boolean;
   /** Tâches (M0-46 : files, « À faire aujourd'hui », création). Exige `db`, l'audit et le bus. */
   tasks?: boolean | TasksModuleOptions;
+  /**
+   * Échéances (M0-45, `@biovigil/deadlines/nest`) : service réel (exige `platform`), utilisé aussi
+   * par le cycle de vie documentaire (`CORE_SIGNATURE_STEP`) sauf `documents.deadlines` explicite.
+   */
+  deadlines?: boolean;
+  /** Notifications (M0-47, `@biovigil/notifications/nest`, exige `platform`). */
+  notifications?: boolean;
 }
 
 /** Module racine. */
@@ -103,13 +111,32 @@ export class AppModule {
       );
       platform = options.platform({ authz: options.authz ?? databaseAuthz });
     }
+    const deadlineServices =
+      platform && options.db && (options.deadlines || options.notifications)
+        ? createDeadlinesServices({
+            db: options.db,
+            platform,
+            authz: options.authz ?? (databaseAuthz as AuthzService),
+            manifests,
+            ...(options.now ? { now: options.now } : {}),
+          })
+        : undefined;
+    const deadlineService = options.deadlines ? deadlineServices?.deadlines : undefined;
+    const notificationService = options.notifications ? deadlineServices?.notifications : undefined;
     // Signatures : le dépôt lit et invalide les signatures par `EsignService` (lié à la
     // construction du module), plus par l'accès direct provisoire `PrismaSignatureRecords`.
     const esign = platform && options.db && options.esign ? options.esign : undefined;
     const signatures = esign && !options.documents?.signatures ? lateSignatureRecords() : undefined;
-    const documentsOptions: DocumentsOptions | undefined = signatures
-      ? { ...options.documents, signatures }
-      : options.documents;
+    const documentsOptions: DocumentsOptions | undefined =
+      signatures || deadlineService
+        ? {
+            ...options.documents,
+            ...(signatures ? { signatures } : {}),
+            ...(deadlineService && !options.documents?.deadlines
+              ? { deadlines: deadlineService.forModule('m0') }
+              : {}),
+          }
+        : options.documents;
     const documents =
       platform && options.db
         ? createDocumentsServices({
@@ -166,6 +193,12 @@ export class AppModule {
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
         ...(esignModule ? [esignModule] : []),
         ...(referentials ? [ReferentialsModule.forRoot()] : []),
+        ...(options.db && (deadlineService || notificationService)
+          ? deadlinesModules(options.db, {
+              ...(deadlineService ? { deadlines: deadlineService } : {}),
+              ...(notificationService ? { notifications: notificationService } : {}),
+            })
+          : []),
         ...(tasks
           ? [TasksModule.forRoot(typeof options.tasks === 'object' ? options.tasks : {})]
           : []),

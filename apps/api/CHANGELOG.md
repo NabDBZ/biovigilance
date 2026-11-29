@@ -29,6 +29,12 @@
 - **Référentiels et tâches (M0-42, M0-46)** : `ApiAppOptions.referentials` et `tasks` montent
   `ReferentialsModule.forRoot()` et `TasksModule.forRoot()` (audit et bus exigés) ; leurs routes
   (`m0Api.M0_ADDED_ROUTES`) sont servies dans l'OpenAPI.
+- **Échéances et notifications (M0-45, M0-47)** : `ApiAppOptions.deadlines` et `notifications`
+  montent `@biovigil/deadlines/nest` (sans `/holidays`, servi par les référentiels) et
+  `@biovigil/notifications/nest` sur les services réels (`PrismaDeadlineService` avec les règles
+  `CORE_*` du contrat et des manifestes, `PrismaNotificationService`) ; l'accès de chaque endpoint
+  est déclaré par l'API (catalogue M0 §7.2). Le cycle de vie documentaire planifie et clôt les
+  échéances `CORE_SIGNATURE_STEP` avec ce service.
 - `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
   l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
 
