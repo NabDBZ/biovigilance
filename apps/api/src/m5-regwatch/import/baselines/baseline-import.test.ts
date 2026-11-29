@@ -30,7 +30,10 @@ describe('M5-29a Import des plans de référence', () => {
     const ra = t.as('regulatory_affairs');
     const r = await t.baselineImport.importTimeline(ra, 'synthetic/timeline.json', SYNTH_TIMELINE);
     expect(r.counts).toEqual({ baselines: 1, milestones: 3 });
-    expect([...r.anomalies].sort()).toEqual(['B16 : dépendance inconnue B99', 'scénario ignoré : Z']);
+    expect([...r.anomalies].sort()).toEqual([
+      'B16 : dépendance inconnue B99',
+      'scénario ignoré : Z',
+    ]);
     const b = (await t.milestones.listBaselines(ra, 'B'))[0]!;
     const ms = await t.milestones.listMilestones(ra, b.id);
     expect(ms.find((m) => m.planCode === 'B15')?.baseEndDate).toBe('2028-12-15');

@@ -314,8 +314,8 @@ export class NpvService {
 
   /** Dernière exécution non de référence (ou la référence). */
   async latest(): Promise<NpvRunRow | undefined> {
-    return (await this.store.npvRuns.list()).sort(
-      (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
-    )[0];
+    const runs = await this.store.npvRuns.list();
+    const byDate = (a: NpvRunRow, b: NpvRunRow) => b.createdAt.getTime() - a.createdAt.getTime();
+    return runs.filter((r) => !r.isReference).sort(byDate)[0] ?? runs.sort(byDate)[0];
   }
 }
