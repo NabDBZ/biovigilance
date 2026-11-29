@@ -7,6 +7,7 @@ import {
   AuthorizationService,
   type AuthorizationOptions,
 } from './authorizations/authorization.service.js';
+import { BaselineImportService } from './import/baselines/baseline-import.service.js';
 import { M5Flags } from './common/flags.js';
 import type { M5Platform } from './common/platform.js';
 import { MilestoneService } from './milestones/milestone.service.js';
@@ -34,6 +35,7 @@ export interface M5Services {
   authorizations: AuthorizationService;
   milestones: MilestoneService;
   npv: NpvService;
+  baselineImport: BaselineImportService;
 }
 
 /** Construit les services de M5. */
@@ -51,5 +53,6 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     deps.npvConfig ?? new StaticNpvConfigProvider(),
   );
   milestones.slipObservers.push((ctx, slips) => npv.onSlips(ctx, slips));
-  return { flags, reference, authorizations, milestones, npv };
+  const baselineImport = new BaselineImportService(platform, store, milestones);
+  return { flags, reference, authorizations, milestones, npv, baselineImport };
 }
