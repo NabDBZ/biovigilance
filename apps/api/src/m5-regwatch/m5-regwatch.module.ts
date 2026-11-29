@@ -8,7 +8,12 @@
 import { Module, type DynamicModule, type FactoryProvider, type Provider } from '@nestjs/common';
 import type { M5Platform } from './common/platform.js';
 import { M5_CONTROLLERS, M5_SERVICES } from './m5-regwatch.controllers.js';
-import { createM5Services, type M5Options, type M5Services } from './services.js';
+import {
+  createM5Services,
+  type M5Options,
+  type M5Services,
+  type M5ServicesDeps,
+} from './services.js';
 import type { M5Store } from './store/store.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
@@ -24,6 +29,8 @@ export interface M5RegwatchModuleConfig {
   options: M5Options;
   /** Services déjà assemblés (banc d'essai). */
   services?: M5Services;
+  /** Dépendances facultatives (file du travailleur, fichiers antérieurs, rendu PDF…). */
+  deps?: Omit<M5ServicesDeps, 'platform' | 'store' | 'options'>;
 }
 
 const PLATFORM = 'biovigil:m5:Platform';
@@ -47,7 +54,12 @@ export class M5RegwatchModule {
         inject: [PLATFORM],
         useFactory: (platform: M5Platform) =>
           config.services ??
-          createM5Services({ platform, store: config.store, options: config.options }),
+          createM5Services({
+            ...(config.deps ?? {}),
+            platform,
+            store: config.store,
+            options: config.options,
+          }),
       },
     ];
     return {

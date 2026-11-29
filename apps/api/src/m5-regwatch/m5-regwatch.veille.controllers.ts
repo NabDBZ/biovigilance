@@ -252,6 +252,18 @@ export class M5RegulatoryController {
   }
 }
 
+/** Import de la documentation antérieure (E15). */
+@Controller('api/v1/m5/imports')
+export class M5ImportsController {
+  constructor(@Inject(SERVICES) private readonly s: M5Services) {}
+
+  @Post('legacy')
+  @RequirePermission('m5.legacy_import.run')
+  legacy(@Body() body: unknown, @Req() req: unknown) {
+    return this.s.legacyImport.run(toServiceContext(req), body);
+  }
+}
+
 /** Contrôleurs de la veille et des concédants. */
 export const M5_VEILLE_CONTROLLERS = [
   M5LicensorsController,
@@ -259,4 +271,5 @@ export const M5_VEILLE_CONTROLLERS = [
   M5SearchesController,
   M5WatchController,
   M5RegulatoryController,
+  M5ImportsController,
 ];

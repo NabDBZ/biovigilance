@@ -10,7 +10,8 @@
  * l'API (demande `2026-11-29-m5-files-api.md`) ; `POST /sources/:code/run` et `/upload` renvoient
  * alors `INVALID_STATE` et les commandes du travailleur restent en file.
  *
- * Variables : `M5_BIOMED_ORGANIZATION_ID` (défaut : organisation Biomed du jeu synthétique).
+ * Variables : `M5_BIOMED_ORGANIZATION_ID` (défaut : organisation Biomed du jeu synthétique),
+ * `M5_LEGACY_DIR` (fichiers antérieurs de Biomed ; défaut `packages/db/seed/m5/legacy`, vide).
  *
  * @packageDocumentation
  */
@@ -42,6 +43,7 @@ import type { M5Platform, M5TransactionRunner } from '../m5-regwatch/common/plat
 import { M5_SIGNING_RULES } from '../m5-regwatch/common/signing-rules.js';
 import { M5RegwatchModule } from '../m5-regwatch/m5-regwatch.module.js';
 import { createPrismaM5Store } from '../m5-regwatch/store/store.js';
+import { FsLegacyFileSource, LEGACY_ROOT } from '../m5-regwatch/import/legacy-files.js';
 import type { BusinessModuleFactory } from './index.js';
 
 /** Organisation Biomed du jeu synthétique (`seed/synthetic`). */
@@ -88,8 +90,13 @@ const opt = (token: string) => ({ token, optional: true });
 /** Module Nest de montage de M5. */
 @Module({})
 export class M5MountModule {
-  static forRoot(input: { db: unknown; biomedOrganizationId: string }): DynamicModule {
+  static forRoot(input: {
+    db: unknown;
+    biomedOrganizationId: string;
+    legacyDir?: string;
+  }): DynamicModule {
     const m5 = M5RegwatchModule.forRoot({
+      deps: { legacyFiles: new FsLegacyFileSource(input.legacyDir ?? LEGACY_ROOT) },
       store: createPrismaM5Store(input.db),
       options: { biomedOrganizationId: input.biomedOrganizationId as UUID },
       platform: {
@@ -165,6 +172,7 @@ export const m5Module: BusinessModuleFactory = (ctx) => {
     nestModule: M5MountModule.forRoot({
       db: ctx.db,
       biomedOrganizationId: ctx.env.M5_BIOMED_ORGANIZATION_ID ?? SYNTH_BIOMED_ORG,
+      ...(ctx.env.M5_LEGACY_DIR ? { legacyDir: ctx.env.M5_LEGACY_DIR } : {}),
     }),
   };
 };

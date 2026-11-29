@@ -91,3 +91,12 @@ prévus, les données réelles sont absentes.
   INESSS, mode manuel par défaut pour S15). Lecteurs ZIP, CSV, XLSX, RSS/Atom sans dépendance.
   Tous **désactivés par défaut**, testés sur jeux figés synthétiques, sans appel réseau. Colonnes et
   motifs des sources non confirmées : configurables et marqués « à confirmer ».
+- [M5-29b/c/d] Import de la documentation antérieure (`POST /imports/legacy`, essai à blanc par
+  défaut) : emplacements prévus (`packages/db/seed/m5/legacy/…`, variable `M5_LEGACY_DIR`) ;
+  **aucun fichier de Biomed dans le dépôt** : `file_missing`, aucune donnée inventée. Lecteurs
+  (forme supposée, testée sur fichiers synthétiques) : `revision.md` (A, E-1, annexe),
+  `R1_exactitude.md` (B, C, D ; verdicts mappés ; questions R1-D-n liées aux jalons D05, D08, D10),
+  `README.md` et `NOTES-logique.md` de la trousse (liste de veille, fiches concédants des produits
+  déjà au référentiel de M0, benchmarks ; DIN « 00000000 » refusé), pièces de la trousse et
+  `agent2_etapes.md` déposées comme documents hérités. Idempotence par (fichier, SHA-256, mappage).
+  Lecteurs de `R2_finances_calendrier.md` et `model_d.json` : `reader_pending` (forme inconnue).

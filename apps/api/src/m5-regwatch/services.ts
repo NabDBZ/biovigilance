@@ -27,6 +27,8 @@ import { LicensorService } from './licensors/licensor.service.js';
 import { SearchService } from './searches/search.service.js';
 import { RegchangeService } from './regchange/regchange.service.js';
 import { QuestionService } from './regchange/question.service.js';
+import { LegacyImportService } from './import/legacy-import.service.js';
+import { MemoryLegacyFileSource, type LegacyFileSource } from './import/legacy-files.js';
 import { ReferenceService } from './reference/reference.service.js';
 import type { M5Store } from './store/store.js';
 
@@ -41,6 +43,8 @@ export interface M5ServicesDeps {
   renderer?: ReportRenderer;
   /** File des exécutions du travailleur (défaut : indisponible, exécution refusée). */
   dispatcher?: M5IngestionDispatcher;
+  /** Fichiers antérieurs (défaut : aucun fichier ; `file_missing` à l'import). */
+  legacyFiles?: LegacyFileSource;
 }
 
 /** Options de M5. */
@@ -63,6 +67,7 @@ export interface M5Services {
   searches: SearchService;
   regchanges: RegchangeService;
   questions: QuestionService;
+  legacyImport: LegacyImportService;
 }
 
 /** Construit les services de M5. */
@@ -102,6 +107,12 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
   const searches = new SearchService(platform, store);
   const regchanges = new RegchangeService(platform, store);
   const questions = new QuestionService(platform, store);
+  const legacyImport = new LegacyImportService(
+    platform,
+    store,
+    baselineImport,
+    deps.legacyFiles ?? new MemoryLegacyFileSource(),
+  );
   return {
     flags,
     reference,
@@ -118,5 +129,6 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     searches,
     regchanges,
     questions,
+    legacyImport,
   };
 }
