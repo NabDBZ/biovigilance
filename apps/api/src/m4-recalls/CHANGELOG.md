@@ -2,6 +2,23 @@
 
 ## Non publié
 
+### [M4-27] Écrans complets
+
+- `apps/web/app/[locale]/(supply)/m4/**` : formulaires de saisie (plainte `/m4/complaints/new`,
+  ERS E4 `/m4/hha/new` avec les 11 rubriques de l'annexe A et la classe proposée, incident RSD
+  `/m4/rsd/new`) ; E6 destinataires (`/m4/recalls/{id}/consignees`), E7 prévision
+  (`/m4/forecast`), E9 DIN sans vente (`/m4/no-sale`), E10 détail d'un incident
+  (`/m4/rsd/incidents/{id}`), E11 feuille d'inventaire avec écart en temps réel (`/m4/rsd/counts`),
+  E12 rapport mensuel (`/m4/rsd/monthly/{id}`), E13 destruction, E14 retour, E15 registres (export
+  CSV), E16 imports (téléversement multipart, erreurs par ligne, acceptation), E17 paramètres
+  (seuils de perte). `DossierSummary` : état, prochaine échéance (compte à rebours à la minute
+  pour les règles en heures), responsable et prochaine action. Liens depuis le tableau de bord.
+- Client typé `m4Forms` (schémas de `@biovigil/contracts/m4`), libellés `m4.full.*` FR/EN.
+- Playwright + axe-core sans violation en FR et en EN (`tests/e2e/m4-screens.spec.ts`).
+- Reste : signatures depuis l'écran (défi + réauthentification de M0 puis preuve) pour la
+  décision de l'ERS, le gel, l'inventaire et le rapport mensuel ; export PDF/A signé du tableau
+  de bord (M0).
+
 ### [M4-28] Imports : WORM, multipart, matérialisation, double calcul du rapport mensuel
 
 - Lignes validées en attente conservées en **WORM** (stockage objet de M0, JSON canonique, au

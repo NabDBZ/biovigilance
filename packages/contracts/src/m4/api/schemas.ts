@@ -133,6 +133,8 @@ export const m4ImportBatchSchema = z
     source: m4ImportSourceSchema,
     schemaVersion: z.string(),
     sha256: sha256HexSchema,
+    /** Objet WORM des lignes validées en attente (lot M4-28) ; nul pour un lot rejeté. */
+    fileRef: z.string().nullable().optional(),
     periodStart: isoInstantSchema,
     periodEnd: isoInstantSchema,
     periodClosed: z.boolean(),

@@ -95,6 +95,31 @@ export function WorkQueueScreen({ kind }: { kind?: Kind }) {
           </ul>
         </Section>
       ) : null}
+      {!kind ? (
+        <nav aria-label={t('full.links.title')}>
+          <ul className="flex flex-wrap gap-3 text-sm" data-testid="m4-links">
+            {(
+              [
+                ['complaintNew', '/m4/complaints/new'],
+                ['hhaNew', '/m4/hha/new'],
+                ['incidentNew', '/m4/rsd/new'],
+                ['forecast', '/m4/forecast'],
+                ['noSale', '/m4/no-sale'],
+                ['counts', '/m4/rsd/counts'],
+                ['registers', '/m4/rsd/registers'],
+                ['imports', '/m4/imports'],
+                ['settings', '/m4/settings'],
+              ] as const
+            ).map(([key, href]) => (
+              <li key={key}>
+                <Link href={href} className="underline">
+                  {t(`full.links.${key}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
       <Section title={t('screens.dashboard.queue')}>
         {items.loading ? <Loading /> : null}
         {items.error ? <ErrorAlert error={items.error} /> : null}

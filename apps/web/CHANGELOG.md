@@ -1,5 +1,13 @@
 # Changelog — @biovigil/web
 
+## Non publié — M4-27 Écrans complets de M4 (2026-11-29)
+
+- `(supply)/m4` : formulaires de saisie (plainte, ERS E4, incident RSD) et écrans E6, E7, E9, E10
+  (détail), E11 à E17 ; résumé de dossier (état, échéance avec compte à rebours à la minute,
+  responsable, prochaine action) ; liens depuis le tableau de bord ; client typé `m4Forms`.
+- Playwright + axe-core sans violation en FR et en EN : `tests/e2e/m4-screens.spec.ts`
+  (réponses synthétiques validées par les contrats, `tests/e2e/helpers/m4-fixtures.ts`).
+
 ## Non publié — M0-29 Conservation (2026-11-29)
 
 - **E17** (`/admin/retention`) : règles de conservation en vigueur (version, approbation, export
