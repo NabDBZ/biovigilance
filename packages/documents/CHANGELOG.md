@@ -2,6 +2,13 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — INT-D1
+
+- `CORE_SIGNATURE_STEP_RULE` est la règle publiée par le contrat (`CORE_SIGNATURE_STEP` de
+  `@biovigil/contracts`, lot M0-45) : la définition locale est retirée. Écart signalé : la preuve
+  `entity_state` des remises à zéro (rejet, retrait, échec de rendu) n'est pas acceptée par la
+  règle du contrat (demande `2026-11-29-m0-signature-step-preuve` ; l'API l'ajoute en attendant).
+
 ## Non publié
 
 ### Intégration dans `apps/api` (flux C)

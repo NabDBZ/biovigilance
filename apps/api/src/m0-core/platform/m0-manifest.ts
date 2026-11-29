@@ -13,6 +13,8 @@
 import {
   CORE_DEADLINE_RULES,
   CORE_EVENTS,
+  CORE_SIGNATURE_STEP,
+  type DeadlineRuleDef,
   defineManifest,
   type BiovigilModuleManifest,
   type EntityTypeDef,
@@ -75,13 +77,26 @@ export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
   ...DOCUMENT_ENTITY_TYPES,
 ]);
 
+/**
+ * Règles `CORE_*` du contrat (`CORE_DEADLINE_RULES`). Écart provisoire : `CORE_SIGNATURE_STEP`
+ * accepte aussi la preuve `entity_state`, avec laquelle le cycle de vie documentaire (M0-24)
+ * clôt l'échéance d'une étape remise à zéro par un rejet, un retrait ou un échec de rendu (la
+ * version repasse en brouillon ; sans elle, l'échéance resterait ouverte et serait escaladée à
+ * tort). Demande de contrat `2026-11-29-m0-signature-step-preuve`.
+ */
+export const M0_DEADLINE_RULES: readonly DeadlineRuleDef[] = CORE_DEADLINE_RULES.map((rule) =>
+  rule.code === CORE_SIGNATURE_STEP.code && !rule.evidenceKinds.includes('entity_state')
+    ? { ...rule, evidenceKinds: [...rule.evidenceKinds, 'entity_state'] }
+    : rule,
+);
+
 /** Manifeste de M0. */
 export const M0_MANIFEST: BiovigilModuleManifest = defineManifest({
   module: 'm0',
   contractsVersion: M0_CONTRACTS_RANGE,
   permissions: [],
   entityTypes: [...M0_ENTITY_TYPES],
-  deadlineRules: [...CORE_DEADLINE_RULES],
+  deadlineRules: [...M0_DEADLINE_RULES],
   events: [...CORE_EVENTS],
   taskTypes: [...CORE_TASK_TYPES],
   notificationTemplates: [...CORE_NOTIFICATION_TEMPLATES],

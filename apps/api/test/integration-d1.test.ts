@@ -134,6 +134,24 @@ describe.skipIf(!hasDatabase)(
       expect(inbox.status).toBe(200);
       const openapi = await request(server()).get('/api/v1/openapi.json');
       expect(Object.keys(openapi.body.paths)).toContain('/api/v1/m0/deadlines');
+
+      // Règle du contrat (M0-45) : 3 jours civils, preuve « signature apposée » ; l'échéance
+      // d'une étape remise à zéro par un retrait est close (preuve `entity_state`, écart
+      // provisoire : demande `2026-11-29-m0-signature-step-preuve`).
+      const rule = (rules.body as { code: string; computation: unknown; evidenceKinds: string[] }[])
+        .filter((r) => r.code === 'CORE_SIGNATURE_STEP')
+        .at(0);
+      expect(rule?.computation).toEqual({ kind: 'calendar_days', days: 3 });
+      expect(rule?.evidenceKinds).toEqual(['document_signed', 'entity_state']);
+      const withdrawn = await request(server())
+        .post(`/api/v1/m0/document-versions/${versionId}/reject`)
+        .set(env.as(ids.writer!, ['pv_specialist']))
+        .send({ reason: 'Retrait par l’auteur pour correction (fictif)' });
+      expect(withdrawn.status).toBe(200);
+      const closed = await env.db.prisma.deadline.findMany({
+        where: { ruleCode: 'CORE_SIGNATURE_STEP' },
+      });
+      expect(closed.every((r) => r.status !== 'open')).toBe(true);
     });
   },
 );

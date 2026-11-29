@@ -31,7 +31,12 @@ import {
 import type { PrismaClient } from '@prisma/client';
 import { M0_ENTITY_TYPES } from './m0-manifest.js';
 
-export { M0_ENTITY_TYPES, M0_MANIFEST, uniqueEntityTypes } from './m0-manifest.js';
+export {
+  M0_DEADLINE_RULES,
+  M0_ENTITY_TYPES,
+  M0_MANIFEST,
+  uniqueEntityTypes,
+} from './m0-manifest.js';
 
 /** Types d'entités de M0 connus de la piste d'audit (manifeste de M0, `m0-manifest.ts`). */
 export const M0_CORE_ENTITY_TYPES: readonly EntityTypeDef[] = M0_ENTITY_TYPES;

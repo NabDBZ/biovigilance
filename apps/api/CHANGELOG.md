@@ -35,6 +35,8 @@
   `CORE_*` du contrat et des manifestes, `PrismaNotificationService`) ; l'accès de chaque endpoint
   est déclaré par l'API (catalogue M0 §7.2). Le cycle de vie documentaire planifie et clôt les
   échéances `CORE_SIGNATURE_STEP` avec ce service.
+- **`CORE_SIGNATURE_STEP`** : règle du contrat (`M0_DEADLINE_RULES`), avec la preuve
+  `entity_state` ajoutée provisoirement (demande `2026-11-29-m0-signature-step-preuve`).
 - `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
   l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
 

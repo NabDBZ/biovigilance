@@ -2,39 +2,26 @@
  * Règle d'échéance des étapes de signature (M0 §6.2, registre 04 §2 : `CORE_SIGNATURE_STEP`) et
  * hachage canonique d'une version figée.
  *
- * La déclaration publiée des règles de M0 (`packages/contracts/src/deadlines/m0.ts`) appartient au
- * lot M0-45 ; cette définition en est le reflet, à remplacer par l'import du contrat dès sa
- * publication.
+ * La règle est celle publiée par le contrat (`packages/contracts/src/deadlines/m0.ts`, lot
+ * M0-45) : 3 jours civils (paramètre) à compter de la création de l'étape, rappels J-1 et J0 au
+ * signataire, escalade à J0, preuve : signature apposée.
  *
  * @packageDocumentation
  */
-import type { DeadlineRuleDef, IsoDate, JsonValue } from '@biovigil/contracts';
+import {
+  CORE_SIGNATURE_STEP as CORE_SIGNATURE_STEP_DEF,
+  type DeadlineRuleDef,
+  type IsoDate,
+  type JsonValue,
+} from '@biovigil/contracts';
 import { canonicalJson, sha256Hex } from '../repository/content.js';
 import { EASTERN_TIME_ZONE } from '../repository/time.js';
 
-/** Code de la règle d'une étape de signature en attente. */
-export const CORE_SIGNATURE_STEP = 'CORE_SIGNATURE_STEP';
+/** Règle `CORE_SIGNATURE_STEP` du contrat. */
+export const CORE_SIGNATURE_STEP_RULE: DeadlineRuleDef = CORE_SIGNATURE_STEP_DEF;
 
-/**
- * `CORE_SIGNATURE_STEP` : délai interne de 3 jours civils (paramètre) à compter de la création de
- * l'étape ; rappels J-1 et J0 au signataire ; preuve : signature apposée. L'escalade vers le
- * propriétaire du document (destinataire dynamique) relève du service M0-45.
- */
-export const CORE_SIGNATURE_STEP_RULE: DeadlineRuleDef = {
-  code: CORE_SIGNATURE_STEP,
-  version: 1,
-  module: 'm0',
-  titleKey: 'deadlines.rules.CORE_SIGNATURE_STEP.title',
-  legalBasis: 'interne (M0 §6.2)',
-  day0DefinitionKey: 'deadlines.rules.CORE_SIGNATURE_STEP.day0',
-  computation: { kind: 'calendar_days', days: 3 },
-  holidayPolicy: 'none',
-  reminders: [
-    { offset: 'P-1D', to: [{ owner: true }] },
-    { offset: 'P0D', to: [{ owner: true }] },
-  ],
-  evidenceKinds: ['document_signed', 'entity_state'],
-};
+/** Code de la règle d'une étape de signature en attente. */
+export const CORE_SIGNATURE_STEP = CORE_SIGNATURE_STEP_RULE.code;
 
 /** Date civile, à l'heure de l'Est, d'un instant (`AAAA-MM-JJ`). */
 export function easternDate(at: Date): IsoDate {

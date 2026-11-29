@@ -13,7 +13,6 @@
  */
 import type { DynamicModule } from '@nestjs/common';
 import {
-  CORE_DEADLINE_RULES,
   type AuthzService,
   type BiovigilModuleManifest,
   type RouteAccess,
@@ -25,6 +24,7 @@ import { NotificationsController, NotificationsHttpModule } from '@biovigil/noti
 import { RequireAccess, toServiceContext } from '@biovigil/identity/guard';
 import type { PrismaClient } from '@prisma/client';
 import type { PlatformServices } from '../platform/index.js';
+import { M0_DEADLINE_RULES } from '../platform/m0-manifest.js';
 
 /** Déclare l'accès d'une méthode de contrôleur (même effet que le décorateur). */
 function declareAccess(controller: { prototype: object }, method: string, access: RouteAccess) {
@@ -64,11 +64,11 @@ export interface DeadlinesServices {
   notifications: PrismaNotificationService;
 }
 
-/** Construit les services (règles `CORE_*` du contrat + règles des manifestes des modules). */
+/** Construit les services (règles `CORE_*` de M0 + règles des manifestes des modules). */
 export function createDeadlinesServices(deps: DeadlinesDependencies): DeadlinesServices {
   const clock = deps.now ? { now: deps.now } : undefined;
   const rules = new DeadlineRuleRegistry([
-    { module: 'm0', deadlineRules: [...CORE_DEADLINE_RULES] },
+    { module: 'm0', deadlineRules: [...M0_DEADLINE_RULES] },
     ...deps.manifests.filter((m) => m.module !== 'm0'),
   ]);
   const deadlines = new PrismaDeadlineService({
