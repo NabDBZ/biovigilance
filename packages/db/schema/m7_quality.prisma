@@ -1,0 +1,324 @@
+// packages/db/schema/m7_quality.prisma — propriété exclusive de M7 (lot M7-02, qualité).
+// Transcription de M7_qualite_validation.md §5.2. Conventions : voir m7_validation.prisma.
+//   - aucune relation Prisma vers core.prisma (clés `_xfk` en SQL) ;
+//   - PII : noms et titres des inspecteurs (renseignements professionnels) chiffrés par
+//     l'application (`inspectors` en Bytes) ; aucune PII de patient (descriptions libres
+//     contrôlées par l'application) ;
+//   - aucune suppression physique (déclencheurs de la migration).
+// Écarts à la spec §5.2 : createdAt/updatedAt ajoutés ; `M7InspectionEvent.inspectors` en Bytes
+// chiffrés (PII, contrats M7-04) ; `M7RetroEntry` (saisie rétrospective après une panne,
+// §3.6 « Retour » : marquage `retro_entry` et vérification par une seconde personne) ;
+// `M7Deviation.appliedAt` (déviation planifiée appliquée, contrôlée par approvedBeforeAt).
+
+model M7Deviation {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  /// BIO-DEV-2027-0001
+  number           String    @unique
+  planned          Boolean
+  /// process | validation | audit | inspection | continuity | system_incident
+  source           String
+  /// aucune PII patient
+  description      String
+  entityRef        String?   @map("entity_ref")
+  detectedAt       DateTime  @map("detected_at") @db.Timestamptz(6)
+  rootCause        String?   @map("root_cause")
+  systemic         Boolean?
+  impactAssessment String?   @map("impact_assessment")
+  status           String    @default("opened")
+  /// déviation planifiée : approuvée avant application (REQ-M7-027)
+  approvedBeforeAt DateTime? @map("approved_before_at") @db.Timestamptz(6)
+  appliedAt        DateTime? @map("applied_at") @db.Timestamptz(6)
+  ownerId          String    @map("owner_id") @db.Uuid
+  closedAt         DateTime? @map("closed_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([status])
+  @@map("m7_deviation")
+}
+
+model M7Capa {
+  id                     String    @id @default(uuid(7)) @db.Uuid
+  /// BIO-CAPA-2027-0001
+  number                 String    @unique
+  /// deviation | audit | inspection | periodic_review | privacy_incident | complaint
+  sourceType             String    @map("source_type")
+  sourceId               String    @map("source_id") @db.Uuid
+  gvpRiskLevel           Int?      @map("gvp_risk_level")
+  /// corrective | preventive
+  actionType             String    @map("action_type")
+  description            String
+  ownerId                String    @map("owner_id") @db.Uuid
+  dueAt                  DateTime  @map("due_at") @db.Timestamptz(6)
+  implementedAt          DateTime? @map("implemented_at") @db.Timestamptz(6)
+  effectivenessCriteria  String    @map("effectiveness_criteria")
+  effectivenessCheckedAt DateTime? @map("effectiveness_checked_at") @db.Timestamptz(6)
+  effective              Boolean?
+  status                 String    @default("planned")
+  createdAt              DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([sourceType, sourceId])
+  @@map("m7_capa")
+}
+
+/// Bibliothèque de PNF (§10.2)
+model M7Sop {
+  id                   String    @id @default(uuid(7)) @db.Uuid
+  /// PNF-PV-001
+  code                 String    @unique
+  /// PV | QA | CSV | RSD | RA | PRP
+  family               String
+  titleFr              String    @map("title_fr")
+  titleEn              String    @map("title_en")
+  /// → documents (type SOP, M0)
+  documentId           String?   @map("document_id") @db.Uuid
+  /// → document_versions (version en vigueur)
+  currentVersionId     String?   @map("current_version_id") @db.Uuid
+  effectiveDate        DateTime? @map("effective_date") @db.Date
+  reviewIntervalMonths Int       @default(24) @map("review_interval_months")
+  nextReviewAt         DateTime? @map("next_review_at") @db.Date
+  /// → users
+  ownerId              String?   @map("owner_id") @db.Uuid
+  platformFeatures     String[]  @map("platform_features")
+  regulatoryRefs       String[]  @map("regulatory_refs")
+  /// planned | draft | effective | under_revision | retired
+  status               String    @default("planned")
+  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("m7_sop")
+}
+
+/// Matrice rôle × PNF
+model M7TrainingRequirement {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  sopId          String   @map("sop_id") @db.Uuid
+  /// rôle RBAC ou fonction (ventes, service à la clientèle…)
+  role           String
+  mandatory      Boolean  @default(true)
+  /// permission bloquée tant que la formation n'est pas faite
+  blocksFunction String?  @map("blocks_function")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([sopId, role])
+  @@map("m7_training_requirement")
+}
+
+model M7TrainingAssignment {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  sopId        String    @map("sop_id") @db.Uuid
+  sopVersionId String    @map("sop_version_id") @db.Uuid
+  assignedAt   DateTime  @map("assigned_at") @db.Timestamptz(6)
+  /// ≤ date d'effet (REQ-M7-026)
+  dueAt        DateTime  @map("due_at") @db.Timestamptz(6)
+  completedAt  DateTime? @map("completed_at") @db.Timestamptz(6)
+  method       String?
+  score        Int?
+  /// attestation : signification `acknowledged`
+  signatureId  String?   @map("signature_id") @db.Uuid
+  trainerId    String?   @map("trainer_id") @db.Uuid
+  /// assigned | completed | overdue | waived
+  status       String    @default("assigned")
+  waiverReason String?   @map("waiver_reason")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([userId, sopVersionId])
+  @@map("m7_training_assignment")
+}
+
+/// REQ-M7-028
+model M7Qualification {
+  id                      String    @id @default(uuid(7)) @db.Uuid
+  personId                String    @map("person_id") @db.Uuid
+  jobDescriptionVersionId String?   @map("job_description_version_id") @db.Uuid
+  cvDocumentId            String?   @map("cv_document_id") @db.Uuid
+  /// pv_responsible | pv_alternate | qhcp | qp_rsd | aqp_rsd
+  pvDesignation           String?   @map("pv_designation")
+  validFrom               DateTime  @map("valid_from") @db.Date
+  validTo                 DateTime? @map("valid_to") @db.Date
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("m7_qualification")
+}
+
+/// REQ-M7-004
+model M7Supplier {
+  id                  String    @id @default(uuid(7)) @db.Uuid
+  organizationId      String    @map("organization_id") @db.Uuid
+  partnerId           String?   @map("partner_id") @db.Uuid
+  /// hosting | idp | email | fax | as2 | pv_vendor | licensor | cmo | 3pl
+  serviceType         String    @map("service_type")
+  agreementDocIds     String[]  @map("agreement_doc_ids") @db.Uuid
+  /// pending | qualified | conditional | disqualified
+  qualificationStatus String    @default("pending") @map("qualification_status")
+  lastAuditAt         DateTime? @map("last_audit_at") @db.Date
+  nextReviewAt        DateTime? @map("next_review_at") @db.Date
+  /// déclenche l'art. 17
+  dataOutsideQuebec   Boolean   @default(false) @map("data_outside_quebec")
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("m7_supplier")
+}
+
+model M7Audit {
+  id                   String           @id @default(uuid(7)) @db.Uuid
+  /// internal | supplier | partner_pv
+  type                 String
+  scope                String
+  /// indépendant de la PV (contrôle applicatif)
+  auditorPersonId      String           @map("auditor_person_id") @db.Uuid
+  plannedAt            DateTime         @map("planned_at") @db.Date
+  performedAt          DateTime?        @map("performed_at") @db.Date
+  reportVersionId      String?          @map("report_version_id") @db.Uuid
+  managementReviewedAt DateTime?        @map("management_reviewed_at") @db.Date
+  createdAt            DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  findings             M7AuditFinding[]
+
+  @@map("m7_audit")
+}
+
+model M7AuditFinding {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  auditId   String   @map("audit_id") @db.Uuid
+  /// critical | major | minor
+  severity  String
+  category  String
+  text      String
+  capaId    String?  @map("capa_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  audit     M7Audit  @relation(fields: [auditId], references: [id], onDelete: Restrict)
+
+  @@index([auditId])
+  @@map("m7_audit_finding")
+}
+
+model M7InspectionEvent {
+  id                       String    @id @default(uuid(7)) @db.Uuid
+  /// HC_GVP | HC_GMP | HC_OCS | other
+  authority                String
+  announcedAt              DateTime? @map("announced_at") @db.Timestamptz(6)
+  startAt                  DateTime? @map("start_at") @db.Timestamptz(6)
+  endAt                    DateTime? @map("end_at") @db.Timestamptz(6)
+  /// PII (renseignements professionnels) : noms et titres, chiffrés par l'application
+  inspectors               Bytes?
+  exitNoticeVersionId      String?   @map("exit_notice_version_id") @db.Uuid
+  /// C | NC
+  rating                   String?
+  responseDueAt            DateTime? @map("response_due_at") @db.Timestamptz(6)
+  responseSentSubmissionId String?   @map("response_sent_submission_id") @db.Uuid
+  status                   String    @default("announced")
+  createdAt                DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("m7_inspection_event")
+}
+
+model M7InspectionObservation {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  inspectionId String   @map("inspection_id") @db.Uuid
+  number       String
+  riskLevel    Int      @map("risk_level")
+  upgraded     Boolean  @default(false)
+  repeat       Boolean  @default(false)
+  category     String
+  text         String
+  responseText String?  @map("response_text")
+  capaIds      String[] @map("capa_ids") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([inspectionId, number])
+  @@map("m7_inspection_observation")
+}
+
+model M7InspectorRequest {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  inspectionId String    @map("inspection_id") @db.Uuid
+  requestedAt  DateTime  @map("requested_at") @db.Timestamptz(6)
+  description  String
+  assigneeId   String    @map("assignee_id") @db.Uuid
+  /// ≤ 72 h (REQ-M7-033)
+  dueAt        DateTime  @map("due_at") @db.Timestamptz(6)
+  providedAt   DateTime? @map("provided_at") @db.Timestamptz(6)
+  providedRefs String[]  @map("provided_refs")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([inspectionId])
+  @@map("m7_inspector_request")
+}
+
+model M7InspectorSession {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  inspectionId  String?   @map("inspection_id") @db.Uuid
+  /// compte read_only_auditor
+  userId        String    @map("user_id") @db.Uuid
+  scopeModules  String[]  @map("scope_modules")
+  startsAt      DateTime  @map("starts_at") @db.Timestamptz(6)
+  endsAt        DateTime  @map("ends_at") @db.Timestamptz(6)
+  openedById    String    @map("opened_by_id") @db.Uuid
+  justification String
+  /// session tenue par M0 (`POST /api/v1/m0/inspection-sessions`, INT-08)
+  m0SessionId   String?   @map("m0_session_id") @db.Uuid
+  revokedAt     DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m7_inspector_session")
+}
+
+model M7ContinuityActivation {
+  id                      String    @id @default(uuid(7)) @db.Uuid
+  /// N1 | N2 | N3
+  level                   String
+  startedAt               DateTime  @map("started_at") @db.Timestamptz(6)
+  endedAt                 DateTime? @map("ended_at") @db.Timestamptz(6)
+  declaredById            String    @map("declared_by_id") @db.Uuid
+  reason                  String
+  offlineKitVersion       String?   @map("offline_kit_version")
+  backlogCount            Int?      @map("backlog_count")
+  reconciliationVersionId String?   @map("reconciliation_version_id") @db.Uuid
+  reconciliationSignedAt  DateTime? @map("reconciliation_signed_at") @db.Timestamptz(6)
+  deviationId             String?   @map("deviation_id") @db.Uuid
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("m7_continuity_activation")
+}
+
+/// Saisie rétrospective après une panne (§3.6 « Retour », REQ-M7-024)
+model M7RetroEntry {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  activationId          String    @map("activation_id") @db.Uuid
+  /// enregistrement saisi (module, type, id) : aucune PII
+  entityRef             String    @map("entity_ref")
+  enteredById           String    @map("entered_by_id") @db.Uuid
+  enteredAt             DateTime  @map("entered_at") @db.Timestamptz(6)
+  /// copie conforme de l'original papier (DocumentVersion)
+  originalScanVersionId String?   @map("original_scan_version_id") @db.Uuid
+  /// seconde personne ≠ enteredById (Annexe 11 §6)
+  verifiedById          String?   @map("verified_by_id") @db.Uuid
+  verifiedAt            DateTime? @map("verified_at") @db.Timestamptz(6)
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([activationId])
+  @@map("m7_retro_entry")
+}
+
+model M7ContinuityTest {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  performedAt     DateTime @map("performed_at") @db.Timestamptz(6)
+  /// tabletop | technical | full
+  type            String
+  result          String
+  reportVersionId String?  @map("report_version_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m7_continuity_test")
+}

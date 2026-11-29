@@ -1,0 +1,741 @@
+{
+  "description": "Dérogations transitoires de la barrière CI (cliquet) : REQ confirmés encore sans test au rapport initial. Une dérogation devenue inutile fait échouer la CI (retrait : `generate --prune-derogations`) ; aucune nouvelle entrée sans accord de l’AQ (changement M7-13). La barrière de déploiement (mode strict) les ignore.",
+  "derogations": [
+    {
+      "code": "REQ-M0-001",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-002",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-004",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-006",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-007",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-024",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-036",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-038",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-039",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-044",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-045",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-046",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-048",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-049",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-050",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-051",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-053",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-054",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-055",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-056",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-057",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M0-059",
+      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-001",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-009",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-010",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-012",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-018",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-027",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-028",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-029",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-030",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-035",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-036",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-040",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M1-042",
+      "reason": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-004",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-005",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-006",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-007",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-008",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-010",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-011",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-014",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-015",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-016",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-017",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-018",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-019",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-020",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-024",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-025",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-026",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-027",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-028",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-029",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-030",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-031",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-032",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-033",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-035",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M2-036",
+      "reason": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-002",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-003",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-005",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-007",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-013",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-014",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-015",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-017",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-018",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-019",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-020",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-021",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M3-022",
+      "reason": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-001",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-002",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-003",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-004",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-005",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-006",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-008",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-010",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-011",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-012",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-013",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-014",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-015",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-016",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-017",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-018",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-019",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-020",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-024",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-025",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-026",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-028",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-029",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-030",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-031",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-033",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-034",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-041",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-042",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-043",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-044",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-046",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-047",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-048",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-049",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-050",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-051",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-053",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-055",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-056",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-057",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-058",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-059",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-060",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-061",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-062",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-063",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-070",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M4-071",
+      "reason": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-001",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-002",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-004",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-005",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-006",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-007",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-009",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-010",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-011",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-012",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-014",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-016",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-017",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-019",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-020",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-021",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-022",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-023",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-024",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-025",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-026",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M5-027",
+      "reason": "Lot du module M5 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-004",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-015",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-020",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-021",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-026",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-027",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-028",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-029",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-031",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-032",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-033",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-034",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M6-035",
+      "reason": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-002",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-003",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-006",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-010",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-012",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-013",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-014",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-016",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-017",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-018",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-019",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-020",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-021",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-023",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-026",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-028",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-029",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-030",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-031",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-032",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-034",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-035",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-037",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-038",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-041",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    },
+    {
+      "code": "REQ-M7-042",
+      "reason": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)"
+    }
+  ]
+}
