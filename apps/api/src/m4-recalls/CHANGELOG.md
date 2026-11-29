@@ -2,6 +2,21 @@
 
 ## Non publié
 
+### [M4-07] Rappel : domaine, états, échéances
+
+- `RecallService` : rappel créé à la signature de l'ERS (jour 0 = `decisionAt`), quantités par lot
+  depuis les mouvements importés ; échéances `M4_RECALL_HC_INITIAL_24H`, `_HC_STRATEGY_72H` (à la
+  minute) et `_COMMS_PRELAUNCH` (échéance = début prévu) ; rapports à Santé Canada demandés à M6
+  (`HC_ROEB`, courriel, mode paquet, adresse prudente QO-41 ; idempotents sur `sourceRef`) ;
+  l'envoi consigné par M6 (`submission.transmission.sent`) marque l'échéance `met` à l'instant
+  prouvé et fait avancer l'état (`hc_notified`, `ready_to_launch`, `final_report_submitted`) ;
+  avis aux clients par classe depuis l'envoi du FRM-0356 initial ; communications FR et EN exigées
+  pour la copie prélancement ; lancement signé et **bloqué** sans copie transmise
+  (`M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY`, 409) ; avis téléphonique exigé pour un type I (QO-41) ;
+  fin signée (type I : `M4_TYPE1_NON_RESPONDERS` sans dérogation), rapport final 30 j, clôture,
+  annulation motivée, rappel ordonné (24 h), rappel simulé annuel (12 mois, QO Q18).
+- Dépôt PostgreSQL : test d'aller-retour sur base jetable.
+
 ### [M4-06] ERS
 
 - `HhaService` : création (classe proposée par l'assistant `proposeRecallClass`, REQ-M4-005),

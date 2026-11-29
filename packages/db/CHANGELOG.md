@@ -1,5 +1,15 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-07] Rappels de M4
+
+- `schema/m4_recalls.prisma` : rappels, lots visés, rapports à Santé Canada, destinataires,
+  communications, vérifications d'efficacité, rappels simulés (M4 §5). Ajouts : `consignees_frozen_at`,
+  `consignees_signature_id` (gel signé de la liste), `cancel_reason`, `ack_token` (accusé par lien
+  unique sans PII), `created_at`. Migration `20261129200700_m4_07_recalls` : clés étrangères
+  `*_xfk` ; contrôles (justification si le niveau détaillant est exclu, rappel ordonné daté,
+  lancement après la décision avec liste gelée, annulation motivée, langue FR/EN) ; **verrou du
+  lancement en base** sans rapport `comms_prelaunch` envoyé (REQ-M4-002) ; aucune suppression.
+
 ## Non publié — [M4-06] ERS de M4
 
 - `schema/m4_complaints.prisma` (ajouté après M4-05) : `M4HealthHazardAssessment`, énumérations

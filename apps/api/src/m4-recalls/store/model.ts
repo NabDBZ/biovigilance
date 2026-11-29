@@ -206,6 +206,128 @@ export interface HhaRow {
   createdAt: Iso;
 }
 
+// ───────────────────────────── Rappels (M4-07 à M4-09) ─────────────────────────────
+
+export type RecallClass = 'I' | 'II' | 'III';
+
+export interface RecallRow {
+  id: UUID;
+  number: string;
+  hhaId: UUID;
+  recallClass: RecallClass;
+  hcAssignedClass: RecallClass | null;
+  levels: string[];
+  retailExclusionJustification: string | null;
+  reason: string;
+  problemIdentifiedAt: Iso;
+  decisionAt: Iso;
+  plannedStartAt: Iso;
+  startedAt: Iso | null;
+  plannedEndAt: Iso;
+  endedAt: Iso | null;
+  orderedByMinister: boolean;
+  orderReceivedAt: Iso | null;
+  publicCommunication: boolean;
+  causesShortage: boolean;
+  shortageId: UUID | null;
+  hcReference: string | null;
+  hcPhoneNotifiedAt: Iso | null;
+  type1WaiverDocVersionId: UUID | null;
+  consigneesFrozenAt: Iso | null;
+  consigneesSignatureId: UUID | null;
+  capaRef: string | null;
+  cancelReason: string | null;
+  status: string;
+  closedAt: Iso | null;
+  createdAt: Iso;
+}
+
+export interface RecallLotRow {
+  id: UUID;
+  recallId: UUID;
+  lotId: UUID;
+  qtyManufacturedOrImported: number;
+  qtyDistributedCa: number;
+  qtyExported: number;
+  qtyOnHandAtDecision: number;
+  distributionFrom: Day;
+  distributionTo: Day | null;
+  qtyReturned: number;
+  qtyDestroyed: number;
+  qtyConsumedOrUnrecoverable: number;
+  qtyUnaccounted: number;
+}
+
+export interface RecallHcReportRow {
+  id: UUID;
+  recallId: UUID;
+  type: string;
+  deadlineId: UUID | null;
+  documentVersionId: UUID;
+  submissionId: UUID | null;
+  sentAt: Iso | null;
+  hcRequestReceivedAt: Iso | null;
+  createdAt: Iso;
+}
+
+export interface ShippedLot {
+  lotId: UUID;
+  qtyUnits: number;
+  firstShip: Day;
+  lastShip: Day;
+}
+
+export interface RecallConsigneeRow {
+  id: UUID;
+  recallId: UUID;
+  customerId: UUID;
+  level: string;
+  shippedByLot: ShippedLot[];
+  notifiedAt: Iso | null;
+  notificationChannel: string | null;
+  ackToken: string | null;
+  ackReceivedAt: Iso | null;
+  response: string | null;
+  qtyReportedOnHand: number | null;
+  qtyReturned: number;
+  followUpCount: number;
+  lastFollowUpAt: Iso | null;
+  returnFormAttachmentId: UUID | null;
+}
+
+export interface RecallCommunicationRow {
+  id: UUID;
+  recallId: UUID;
+  audience: string;
+  language: string;
+  documentVersionId: UUID;
+  copySentToHcAt: Iso | null;
+  sentAt: Iso | null;
+}
+
+export interface EffectivenessCheckRow {
+  id: UUID;
+  recallId: UUID;
+  performedAt: Iso;
+  performedById: UUID;
+  method: string;
+  consigneesTotal: number;
+  notified: number;
+  responded: number;
+  nonResponders: number;
+  result: string;
+  notes: string | null;
+}
+
+export interface MockRecallRow {
+  id: UUID;
+  performedAt: Iso;
+  lotId: UUID;
+  hoursToFullTraceability: Dec;
+  findings: string;
+  documentVersionId: UUID;
+}
+
 /** Tables de M4 (nom du délégué Prisma → ligne). */
 export interface M4Tables {
   m4ImportBatch: ImportBatchRow;
@@ -220,6 +342,13 @@ export interface M4Tables {
   m4Backorder: BackorderRow;
   m4Complaint: ComplaintRow;
   m4HealthHazardAssessment: HhaRow;
+  m4Recall: RecallRow;
+  m4RecallLot: RecallLotRow;
+  m4RecallHcReport: RecallHcReportRow;
+  m4RecallConsignee: RecallConsigneeRow;
+  m4RecallCommunication: RecallCommunicationRow;
+  m4EffectivenessCheck: EffectivenessCheckRow;
+  m4MockRecall: MockRecallRow;
 }
 
 /** Nom d'une table de M4. */

@@ -11,7 +11,11 @@
  * @packageDocumentation
  */
 import type { TxRequestContext, UUID } from '@biovigil/contracts';
-import { icsrCaseCreated, icsrCaseQualityIssueFlagged } from '@biovigil/contracts';
+import {
+  icsrCaseCreated,
+  icsrCaseQualityIssueFlagged,
+  submissionTransmissionSent,
+} from '@biovigil/contracts';
 import { iso, type M4Platform } from './common/platform.js';
 import type { M4Services } from './services.js';
 import type { M4Store } from './store/store.js';
@@ -63,5 +67,15 @@ export function registerM4Subscriptions(p: M4Platform, store: M4Store, services:
       hasAdverseEvent: false,
       m1CaseId: evt.payload.caseId as UUID,
     });
+  });
+
+  // Envoi consigné par M6 (mode paquet : enregistrement manuel de la preuve) → échéances `met`.
+  p.events.subscribe('m4.submission_sent', submissionTransmissionSent, async (evt, ctx) => {
+    const sentAt = evt.payload.sentAt ?? evt.occurredAt;
+    const tctx = ctx as TxRequestContext;
+    const id = evt.payload.submissionId as UUID;
+    for (const handler of services.submissionHandlers()) {
+      if (await handler(tctx, id, sentAt)) return;
+    }
   });
 }

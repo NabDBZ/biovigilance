@@ -4,12 +4,14 @@
  *
  * @packageDocumentation
  */
+import type { TxRequestContext, UUID } from '@biovigil/contracts';
 import { ComplaintService } from './complaints/complaint.service.js';
 import type { M4NumberAllocator } from './common/numbering.js';
 import type { M4Platform } from './common/platform.js';
 import { registerM4Subscriptions } from './subscriptions.js';
 import type { M4Store } from './store/store.js';
 import { HhaService } from './hha/hha.service.js';
+import { RecallService } from './recalls/core/recall.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -20,10 +22,20 @@ export interface M4ServiceDeps {
   subscribe?: boolean;
 }
 
+/** Traitement d'un envoi consigné par M6 ; `true` si la soumission a été reconnue. */
+export type M4SubmissionSentHandler = (
+  tctx: TxRequestContext,
+  submissionId: UUID,
+  sentAt: string,
+) => Promise<boolean>;
+
 /** Services de M4. */
 export interface M4Services {
+  /** Domaines qui suivent leurs soumissions (rappels, incidents RSD, rapports mensuels…). */
+  submissionHandlers(): M4SubmissionSentHandler[];
   complaints: ComplaintService;
   hha: HhaService;
+  recalls: RecallService;
 }
 
 /** Construit les services de M4. */
@@ -31,7 +43,15 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
   const { platform, store, numbers } = deps;
   const complaints = new ComplaintService(platform, store, numbers);
   const hha = new HhaService(platform, store, numbers, complaints);
-  const services: M4Services = { complaints, hha };
+  const recalls = new RecallService(platform, store, numbers);
+  hha.recallFactory = (tctx, h, d) => recalls.createFromHha(tctx, h, d);
+  hha.recallIdFor = async (hhaId) => (await store.find('m4Recall', { hhaId }))[0]?.id ?? null;
+  const services: M4Services = {
+    complaints,
+    hha,
+    recalls,
+    submissionHandlers: () => [(tctx, id, at) => recalls.onSubmissionSent(tctx, id, at)],
+  };
   if (deps.subscribe !== false) registerM4Subscriptions(platform, store, services);
   return services;
 }
