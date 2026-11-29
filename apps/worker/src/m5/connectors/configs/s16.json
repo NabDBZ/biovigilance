@@ -1,0 +1,19 @@
+{
+  "sourceCode": "S16",
+  "jurisdiction": "quebec",
+  "mode": "auto",
+  "_verification": "to_confirm",
+  "pages": [
+    {
+      "url": "https://www.inesss.qc.ca/en/themes/medicaments/drug-products-undergoing-evaluation-and-evaluated/notices-to-the-minister.html",
+      "title": "INESSS — Avis au ministre",
+      "docKind": "list_update",
+      "parser": "inesss"
+    },
+    {
+      "url": "https://www.inesss.qc.ca/thematiques/medicaments/rendez-vous-des-fabricants/tarification.html",
+      "title": "INESSS — Tarification",
+      "docKind": "fee"
+    }
+  ]
+}

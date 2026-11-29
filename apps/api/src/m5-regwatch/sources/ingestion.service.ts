@@ -39,6 +39,21 @@ import type {
   WatchlistEntryRow,
 } from '../store/store.js';
 import { raiseAlert } from '../watch/alerts.js';
+import type { ReferenceService } from '../reference/reference.service.js';
+import { ObservationApplier } from './observations.js';
+
+/** Options d'application d'une exécution (commande `apply_run` du travailleur). */
+export interface ApplyRunOptions {
+  /** Identifiant réservé par `POST /sources/:code/run` ou `/upload`. */
+  runId?: string;
+  /** Curseur à conserver (état des observations pour la comparaison suivante). */
+  cursor?: { state: Record<string, unknown> };
+  /**
+   * Téléversement dont la permission (`m5.source.upload`) a déjà été contrôlée à la demande :
+   * le contexte porte l'utilisateur, aucune nouvelle vérification.
+   */
+  preauthorized?: boolean;
+}
 
 /** Changement d'une observation (forme du moteur du travailleur). */
 export interface ObservedChangeInput {
@@ -86,10 +101,15 @@ const SOURCE_MAP: Record<string, SearchRecordSource> = {
 
 /** Service d'ingestion. */
 export class IngestionService {
+  private readonly extra: ObservationApplier;
+
   constructor(
     private readonly p: M5Platform,
     private readonly store: M5Store,
-  ) {}
+    reference?: ReferenceService,
+  ) {
+    this.extra = new ObservationApplier(p, store, reference);
+  }
 
   /** Source (créée **désactivée** si absente, QO-57). */
   async ensureSource(
@@ -126,12 +146,13 @@ export class IngestionService {
     ctx: RequestContext,
     sourceCode: string,
     run: IngestionRunInput,
+    opts: ApplyRunOptions = {},
   ): Promise<IngestionRunRow> {
-    const permission = run.trigger === 'upload' ? 'm5.source.upload' : null;
+    const permission = run.trigger === 'upload' && !opts.preauthorized ? 'm5.source.upload' : null;
     return write(this.p, ctx, permission, undefined, async (tctx) => {
       const now = this.p.clock.now();
       const source = await this.ensureSource(tctx, sourceCode, run.connectorKey);
-      const runId = newId(this.p.clock);
+      const runId = opts.runId ?? newId(this.p.clock);
       const detailId = newId(this.p.clock);
       const performedBy = run.trigger === 'upload' ? 'user' : `connector:${run.connectorKey}`;
       const sr = run.searchRecord ?? {
@@ -179,7 +200,7 @@ export class IngestionService {
             ? 'skipped_unchanged'
             : run.status,
         trigger: run.trigger,
-        cursor: null,
+        cursor: failed ? null : ((opts.cursor as never) ?? null),
         itemsFetched: run.itemsFetched,
         itemsNew: run.itemsNew,
         itemsChanged: run.itemsChanged,
@@ -250,6 +271,12 @@ export class IngestionService {
     c: ObservedChangeInput,
   ) {
     if (c.change.kind === 'unchanged') return;
+    if (this.extra.handles(c.observation.table)) {
+      await this.extra.apply(tctx, source, runId, c);
+      return;
+    }
+    // Disparition d'un produit, d'un rappel ou d'un avis : historique conservé, rien à créer.
+    if (c.change.kind === 'removed') return;
     const n = c.observation.normalized;
     const now = this.p.clock.now();
     if (c.observation.table === 'externalProducts') {
@@ -306,7 +333,7 @@ export class IngestionService {
       await this.store.recalls.save(tctx, row);
       if (c.change.kind === 'new') await this.matchRecall(tctx, row, runId);
     } else if (c.observation.table === 'regulatoryItems') {
-      await this.applyRegulatoryItem(tctx, source, n);
+      await this.applyRegulatoryItem(tctx, source, n, c.observation.contentHash);
     }
   }
 
@@ -422,16 +449,28 @@ export class IngestionService {
     tctx: TxRequestContext,
     source: SourceRow,
     n: Record<string, unknown>,
+    contentHash: string,
   ) {
     const externalId = String(n.externalId);
-    const contentHash = String(n.contentHash ?? JSON.stringify(n).length);
+    const proposals = (n.referenceProposals as Record<string, unknown>[] | undefined) ?? [];
+    for (const proposal of proposals) await this.extra.proposeReference(tctx, proposal);
     const exists =
-      (await this.store.regulatoryItems.list({ sourceId: source.id, externalId })).length > 0;
+      (await this.store.regulatoryItems.list({ sourceId: source.id, externalId, contentHash }))
+        .length > 0;
     if (exists) return;
     const today = torontoDay(this.p.clock.now());
     const docKind = (n.docKind as M5DocKind) ?? 'notice';
+    // Une de nos molécules citée dans le texte (ex. avis de l'INESSS, S16) : portée 3, `high`.
+    const text = String(n.searchText ?? n.title ?? '').toLowerCase();
+    const molecule = (await this.watch('ingredient', 'our_molecule')).find((w) =>
+      text.includes(w.value.toLowerCase()),
+    );
     const s = scoreItem({
-      scope: 2,
+      scope: molecule
+        ? 3
+        : [0, 1, 2, 3].includes(Number(n.scope))
+          ? (Number(n.scope) as 0 | 1 | 2 | 3)
+          : 2,
       docKind,
       today,
       effectiveDate: (n.effectiveDate as string | null) ?? null,
@@ -443,7 +482,7 @@ export class IngestionService {
       externalId,
       title: String(n.title),
       url: String(n.url),
-      jurisdiction: 'federal',
+      jurisdiction: (n.jurisdiction as RegulatoryItemRow['jurisdiction']) ?? 'federal',
       docKind,
       publishedAt: n.publishedAt ? dayToDate(String(n.publishedAt)) : null,
       effectiveDate: n.effectiveDate ? dayToDate(String(n.effectiveDate)) : null,
@@ -456,9 +495,10 @@ export class IngestionService {
       nature: s.nature,
       urgency: s.urgency,
       score: s.score,
-      impact: s.impact,
-      impactRationale:
-        'score automatique (§3.5) ; portée 2 par défaut, à corriger par l’évaluateur',
+      impact: molecule && !['critical', 'high'].includes(s.impact) ? 'high' : s.impact,
+      impactRationale: molecule
+        ? `score automatique (§3.5) ; molécule suivie citée : ${molecule.label}`
+        : 'score automatique (§3.5) ; portée par défaut, à corriger par l’évaluateur',
       affectedAreas: [],
       affectedModules: [],
       affectedAuthorizationIds: [],
@@ -473,11 +513,11 @@ export class IngestionService {
     await audit(this.p, tctx, {
       action: 'create',
       entity: m5Ref('regulatory_item', row.id),
-      after: { score: s.score, impact: s.impact },
+      after: { score: s.score, impact: row.impact },
     });
     await publish(this.p, tctx, regwatchRegchangeDetected, {
       itemId: row.id as UUID,
-      impact: s.impact,
+      impact: row.impact,
       affectedModules: [],
       ...(n.effectiveDate ? { effectiveDate: String(n.effectiveDate) } : {}),
       ...(n.commentDeadline ? { commentDeadline: String(n.commentDeadline) } : {}),
@@ -489,11 +529,11 @@ export class IngestionService {
         day0: String(n.commentDeadline),
       });
     }
-    if (['critical', 'high'].includes(s.impact)) {
+    if (['critical', 'high'].includes(row.impact)) {
       await raiseAlert(this.p, this.store, tctx, {
         type: 'regulatory_change',
-        severity: s.impact === 'critical' ? 'critical' : 'high',
-        dedupKey: `regulatory_change:${row.id}`,
+        severity: row.impact === 'critical' ? 'critical' : 'high',
+        dedupKey: `regulatory_change:${source.code}:${externalId}:${contentHash.slice(0, 16)}`,
         title: row.title.slice(0, 200),
         summary: `Changement réglementaire détecté (score ${s.score}).`,
         entityType: 'M5RegulatoryItem',

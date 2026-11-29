@@ -25,6 +25,7 @@ import {
 import { RequirePermission, toServiceContext } from '@biovigil/identity/guard';
 import { parseInput } from './common/platform.js';
 import type { M5Services } from './services.js';
+import { M5_VEILLE_CONTROLLERS } from './m5-regwatch.veille.controllers.js';
 
 /** Jeton des services de M5. */
 export const M5_SERVICES = 'biovigil:m5:Services';
@@ -273,4 +274,5 @@ export const M5_CONTROLLERS = [
   M5ReferenceController,
   M5TimelineController,
   M5ReportingController,
+  ...M5_VEILLE_CONTROLLERS,
 ];

@@ -1,0 +1,19 @@
+{
+  "sourceCode": "S18",
+  "jurisdiction": "quebec",
+  "mode": "auto",
+  "_verification": "to_confirm",
+  "_note": "Format XML de LégisQuébec non vérifié : lecture HTML.",
+  "pages": [
+    {
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-29.01",
+      "title": "Loi sur l'assurance médicaments (A-29.01)",
+      "docKind": "act"
+    },
+    {
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-29.01,%20r.%202",
+      "title": "Règlement A-29.01, r. 2",
+      "docKind": "act"
+    }
+  ]
+}

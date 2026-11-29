@@ -1,0 +1,15 @@
+{
+  "sourceCode": "S15",
+  "jurisdiction": "quebec",
+  "mode": "manual",
+  "_verification": "to_confirm",
+  "_note": "Mode manuel par défaut : plusieurs pages ont refusé la lecture automatisée le 28 nov. 2026 ; formats des fichiers à confirmer (QO-5).",
+  "pages": [
+    {
+      "url": "https://ramq.gouv.qc.ca/fr/professionnels/pharmaciens/medicaments/Pages/liste-medicaments.aspx",
+      "title": "RAMQ — Liste des médicaments",
+      "docKind": "list_update",
+      "parser": "ramq"
+    }
+  ]
+}

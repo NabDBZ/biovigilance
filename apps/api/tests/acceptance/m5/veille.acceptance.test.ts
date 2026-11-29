@@ -109,7 +109,7 @@ describe('Fonctionnalité: Veille concurrentielle et réglementaire du module M5
         type: 'alert',
         id: (alert?.id ?? '') as never,
       })
-    )[0];
+    ).find((d) => d.rule === 'M5_LABEL_SYNC_LICENSOR_30D');
     expect(dl?.rule).toBe('M5_LABEL_SYNC_LICENSOR_30D');
     expect(torontoDay(dl?.dueAt ?? '')).toBe('2028-10-01');
   });
