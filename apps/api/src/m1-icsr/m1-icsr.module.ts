@@ -22,6 +22,8 @@ import { meddraProviders, type M1MeddraConfig } from './meddra/meddra.providers.
 import { intakeProviders, type M1IntakeConfig } from './intake/intake.providers.js';
 import { narrativeProviders } from './narrative/narrative.providers.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
+import { submissionProviders } from './submission/submission.providers.js';
+import type { M1SubmissionDeps } from './submission/submission.service.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
 export interface M1FactoryDef<T> {
@@ -40,6 +42,8 @@ export interface M1IcsrModuleConfig {
   meddra?: M1MeddraConfig;
   /** Réception (lot M1-15) : boîte PV, pièces jointes, registre d'ingestion. */
   intake?: M1IntakeConfig;
+  /** Soumission E2B (lot M1-27) : messages, client de M6, dépôt du XML, lecture des ACK. */
+  submission?: M1SubmissionDeps;
 }
 
 function provider<T>(token: string, def: T | M1FactoryDef<T>): Provider {
@@ -89,6 +93,7 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...(config.submission ? submissionProviders(config.submission) : []),
     ];
     return {
       module: M1IcsrModule,

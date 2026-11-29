@@ -6,17 +6,21 @@
  *
  * @packageDocumentation
  */
+import { CasesController } from './cases/cases.controller.js';
 import { CausalityController } from './causality/causality.controller.js';
 import { IntakeReceptionController } from './intake/intake.controller.js';
 import { MeddraController } from './meddra/meddra.controller.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
 import { NarrativeController } from './narrative/narrative.controller.js';
+import { SubmissionController } from './submission/submission.controller.js';
 
 /** Contrôleurs de M1 (ordre sans importance). */
 export const M1_CONTROLLERS = [
+  CasesController,
   IntakeReceptionController,
   MeddraController,
   MeddraUpversionController,
   NarrativeController,
   CausalityController,
+  SubmissionController,
 ] as const;

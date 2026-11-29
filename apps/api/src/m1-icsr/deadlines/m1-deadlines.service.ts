@@ -401,8 +401,14 @@ export class M1DeadlineScheduler implements ReportabilityScheduler {
     tctx: TxRequestContext,
     deadlineId: UUID,
     ackRef: string,
+    metAt?: IsoInstant,
   ): Promise<DeadlineView> {
-    return this.p.deadlines.markMet(tctx, deadlineId, { kind: 'submission_ack', ref: ackRef });
+    return this.p.deadlines.markMet(tctx, deadlineId, {
+      kind: 'submission_ack',
+      ref: ackRef,
+      // INT-03 : instant de la preuve (réception officielle par Santé Canada), pas de l'appel.
+      ...(metAt ? { metAt } : {}),
+    });
   }
 
   /** Tentatives de suivi (`M1_INT_FOLLOWUP_ATTEMPTS` : 1re demande à J+3 ; relances J+14, J+28). */

@@ -59,6 +59,9 @@ importers:
       '@biovigil/documents':
         specifier: workspace:*
         version: link:../../packages/documents
+      '@biovigil/e2b':
+        specifier: workspace:*
+        version: link:../../packages/e2b
       '@biovigil/esign':
         specifier: workspace:*
         version: link:../../packages/esign
@@ -114,9 +117,6 @@ importers:
       '@biovigil/config-eslint':
         specifier: workspace:*
         version: link:../../packages/config-eslint
-      '@biovigil/e2b':
-        specifier: workspace:*
-        version: link:../../packages/e2b
       '@biovigil/m6-simulator':
         specifier: workspace:*
         version: link:../../tools/m6-simulator
