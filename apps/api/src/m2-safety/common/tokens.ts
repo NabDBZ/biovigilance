@@ -1,0 +1,18 @@
+/**
+ * Jetons d'injection Nest des services de M2.
+ *
+ * @packageDocumentation
+ */
+export const M2_TOKENS = {
+  platform: 'biovigil:m2:Platform',
+  store: 'biovigil:m2:Store',
+  services: 'biovigil:m2:Services',
+  reference: 'biovigil:m2:ReferenceService',
+  scheduler: 'biovigil:m2:AsrScheduler',
+  exposure: 'biovigil:m2:ExposureService',
+  compilation: 'biovigil:m2:CompilationService',
+  reports: 'biovigil:m2:ReportWorkflowService',
+  notices: 'biovigil:m2:SignificantChangeService',
+  hcRequests: 'biovigil:m2:HcRequestService',
+  signals: 'biovigil:m2:SignalService',
+} as const;

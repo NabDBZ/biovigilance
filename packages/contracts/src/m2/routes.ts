@@ -12,6 +12,7 @@
  */
 import type { z } from 'zod';
 import { pageSchema } from '../common.js';
+import { signatureChallengeSchema } from '../esign.js';
 import type { ApiResponseDef, ApiRouteDef, HttpMethod } from '../api/route.js';
 import type { SafetyEventName } from '../events/m2.js';
 import type { M2PermissionCode } from './permissions.js';
@@ -106,6 +107,16 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     params: id,
     query: s.m2PeriodsQuerySchema,
     ok: s.m2PeriodsResponseSchema,
+    tag: 'reference',
+  }),
+  route('post', '/schedules/{id}/sign-challenge', {
+    op: 'm2CreateScheduleSignChallenge',
+    summary: 'Défi de signature `approved` du calendrier (instantané calculé par M2)',
+    access: 'm2.schedule.approve',
+    params: id,
+    body: s.m2SignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
     tag: 'reference',
   }),
   route('post', '/schedules/{id}/approve', {
@@ -209,6 +220,16 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     body: s.m2SignificantChangeConclusionBodySchema,
     ok: s.m2SignificantChangeConclusionResultSchema,
     events: ['safety.significant_change.concluded'],
+    tag: 'reports',
+  }),
+  route('post', '/reports/{id}/sign-challenge', {
+    op: 'm2CreateReportSignChallenge',
+    summary: 'Défi de signature du document du rapport (`authored`, `reviewed`, `approved`)',
+    access: 'm2.report.edit',
+    params: id,
+    body: s.m2SignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
     tag: 'reports',
   }),
   route('post', '/reports/{id}/transition', {

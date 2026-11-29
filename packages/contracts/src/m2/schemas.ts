@@ -141,6 +141,9 @@ export const m2ScheduleSchema = z
     contractedPartnerId: uuidSchema.nullable(),
     justification: z.string().nullable(),
     approvedDocumentVersionId: uuidSchema.nullable(),
+    /** Approbation signée (`approved`, pv_head) de l'instantané du calendrier (M2-03). */
+    approvedAt: isoInstantSchema.nullable().optional(),
+    approvedSignatureId: uuidSchema.nullable().optional(),
     active: z.boolean(),
     ...audit,
   })
@@ -170,6 +173,14 @@ export const m2PeriodsResponseSchema = z
         .strict(),
     ),
   })
+  .strict();
+
+/**
+ * Corps de `POST …/sign-challenge` (DC-M0-ESIGN : le défi est créé par M2, qui calcule
+ * l'instantané ou désigne la version de document côté serveur).
+ */
+export const m2SignChallengeBodySchema = z
+  .object({ meaning: z.enum(['authored', 'reviewed', 'approved']) })
   .strict();
 
 /** Corps d'un endpoint qui signe : preuve e-sign seule. */

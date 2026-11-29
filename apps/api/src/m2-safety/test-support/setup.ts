@@ -1,0 +1,99 @@
+/**
+ * Banc d'essai de M2 sur les simulacres de `@biovigil/testing` : cœur de plateforme (audit
+ * chaîné, outbox, autorisation), simulacres métier (esign + OIDC factice, échéances, tâches,
+ * documents), dépôt en mémoire et services de M2. Données synthétiques seulement.
+ *
+ * @packageDocumentation
+ */
+import type { EsignProof, RequestContext, SignatureChallenge, UUID } from '@biovigil/contracts';
+import { M2_DEADLINE_RULES, M2_MANIFEST } from '@biovigil/contracts/m2';
+import { InMemoryHolidayProvider } from '@biovigil/deadlines';
+import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
+import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing/business';
+import type { M2Platform } from '../common/platform.js';
+import { createM2Services, type M2Services, type M2ServicesDeps } from '../services.js';
+import { InMemoryM2Store } from '../store/store.js';
+
+/** Substances et présentations synthétiques (UUID v7 fixes, aucun lien avec un produit réel). */
+export const SYNTH = {
+  methylphenidate: '019ac200-0000-7000-8000-000000000001' as UUID,
+  tapentadol: '019ac200-0000-7000-8000-000000000002' as UUID,
+  oxycodone: '019ac200-0000-7000-8000-000000000003' as UUID,
+  din99999901: '019ac200-0000-7000-8000-000000000101' as UUID,
+  din99999902: '019ac200-0000-7000-8000-000000000102' as UUID,
+  evidence: '019ac200-0000-7000-8000-000000000201' as UUID,
+} as const;
+
+/** Banc d'essai de M2. */
+export interface M2TestBed extends M2Services {
+  core: InMemoryCore;
+  biz: InMemoryBusiness;
+  clock: FakeClock;
+  platform: M2Platform;
+  store: InMemoryM2Store;
+  /** Contexte d'un utilisateur synthétique ayant ces rôles (même identité pour mêmes rôles). */
+  as(...roles: string[]): RequestContext;
+  /** Contexte système (travailleur). */
+  system(): RequestContext;
+  /** Preuve e-sign d'un défi (jeton OIDC factice frais avec MFA). */
+  proof(ctx: RequestContext, challenge: SignatureChallenge): EsignProof;
+}
+
+/** Options du banc. */
+export type M2TestBedOptions = Omit<M2ServicesDeps, 'platform' | 'store'>;
+
+/** Crée le banc d'essai (horloge fixée à `now`). */
+export function createM2TestBed(
+  now = '2027-07-02T18:00:00Z',
+  deps: Partial<M2TestBedOptions> = {},
+): M2TestBed {
+  const clock = new FakeClock(new Date(now));
+  const core = createInMemoryCore({
+    clock,
+    manifests: [M2_MANIFEST],
+    actor: { roles: ['pv_head'] },
+  });
+  const biz = createInMemoryBusiness({
+    core,
+    rules: M2_DEADLINE_RULES,
+    holidays: new InMemoryHolidayProvider([]),
+  });
+  const platform: M2Platform = {
+    clock,
+    transactions: core.transactions,
+    audit: core.audit,
+    events: core.events.forModule('m2'),
+    authz: core.authz,
+    esign: biz.esign,
+    deadlines: biz.deadlines.forModule('m2'),
+    tasks: biz.tasks,
+    storage: core.storage,
+    documents: biz.documents,
+    settings: core.settings,
+  };
+  const store = new InMemoryM2Store((tx, fn) => core.transactions.onRollback(tx, fn));
+  const services = createM2Services({ ...deps, platform, store } as M2ServicesDeps);
+  const actors = new Map<string, RequestContext>();
+  return {
+    ...services,
+    core,
+    biz,
+    clock,
+    platform,
+    store,
+    as: (...roles) => {
+      const key = roles.join('+');
+      let ctx = actors.get(key);
+      if (!ctx) actors.set(key, (ctx = core.context({ actor: { roles } })));
+      return ctx;
+    },
+    system: () => core.context({ actor: { kind: 'system', roles: [], permissions: [] } }),
+    proof: (ctx, challenge) => ({
+      challengeId: challenge.challengeId,
+      idToken: biz.oidc.issueIdToken({
+        sub: ctx.actor.id,
+        nonce: biz.esign.nonceOf(challenge.challengeId) ?? '',
+      }),
+    }),
+  };
+}

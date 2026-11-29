@@ -98,7 +98,13 @@ export const M2_SUBSCRIPTIONS: readonly EventSubscriptionDef[] = [
 export const M2_MANIFEST: BiovigilModuleManifest = defineManifest({
   module: 'm2',
   contractsVersion: M2_CONTRACTS_VERSION,
-  permissions: [...M2_PERMISSIONS],
+  // Le manifeste porte la forme stricte `PermissionDef` ; les rôles conditionnels (ABAC) restent
+  // décrits par `M2_PERMISSIONS` et appliqués par les politiques de M2.
+  permissions: M2_PERMISSIONS.map((p) => ({
+    code: p.code,
+    labelKey: p.labelKey,
+    defaultRoles: [...p.defaultRoles],
+  })),
   entityTypes: [...M2_ENTITY_TYPES],
   deadlineRules: [...M2_DEADLINE_RULES],
   events: [...M2_EVENTS],

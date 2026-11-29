@@ -1,0 +1,9 @@
+---
+'@biovigil/contracts': minor
+---
+
+[M2-03 à M2-08] Contrats de M2 : `approvedAt` et `approvedSignatureId` (facultatifs) dans la vue
+`Schedule` ; défis de signature `POST /schedules/{id}/sign-challenge` et
+`POST /reports/{id}/sign-challenge` (`m2SignChallengeBodySchema`) ; le manifeste de M2 publie ses
+permissions sous la forme stricte `PermissionDef` (les rôles conditionnels restent dans
+`M2_PERMISSIONS`), sans quoi le manifeste était refusé au démarrage de l'API.

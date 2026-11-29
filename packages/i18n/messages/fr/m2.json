@@ -5,5 +5,22 @@
   },
   "nav": {
     "main": "Rapports et signaux"
+  },
+  "errors": {
+    "append_only": "Enregistrement en ajout seulement : modification refusée.",
+    "duplicate": "Enregistrement en double.",
+    "duplicate_id": "Identifiant en double.",
+    "duplicate_number": "Numéro en double.",
+    "duplicate_reference_date": "Une date de référence existe déjà pour cette substance.",
+    "gap_detected": "Écart entre les périodes : la nouvelle période doit commencer le lendemain de la précédente.",
+    "invalid_input": "Données invalides.",
+    "not_found": "Enregistrement introuvable.",
+    "period_overlap": "Cette période chevauche une période existante du calendrier.",
+    "platform_service_missing": "Service de plateforme non disponible.",
+    "reference_date_not_found": "Aucune date de référence pour cette substance.",
+    "schedule_already_approved": "Ce calendrier est déjà approuvé.",
+    "schedule_changed": "Le calendrier a changé depuis la création du défi de signature.",
+    "schedule_inactive": "Ce calendrier n'est plus actif.",
+    "schedule_not_found": "Calendrier introuvable."
   }
 }

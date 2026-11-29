@@ -5,5 +5,22 @@
   },
   "nav": {
     "main": "Reports and signals"
+  },
+  "errors": {
+    "append_only": "Append-only record: change refused.",
+    "duplicate": "Duplicate record.",
+    "duplicate_id": "Duplicate identifier.",
+    "duplicate_number": "Duplicate number.",
+    "duplicate_reference_date": "A reference date already exists for this substance.",
+    "gap_detected": "Gap between periods: the new period must start the day after the previous one.",
+    "invalid_input": "Invalid input.",
+    "not_found": "Record not found.",
+    "period_overlap": "This period overlaps an existing period of the schedule.",
+    "platform_service_missing": "Platform service unavailable.",
+    "reference_date_not_found": "No reference date for this substance.",
+    "schedule_already_approved": "This schedule is already approved.",
+    "schedule_changed": "The schedule changed since the signature challenge was created.",
+    "schedule_inactive": "This schedule is no longer active.",
+    "schedule_not_found": "Schedule not found."
   }
 }
