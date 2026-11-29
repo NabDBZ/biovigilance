@@ -14,6 +14,7 @@ import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing
 import { M3_APP_MANIFEST } from '../common/manifest.js';
 import { newId, type M3Platform } from '../common/platform.js';
 import { FakePubmedConnector } from '../connectors/pubmed/fake.js';
+import { FakeWatermarker } from '../copies/watermark.js';
 import { createM3Services, type M3Services } from '../services.js';
 import type { SourceRow } from '../store/model.js';
 import { InMemoryM3Store } from '../store/store.js';
@@ -127,6 +128,8 @@ export async function createM3TestBed(now = '2027-01-15T12:00:00Z'): Promise<M3T
     m1,
     pubmed,
     documents,
+    watermarker: new FakeWatermarker(),
+    userName: async (id) => `Utilisateur ${id.slice(-4)}`,
   };
   const store = new InMemoryM3Store(onRollback);
   const system = () =>

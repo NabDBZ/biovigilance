@@ -14,6 +14,8 @@ import { M3DailyProcessorService } from './runs/daily.js';
 import { DedupeService } from './dedupe/dedupe.service.js';
 import { ArticleService } from './articles/article.service.js';
 import { ScreeningService } from './screening/l1/screening.service.js';
+import { CopyService } from './copies/copy.service.js';
+import { RefusingWatermarker } from './copies/watermark.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -32,6 +34,7 @@ export interface M3Services {
   dedupe: DedupeService;
   articles: ArticleService;
   screening: ScreeningService;
+  copies: CopyService;
 }
 
 /** Construit les services de M3. */
@@ -45,5 +48,10 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
   runs.ingestor = dedupe;
   const articles = new ArticleService(platform, store, dedupe);
   const screening = new ScreeningService(platform, store, articles);
-  return { strategies, runs, coverage, daily, dedupe, articles, screening };
+  const copies = new CopyService(
+    platform,
+    store,
+    platform.watermarker ?? new RefusingWatermarker(),
+  );
+  return { strategies, runs, coverage, daily, dedupe, articles, screening, copies };
 }

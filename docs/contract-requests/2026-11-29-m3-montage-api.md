@@ -23,4 +23,8 @@ Les endpoints qui signent reçoivent `esign: EsignProof` ; le défi est créé c
 
 Écrans M3-15 : `GET /runs/{id}`, `GET /outcomes?substanceId&type`, `GET /local-sources`, `GET /dashboard` (synthèse des files, échéances et alertes) ; ajoutées localement (lecture seule, permissions existantes). **Proposé** : les ajouter à `M3_ROUTES`.
 
+## 5. Moteur de filigrane PDF
+
+Le filigrane des textes intégraux (§3.5, REQ-M3-013, REQ-M3-023) est apposé côté serveur sur chaque page. `pdf-lib` (1.17.1) est déjà une dépendance de `@biovigil/documents`, pas de `apps/api` (fichier non possédé par M3). **Proposé** : ajouter `pdf-lib` à `apps/api/package.json` (M3 livre alors `PdfLibWatermarker` derrière l'interface `M3Watermarker`), ou exposer une fonction de filigrane dans `@biovigil/documents/render/pdf`. En attendant, `RefusingWatermarker` refuse l'affichage (jamais de copie sans filigrane).
+
 - **Décision M0** : _à trancher._

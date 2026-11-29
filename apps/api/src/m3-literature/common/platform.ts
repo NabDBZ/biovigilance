@@ -38,6 +38,7 @@ import {
 import { torontoDateOf } from '@biovigil/contracts/m3';
 import type { M3M1Port } from '../adapters/m1/m1.port.js';
 import type { PubmedConnector } from '../connectors/pubmed/connector.js';
+import type { M3Watermarker } from '../copies/watermark.js';
 
 /** Exécution d'une unité de travail transactionnelle (Prisma `$transaction` en production). */
 export interface M3TransactionRunner {
@@ -91,6 +92,10 @@ export interface M3Platform {
   pubmed: PubmedConnector;
   documents: M3DocumentPort;
   signals?: M3SignalLookup;
+  /** Filigrane des textes intégraux (absent : refus d'afficher, valeur prudente). */
+  watermarker?: M3Watermarker;
+  /** Nom affiché d'un utilisateur (filigrane) ; absent : identifiant. */
+  userName?: (id: UUID) => Promise<string | undefined>;
 }
 
 /** UUID v7 (horodatage ms + aléa), généré côté application. */

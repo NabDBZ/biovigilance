@@ -1,5 +1,10 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-11] Textes intégraux et droits d'auteur
+
+- `CopyService` : copie avec voie d'obtention obligatoire (licence notée pour l'accès libre, licence référencée vérifiée, devise du coût), demande et réception (`M3_LIT_FULLTEXT_REQUEST` satisfaite, `M3_LIT_L2_REVIEW` planifiée au jour de réception, base du jour 0 « texte intégral »), affichage et téléchargement filigranés sur chaque page (« Copie à usage interne de pharmacovigilance — Biomed — {utilisateur} — {date} »), audités (`export`, `kind: view|download`), réservés à `m3.copy.view` ; fourniture à Santé Canada journalisée (demande, licence, fondement) ; registre des licences avec conflit de conservation (< 25 ans) signalé.
+- Interface `M3Watermarker` : `RefusingWatermarker` par défaut (refus d'afficher sans moteur PDF, demande §5), `FakeWatermarker` en test.
+
 ## Non publié — [M3-08] Tri de niveau 1
 
 - `ArticleService` : `GET /articles` (recherche sur le titre et le résumé seulement, `m3.fulltext.indexing=false`), `GET /articles/:id` (tris, issues, copies ; contact de l'auteur **masqué**), `POST /articles/manual` (dédoublonnage, contact chiffré par `PiiCrypto`, réception par le tiers sous contrat = jour 0 de `M3_LIT_L1_SCREEN`) ; rattachement aux substances par les exécutions, sinon par les termes de la stratégie active.
