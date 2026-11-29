@@ -1,6 +1,6 @@
 {
   "name": "@biovigil/deadlines",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Moteur d'échéances réglementaires de BioVigil : calcul pur (compute), service persistant (schedule, markMet, waive, restart), travailleur planifié des rappels et escalades, jours fériés (propriété de M0).",
   "private": true,
   "type": "module",

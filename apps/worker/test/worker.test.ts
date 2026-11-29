@@ -22,6 +22,8 @@ import {
   waitFor,
 } from './helpers.js';
 
+const PV_HEAD = '0190d000-0000-7000-8000-0000000000c1' as UUID;
+
 describe.skipIf(!hasServices)('travailleur : démarrage et arrêt', () => {
   let db: { url: string; drop: () => Promise<void> };
   let prisma: PrismaClient;
@@ -29,6 +31,27 @@ describe.skipIf(!hasServices)('travailleur : démarrage et arrêt', () => {
   beforeAll(async () => {
     db = await createMigratedDb('run');
     prisma = new PrismaClient({ datasourceUrl: db.url });
+    await prisma.user.create({
+      data: {
+        id: PV_HEAD,
+        oidcIssuer: 'https://idp.exemple.test',
+        oidcSubject: 'sub-pvhead',
+        email: 'pvhead@exemple.test',
+        displayName: 'Responsable PV synthétique',
+        status: 'active',
+      },
+    });
+    await prisma.role.create({
+      data: { code: 'pv_head', labelKey: 'core.roles.pv_head', privileged: false, permissions: [] },
+    });
+    await prisma.userRoleAssignment.create({
+      data: {
+        userId: PV_HEAD,
+        roleCode: 'pv_head',
+        requestedBy: PV_HEAD,
+        validFrom: new Date('2020-01-01T00:00:00Z'),
+      },
+    });
   });
 
   afterAll(async () => {
@@ -88,6 +111,14 @@ describe.skipIf(!hasServices)('travailleur : démarrage et arrêt', () => {
       return Boolean(ev?.publishedAt);
     });
     expect(ticks.some((m) => m === 1)).toBe(true);
+    // Escalades notifiées en interne au pv_head actif (pont des notifications, M0-47).
+    await waitFor(
+      async () => (await prisma.notification.count({ where: { recipientId: PV_HEAD } })) >= 2,
+    );
+    const notes = await prisma.notification.findMany({ where: { recipientId: PV_HEAD } });
+    expect(
+      notes.every((n) => n.templateCode === 'core.deadline_escalated' && n.channel === 'in_app'),
+    ).toBe(true);
     signals.emit('SIGTERM');
     await running.stopped;
     await running.stop(); // idempotent

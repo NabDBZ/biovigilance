@@ -35,6 +35,7 @@ export class DeadlineSchedulerRunner {
   constructor(opts: DeadlineSchedulerRunnerOptions) {
     this.opts = opts;
     this.queue = new Queue(opts.queueName ?? DEADLINES_QUEUE, { connection: opts.connection });
+    this.queue.on('error', (error) => opts.onError?.(error));
   }
 
   /** Enregistre la tâche répétée et démarre le consommateur. */
@@ -55,6 +56,7 @@ export class DeadlineSchedulerRunner {
     );
     this.worker.on('failed', (_job, error) => this.opts.onError?.(error));
     this.worker.on('error', (error) => this.opts.onError?.(error));
+    await this.worker.waitUntilReady();
   }
 
   /** Arrête le consommateur (attend le cycle en cours) et ferme la file. */

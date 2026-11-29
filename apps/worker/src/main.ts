@@ -16,6 +16,8 @@ import { createWorker, type Worker, type WorkerOptions } from './worker.js';
 export const workerEnvSchema = baseEnvSchema.extend({
   REDIS_URL: z.string().url(),
   WORKER_TICK_EVERY_MS: z.coerce.number().int().min(1000).optional(),
+  /** URL de base de l'interface web (lien des courriels ; aucun secret). */
+  WEB_BASE_URL: z.string().url().optional(),
 });
 
 /** Émetteur de signaux (le processus, ou un double de test). */
@@ -44,6 +46,7 @@ export async function runWorker(
     prisma,
     redisUrl: config.REDIS_URL,
     ...(config.WORKER_TICK_EVERY_MS ? { tickEveryMs: config.WORKER_TICK_EVERY_MS } : {}),
+    ...(config.WEB_BASE_URL ? { webBaseUrl: config.WEB_BASE_URL } : {}),
     onError: (error) => {
       // Codes seulement : jamais le message (il pourrait contenir une donnée).
       const code = (error as { code?: string })?.code ?? (error as Error)?.name ?? 'Error';

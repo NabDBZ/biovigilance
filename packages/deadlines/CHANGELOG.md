@@ -1,5 +1,9 @@
 # Changelog — @biovigil/deadlines
 
+## 0.3.1 — M0-47 (2026-11-29)
+
+- `DeadlineSchedulerRunner.start` attend que le consommateur BullMQ soit prêt ; erreurs de la file transmises à `onError`.
+
 ## 0.3.0 — M0-45 Service d'échéances (2026-11-29)
 
 - `PrismaDeadlineService` (table `deadlines`) : `schedule` (règle du manifeste du module appelant seulement, `forModule(m)` ; règle inconnue `RULE_UNKNOWN` ; preuve du jour 0 obligatoire ; `dueAt` réservé à `explicit` ; idempotent sur règle + entité + jour 0 sous verrou consultatif), instantané figé `rule_snapshot` (définition, entrées, flags lus, plan des rappels et escalades) et `rule_version` ; `markMet` réservé au module propriétaire (INT-03), preuve admise par la règle, `metAt` (instant de la preuve, jamais futur) et `met_evidence`, `missed` conservé avec `met_at` et `late_by_minutes` (M0 §3.3) ; preuve `manual_with_document` : pièce + signature `approved` ; `waive` : `core.deadline.waive`, justification, signature `approved` du demandeur ; `restart` : `superseded` + enfant (`parent_deadline_id`, REQ-M0-064) ; `get`, `history`, `listForEntity`, `query` paginée ; `preview` (flags et jours fériés en base).

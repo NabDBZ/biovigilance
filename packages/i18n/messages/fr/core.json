@@ -115,5 +115,25 @@
         "day0": "Fin de l'ingestion du lot"
       }
     }
+  },
+  "notifications": {
+    "templates": {
+      "deadline_reminder": {
+        "subject": "Rappel d'échéance : {rule}",
+        "body": "L'échéance « {rule} » arrive le {dueAt} (heure de l'Est)."
+      },
+      "deadline_escalated": {
+        "subject": "Escalade de niveau {level} : {rule}",
+        "body": "L'échéance « {rule} » du {dueAt} (heure de l'Est) est escaladée au niveau {level}."
+      },
+      "daily_digest": {
+        "subject": "BioVigil : {count} notification(s)",
+        "body": "Résumé quotidien : {count} notification(s) en attente."
+      }
+    },
+    "email": {
+      "link": "Ouvrir la boîte de réception :"
+    },
+    "rule_untitled": "Échéance réglementaire"
   }
 }

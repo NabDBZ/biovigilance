@@ -1,6 +1,6 @@
 {
   "name": "@biovigil/worker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Travailleur de BioVigil : relais de l'outbox et répartiteur du bus, cycles des échéances (rappels, manquements, escalades), notifications (M0).",
   "type": "module",
@@ -19,6 +19,7 @@
     "@biovigil/db": "workspace:*",
     "@biovigil/deadlines": "workspace:*",
     "@biovigil/events": "workspace:*",
+    "@biovigil/notifications": "workspace:*",
     "@prisma/client": "6.19.3",
     "bullmq": "5.81.5",
     "zod": "3.25.76"
