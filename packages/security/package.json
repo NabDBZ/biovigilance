@@ -1,0 +1,44 @@
+{
+  "name": "@biovigil/security",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Protection des PII (Loi 25) : chiffrement en enveloppe AES-256-GCM, clés de données par enregistrement, effacement cryptographique, masquage, index aveugles HMAC, extension Prisma et journal structuré sans PII.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@biovigil/config": "workspace:*",
+    "@biovigil/contracts": "workspace:*",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@biovigil/db": "workspace:*",
+    "@biovigil/testing": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "@types/node": "^22.10.0",
+    "@types/pg": "8.15.6",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "pg": "8.16.3",
+    "prisma": "6.19.3",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
