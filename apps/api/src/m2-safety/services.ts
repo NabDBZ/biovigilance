@@ -18,6 +18,7 @@ import { ReferenceService } from './reference/reference.service.js';
 import { ReportDocumentService } from './reports/document.service.js';
 import { ReportWorkflowService } from './reports/workflow/report-workflow.service.js';
 import { SignificantChangeService } from './significant-change/notice.service.js';
+import { SignalService, type LicensingPort } from './signals/signal.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
 import type { M2Store } from './store/store.js';
 
@@ -31,6 +32,8 @@ export interface M2ServicesDeps {
   m3?: M3LiteraturePort;
   /** Soumissions de M6 (`POST /api/v1/m6/submissions`, INT-02). */
   m6?: M6SubmissionPort;
+  /** Licence croisée des produits (REQ-M2-019) ; absente : vrai (valeur prudente). */
+  licensing?: LicensingPort;
 }
 
 /** Services de M2. */
@@ -43,6 +46,7 @@ export interface M2Services {
   notices: SignificantChangeService;
   reports: ReportWorkflowService;
   hcRequests: HcRequestService;
+  signals: SignalService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -78,6 +82,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     documents,
   });
   const hcRequests = new HcRequestService(platform, store);
+  const signals = new SignalService(platform, store, deps.licensing);
   return {
     reference,
     scheduler,
@@ -87,6 +92,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     notices,
     reports,
     hcRequests,
+    signals,
     state,
   };
 }

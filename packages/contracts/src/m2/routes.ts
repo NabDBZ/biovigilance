@@ -331,6 +331,23 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     events: ['safety.signal.detected'],
     tag: 'signals',
   }),
+  route('get', '/signals/{id}', {
+    op: 'm2GetSignal',
+    summary: 'Fiche signal (actions et échéances)',
+    access: 'm2.signal.read',
+    params: id,
+    tag: 'signals',
+  }),
+  route('post', '/signals/{id}/sign-challenge', {
+    op: 'm2CreateSignalSignChallenge',
+    summary: 'Défi de signature du signal (`reviewed` : validation PSQ ; `approved` : décision)',
+    access: 'm2.signal.read',
+    params: id,
+    body: s.m2SignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'signals',
+  }),
   route('post', '/signals/{id}/validate', {
     op: 'm2ValidateSignal',
     summary: 'Décision de validation par un PSQ (e-sign `reviewed`)',

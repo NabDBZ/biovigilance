@@ -2,6 +2,22 @@
 
 ## Non publié
 
+### [M2-11] Registre et cycle des signaux
+
+- `SignalService` (§3.3, §3.8) : création `BIO-SIG-AAAA-NNNN` et `M2_SIGNAL_VALIDATION` (30 j ;
+  7 j si enjeu émergent, par le plafond `notAfter`), validation PSQ signée `reviewed` (instantané
+  serveur, justification obligatoire, priorité et score de la grille GVP IX, dérogation au score
+  tracée), `M2_SIGNAL_ASSESSMENT` (30 j pour toutes les priorités, valeur prudente), évaluation,
+  décision signée `approved` avec actions (information du concédant obligatoire si licence
+  croisée ; port `LicensingPort`, inconnu = vrai), actions, clôture (aucune action ouverte),
+  réouverture ; événements `safety.signal.*`.
+- Endpoints `/signals`, `/signals/{id}`, `/sign-challenge`, `/validate`, `/assess`, `/decide`,
+  `/close`, `/reopen`, `/actions`.
+- Acceptation : `signaux.feature` (REQ-M2-014, 015, 016, 018, 019).
+- Limites : le rapport d'évaluation (`TPL-M2-SIG-ASSESS`) n'est pas vérifié signé (lecture d'une
+  version par identifiant absente du contrat `DocumentService`) ; restriction ABAC du `qp_rsd`
+  aux substances désignées non appliquée (politique de M0).
+
 ### [M2-10] Client M6 (soumissions M2)
 
 - `HttpM6SubmissionClient` (`POST /api/v1/m6/submissions`, INT-02 ; corps et réponse validés par

@@ -9,6 +9,7 @@ import { ExposureController } from './exposure/exposure.controller.js';
 import { ReportDocumentController } from './reports/document.controller.js';
 import { ReportsController } from './reports/workflow/reports.controller.js';
 import { HcRequestsController } from './hc-requests/hc-requests.controller.js';
+import { SignalsController } from './signals/signals.controller.js';
 import { ReferenceController } from './reference/reference.controller.js';
 import { ReportLockController } from './reports/scheduler/scheduler.controller.js';
 
@@ -21,4 +22,5 @@ export const M2_CONTROLLERS: readonly Type[] = [
   ReportDocumentController,
   ReportsController,
   HcRequestsController,
+  SignalsController,
 ];
