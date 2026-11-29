@@ -32,7 +32,7 @@ describe('catalogue des routes M6', () => {
       expect(r.module).toBe('m6');
       expect(r.path.startsWith('/api/v1/m6/')).toBe(true);
     }
-    expect(M6_ROUTES).toHaveLength(44);
+    expect(M6_ROUTES).toHaveLength(52);
   });
 
   it('les paramètres de chemin sont déclarés', () => {

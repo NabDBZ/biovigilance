@@ -77,9 +77,9 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 263,
+    "covered": 264,
     "failing": 0,
-    "uncovered": 73,
+    "uncovered": 72,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
@@ -169,9 +169,9 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 20,
+      "covered": 21,
       "failing": 0,
-      "uncovered": 17,
+      "uncovered": 16,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
@@ -10754,9 +10754,16 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/ectd/notice-validation-rules-regulatory-transactions-submitted-health-canada-electronic-common-technical-document-format-2016-12-1.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-018 tous les indicateurs sont valides et prudents (false) ; QO-27, QO-52, QO-58 tracées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-019",
@@ -10918,6 +10925,12 @@
           "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-024 assistance sans destinataire configuré par défaut",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -19259,6 +19272,24 @@
       "filePath": "packages/contracts/test/m5/manifest.test.ts",
       "title": "REQ-M5-028 délivrance : numéro saisi deux fois et lettre jointe",
       "reqCodes": ["REQ-M5-028"]
+    },
+    {
+      "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-018 tous les indicateurs sont valides et prudents (false) ; QO-27, QO-52, QO-58 tracées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m6/flags.test.ts",
+      "title": "REQ-M6-018 tous les indicateurs sont valides et prudents (false) ; QO-27, QO-52, QO-58 tracées",
+      "reqCodes": ["REQ-M6-018"]
+    },
+    {
+      "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-024 assistance sans destinataire configuré par défaut",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m6/flags.test.ts",
+      "title": "REQ-M6-024 assistance sans destinataire configuré par défaut",
+      "reqCodes": ["REQ-M6-024"]
     },
     {
       "key": "packages/contracts/test/m7/manifest.test.ts::it::REQ-M7-033 règles : 17 règles datées, barrières, classe de conservation, règle en attente",

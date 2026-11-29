@@ -16,5 +16,6 @@ export * from './permissions.js';
 export * from './subscriptions.js';
 export * from './routes.js';
 export * from './manifest.js';
+export * from './flags.js';
 export * from '../events/submission.js';
 export * from '../deadlines/m6.js';

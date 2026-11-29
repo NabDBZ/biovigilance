@@ -8,8 +8,8 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7 — **336 REQ** (320 confirmés, 16 à confirmer, 0 retirés).
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 256 / 320 (80.0 %)** ; par un test exécutable : 256 / 320 (80.0 %).
-- Tous REQ : couverts 263, en échec 0, Gherkin seul 0, non couverts 73 (dont 64 sous dérogation transitoire).
-- Tests citant au moins un REQ : 855.
+- Tous REQ : couverts 264, en échec 0, Gherkin seul 0, non couverts 72 (dont 64 sous dérogation transitoire).
+- Tests citant au moins un REQ : 857.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -22,7 +22,7 @@
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
 | M4     | 61  | 59        | 2           | 56       | 0            | 5            | 4           | 93.2 %              |
 | M5     | 28  | 26        | 2           | 15       | 0            | 13           | 11          | 57.7 %              |
-| M6     | 37  | 32        | 5           | 20       | 0            | 17           | 13          | 59.4 %              |
+| M6     | 37  | 32        | 5           | 21       | 0            | 16           | 13          | 59.4 %              |
 | M7     | 42  | 42        | 0           | 42       | 0            | 0            | 0           | 100.0 %             |
 
 ## REQ confirmés sans test
@@ -312,13 +312,13 @@
 | REQ-M6-015 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-016 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-017 | confirmé    | couvert                      | 3 (3 exéc.)   | unit                  | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-018 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-018 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-019 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-020 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-021 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-022 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-023 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-024 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-024 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-025 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-026 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-027 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |

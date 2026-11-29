@@ -23,7 +23,7 @@ import {
   submissionChannelSchema,
   submissionStatusSchema,
 } from '../enums.js';
-import { esignProofSchema } from '../esign.js';
+import { esignProofSchema, signatureChallengeSchema } from '../esign.js';
 import { submissionRecordSchema } from '../submissions.js';
 import { csvQuery } from '../api/m0/schemas.js';
 import {
@@ -945,3 +945,167 @@ export const m6DashboardSchema = z
     channelsDown: z.number().int().nonnegative(),
   })
   .strict();
+
+// ───────────────────────────── Compléments de la suite M6 (M6-02) ─────────────────────────────
+
+/** Filtres de `GET /dossier-id-requests`. */
+export const m6ListDossierIdRequestsQuerySchema = pageRequestQuerySchema.extend({
+  status: csvQuery(m6DossierIdRequestStatusSchema).optional(),
+});
+
+/** Corps de `POST /dossier-id-requests/{id}/assign` : numéro attribué par Santé Canada. */
+export const m6AssignDossierIdBodySchema = z
+  .object({ dossierId: uuidSchema, reason: reasonSchema })
+  .strict();
+
+/** Liste des exécutions de validation d'un paquet (`GET /packages/{id}/validation-runs`). */
+export const m6ValidationRunListSchema = z.array(m6ValidationRunViewSchema);
+
+/** Responsable d'un élément du tableau de suivi (rôle ou utilisateur). */
+export const m6BoardOwnerSchema = z
+  .object({ role: z.string().min(1).max(100).optional(), userId: uuidSchema.optional() })
+  .strict();
+
+/** Types d'éléments du tableau de suivi de M6. */
+export const M6_BOARD_ITEM_KINDS = [
+  'submission',
+  'transmission',
+  'dossier_id_request',
+  'outage',
+  'reconciliation',
+  'enrollment',
+  'certificate',
+] as const;
+export const m6BoardItemKindSchema = z.enum(M6_BOARD_ITEM_KINDS);
+
+/** Prochaines actions affichées (clés i18n `m6.board.actions.<action>`). */
+export const M6_BOARD_ACTIONS = [
+  'request_dossier_id',
+  'import_rep_xml',
+  'assemble',
+  'fix_validation',
+  'accept_warnings',
+  'sign',
+  'transmit',
+  'upload_and_record',
+  'record_proof',
+  'wait_mdn',
+  'wait_hc_ack',
+  'contact_cesg',
+  'contact_esg_helpdesk',
+  'prepare_correction',
+  'confirm_acceptance',
+  'start_fallback',
+  'close_outage',
+  'review_reconciliation',
+  'record_dossier_id',
+  'renew_certificate',
+  'advance_enrollment',
+  'none',
+] as const;
+export const m6BoardActionSchema = z.enum(M6_BOARD_ACTIONS);
+
+/**
+ * Élément du tableau de suivi (`GET /board`) : chaque dossier ou transmission affiche son état,
+ * son échéance (compte à rebours calculé à l'écran), son responsable et la prochaine action.
+ * Aucune PII (numéros lisibles, codes et identifiants seulement).
+ */
+export const m6BoardItemSchema = z
+  .object({
+    kind: m6BoardItemKindSchema,
+    id: uuidSchema,
+    /** Libellé lisible (numéro de dossier, canal, code). */
+    label: z.string().min(1).max(200),
+    status: z.string().min(1).max(50),
+    authority: submissionAuthoritySchema.optional(),
+    channel: submissionChannelSchema.optional(),
+    dueAt: isoInstantSchema.nullable(),
+    owner: m6BoardOwnerSchema,
+    nextAction: m6BoardActionSchema,
+    href: z.string().min(1).max(300),
+  })
+  .strict();
+export type M6BoardItem = z.infer<typeof m6BoardItemSchema>;
+
+/** Sections du tableau de suivi. */
+export const M6_BOARD_SECTIONS = [
+  'submissions',
+  'transmissions',
+  'queue',
+  'dossiers',
+  'enrollments',
+  'outages',
+  'reconciliation',
+] as const;
+export const m6BoardSectionSchema = z.enum(M6_BOARD_SECTIONS);
+
+/** Chaîne de requête de `GET /board`. */
+export const m6BoardQuerySchema = z.object({ section: m6BoardSectionSchema.optional() });
+
+/** Réponse de `GET /board`. */
+export const m6BoardSchema = z.object({ items: z.array(m6BoardItemSchema) }).strict();
+
+/** Étape d'une liste de contrôle d'envoi assisté (clé i18n, sans PII). */
+export const m6AssistanceStepSchema = z
+  .object({ key: z.string().min(1).max(100), done: z.boolean() })
+  .strict();
+
+/**
+ * Assistance d'un envoi hors CESG (`GET /transmissions/{id}/assistance`) : courriel (`.eml`
+ * prêt, envoi réel désactivé par défaut), portail (lien configuré, données à copier, liste de
+ * contrôle), télécopieur (page de garde sans PII, saisie manuelle consignée), USP (paquet).
+ */
+export const m6TransmissionAssistanceSchema = z
+  .object({
+    transmissionId: uuidSchema,
+    channel: submissionChannelSchema,
+    kind: z.enum(['email', 'portal', 'fax', 'upload', 'mail']),
+    /** Envoi réel possible par BioVigil (sinon : action humaine + preuve). */
+    automated: z.boolean(),
+    /** Destinataires configurés (vides par défaut). */
+    recipients: z.array(z.string().max(200)),
+    portalUrl: z.string().url().optional(),
+    /** Pièce générée (`.eml`, page de garde) dans le stockage WORM. */
+    artifact: z
+      .object({ fileId: uuidSchema, sha256: sha256HexSchema, mime: z.string().max(200) })
+      .strict()
+      .optional(),
+    subject: z.string().max(300).optional(),
+    checklist: z.array(m6AssistanceStepSchema),
+    /** Preuve attendue avant cette heure (`M6_PORTAL_PROOF`). */
+    proofDueAt: isoInstantSchema.optional(),
+    acceptedProofKinds: z.array(m6ProofKindSchema),
+  })
+  .strict();
+export type M6TransmissionAssistance = z.infer<typeof m6TransmissionAssistanceSchema>;
+
+/** Modèles REP suivis par la veille (`M6_REP_VERSION_WATCH`). */
+export const M6_REP_WATCHED_TEMPLATES = ['co', 'rt', 'pi'] as const;
+export const m6RepWatchedTemplateSchema = z.enum(M6_REP_WATCHED_TEMPLATES);
+
+/** Version d'un modèle REP consignée (`GET /rep-versions`). */
+export const m6RepVersionObservationSchema = z
+  .object({
+    id: uuidSchema,
+    template: m6RepWatchedTemplateSchema,
+    version: z.string().min(1).max(50),
+    observedAt: isoInstantSchema,
+    source: z.enum(['seed', 'watch', 'manual']),
+    sourceSha256: sha256HexSchema.optional(),
+    changed: z.boolean(),
+    taskId: uuidSchema.optional(),
+  })
+  .strict();
+export type M6RepVersionObservation = z.infer<typeof m6RepVersionObservationSchema>;
+
+/** Corps de `POST /rep-versions` : version constatée manuellement. */
+export const m6RecordRepVersionBodySchema = z
+  .object({
+    template: m6RepWatchedTemplateSchema,
+    version: z.string().trim().min(1).max(50),
+    reason: reasonSchema,
+  })
+  .strict();
+
+/** Réponse de `POST /packages/{id}/sign-challenge` (défi `@biovigil/esign`). */
+export const m6SignChallengeResponseSchema = signatureChallengeSchema;
