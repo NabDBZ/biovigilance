@@ -74,5 +74,5 @@ Suite complète verte deux fois de suite (36/36 tâches) le 2026-11-29 ; concurr
 |---|---|---|---|
 | B-01 | Paquet officiel ICH E2B(R3) (XSD, listes de codes, instances de référence) non téléchargeable depuis ce conteneur | La structure XML E2B n'est pas encore vérifiée contre la norme ; D2 en production impossible tant que ce n'est pas fait | Déposer le ZIP ICH dans `packages/e2b/ich-package/` puis lancer `scripts/fetch-ich-package.ts` |
 | B-02 | Pas de démon Docker dans le conteneur de construction | MinIO, Gotenberg, Tika non disponibles localement ; adaptateurs testés avec des doublures (LibreOffice local pour le PDF/A) | Rien à faire en dev ; à valider en environnement de validation (IQ) |
-| B-04 | Limite d'utilisation atteinte par un agent (2026-11-29) | Lots M1-22/21/26 interrompus, repris | Aucune |
+| B-04 | Limite d'utilisation de 5 h atteinte (2026-11-29, 2 fois) | Les 7 couloirs de la vague 2 arrêtés à 03 h 15 UTC ; lots commités fusionnés (M0 défauts D1, M2-01, M3-01, M4-01/02, M5-01, M7-01) | Reprise planifiée à 05 h 45 UTC |
 | B-03 | Pas de dépôt GitHub distant | Le travail n'existe que dans ce conteneur éphémère ; la CI GitHub Actions n'a jamais tourné | Créer le dépôt et me le donner |
