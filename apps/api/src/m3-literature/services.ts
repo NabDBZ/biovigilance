@@ -11,6 +11,7 @@ import { StrategyService } from './strategies/strategy.service.js';
 import { RunService } from './runs/run.service.js';
 import { CoverageService } from './coverage/coverage.service.js';
 import { M3DailyProcessorService } from './runs/daily.js';
+import { DedupeService } from './dedupe/dedupe.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -26,6 +27,7 @@ export interface M3Services {
   runs: RunService;
   coverage: CoverageService;
   daily: M3DailyProcessorService;
+  dedupe: DedupeService;
 }
 
 /** Construit les services de M3. */
@@ -35,5 +37,7 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
   const runs = new RunService(platform, store);
   const coverage = new CoverageService(platform, store);
   const daily = new M3DailyProcessorService(strategies, runs, store, deps.systemContext);
-  return { strategies, runs, coverage, daily };
+  const dedupe = new DedupeService(platform, store);
+  runs.ingestor = dedupe;
+  return { strategies, runs, coverage, daily, dedupe };
 }

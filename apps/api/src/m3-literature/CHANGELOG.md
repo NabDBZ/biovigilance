@@ -1,5 +1,10 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-07] Dédoublonnage
+
+- `DedupeService` (ingestion des notices des exécutions et imports) : identité exacte PMID → DOI normalisé → PUI, empreinte SHA-256 (titre normalisé, premier auteur, année ; refusée si identifiants contradictoires), similarité de trigrammes (calcul `pg_trgm`) ≥ 0,92 avec le même premier auteur → fusion **proposée** (`mergeProposals`, `decideMerge` audité), `duplicate_in_run`, `duplicate_prior`, `updated_prior` (résumé ajouté, rétractation, erratum ; version des métadonnées incrémentée), contrôle croisé M1 (DC-M3-02).
+- Nouvel article : audit `create`, échéance `M3_LIT_L1_SCREEN` (jour 0 = première récupération, ou réception par le tiers sous contrat).
+
 ## Non publié — [M3-05] Planificateur et couverture
 
 - `RunService` : fenêtre due par paire stratégie × source (`nextWindow` sur la substance, toutes versions), planification quotidienne (`planDue`, 02 h HE), exécution immédiate (`POST /runs`), exécution PubMed (requête élargie de 7 j sur `edat`, bissection au-delà de 10 000 avec exécutions filles, EFetch par lots de 200, réponse brute stockée et hachée), `SearchRecord` dans la transaction même à 0 résultat (DC-M3-03), `literature.run.completed` / `literature.run.failed`, relance d'une exécution en échec (fenêtre prolongée jusqu'à la veille : aucun écart), source manuelle → `manual_pending` + tâche `m3.manual_import` + `M3_LIT_MANUAL_IMPORT`.
