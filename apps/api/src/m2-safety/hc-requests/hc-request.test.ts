@@ -15,7 +15,7 @@ const base = {
 };
 
 describe('M2-09 demandes de Santé Canada', () => {
-  it('ordre de la loi de Vanessa : règle propre et escalade dès la réception', async () => {
+  it('REQ-M2-031 : ordre de la loi de Vanessa : règle propre et escalade dès la réception', async () => {
     const t = createM2TestBed('2027-07-01T15:00:00Z');
     const r = await t.hcRequests.create(t.as('pv_head'), {
       ...base,
