@@ -205,3 +205,31 @@ export async function toMedicalReview(t: M1TestBed, caseId: UUID, required = tru
   await recordDecision(t, caseId, required);
   await t.cases.transition(t.as('medical_reviewer'), caseId, 1, 'medical_review');
 }
+
+/** Monographie synthétique (version de document fictive). */
+export const SYNTH_MONOGRAPH_VERSION = '019acb00-0000-7000-9000-0000000e0001' as UUID;
+
+/** Crée et active une RSI (signature `approved` par pv_head). */
+export async function activeRsi(
+  t: M1TestBed,
+  input: {
+    productId?: UUID;
+    effectiveFrom?: string;
+    terms: { ptCode: number; fatalListed?: boolean; qualifier?: string }[];
+  },
+) {
+  const ctx = t.as('pv_head');
+  const draft = await t.rsi.create(ctx, {
+    productId: input.productId ?? SYNTH_PRODUCT_ID,
+    documentVersionId: SYNTH_MONOGRAPH_VERSION,
+    effectiveFrom: input.effectiveFrom ?? '2026-01-01T05:00:00Z',
+    meddraVersion: SYNTH_MEDDRA,
+    terms: input.terms,
+  });
+  const challenge = await t.rsi.activationChallenge(ctx, draft.id);
+  const idToken = t.biz.oidc.issueIdToken({
+    sub: ctx.actor.id,
+    nonce: t.biz.esign.nonceOf(challenge.challengeId) ?? '',
+  });
+  return t.rsi.activate(ctx, draft.id, { challengeId: challenge.challengeId, idToken });
+}

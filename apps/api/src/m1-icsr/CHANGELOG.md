@@ -2,6 +2,19 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-22] RSI et monographies — 2026-11-29
+
+### Ajouté
+
+- `rsi/expectedness.ts` (pur) : RSI active en vigueur à une date d'évaluation, proposition du
+  caractère prévu par couple (produit suspect ou interactif de Biomed, réaction) : PT listé = prévu,
+  PT absent = imprévu, décès non mentionné = imprévu (`FATAL_NOT_LISTED_IS_UNEXPECTED`), aucune RSI
+  en vigueur = imprévu (valeur prudente) ; REQ-M1-004.
+- `rsi/rsi.service.ts` : création (brouillon), termes, activation signée `approved` (instantané de
+  la RSI calculé par M1, contrôle du hachage signé), bornage de la RSI précédente à la date d'effet
+  de la nouvelle, refus des chevauchements, termes figés après activation, `icsr.rsi.activated`,
+  audit de chaque écriture.
+
 ## [M1-19] Service des cas versionné — 2026-11-29
 
 ### Ajouté

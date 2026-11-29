@@ -12,6 +12,8 @@ import type { IcsrPiiCodec } from './crypto/pii-codec.js';
 import type { NumberAllocator } from './numbering/numbering.js';
 import type { IcsrRepository } from './store/repository.js';
 import type { IntakeService } from './validity/intake.service.js';
+import { RsiService } from './rsi/rsi.service.js';
+import type { M1Flags } from './common/flags.js';
 
 /** Fournisseurs des services de domaine (au-delà de la réception). */
 export const M1_SERVICE_FACTORIES: Provider[] = [
@@ -31,5 +33,11 @@ export const M1_SERVICE_FACTORIES: Provider[] = [
       codec: IcsrPiiCodec,
       intakes: IntakeService,
     ) => new CaseService(p, repo, numbers, codec, intakes),
+  },
+  {
+    provide: M1_TOKENS.rsi,
+    inject: [M1_TOKENS.platform, M1_TOKENS.repository, M1_TOKENS.flags],
+    useFactory: (p: M1Platform, repo: IcsrRepository, flags: M1Flags) =>
+      new RsiService(p, repo, flags),
   },
 ];
