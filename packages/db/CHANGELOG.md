@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M7-02] Schéma de la qualité (M7)
+
+- `schema/m7_quality.prisma` (M7 §5.2) : 17 tables (déviations, CAPA, PNF, matrice et attributions de formation, qualifications, fournisseurs, audits et constats, inspections, observations, demandes et sessions d'inspecteur, activations et tests de continuité, saisies rétrospectives).
+- Migration `20261129210000_m7_02_quality` : clés `_xfk` (dont `m7_test_execution.deviation_id` et `m7_audit_trail_review.deviation_id` vers `m7_deviation`), contrôles (déviation planifiée appliquée seulement après approbation, CAPA close seulement après une vérification d'efficacité concluante, attestation de formation signée, demande d'inspecteur ≤ 72 h, saisie rétrospective vérifiée par une autre personne), aucune suppression physique (sauf la matrice de formation, paramétrage audité).
+- Écarts : `inspectors` en Bytes chiffrés (PII professionnelles) ; `M7RetroEntry` ajoutée (§3.6) ; `M7Deviation.appliedAt`, `M7TrainingAssignment.waiverReason`, `M7InspectorSession.m0SessionId`, `M7ContinuityActivation.reconciliationSignedAt` ; `M7Sop.documentId`/`ownerId` facultatifs (les 49 PNF sont chargées avant la rédaction du document par Biomed).
+
 ## Non publié — [M4-01] Schéma des imports de M4
 
 - `schema/m4_imports.prisma` (M4 §5, §11.3) : lots d'import et erreurs, clients, lots de fabrication,
