@@ -24,6 +24,13 @@ import {
   type DocumentsOptions,
 } from './m0-core/documents/index.js';
 import { createDatabaseAuthz } from './m0-core/roles/index.js';
+import {
+  ESIGN_ROUTES,
+  EsignApiModule,
+  lateSignatureRecords,
+  type EsignApiModuleOptions,
+} from './m0-core/esign/index.js';
+import { PrismaDesignationResolver } from '@biovigil/identity/authz';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -59,6 +66,12 @@ export interface ApiAppOptions {
   platform?: (deps: { authz: AuthzService }) => PlatformServices;
   /** Options du dépôt documentaire (échéances, champs fusionnés, signatures, rendu PDF/A). */
   documents?: DocumentsOptions;
+  /**
+   * Signatures électroniques (M0-25 ; exige `platform`) : réauthentification OIDC, règles. Le
+   * service est relié au cycle de vie documentaire (`assertCanSign`, `onSignatureApplied`) et
+   * sert au dépôt pour lire et invalider les signatures.
+   */
+  esign?: Omit<EsignApiModuleOptions, 'db'>;
 }
 
 /** Module racine. */
@@ -81,6 +94,13 @@ export class AppModule {
       );
       platform = options.platform({ authz: options.authz ?? databaseAuthz });
     }
+    // Signatures : le dépôt lit et invalide les signatures par `EsignService` (lié à la
+    // construction du module), plus par l'accès direct provisoire `PrismaSignatureRecords`.
+    const esign = platform && options.db && options.esign ? options.esign : undefined;
+    const signatures = esign && !options.documents?.signatures ? lateSignatureRecords() : undefined;
+    const documentsOptions: DocumentsOptions | undefined = signatures
+      ? { ...options.documents, signatures }
+      : options.documents;
     const documents =
       platform && options.db
         ? createDocumentsServices({
@@ -88,7 +108,21 @@ export class AppModule {
             authz: options.authz ?? (databaseAuthz as AuthzService),
             platform,
             ...(options.now ? { now: options.now } : {}),
-            ...(options.documents ? { options: options.documents } : {}),
+            ...(documentsOptions ? { options: documentsOptions } : {}),
+          })
+        : undefined;
+    const esignModule =
+      esign && options.db && platform
+        ? EsignApiModule.forRoot({
+            db: options.db,
+            designations: new PrismaDesignationResolver(options.db),
+            sealer: platform.sealer,
+            ...(options.now ? { now: options.now } : {}),
+            ...esign,
+            onService: (service) => {
+              signatures?.bind(service);
+              esign.onService?.(service);
+            },
           })
         : undefined;
     const services: CoreModuleOptions['services'] = {
@@ -101,7 +135,7 @@ export class AppModule {
         CoreModule.forRoot({
           config: options.config,
           manifests,
-          routes: modules.flatMap((m) => m.routes ?? []),
+          routes: [...(esignModule ? ESIGN_ROUTES : []), ...modules.flatMap((m) => m.routes ?? [])],
           ...(options.authz ? { authz: options.authz } : {}),
           ...(options.db ? { db: options.db } : {}),
           ...(databaseAuthz ? { databaseAuthz } : {}),
@@ -113,6 +147,7 @@ export class AppModule {
           ? [auditApiModule(platform.audit), ApiFilesModule.forRoot(platform.store)]
           : []),
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
+        ...(esignModule ? [esignModule] : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],

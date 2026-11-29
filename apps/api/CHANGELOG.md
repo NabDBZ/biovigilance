@@ -2,6 +2,21 @@
 
 ## 0.1.0 (non publié)
 
+### INT-D1 Intégration D1
+
+- **Signatures (M0-25)** : `ApiAppOptions.esign` monte `EsignApiModule` sur les services de
+  plateforme réels ; le service injecte le cycle de vie (`biovigil:api:DocumentLifecycle`,
+  `ApiDocumentsModule` global) : `assertCanSign` au défi, `onSignatureApplied` dans la transaction
+  de la signature. Le dépôt lit et invalide les signatures par `EsignService`
+  (`lateSignatureRecords`) : l'accès direct provisoire `PrismaSignatureRecords` n'est plus utilisé
+  quand les signatures sont montées. `ESIGN_ENTITY_TYPES` au registre des types d'audit (doublon
+  `signature` du dépôt retiré). Variable `ESIGN_REAUTH_REDIRECT_URI` (défaut
+  `<WEB_BASE_URL>/fr/esign/return`) ; réauthentification en attente et preuves de déclaration dans
+  Redis si `REDIS_URL` est défini. Routes de réauthentification à l'OpenAPI
+  (`m0Api.M0_ESIGN_REAUTH_ROUTES`).
+- `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
+  l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
+
 ### M0-09 Coquille API Nest
 
 - NestJS 11 sur Fastify ; `CoreModule.forRoot` (global) : intergiciel `RequestContext`

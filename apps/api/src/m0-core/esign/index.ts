@@ -10,21 +10,30 @@
  * @packageDocumentation
  */
 import { Module, type DynamicModule } from '@nestjs/common';
-import type { AuditService, AuthzService, EventBus, SettingsService } from '@biovigil/contracts';
+import {
+  BiovigilError,
+  type AuditService,
+  type AuthzService,
+  type EventBus,
+  type SettingsService,
+} from '@biovigil/contracts';
+import type { SignatureRecords } from '@biovigil/documents/repository';
 import {
   EsignDeclarationService,
   PrismaEsignService,
   type PrismaEsignServiceDeps,
   type ReauthCoordinator,
   type ReauthStampStore,
+  type SignatureLifecycleHook,
 } from '@biovigil/esign';
 import type { PrismaClient } from '@prisma/client';
 import { CORE_SERVICE_TOKENS } from '../core.module/tokens.js';
+import { DOCUMENT_LIFECYCLE } from '../documents/tokens.js';
 import { EsignController, EsignDeclarationController } from './esign.controller.js';
 import { ESIGN_DECLARATION_SERVICE, ESIGN_REAUTH, ESIGN_SERVICE } from './tokens.js';
 
 export * from './tokens.js';
-export { reauthCompleteBodySchema } from './schemas.js';
+export { ESIGN_ROUTES, reauthCompleteBodySchema } from './schemas.js';
 export { EsignController, EsignDeclarationController } from './esign.controller.js';
 
 /** Options du module. */
@@ -38,6 +47,11 @@ export interface EsignApiModuleOptions
   /** Preuves de réauthentification de la déclaration (Redis en production). */
   stamps?: ReauthStampStore;
   now?: () => Date;
+  /**
+   * Appelé avec le service construit (ex. pour que le dépôt documentaire lise et invalide les
+   * signatures par `EsignService` plutôt que par un accès direct à la table).
+   */
+  onService?: (service: PrismaEsignService) => void;
 }
 
 /** Module des signatures. */
@@ -56,14 +70,19 @@ export class EsignApiModule {
             CORE_SERVICE_TOKENS.audit,
             CORE_SERVICE_TOKENS.events,
             { token: CORE_SERVICE_TOKENS.settings, optional: true },
+            // Cycle de vie documentaire (M0-24) : `assertCanSign` au défi, `onSignatureApplied`
+            // dans la transaction de la signature.
+            { token: DOCUMENT_LIFECYCLE, optional: true },
           ],
           useFactory: (
             authz: AuthzService,
             audit: AuditService,
             events: EventBus,
             settings?: SettingsService,
-          ) =>
-            new PrismaEsignService({
+            documentLifecycle?: SignatureLifecycleHook | null,
+          ) => {
+            const lifecycle = options.lifecycle ?? documentLifecycle ?? undefined;
+            const service = new PrismaEsignService({
               db: options.db,
               authz,
               audit,
@@ -76,10 +95,13 @@ export class EsignApiModule {
               ...(options.documentAttributes
                 ? { documentAttributes: options.documentAttributes }
                 : {}),
-              ...(options.lifecycle ? { lifecycle: options.lifecycle } : {}),
+              ...(lifecycle ? { lifecycle } : {}),
               ...(options.onReauthLockout ? { onReauthLockout: options.onReauthLockout } : {}),
               ...(options.now ? { now: options.now } : {}),
-            }),
+            });
+            options.onService?.(service);
+            return service;
+          },
         },
         {
           provide: ESIGN_DECLARATION_SERVICE,
@@ -103,4 +125,28 @@ export class EsignApiModule {
       exports: [ESIGN_SERVICE, ESIGN_DECLARATION_SERVICE, ESIGN_REAUTH],
     };
   }
+}
+
+/**
+ * Signatures vues par le dépôt documentaire (`SignatureRecords`), déléguées à `EsignService` une
+ * fois le module des signatures construit (dépendance circulaire : le service de signature
+ * dépend du cycle de vie, dont le dépôt lit et invalide les signatures). Avant la liaison, tout
+ * appel est refusé : aucune lecture ni invalidation directe de la table `signatures`.
+ */
+export function lateSignatureRecords(): SignatureRecords & {
+  bind(service: SignatureRecords): void;
+} {
+  let target: SignatureRecords | undefined;
+  const get = (): SignatureRecords => {
+    if (!target) throw new BiovigilError('INVALID_STATE', 'esign.errors.service_unavailable');
+    return target;
+  };
+  return {
+    bind(service) {
+      target = service;
+    },
+    listForTarget: (t) => get().listForTarget(t),
+    invalidateForVersion: (ctx, versionId, reason) =>
+      get().invalidateForVersion(ctx, versionId, reason),
+  };
 }

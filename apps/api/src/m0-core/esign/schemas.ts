@@ -1,16 +1,13 @@
 /**
- * Schémas des endpoints de réauthentification ajoutés par M0-25 (demande de contrat
- * `docs/contract-requests/2026-11-28-m0-esign-reauth-routes.md` : à reporter dans
- * `packages/contracts/src/api/m0`).
+ * Schémas des endpoints de réauthentification (M0-25), publiés dans `@biovigil/contracts`
+ * (`m0Api.M0_ESIGN_REAUTH_ROUTES`).
  *
  * @packageDocumentation
  */
-import { z } from 'zod';
+import { m0Api } from '@biovigil/contracts';
 
 /** Corps de `POST /esign/reauth/complete` (paramètres renvoyés par l'IdP). */
-export const reauthCompleteBodySchema = z
-  .object({
-    state: z.string().min(16).max(256),
-    code: z.string().min(1).max(4096),
-  })
-  .strict();
+export const reauthCompleteBodySchema = m0Api.reauthCompleteBodySchema;
+
+/** Endpoints ajoutés au catalogue (OpenAPI). */
+export const ESIGN_ROUTES = m0Api.M0_ESIGN_REAUTH_ROUTES;

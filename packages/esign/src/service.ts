@@ -83,9 +83,30 @@ export interface DocumentTargetInfo {
   confidentiality: string;
 }
 
-/** Cycle de vie documentaire (M0-24) : appelé après chaque signature d'une version. */
+/**
+ * Cycle de vie documentaire (M0-24, `DocumentLifecycle`). Avec `assertCanSign`, le cycle de vie
+ * gère le plan de signatures d'une version `in_review` : il désigne l'étape au défi et à la
+ * signature (assignation, ordre des significations, séparation des tâches), puis
+ * `onSignatureApplied` (dans la transaction de `sign`) passe l'étape à `signed` et, à la dernière
+ * étape, la version à `approved`. Sans `assertCanSign` (crochet historique), le service gère
+ * lui-même les étapes et appelle seulement `onSignatureApplied`.
+ */
 export interface SignatureLifecycleHook {
+  assertCanSign?(
+    ctx: RequestContext,
+    versionId: UUID,
+    meaning: SignatureMeaning,
+    stepId?: UUID,
+    db?: Prisma.TransactionClient,
+  ): Promise<{ stepId: UUID }>;
   onSignatureApplied(ctx: TxRequestContext, versionId: UUID, signatureId: UUID): Promise<unknown>;
+}
+
+/** Autorisation d'une signature de version : étape retenue et gestion par le cycle de vie. */
+interface DocumentAuthorization {
+  stepId?: UUID;
+  /** Vrai si le plan de signatures est géré par le cycle de vie documentaire. */
+  managedByLifecycle: boolean;
 }
 
 /** Dépendances. */
@@ -303,7 +324,7 @@ export class PrismaEsignService implements EsignService {
     doc: DocumentTargetInfo,
     meaning: SignatureMeaning,
     stepId?: string,
-  ): Promise<UUID | undefined> {
+  ): Promise<DocumentAuthorization> {
     const rule = this.rules.documentRule(meaning);
     if (!rule) fail('FORBIDDEN', 'esign.errors.no_signing_rule', { meaning });
     if (!doc.hashSha256) {
@@ -324,6 +345,18 @@ export class PrismaEsignService implements EsignService {
       },
     });
     await this.assertDesignations(ctx, rule.designations);
+    // Plan de signatures géré par le cycle de vie documentaire (M0-24) pour une version en revue.
+    const lifecycle = this.deps.lifecycle;
+    if (lifecycle?.assertCanSign && doc.status === 'in_review') {
+      const checked = await lifecycle.assertCanSign(
+        ctx,
+        doc.versionId as UUID,
+        meaning,
+        stepId as UUID | undefined,
+        db === this.deps.db ? undefined : (db as Tx),
+      );
+      return { stepId: checked.stepId, managedByLifecycle: true };
+    }
     // Étapes du plan de signature (M0-24) : si la version en a, une étape de cette signification,
     // en attente et assignée à l'utilisateur (ou à l'un de ses rôles), est exigée.
     const steps = await db.signatureStep.findMany({
@@ -332,7 +365,7 @@ export class PrismaEsignService implements EsignService {
     });
     if (steps.length === 0) {
       if (stepId) fail('NOT_FOUND', 'esign.errors.step_not_found');
-      return undefined;
+      return { managedByLifecycle: false };
     }
     const mine = steps.filter(
       (s) =>
@@ -348,7 +381,7 @@ export class PrismaEsignService implements EsignService {
       const open = steps.some((s) => s.meaning === 'reviewed' && s.status === 'pending');
       if (open) fail('INVALID_STATE', 'esign.errors.reviews_pending');
     }
-    return step.id as UUID;
+    return { stepId: step.id as UUID, managedByLifecycle: false };
   }
 
   /** Autorisation d'un instantané d'entité : règle déclarée par le module propriétaire. */
@@ -424,7 +457,13 @@ export class PrismaEsignService implements EsignService {
     let resolved: ResolvedTarget;
     if (target.kind === 'document_version') {
       const doc = await this.loadDocument(this.deps.db, target.documentVersionId);
-      const step = await this.authorizeDocument(this.deps.db, ctx, doc, meaning, stepId);
+      const { stepId: step } = await this.authorizeDocument(
+        this.deps.db,
+        ctx,
+        doc,
+        meaning,
+        stepId,
+      );
       await this.assertSingleSubmitted(this.deps.db, meaning, {
         kind: 'document_version',
         versionId: doc.versionId,
@@ -589,6 +628,7 @@ export class PrismaEsignService implements EsignService {
 
     return this.inTx(ctx, async (tx, tctx) => {
       let stepId: UUID | undefined;
+      let managedByLifecycle = false;
       let target:
         | { kind: 'document_version'; versionId: string }
         | { kind: 'entity'; entity: EntityRef; snapshotId: string };
@@ -598,13 +638,13 @@ export class PrismaEsignService implements EsignService {
         if (doc.hashSha256 !== challenge.targetHash) {
           fail('HASH_MISMATCH', 'esign.errors.target_changed');
         }
-        stepId = await this.authorizeDocument(
+        ({ stepId, managedByLifecycle } = await this.authorizeDocument(
           tx,
           ctx,
           doc,
           meaning,
           this.stepOfChallenge.get(challenge.id),
-        );
+        ));
         target = { kind: 'document_version', versionId: doc.versionId };
       } else {
         const snap = await tx.signedSnapshot.findUnique({ where: { id: challenge.targetId } });
@@ -681,7 +721,7 @@ export class PrismaEsignService implements EsignService {
           auditEventId: ref.id,
         },
       });
-      if (stepId) {
+      if (stepId && !managedByLifecycle) {
         const updated = await tx.signatureStep.updateMany({
           where: { id: stepId, status: 'pending' },
           data: { status: 'signed', signatureId },
@@ -703,8 +743,15 @@ export class PrismaEsignService implements EsignService {
         signedAt: now.toISOString(),
         signedHash: challenge.targetHash,
       });
-      if (target.kind === 'document_version' && this.deps.lifecycle) {
-        await this.deps.lifecycle.onSignatureApplied(tctx, target.versionId as UUID, signatureId);
+      // Le cycle de vie passe l'étape à `signed` (et la version à `approved` à la dernière étape),
+      // dans la même transaction que la signature.
+      const lifecycle = this.deps.lifecycle;
+      if (
+        target.kind === 'document_version' &&
+        lifecycle &&
+        (managedByLifecycle || !lifecycle.assertCanSign)
+      ) {
+        await lifecycle.onSignatureApplied(tctx, target.versionId as UUID, signatureId);
       }
       this.stepOfChallenge.delete(challenge.id);
       return toView(row);

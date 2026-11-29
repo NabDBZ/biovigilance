@@ -35,6 +35,11 @@ export const apiEnvSchema = baseEnvSchema
       .optional(),
     /** Clé HMAC des identifiants inconnus du journal des connexions. */
     AUTH_EVENT_HMAC_KEY: z.string().min(32).optional(),
+    /**
+     * Page de retour de la réauthentification de signature (application web, enregistrée auprès
+     * de l'IdP) ; défaut : `<WEB_BASE_URL>/fr/esign/return`.
+     */
+    ESIGN_REAUTH_REDIRECT_URI: z.string().url().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.OIDC_MODE !== 'entra-id') return;
