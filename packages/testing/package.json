@@ -18,6 +18,14 @@
     "./contract-tests/platform": {
       "types": "./dist/contract-tests/platform/index.d.ts",
       "default": "./dist/contract-tests/platform/index.js"
+    },
+    "./business": {
+      "types": "./dist/src/business.d.ts",
+      "default": "./dist/src/business.js"
+    },
+    "./contract-tests/business": {
+      "types": "./dist/contract-tests/business/index.d.ts",
+      "default": "./dist/contract-tests/business/index.js"
     }
   },
   "files": [
@@ -33,6 +41,8 @@
   },
   "dependencies": {
     "@biovigil/contracts": "workspace:*",
+    "@biovigil/deadlines": "workspace:*",
+    "msw": "2.12.14",
     "zod": "3.25.76"
   },
   "peerDependencies": {
