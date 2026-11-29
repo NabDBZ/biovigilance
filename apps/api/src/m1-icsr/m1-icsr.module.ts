@@ -18,6 +18,10 @@ import type { IcsrRepository } from './store/repository.js';
 import { IntakeService } from './validity/intake.service.js';
 import { M1_SERVICE_FACTORIES } from './m1-icsr.providers.js';
 import { M1_TOKENS, type M1ModuleOptions } from './common/tokens.js';
+import { meddraProviders, type M1MeddraConfig } from './meddra/meddra.providers.js';
+import { intakeProviders, type M1IntakeConfig } from './intake/intake.providers.js';
+import { narrativeProviders } from './narrative/narrative.providers.js';
+import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
 export interface M1FactoryDef<T> {
@@ -32,6 +36,10 @@ export interface M1IcsrModuleConfig {
   repository: IcsrRepository | M1FactoryDef<IcsrRepository>;
   numbers: NumberAllocator | M1FactoryDef<NumberAllocator>;
   flagSource?: M1FlagSource;
+  /** MedDRA (lots M1-13, M1-14) : dépôt et source des fichiers téléversés. */
+  meddra?: M1MeddraConfig;
+  /** Réception (lot M1-15) : boîte PV, pièces jointes, registre d'ingestion. */
+  intake?: M1IntakeConfig;
 }
 
 function provider<T>(token: string, def: T | M1FactoryDef<T>): Provider {
@@ -77,6 +85,10 @@ export class M1IcsrModule {
         ) => new IntakeService(p, repo, numbers, codec, flags, options),
       },
       ...M1_SERVICE_FACTORIES,
+      ...(config.meddra ? meddraProviders(config.meddra) : []),
+      ...(config.intake ? intakeProviders(config.intake) : []),
+      ...narrativeProviders(Boolean(config.meddra)),
+      ...CAUSALITY_PROVIDERS,
     ];
     return {
       module: M1IcsrModule,

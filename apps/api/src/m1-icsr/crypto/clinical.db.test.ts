@@ -151,7 +151,7 @@ describe.skipIf(!hasDatabase)('M1-03 entités cliniques et PII (PostgreSQL)', ()
     await db.client.query(
       `INSERT INTO icsr_reaction (id, case_version_id, seq, verbatim, verbatim_language, meddra_version, llt_code,
          pt_code, primary_soc_code, serious_hospital, seriousness_source)
-       VALUES ($1, $2, 1, 'SYNTH somnolence', 'fre', '29.1', 10041349, 10041349, 10029205, true, 'reporter')`,
+       VALUES ($1, $2, 1, 'SYNTH somnolence', 'fre', '29.1', 19998006, 19998006, 19998004, true, 'reporter')`,
       [reactionId, versionId],
     );
     await db.client.query(
@@ -206,7 +206,7 @@ describe.skipIf(!hasDatabase)('M1-03 entités cliniques et PII (PostgreSQL)', ()
         db.client.query(
           `INSERT INTO icsr_reaction (id, case_version_id, seq, verbatim, verbatim_language, meddra_version, llt_code,
              pt_code, primary_soc_code, seriousness_source)
-           VALUES ($1, $2, 1, 'SYNTH', 'fre', '29.1', 10041349, 10041349, 10029205, 'medecin')`,
+           VALUES ($1, $2, 1, 'SYNTH', 'fre', '29.1', 19998006, 19998006, 19998004, 'medecin')`,
           [id(), versionId],
         ),
       ),

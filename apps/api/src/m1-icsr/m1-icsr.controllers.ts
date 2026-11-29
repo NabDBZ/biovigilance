@@ -1,0 +1,22 @@
+/**
+ * Contrôleurs REST de M1 livrés par les lots (`/api/v1/m1/...`), à monter par l'agent
+ * d'intégration dans la coquille `apps/api` (`controllers` du module, gardes RBAC et filtre
+ * d'erreurs de la coquille). Chaque contrôleur exige les fournisseurs de son lot
+ * (`M1IcsrModuleConfig.meddra`, `.intake`…).
+ *
+ * @packageDocumentation
+ */
+import { CausalityController } from './causality/causality.controller.js';
+import { IntakeReceptionController } from './intake/intake.controller.js';
+import { MeddraController } from './meddra/meddra.controller.js';
+import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
+import { NarrativeController } from './narrative/narrative.controller.js';
+
+/** Contrôleurs de M1 (ordre sans importance). */
+export const M1_CONTROLLERS = [
+  IntakeReceptionController,
+  MeddraController,
+  MeddraUpversionController,
+  NarrativeController,
+  CausalityController,
+] as const;

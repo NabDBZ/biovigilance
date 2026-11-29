@@ -192,9 +192,9 @@ describe('M1-19 service des cas', () => {
             verbatimLanguage: 'fre',
             term: {
               meddraVersion: '28.1',
-              lltCode: 10041349,
-              ptCode: 10041349,
-              primarySocCode: 10029205,
+              lltCode: 19998006,
+              ptCode: 19998006,
+              primarySocCode: 19998004,
             },
             seriousnessSource: 'reporter',
           },
@@ -243,7 +243,7 @@ describe('M1-19 service des cas', () => {
       caseId: st.case.id,
       versionNo: 1,
       meddraVersion: SYNTH_MEDDRA,
-      ptCodes: [10041349],
+      ptCodes: [19998006],
     });
   });
 

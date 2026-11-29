@@ -147,6 +147,9 @@ importers:
       '@biovigil/deadlines':
         specifier: workspace:*
         version: link:../../packages/deadlines
+      '@biovigil/identity':
+        specifier: workspace:*
+        version: link:../../packages/identity
       '@biovigil/testing':
         specifier: workspace:*
         version: link:../../packages/testing

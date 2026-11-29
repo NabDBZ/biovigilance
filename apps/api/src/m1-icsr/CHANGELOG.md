@@ -9,6 +9,148 @@ Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et mi
 - `StructuredDescriptors` = `IntakeValidityDescriptors` du contrat ; `TriageInput` reprend `lackOfEfficacyUnusual`, `foreignExclusion`, `brandUnidentified` de `CaseTriageBody`.
 - `PARTNER_AWARENESS_STARTS_CLOCK` et `LICENSOR_FOREIGN_PRODUCT_IS_BIOMED` lus dans `M1_FEATURE_FLAGS` (manifeste) ; `M1_LOCAL_FLAG_DEFAULTS` et `M1LocalFlagName` retirés.
 
+## [M1-23] Causalité — 2026-11-29
+
+### Ajouté
+
+- `causality/methods.ts` : OMS-UMC (catégories, aide à la catégorie depuis les critères),
+  Naranjo (10 questions, score et catégorie), opinion du déclarant ; possibilité raisonnable
+  **prudente** : « unlikely » et « doubtful » seuls valent non, les catégories non classables
+  valent oui ; l'évaluateur peut retenir oui contre la méthode, jamais non.
+- `causality/causality.service.ts` : matrice produit suspect × réaction (causalité implicite d'un
+  cas spontané, évaluations manquantes d'un cas sollicité), proposition sans écriture
+  (`m1.assessment.propose`), confirmation (`m1.assessment.confirm`, médecin évaluateur ou
+  `pv_head`) dans la version brouillon : couple et source uniques, évaluateur et date tracés,
+  audit `update` avant/après, `icsr.case.updated` (section G) ; l'opinion du déclarant suffit à la
+  possibilité raisonnable (REQ-M1-008).
+- `causality/causality.controller.ts` (`GET`/`PUT …/causality`, `POST …/causality/proposal`) ;
+  acceptation `causalite.{feature,acceptance.test.ts}` (REQ-M1-008).
+
+### Écarts
+
+- Corps de `PUT …/causality` étendu (`whoUmc`, `naranjoAnswers`, `reasonablePossibility`
+  facultatif) par rapport à `causalityPutBodySchema` ; route `…/causality/proposal` et `GET
+…/causality` hors `M1_ROUTES` (demande de contrat). Composant UI `causality-matrix` non livré.
+
+## [M1-24] Récit — 2026-11-29
+
+### Ajouté
+
+- `narrative/template.ts` : gabarit versionné `m1-narrative@1.0.0`, H.1 en anglais et H.5.r en
+  français (QO-08), phrases à substitutions depuis les seuls champs structurés sans PII ;
+  `docs/templates/m1/narrative.{en,fr}.md` (alignement vérifié par test).
+- `narrative/pii-detector.ts` : courriel, téléphone, code postal canadien, NAM, NAS, mention d'une
+  date de naissance et valeurs PII connues du cas (déclarants, déchiffrées pour comparaison) ;
+  constats `nature@début-fin`, jamais la valeur.
+- `narrative/narrative.service.ts` : brouillon EN/FR (libellés MedDRA dans la langue, repli sur le
+  code du LLT ; mention « marque non identifiée » du triage reprise), enregistrement dans la
+  version brouillon par le service des cas (copie à l'écriture, audit `update` avec la version du
+  gabarit, `icsr.case.updated`) après contrôle PII de H.1, H.5.r, H.2 et H.4 ; historique par
+  version (empreintes SHA-256) ; version verrouillée immuable.
+- `narrative/narrative.controller.ts` (`POST …/narrative/draft`, `PUT …/narrative`,
+  `GET /cases/{id}/narrative/history`) ; acceptation `recit.{feature,acceptance.test.ts}`
+  (REQ-M1-037, REQ-M1-032).
+
+### Écarts
+
+- L'éditeur TipTap (M0 documents) n'est pas branché : `documentVersionId` est seulement conservé.
+- Routes `PUT …/narrative` et `GET …/narrative/history` hors `M1_ROUTES` (demande de contrat).
+
+## [M1-15] Réception : formulaire, courriel, téléphone — 2026-11-29
+
+### Ajouté
+
+- `intake/forms.ts` : formulaire interne d'EI guidé par les 4 critères (tout employé, REQ-M1-034),
+  saisie d'un appel (date réelle, formulaire papier saisi a posteriori), saisie d'un courriel ;
+  champs PII composés dans le texte libre initial **chiffré** ; indices « critère renseigné »
+  (booléens) pour l'audit.
+- `intake/reception.service.ts` : `IntakeReceptionService` sur `IntakeService.create` (numéro,
+  chiffrement, audit `create`, `icsr.intake.received`) + audit `import` du canal (sans PII) ;
+  `POST /intakes` restreint au canal `web_form` pour un acteur sans `m1.intake.import` ; accusé
+  `{id, intakeNumber}` seulement (l'employé ne lit ni l'intake ni le cas).
+- `intake/mailbox.ts` : relève de la boîte PV (port `MailboxReader` pour Microsoft Graph, P-05) :
+  `receivedAt` = date du courriel, MIME et pièces jointes conservés (port
+  `IntakeAttachmentStore`, PII), empreinte SHA-256 du `Message-ID` et registre d'ingestion
+  (idempotence), message marqué traité après validation, message en échec rejoué, tâche critique
+  `pv_head` après 30 min d'échec de lecture.
+- `intake/intake.controller.ts` (`POST /intakes`, `/intakes/internal-form`, `/intakes/phone`,
+  `/intakes/email`, `/intakes/mailbox/poll`), `intake.providers.ts` (`M1IcsrModuleConfig.intake`),
+  `m1-icsr.controllers.ts` (`M1_CONTROLLERS`, à monter par l'intégration) et test d'assemblage
+  Nest ; acceptation `reception.{feature,acceptance.test.ts}` (REQ-M1-034, REQ-M1-005,
+  REQ-M1-032).
+
+### Écarts
+
+- Routes `/intakes/internal-form`, `/phone`, `/email`, `/mailbox/poll` et leurs DTO hors
+  `M1_ROUTES` (demande de contrat). `GET /intakes` (boîte de réception) non livré :
+  `IcsrRepository` n'a pas de liste.
+- `IcsrIntake` ne porte qu'une pièce jointe (`rawAttachmentId`) : les autres pièces jointes sont
+  déposées mais seulement comptées (lien `Attachment` → intake à prévoir avec M0).
+- Registre d'ingestion : table à créer (migration hors lot) ; `apps/worker/src/m1/mailbox.ts` et
+  l'écran `apps/web/app/[locale]/pv/intake/**` non livrés.
+
+## [M1-14] Changement de version MedDRA — 2026-11-29
+
+### Ajouté
+
+- `meddra/upversion/upversion.service.ts` (`MeddraUpversionService`, REQ-M1-020, QO-09) :
+  - échéance `M1_MEDDRA_UPVERSION` ouverte au chargement d'une version plus récente que l'active
+    (jour 0 = date de publication MSSO, 60 jours, rappel J-15 à `pv_head`) ;
+  - rapport d'impact sans PII : LLT des cas ouverts non courants ou absents dans la version
+    cible, PT changés, LLT devenus non courants, RSI actives codées dans une autre version
+    (comptes de `meddraActivationResultSchema.impact`) ;
+  - activation signée `approved` par `pv_head` (défi sur l'instantané de la version) ; refus d'une
+    version plus ancienne que l'active ou déjà active ; l'ancienne reste active jusqu'à la
+    signature, puis est désactivée dans la même transaction ; échéances de bascule des versions
+    ≤ cible marquées `met` (preuve : signature) ; audit ; `icsr.meddra_version.activated` ;
+  - recodage de la version brouillon d'un cas ouvert (LLT encore courants recodés, PT et SOC
+    rederivés ; LLT non courants signalés ; verbatim intact) ; versions verrouillées inchangées.
+- `meddra/upversion/usage.ts` : port `MeddraUsageSource` (chemins E2B stables des termes codés)
+  et `RepositoryMeddraUsageSource` sur le dépôt de M1.
+- `meddra/upversion/upversion.controller.ts` : défi, activation, aperçu d'impact, recodage.
+- `MeddraStore.listLlts` ; acceptation `meddra-upversion.{feature,acceptance.test.ts}`.
+
+### Écarts
+
+- Routes `GET /meddra/versions/{v}/impact` et `POST /cases/{id}/meddra-recode` absentes de
+  `M1_ROUTES` (demande de contrat à rédiger).
+- L'énumération des cas ouverts et des RSI (`RepositoryMeddraUsageSource`) vient d'une fonction
+  fournie par l'intégration (requête SQL) : `IcsrRepository` n'a pas de liste.
+
+## [M1-13] MedDRA : chargement et recherche — 2026-11-29
+
+### Ajouté
+
+- `meddra/ascii-format.ts` : disposition des fichiers ASCII MSSO (`llt.asc`, `pt.asc`, `hlt.asc`,
+  `hlgt.asc`, `soc.asc`, `hlt_pt.asc`, `hlgt_hlt.asc`, `soc_hlgt.asc` ; `mdhier.asc` et
+  `meddra_release.asc` facultatifs), champs séparés par `$` ; refus d'une ligne au nombre de champs
+  inattendu (numéro de ligne seulement, jamais le contenu).
+- `meddra/zip.ts` : lecteur ZIP sans dépendance (stored, deflate, CRC-32).
+- `meddra/distribution.ts` : analyse d'une langue, SHA-256 par fichier, contrôle des sommes
+  attendues, intégrité référentielle LLT → PT → HLT → HLGT → SOC, chemin primaire de chaque PT
+  (multiaxialité), fusion EN/FR (mêmes codes exigés), comptes par niveau (spec §12, contrôle 6).
+- `meddra/store.ts` : port `MeddraStore` et dépôt en mémoire (version immuable, une seule active,
+  annulation transactionnelle), recherche plein texte insensible à la casse et aux accents.
+- `meddra/meddra.service.ts` : chargement versionné (`m1.meddra.load`, admin_system) audité avec
+  sommes et comptes, sans activation ; recherche LLT → PT → SOC primaire FR/EN (`m1.meddra.read`),
+  hiérarchie, codage dans la version active avec version enregistrée ; LLT non courant refusé pour
+  un nouveau codage.
+- `meddra/meddra.controller.ts` (`GET /meddra/search`, `GET /meddra/versions`,
+  `GET /meddra/llt/{code}/hierarchy`, `POST /meddra/versions`) et `meddra.providers.ts`
+  (`M1IcsrModuleConfig.meddra`).
+- Jeu **SYNTHETIC — NOT MedDRA** (`meddra/fixtures/synthetic-not-meddra/{29.1,30.0}/{en,fr}`),
+  codes `19999xxx`, libellés `SYNTH` ; acceptation `meddra.{feature,acceptance.test.ts}`
+  (REQ-M1-020, REQ-M1-021, REQ-M1-043) ; recherche < 300 ms sur 90 000 LLT.
+
+### Écarts
+
+- La spec (§11) ne décrit pas le format des fichiers ASCII : disposition MSSO reprise de la
+  documentation de distribution, à confirmer sur les fichiers réels (QO-54) ; encodage UTF-8, repli
+  Latin-1 signalé.
+- Dépôt SQL (`meddra_*`) non livré : comme `IcsrRepository`, l'implémentation Prisma relève de
+  l'intégration. Route `GET /meddra/llt/{code}/hierarchy` absente de `M1_ROUTES`.
+- `apps/worker/src/m1/meddra-load.ts` non livré (le travailleur ne peut pas importer `apps/api`).
+
 ## [M1-26] Échéances M1 — 2026-11-29
 
 ### Ajouté

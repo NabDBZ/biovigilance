@@ -14,6 +14,7 @@
       "@biovigil/testing/business": ["./node_modules/@biovigil/testing/dist/src/business.d.ts"],
       "@biovigil/testing/nest": ["./node_modules/@biovigil/testing/dist/src/core/nest.d.ts"],
       "@biovigil/deadlines": ["./node_modules/@biovigil/deadlines/dist/index.d.ts"],
+      "@biovigil/identity/guard": ["./node_modules/@biovigil/identity/dist/guard/index.d.ts"],
       "@nestjs/common": ["./node_modules/@nestjs/common/index.d.ts"],
       "@nestjs/core": ["./node_modules/@nestjs/core/index.d.ts"],
       "@nestjs/testing": ["./node_modules/@nestjs/testing/index.d.ts"],

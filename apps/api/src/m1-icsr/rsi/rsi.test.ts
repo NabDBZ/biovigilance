@@ -156,7 +156,7 @@ describe('M1-22 service des RSI', () => {
     };
     await expect(t.rsi.create(ctx, { ...base, terms: [{ ptCode: 12 }] })).rejects.toThrow();
     await expect(
-      t.rsi.create(ctx, { ...base, terms: [{ ptCode: 10041349 }, { ptCode: 10041349 }] }),
+      t.rsi.create(ctx, { ...base, terms: [{ ptCode: 19998006 }, { ptCode: 19998006 }] }),
     ).rejects.toThrow();
     const empty = await t.rsi.create(ctx, { ...base, terms: [] });
     const c = await t.rsi.activationChallenge(ctx, empty.id);
@@ -172,9 +172,9 @@ describe('M1-22 service des RSI', () => {
       ),
     ).toContain('rsi_without_terms');
     // Une RSI plus ancienne que l'active ne peut pas s'intercaler.
-    await activeRsi(t, { effectiveFrom: '2027-01-01T05:00:00Z', terms: [{ ptCode: 10041349 }] });
+    await activeRsi(t, { effectiveFrom: '2027-01-01T05:00:00Z', terms: [{ ptCode: 19998006 }] });
     await expect(
-      activeRsi(t, { effectiveFrom: '2026-06-01T04:00:00Z', terms: [{ ptCode: 10041349 }] }),
+      activeRsi(t, { effectiveFrom: '2026-06-01T04:00:00Z', terms: [{ ptCode: 19998006 }] }),
     ).rejects.toThrow();
   });
 });

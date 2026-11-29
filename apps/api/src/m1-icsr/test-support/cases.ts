@@ -14,31 +14,31 @@ import type { M1TestBed } from './setup.js';
 
 /** Version MedDRA synthétique active. */
 export const SYNTH_MEDDRA = '29.1';
-/** Codes MedDRA synthétiques (format à 8 chiffres ; valeurs illustratives). */
+/** Codes synthétiques de la plage 19998xxx (aucun code MedDRA réel : licence P-04 absente). */
 export const SYNTH_TERMS = {
   somnolence: {
     meddraVersion: SYNTH_MEDDRA,
-    lltCode: 10041349,
-    ptCode: 10041349,
-    primarySocCode: 10029205,
+    lltCode: 19998006,
+    ptCode: 19998006,
+    primarySocCode: 19998004,
   },
   hepatitis: {
     meddraVersion: SYNTH_MEDDRA,
-    lltCode: 10019717,
-    ptCode: 10019717,
-    primarySocCode: 10019805,
+    lltCode: 19998002,
+    ptCode: 19998002,
+    primarySocCode: 19998003,
   },
   drugIneffective: {
     meddraVersion: SYNTH_MEDDRA,
-    lltCode: 10013709,
-    ptCode: 10013709,
-    primarySocCode: 10018065,
+    lltCode: 19998000,
+    ptCode: 19998000,
+    primarySocCode: 19998001,
   },
   pain: {
     meddraVersion: SYNTH_MEDDRA,
-    lltCode: 10033371,
-    ptCode: 10033371,
-    primarySocCode: 10018065,
+    lltCode: 19998005,
+    ptCode: 19998005,
+    primarySocCode: 19998001,
   },
 } as const;
 

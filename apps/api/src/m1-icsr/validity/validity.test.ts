@@ -20,7 +20,7 @@ const FULL: StructuredDescriptors = {
   reporter: { qualification: 'physician' },
   patient: { sex: 'female', ageAtOnset: { value: 54, unit: 'year' } },
   suspectProduct: { nameAsReported: 'SYNTH Bio-Oxycodone' },
-  event: { described: true, lltCode: 10041349 },
+  event: { described: true, lltCode: 19998006 },
 };
 
 const allMet = (at: string): Record<CriterionName, CriterionInput> => ({
