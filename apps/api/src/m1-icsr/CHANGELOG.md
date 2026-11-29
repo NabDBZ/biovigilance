@@ -7,10 +7,10 @@ Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et mi
 ### Ajouté
 
 - `cases/cases.controller.ts` (`CasesController`, dans `M1_CONTROLLERS`) : `POST
-  /intakes/{id}/validity`, `POST /intakes/{id}/link` (`new_case`), `GET /cases` (liste, échéance
+/intakes/{id}/validity`, `POST /intakes/{id}/link` (`new_case`), `GET /cases` (liste, échéance
   la plus proche, prochaine action), `GET /cases/{id}` (fiche : PII masquée par défaut, index
   aveugles retirés, échéances), `PATCH /cases/{id}/versions/{v}`, `POST …/transition`, `POST
-  …/triage`, `POST …/sign-challenge`, `POST …/sign`.
+…/triage`, `POST …/sign-challenge`, `POST …/sign`.
 - `IcsrRepository.listCases` (liste sans PII).
 
 ### Écarts
