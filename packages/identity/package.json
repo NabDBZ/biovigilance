@@ -20,6 +20,10 @@
     "./session": {
       "types": "./dist/session/index.d.ts",
       "default": "./dist/session/index.js"
+    },
+    "./service-accounts": {
+      "types": "./dist/service-accounts/index.d.ts",
+      "default": "./dist/service-accounts/index.js"
     }
   },
   "files": [
@@ -34,10 +38,12 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@biovigil/config": "workspace:*",
     "@biovigil/contracts": "workspace:*",
     "@biovigil/db": "workspace:*",
     "@prisma/client": "6.19.3",
-    "jose": "6.2.14"
+    "jose": "6.2.14",
+    "zod": "3.25.76"
   },
   "peerDependencies": {
     "@nestjs/common": "^11.0.0",

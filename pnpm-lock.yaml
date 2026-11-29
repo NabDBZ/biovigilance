@@ -570,6 +570,9 @@ importers:
 
   packages/identity:
     dependencies:
+      '@biovigil/config':
+        specifier: workspace:*
+        version: link:../config
       '@biovigil/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -582,6 +585,9 @@ importers:
       jose:
         specifier: 6.2.14
         version: 6.2.14
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
     devDependencies:
       '@biovigil/testing':
         specifier: workspace:*

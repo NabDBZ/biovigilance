@@ -69,3 +69,25 @@
   d'un identifiant inconnu) est compté ; `auth_events.detail` porte `failures` et `lockedUntil`.
 - Tests : jeton sans MFA refusé (`mfa_missing`), verrouillage puis reprise, inactivité de 15 min
   et de 5 min (paramètre) avec `session_timeout`, sessions et verrouillage dans Redis.
+
+### M0-15 Comptes de service
+
+- `@biovigil/identity/service-accounts` (nouvel export) :
+  - `ServiceAccountService` : création par un humain qui a `core.user.manage` (motif, audit
+    `create`, `core.user.provisioned` avec `isServiceAccount: true`), compte = `User`
+    (`is_service_account`, `oidc_subject` = identifiant du client OIDC), permissions portées par
+    un rôle propre `svc_<nom>` attribué par `user_role_assignments` (historique, rapport des
+    accès) ; `setPermissions` (motif, audit), `deactivate` (irréversible, attributions révoquées,
+    `core.user.deactivated`) ;
+  - permissions **techniques nominatives** seulement (`technicalPermissionProblem`) : permission de
+    module non signante, ou lecture de M0 ; toute signature, approbation, démasquage ou gestion
+    est refusée, y compris si elle est ajoutée directement en base ;
+  - `ServiceTokenVerifier` + `ServiceAccountAuthenticator` : jeton d'accès `client_credentials`
+    (JWKS, `iss`, `aud`, `exp`, client `azp`/`appid`/`client_id`), jeton délégué d'utilisateur
+    refusé, `X-BioVigil-On-Behalf-Of` → `Actor.onBehalfOf` (utilisateur humain actif seulement) ;
+    échecs journalisés dans `auth_events` (empreinte du client inconnu) ;
+  - `serviceAccountCredentialsFromEnv` (`@biovigil/config`, variables `SVC_<NOM>_*`) et
+    `ClientCredentialsTokenSource` : jeton en cache, **rotation des secrets** (`CLIENT_SECRET` puis
+    `CLIENT_SECRET_NEXT`, relus à chaque demande, sans redémarrage), erreurs sans valeur.
+- Un compte de service ne signe jamais : refus de l'autorisation (`service_accounts_never_sign`) et
+  de `@biovigil/esign` (testés).
