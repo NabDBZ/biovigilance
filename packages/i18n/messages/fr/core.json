@@ -107,7 +107,173 @@
     "errors": {
       "invalidContent": "Le contenu du document n'est pas un document TipTap valide.",
       "unsupportedNode": "Le document contient un élément que l'export DOCX ne sait pas rendre.",
-      "unresolvedMergeField": "Un champ fusionné n'est pas résolu dans l'instantané de la version."
+      "unresolvedMergeField": "Un champ fusionné n'est pas résolu dans l'instantané de la version.",
+      "unknownMergeField": "Ce champ fusionné n'est déclaré par aucun fournisseur.",
+      "piiMergeField": "Un champ contenant des renseignements personnels exige un document « restricted_pii »."
+    }
+  },
+  "mergeFields": {
+    "namespaces": {
+      "org": "Organisation",
+      "product": "Produit",
+      "presentation": "Présentation (DIN)",
+      "authorization": "Autorisation",
+      "person": "Personnes désignées",
+      "doc": "Document",
+      "sys": "Système"
+    },
+    "labels": {
+      "org": {
+        "legal_name": "Raison sociale",
+        "name_on_rsd_licence": "Nom figurant sur la licence",
+        "neq": "NEQ",
+        "del_number": "Numéro de LEPP",
+        "address": {
+          "full": "Adresse complète"
+        }
+      },
+      "product": {
+        "brand_name": "Nom de marque",
+        "substances": "Substances (DCI)",
+        "dosage_form": "Forme posologique",
+        "route": "Voie d'administration",
+        "rsd_schedule_label": "Classement RSD",
+        "rsd_symbol": "Symbole RSD",
+        "sterile": "Stérile",
+        "storage_condition": "Condition de conservation"
+      },
+      "presentation": {
+        "strength": "Teneur",
+        "din": "DIN",
+        "din_status_label": "Statut du DIN",
+        "market_date": "Date de commercialisation"
+      },
+      "authorization": {
+        "type_label": "Type d'autorisation",
+        "number": "Numéro d'autorisation",
+        "issued_at": "Date de délivrance",
+        "expires_at": "Date d'expiration"
+      },
+      "person": {
+        "rp": {
+          "full_name": "Personne responsable (RP) : nom",
+          "title": "Personne responsable (RP) : titre"
+        },
+        "qp": {
+          "full_name": "Personne qualifiée (RQ) : nom",
+          "title": "Personne qualifiée (RQ) : titre"
+        },
+        "pv_head": {
+          "full_name": "Responsable de la pharmacovigilance : nom",
+          "title": "Responsable de la pharmacovigilance : titre"
+        },
+        "privacy_officer": {
+          "full_name": "Responsable de la protection des RP : nom",
+          "title": "Responsable de la protection des RP : titre"
+        }
+      },
+      "doc": {
+        "number": "Numéro du document",
+        "version": "Version du document",
+        "title": "Titre du document",
+        "effective_at": "Date d'entrée en vigueur"
+      },
+      "sys": {
+        "today": "Date du jour",
+        "user": {
+          "display_name": "Nom de l'utilisateur"
+        }
+      }
+    },
+    "values": {
+      "boolean": {
+        "yes": "Oui",
+        "no": "Non"
+      },
+      "dinStatus": {
+        "pending": "En attente",
+        "assigned": "Attribué",
+        "marketed": "Commercialisé",
+        "dormant": "Dormant",
+        "cancelled": "Annulé"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Annexe 1 — stupéfiant",
+        "annex2_part1_controlled": "Annexe 2, partie 1 — drogue contrôlée",
+        "annex2_part3_anabolic": "Annexe 2, partie 3 — stéroïde anabolisant",
+        "targeted": "Substance ciblée",
+        "restricted": "Drogue d'usage restreint",
+        "none": "Aucun"
+      },
+      "rsdSymbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "Aucun"
+      },
+      "authorizationType": {
+        "din": "Identification numérique de drogue (DIN)",
+        "noc": "Avis de conformité (AC)",
+        "admin_submission": "Présentation administrative",
+        "rsd_dealer_licence": "Licence de distributeur autorisé (RSD)",
+        "del": "Licence d'établissement de produits pharmaceutiques (LEPP)",
+        "import_permit": "Permis d'importation",
+        "export_permit": "Permis d'exportation",
+        "ramq_listing": "Inscription à la liste de la RAMQ",
+        "ramq_manufacturer_recognition": "Reconnaissance du fabricant (RAMQ)",
+        "del_amendment": "Modification de la LEPP",
+        "pcpa_tpf": "pCPA / FTP",
+        "inesss_evaluation": "Évaluation de l'INESSS",
+        "market_notification": "Avis de commercialisation",
+        "right_to_sell": "Droit de vente",
+        "small_business_status": "Statut de petite entreprise"
+      }
+    }
+  },
+  "editor": {
+    "demo": {
+      "title": "Éditeur : {title}",
+      "intro": "Document synthétique de démonstration. Les modifications ne sont pas enregistrées.",
+      "metadata": "Document {number}, version {version}",
+      "statusLabel": "Statut :"
+    },
+    "content": "Contenu du document",
+    "readOnly": "Version {version} {status} : lecture seule. Pour la modifier, créez une nouvelle version.",
+    "toolbar": {
+      "label": "Mise en forme du document",
+      "hint": "Alt+F10 depuis le texte pour atteindre la barre d’outils ; flèches pour s’y déplacer.",
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "strike": "Barré",
+      "paragraph": "Paragraphe",
+      "heading1": "Titre 1",
+      "heading2": "Titre 2",
+      "heading3": "Titre 3",
+      "bulletList": "Liste à puces",
+      "orderedList": "Liste numérotée",
+      "blockquote": "Citation",
+      "insertTable": "Insérer un tableau",
+      "addRow": "Ajouter une ligne",
+      "addColumn": "Ajouter une colonne",
+      "deleteRow": "Supprimer la ligne",
+      "deleteColumn": "Supprimer la colonne",
+      "deleteTable": "Supprimer le tableau",
+      "pageBreak": "Saut de page",
+      "undo": "Annuler",
+      "redo": "Rétablir"
+    },
+    "mergeField": {
+      "picker": "Champs fusionnés",
+      "select": "Champ à insérer",
+      "lock": "Verrouiller le champ (il ne pourra pas être supprimé)",
+      "insert": "Insérer le champ",
+      "aria": "Champ fusionné « {label} » : {value}",
+      "ariaLocked": "Champ fusionné verrouillé « {label} » : {value}",
+      "unresolved": "non résolu",
+      "preview": "Aperçu des valeurs",
+      "previewEmpty": "Aucun champ fusionné dans le document.",
+      "frozen": "Valeurs figées à la soumission en revue"
     }
   }
 }

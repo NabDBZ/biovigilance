@@ -1,5 +1,45 @@
 # Changelog — @biovigil/documents
 
+## 0.2.0 — M0-30 Éditeur TipTap de base (2026-11-29)
+
+- Sous-chemins `./editor` (extensions, schéma, validation ; sans DOM), `./editor/react`
+  (composants), `./editor/editor.css` et `./merge`.
+- Éditeur **uniquement avec des extensions libres MIT** de TipTap 3.33.1 (QO-53) : StarterKit
+  (titres 1 à 6, listes, citation, code, règle, gras, italique, souligné, barré, liens http/https/
+  mailto seulement), tableaux (`@tiptap/extension-table`), saut de page `pageBreak` et nœud
+  `mergeField {key, fallback, locked}`.
+  - `mergeField` : nœud en ligne atomique (texte non saisissable), aperçu de la valeur, sinon repli,
+    sinon `[clé]` ; nom accessible traduit (`role="img"`) ; commande `insertMergeField` (clé
+    validée) ; **verrouillage** : une transaction qui supprime un champ `locked` est refusée, sauf
+    méta `ALLOW_LOCKED_REMOVAL_META`.
+  - `validateEditorContent(json)` (schéma ProseMirror sans DOM) pour l'API d'enregistrement ;
+    tout document produit par l'éditeur est accepté par le rendu DOCX (test croisé).
+  - `isEditableStatus` : seul `draft` est modifiable ; une version figée ou signée est en lecture
+    seule et lit `merge_snapshot`.
+- `DocumentEditor` (React, client) : barre d'outils au motif ARIA « toolbar » (un arrêt de
+  tabulation, flèches, Début/Fin, Échap vers le texte, **Alt+F10** depuis le texte,
+  `aria-pressed`, `aria-disabled`), choix et insertion d'un champ (liste groupée par espace de
+  noms, case « verrouiller »), panneau « Aperçu des valeurs », avis de lecture seule ; tous les
+  libellés fournis par l'appelant (`core.editor.*`), règle « aucun texte en dur » sur `src/**/*.tsx`.
+- Champs fusionnés : `MergeFieldRegistry` (espaces de noms et clés uniques et cohérents, liste
+  filtrée par confidentialité, `resolve` → instantané `{value, sourceRef, resolvedAt}` + clés non
+  résolues ; clé inconnue `VALIDATION` ; champ `pii` hors `restricted_pii` `FORBIDDEN`),
+  `collectMergeFieldKeys`, fournisseurs M0 du §10.2 (`org`, `product`, `presentation`,
+  `authorization`, `person`, `doc`, `sys`) sur le port `M0MergeSources`, valeurs mises en forme
+  dans la langue du document (dates longues `fr-CA`/`en-CA`, heure de l'Est ; libellés
+  `core.mergeFields.*`).
+- Tests : Vitest (schéma, nœud, verrouillage, lecture seule, registre, fournisseurs, gel des
+  valeurs) ; Playwright dans `apps/web` (saisie, clavier, insertion, lecture seule, axe-core).
+
+### Écarts et points à reprendre
+
+- `doc.signatures_table` n'est pas fourni (page de signatures, M0-27).
+- Les noms et titres des personnes désignées (`person.*`) sont déclarés `pii: false`
+  (coordonnées professionnelles d'un responsable réglementaire) : à confirmer par le responsable
+  de la protection des renseignements personnels.
+- Sauvegarde, indicateur de sauvegarde et soumission en revue : M0-35 ; suivi des modifications et
+  commentaires : M0-31 ; collaboration Hocuspocus : M0-32.
+
 ## 0.1.0 — M0-26 Rendu DOCX (2026-11-28)
 
 - Nouveau paquet `@biovigil/documents` ; sous-chemin `./render/docx`.

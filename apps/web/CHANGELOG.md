@@ -1,5 +1,18 @@
 # Changelog — @biovigil/web
 
+## 0.2.0 — M0-30 Éditeur TipTap de base (2026-11-29)
+
+- Écran E7 en démonstration : `/[locale]/documents/[id]/edit` charge un document **synthétique**
+  (`demo-draft` modifiable, `demo-signed` en lecture seule ; autre identifiant → 404) et affiche
+  `DocumentEditor` de `@biovigil/documents/editor/react` ; aperçus des champs résolus par le vrai
+  `MergeFieldRegistry` et les fournisseurs M0 sur des sources synthétiques, instantané figé pour la
+  version signée.
+- Tests Playwright `tests/e2e/editor.spec.ts` : saisie, barre d'outils au clavier (Alt+F10,
+  flèches, Échap), insertion et verrouillage d'un champ, lecture seule, EN, axe-core sans violation
+  (FR/EN × brouillon/signé). Capture `tests/screenshots/editeur-fr.png` (`CAPTURE_SCREENSHOTS=1`).
+- Dette : la route appartient au lot M0-35 (`documents/**`), qui remplacera la source de
+  démonstration par le dépôt documentaire (M0-23) et ajoutera sauvegarde et soumission.
+
 ## 0.1.0 — M0-10 Coquille web, i18n et UI (2026-11-28)
 
 - Next.js 15.5 (App Router), React 19.1, TypeScript strict, Tailwind 4, `next-intl` 4.
