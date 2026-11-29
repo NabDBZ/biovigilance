@@ -18,6 +18,10 @@
   obligatoire, inactivité `session.idle_timeout_minutes` de 15 min par défaut, verrouillage après
   5 échecs en 15 min) ; avec `AuthModuleOptions.redis` (`REDIS_URL` au démarrage), sessions
   `RedisSessionStore` et verrou `RedisLoginLockout` partagés entre instances, sinon en mémoire.
+- **Comptes de service (M0-15)** : `ServiceAccountAuthenticator` dans le `CompositeAuthenticator`
+  (session, puis jeton `client_credentials`, puis bouchon de dev), configuré par
+  `SERVICE_ACCOUNT_ISSUER` et `SERVICE_ACCOUNT_AUDIENCE` (ou `AuthModuleOptions.serviceAccounts`) ;
+  monté seulement avec l'audit et le bus.
 - `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
   l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
 

@@ -48,6 +48,7 @@
     "@types/supertest": "7.2.1",
     "@vitest/coverage-v8": "3.2.7",
     "eslint": "9.39.5",
+    "jose": "6.2.14",
     "pg": "8.16.3",
     "supertest": "7.3.1",
     "tsx": "4.20.6",

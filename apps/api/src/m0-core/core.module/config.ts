@@ -40,6 +40,10 @@ export const apiEnvSchema = baseEnvSchema
      * de l'IdP) ; défaut : `<WEB_BASE_URL>/fr/esign/return`.
      */
     ESIGN_REAUTH_REDIRECT_URI: z.string().url().optional(),
+    /** Émetteur des jetons `client_credentials` des comptes de service (lot M0-15). */
+    SERVICE_ACCOUNT_ISSUER: z.string().url().optional(),
+    /** Audience attendue de ces jetons (identifiant de l'API BioVigil chez l'IdP). */
+    SERVICE_ACCOUNT_AUDIENCE: z.string().min(1).optional(),
   })
   .superRefine((env, ctx) => {
     if (env.OIDC_MODE !== 'entra-id') return;

@@ -24,6 +24,13 @@ import {
   type LockoutRedisClient,
   type SessionRedisClient,
 } from '@biovigil/identity/session';
+import {
+  ServiceAccountAuthenticator,
+  ServiceAccountService,
+  ServiceTokenVerifier,
+} from '@biovigil/identity/service-accounts';
+import type { PermissionCatalogLike } from '@biovigil/identity/authz';
+import type { JWTVerifyGetKey } from 'jose';
 import type { PrismaClient } from '@prisma/client';
 import { secureCookies, type ApiConfig } from '../core.module/config.js';
 import { AuthController } from './auth.controller.js';
@@ -49,6 +56,11 @@ export interface AuthModuleOptions {
   redis?: SessionRedisClient & LockoutRedisClient;
   /** Options de session (rotation, inactivité) ; prioritaires sur la politique de M0-12. */
   login?: Partial<OidcLoginOptions>;
+  /**
+   * Comptes de service (lot M0-15) : jetons `client_credentials` de l'émetteur, pour l'audience de
+   * l'API. Par défaut : `SERVICE_ACCOUNT_ISSUER` et `SERVICE_ACCOUNT_AUDIENCE`.
+   */
+  serviceAccounts?: { issuer: string; audience: string; jwks?: JWTVerifyGetKey };
 }
 
 /** Dépendances. */
@@ -139,4 +151,44 @@ export function authComponents(
     authenticator: new SessionAuthenticator(login, secure),
     login,
   };
+}
+
+/**
+ * Authentificateur des comptes de service (lot M0-15 ; M0 §4.2), ou `undefined` s'il n'est pas
+ * configuré. Il exige l'audit et le bus (le service des comptes les utilise pour ses écritures).
+ */
+export function serviceAccountAuthenticator(
+  deps: AuthDependencies & { catalog: PermissionCatalogLike },
+  options: AuthModuleOptions = {},
+): ServiceAccountAuthenticator | undefined {
+  const cfg =
+    options.serviceAccounts ??
+    (deps.config.SERVICE_ACCOUNT_ISSUER && deps.config.SERVICE_ACCOUNT_AUDIENCE
+      ? {
+          issuer: deps.config.SERVICE_ACCOUNT_ISSUER,
+          audience: deps.config.SERVICE_ACCOUNT_AUDIENCE,
+        }
+      : undefined);
+  if (!cfg || !deps.audit || !deps.events) return undefined;
+  const accounts = new ServiceAccountService({
+    db: deps.db,
+    authz: deps.authz,
+    audit: deps.audit,
+    events: deps.events,
+    catalog: deps.catalog,
+    ...(deps.now ? { now: deps.now } : {}),
+  });
+  return new ServiceAccountAuthenticator({
+    verifier: new ServiceTokenVerifier({
+      issuer: cfg.issuer,
+      audience: cfg.audience,
+      ...(cfg.jwks ? { jwks: cfg.jwks } : {}),
+      ...(deps.now ? { now: deps.now } : {}),
+    }),
+    accounts,
+    db: deps.db,
+    issuer: cfg.issuer,
+    ...(deps.config.AUTH_EVENT_HMAC_KEY ? { subjectHashKey: deps.config.AUTH_EVENT_HMAC_KEY } : {}),
+    ...(deps.now ? { now: deps.now } : {}),
+  });
 }
