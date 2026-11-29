@@ -1,5 +1,12 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7] Décisions DECISIONS_2026-11-29b
+
+- Permissions complètes (`conditionalRoles`) déclarées dans le manifeste de l'API.
+- Corps de `/vsr/sign` : `m7VsrSignBodySchema` des contrats (plus de schéma local).
+- Lecture des versions de documents par `DocumentService.getVersion` (jeton `documents` de M0) : la signature du VSR devient possible en production.
+- Classe de conservation `M7_QUALITY_RECORDS_INDEFINITE` inscrite au registre 04 (ligne 166) et déclarée par les contrats.
+
 ## Non publié — [M7-10] Versions, barrière de déploiement, VSR
 
 - Module Nest `M7QualityModule` monté par `apps/api/src/modules/m7.ts` (une ligne dans `BUSINESS_MODULES`) ; dépôt générique `M7Store` (mémoire et `PrismaM7Store`).

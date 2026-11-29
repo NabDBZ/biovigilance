@@ -67,6 +67,10 @@ export const m7IncidentActionParamsSchema = z
   .strict();
 /** Corps d'une signature seule. */
 export const m7EsignBodySchema = z.object({ esign: esignProofSchema }).strict();
+/** Corps de `POST /releases/{id}/vsr/sign` : preuve `approved` et version du VSR signée. */
+export const m7VsrSignBodySchema = z
+  .object({ esign: esignProofSchema, vsrVersionId: uuidSchema })
+  .strict();
 
 // ───────────────────────────── Inventaire et risques ─────────────────────────────
 

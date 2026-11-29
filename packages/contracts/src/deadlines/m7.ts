@@ -11,7 +11,8 @@
  * Hors moteur :
  * - barrières non datées `M7_RELEASE_GATE`, `M7_EFVP_BEFORE_GO_LIVE` ({@link M7_BARRIERS}) :
  *   contrôlées par `GET /releases/{id}/gate` (le pipeline refuse le déploiement) ;
- * - `M7_INCIDENT_REGISTER_RETENTION` : classe de conservation ({@link M7_RETENTION_CLASSES}) ;
+ * - `M7_INCIDENT_REGISTER_RETENTION`, `M7_QUALITY_RECORDS_INDEFINITE` : classes de conservation
+ *   ({@link M7_RETENTION_CLASSES}) ;
  * - `M7_SOP_REVIEW` : retirée (C-03, INT-16) ; revue des PNF par `CORE_DOC_PERIODIC_REVIEW`.
  *
  * Écarts (le registre prime) :
@@ -320,6 +321,16 @@ export const M7_RETENTION_CLASSES: readonly RetentionClassDef[] = [
     trigger: 'custom',
     /** « Au moins 5 ans » : 5 ans, destruction impossible avant ; revue ensuite. */
     durationYears: 5,
+    endAction: 'review',
+  },
+  {
+    /** Enregistrements de qualité et de validation (DECISIONS_2026-11-29b, QO-64) : indéterminée. */
+    code: 'M7_QUALITY_RECORDS_INDEFINITE',
+    version: 1,
+    titleKey: 'm7.retention.quality_records.title',
+    legalBasis: findRegisteredRule('M7_QUALITY_RECORDS_INDEFINITE')?.legalBasis ?? 'interne',
+    trigger: 'custom',
+    durationYears: null,
     endAction: 'review',
   },
 ];

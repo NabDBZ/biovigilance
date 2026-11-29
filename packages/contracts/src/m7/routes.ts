@@ -209,7 +209,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     summary: 'Signer le VSR (`approved`, AQ)',
     access: 'm7.vsr.approve',
     params: id,
-    body: s.m7EsignBodySchema,
+    body: s.m7VsrSignBodySchema,
     ok: s.m7ReleaseSchema,
     events: ['validation.release.approved'],
     tag: 'validation',

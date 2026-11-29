@@ -683,6 +683,13 @@ export class DocumentRepository {
     });
   }
 
+  /** `DocumentService.getVersion` : vue d'une version (lecture contrôlée comme le document). */
+  async getVersion(ctx: RequestContext, versionId: UUID): Promise<VersionView> {
+    const { version, document } = await this.requireVersion(versionId);
+    await this.assertRead(ctx, document);
+    return this.versionView(version);
+  }
+
   /** `DocumentService.updateContent` : brouillon seulement (`LOCKED` sinon), révision optimiste. */
   /**
    * Contenu d'une version (`GET /document-versions/{id}/content`) : brouillon en cours et sa

@@ -2,6 +2,11 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — M7 (DECISIONS_2026-11-29b)
+
+- `DocumentService.getVersion(ctx, versionId)` : vue d'une version, lecture contrôlée comme celle du
+  document (`DocumentRepository.getVersion`).
+
 ## Non publié — INT-D1
 
 - `DocumentRepository.getContent` (`GET /document-versions/{id}/content`, M0-35) : brouillon et

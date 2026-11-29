@@ -42,6 +42,10 @@ export class PrismaDocumentService implements DocumentService {
     return this.repository.get(ctx, id);
   }
 
+  getVersion(ctx: RequestContext, versionId: UUID): Promise<VersionView> {
+    return this.repository.getVersion(ctx, versionId);
+  }
+
   listForEntity(
     ctx: RequestContext,
     entity: EntityRef,

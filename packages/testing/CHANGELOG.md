@@ -2,6 +2,11 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+## Non publié — M7 (DECISIONS_2026-11-29b)
+
+- `InMemoryDocumentService.getVersion(ctx, versionId)` (contrat `DocumentService`) en plus de la
+  lecture sans contrôle `getVersion(versionId)` (surcharges).
+
 ## Non publié — gestionnaires de plateforme (2026-11-29)
 
 - `createPlatformHandlers(biz, { context, origin, reauthRedirectUri })` (demande

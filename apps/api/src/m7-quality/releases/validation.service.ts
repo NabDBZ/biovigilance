@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import type { RequestContext, SubmissionChannel, UUID } from '@biovigil/contracts';
 import {
   m7ConnectorQualifyBodySchema,
-  m7EsignBodySchema,
+  m7VsrSignBodySchema,
   m7ReleaseCreateBodySchema,
   m7RequirementListQuerySchema,
   m7RequirementsSyncBodySchema,
@@ -46,7 +46,6 @@ import {
   type TestResult,
   type TestType,
 } from '@biovigil/tools-traceability';
-import { z } from 'zod';
 import {
   audit,
   iso,
@@ -150,14 +149,6 @@ export interface SnapshotRow extends Record<string, unknown> {
     toConfirm: number;
   };
 }
-
-/**
- * Corps de `POST /releases/:id/vsr/sign` : la preuve `esign` du contrat, plus la version du
- * VSR signée (demande de contrat `2026-11-29-m7-vsr-version`, le contrat 0.3 ne la porte pas).
- */
-export const m7VsrSignBodySchema = m7EsignBodySchema
-  .extend({ vsrVersionId: z.string().uuid() })
-  .strict();
 
 function view(r: ReleaseRow) {
   return {
