@@ -30,7 +30,9 @@ async function signAs(browser, account, docId, meaningLabel) {
   await signLink.waitFor({ timeout: 30000 });
   await signLink.click();
   await page.waitForURL(/\/sign/);
-  await page.getByRole('button', { name: /Se réauthentifier et signer/ }).waitFor({ timeout: 30000 });
+  await page
+    .getByRole('button', { name: /Se réauthentifier et signer/ })
+    .waitFor({ timeout: 30000 });
   await shot(page, `sign-${account}`);
   await page.getByRole('button', { name: /Se réauthentifier et signer/ }).click();
   // Émetteur OIDC de développement : choisir de nouveau le même compte.
@@ -63,13 +65,17 @@ async function signAs(browser, account, docId, meaningLabel) {
             type: 'doc',
             content: [
               { type: 'heading', attrs: { level: 1 }, content: [{ type: 'text', text: 'Objet' }] },
-              { type: 'paragraph', content: [{ type: 'text', text: 'Procédure fictive de démonstration.' }] },
+              {
+                type: 'paragraph',
+                content: [{ type: 'text', text: 'Procédure fictive de démonstration.' }],
+              },
             ],
           },
         },
       },
     });
-    if (created.status() !== 201) throw new Error(`création ${created.status()} ${await created.text()}`);
+    if (created.status() !== 201)
+      throw new Error(`création ${created.status()} ${await created.text()}`);
     const doc = await created.json();
     console.log('OK création', doc.id);
 
@@ -108,7 +114,10 @@ async function signAs(browser, account, docId, meaningLabel) {
     for (let i = 0; i < 60; i++) {
       const r = await c.request.get(`${API}/api/v1/m0/documents/${doc.id}`);
       detail = await r.json();
-      status = detail?.currentVersion?.status ?? detail?.versions?.[0]?.status ?? JSON.stringify(detail).match(/"status":"(\w+)"/)?.[1];
+      status =
+        detail?.currentVersion?.status ??
+        detail?.versions?.[0]?.status ??
+        JSON.stringify(detail).match(/"status":"(\w+)"/)?.[1];
       if (status === 'signed') break;
       await c.waitForTimeout(2000);
     }

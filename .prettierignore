@@ -7,3 +7,5 @@ pnpm-lock.yaml
 CLAUDE.md
 docs/**
 .claude/**
+tools/dev/.data/**
+tools/dev/demo/shots/**
