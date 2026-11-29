@@ -215,5 +215,8 @@
     "supply_no_purge": {
       "title": "Supply and controlled substances: at least expiry + 1 year and 2 years, no automatic purge"
     }
+  },
+  "tasks": {
+    "recall_follow_up": "Follow up with the recall consignee (follow-up no. {rank})"
   }
 }

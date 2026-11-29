@@ -73,7 +73,7 @@ function challenge(path: string, op: string, summary: string, access: string, ta
   });
 }
 
-/** Endpoints ajoutés de M4 (35). */
+/** Endpoints ajoutés de M4 (35 de la décision, 7 du travailleur). */
 export const M4_ADDED_ROUTES: readonly ApiRouteDef[] = [
   // ───────── Lectures ─────────
   route('get', '/complaints', {
@@ -348,6 +348,62 @@ export const M4_ADDED_ROUTES: readonly ApiRouteDef[] = [
     body: s.m4EsignBodySchema,
     ok: s.m4LossThresholdSchema,
     tag: 'm4-rsd',
+  }),
+  // ───────── Tâches du travailleur (file m4-jobs ; compte de service, lot M4-24) ─────────
+  route('get', '/jobs/recall-follow-ups', {
+    op: 'm4JobPendingConsignees',
+    summary: 'Destinataires avisés sans accusé (relances ; identifiants seulement)',
+    access: 'm4.job.run',
+    ok: z.array(s.m4JobPendingConsigneeSchema),
+    tag: 'm4-jobs',
+  }),
+  route('post', '/jobs/recall-follow-ups', {
+    op: 'm4JobRecordFollowUp',
+    summary: 'Consigner une relance due (tâche de M0 ; aucun envoi réel)',
+    access: 'm4.job.run',
+    body: s.m4JobFollowUpBodySchema,
+    ok: z.object({ recorded: z.boolean() }).strict(),
+    tag: 'm4-jobs',
+  }),
+  route('get', '/jobs/shortage-forecast', {
+    op: 'm4JobForecastPresentations',
+    summary: 'DIN suivis par la prévision des pénuries',
+    access: 'm4.job.run',
+    ok: z.array(z.string().uuid()),
+    tag: 'm4-jobs',
+  }),
+  route('post', '/jobs/shortage-forecast', {
+    op: 'm4JobRunForecast',
+    summary: 'Calculer la couverture d’un DIN (signal si rupture dans 26 semaines)',
+    access: 'm4.job.run',
+    body: s.m4JobForecastBodySchema,
+    ok: z.object({ signal: z.boolean() }).strict(),
+    tag: 'm4-jobs',
+  }),
+  route('get', '/jobs/rsd-monthly', {
+    op: 'm4JobFacilities',
+    summary: 'Installations RSD (licences)',
+    access: 'm4.job.run',
+    ok: z.array(z.string().uuid()),
+    tag: 'm4-jobs',
+  }),
+  route('post', '/jobs/rsd-monthly/month-end-count', {
+    op: 'm4JobScheduleMonthEndCount',
+    summary: 'Programmer l’inventaire physique de fin de mois',
+    access: 'm4.job.run',
+    body: s.m4JobMonthEndBodySchema,
+    ok: z.object({ deadlineId: z.string().uuid(), dueAt: z.string() }).strict(),
+    tag: 'm4-jobs',
+  }),
+  route('post', '/jobs/rsd-monthly/draft', {
+    op: 'm4JobGenerateMonthlyDraft',
+    summary: 'Brouillon du rapport mensuel RSD de la période (une fois)',
+    access: 'm4.job.run',
+    body: s.m4JobDraftBodySchema,
+    ok: z
+      .object({ generated: z.boolean(), reportId: z.string().uuid(), at: z.string().optional() })
+      .strict(),
+    tag: 'm4-jobs',
   }),
   route('post', '/recall-acks/{token}', {
     op: 'm4AcknowledgeRecall',

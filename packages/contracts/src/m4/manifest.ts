@@ -10,6 +10,7 @@
  * @packageDocumentation
  */
 import { defineManifest, type EventSubscriptionDef } from '../manifest.js';
+import type { TaskTypeDef } from '../tasks.js';
 import { M4_DEADLINE_RULES, M4_RETENTION_CLASSES } from '../deadlines/m4.js';
 import { SUPPLY_EVENTS } from '../events/m4/index.js';
 import { M4_FEATURE_FLAGS } from './flags.js';
@@ -67,6 +68,18 @@ export const M4_SUBSCRIPTIONS: readonly EventSubscriptionDef[] = [
   ...M4_SUBSCRIPTIONS_ANNOUNCED,
 ];
 
+/** Types de tâches de M4 (tâches de M0 créées par M4). */
+export const M4_TASK_TYPES: readonly TaskTypeDef[] = [
+  {
+    /** Relance d'un destinataire de rappel sans accusé (REQ-M4-009 ; aucun envoi réel). */
+    code: 'm4.recall.follow_up',
+    module: 'm4',
+    titleKey: 'm4.tasks.recall_follow_up',
+    defaultRole: 'qa',
+    requiresOutcome: true,
+  },
+];
+
 /** Manifeste de M4. */
 export const m4Manifest = defineManifest({
   module: 'm4',
@@ -78,4 +91,5 @@ export const m4Manifest = defineManifest({
   events: [...SUPPLY_EVENTS],
   subscriptions: [...M4_SUBSCRIPTIONS],
   featureFlags: [...M4_FEATURE_FLAGS],
+  taskTypes: [...M4_TASK_TYPES],
 });

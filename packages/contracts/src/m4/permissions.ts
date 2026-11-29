@@ -100,6 +100,8 @@ export const M4_PERMISSIONS: readonly PermissionDef[] = [
   /** ABAC : domaine du paramètre (technique, RSD, qualité, pénuries). */
   p('m4.settings.manage', ['admin_system', 'qp_rsd', 'qa', 'regulatory_affairs']),
   p('m4.dashboard.read', QUALITY_READERS),
+  /** Appels du travailleur (file `m4-jobs`) : comptes de service seulement, aucun rôle humain. */
+  p('m4.job.run', []),
 ];
 
 /** Codes des permissions de M4. */

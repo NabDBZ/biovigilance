@@ -1388,3 +1388,41 @@ export const m4RecallAckBodySchema = z
 
 /** Corps de `POST /rsd/monthly-reports/{id}/lines/{lineId}/incident`. */
 export const m4MonthlyLineIncidentBodySchema = z.object({ incidentId: uuidSchema }).strict();
+
+// ───────────────────────────── Tâches du travailleur (lot M4-24) ─────────────────────────────
+
+/** Destinataire avisé sans accusé (identifiants seulement ; aucune PII). */
+export const m4JobPendingConsigneeSchema = z
+  .object({
+    recallId: uuidSchema,
+    consigneeId: uuidSchema,
+    notifiedAt: isoInstantSchema,
+    followUpCount: z.number().int().nonnegative(),
+  })
+  .strict();
+
+/** Corps de `POST /jobs/recall-follow-ups`. */
+export const m4JobFollowUpBodySchema = z
+  .object({
+    recallId: uuidSchema,
+    consigneeId: uuidSchema,
+    at: isoInstantSchema,
+    /** Rang de la relance attendu (idempotence : ignoré si déjà fait). */
+    rank: z.number().int().nonnegative().optional(),
+  })
+  .strict();
+
+/** Corps de `POST /jobs/shortage-forecast`. */
+export const m4JobForecastBodySchema = z
+  .object({ productPresentationId: uuidSchema, today: isoDateSchema })
+  .strict();
+
+/** Corps de `POST /jobs/rsd-monthly/month-end-count`. */
+export const m4JobMonthEndBodySchema = z
+  .object({ facilityLicenceId: uuidSchema, day: isoDateSchema })
+  .strict();
+
+/** Corps de `POST /jobs/rsd-monthly/draft`. */
+export const m4JobDraftBodySchema = z
+  .object({ facilityLicenceId: uuidSchema, period: m4PeriodSchema })
+  .strict();

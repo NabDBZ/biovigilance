@@ -24,6 +24,7 @@ import { RsdMonthlyService } from './rsd/monthly/monthly.service.js';
 import { ReturnService } from './returns/return.service.js';
 import { ImportService } from './imports/import.service.js';
 import { M4DashboardService } from './dashboard/dashboard.service.js';
+import { M4JobsService } from './jobs/jobs.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -62,6 +63,8 @@ export interface M4Services {
   returns: ReturnService;
   imports: ImportService;
   dashboard: M4DashboardService;
+  /** Tâches de fond appelées par le travailleur (lot M4-24). */
+  jobs: M4JobsService;
 }
 
 /** Construit les services de M4. */
@@ -79,6 +82,7 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
   const shortages = new ShortageService(platform, store, numbers);
   const destructions = new DestructionService(platform, store, numbers);
   const monthly = new RsdMonthlyService(platform, store);
+  const forecast = new ShortageForecastService(platform, store);
   const returns = new ReturnService(platform, store, numbers, rsd);
   closeout.recovery = {
     returnedByLot: (id, tctx) => returns.returnedByLot(id, tctx),
@@ -106,13 +110,14 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     rsd,
     documents: new M4DocumentDataService(platform, store),
     shortages,
-    forecast: new ShortageForecastService(platform, store),
+    forecast,
     destructions,
     registers: new RsdRegisterService(platform, store),
     monthly,
     returns,
     imports: new ImportService(platform, store, shortages),
     dashboard: new M4DashboardService(platform, store),
+    jobs: new M4JobsService(platform, store, { consignees, forecast, monthly }),
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),

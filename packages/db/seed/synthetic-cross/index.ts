@@ -31,6 +31,8 @@ export const M4_SERVICE_PERMISSIONS = [
   'm6.submission.read',
   'm6.submission.request',
   'core.deadline.read',
+  // Appels du travailleur (file `m4-jobs`, lot M4-24).
+  'm4.job.run',
 ] as const;
 
 /** Comptes de service du jeu commun. */

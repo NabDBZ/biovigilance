@@ -19,6 +19,7 @@ import { RsdDestructionsController } from './rsd/destruction/destructions.contro
 import { ReturnsController } from './returns/returns.controller.js';
 import { ImportsController } from './imports/imports.controller.js';
 import { DashboardController } from './dashboard/dashboard.controller.js';
+import { M4JobsController } from './jobs/jobs.controller.js';
 import { createM4Services, type M4Services } from './services.js';
 import type { M4Store } from './store/store.js';
 
@@ -59,6 +60,7 @@ export const M4_CONTROLLERS = [
   ReturnsController,
   ImportsController,
   DashboardController,
+  M4JobsController,
 ];
 
 /** Module Nest de M4. */

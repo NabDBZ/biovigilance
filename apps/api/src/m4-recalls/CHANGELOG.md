@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### [M4-24] Travailleur de M4
+
+- `M4JobsService` et `M4JobsController` (`/api/v1/m4/jobs/...`, permission `m4.job.run`,
+  compte de service) : destinataires à relancer et relance consignée (compteur, tâche de M0
+  `m4.recall.follow_up`, audit, idempotente par rang ; aucun envoi réel), DIN suivis et
+  prévision, installations RSD, inventaire de fin de mois (`M4_RSD_MONTH_END_COUNT`) et brouillon
+  du rapport mensuel (une fois par période). Les permissions du domaine sont ajoutées à l'appel
+  pour la seule tâche exécutée (piste d'audit au nom du compte de service).
+- Travailleur : `apps/worker/src/modules/m4.ts`, une ligne dans `WORKER_MODULES`, file `m4-jobs`
+  (relances, prévision, rapport mensuel, relève SFTP) — l'écart « file non branchée » de M4-08 est
+  levé.
+
 ### [M4-23] Décision sur les routes ajoutées (contrat, conservation, M6)
 
 - Contrat : `M4_ADDED_ROUTES` (35 routes) servies avec `M4_ROUTES` par la fabrique

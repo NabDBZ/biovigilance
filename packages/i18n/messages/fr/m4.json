@@ -215,5 +215,8 @@
     "supply_no_purge": {
       "title": "Approvisionnement et substances désignées : au moins DLU + 1 an et 2 ans, sans purge automatique"
     }
+  },
+  "tasks": {
+    "recall_follow_up": "Relancer le destinataire du rappel (relance n° {rank})"
   }
 }

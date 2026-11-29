@@ -13,8 +13,8 @@ const ID = '01890a5d-ac96-774b-bcce-b302099a8057';
 const ESIGN = { challengeId: ID, idToken: 'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ4In0.c2ln' };
 
 describe('API REST M4 — routes ajoutées (décision 2026-11-29-m4-routes-ajoutees)', () => {
-  it('35 routes uniques avec le catalogue, sous /api/v1/m4, permissions connues', () => {
-    expect(M4_ADDED_ROUTES).toHaveLength(35);
+  it('42 routes uniques avec le catalogue, sous /api/v1/m4, permissions connues', () => {
+    expect(M4_ADDED_ROUTES).toHaveLength(42);
     const all = [...M4_ROUTES, ...M4_ADDED_ROUTES];
     expect(new Set(all.map((r) => r.operationId)).size).toBe(all.length);
     expect(new Set(all.map((r) => `${r.method} ${r.path}`)).size).toBe(all.length);
