@@ -12,6 +12,7 @@
 import { defineManifest, type EventSubscriptionDef } from '../manifest.js';
 import { M4_DEADLINE_RULES } from '../deadlines/m4.js';
 import { SUPPLY_EVENTS } from '../events/m4/index.js';
+import { M4_FEATURE_FLAGS } from './flags.js';
 import { M4_PERMISSIONS } from './permissions.js';
 
 const sub = (consumer: string, event: string): EventSubscriptionDef => ({
@@ -75,4 +76,5 @@ export const m4Manifest = defineManifest({
   deadlineRules: [...M4_DEADLINE_RULES],
   events: [...SUPPLY_EVENTS],
   subscriptions: [...M4_SUBSCRIPTIONS],
+  featureFlags: [...M4_FEATURE_FLAGS],
 });

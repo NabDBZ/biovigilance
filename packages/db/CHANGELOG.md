@@ -1,5 +1,18 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-01] Schéma des imports de M4
+
+- `schema/m4_imports.prisma` (M4 §5, §11.3) : lots d'import et erreurs, clients, lots de fabrication,
+  mouvements de stock, inventaires et lignes, prévisions d'approvisionnement et de demande, commandes
+  en souffrance (`M4Backorder`, ajouté : le fichier `backorders` du §11.3 n'avait pas de modèle).
+  Ajouts au §5 : `m4_stock_movement.location` (emplacement, rapprochement par lot et emplacement) et
+  `is_sample` (échantillons, REQ-M4-014).
+- Fichiers à plat `schema/m4_*.prisma` (et non `schema/m4/`) : le test 03 §8.1 de M0 n'admet que des
+  fichiers `m<n>*.prisma` à la racine du dossier.
+- Migration `20261129200100_m4_01_imports` : clés étrangères SQL `*_xfk` vers le socle et entre tables
+  M4 ; contrôles (quantité non nulle, période, hachage) ; mouvements et erreurs immuables ; lot
+  d'import : seuls le statut, l'acceptation et les compteurs changent, aucune suppression.
+
 ## Non publié — [M0-59c] Corrections de contrat pour la démo D2
 
 - Migration `20261129030000_m0_59c_contrats_d2` : `audit_events.metadata` (objet, seulement en `schema_version >= 2`), `audit_anchors.file_id` (FK `file_objects`, `RESTRICT`), `event_outbox.actor_kind` (`ActorType`), `document_links.deleted_at`/`deleted_by`/`delete_reason` (renseignés ensemble, motif non vide). Aucune dérive du schéma.

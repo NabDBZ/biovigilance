@@ -269,3 +269,139 @@ export function m4DeadlineRule(code: string): DeadlineRuleDef {
   if (!rule) throw new M4RuleRegistryError(code, 'non déclarée par M4');
   return rule;
 }
+
+// ───────────────────────────── Sélection des règles (M4 §6, lot M4-02) ─────────────────────────────
+
+/** Code de règle appliqué à une pénurie, avec la valeur `M4Shortage.rule` correspondante. */
+export interface M4ShortageRuleSelection {
+  code:
+    | 'M4_SHORTAGE_ANTICIPATED_GT6M'
+    | 'M4_SHORTAGE_ANTICIPATED_LE6M_5D'
+    | 'M4_SHORTAGE_UNANTICIPATED_5D';
+  rule: 'anticipated_gt_6m' | 'anticipated_le_6m' | 'unanticipated';
+}
+
+/** Code de règle appliqué à une cessation de vente. */
+export interface M4DiscontinuationRuleSelection {
+  code: 'M4_DISCONTINUATION_GT12M' | 'M4_DISCONTINUATION_LE12M_5D';
+}
+
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Date `AAAA-MM-JJ` (ou instant ISO, dont seule la date est lue) → composantes. */
+function dateParts(date: string): [number, number, number] {
+  const m = ISO_DATE.exec(date.slice(0, 10));
+  if (!m) throw new RangeError(`date AAAA-MM-JJ attendue : ${date}`);
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const probe = new Date(Date.UTC(y, mo - 1, d));
+  if (probe.getUTCMonth() !== mo - 1 || probe.getUTCDate() !== d) {
+    throw new RangeError(`date inexistante : ${date}`);
+  }
+  return [y, mo, d];
+}
+
+const pad = (n: number, w = 2) => String(n).padStart(w, '0');
+
+/**
+ * Ajoute `months` mois (négatif : retranche) à une date locale ; si le jour n'existe pas dans le
+ * mois d'arrivée, prend le dernier jour du mois (« au jour précédent si le jour n'existe pas »,
+ * M4 §6 : 31 août − 6 mois = 28 ou 29 février).
+ */
+export function m4AddMonths(date: string, months: number): string {
+  const [y, mo, d] = dateParts(date);
+  const index = y * 12 + (mo - 1) + months;
+  const ty = Math.floor(index / 12);
+  const tm = index - ty * 12;
+  const last = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+  return `${pad(ty, 4)}-${pad(tm + 1)}-${pad(Math.min(d, last))}`;
+}
+
+/** Vrai si `later` est strictement postérieure à `day0` + `months` mois (dates locales). */
+function moreThanMonthsAfter(day0: string, later: string, months: number): boolean {
+  dateParts(later);
+  return later.slice(0, 10) > m4AddMonths(day0, months);
+}
+
+/**
+ * Règle d'une pénurie (fonction pure, M4 §6) : sans début prévu → `M4_SHORTAGE_UNANTICIPATED_5D` ;
+ * début prévu à **plus** de 6 mois du jour 0 → `M4_SHORTAGE_ANTICIPATED_GT6M` (au moins 6 mois
+ * avant) ; sinon (6 mois exactement ou moins) → `M4_SHORTAGE_ANTICIPATED_LE6M_5D`. Confirmation
+ * tardive (`asOf`, date du jour) : si l'échéance « 6 mois avant » est déjà dépassée, la règle de
+ * 5 jours s'applique (jour 0 conservé).
+ */
+export function selectShortageRule(
+  day0: string,
+  anticipatedStart?: string | null,
+  asOf?: string,
+): M4ShortageRuleSelection {
+  dateParts(day0);
+  if (!anticipatedStart) return { code: 'M4_SHORTAGE_UNANTICIPATED_5D', rule: 'unanticipated' };
+  const gt6m = moreThanMonthsAfter(day0, anticipatedStart, 6);
+  const late = asOf !== undefined && asOf.slice(0, 10) > m4AddMonths(anticipatedStart, -6);
+  if (gt6m && !late) return { code: 'M4_SHORTAGE_ANTICIPATED_GT6M', rule: 'anticipated_gt_6m' };
+  return { code: 'M4_SHORTAGE_ANTICIPATED_LE6M_5D', rule: 'anticipated_le_6m' };
+}
+
+/**
+ * Règle d'une cessation (même logique, 12 mois) : date de cessation à plus de 12 mois de la
+ * décision → `M4_DISCONTINUATION_GT12M` (au moins 12 mois avant) ; sinon
+ * `M4_DISCONTINUATION_LE12M_5D` (5 jours après la décision).
+ */
+export function selectDiscontinuationRule(
+  decisionDate: string,
+  discontinuationDate: string,
+  asOf?: string,
+): M4DiscontinuationRuleSelection {
+  dateParts(decisionDate);
+  const gt12m = moreThanMonthsAfter(decisionDate, discontinuationDate, 12);
+  const late = asOf !== undefined && asOf.slice(0, 10) > m4AddMonths(discontinuationDate, -12);
+  if (gt12m && !late) return { code: 'M4_DISCONTINUATION_GT12M' };
+  return { code: 'M4_DISCONTINUATION_LE12M_5D' };
+}
+
+/** Règles d'un rappel selon sa classe : avis aux clients et rapport préliminaire (M4 §6). */
+export function recallClassRules(recallClass: 'I' | 'II' | 'III'): {
+  customerNotice: string;
+  preliminaryReport: string;
+} {
+  if (recallClass === 'I') {
+    return {
+      customerNotice: 'M4_RECALL_CUSTOMER_NOTICE_T1_24H',
+      preliminaryReport: 'M4_RECALL_PRELIM_REPORT_T1_5BD',
+    };
+  }
+  if (recallClass === 'II') {
+    return {
+      customerNotice: 'M4_RECALL_CUSTOMER_NOTICE_T2_2BD',
+      preliminaryReport: 'M4_RECALL_PRELIM_REPORT_T2_10BD',
+    };
+  }
+  return {
+    customerNotice: 'M4_RECALL_CUSTOMER_NOTICE_T3_3BD',
+    preliminaryReport: 'M4_RECALL_PRELIM_REPORT_T3_15BD',
+  };
+}
+
+/**
+ * Règles programmées pour un type d'incident RSD (M4 §6). Prudence `undetermined` (§3.1 E,
+ * `m4.rsd.treat_undetermined_as_theft`) : police 24 h, ministre 72 h (vol et perte). Perte
+ * explicable : consignation (art. 83), aucune déclaration séparée.
+ */
+export function rsdIncidentRules(type: string): string[] {
+  switch (type) {
+    case 'theft':
+      return ['M4_RSD_THEFT_POLICE_24H', 'M4_RSD_THEFT_MINISTER_72H'];
+    case 'undetermined':
+      return ['M4_RSD_THEFT_POLICE_24H', 'M4_RSD_THEFT_MINISTER_72H', 'M4_RSD_LOSS_MINISTER_72H'];
+    case 'unexplained_loss':
+    case 'inventory_discrepancy':
+    case 'transit_loss':
+      return ['M4_RSD_LOSS_MINISTER_72H'];
+    case 'licence_permit_loss':
+      return ['M4_RSD_LICENCE_PERMIT_LOSS_72H'];
+    case 'suspicious_transaction':
+      return ['M4_RSD_SUSPICIOUS_TX_72H'];
+    default:
+      return [];
+  }
+}
