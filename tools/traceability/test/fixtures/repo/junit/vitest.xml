@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="1" errors="0">
+  <testsuite name="apps/api/tests/acceptance/m4/rappels.acceptance.test.ts" tests="2" failures="0">
+    <testcase classname="apps/api/tests/acceptance/m4/rappels.acceptance.test.ts" name="Fonctionnalité: Rappels &gt; @REQ-M4-010 @REQ-M4-011 Scénario: Stratégie de rappel en 72 h" time="0.01"></testcase>
+    <testcase classname="apps/api/tests/acceptance/m4/rappels.acceptance.test.ts" name="Fonctionnalité: Rappels &gt; [REQ-M4-020] Scénario: Pertes et vols" time="0.01">
+      <skipped/>
+    </testcase>
+  </testsuite>
+  <testsuite name="packages/x/test/seuil.test.ts" tests="1" failures="1">
+    <testcase classname="packages/x/test/seuil.test.ts" name="seuil (REQ-M4-013) &gt; REQ-M4-013 : seuil d&apos;une perte 1" time="0.01">
+      <failure message="attendu">AssertionError</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

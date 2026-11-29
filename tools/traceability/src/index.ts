@@ -4,3 +4,4 @@
  * @packageDocumentation
  */
 export * from './req-parser/index.js';
+export * from './test-collector/index.js';
