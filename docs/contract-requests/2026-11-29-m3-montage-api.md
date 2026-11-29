@@ -1,0 +1,26 @@
+# Demande de contrat — M3 — Montage de l'API et compléments de contrat
+
+- **Demandeur** : M3 (lots M3-03 à M3-16), 2026-11-29.
+- **Modules impactés** : M0 (coquille `apps/api`, `CORE_SERVICE_TOKENS`, `SearchRecordService`, moteur d'échéances), M3.
+
+## 1. Services M0 à publier dans le conteneur Nest (bloquant pour monter `/api/v1/m3`)
+
+La fabrique `apps/api/src/modules/m3.ts` n'enregistre que le manifeste de M3 : les contrôleurs exigent des services que la coquille ne publie pas encore sous `CORE_SERVICE_TOKENS` (`deadlines`, `esign`, `tasks`, `clock`, `transactions` sont des jetons publiés mais sans fournisseur global) et la trace des recherches n'a **ni jeton ni implémentation PostgreSQL** :
+
+- **Proposé** : jeton `CORE_SERVICE_TOKENS.searchRecords = 'biovigil:SearchRecordService'` et implémentation `PrismaSearchRecordService` (ajout seulement, audité, dans la transaction de l'appelant ; DC-M3-03 acceptée) ;
+- fournisseurs globaux des jetons `deadlines`, `esign`, `tasks`, `clock`, `transactions` ;
+- un point d'enregistrement pour la plateforme d'un module (M3 expose `provideM3Platform(() => M3Platform)`).
+
+## 2. Variante de fréquence de `M3_LIT_SEARCH_CYCLE`
+
+La règle porte 7 j (valeur par défaut, QO-22) ; la fréquence est un attribut de la stratégie (1 à 14 j, davantage avec justification signée). Même besoin que `2026-11-28-m2-variantes-echeance.md`. **En attendant** : M3 planifie la règle de 7 j avec un jour 0 décalé de `frequencyDays − 7` jours, justifié dans `day0Evidence.note` (échéance = `windowTo + frequencyDays`, scénario « Échéance du cycle de recherche »). Une forme `variants` (ou `days` par entité, borné au contrat) supprimerait ce décalage.
+
+## 3. Routes de défi de signature
+
+Les endpoints qui signent reçoivent `esign: EsignProof` ; le défi est créé côté serveur. `M3_ROUTES` ne déclare pas les routes de défi : M3 ajoute localement `POST /strategies/{id}/sign-challenge` et `POST /outcomes/{id}/sign-challenge` (permissions `m3.strategy.approve`, `m3.outcome.confirm`). **Proposé** : les ajouter à `M3_ROUTES` (OpenAPI).
+
+## 4. Routes de lecture complémentaires pour les écrans
+
+Écrans M3-15 : `GET /runs/{id}`, `GET /outcomes?substanceId&type`, `GET /local-sources`, `GET /dashboard` (synthèse des files, échéances et alertes) ; ajoutées localement (lecture seule, permissions existantes). **Proposé** : les ajouter à `M3_ROUTES`.
+
+- **Décision M0** : _à trancher._

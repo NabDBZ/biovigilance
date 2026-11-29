@@ -1,0 +1,17 @@
+/**
+ * Contrôleurs et jetons de services de M3 (une ligne par lot).
+ *
+ * @packageDocumentation
+ */
+import type { Type } from '@nestjs/common';
+import { M3_TOKENS } from './common/tokens.js';
+import type { M3Services } from './services.js';
+import { StrategiesController } from './strategies/strategies.controller.js';
+
+/** Contrôleurs de M3. */
+export const M3_CONTROLLERS: readonly Type[] = [StrategiesController];
+
+/** Services exposés sous leur jeton. */
+export const M3_SERVICE_TOKENS: readonly (readonly [string, keyof M3Services])[] = [
+  [M3_TOKENS.strategies, 'strategies'],
+];

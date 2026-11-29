@@ -192,6 +192,8 @@ model M3LitStrategyTerm {
   value      String
   language   String?        @db.VarChar(2)
   createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// Lot M3-03 : terme retiré d'un brouillon (suppression logique).
+  deletedAt  DateTime?      @map("deleted_at") @db.Timestamptz(6)
 
   @@index([strategyId])
   @@map("m3_lit_strategy_term")
@@ -206,6 +208,8 @@ model M3LitStrategyQuery {
   queryHash  String        @map("query_hash") @db.Char(64)
   limits     Json?
   createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  /// Lot M3-03 : requête retirée d'un brouillon (suppression logique).
+  deletedAt  DateTime?     @map("deleted_at") @db.Timestamptz(6)
 
   @@unique([strategyId, sourceId])
   @@map("m3_lit_strategy_query")
