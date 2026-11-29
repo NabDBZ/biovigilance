@@ -2,6 +2,39 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-15] Réception : formulaire, courriel, téléphone — 2026-11-29
+
+### Ajouté
+
+- `intake/forms.ts` : formulaire interne d'EI guidé par les 4 critères (tout employé, REQ-M1-034),
+  saisie d'un appel (date réelle, formulaire papier saisi a posteriori), saisie d'un courriel ;
+  champs PII composés dans le texte libre initial **chiffré** ; indices « critère renseigné »
+  (booléens) pour l'audit.
+- `intake/reception.service.ts` : `IntakeReceptionService` sur `IntakeService.create` (numéro,
+  chiffrement, audit `create`, `icsr.intake.received`) + audit `import` du canal (sans PII) ;
+  `POST /intakes` restreint au canal `web_form` pour un acteur sans `m1.intake.import` ; accusé
+  `{id, intakeNumber}` seulement (l'employé ne lit ni l'intake ni le cas).
+- `intake/mailbox.ts` : relève de la boîte PV (port `MailboxReader` pour Microsoft Graph, P-05) :
+  `receivedAt` = date du courriel, MIME et pièces jointes conservés (port
+  `IntakeAttachmentStore`, PII), empreinte SHA-256 du `Message-ID` et registre d'ingestion
+  (idempotence), message marqué traité après validation, message en échec rejoué, tâche critique
+  `pv_head` après 30 min d'échec de lecture.
+- `intake/intake.controller.ts` (`POST /intakes`, `/intakes/internal-form`, `/intakes/phone`,
+  `/intakes/email`, `/intakes/mailbox/poll`), `intake.providers.ts` (`M1IcsrModuleConfig.intake`),
+  `m1-icsr.controllers.ts` (`M1_CONTROLLERS`, à monter par l'intégration) et test d'assemblage
+  Nest ; acceptation `reception.{feature,acceptance.test.ts}` (REQ-M1-034, REQ-M1-005,
+  REQ-M1-032).
+
+### Écarts
+
+- Routes `/intakes/internal-form`, `/phone`, `/email`, `/mailbox/poll` et leurs DTO hors
+  `M1_ROUTES` (demande de contrat). `GET /intakes` (boîte de réception) non livré :
+  `IcsrRepository` n'a pas de liste.
+- `IcsrIntake` ne porte qu'une pièce jointe (`rawAttachmentId`) : les autres pièces jointes sont
+  déposées mais seulement comptées (lien `Attachment` → intake à prévoir avec M0).
+- Registre d'ingestion : table à créer (migration hors lot) ; `apps/worker/src/m1/mailbox.ts` et
+  l'écran `apps/web/app/[locale]/pv/intake/**` non livrés.
+
 ## [M1-14] Changement de version MedDRA — 2026-11-29
 
 ### Ajouté
