@@ -475,6 +475,7 @@ export class DocumentRepository {
     let contentFormat: 'tiptap_json' | 'binary' = 'tiptap_json';
     let content: JsonValue | null = null;
     let sourceFileId: string | null = null;
+    let uploadedFormat: UploadedRenditionFormat | undefined;
     let templateDocumentId: string | null = null;
     const source = input.source;
     if (source.kind === 'blank') content = blankDocument() as unknown as JsonValue;
@@ -489,6 +490,7 @@ export class DocumentRepository {
       }
       contentFormat = 'binary';
       sourceFileId = file.id;
+      uploadedFormat = renditionFormatOfMime(file.mime);
     } else {
       const template = await this.requireDocument(source.templateDocumentId);
       const effective = template.effectiveVersionId
@@ -566,6 +568,19 @@ export class DocumentRepository {
         },
       });
       await tx.document.update({ where: { id: doc.id }, data: { currentVersionId: version.id } });
+      if (sourceFileId && uploadedFormat) {
+        // Fichier téléversé : rendition « original » au format du fichier (décision 2026-11-29b),
+        // lue par les modules qui remettent ce fichier tel quel (ex. XML E2B par M6).
+        await tx.documentRendition.create({
+          data: {
+            documentVersionId: version.id,
+            format: uploadedFormat,
+            language: input.language,
+            fileId: sourceFileId,
+            generatorVersion: UPLOAD_RENDITION_GENERATOR,
+          },
+        });
+      }
       await this.createSteps(tx, version.id, plan);
       for (const l of links.values()) {
         await tx.documentLink.create({
@@ -1111,4 +1126,20 @@ export class DocumentRepository {
     });
     return rows.map(signatureView);
   }
+}
+
+/** Formats de rendition d'un fichier téléversé (énumération `RenditionFormat`). */
+export type UploadedRenditionFormat = 'xml' | 'pdf' | 'docx' | 'zip';
+/** Générateur inscrit pour la rendition « original » d'un téléversement (inventaire). */
+export const UPLOAD_RENDITION_GENERATOR = 'upload-original@1';
+
+/** Format de la rendition « original » d'après le type MIME (`undefined` : aucun rendu). */
+export function renditionFormatOfMime(mime: string): UploadedRenditionFormat | undefined {
+  const m = mime.toLowerCase().split(';')[0]?.trim() ?? '';
+  if (m === 'application/xml' || m === 'text/xml' || m.endsWith('+xml')) return 'xml';
+  if (m === 'application/pdf') return 'pdf';
+  if (m === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+    return 'docx';
+  if (m === 'application/zip') return 'zip';
+  return undefined;
 }

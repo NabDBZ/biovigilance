@@ -557,6 +557,7 @@ export class IcsrSubmissionService {
       icsrMessageId: UUID;
       ackCode: string;
       ackFileId: UUID;
+      ackId?: UUID;
       hcOfficialReceiptAt?: IsoInstant;
     },
   ): Promise<AckRecord | undefined> {
@@ -566,7 +567,10 @@ export class IcsrSubmissionService {
     if (existing) return existing;
     const now = nowIso(this.p.clock);
     const ackId = newId(this.p.clock);
-    const ack = await this.readAck(ctx, payload.ackFileId);
+    const ack = await this.readAck(ctx, {
+      fileId: payload.ackFileId,
+      ...(payload.ackId ? { ackId: payload.ackId } : {}),
+    });
     const batchCode = (ack?.batchCode ?? payload.ackCode) as AckBatchCode;
     let outcome: AckOutcome;
     let entry: { messageNumber: string; code: AckMessageCode } | undefined;
@@ -697,10 +701,39 @@ export class IcsrSubmissionService {
     return ackRec;
   }
 
+  /**
+   * `submission.receipt.confirmed` (décision 2026-11-29b) : M1 marque son échéance `met` avec
+   * `metAt = hcOfficialReceiptAt` si l'ACK ne l'a pas déjà fait (idempotent, INT-03).
+   */
+  async onReceiptConfirmed(
+    ctx: RequestContext,
+    payload: { submissionId: UUID; deadlineId?: UUID; hcOfficialReceiptAt: IsoInstant },
+  ): Promise<boolean> {
+    const m = await this.deps.messages.findBySubmission(payload.submissionId);
+    const deadlineId = payload.deadlineId ?? m?.deadlineId;
+    if (!m || !deadlineId) return false;
+    const d = (await this.p.deadlines.listForEntity(m1Ref('icsr_case', m.caseId))).find(
+      (x) => x.id === deadlineId,
+    );
+    if (!d || d.status !== 'open') return false;
+    await this.p.transactions.run(ctx, (tctx) =>
+      this.scheduler.markAcknowledged(
+        tctx,
+        d.id,
+        `submission_receipt:${payload.submissionId}`,
+        payload.hcOfficialReceiptAt,
+      ),
+    );
+    return true;
+  }
+
   /** ACK XML du fichier déposé par M6, s'il est lisible en clair (import manuel, fichier XML). */
-  private async readAck(ctx: RequestContext, fileId: UUID): Promise<Ack | undefined> {
+  private async readAck(
+    ctx: RequestContext,
+    ref: { ackId?: UUID; fileId: UUID },
+  ): Promise<Ack | undefined> {
     try {
-      const text = await this.deps.ackFiles.read(ctx, fileId);
+      const text = await this.deps.ackFiles.read(ctx, ref);
       if (!/^\s*(<\?xml|<MCCI_IN200101UV01|<ichicsrack)/.test(text)) return undefined;
       return parseAck(text).ack;
     } catch {

@@ -28,6 +28,7 @@ import { M1_CONTROLLERS } from '../../m1-icsr.controllers.js';
 import { M1IcsrModule } from '../../m1-icsr.module.js';
 import { InMemoryMeddraFileSource } from '../../meddra/meddra.service.js';
 import { InMemoryMeddraStore } from '../../meddra/store.js';
+import { PrismaMeddraStore } from '../../meddra/prisma-store.js';
 import { RepositoryMeddraUsageSource } from '../../meddra/upversion/usage.js';
 import { SYNTH_BIOMED_ORG } from '../../test-support/setup.js';
 import type { D2TestBed } from './bed.js';
@@ -63,7 +64,7 @@ export async function startD2App(t: D2TestBed, transport?: As2Transport): Promis
         numbers: t.numbers,
         flagSource: t.flagSource,
         meddra: {
-          store: new InMemoryMeddraStore(),
+          store: t.prisma ? new PrismaMeddraStore(t.prisma) : new InMemoryMeddraStore(),
           files: meddraFiles,
           usage: new RepositoryMeddraUsageSource(t.repo, async () => ({
             caseIds: [],

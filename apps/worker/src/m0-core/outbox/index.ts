@@ -25,6 +25,10 @@ export function createOutbox(opts: OutboxOptions): EventsRuntime {
     prisma: opts.prisma,
     manifests: opts.manifests,
     redisUrl: opts.redisUrl,
+    // Relais unique (décision 2026-11-29b) : une file par module consommateur ; le travailleur
+    // ne consomme que celle de M0, l'API celles des modules métier.
+    routeByModule: true,
+    consumeModules: ['m0'],
     ...(opts.queueName ? { queueName: opts.queueName } : {}),
     ...(opts.deadLetterQueueName ? { deadLetterQueueName: opts.deadLetterQueueName } : {}),
     ...(opts.pollIntervalMs ? { pollIntervalMs: opts.pollIntervalMs } : {}),

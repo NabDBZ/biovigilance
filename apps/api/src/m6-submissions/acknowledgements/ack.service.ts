@@ -49,6 +49,7 @@ import {
   type M6Platform,
 } from '../common/platform.js';
 import type { AcknowledgementRow, PackageRow, TransmissionRow } from '../store/model.js';
+import { serviceAccountModule } from '../submissions/submission.service.js';
 import type { M6Store } from '../store/store.js';
 
 /** Module source admis par l'événement `submission.receipt.confirmed`. */
@@ -133,7 +134,48 @@ export class AckService {
       analyzed,
       input.raw ?? input.payload,
       input.contentType ?? 'application/octet-stream',
+      // Message AS2 chiffré : le contenu déchiffré est aussi conservé (WORM) pour sa relecture
+      // par le module source (`GET /acks/{id}/content`, décision 2026-11-29b).
+      input.raw && input.raw !== input.payload ? input.payload : undefined,
+      input.contentType,
     );
+  }
+
+  /**
+   * `GET /acks/{id}/content` : contenu de l'accusé (déchiffré s'il est arrivé par AS2), pour le
+   * compte de service du module source de la soumission ou un utilisateur habilité. Audité
+   * (`export`).
+   */
+  async content(
+    ctx: RequestContext,
+    ackId: UUID,
+  ): Promise<{ bytes: Uint8Array; mime: string; sha256: string }> {
+    const ack = await this.store.getAcknowledgement(ackId);
+    if (!ack) m6Fail('ACKNOWLEDGEMENT_NOT_FOUND', { ackId });
+    const t = ack.transmissionId ? await this.store.getTransmission(ack.transmissionId) : undefined;
+    const request = t ? await this.store.getRequestForSubmission(t.submissionId) : undefined;
+    const caller = serviceAccountModule(ctx.actor);
+    if (ctx.actor.kind === 'service') {
+      if (!caller || !request || request.sourceModule !== caller) {
+        m6Fail('SOURCE_MODULE_MISMATCH', { ackId });
+      }
+    } else {
+      await this.p.authz.assert(ctx, 'm6.acknowledgement.manage');
+    }
+    const ref: UUID =
+      typeof ack.parsed.payloadRef === 'string'
+        ? (ack.parsed.payloadRef as UUID)
+        : (ack.rawRef as UUID);
+    const stored = await this.p.storage.get(ctx, ref);
+    const bytes = await readAll(stored.stream);
+    await this.p.transactions.run(ctx, (tctx) =>
+      audit(this.p, tctx, {
+        action: 'export',
+        entity: m6Ref('acknowledgement', ack.id),
+        after: { fileId: ref, sha256: stored.sha256, decrypted: ref !== ack.rawRef },
+      }),
+    );
+    return { bytes, mime: stored.mime, sha256: stored.sha256 };
   }
 
   /** `POST /acknowledgements/import` : fichier téléversé (ACK USP, PDF de rejet, `.eml`). */
@@ -172,6 +214,8 @@ export class AckService {
     analyzed: AnalyzedAck,
     raw: Uint8Array,
     mime: string,
+    decrypted?: Uint8Array,
+    decryptedMime?: string,
   ): Promise<IngestedAck> {
     const stored = await this.p.storage.put(ctx, {
       bytes: raw,
@@ -179,6 +223,14 @@ export class AckService {
       filename: `m6-ack-${analyzed.type}.bin`,
       worm: { retainUntil: this.retainUntil() },
     });
+    const payload = decrypted
+      ? await this.p.storage.put(ctx, {
+          bytes: decrypted,
+          mime: decryptedMime ?? 'application/octet-stream',
+          filename: `m6-ack-${analyzed.type}.payload`,
+          worm: { retainUntil: this.retainUntil() },
+        })
+      : undefined;
     const match = await this.autoMatch(analyzed);
     return this.p.transactions.run(ctx, async (tctx) => {
       const ack: AcknowledgementRow = {
@@ -188,7 +240,11 @@ export class AckService {
         receivedAt: this.p.clock.now(),
         rawRef: stored.fileId,
         rawSha256: stored.sha256,
-        parsed: { ...analyzed.parsed, simulated: analyzed.simulated },
+        parsed: {
+          ...analyzed.parsed,
+          simulated: analyzed.simulated,
+          ...(payload ? { payloadRef: payload.fileId } : {}),
+        },
         ...(analyzed.messageId ? { messageId: analyzed.messageId } : {}),
         ...(analyzed.coreId ? { coreId: analyzed.coreId } : {}),
         ...(analyzed.officialTimestamp ? { officialTimestamp: analyzed.officialTimestamp } : {}),
@@ -357,6 +413,7 @@ export class AckService {
             icsrMessageId: request.icsrMessageId,
             ackCode: ack.ackCode,
             ackFileId: ack.rawRef,
+            ackId: ack.id,
             ...(ack.ackCode === 'AA' ? { hcOfficialReceiptAt: at.toISOString() } : {}),
           });
         }

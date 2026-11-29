@@ -13,7 +13,18 @@ import {
   parseTiptapContent,
   plainText,
   planProblems,
+  renditionFormatOfMime,
 } from '../../src/repository/index.js';
+
+describe('rendition « original » d’un fichier téléversé (décision 2026-11-29b)', () => {
+  it('format d’après le type MIME', () => {
+    expect(renditionFormatOfMime('application/xml')).toBe('xml');
+    expect(renditionFormatOfMime('text/xml; charset=utf-8')).toBe('xml');
+    expect(renditionFormatOfMime('application/hl7-v3+xml')).toBe('xml');
+    expect(renditionFormatOfMime('application/pdf')).toBe('pdf');
+    expect(renditionFormatOfMime('image/png')).toBeUndefined();
+  });
+});
 
 const AUTHOR = '019acb00-0000-7000-8000-00000000a001' as UUID;
 

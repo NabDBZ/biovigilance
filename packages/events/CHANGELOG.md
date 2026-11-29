@@ -2,6 +2,15 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — INT-D2 socle (2026-11-29, décision 2026-11-29b)
+
+- Relais unique, une file BullMQ par module consommateur (`moduleQueueName`, `<base>-<module>`) :
+  `OutboxRelay.queueFor` route les abonnements locaux **et** ceux déclarés par les manifestes
+  (`PrismaEventBus.routedConsumersFor`, `ManifestIndex.subscribersOf`) ; `createEventsRuntime`
+  (`routeByModule`, `consumeModules`) ; `createModuleConsumers` pour un processus sans relais
+  (API : modules métier) ; `EventDispatcher.skipUnknownConsumers` (consommateur déclaré, non
+  implémenté : ignoré sans lettre morte). Mode historique inchangé sans `routeByModule`.
+
 ## Non publié — M0-59c (2026-11-29)
 
 - `publish` écrit `event_outbox.actor_kind` ; l'enveloppe livrée porte `actor {kind, id}` (un événement antérieur à la colonne est livré sans acteur).

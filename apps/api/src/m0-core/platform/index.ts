@@ -24,9 +24,13 @@ import {
 import { PrismaObjectStore, type ObjectBackend } from '@biovigil/documents/storage';
 import { PrismaEventBus, SYSTEM_ACTOR_ID } from '@biovigil/events';
 import {
+  BlindIndexer,
   EnvelopeEncryption,
+  EnvelopePiiCrypto,
   EnvelopePiiJsonSealer,
   SqlDataKeyStore,
+  prismaTransactionRunner,
+  type TransactionRunner,
   type KeyProvider,
 } from '@biovigil/security';
 import type { PrismaClient } from '@prisma/client';
@@ -53,6 +57,8 @@ export interface PlatformServicesOptions {
   keyProvider: KeyProvider;
   /** Adaptateur du stockage objet (`createObjectBackend`). */
   objectBackend: ObjectBackend;
+  /** Clé des index aveugles (`PII_BLIND_INDEX_KEY`) : active `PiiCrypto` pour les modules. */
+  blindIndexKey?: Uint8Array;
   /** Horloge (tests). */
   now?: () => Date;
 }
@@ -65,6 +71,10 @@ export interface PlatformServices {
   entityTypes: StaticEntityTypeRegistry;
   /** Chiffrement en enveloppe des PII d'un JSON (instantanés signés, audit). */
   sealer: EnvelopePiiJsonSealer;
+  /** Exécuteur de transactions Prisma (`CORE_SERVICE_TOKENS.transactions`). */
+  transactions: TransactionRunner;
+  /** Chiffrement des PII des modules métier (`CORE_SERVICE_TOKENS.pii`). */
+  pii?: EnvelopePiiCrypto;
 }
 
 /** Délègue à un `AuditService` construit plus tard (dépendance circulaire stockage ↔ audit). */
@@ -144,5 +154,15 @@ export function createPlatformServices(options: PlatformServicesOptions): Platfo
     ...(options.now ? { now: options.now } : {}),
   });
   holder.audit = audit;
-  return { audit, events, store, entityTypes, sealer };
+  const transactions = prismaTransactionRunner(options.db as never);
+  const pii = options.blindIndexKey
+    ? new EnvelopePiiCrypto({
+        encryption,
+        blindIndex: new BlindIndexer(options.blindIndexKey),
+        authz: options.authz,
+        audit: () => audit,
+        transactions,
+      })
+    : undefined;
+  return { audit, events, store, entityTypes, sealer, transactions, ...(pii ? { pii } : {}) };
 }

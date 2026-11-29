@@ -1,5 +1,10 @@
 # Changelog — @biovigil/worker
 
+## Non publié — INT-D2 (2026-11-29)
+
+- Relais unique de l'outbox routé par module consommateur ; le travailleur ne consomme que la file
+  de M0 (décision 2026-11-29b).
+
 ## Non publié — M0-59c (2026-11-29)
 
 - Manifeste M0 du travailleur en `contractsVersion: '^0.3.0'`.

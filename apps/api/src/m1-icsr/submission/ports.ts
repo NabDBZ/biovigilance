@@ -40,7 +40,10 @@ export interface MessageDocumentSink {
   ): Promise<DepositedMessage>;
 }
 
-/** Lecture d'un fichier déposé (ACK brut transmis par M6). */
+/**
+ * Lecture du contenu d'un ACK : par `GET /api/v1/m6/acks/{ackId}/content` (contenu déchiffré,
+ * compte de service de M1) quand `ackId` est connu, sinon le fichier déposé.
+ */
 export interface AckFileReader {
-  read(ctx: RequestContext, fileId: UUID): Promise<string>;
+  read(ctx: RequestContext, ref: { ackId?: UUID; fileId: UUID }): Promise<string>;
 }

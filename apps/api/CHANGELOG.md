@@ -23,6 +23,18 @@
   approbateurs (permissions de proposition **ou** d'approbation), le catalogue indique
   `core.settings.propose`.
 - `/system/info` : migrations appliquées (`_prisma_migrations`).
+## Non publié — INT-D2 socle (2026-11-29, décision 2026-11-29b)
+
+- `PlatformTokensModule` (global) : `CORE_SERVICE_TOKENS.transactions`, `clock`, `pii`
+  (`EnvelopePiiCrypto`, clé `PII_BLIND_INDEX_KEY`), `deadlines`, `esign`, `documents`, et
+  `CORE_HOLIDAYS_TOKEN` (jours fériés approuvés) ; ré-exporte les modules des signatures, des tâches
+  et des référentiels. `PlatformServices.transactions` et `.pii`.
+- `assembleApi` héberge les consommateurs d'événements des modules métier (files par module ;
+  `API_EVENT_CONSUMERS=off` pour les désactiver ; `EVENTS_QUEUE_NAME`).
+- M6 : `GET /api/v1/m6/acks/{id}/content` (contenu déchiffré conservé en WORM à l'ingestion,
+  compte de service du module source, audit `export`) ; `submission.e2b.ack_received.ackId`.
+- M1 : abonnement `m1.receipt_confirmed` (`submission.receipt.confirmed`, `met` idempotent) ;
+  relecture des ACK par l'API de M6.
 
 ## Non publié — défauts de la démo D1 (2026-11-29)
 

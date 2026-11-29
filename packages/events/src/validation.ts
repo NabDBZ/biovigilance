@@ -65,6 +65,17 @@ export class ManifestIndex {
     return this.byModule.get(module);
   }
 
+  /** Consommateurs déclarés (manifestes chargés) d'un événement, avec leur module. */
+  subscribersOf(event: string): { consumer: string; module: ModuleCode }[] {
+    const out: { consumer: string; module: ModuleCode }[] = [];
+    for (const m of this.byModule.values()) {
+      for (const s of m.subscriptions ?? []) {
+        if (s.event === event) out.push({ consumer: s.consumer, module: m.module });
+      }
+    }
+    return out;
+  }
+
   /** Abonnement déclaré dans le manifeste du consommateur. */
   declaresSubscription(consumer: string, event: string): boolean {
     const module = consumer.split('.')[0] as ModuleCode;

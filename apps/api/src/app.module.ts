@@ -41,6 +41,9 @@ import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tas
 import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/index.js';
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
 import { AccessReportModule } from './m0-core/access-report/index.js';
+import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
+import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
+import { DOCUMENT_SERVICE } from './m0-core/documents/tokens.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -197,6 +200,28 @@ export class AppModule {
     const writable = Boolean(options.db && services.audit && services.events);
     const referentials = options.referentials === true && writable;
     const tasks = options.tasks !== undefined && options.tasks !== false && writable;
+    const referentialsModule = referentials ? ReferentialsModule.forRoot() : undefined;
+    const tasksModule = tasks
+      ? TasksModule.forRoot(typeof options.tasks === 'object' ? options.tasks : {})
+      : undefined;
+    // Jetons globaux du socle pour les modules métier (décision 2026-11-29b).
+    const platformTokens =
+      platform && options.db
+        ? PlatformTokensModule.forRoot({
+            db: options.db,
+            transactions: platform.transactions,
+            ...(platform.pii ? { pii: platform.pii } : {}),
+            ...(deadlineService ? { deadlines: deadlineService } : {}),
+            ...(esignModule ? { esignToken: ESIGN_SERVICE } : {}),
+            ...(documents ? { documentsToken: DOCUMENT_SERVICE } : {}),
+            reexport: [
+              ...(esignModule ? [esignModule] : []),
+              ...(tasksModule ? [tasksModule] : []),
+              ...(referentialsModule ? [referentialsModule] : []),
+            ],
+            ...(options.now ? { now: options.now } : {}),
+          })
+        : undefined;
     return {
       module: AppModule,
       imports: [
@@ -224,16 +249,15 @@ export class AppModule {
         ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
         ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
         ...(esignModule ? [esignModule] : []),
-        ...(referentials ? [ReferentialsModule.forRoot()] : []),
+        ...(referentialsModule ? [referentialsModule] : []),
         ...(options.db && (deadlineService || notificationService)
           ? deadlinesModules(options.db, {
               ...(deadlineService ? { deadlines: deadlineService } : {}),
               ...(notificationService ? { notifications: notificationService } : {}),
             })
           : []),
-        ...(tasks
-          ? [TasksModule.forRoot(typeof options.tasks === 'object' ? options.tasks : {})]
-          : []),
+        ...(tasksModule ? [tasksModule] : []),
+        ...(platformTokens ? [platformTokens] : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],
