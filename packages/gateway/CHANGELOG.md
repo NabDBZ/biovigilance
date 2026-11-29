@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M6-05] Certificats et coffre
+
+- `certs/index.ts` : analyse PEM (`node-forge`), empreinte SHA-256, contrôles REQ-M6-005
+  (X.509 v3, DN `CN, O, OU, L, ST, C` complets, validité 1 à 3 ans, en vigueur),
+  `expiryDecision` (`M6_CERT_EXPIRY` : alertes J-90, J-60, J-30, J-7 ; suspension du mode
+  direct à J-7), coffre `M6KeyVault` (+ `InMemoryKeyVault` de dev). Clé privée jamais en base.
+- API (`apps/api/src/m6-submissions/certificates`) : `POST /certificates` (refus
+  `CERTIFICATE_INVALID` motivé, doublon `CERTIFICATE_DUPLICATE`, empreinte seule dans l'audit,
+  `submission.certificate.registered`), `GET /certificates`, `checkExpiry` (tâches
+  `m6.certificate.renew` pour `admin_system` et `regulatory_affairs`,
+  `submission.certificate.expiring`, canaux `direct` repassés en `package` avec
+  `submission.channel.mode_changed`).
+
 ### [M6-14] Analyseur d'accusés
 
 - `acks/analyze.ts` : MDN (disposition, signature, MIC), accusé FDA (Message ID + Core ID),

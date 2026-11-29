@@ -14,6 +14,7 @@ import type { As2Transport } from '@biovigil/gateway';
 import type { M6ModuleOptions } from './common/options.js';
 import type { M6Platform } from './common/platform.js';
 import { M6_TOKENS } from './common/tokens.js';
+import { CertificatesController } from './certificates/certificates.controller.js';
 import { EnrollmentsController } from './enrollments/enrollments.controller.js';
 import { createM6Services, type M6Services } from './services.js';
 import type { M6Store } from './store/store.js';
@@ -77,6 +78,7 @@ export class M6SubmissionsModule {
       service(M6_TOKENS.submissions, (s) => s.submissions),
       service(M6_TOKENS.transmissions, (s) => s.transmissions),
       service(M6_TOKENS.acks, (s) => s.acks),
+      service(M6_TOKENS.certificates, (s) => s.certificates),
       ...M6_EXTRA_SERVICE_TOKENS.map(([token, pick]) => service(token, pick)),
     ];
     return {
@@ -85,6 +87,7 @@ export class M6SubmissionsModule {
         SubmissionsController,
         EnrollmentsController,
         TransmissionsController,
+        CertificatesController,
         ...M6_EXTRA_CONTROLLERS,
       ],
       providers,

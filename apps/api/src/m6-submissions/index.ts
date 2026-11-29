@@ -18,3 +18,4 @@ export * from './packages/manifest.js';
 export * from './transmissions/transmission.service.js';
 export * from './services.js';
 export * from './acknowledgements/ack.service.js';
+export * from './certificates/certificate.service.js';

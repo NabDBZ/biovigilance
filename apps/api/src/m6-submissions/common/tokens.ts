@@ -14,6 +14,7 @@ export const M6_TOKENS = {
   transport: 'biovigil:m6:As2Transport',
   transmissions: 'biovigil:m6:TransmissionService',
   acks: 'biovigil:m6:AckService',
+  certificates: 'biovigil:m6:CertificateService',
   packages: 'biovigil:m6:PackageService',
   manual: 'biovigil:m6:ManualTransmissionService',
   inbound: 'biovigil:m6:InboundAs2Service',
