@@ -2,6 +2,28 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+<<<<<<< HEAD
+## Non publié — M0-14 (2026-11-29)
+
+- `createPlatformHandlers` : `GET /users` et `GET /access-report` (CSV synthétique).
+
+## Non publié — M0-50 (2026-11-29)
+
+- `InMemorySettingsService` : `rejectChange`, `listChanges`, `allSettings`, `approvedFlags`.
+- `createPlatformHandlers` : `GET /settings`, `GET /feature-flags`, `GET|POST /config-changes`,
+  approbation et rejet, `GET /system/info` (inventaire synthétique).
+
+## Non publié — M0-48 (2026-11-29)
+
+- `createPlatformHandlers` sert aussi `GET /tasks/today` (tâches échues au plus tard ce soir HE,
+  nombre de retards) et `POST /tasks` (`core.task.assign`).
+=======
+## Non publié — M7 (DECISIONS_2026-11-29b)
+
+- `InMemoryDocumentService.getVersion(ctx, versionId)` (contrat `DocumentService`) en plus de la
+  lecture sans contrôle `getVersion(versionId)` (surcharges).
+>>>>>>> feat/m7-suite
+
 ## Non publié — gestionnaires de plateforme (2026-11-29)
 
 - `createPlatformHandlers(biz, { context, origin, reauthRedirectUri })` (demande

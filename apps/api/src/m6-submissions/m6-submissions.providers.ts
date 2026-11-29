@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 import type { Type } from '@nestjs/common';
+import { AckContentController } from './acknowledgements/ack-content.controller.js';
 
 /** Contrôleurs des lots suivants. */
-export const M6_EXTRA_CONTROLLERS: Type[] = [];
+export const M6_EXTRA_CONTROLLERS: Type[] = [AckContentController];

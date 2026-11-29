@@ -1,0 +1,106 @@
+[
+  {
+    "step": "POST /api/v1/m1/intakes/internal-form",
+    "status": 201
+  },
+  {
+    "step": "POST /api/v1/m1/intakes/:id/validity",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/intakes/:id/link",
+    "status": 201
+  },
+  {
+    "step": "POST /api/v1/m1/meddra/versions",
+    "status": 201
+  },
+  {
+    "step": "GET /api/v1/m1/meddra/search?q=Drowsiness&version=29.1",
+    "status": 200
+  },
+  {
+    "step": "PATCH /api/v1/m1/cases/:id/versions/1",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/transition",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/transition",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/triage",
+    "status": 200
+  },
+  {
+    "step": "GET /api/v1/m1/cases/:id",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/transition",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/sign-challenge",
+    "status": 201
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/sign",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/sign-challenge",
+    "status": 201
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/sign",
+    "status": 200
+  },
+  {
+    "step": "GET /api/v1/m1/cases/:id",
+    "status": 200
+  },
+  {
+    "step": "POST /api/v1/m1/cases/:id/versions/1/messages",
+    "status": 201
+  },
+  {
+    "step": "POST /api/v1/m1/messages/:id/sign-challenge",
+    "status": 201
+  },
+  {
+    "step": "POST /api/v1/m1/messages/:id/submit",
+    "status": 200
+  },
+  {
+    "step": "GET /api/v1/m1/messages/:id",
+    "status": 200
+  },
+  {
+    "step": "GET /api/v1/m1/cases/:id",
+    "status": 200
+  },
+  {
+    "step": "GET /api/v1/m6/submissions/:id",
+    "status": 200
+  },
+  {
+    "result": {
+      "caseNumber": "BIO-ICSR-2027-000001",
+      "batchNumber": "BIO-E2B-01A410D72700F4C79BEF",
+      "message": "ack_accepted",
+      "caseStatus": "acknowledged",
+      "deadline": {
+        "id": "01a410d7-2700-76b5-bd3e-f2143c924302",
+        "rule": "M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+        "dueAt": "2027-03-20T03:59:59Z",
+        "status": "met",
+        "metAt": "2027-03-05T14:00:05.000Z"
+      },
+      "submission": "acknowledged"
+    }
+  }
+]

@@ -10,7 +10,7 @@ import type { RuleRegistryEntry } from './types.js';
 
 /** Empreinte SHA-256 du §2 au moment de la génération. */
 export const RULE_REGISTRY_SOURCE_SHA256 =
-  '6e813ea364ed239fd409d59f3d5968107feb893d5c2fb95ecdf748b53dc0e1d4';
+  'd3dff6e23afc107520da8757175d8e16bcacd33e411d65c52dd9c0b171ee5fa1';
 
 /** Registre des RULE_CODE (une entrée par code ; lignes groupées développées). */
 export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
@@ -2191,5 +2191,18 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     legalBasis: 'interne',
     reqs: [],
     status: 'active',
+  },
+  {
+    row: 166,
+    code: 'M7_QUALITY_RECORDS_INDEFINITE',
+    module: 'm7',
+    isPattern: false,
+    day0: "création de l'enregistrement",
+    delay: 'Conservation indéterminée avec revue (prudent, QO-64) en attendant la SOP de Biomed',
+    shape: null,
+    computation: 'classe de conservation (INT-10)',
+    legalBasis: 'interne (DECISIONS_2026-11-29b)',
+    reqs: [],
+    status: 'retention_class',
   },
 ];

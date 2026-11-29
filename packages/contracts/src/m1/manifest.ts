@@ -91,6 +91,8 @@ export const M1_SUBSCRIPTIONS: readonly EventSubscriptionDef[] = [
   { consumer: 'm1.e2b_ack_reconciliation', event: 'submission.e2b.ack_received' },
   { consumer: 'm1.transmission_failed_task', event: 'submission.transmission.failed' },
   { consumer: 'm1.transmission_sent', event: 'submission.transmission.sent' },
+  // Décision 2026-11-29b : `met` sur l'ACK E2B ou la réception confirmée (idempotent, INT-03).
+  { consumer: 'm1.receipt_confirmed', event: 'submission.receipt.confirmed' },
   { consumer: 'm1.quality_complaint_intake', event: 'supply.complaint.adverse_event_detected' },
   { consumer: 'm1.rsd_incident_ack', event: 'supply.rsd_incident.detected' },
   // Annoncés par l'émetteur (colonne 4), ajoutés par M1-01

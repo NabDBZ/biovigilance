@@ -9,8 +9,8 @@ import { widgetRegistry } from './(core)/_shell/widget-registry';
 
 /**
  * Accueil de la coquille (écran E2) : titre et grille des widgets déclarés au registre, filtrés
- * par permission. Seul l'emplacement « À faire aujourd'hui » existe pour l'instant ; le tableau de
- * bord complet (indicateurs AQ, widgets des manifestes) est le lot M0-49.
+ * par les permissions de la session (lot M0-49) : « À faire aujourd'hui », échéances à J-5,
+ * documents à signer, notifications, documents récents, indicateurs AQ et widgets des modules.
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

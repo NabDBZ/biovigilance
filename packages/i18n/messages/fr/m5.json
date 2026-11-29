@@ -5,5 +5,219 @@
   },
   "nav": {
     "main": "Homologations"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "errors": {
+      "FORBIDDEN": "Vous n’avez pas la permission de consulter cette information.",
+      "NOT_FOUND": "Élément introuvable.",
+      "NETWORK": "Le service est injoignable. Réessayez plus tard.",
+      "CONTRACT": "Réponse inattendue du service.",
+      "UNKNOWN": "Une erreur est survenue."
+    }
+  },
+  "registration": {
+    "title": "Tableau des homologations",
+    "intro": "Produits, teneurs et DIN, autorisations, jalons, normes de service et frais (estimations).",
+    "subnav": "Écrans des homologations",
+    "links": {
+      "timeline": "Ligne du temps",
+      "reporting": "Indicateurs et rapport mensuel"
+    },
+    "scenario": "Scénario",
+    "scenarioOption": "Scénario {scenario}",
+    "kpisTitle": "Indicateurs clés",
+    "matrixCaption": "Matrice produits × autorisations (état de chaque autorisation)",
+    "product": "Produit",
+    "unknownProduct": "Produit non référencé",
+    "none": "—",
+    "nextMilestones": "Prochains jalons (60 jours) et jalons en retard",
+    "critical": "chemin critique",
+    "dossiersCaption": "Dossiers : état, échéance, responsable et prochaine action",
+    "cols": {
+      "subtype": "Autorisation",
+      "strength": "Teneur et DIN",
+      "status": "État",
+      "due": "Échéance",
+      "owner": "Responsable",
+      "next": "Prochaine action",
+      "fee": "Frais attendu"
+    },
+    "due": {
+      "standard": "Norme de Santé Canada : {date}",
+      "planned": "Dépôt prévu : {date}",
+      "expiry": "Expiration : {date}"
+    },
+    "fee": "{amount} $"
+  },
+  "authorization": {
+    "back": "Retour au tableau des homologations",
+    "yes": "Oui",
+    "no": "Non",
+    "fields": {
+      "status": "État",
+      "owner": "Responsable",
+      "next": "Prochaine action",
+      "due": "Échéance",
+      "dossier": "Numéro de dossier",
+      "standard": "Norme de service",
+      "submitted": "Déposée le",
+      "acknowledged": "Accusé de réception",
+      "clockStopped": "Jours d’arrêt d’horloge",
+      "feeCode": "Code de frais",
+      "feeExpected": "Frais attendu ($)",
+      "sme": "Réduction petite entreprise",
+      "credit": "Crédit de 25 % (norme non tenue)",
+      "issued": "Délivrée le",
+      "expires": "Expire le"
+    }
+  },
+  "subtypes": {
+    "admin_submission_loa": "Présentation administrative (LoA)",
+    "din_application_div1": "Demande de DIN (division 1)",
+    "ands": "PADN",
+    "rsd_dealer_licence": "Licence de distributeur (RSD)",
+    "rsd_licence_amendment": "Modification de la licence RSD",
+    "rsd_licence_renewal": "Renouvellement de la licence RSD",
+    "rsd_personnel_change": "Changement de personnel (RSD)",
+    "del_amendment": "Modification de la LEPP",
+    "del_foreign_building": "Bâtiment étranger (LEPP)",
+    "del_annual_review": "Examen annuel de la LEPP",
+    "import_permit": "Permis d’importation",
+    "export_permit": "Permis d’exportation",
+    "market_notification": "Déclaration de mise en marché",
+    "right_to_sell": "Droit de vendre",
+    "annual_drug_notification": "Avis annuel de drogue",
+    "sterile_activity_notice": "Avis d’activité stérile",
+    "ramq_manufacturer_recognition": "Reconnaissance du fabricant (RAMQ)",
+    "pcpa_tpf": "APP (formulaire TPF)",
+    "inesss_evaluation": "Évaluation INESSS",
+    "ramq_listing": "Inscription à la Liste (RAMQ)",
+    "small_business_status": "Statut de petite entreprise"
+  },
+  "statuses": {
+    "planned": "Prévue",
+    "in_preparation": "En préparation",
+    "submitted": "Déposée",
+    "screening": "Examen préliminaire",
+    "in_review": "En examen",
+    "clock_stopped": "Horloge arrêtée",
+    "issued": "Délivrée",
+    "refused": "Refusée",
+    "withdrawn": "Retirée",
+    "active": "Active",
+    "renewal_due": "Renouvellement dû",
+    "suspended": "Suspendue",
+    "expired": "Expirée",
+    "cancelled": "Annulée",
+    "not_required": "Sans objet"
+  },
+  "milestoneStatuses": {
+    "not_started": "Non commencé",
+    "in_progress": "En cours",
+    "at_risk": "À risque",
+    "late": "En retard",
+    "done": "Terminé",
+    "cancelled": "Annulé",
+    "not_applicable": "Sans objet"
+  },
+  "actions": {
+    "start": "Commencer la préparation",
+    "submit": "Déposer",
+    "acknowledge": "Saisir l’accusé de réception",
+    "accept": "Saisir l’acceptation pour examen",
+    "issue": "Saisir la décision",
+    "respond": "Répondre à la demande",
+    "activate": "Activer",
+    "renew": "Renouveler",
+    "reinstate": "Rétablir"
+  },
+  "roles": {
+    "regulatory_affairs": "Affaires réglementaires",
+    "qp_rsd": "Responsable qualifié (RSD)"
+  },
+  "kpis": {
+    "AUTH_IN_REVIEW": "En attente à Santé Canada",
+    "AUTH_STD_EXCEEDED": "Normes dépassées",
+    "CP_VARIANCE_DAYS": "Écart du chemin critique (jours)",
+    "ALERTS_OPEN_BY_SEVERITY": "Alertes ouvertes"
+  },
+  "timeline": {
+    "title": "Ligne du temps des homologations",
+    "intro": "Référence (gris), prévision (couleur), écart en jours civils ; le tableau présente les mêmes données.",
+    "scenario": "Scénario",
+    "scenarioOption": "Scénario {scenario}",
+    "baseline": "Plan de référence : {name} (version {version}, {status})",
+    "baselineStatus": {
+      "draft": "brouillon",
+      "frozen": "gelé",
+      "superseded": "remplacé"
+    },
+    "noBaseline": "Aucun plan de référence pour ce scénario.",
+    "ganttTitle": "Diagramme de Gantt",
+    "legend": "Barre supérieure grise : référence. Barre inférieure : prévision ou réel (ambre si en retard). « ★ » : chemin critique.",
+    "ganttDescription": "Chaque barre est décrite par son libellé ; le tableau qui suit donne toutes les dates.",
+    "criticalMark": " ★",
+    "barLabel": "{code} : référence {base}, prévision {current}, écart {variance} j",
+    "tableCaption": "Jalons : référence, prévision, réel et écart",
+    "cols": {
+      "code": "Code",
+      "name": "Jalon",
+      "base": "Référence",
+      "forecast": "Prévision",
+      "actual": "Réel",
+      "variance": "Écart",
+      "status": "État"
+    },
+    "days": "{n} j",
+    "form": {
+      "title": "Saisir une prévision",
+      "milestone": "Jalon",
+      "date": "Nouvelle date prévue",
+      "reason": "Motif",
+      "submit": "Enregistrer la prévision",
+      "saved": "Prévision enregistrée ; successeurs et VAN recalculés.",
+      "failed": "La prévision n’a pas pu être enregistrée."
+    }
+  },
+  "reporting": {
+    "title": "Indicateurs et rapport mensuel au PDG",
+    "intro": "VAN de référence et recalculée après le glissement d’un jalon ; rapports mensuels signés.",
+    "caveat": "Estimation ; VAN avant impôts et sans fonds de roulement (voir R2). Données de démonstration synthétiques tant que le modèle de Biomed n’est pas importé.",
+    "npvTitle": "Valeur actualisée nette (M$)",
+    "reference": "VAN de référence",
+    "current": "VAN recalculée",
+    "delta": "Écart",
+    "musd": "{v} M$",
+    "scenariosCaption": "Scénarios de la dernière exécution ({date})",
+    "cols": {
+      "scenario": "Scénario",
+      "npv": "VAN",
+      "trough": "Creux",
+      "payback": "Récupération",
+      "ebitda": "BAIIA 2033"
+    },
+    "recalc": "Recalculer la VAN",
+    "recalcReason": "Recalcul demandé depuis l’écran E14",
+    "recalcDone": "VAN recalculée.",
+    "failed": "L’opération a échoué.",
+    "reportsTitle": "Rapports mensuels",
+    "period": "Période",
+    "generate": "Générer le brouillon",
+    "generated": "Brouillon de {period} généré.",
+    "pdf": "Télécharger le PDF de {period}"
+  },
+  "npvScenarios": {
+    "prudent": "Prudent",
+    "base": "Base",
+    "kit": "Trousse",
+    "favorable": "Favorable"
+  },
+  "reportStatuses": {
+    "draft": "Brouillon",
+    "in_review": "En revue",
+    "approved": "Approuvé",
+    "distributed": "Diffusé",
+    "superseded": "Remplacé"
   }
 }

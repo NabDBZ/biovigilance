@@ -301,6 +301,7 @@ model M5ServiceStandard {
   proposedById         String         @map("proposed_by_id") @db.Uuid
   verifiedById         String?        @map("verified_by_id") @db.Uuid // 2e personne (REQ-M5-028)
   verifiedAt           DateTime?      @map("verified_at") @db.Timestamptz(6)
+  status               String         @default("proposed") // proposed, active, superseded, rejected (M5-03)
 
   @@unique([code, version])
   @@map("m5_service_standard")
@@ -326,6 +327,7 @@ model M5FeeSchedule {
   proposedById      String         @map("proposed_by_id") @db.Uuid
   verifiedById      String?        @map("verified_by_id") @db.Uuid
   verifiedAt        DateTime?      @map("verified_at") @db.Timestamptz(6)
+  status            String         @default("proposed") // proposed, active, superseded, rejected (M5-03)
 
   @@unique([code, version])
   @@map("m5_fee_schedule")
@@ -384,6 +386,7 @@ model M5Milestone {
   baseEndDate           DateTime                @map("base_end_date") @db.Timestamptz(6)
   forecastEndDate       DateTime?               @map("forecast_end_date") @db.Timestamptz(6)
   forecastNote          String?                 @map("forecast_note")
+  forecastInputDate     DateTime?               @map("forecast_input_date") @db.Timestamptz(6) // prévision saisie (M5-28)
   actualStartDate       DateTime?               @map("actual_start_date") @db.Timestamptz(6)
   actualEndDate         DateTime?               @map("actual_end_date") @db.Timestamptz(6)
   status                M5MilestoneStatus       @default(not_started)
@@ -904,6 +907,8 @@ model M5MonthlyReport {
   npvRunId          String         @map("npv_run_id") @db.Uuid
   snapshotAt        DateTime       @map("snapshot_at") @db.Timestamptz(6)
   documentVersionId String?        @map("document_version_id") @db.Uuid // version signée (M0)
+  contentFileId     String?        @map("content_file_id") @db.Uuid // contenu généré (WORM, M5-32)
+  contentSha256     String?        @map("content_sha256") // SHA-256 du contenu généré
   createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
 

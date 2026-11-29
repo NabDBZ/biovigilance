@@ -50,7 +50,8 @@
     "referentials": "Référentiels",
     "audit": "Piste d'audit",
     "adminUsers": "Utilisateurs et rôles",
-    "adminConfig": "Paramètres et indicateurs"
+    "adminConfig": "Paramètres et indicateurs",
+    "adminSystem": "Système"
   },
   "home": {
     "title": "Accueil",
@@ -72,6 +73,43 @@
       "description": "Tâches triées par échéance réglementaire",
       "empty": "Aucune tâche pour aujourd'hui.",
       "emptyHint": "Les tâches assignées à vous ou à vos files apparaîtront ici."
+    },
+    "deadlines": {
+      "title": "Échéances proches",
+      "description": "Échéances ouvertes à J-5 ou moins, retards compris",
+      "empty": "Aucune échéance dans les 5 prochains jours."
+    },
+    "toSign": {
+      "title": "Documents à réviser ou signer",
+      "description": "Étapes de signature qui vous reviennent",
+      "empty": "Aucun document en attente de votre signature.",
+      "item": "{number} — {title}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "unread": "{count, plural, =0 {Aucune notification non lue} one {# notification non lue} other {# notifications non lues}}",
+      "open": "Ouvrir la boîte de réception"
+    },
+    "recent": {
+      "title": "Documents récents",
+      "empty": "Aucun document.",
+      "item": "{number} — {title}"
+    },
+    "qa": {
+      "title": "Indicateurs de l'assurance qualité",
+      "description": "Respect des échéances et points de contrôle",
+      "compliance30": "Taux de respect (30 jours)",
+      "compliance90": "Taux de respect (90 jours)",
+      "pendingSignatures": "Signatures en attente depuis plus de 3 jours",
+      "chain": "Dernière vérification de la chaîne d'audit",
+      "restore": "Jours depuis le dernier test de restauration",
+      "imports": "Items d'import en attente",
+      "unavailable": "Non disponible",
+      "unavailableHint": "« Non disponible » : indicateur fourni par un lot du socle à venir (vérification de la chaîne M0-22, restauration M0-52, imports M0-39).",
+      "noData": "Aucune échéance arrivée à terme",
+      "overdueByModule": "Échéances en retard par module",
+      "noOverdue": "Aucune échéance en retard.",
+      "moduleCount": "{module} : {count}"
     }
   },
   "countdown": {
@@ -697,5 +735,282 @@
       "link": "Ouvrir la boîte de réception :"
     },
     "rule_untitled": "Échéance réglementaire"
+  },
+  "work": {
+    "common": {
+      "due": "Échéance",
+      "task": "Tâche",
+      "module": "Module",
+      "responsible": "Responsable",
+      "status": "État",
+      "nextAction": "Prochaine action",
+      "priority": "Priorité",
+      "me": "Moi",
+      "role": "File : {role}",
+      "otherUser": "Autre personne",
+      "unassigned": "Non attribuée",
+      "noDue": "Sans échéance",
+      "reload": "Actualiser",
+      "all": "Tous",
+      "close": "Fermer",
+      "cancel": "Annuler"
+    },
+    "modules": {
+      "m0": "Socle",
+      "m1": "M1",
+      "m2": "M2",
+      "m3": "M3",
+      "m4": "M4",
+      "m5": "M5",
+      "m6": "M6",
+      "m7": "M7",
+      "m8": "M8"
+    },
+    "taskStatus": {
+      "open": "À faire",
+      "in_progress": "En cours",
+      "blocked": "Bloquée",
+      "done": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "priority": {
+      "low": "Basse",
+      "normal": "Normale",
+      "high": "Haute",
+      "critical": "Critique"
+    },
+    "taskTypes": {
+      "second_person_check": "Double vérification par une seconde personne",
+      "deadline_late_justification": "Justifier un retard d'échéance",
+      "signature_step": "Signer un document",
+      "import_review": "Revoir les items d'un import"
+    },
+    "actions": {
+      "claim": "Prendre",
+      "complete": "Terminer",
+      "block": "Bloquer",
+      "claimLabel": "Prendre la tâche {number}",
+      "completeLabel": "Terminer la tâche {number}",
+      "waitBlocked": "Bloquée : lever le blocage",
+      "waitOther": "En cours par une autre personne",
+      "none": "Aucune",
+      "claimed": "Tâche {number} prise.",
+      "completed": "Tâche {number} terminée.",
+      "completeTitle": "Terminer la tâche {number}",
+      "completeDescription": "Le résultat est consigné dans la piste d'audit.",
+      "outcome": "Résultat (facultatif)",
+      "confirm": "Terminer la tâche"
+    },
+    "tasks": {
+      "title": "File de travail",
+      "intro": "Vos tâches et celles de vos rôles, triées par échéance réglementaire (heure de l'Est).",
+      "tabsLabel": "Vues de la file de travail",
+      "tabs": {
+        "mine": "Mes tâches",
+        "roles": "Files de mes rôles",
+        "overdue": "En retard"
+      },
+      "filterModule": "Module",
+      "filterPriority": "Priorité",
+      "caption": "{count, plural, =0 {Aucune tâche} one {# tâche} other {# tâches}}",
+      "empty": "Aucune tâche dans cette vue."
+    },
+    "today": {
+      "overdueCount": "{count, plural, =0 {Aucune tâche en retard} one {# tâche en retard} other {# tâches en retard}}",
+      "seeAll": "Voir toute la file de travail",
+      "caption": "Tâches à faire au plus tard aujourd'hui, {date}"
+    },
+    "deadlines": {
+      "title": "Échéances",
+      "intro": "Échéances calculées par le moteur d'échéances (jour 0 non compté, fin de journée, heure de l'Est).",
+      "filterStatus": "État",
+      "statuses": {
+        "open": "Ouverte",
+        "met": "Respectée",
+        "missed": "Manquée",
+        "waived": "Dispensée",
+        "superseded": "Remplacée"
+      },
+      "caption": "{count, plural, =0 {Aucune échéance} one {# échéance} other {# échéances}}",
+      "empty": "Aucune échéance pour ce filtre.",
+      "rule": "Règle",
+      "entity": "Entité",
+      "day0": "Jour 0",
+      "dueAt": "Échéance",
+      "escalation": "Escalade",
+      "escalationLevel": "Niveau {level}",
+      "noEscalation": "Aucune",
+      "details": "Détails de l'échéance",
+      "showDetails": "Détails de {rule}",
+      "legalBasis": "Base légale",
+      "ruleVersion": "Version de la règle : {version}",
+      "computation": "Calcul",
+      "reminders": "Rappels prévus",
+      "noReminders": "Aucun rappel déclaré",
+      "metAt": "Respectée le {date}",
+      "lateBy": "Retard : {minutes, plural, one {# minute} other {# minutes}}",
+      "waiveHint": "La dispense exige une justification et une signature électronique ; elle se fait depuis l'entité concernée.",
+      "computationKinds": {
+        "hours": "{value} h",
+        "calendar_days": "{value} jours civils",
+        "business_days": "{value} jours ouvrables (comptés en jours civils tant que le flag n'est pas approuvé)",
+        "months": "{value} mois",
+        "explicit": "Date fixée (autorité ou entente)",
+        "anchor": "Date d'ancrage",
+        "offset_before_days": "Au moins {value} jours civils avant la date cible",
+        "offset_before_months": "Au moins {value} mois avant la date cible"
+      },
+      "preview": {
+        "title": "Aperçu du calcul d'une échéance",
+        "intro": "Choisissez une règle et un jour 0 : l'échéance est calculée par le serveur, sans rien enregistrer.",
+        "rule": "Règle",
+        "day0": "Jour 0",
+        "submit": "Calculer",
+        "result": "Échéance calculée : {date}",
+        "reminders": "Rappels"
+      },
+      "versionShort": "v{version}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "Notifications internes (sans renseignement personnel).",
+      "inbox": "Boîte de réception",
+      "caption": "{count, plural, =0 {Aucune notification} one {# notification} other {# notifications}}",
+      "empty": "Aucune notification.",
+      "unread": "Non lue",
+      "read": "Lue",
+      "receivedAt": "Reçue",
+      "message": "Message",
+      "state": "État",
+      "markRead": "Marquer comme lue",
+      "markReadLabel": "Marquer comme lue la notification du {date}",
+      "markAllRead": "Tout marquer comme lu",
+      "allRead": "Notifications marquées comme lues.",
+      "preferences": "Préférences",
+      "template": "Notification",
+      "email": "Courriel",
+      "emailDisabled": "Courriel désactivé (QO-52) : notifications internes seulement.",
+      "digest": "Fréquence",
+      "digestImmediate": "Immédiate",
+      "digestDaily": "Résumé quotidien",
+      "save": "Enregistrer les préférences",
+      "saved": "Préférences enregistrées.",
+      "noPreferences": "Aucune préférence enregistrée : valeurs par défaut (immédiate, sans courriel).",
+      "templates": {
+        "core_deadline_reminder": "Rappel d'échéance",
+        "core_deadline_escalated": "Escalade d'échéance",
+        "core_daily_digest": "Résumé quotidien"
+      }
+    }
+  },
+  "admin": {
+    "config": {
+      "title": "Paramètres et flags",
+      "intro": "Toute modification suit la maîtrise des changements : proposition motivée, approbation par une seconde personne, piste d'audit (REQ-M0-005).",
+      "settingsTitle": "Paramètres en vigueur",
+      "flagsTitle": "Indicateurs de configuration (flags)",
+      "flagsIntro": "Sans approbation, un flag vaut sa valeur prudente (déclarée au manifeste du module ou par le socle).",
+      "flagsCaption": "{count, plural, one {# flag} other {# flags}}",
+      "module": "Module",
+      "effective": "Valeur effective",
+      "prudentDefault": "Valeur prudente",
+      "on": "Activé",
+      "off": "Désactivé",
+      "proposeTitle": "Proposer un changement",
+      "proposeIntro": "La valeur n'est appliquée qu'après l'approbation d'une autre personne.",
+      "kind": "Nature",
+      "kinds": {
+        "setting": "Paramètre",
+        "flag": "Flag",
+        "role": "Rôle",
+        "retention_class": "Classe de conservation",
+        "holiday": "Jour férié",
+        "template_policy": "Politique de gabarit"
+      },
+      "key": "Clé",
+      "value": "Valeur proposée",
+      "valueHint": "JSON (ex. 10, true, [\"P-5D\"]) ou texte.",
+      "reason": "Motif",
+      "submit": "Proposer",
+      "proposed": "Demande enregistrée : en attente d'approbation.",
+      "changesTitle": "Demandes de changement",
+      "changesCaption": "{count, plural, one {# demande} other {# demandes}}",
+      "noChanges": "Aucune demande.",
+      "createdAt": "Proposée le",
+      "current": "Valeur actuelle",
+      "status": "État",
+      "actions": "Décision",
+      "statuses": {
+        "proposed": "En attente",
+        "approved": "Approuvée",
+        "applied": "Appliquée",
+        "rejected": "Rejetée"
+      },
+      "decisionReason": "Motif de la décision",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "approveLabel": "Approuver le changement de {key}",
+      "rejectLabel": "Rejeter le changement de {key}",
+      "ownRequest": "Votre demande : une autre personne doit décider",
+      "approved": "Changement de {key} approuvé et appliqué.",
+      "rejected": "Changement de {key} rejeté."
+    },
+    "system": {
+      "title": "Système",
+      "intro": "Inventaire de l'installation (REQ-M0-003) : versions, migrations appliquées, empreinte de configuration ; aucun secret.",
+      "version": "Version de l'application",
+      "validatedRelease": "Version validée",
+      "notValidated": "Aucune version validée déclarée",
+      "contracts": "Version des contrats",
+      "region": "Région des données",
+      "configHash": "Empreinte de la configuration",
+      "lastRestoreTest": "Dernier test de restauration",
+      "noRestoreTest": "Aucun test enregistré (lot M0-52)",
+      "components": "Composants",
+      "migrations": "{count, plural, =0 {Aucune migration appliquée} one {# migration appliquée} other {# migrations appliquées}}",
+      "export": "Exporter l'inventaire (JSON)"
+    },
+    "users": {
+      "title": "Utilisateurs et rôles",
+      "intro": "Comptes, statuts, rôles et validité ; les rôles privilégiés exigent l'approbation d'une seconde personne.",
+      "reportTitle": "Rapport des personnes autorisées",
+      "reportIntro": "Liste datée des personnes autorisées (REQ-M0-012), exportée et consignée dans la piste d'audit. Le format PDF/A arrivera avec le gabarit signé.",
+      "reportCsv": "Télécharger le rapport (CSV)",
+      "noAccess": "La liste des comptes est réservée à l'administration du système.",
+      "pendingTitle": "Rôles en attente d'approbation",
+      "pendingItem": "{user} : {role}",
+      "reason": "Motif de l'approbation",
+      "approve": "Approuver",
+      "approved": "Rôle {role} approuvé.",
+      "caption": "{count, plural, one {# compte} other {# comptes}}",
+      "name": "Nom",
+      "email": "Courriel",
+      "status": "Statut",
+      "roles": "Rôles",
+      "lastLogin": "Dernière connexion",
+      "serviceAccount": "Compte de service",
+      "maskedEmail": "Courriel masqué (renseignement personnel)",
+      "never": "Jamais",
+      "until": "jusqu'au {date}",
+      "statuses": {
+        "pending_activation": "En attente d'activation",
+        "active": "Actif",
+        "suspended": "Suspendu",
+        "deactivated": "Désactivé"
+      },
+      "roleStates": {
+        "pending_approval": "en attente d'approbation",
+        "active": "actif",
+        "revoked": "révoqué",
+        "expired": "expiré"
+      }
+    }
+  },
+  "flags": {
+    "sod_author_cannot_review": "L'auteur ne peut pas réviser son document",
+    "sod_author_cannot_approve": "L'auteur ne peut pas approuver son document",
+    "sod_admin_cannot_sign": "L'administration du système ne signe pas",
+    "sod_requester_cannot_approve": "Le demandeur ne peut pas approuver sa demande",
+    "notifications_email_enabled": "Envoi de courriels (QO-52)"
   }
 }

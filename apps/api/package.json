@@ -22,6 +22,7 @@
     "@biovigil/db": "workspace:*",
     "@biovigil/deadlines": "workspace:*",
     "@biovigil/documents": "workspace:*",
+    "@biovigil/e2b": "workspace:*",
     "@biovigil/esign": "workspace:*",
     "@biovigil/events": "workspace:*",
     "@biovigil/gateway": "workspace:*",
@@ -29,6 +30,7 @@
     "@biovigil/notifications": "workspace:*",
     "@biovigil/security": "workspace:*",
     "@biovigil/tasks": "workspace:*",
+    "@biovigil/tools-traceability": "workspace:*",
     "@fastify/multipart": "9.4.0",
     "@nestjs/common": "11.2.12",
     "@nestjs/core": "11.2.12",
@@ -43,7 +45,6 @@
   "devDependencies": {
     "@biovigil/audit": "workspace:*",
     "@biovigil/config-eslint": "workspace:*",
-    "@biovigil/e2b": "workspace:*",
     "@biovigil/events": "workspace:*",
     "@biovigil/m6-simulator": "workspace:*",
     "@biovigil/testing": "workspace:*",

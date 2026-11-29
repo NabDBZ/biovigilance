@@ -31,6 +31,8 @@ export interface IcsrRepository {
   updateIntake(tctx: TxRequestContext, rec: IntakeRecord): Promise<void>;
 
   getCase(id: UUID): Promise<CaseRecord | undefined>;
+  /** Cas, les plus récents d'abord (liste du poste de travail, sans PII). */
+  listCases(filter?: { status?: readonly string[]; limit?: number }): Promise<CaseRecord[]>;
   insertCase(tctx: TxRequestContext, rec: CaseRecord): Promise<void>;
   updateCase(tctx: TxRequestContext, rec: CaseRecord): Promise<void>;
 
@@ -128,6 +130,13 @@ export class InMemoryIcsrRepository implements IcsrRepository {
   async getCase(id: UUID) {
     const r = this.s.cases.get(id);
     return r && clone(r);
+  }
+  async listCases(filter: { status?: readonly string[]; limit?: number } = {}) {
+    return [...this.s.cases.values()]
+      .filter((c) => !filter.status?.length || filter.status.includes(c.status))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .slice(0, filter.limit ?? 200)
+      .map(clone);
   }
   async insertCase(tctx: TxRequestContext, rec: CaseRecord) {
     this.stage(tctx);

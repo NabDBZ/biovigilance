@@ -61,7 +61,7 @@ Légende : **A** = acceptée ; **AM** = acceptée avec modification ; **R** = re
 | INT-07 | Signification **`witnessed`** pour les témoins d'une destruction RSD (RSD art. 71) | M4 utilisait « S (témoin) », signification inexistante | M0 §5.2 ; `01` §5 ; M4 §4 |
 | INT-08 | **Inspection** : M0 tient les sessions inspecteur (comptes `read_only_auditor`, périmètre, durée, journal des consultations, démasquage motivé) ; M7 tient l'inspection (avis, demandes, observations, CAPA) et délègue l'ouverture des sessions à M0 | `/inspection-sessions` (M0) et `/inspections/:id/sessions` + `/inspector/unmask` (M7) faisaient double emploi | M7 §7, M7-22 (2,5 → 1,5 j) |
 | INT-09 | **Jours ouvrables** : un seul fournisseur, le `HolidayProvider` de M0 (calendriers `CA_FED`, `QC`, `ON`) ; la table `M6BusinessDay` est retirée | Deux calendriers concurrents (M0 et M6) | M0 §5.2, §6.1 ; M6 §5, §6, M6-22 |
-| INT-10 | **Conservation ≠ échéance** : `M1_HC_CASE_RETENTION_25Y`, `M2_RETENTION_25Y`, `M3_LIT_RETENTION_25Y`, `M7_INCIDENT_REGISTER_RETENTION` sont des classes de conservation (`RetentionClassDef`, M0 P5) et non des règles du moteur d'échéances | Éviter des échéances de 25 ans dans les files de travail ; la destruction suit P5 de M0 | M1, M2, M3, M7 §6 ; `02` Règles |
+| INT-10 | **Conservation ≠ échéance** : `M1_HC_CASE_RETENTION_25Y`, `M2_RETENTION_25Y`, `M3_LIT_RETENTION_25Y`, `M7_INCIDENT_REGISTER_RETENTION`, `M7_QUALITY_RECORDS_INDEFINITE` sont des classes de conservation (`RetentionClassDef`, M0 P5) et non des règles du moteur d'échéances | Éviter des échéances de 25 ans dans les files de travail ; la destruction suit P5 de M0 | M1, M2, M3, M7 §6 ; `02` Règles |
 | INT-11 | **M0 n'est pas abonné aux événements métier** (sauf M0 §8.2) : les modules appellent directement `search.index`, `tasks.create`, `notifications.notify`, `deadlines.*` | Plusieurs specs listaient « M0 (recherche), M0 (tâches) » comme consommateurs d'événements | §3 (colonne consommateurs) |
 | INT-12 | **Registres en CI** : préfixe d'événement unique par module ; `RULE_CODE` préfixé `CORE_` ou `M<n>_`, unique ; tout événement consommé est publié par un seul émetteur | Exigence de la tâche d'intégration ; détecter les dérives pendant la construction parallèle | `CLAUDE.md` §2-3 ; M0-59 |
 | INT-13 | Rôle de base **`employee`** (tout compte humain actif) | « Tout employé » (M1), « tous » (M7) n'avaient pas de rôle | `01` §6 ; M0 §4.2 ; M1 §4, §7 |
@@ -76,7 +76,7 @@ Légende : **A** = acceptée ; **AM** = acceptée avec modification ; **R** = re
 
 **Règles du registre** : (1) le code commence par `CORE_` (M0) ou `M<n>_` (module propriétaire) et il est unique ; (2) une règle est déclarée par un seul module, dans `packages/contracts/src/deadlines/<m>.ts`, et planifiée par lui seul ; (3) les « jours ouvrables » sont comptés en **jours civils** tant que le flag `deadlines.business_days.<RULE_CODE>` n'est pas approuvé (prudence) ; (4) aucun report de fin de semaine ou de jour férié sans flag `deadlines.holiday_extension.<RULE_CODE>` approuvé ; (5) le module propriétaire marque la règle `met` (INT-03). Le détail (rappels, escalade, preuve) reste au §6 de la spec du module. Les lignes ~~barrées~~ sont retirées ; les « classes de conservation » ne sont pas planifiées par le moteur (INT-10) ; les « barrières » bloquent un déploiement sans date d'échéance ; une « action (pas de calcul) » agit sur une autre échéance (ex. fermeture `waived`) et n'est pas planifiée.
 
-Synthèse (vérifiée par `lint:registry`) : **164 lignes** (167 codes : la ligne 77 de M4 regroupe les 3 rapports préliminaires, la ligne 125 de M5 les 2 statistiques RAMQ) — 158 lignes en vigueur, dont 4 classes de conservation, 2 barrières et 1 action (pas de calcul), soit **151 règles datées** ; 6 lignes retirées (doublons, INT-16 et C-03). Par module (lignes / en vigueur / datées) : M0 10 / 6 / 6 ; M1 18 / 18 / 16 ; M2 29 / 29 / 28 ; M3 11 / 11 / 10 (+ 1 renvoi aux règles M1, non compté) ; M4 41 / 40 / 40 ; M5 22 / 22 / 22 ; M6 11 / 11 / 11 ; M7 22 / 21 / 18.
+Synthèse (vérifiée par `lint:registry`) : **165 lignes** (168 codes : la ligne 77 de M4 regroupe les 3 rapports préliminaires, la ligne 125 de M5 les 2 statistiques RAMQ) — 159 lignes en vigueur, dont 5 classes de conservation, 2 barrières et 1 action (pas de calcul), soit **151 règles datées** ; 6 lignes retirées (doublons, INT-16 et C-03). Par module (lignes / en vigueur / datées) : M0 10 / 6 / 6 ; M1 18 / 18 / 16 ; M2 29 / 29 / 28 ; M3 11 / 11 / 10 (+ 1 renvoi aux règles M1, non compté) ; M4 41 / 40 / 40 ; M5 22 / 22 / 22 ; M6 11 / 11 / 11 ; M7 23 / 22 / 18.
 
 **Base légale** : texte abrégé de la colonne « Base » de la REQ citée (spec du module, §2). « interne » = cible fixée par Biomed (SOP), paramétrable, sans base réglementaire.
 
@@ -246,6 +246,7 @@ Synthèse (vérifiée par `lint:registry`) : **164 lignes** (167 codes : la lign
 | 163 | `M7_INCIDENT_REGISTER_RETENTION` | M7 | `awareAt` | ≥ 5 ans ; destruction impossible avant | classe de conservation (INT-10) | interne | — |
 | 164 | `M7_EFVP_BEFORE_GO_LIVE` | M7 | Changement ou système avec `personalInfo=true` | Avant la mise en production (bloquant) | barrière (non datée) | interne | — |
 | 165 | `M7_EFVP_REVIEW` | M7 | Approbation de l'EFVP | 24 mois ou à chaque refonte (interne) | months | interne | — |
+| 166 | `M7_QUALITY_RECORDS_INDEFINITE` | M7 | création de l'enregistrement | Conservation indéterminée avec revue (prudent, QO-64) en attendant la SOP de Biomed | classe de conservation (INT-10) | interne (DECISIONS_2026-11-29b) | — |
 
 ---
 
@@ -443,14 +444,14 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `submission.contact.changed` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.dossier.created` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.dossier_id.requested` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `submission.e2b.ack_received` | M6 | M1 | — | `{submissionId, icsrMessageId, ackCode, ackFileId, hcOfficialReceiptAt?}` (pas de PII) : consommé par M1 |
+| `submission.e2b.ack_received` | M6 | M1 | — | `{submissionId, icsrMessageId, ackCode, ackFileId, ackId?, hcOfficialReceiptAt?}` (pas de PII) : consommé par M1 ; contenu par `GET /api/v1/m6/acks/{ackId}/content` (décision 2026-11-29b) |
 | `submission.enrollment.status_changed` | M6 | — | — | `{kind, environment, status}` |
 | `submission.hc.validation_rejected` | M6 | M2 | — | `{submissionId, transmissionId, reportAckId}` |
 | `submission.package.assembled` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.signed` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.validated` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.validation_failed` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
-| `submission.receipt.confirmed` | M6 | M0, M2, M4, M5, M7 | — | `{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** … |
+| `submission.receipt.confirmed` | M6 | M0, M1, M2, M4, M5, M7 | — | `{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** … |
 | `submission.reconciliation.reviewed` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.request.received` | M6 | — | — | `{submissionId, authority, sourceModule, sourceRef, deadlineId?}` |
 | `submission.transmission.cancelled` | M6 | — | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |

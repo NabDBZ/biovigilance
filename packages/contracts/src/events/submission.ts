@@ -213,6 +213,8 @@ export const submissionE2bAckReceived = defineEvent({
       icsrMessageId: uuidSchema,
       ackCode: m6E2bAckCodeSchema,
       ackFileId: uuidSchema,
+      /** Accusé de M6 (`GET /api/v1/m6/acks/{ackId}/content`, décision 2026-11-29b). */
+      ackId: uuidSchema.optional(),
       hcOfficialReceiptAt: isoInstantSchema.optional(),
     })
     .strict(),

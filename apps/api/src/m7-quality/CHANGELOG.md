@@ -1,0 +1,31 @@
+# Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
+
+## Non publié — [M7-14] Déviations ; [M7-15] CAPA
+
+- `DeviationsService` et `DeviationsController` (`/api/v1/m7/deviations`) : ouverture (`BIO-DEV-AAAA-NNN`, `quality.deviation.opened`, échéance `M7_DEVIATION_INVESTIGATION` de 30 j depuis `detectedAt`), enquête et transitions §3.3 par `PATCH` (cause fondamentale et défaut systémique exigés, conclusion signée `approved` qui marque l'échéance `met`, `closed_no_capa` motivé par l'AQ, `closed` refusé tant qu'une CAPA liée est ouverte), déviation planifiée : `POST /deviations/:id/approve` (AQ, signature, avant application) et `/apply` (refus `planned_deviation_not_approved`). `openFromSystem` pour les incidents système (consommateurs d'événements).
+- `CapaService` et `CapaController` (`/api/v1/m7/capas`) : création (`BIO-CAPA-AAAA-NNN` ; issue d'une déviation `capa_required` seulement), `M7_CAPA_PLAN` (30 j ; plafond de 5 j pour un risque 1 GVP), plan approuvé par signature (`met`), mise en œuvre (ouvre `M7_CAPA_EFFECTIVENESS`, 90 j), vérification d'efficacité, clôture par l'AQ avec signature (`quality.capa.closed`) ou réouverture ; `announceDueSoon` (`quality.capa.due_soon`, tâche quotidienne).
+- Contrats M7 : `m7DeviationActionParamsSchema`, `m7DeviationActionBodySchema`, route `POST /deviations/{id}/{action}`, champ `appliedAt` de la vue d'une déviation.
+
+## Non publié — [M7-13] Gestion des changements
+
+- `ChangesService` et `ChangesController` (`/api/v1/m7/changes`) : création (numéro `BIO-CR-AAAA-NNN`, garde contre la PII en texte libre), rédaction, analyse d'impact (`PATCH` avec `m7.change.assess`), `POST /changes/:id/impact` (modules des chemins modifiés, REQ des règles d'échéance du registre 04 §2, REQ des tests situés sous ces chemins, tests de régression proposés), actions `submit`, `approve`, `reject`, `verify`, `implement`, `close` (§3.2, `quality.change.status_changed`).
+- Approbation : signatures `approved` dans l'ordre `pv_head` (PV touchée), `qp_rsd` (RSD), `privacy_officer` (RP), puis `qa` ; le demandeur ne signe pas sa demande.
+- Urgence : `implement` d'un changement `emergency` hors flux → `emergency_implemented` (`m7.change.emergency`), échéance `M7_EMERGENCY_CHANGE_RETRO` marquée `met` par l'approbation rétrospective.
+- `verify` refuse si un test des REQ touchés échoue dans la version cible ; `implement` exige une version `validated`.
+- Plateforme : port `deadlines` (moteur de M0 vu par le module `m7`) ; services construits par `createM7Services`.
+- Écart : la route d'analyse d'impact `POST /changes/{id}/impact` est ajoutée aux contrats M7 (la spec ne la nomme pas ; le §13 la décrit).
+
+## Non publié — [M7] Décisions DECISIONS_2026-11-29b
+
+- Permissions complètes (`conditionalRoles`) déclarées dans le manifeste de l'API.
+- Corps de `/vsr/sign` : `m7VsrSignBodySchema` des contrats (plus de schéma local).
+- Lecture des versions de documents par `DocumentService.getVersion` (jeton `documents` de M0) : la signature du VSR devient possible en production.
+- Classe de conservation `M7_QUALITY_RECORDS_INDEFINITE` inscrite au registre 04 (ligne 166) et déclarée par les contrats.
+
+## Non publié — [M7-10] Versions, barrière de déploiement, VSR
+
+- Module Nest `M7QualityModule` monté par `apps/api/src/modules/m7.ts` (une ligne dans `BUSINESS_MODULES`) ; dépôt générique `M7Store` (mémoire et `PrismaM7Store`).
+- `ValidationService` et `ValidationController` (`/api/v1/m7`) : `POST /requirements/sync` (analyseur de `@biovigil/tools-traceability` ; spec mal formée, disparition sans retrait refusées ; `validation.requirement.changed`), `GET /requirements` (couverture), `POST /tests/sync` (REQ inconnu refusé ; cas absents désactivés, sauf OQ/PQ manuels), `POST /releases`, `POST /releases/:id/traceability` (instantané JSON/CSV + SHA-256), `GET /releases/:id/gate`, `POST /releases/:id/vsr/sign`, `POST /connectors/:channel/qualify`.
+- Barrière de déploiement **active** : `vsr_not_approved` (`M7_RELEASE_GATE`), `efvp_not_approved` (`M7_EFVP_BEFORE_GO_LIVE` : chaque système à PII de l'inventaire et chaque changement `privacyImpact` de la version exigent une EFVP approuvée et à jour ; inventaire vide = refus), `uncovered_requirements` (aucune dérogation : tout REQ confirmé M0 à M7 doit avoir un test exécutable ; instantané obligatoire), `failing_tests` (échec ou blocage).
+- Qualification des connecteurs M6 : jamais automatique ; signature `approved` d'une personne de l'AQ après des exécutions OQ réussies dont elle n'est pas l'exécutante.
+- Écarts : le corps de `/vsr/sign` porte `vsrVersionId` en plus de `esign` (le contrat 0.3 ne l'a pas ; demande `2026-11-29-m7-vsr-version`) ; raison `vsr_not_approved` du contrat au lieu de `vsr_missing` (§13) ; JUnit non lu par `/tests/sync` (rapports dans le stockage : lot suivant) ; en production, la lecture des versions de documents attend `DocumentService.getVersion` (signature du VSR refusée d'ici là : valeur prudente) ; classe de conservation locale `M7_QUALITY_RECORDS_INDEFINITE` (QO-64).

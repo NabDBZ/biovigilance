@@ -32,6 +32,11 @@ export interface EventDispatcherOptions {
   /** Livraisons simultanées (défaut 4). */
   concurrency?: number;
   metrics?: EventBusMetrics;
+  /**
+   * Livraison routée par module : un consommateur déclaré mais non implémenté dans ce processus
+   * (`SUBSCRIPTION_NOT_FOUND`) est ignoré sans lettre morte (défaut : non).
+   */
+  skipUnknownConsumers?: boolean;
   /** Démarrer immédiatement (défaut : oui). */
   autorun?: boolean;
 }
@@ -74,6 +79,13 @@ export class EventDispatcher {
     try {
       return await this.opts.bus.deliver(job.data.eventId, job.data.consumer);
     } catch (error) {
+      if (
+        this.opts.skipUnknownConsumers &&
+        error instanceof PermanentDeliveryError &&
+        error.code === 'SUBSCRIPTION_NOT_FOUND'
+      ) {
+        return 'duplicate';
+      }
       this.metrics.increment('handlerFailures');
       const code = errorCodeOf(error);
       const permanent = error instanceof PermanentDeliveryError;

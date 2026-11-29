@@ -458,6 +458,22 @@ export class CaseService {
     );
   }
 
+  /**
+   * Transition système dans une transaction ouverte (abonnements M6 → M1, lot M1-27). Le contexte
+   * est celui du système ou d'un compte de service (jamais un utilisateur).
+   */
+  async applySystemTransition(
+    tctx: TxRequestContext,
+    caseId: UUID,
+    to: CaseStatus,
+    reason: string,
+  ): Promise<TransitionResult> {
+    if (tctx.actor.kind === 'user') fail('FORBIDDEN', 'system_transition_only');
+    const st = await this.state(caseId);
+    const def = this.requireTransition(st.case.status, to, 'system');
+    return this.apply(tctx, st, def, reason);
+  }
+
   private requireTransition(
     from: CaseStatus,
     to: CaseStatus,

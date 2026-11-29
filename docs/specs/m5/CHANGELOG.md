@@ -17,3 +17,28 @@ prévus, les données réelles sont absentes.
   `M5Milestone`, `M5LicensorDeal`, `M5RegulatoryItem`, `M5ReferenceFact` ; `M5Baseline.supersededAt`,
   `changeReason` ; `M5MonthlyReport.documentVersionId` ; unicité (`dealId`, `itemCode`).
 - Test : `packages/db/test/m5/m5-01-init.test.ts` (base jetable).
+
+## Non publié — Lots du jalon D6 et veille (branche `feat/m5-homologations`)
+
+- [M5-03] Référentiel versionné des frais et des normes (`reference/`), double vérification
+  bloquante (REQ-M5-028), calcul du frais attendu (PME, crédit de 25 %, date d'effet ;
+  393,38 $), graine du §5.6 (montants publics). Migration `m5_03_reference_status`.
+- [M5-04] Échéances : `M5_RSD_RENEWAL_PREP`, `M5_MARKET_NOTIFICATION_30D` (1re vente),
+  `M5_LABEL_SYNC_LICENSOR_30D`, `M5_REGCHANGE_COMMENT`, `M5_MONTHLY_REPORT` ; horloges de norme
+  (famille B) : `standard_exceeded`, crédit appliqué. Horloges du travailleur non livrées.
+- [M5-05] Autorisations : machine à états du §3.2, contrôles bloquants (LoA, statut PME, substances
+  RSD contournables), gabarits du §5.3 (QO-43 : modification de LEPP par produit).
+- [M5-28] Jalons : conversion des mois, passe avant, écart, états, chemin critique, gel signé,
+  nouvelle version, instantanés. Migration `m5_28_milestone_forecast_input`.
+- [M5-29a] Import des plans : lecteur de `timeline.json` (forme supposée, testée sur fichier
+  synthétique), plan D du §5.5 (`packages/db/seed/m5/baselines/scenario_d_baseline.json`).
+- [M5-30] Moteur de VAN derrière `NpvEngine` (description du §3.6), variante R2 derrière flag,
+  configuration synthétique de démonstration ; **valeurs de contrôle de Biomed à importer**.
+- [M5-31] Indicateurs et tableau de bord ; [M5-32] rapport mensuel au PDG (document M0,
+  signatures `authored`/`reviewed`/`approved`, contenu WORM haché, mention LGO, PDF).
+  Migration `m5_32_monthly_report_content`.
+- [M5-07/10/16/19] Cadre `SourceConnector` (travailleur), connecteurs S01, S09, S11 désactivés par
+  défaut (QO-57) ; [M5-26/27] application des exécutions côté API, correspondance, alertes,
+  triage, score réglementaire du §3.5.
+- [M5-33/34/39] Écrans E1, E3, E4 (Gantt accessible), E14 ; Playwright et axe-core en FR et en EN.
+- [M5-40] Tests d'acceptation `apps/api/tests/acceptance/m5/*.feature`.

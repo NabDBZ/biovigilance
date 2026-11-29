@@ -39,6 +39,11 @@ import { PrismaDesignationResolver } from '@biovigil/identity/authz';
 import { REFERENTIAL_ROUTES, ReferentialsModule } from './m0-core/referentials/index.js';
 import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tasks/index.js';
 import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/index.js';
+import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
+import { AccessReportModule } from './m0-core/access-report/index.js';
+import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
+import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
+import { DOCUMENT_SERVICE } from './m0-core/documents/tokens.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -94,6 +99,11 @@ export interface ApiAppOptions {
   deadlines?: boolean;
   /** Notifications (M0-47, `@biovigil/notifications/nest`, exige `platform`). */
   notifications?: boolean;
+  /**
+   * Paramètres et flags réels (M0-50, `PrismaSettingsService`) : par défaut montés avec
+   * `platform` et `db`, sauf `services.settings` explicite ; `false` pour ne pas les monter.
+   */
+  settings?: boolean;
 }
 
 /** Module racine. */
@@ -104,17 +114,33 @@ export class AppModule {
     const manifests = modules.map((m) => m.manifest);
     let databaseAuthz: ReturnType<typeof createDatabaseAuthz> | undefined;
     let platform: PlatformServices | undefined;
+    // Paramètres réels (M0-50) : construits d'abord, dépendances fournies en différé.
+    const late: { authz?: AuthzService; platform?: PlatformServices } = {};
+    const realSettings =
+      options.platform && options.db && options.settings !== false && !options.services?.settings
+        ? new PrismaSettingsService({
+            db: options.db,
+            manifests,
+            authz: () => late.authz as AuthzService,
+            audit: () => (late.platform as PlatformServices).audit,
+            events: () => (late.platform as PlatformServices).events,
+            ...(options.now ? { now: options.now } : {}),
+          })
+        : undefined;
+    const settingsService = options.services?.settings ?? realSettings;
     if (options.platform) {
       if (!options.db) throw new Error('services de plateforme sans base de données');
       databaseAuthz = createDatabaseAuthz(
         {
           db: options.db,
-          ...(options.services?.settings ? { settings: options.services.settings } : {}),
+          ...(settingsService ? { settings: settingsService } : {}),
           ...(options.now ? { now: options.now } : {}),
         },
         new ManifestRegistry(manifests),
       );
       platform = options.platform({ authz: options.authz ?? databaseAuthz });
+      late.platform = platform;
+      late.authz = options.authz ?? databaseAuthz;
     }
     const deadlineServices =
       platform && options.db && (options.deadlines || options.notifications)
@@ -168,11 +194,34 @@ export class AppModule {
         : undefined;
     const services: CoreModuleOptions['services'] = {
       ...(platform ? { audit: platform.audit, events: platform.events } : {}),
+      ...(realSettings ? { settings: realSettings } : {}),
       ...options.services,
     };
     const writable = Boolean(options.db && services.audit && services.events);
     const referentials = options.referentials === true && writable;
     const tasks = options.tasks !== undefined && options.tasks !== false && writable;
+    const referentialsModule = referentials ? ReferentialsModule.forRoot() : undefined;
+    const tasksModule = tasks
+      ? TasksModule.forRoot(typeof options.tasks === 'object' ? options.tasks : {})
+      : undefined;
+    // Jetons globaux du socle pour les modules métier (décision 2026-11-29b).
+    const platformTokens =
+      platform && options.db
+        ? PlatformTokensModule.forRoot({
+            db: options.db,
+            transactions: platform.transactions,
+            ...(platform.pii ? { pii: platform.pii } : {}),
+            ...(deadlineService ? { deadlines: deadlineService } : {}),
+            ...(esignModule ? { esignToken: ESIGN_SERVICE } : {}),
+            ...(documents ? { documentsToken: DOCUMENT_SERVICE } : {}),
+            reexport: [
+              ...(esignModule ? [esignModule] : []),
+              ...(tasksModule ? [tasksModule] : []),
+              ...(referentialsModule ? [referentialsModule] : []),
+            ],
+            ...(options.now ? { now: options.now } : {}),
+          })
+        : undefined;
     return {
       module: AppModule,
       imports: [
@@ -197,17 +246,18 @@ export class AppModule {
           ? [auditApiModule(platform.audit), ApiFilesModule.forRoot(platform.store)]
           : []),
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
+        ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
+        ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
         ...(esignModule ? [esignModule] : []),
-        ...(referentials ? [ReferentialsModule.forRoot()] : []),
+        ...(referentialsModule ? [referentialsModule] : []),
         ...(options.db && (deadlineService || notificationService)
           ? deadlinesModules(options.db, {
               ...(deadlineService ? { deadlines: deadlineService } : {}),
               ...(notificationService ? { notifications: notificationService } : {}),
             })
           : []),
-        ...(tasks
-          ? [TasksModule.forRoot(typeof options.tasks === 'object' ? options.tasks : {})]
-          : []),
+        ...(tasksModule ? [tasksModule] : []),
+        ...(platformTokens ? [platformTokens] : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],
