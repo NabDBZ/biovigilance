@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 214,
+    "covered": 217,
     "failing": 0,
-    "uncovered": 122,
+    "uncovered": 119,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 112,
-    "confirmedWithAnyTest": 208,
-    "confirmedWithExecutableTest": 208
+    "derogated": 109,
+    "confirmedWithAnyTest": 211,
+    "confirmedWithExecutableTest": 211
   },
   "byModule": {
     "m0": {
@@ -182,16 +182,16 @@
     },
     "m7": {
       "reqTotal": 42,
-      "covered": 21,
+      "covered": 24,
       "failing": 0,
-      "uncovered": 21,
+      "uncovered": 18,
       "toConfirm": 0,
       "confirmed": 42,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 21,
-      "confirmedWithAnyTest": 21,
-      "confirmedWithExecutableTest": 21
+      "derogated": 18,
+      "confirmedWithAnyTest": 24,
+      "confirmedWithExecutableTest": 24
     }
   },
   "requirements": [
@@ -9982,9 +9982,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-004",
@@ -10004,6 +10017,18 @@
           "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-004 @REQ-M7-011 seule l’AQ qualifie, après des OQ réussies exécutées par une autre personne",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -10725,9 +10750,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-029",
@@ -10740,9 +10778,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-030",
@@ -10766,6 +10817,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-030 Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -10995,6 +11058,18 @@
           "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-036 @REQ-M7-040 M7_EFVP_BEFORE_GO_LIVE : système à PII sans EFVP approuvée → refus",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -14826,6 +14901,60 @@
       "filePath": "apps/api/tests/acceptance/m7/deviations-capa.feature",
       "title": "Scénario: Une déviation planifiée exige une approbation préalable",
       "reqCodes": ["REQ-M7-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts",
+      "title": "@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "reqCodes": ["REQ-M7-004", "REQ-M7-029", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts",
+      "title": "@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-030 Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts",
+      "title": "@REQ-M7-030 Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "reqCodes": ["REQ-M7-030"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature",
+      "title": "Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature",
+      "title": "Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "reqCodes": ["REQ-M7-030"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature",
+      "title": "Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "reqCodes": ["REQ-M7-004", "REQ-M7-029", "REQ-M7-040"]
     },
     {
       "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 @REQ-M7-019 Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",

@@ -1,5 +1,13 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-18] Personnel et qualifications ; [M7-19] Fournisseurs, ententes, audits
+
+- `PersonnelService` (`/api/v1/m7/qualifications`) : dossier du personnel (description de tâches, CV, désignation) ; une seule personne responsable de la PV, un seul suppléant et une seule personne qualifiée du RSD en vigueur à une date ; le suppléant n'est pas la personne responsable ; `keyDesignations` (désignations manquantes pour le tableau GUI-0063).
+- `SuppliersService` (`/api/v1/m7/suppliers`) : qualification avec entente écrite obligatoire ; hors Québec, flux actif sur une EFVP approuvée (`art17_efvp_required`) ; `M7_SUPPLIER_REVIEW` (365 j, prudent) et, pour une entente de PV (`pv_vendor`, `licensor`), `M7_PV_AGREEMENT_REVIEW` (24 mois).
+- `AuditsService` (`/api/v1/m7/audits`, `/audits/:id/findings`) : auditeur d'un audit interne sans rôle de PV (`auditor_not_independent`), CAPA planifiée (30 j) pour chaque constat critique ou majeur, `quality.audit.finding_created`, revue de direction après l'audit seulement.
+- `crudController` et `subController` : fabriques de contrôleurs sans route `DELETE`.
+- Écart : la CAPA d'un constat est créée dans sa propre transaction, juste avant le constat (constat en ajout seulement).
+
 ## Non publié — [M7-16] Bibliothèque de PNF ; [M7-17] Formation
 
 - `SopsService` et `SopsController` (`/api/v1/m7/sops`) : fiche PNF par famille (◐ : `pv_head` PV, `qp_rsd` RSD, `regulatory_affairs` RA, `privacy_officer` RP ; `qa` toutes), `POST /sops/catalogue` (chargement idempotent et audité des 49 PNF du §10.2, `M7_SOP_CATALOGUE` des contrats, statut `planned`), `POST /sops/:id/effective` (version signée dans M0 seulement, `nextReviewAt` = date d'effet + intervalle, `quality.sop.effective`, attributions de formation dans la même transaction).
