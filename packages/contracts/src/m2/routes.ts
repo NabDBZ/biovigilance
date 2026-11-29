@@ -435,6 +435,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'detection',
   }),
+  route('get', '/detection-runs', {
+    op: 'm2ListDetectionRuns',
+    summary: 'Journal des exécutions de détection',
+    access: 'm2.signal.read',
+    query: s.m2DetectionRunListQuerySchema,
+    ok: pageSchema(s.m2DetectionRunSchema),
+    tag: 'detection',
+  }),
   route('post', '/detection-runs', {
     op: 'm2CreateDetectionRun',
     summary: 'Exécuter une règle de détection',

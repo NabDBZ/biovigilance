@@ -656,6 +656,11 @@ export const m2DetectionRunSchema = z
   })
   .strict();
 
+/** Chaîne de requête de `GET /detection-runs` (journal d'exécution). */
+export const m2DetectionRunListQuerySchema = pageRequestQuerySchema
+  .extend({ ruleId: uuidSchema.optional(), substanceId: uuidSchema.optional() })
+  .strict();
+
 /** Corps de `POST /detection-runs/:id/review` (PSQ). */
 export const m2DetectionRunReviewBodySchema = z
   .object({

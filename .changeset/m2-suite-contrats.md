@@ -4,4 +4,5 @@
 
 [M2 suite] Contrats de M2 : tâches de fond `POST /jobs/{job}/run` (accès `service_account`,
 `M2_JOBS`, `m2JobParamsSchema`, `m2JobRunResultSchema`) ; l'accès d'une route M2 peut être
-`service_account`.
+`service_account` ; journal de détection
+`GET /detection-runs` (`m2DetectionRunListQuerySchema`).

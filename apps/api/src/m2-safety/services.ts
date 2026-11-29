@@ -23,6 +23,7 @@ import { SignificantChangeService } from './significant-change/notice.service.js
 import { SignalService, type LicensingPort } from './signals/signal.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
 import { M2JobsService } from './jobs/jobs.service.js';
+import { DetectionService } from './detection/detection.service.js';
 import type { M2Store } from './store/store.js';
 
 /** Dépendances de l'assemblage. */
@@ -53,6 +54,8 @@ export interface M2Services {
   foreignActions: ForeignActionService;
   /** Tâches de fond déclenchées par le travailleur. */
   jobs: M2JobsService;
+  /** Moteur de détection (M2-12). */
+  detection: DetectionService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -97,6 +100,8 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   );
   const jobs = new M2JobsService(platform);
   jobs.register('asr_tick', async (ctx) => ({ ...(await scheduler.tick(ctx)) }));
+  const detection = new DetectionService(platform, store, signals, m1);
+  jobs.register('detection_due', async (ctx) => ({ ...(await detection.runDue(ctx)) }));
   return {
     reference,
     scheduler,
@@ -109,6 +114,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     signals,
     foreignActions,
     jobs,
+    detection,
     state,
   };
 }

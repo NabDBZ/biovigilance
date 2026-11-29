@@ -2,6 +2,22 @@
 
 ## Non publié
 
+### [M2-12] Moteur de détection
+
+- `detection/methods.ts` (pur) : seuil de cas, variation de taux par exposition (patients-années
+  validées), événements médicaux désignés, situations particulières, PRR (critères d'Evans) et ROR
+  (IC 95 % de Woolf) contre la base de fond de M1, revue manuelle ; calculs vérifiés sur un jeu de
+  référence.
+- `DetectionService` : règles (cadence justifiée ; PRR et ROR refusés tant que
+  `m2.detection.disproportionality_enabled` est faux), échéance `M2_SIGNAL_DETECTION_CYCLE`
+  (cadence plus courte : plafond), exécutions journalisées avec hachage de l'entrée,
+  `safety.detection.completed`, revue PSQ créant les signaux retenus (`aggregate_detection`),
+  tâche de fond `detection_due` (règles « toutes substances » sur les calendriers actifs).
+- Endpoints `GET/POST /detection-rules`, `GET/POST /detection-runs`, `POST /detection-runs/{id}/review`.
+- Limites : une cadence de plus de 30 j garde l'échéance à 30 j (valeur prudente) ; candidats
+  immédiats sur `icsr.case.created` (cas fatal ou événement désigné) non branchés : la charge utile
+  de M1 ne porte pas la gravité.
+
 ### [M2-04] Branchement du travailleur
 
 - `M2JobsService` et `POST /api/v1/m2/jobs/:job/run` (accès `service_account`) : le travailleur
