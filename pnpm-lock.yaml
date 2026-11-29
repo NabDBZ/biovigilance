@@ -56,6 +56,12 @@ importers:
       '@biovigil/identity':
         specifier: workspace:*
         version: link:../../packages/identity
+      '@biovigil/security':
+        specifier: workspace:*
+        version: link:../../packages/security
+      '@biovigil/tasks':
+        specifier: workspace:*
+        version: link:../../packages/tasks
       '@nestjs/common':
         specifier: 11.2.12
         version: 11.2.12(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -81,6 +87,12 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
+      '@biovigil/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
+      '@biovigil/events':
+        specifier: workspace:*
+        version: link:../../packages/events
       '@biovigil/testing':
         specifier: workspace:*
         version: link:../../packages/testing
@@ -817,6 +829,58 @@ importers:
       '@prisma/client':
         specifier: 6.19.3
         version: 6.19.3(prisma@6.19.3(magicast@0.3.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@types/node':
+        specifier: ^22.10.0
+        version: 22.20.7
+      '@types/pg':
+        specifier: 8.15.6
+        version: 8.15.6
+      '@vitest/coverage-v8':
+        specifier: 3.2.7
+        version: 3.2.7(vitest@3.2.7(@types/node@22.20.7)(jiti@2.7.0)(jsdom@30.1.3(@noble/hashes@1.8.0))(lightningcss@1.33.0)(msw@2.12.14(@types/node@22.20.7)(typescript@5.9.3))(tsx@4.20.6)(yaml@2.9.1))
+      eslint:
+        specifier: 9.39.5
+        version: 9.39.5(jiti@2.7.0)
+      pg:
+        specifier: 8.16.3
+        version: 8.16.3
+      prisma:
+        specifier: 6.19.3
+        version: 6.19.3(magicast@0.3.5)(typescript@5.9.3)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 3.2.7
+        version: 3.2.7(@types/node@22.20.7)(jiti@2.7.0)(jsdom@30.1.3(@noble/hashes@1.8.0))(lightningcss@1.33.0)(msw@2.12.14(@types/node@22.20.7)(typescript@5.9.3))(tsx@4.20.6)(yaml@2.9.1)
+
+  packages/tasks:
+    dependencies:
+      '@biovigil/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@biovigil/db':
+        specifier: workspace:*
+        version: link:../db
+      '@biovigil/deadlines':
+        specifier: workspace:*
+        version: link:../deadlines
+      '@prisma/client':
+        specifier: 6.19.3
+        version: 6.19.3(prisma@6.19.3(magicast@0.3.5)(typescript@5.9.3))(typescript@5.9.3)
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+    devDependencies:
+      '@biovigil/audit':
+        specifier: workspace:*
+        version: link:../audit
+      '@biovigil/events':
+        specifier: workspace:*
+        version: link:../events
+      '@biovigil/security':
+        specifier: workspace:*
+        version: link:../security
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.7

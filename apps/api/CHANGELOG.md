@@ -33,3 +33,47 @@
 - Variables : `WEB_BASE_URL`, `OIDC_REDIRECT_URI`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`,
   `ENTRA_TENANT_ID`, `ENTRA_MFA_AUTH_CONTEXT`, `AUTH_EVENT_HMAC_KEY` (les trois premières
   d'Entra ID exigées en mode `entra-id`).
+
+### M0-46 Service de tâches
+
+- `TasksModule.forRoot({ taskTypes? })` (`src/m0-core/tasks`) : `PrismaTaskService`
+  (`@biovigil/tasks`) construit avec la base, l'audit et le bus de `CoreModule` (refus de
+  démarrer sans eux) ; rôles des files lus en base (`PrismaAuthzService.effectiveAccess`).
+- `GET /api/v1/m0/tasks/my`, `/tasks/today` (« À faire aujourd'hui »), `/tasks/overdue`,
+  `/tasks/{id}` (session) ; `POST /tasks` et `/tasks/{id}/assign` (`core.task.assign`) ;
+  `POST /tasks/{id}/claim`, `/block`, `/complete`, `/cancel` (session, contrôle de la ressource
+  par le service).
+- Le module n'est pas encore monté par `main.ts` (audit et bus réels non assemblés au démarrage).
+
+### M0-42 Référentiels : API
+
+- `ReferentialsModule.forRoot()` (`src/m0-core/referentials`) : `PrismaReferentialService`
+  (contrat `ReferentialService`, jeton `CORE_SERVICE_TOKENS.referentials`),
+  `HolidayCalendarService`, `TransferAuthorizationService` ; base, audit et bus de `CoreModule`
+  obligatoires. `REFERENTIAL_ENTITY_TYPES` (12 types `m0:*`, nom et courriel des personnes en
+  PII) à déclarer dans le manifeste de M0.
+- `GET/POST /api/v1/m0/referentials/{kind}`, `GET/PATCH/DELETE /referentials/{kind}/{id}` :
+  produits (substances liées), teneurs, substances, organisations (NEQ à 10 chiffres),
+  partenaires, personnes, autorisations ; modification partielle avec motif obligatoire ;
+  suppression **logique** avec motif, refusée tant que l'élément est utilisé ; filtres
+  `includeDeleted`, `role` + `asOf` (`listPersonsByRole`), `din`, `productId`,
+  `organizationId`, `status` ; conditions ◐ de `core.referential.write` (`pv_head` : personnes
+  PV ; `qp_rsd` : substances et personnes RSD).
+- `POST /referentials/presentation/{id}/din-status` : transitions contrôlées
+  (`DIN_STATUS_TRANSITIONS`), DIN exigé hors `pending` et immuable une fois attribué, date de
+  commercialisation exigée pour `marketed`/`dormant`, motif ; utilisable par un compte de service
+  (M5, M4) ; `core.presentation.din_status_changed` + `core.referential.updated`.
+- `POST /referentials/person/{id}/designations` et `/designations/{designationId}/end` :
+  désignations datées sans chevauchement (même rôle, même installation),
+  `core.person.regulatory_role_changed` (`designated` / `ended`).
+- `GET/POST /referentials/partner/{id}/agreements` : ententes (document de la GED existant).
+- `GET/POST /holidays` (proposition par `ConfigChangeRequest`, 202), `GET /holidays/changes`,
+  `POST /holidays/changes/{id}/approve|reject` : seconde personne titulaire de `qa`, jamais le
+  demandeur ; `core.config.changed` à l'application. **Aucun calendrier amorcé.**
+- `GET/POST /transfer-authorizations`, `POST /transfer-authorizations/{id}/end` (Loi 25,
+  art. 17) : EFVP et entente distinctes et existantes, destination hors Québec, approbateur =
+  auteur (`qa`, `privacy_officer` ; `pv_head` refusé), fin anticipée motivée.
+- Toutes les écritures : `audit.record` dans la transaction (avant/après, motif), événements par
+  l'outbox dans la même transaction ; erreurs d'unicité → `CONFLICT`, de référence →
+  `VALIDATION` (sans valeur).
+- Le module n'est pas encore monté par `main.ts` (audit et bus réels non assemblés au démarrage).
