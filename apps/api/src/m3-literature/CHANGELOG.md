@@ -1,5 +1,13 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-16] Acceptation et E2E
+
+- Tests d'acceptation `apps/api/tests/acceptance/m3/` (`.feature` du §13 + `.acceptance.test.ts`, titres étiquetés `@REQ-M3-NNN`) : stratégies et exécutions (dont un parcours HTTP par le module Nest et la garde des permissions), dédoublonnage, jour 0 et validité, droits d'auteur, synthèse de période, paquet de preuves ; 25 scénarios, les 23 exigences REQ-M3-001 à 023 couvertes.
+- Banc HTTP `test-support/http.ts` (module M3 monté, `PermissionGuard`, filtre d'erreurs).
+- Playwright `apps/web/tests/e2e/m3/` : 8 écrans en FR et EN sans violation axe-core, tableau de bord (état, compte à rebours, responsable, prochaine action), tri L1 au clavier, tri L2 et cas ; API de M3 interceptée (données synthétiques).
+- Matrice `docs/validation/m3-trace.csv` (REQ → test).
+- Écart : la spec écrit « 422 VALIDATION » ; le socle renvoie HTTP 400 pour `VALIDATION` (`ERROR_HTTP_STATUS`).
+
 ## Non publié — [M3-15] Tableau de bord, indicateurs et preuves
 
 - `DashboardService` : `GET /dashboard` (route locale : dossiers — stratégies, exécutions, notices L1/L2, issues et cas, synthèses, sources locales — avec état, échéance ouverte, rôle responsable, prochaine action ; calendrier de couverture par substance × source : exécutions réalisées, écarts échus, prochaine exécution attendue) ; `GET /kpis` (13 indicateurs du §9, vérifiés sur un jeu fixe).
