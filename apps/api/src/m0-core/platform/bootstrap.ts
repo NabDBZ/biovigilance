@@ -41,6 +41,7 @@ import { identityProviderFromConfig } from '../auth/index.js';
 import { loadApiConfig, type ApiConfig } from '../core.module/index.js';
 import { ManifestRegistry } from '../manifest-loader/index.js';
 import { createPlatformServices } from './index.js';
+import { M0_MANIFEST } from './m0-manifest.js';
 
 /** API assemblée. */
 export interface ApiRuntime {
@@ -113,7 +114,11 @@ export async function assembleApi(
     await db.$disconnect();
   };
   try {
-    const modules = options.modules ?? [];
+    // Manifeste de M0 d'abord (types d'entités, règles `CORE_*`, événements `core.*`).
+    const modules: ApiModuleRegistration[] = [
+      { manifest: M0_MANIFEST },
+      ...(options.modules ?? []),
+    ];
     // Catalogue des rôles : aligné automatiquement hors production. En production, un écart est
     // signalé mais n'est appliqué qu'avec l'audit : valeur prudente.
     const production = config.NODE_ENV === 'production';
@@ -163,6 +168,8 @@ export async function assembleApi(
       ...(platform ? { platform } : {}),
       ...(renderer ? { documents: { renderer } } : {}),
       ...(esign ? { esign } : {}),
+      // Référentiels et tâches (M0-42, M0-46) : écritures auditées, donc avec la plateforme.
+      ...(platform ? { referentials: true, tasks: true } : {}),
       ...(provider ? { auth: { identityProvider: provider, ...(redis ? { redis } : {}) } } : {}),
     });
     return {

@@ -31,6 +31,8 @@ import {
   type EsignApiModuleOptions,
 } from './m0-core/esign/index.js';
 import { PrismaDesignationResolver } from '@biovigil/identity/authz';
+import { REFERENTIAL_ROUTES, ReferentialsModule } from './m0-core/referentials/index.js';
+import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tasks/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -72,6 +74,13 @@ export interface ApiAppOptions {
    * sert au dépôt pour lire et invalider les signatures.
    */
   esign?: Omit<EsignApiModuleOptions, 'db'>;
+  /**
+   * Référentiels (M0-42 : produits, présentations, partenaires, personnes, désignations, jours
+   * fériés, autorisations de communication hors Québec). Exige `db`, l'audit et le bus.
+   */
+  referentials?: boolean;
+  /** Tâches (M0-46 : files, « À faire aujourd'hui », création). Exige `db`, l'audit et le bus. */
+  tasks?: boolean | TasksModuleOptions;
 }
 
 /** Module racine. */
@@ -129,13 +138,21 @@ export class AppModule {
       ...(platform ? { audit: platform.audit, events: platform.events } : {}),
       ...options.services,
     };
+    const writable = Boolean(options.db && services.audit && services.events);
+    const referentials = options.referentials === true && writable;
+    const tasks = options.tasks !== undefined && options.tasks !== false && writable;
     return {
       module: AppModule,
       imports: [
         CoreModule.forRoot({
           config: options.config,
           manifests,
-          routes: [...(esignModule ? ESIGN_ROUTES : []), ...modules.flatMap((m) => m.routes ?? [])],
+          routes: [
+            ...(esignModule ? ESIGN_ROUTES : []),
+            ...(referentials ? REFERENTIAL_ROUTES : []),
+            ...(tasks ? TASK_ROUTES : []),
+            ...modules.flatMap((m) => m.routes ?? []),
+          ],
           ...(options.authz ? { authz: options.authz } : {}),
           ...(options.db ? { db: options.db } : {}),
           ...(databaseAuthz ? { databaseAuthz } : {}),
@@ -148,6 +165,10 @@ export class AppModule {
           : []),
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
         ...(esignModule ? [esignModule] : []),
+        ...(referentials ? [ReferentialsModule.forRoot()] : []),
+        ...(tasks
+          ? [TasksModule.forRoot(typeof options.tasks === 'object' ? options.tasks : {})]
+          : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],

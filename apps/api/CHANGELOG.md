@@ -22,6 +22,13 @@
   (session, puis jeton `client_credentials`, puis bouchon de dev), configuré par
   `SERVICE_ACCOUNT_ISSUER` et `SERVICE_ACCOUNT_AUDIENCE` (ou `AuthModuleOptions.serviceAccounts`) ;
   monté seulement avec l'audit et le bus.
+- **Manifeste de M0** (`m0-core/platform/m0-manifest.ts`, `M0_MANIFEST`) : types d'entités des
+  paquets du socle sans doublon (signatures, référentiels `REFERENTIAL_ENTITY_TYPES`, tâches
+  `TASK_ENTITY_TYPES`, fichiers, utilisateurs, identité, documents), règles `CORE_DEADLINE_RULES`,
+  événements `core.*`, types de tâches de M0 ; enregistré au démarrage et validé.
+- **Référentiels et tâches (M0-42, M0-46)** : `ApiAppOptions.referentials` et `tasks` montent
+  `ReferentialsModule.forRoot()` et `TasksModule.forRoot()` (audit et bus exigés) ; leurs routes
+  (`m0Api.M0_ADDED_ROUTES`) sont servies dans l'OpenAPI.
 - `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
   l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
 
