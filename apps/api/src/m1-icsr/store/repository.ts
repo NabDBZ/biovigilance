@@ -27,6 +27,12 @@ export interface IcsrRepository {
   getIntake(id: UUID): Promise<IntakeRecord | undefined>;
   findIntakeByExternalRef(type: string, ref: string): Promise<IntakeRecord | undefined>;
   listIntakesForCase(caseId: UUID): Promise<IntakeRecord[]>;
+  /** Réceptions, les plus récentes d'abord (boîte de réception PV, §9.2). */
+  listIntakes(filter?: {
+    status?: readonly string[];
+    channel?: readonly string[];
+    limit?: number;
+  }): Promise<IntakeRecord[]>;
   insertIntake(tctx: TxRequestContext, rec: IntakeRecord): Promise<void>;
   updateIntake(tctx: TxRequestContext, rec: IntakeRecord): Promise<void>;
 
@@ -113,6 +119,16 @@ export class InMemoryIcsrRepository implements IcsrRepository {
   }
   async listIntakesForCase(caseId: UUID) {
     return [...this.s.intakes.values()].filter((i) => i.caseId === caseId).map(clone);
+  }
+  async listIntakes(
+    filter: { status?: readonly string[]; channel?: readonly string[]; limit?: number } = {},
+  ) {
+    return [...this.s.intakes.values()]
+      .filter((i) => !filter.status?.length || filter.status.includes(i.status))
+      .filter((i) => !filter.channel?.length || filter.channel.includes(i.channel))
+      .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))
+      .slice(0, filter.limit ?? 200)
+      .map(clone);
   }
   async insertIntake(tctx: TxRequestContext, rec: IntakeRecord) {
     this.stage(tctx);

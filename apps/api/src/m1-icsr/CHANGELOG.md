@@ -2,6 +2,20 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-20] Poste de travail : API des écrans — 2026-11-29
+
+### Ajouté
+
+- `GET /cases` et `GET /cases/{id}` validés par `caseListResultSchema` et `caseWorkspaceSchema`
+  (contrat, nouveaux) : rôle responsable (`ownerRole`) en plus de la prochaine action.
+- Démasquage `GET /cases/{id}?unmask=<code>` : motif de `M1_UNMASK_REASONS` (liste provisoire),
+  permission `m1.pii.unmask`, audit `view_pii` avec le motif, déchiffrement `display_unmasked`.
+- `GET /intakes` (boîte de réception, PII masquée, `dueAt` indicatif calculé par
+  `@biovigil/deadlines` sur `M1_HC_SERIOUS_DOMESTIC_ADR_15D`), `GET /messages` (suivi des ACK).
+- `internalAeFormSchema` et `causalityAssessBodySchema` versés au contrat (formes réelles des
+  corps) ; route `m1SubmitInternalForm` au catalogue.
+- Acceptation `poste-de-travail.{feature,acceptance.test.ts}` (REQ-M1-002, 032, 034, 039).
+
 ## [INT-D2b] Dépôts PostgreSQL de M1 — 2026-11-29
 
 ### Ajouté

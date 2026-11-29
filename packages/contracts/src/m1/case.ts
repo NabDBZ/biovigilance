@@ -341,7 +341,50 @@ export const causalitySchema = z
   })
   .strict();
 
-/** Corps de `PUT /cases/{id}/versions/{v}/causality`. */
+/** Catégories OMS-UMC (G.k.9.i.2.r.3). */
+export const WHO_UMC_CATEGORIES = [
+  'certain',
+  'probable_likely',
+  'possible',
+  'unlikely',
+  'conditional_unclassified',
+  'unassessable_unclassifiable',
+] as const;
+
+/** Évaluation saisie pour un couple produit × réaction et une source. */
+export const causalityAssessmentInputSchema = z
+  .object({
+    productSeq: z.number().int().positive(),
+    reactionSeq: z.number().int().positive(),
+    source: causalitySourceSchema,
+    method: causalityMethodSchema.default('who_umc'),
+    /** Résultat (G.k.9.i.2.r.3) ; dérivé pour OMS-UMC et Naranjo. */
+    result: z.string().trim().min(1).max(100).optional(),
+    whoUmc: z.enum(WHO_UMC_CATEGORIES).optional(),
+    naranjoAnswers: z
+      .array(z.enum(['yes', 'no', 'unknown']))
+      .length(10)
+      .optional(),
+    /** Seulement plus prudent que la méthode (oui quand elle donne non), jamais l'inverse. */
+    reasonablePossibility: z.boolean().optional(),
+    onsetFromStart: amount.optional(),
+    onsetFromLastDose: amount.optional(),
+    rechallenge: rechallengeSchema.optional(),
+    dechallenge: z.enum(['positive', 'negative', 'unknown', 'na']).optional(),
+  })
+  .strict();
+/** Évaluation saisie. */
+export type CausalityAssessmentInput = z.input<typeof causalityAssessmentInputSchema>;
+
+/** Corps de `PUT /cases/{id}/versions/{v}/causality` (extension de `causalityPutBodySchema`). */
+export const causalityAssessBodySchema = z
+  .object({
+    causalities: z.array(causalityAssessmentInputSchema).max(500),
+    reason: z.string().trim().min(1).max(2000).optional(),
+  })
+  .strict();
+
+/** Forme stockée des évaluations (ancienne forme du corps ; le corps réel est `causalityAssessBodySchema`). */
 export const causalityPutBodySchema = z
   .object({ causalities: z.array(causalitySchema).max(500) })
   .strict();

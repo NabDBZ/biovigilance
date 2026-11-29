@@ -80,6 +80,8 @@ export interface IcsrMessageRepository {
   getMessage(id: UUID): Promise<MessageRecord | undefined>;
   findBySubmission(submissionId: UUID): Promise<MessageRecord | undefined>;
   listForCase(caseId: UUID): Promise<MessageRecord[]>;
+  /** Messages, les plus récents d'abord (suivi des ACK, §9.8). */
+  listMessages(filter?: { status?: readonly string[]; limit?: number }): Promise<MessageRecord[]>;
   insertMessage(tctx: TxRequestContext, rec: MessageRecord): Promise<void>;
   updateMessage(tctx: TxRequestContext, rec: MessageRecord): Promise<void>;
   listAcks(messageId: UUID): Promise<AckRecord[]>;
@@ -139,6 +141,13 @@ export class InMemoryIcsrMessageRepository implements IcsrMessageRepository {
     return [...this.messages.values()]
       .filter((m) => m.caseId === caseId)
       .sort((a, b) => a.generatedAt.localeCompare(b.generatedAt))
+      .map(clone);
+  }
+  async listMessages(filter: { status?: readonly string[]; limit?: number } = {}) {
+    return [...this.messages.values()]
+      .filter((m) => !filter.status?.length || filter.status.includes(m.status))
+      .sort((a, b) => b.generatedAt.localeCompare(a.generatedAt))
+      .slice(0, filter.limit ?? 200)
       .map(clone);
   }
   async insertMessage(tctx: TxRequestContext, rec: MessageRecord) {

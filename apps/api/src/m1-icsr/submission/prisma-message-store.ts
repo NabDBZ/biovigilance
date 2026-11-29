@@ -115,6 +115,15 @@ export class PrismaIcsrMessageRepository implements IcsrMessageRepository {
     });
     return rows.map((r) => this.of(r));
   }
+  async listMessages(filter: { status?: readonly string[]; limit?: number } = {}) {
+    const rows = await this.r.icsrE2bMessage.findMany({
+      where: filter.status?.length ? { status: { in: filter.status as never } } : {},
+      include,
+      orderBy: { generatedAt: 'desc' },
+      take: filter.limit ?? 200,
+    });
+    return rows.map((r) => this.of(r));
+  }
   async insertMessage(tctx: TxRequestContext, rec: MessageRecord) {
     assertMessageInvariants(rec);
     try {

@@ -194,7 +194,7 @@ describe('routes de l’API M1', () => {
     expect(new Set(ops).size).toBe(ops.length);
     const keys = routes.map((r) => `${r.method} ${r.path}`);
     expect(new Set(keys).size).toBe(keys.length);
-    expect(routes).toHaveLength(51);
+    expect(routes).toHaveLength(53);
   });
 
   it('sous /api/v1/m1, permission M1 déclarée, paramètres de chemin déclarés', () => {

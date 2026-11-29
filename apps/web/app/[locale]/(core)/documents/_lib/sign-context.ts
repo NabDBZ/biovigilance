@@ -10,6 +10,12 @@ export interface SignContext {
   versionId: string;
   meaning: SignatureMeaning;
   locale: string;
+  /**
+   * Page de retour d'un module métier (chemin sans langue, ex. `/pv/sign/callback`) : l'adresse de
+   * retour de l'IdP est unique ; le retour documentaire y renvoie `state` et `code` sans les
+   * consommer (demande 2026-11-29-m1-esign-retour-module).
+   */
+  returnTo?: string;
 }
 
 const key = (challengeId: string) => `biovigil.esign.${challengeId}`;

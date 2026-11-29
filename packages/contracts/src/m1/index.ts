@@ -11,6 +11,7 @@ export * from './intake.js';
 export * from './case.js';
 export * from './workflow.js';
 export * from './reporting.js';
+export * from './workspace.js';
 export * from './permissions.js';
 export * from './routes.js';
 export * from './manifest.js';

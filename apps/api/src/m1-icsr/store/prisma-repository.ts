@@ -201,6 +201,19 @@ export class PrismaIcsrRepository implements IcsrRepository {
     });
     return rows.map((r) => this.intakeOf(r));
   }
+  async listIntakes(
+    filter: { status?: readonly string[]; channel?: readonly string[]; limit?: number } = {},
+  ) {
+    const rows = await this.r.icsrIntake.findMany({
+      where: {
+        ...(filter.status?.length ? { status: { in: filter.status as never } } : {}),
+        ...(filter.channel?.length ? { channel: { in: filter.channel as never } } : {}),
+      },
+      orderBy: { receivedAt: 'desc' },
+      take: filter.limit ?? 200,
+    });
+    return rows.map((r) => this.intakeOf(r));
+  }
   async insertIntake(tctx: TxRequestContext, rec: IntakeRecord) {
     await this.guarded(() =>
       this.w(tctx).icsrIntake.create({

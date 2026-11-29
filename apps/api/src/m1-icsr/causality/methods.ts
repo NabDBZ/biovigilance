@@ -18,15 +18,10 @@
  * @packageDocumentation
  */
 
-/** Catégories OMS-UMC (WHO-UMC causality assessment system). */
-export const WHO_UMC_CATEGORIES = [
-  'certain',
-  'probable_likely',
-  'possible',
-  'unlikely',
-  'conditional_unclassified',
-  'unassessable_unclassifiable',
-] as const;
+import { WHO_UMC_CATEGORIES } from '@biovigil/contracts/m1';
+
+/** Catégories OMS-UMC (contrat de M1). */
+export { WHO_UMC_CATEGORIES };
 /** Catégorie OMS-UMC. */
 export type WhoUmcCategory = (typeof WHO_UMC_CATEGORIES)[number];
 

@@ -1,5 +1,20 @@
 # Changelog — @biovigil/web
 
+## Non publié — M1-20, M1-36 Poste de travail PV (2026-11-29)
+
+- Écrans `app/[locale]/(pv)/pv/` : réception (`/pv/intake` : formulaire « Déclarer un effet
+  indésirable » guidé par les 4 critères, accusé avec numéro d'intake ; boîte de réception PV avec
+  compte à rebours à la minute), liste des cas (`/pv/cases`), poste de travail (`/pv/cases/[id]` :
+  bandeau état, échéance à la minute, responsable, prochaine action ; onglets Général — PII
+  masquées, démasquage par code de motif —, Codage MedDRA, Triage, Récit FR/EN, Causalité, Revue
+  et signature, Envoi E2B, Accusés), suivi des accusés (`/pv/acks`), retour de signature
+  (`/pv/sign/callback`).
+- Client typé `_lib/api-client.ts` (`@biovigil/contracts/m1`), compte à rebours `_lib/countdown.ts`.
+- Signature depuis un module : `SignContext.returnTo` ; le retour documentaire renvoie `state` et
+  `code` au module (demande `2026-11-29-m1-esign-retour-module`).
+- Tests : MSW `tests/m1/handlers.ts` (unitaire `m1-api-client.test.ts`, Playwright
+  `tests/e2e/m1/` en FR et EN, axe-core sans violation), captures `docs/demos/D2/ecrans/`.
+
 ## Non publié — M0-29 Conservation (2026-11-29)
 
 - **E17** (`/admin/retention`) : règles de conservation en vigueur (version, approbation, export

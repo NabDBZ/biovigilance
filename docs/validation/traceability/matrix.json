@@ -2946,6 +2946,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-032 Scénario: La fiche du cas affiche l’état, l’échéance, le responsable et la prochaine action",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-034 Scénario: La boîte de réception affiche le compte à rebours du jour 0 + 15 jours",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
           "type": "acceptance",
           "executable": true,
@@ -2955,6 +2967,12 @@
           "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AA — échéance respectée à la réception officielle",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-002 fiche du cas : état, échéance à la minute, responsable, prochaine action",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -3339,6 +3357,12 @@
           "key": "apps/api/tests/acceptance/m1/causalite.feature::Scénario: Opinion du déclarant respectée",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-020 @REQ-M1-008 onglets du poste de travail (${locale}) : accessibilité",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -3775,6 +3799,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-020 @REQ-M1-008 onglets du poste de travail (${locale}) : accessibilité",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-020 codage MedDRA : avertissement LLT non courant, terme enregistré",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m1/m1-04-exchanges.test.ts::it::@REQ-M1-020 exige une signature pour activer une version MedDRA",
           "type": "unit",
           "executable": true,
@@ -4101,6 +4137,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-032 Scénario: La fiche du cas affiche l’état, l’échéance, le responsable et la prochaine action",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-032 Scénario: Le démasquage des PII exige un motif codé, une permission et laisse une trace d’audit",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/reception.acceptance.test.ts::it::@REQ-M1-005 @REQ-M1-032 Scénario: Les trois canaux créent un intake audité, avec la date de réception du canal",
           "type": "acceptance",
           "executable": true,
@@ -4122,6 +4170,24 @@
           "key": "apps/api/tests/acceptance/m1/recit.feature::Scénario: Récit contenant le nom du déclarant",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 @REQ-M1-034 écran ${s.path} (${locale}) : rendu et accessibilité",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 @REQ-M1-039 revue signée (réauthentification) puis soumission E2B et ACK",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 PII masquées par défaut ; démasquage par motif codé (audité côté serveur)",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -4175,6 +4241,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-034 Scénario: La boîte de réception affiche le compte à rebours du jour 0 + 15 jours",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/reception.acceptance.test.ts::it::@REQ-M1-034 Scénario: Un employé déclare un effet indésirable par le formulaire interne",
           "type": "acceptance",
           "executable": true,
@@ -4184,6 +4256,18 @@
           "key": "apps/api/tests/acceptance/m1/reception.feature::Scénario: Un employé déclare un effet indésirable par le formulaire interne",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 @REQ-M1-034 écran ${s.path} (${locale}) : rendu et accessibilité",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-034 formulaire interne : accusé avec numéro d’intake",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -4427,6 +4511,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-039 Scénario: Le suivi des accusés liste les messages E2B",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/soumission-e2b.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-019 @REQ-M1-037 @REQ-M1-039 Scénario: ACK AA — échéance respectée à la réception officielle",
           "type": "acceptance",
           "executable": true,
@@ -4448,6 +4538,12 @@
           "key": "apps/api/tests/acceptance/m1/soumission-e2b.feature::Scénario: ACK AE ou AR — tâche critique et nouvel envoi",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 @REQ-M1-039 revue signée (réauthentification) puis soumission E2B et ACK",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -15535,6 +15631,78 @@
       "reqCodes": ["REQ-M1-020", "REQ-M1-021"]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-032 Scénario: La fiche du cas affiche l’état, l’échéance, le responsable et la prochaine action",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts",
+      "title": "@REQ-M1-002 @REQ-M1-032 Scénario: La fiche du cas affiche l’état, l’échéance, le responsable et la prochaine action",
+      "reqCodes": ["REQ-M1-002", "REQ-M1-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-034 Scénario: La boîte de réception affiche le compte à rebours du jour 0 + 15 jours",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts",
+      "title": "@REQ-M1-002 @REQ-M1-034 Scénario: La boîte de réception affiche le compte à rebours du jour 0 + 15 jours",
+      "reqCodes": ["REQ-M1-002", "REQ-M1-034"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-032 Scénario: Le démasquage des PII exige un motif codé, une permission et laisse une trace d’audit",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts",
+      "title": "@REQ-M1-032 Scénario: Le démasquage des PII exige un motif codé, une permission et laisse une trace d’audit",
+      "reqCodes": ["REQ-M1-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts::it::@REQ-M1-039 Scénario: Le suivi des accusés liste les messages E2B",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.acceptance.test.ts",
+      "title": "@REQ-M1-039 Scénario: Le suivi des accusés liste les messages E2B",
+      "reqCodes": ["REQ-M1-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.feature::Scénario: La boîte de réception affiche le compte à rebours du jour 0 + 15 jours",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.feature",
+      "title": "Scénario: La boîte de réception affiche le compte à rebours du jour 0 + 15 jours",
+      "reqCodes": []
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.feature::Scénario: La fiche du cas affiche l'état, l'échéance, le responsable et la prochaine action",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.feature",
+      "title": "Scénario: La fiche du cas affiche l'état, l'échéance, le responsable et la prochaine action",
+      "reqCodes": []
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.feature::Scénario: Le démasquage des PII exige un motif codé, une permission et laisse une trace d'audit",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.feature",
+      "title": "Scénario: Le démasquage des PII exige un motif codé, une permission et laisse une trace d'audit",
+      "reqCodes": []
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/poste-de-travail.feature::Scénario: Le suivi des accusés liste les messages E2B",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/poste-de-travail.feature",
+      "title": "Scénario: Le suivi des accusés liste les messages E2B",
+      "reqCodes": []
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/reception.acceptance.test.ts::it::@REQ-M1-005 @REQ-M1-032 Scénario: Les trois canaux créent un intake audité, avec la date de réception du canal",
       "type": "acceptance",
       "executable": true,
@@ -18467,6 +18635,69 @@
       "filePath": "apps/web/tests/e2e/editor.spec.ts",
       "title": "@REQ-M0-034 insertion d’un champ fusionné et verrouillage",
       "reqCodes": ["REQ-M0-034"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-002 fiche du cas : état, échéance à la minute, responsable, prochaine action",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/m1.spec.ts",
+      "title": "@REQ-M1-002 fiche du cas : état, échéance à la minute, responsable, prochaine action",
+      "reqCodes": ["REQ-M1-002"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-020 @REQ-M1-008 onglets du poste de travail (${locale}) : accessibilité",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/m1.spec.ts",
+      "title": "@REQ-M1-020 @REQ-M1-008 onglets du poste de travail (${locale}) : accessibilité",
+      "reqCodes": ["REQ-M1-008", "REQ-M1-020"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-020 codage MedDRA : avertissement LLT non courant, terme enregistré",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/m1.spec.ts",
+      "title": "@REQ-M1-020 codage MedDRA : avertissement LLT non courant, terme enregistré",
+      "reqCodes": ["REQ-M1-020"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 @REQ-M1-034 écran ${s.path} (${locale}) : rendu et accessibilité",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/m1.spec.ts",
+      "title": "@REQ-M1-032 @REQ-M1-034 écran ${s.path} (${locale}) : rendu et accessibilité",
+      "reqCodes": ["REQ-M1-032", "REQ-M1-034"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 @REQ-M1-039 revue signée (réauthentification) puis soumission E2B et ACK",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/m1.spec.ts",
+      "title": "@REQ-M1-032 @REQ-M1-039 revue signée (réauthentification) puis soumission E2B et ACK",
+      "reqCodes": ["REQ-M1-032", "REQ-M1-039"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-032 PII masquées par défaut ; démasquage par motif codé (audité côté serveur)",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/m1.spec.ts",
+      "title": "@REQ-M1-032 PII masquées par défaut ; démasquage par motif codé (audité côté serveur)",
+      "reqCodes": ["REQ-M1-032"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-034 formulaire interne : accusé avec numéro d’intake",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/m1.spec.ts",
+      "title": "@REQ-M1-034 formulaire interne : accusé avec numéro d’intake",
+      "reqCodes": ["REQ-M1-034"]
     },
     {
       "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action",

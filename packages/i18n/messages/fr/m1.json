@@ -4,6 +4,355 @@
     "description": "Déclarations d'effets indésirables et E2B(R3)"
   },
   "nav": {
-    "main": "Cas individuels (ICSR)"
+    "main": "Cas individuels (ICSR)",
+    "section": "Pharmacovigilance",
+    "intake": "Réception",
+    "cases": "Cas",
+    "acks": "Accusés",
+    "dashboard": "Tableau de bord"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "empty": "—",
+    "masked": "•••• (masqué)",
+    "errors": {
+      "FORBIDDEN": "Vous n'avez pas la permission requise.",
+      "NOT_FOUND": "Élément introuvable.",
+      "VALIDATION": "Les données saisies sont invalides.",
+      "CONFLICT": "Conflit avec l'état actuel ; rechargez la page.",
+      "INVALID_STATE": "Action impossible dans l'état actuel du cas.",
+      "LOCKED": "La version est verrouillée (signée).",
+      "NETWORK": "Service injoignable.",
+      "CONTRACT": "Réponse inattendue du service.",
+      "generic": "Une erreur est survenue."
+    },
+    "countdown": {
+      "none": "Aucune échéance",
+      "remaining": "{days} j {hours} h {minutes} min restants",
+      "overdue": "En retard de {days} j {hours} h {minutes} min"
+    }
+  },
+  "intake": {
+    "title": "Réception des effets indésirables",
+    "form": {
+      "title": "Déclarer un effet indésirable",
+      "intro": "Tout employé de Biomed transmet ici, sans délai, tout effet indésirable porté à sa connaissance. Les quatre critères minimaux guident la saisie ; ne cherchez pas à évaluer le cas.",
+      "awareAt": "Date et heure de connaissance",
+      "awareAtHint": "Moment où vous avez appris l'effet (heure de l'Est).",
+      "criteria": {
+        "reporter": "Déclarant identifiable",
+        "patient": "Patient identifiable",
+        "product": "Produit suspect",
+        "event": "Effet indésirable"
+      },
+      "reporterName": "Nom ou fonction du déclarant",
+      "qualification": "Qualification",
+      "choose": "— Choisir —",
+      "qualifications": {
+        "physician": "Médecin",
+        "pharmacist": "Pharmacien",
+        "other_hcp": "Autre professionnel de la santé",
+        "lawyer": "Avocat",
+        "consumer": "Consommateur ou patient"
+      },
+      "initials": "Initiales",
+      "age": "Âge",
+      "sex": "Sexe",
+      "sexes": { "female": "Féminin", "male": "Masculin", "unknown": "Inconnu" },
+      "product": "Nom du produit",
+      "event": "Description de l'effet",
+      "submit": "Transmettre à la pharmacovigilance",
+      "ack": "Merci. Votre déclaration est enregistrée sous le numéro {number}.",
+      "another": "Déclarer un autre effet"
+    },
+    "inbox": {
+      "title": "Boîte de réception PV",
+      "empty": "Aucune réception.",
+      "caption": "Réceptions, les plus récentes d'abord ; compte à rebours vers le jour 0 + 15 jours.",
+      "number": "Numéro",
+      "channel": "Canal",
+      "status": "État",
+      "receivedAt": "Reçu le",
+      "due": "Échéance indicative",
+      "case": "Cas",
+      "openCase": "Ouvrir le cas",
+      "noCase": "Aucun cas"
+    }
+  },
+  "channels": {
+    "web_form": "Formulaire interne",
+    "email": "Courriel",
+    "phone": "Téléphone",
+    "partner": "Partenaire",
+    "literature": "Littérature",
+    "quality_complaint": "Plainte qualité",
+    "canada_vigilance": "Canada Vigilance",
+    "hospital": "Hôpital",
+    "social_media": "Médias sociaux",
+    "patient_support_program": "Programme de soutien aux patients",
+    "market_research": "Étude de marché",
+    "regulatory_foreign": "Autorité étrangère",
+    "other": "Autre"
+  },
+  "intakeStatuses": {
+    "received": "Reçue",
+    "incomplete": "Incomplète",
+    "valid": "Valide",
+    "non_case_information": "Information non-cas",
+    "linked_new_case": "Rattachée à un nouveau cas",
+    "linked_followup": "Rattachée à un suivi",
+    "duplicate": "Doublon",
+    "out_of_scope": "Hors périmètre"
+  },
+  "statuses": {
+    "data_entry": "Saisie",
+    "coding": "Codage",
+    "triage": "Triage",
+    "medical_review": "Revue médicale",
+    "approval": "Approbation",
+    "submission_pending": "À soumettre",
+    "submitted": "Soumis",
+    "submission_rejected": "Soumission rejetée",
+    "acknowledged": "Accusé reçu",
+    "closed_pending_followup": "Clos, suivi en attente",
+    "nullification_pending": "Annulation en cours",
+    "nullified": "Annulé",
+    "closed": "Clos"
+  },
+  "roles": {
+    "pv_specialist": "Spécialiste PV",
+    "medical_reviewer": "Médecin évaluateur",
+    "pv_head": "Responsable PV",
+    "none": "Aucun"
+  },
+  "next": {
+    "complete_data_entry": "Compléter la saisie",
+    "code_meddra": "Coder avec MedDRA",
+    "confirm_triage": "Confirmer le triage",
+    "sign_review": "Signer la revue médicale",
+    "sign_approval": "Signer l'approbation",
+    "generate_and_submit": "Générer et soumettre l'E2B",
+    "await_ack": "Attendre l'accusé",
+    "correct_and_resubmit": "Corriger et resoumettre",
+    "followup_or_close": "Suivre ou clore",
+    "await_nullification_ack": "Attendre l'accusé d'annulation",
+    "none": "Aucune"
+  },
+  "rules": {
+    "M1_HC_SERIOUS_DOMESTIC_ADR_15D": "RID grave au Canada : 15 jours",
+    "M1_HC_SERIOUS_UNEXPECTED_FOREIGN_ADR_15D": "RID grave et imprévue à l'étranger : 15 jours",
+    "M1_HC_DOMESTIC_UNUSUAL_LOE_15D": "Manque d'efficacité inhabituel au Canada : 15 jours",
+    "M1_HC_SIGNIFICANT_FOLLOWUP_15D": "Suivi important : 15 jours",
+    "M1_HC_NULLIFICATION_INTERNAL_15D": "Annulation (délai interne)",
+    "M1_HC_AMENDMENT_INTERNAL_30D": "Amendement (délai interne)",
+    "M1_HC_ACK_EXPECTED_2BD": "Accusé attendu",
+    "M1_HC_ACK_REJECT_RESUBMIT_1BD": "Resoumission après rejet",
+    "M1_PARTNER_OUTBOUND_SERIOUS": "Envoi au partenaire (grave)",
+    "M1_PARTNER_OUTBOUND_NONSERIOUS": "Envoi au partenaire (non grave)",
+    "M1_PARTNER_INBOUND_TIMELINESS": "Ponctualité du partenaire",
+    "M1_PARTNER_RECONCILIATION": "Réconciliation avec le partenaire",
+    "M1_INT_FOLLOWUP_ATTEMPTS": "Tentatives de suivi",
+    "M1_INT_PREGNANCY_OUTCOME": "Issue de grossesse",
+    "M1_RSD_ALERT_TO_M4": "Alerte substance désignée",
+    "M1_MEDDRA_UPVERSION": "Changement de version MedDRA"
+  },
+  "sexes": { "male": "Masculin", "female": "Féminin", "unknown": "Inconnu", "masked": "Masqué" },
+  "versionKinds": {
+    "initial": "initiale",
+    "followup": "suivi",
+    "amendment": "amendement",
+    "nullification": "annulation"
+  },
+  "messageStatuses": {
+    "generated": "Généré",
+    "validation_failed": "Validation échouée",
+    "valid": "Valide",
+    "approved_for_submission": "Approuvé pour soumission",
+    "queued": "En file",
+    "sent": "Envoyé",
+    "ack_accepted": "Accepté (AA)",
+    "ack_error": "Erreur (AE)",
+    "ack_rejected": "Rejeté (AR)",
+    "superseded": "Remplacé"
+  },
+  "ackCodes": { "AA": "AA — accepté", "AE": "AE — erreur", "AR": "AR — rejeté" },
+  "cases": {
+    "title": "Cas individuels",
+    "empty": "Aucun cas.",
+    "caption": "Cas, les plus récents d'abord ; échéance la plus proche, responsable et prochaine action.",
+    "number": "Numéro",
+    "status": "État",
+    "seriousness": "Gravité",
+    "due": "Échéance",
+    "owner": "Responsable",
+    "nextAction": "Prochaine action",
+    "serious": "Grave",
+    "nonSerious": "Non grave"
+  },
+  "workspace": {
+    "title": "Cas {number}",
+    "loadingTitle": "Cas",
+    "banner": "Synthèse du cas",
+    "status": "État",
+    "deadline": "Échéance",
+    "owner": "Responsable",
+    "nextAction": "Prochaine action",
+    "seriousness": "Gravité",
+    "country": "Pays de survenue",
+    "tabs": {
+      "label": "Sections du cas",
+      "general": "Général",
+      "coding": "Codage MedDRA",
+      "triage": "Triage",
+      "narrative": "Récit",
+      "causality": "Causalité",
+      "review": "Revue et signature",
+      "e2b": "Envoi E2B",
+      "acks": "Accusés"
+    },
+    "general": {
+      "caseNumber": "Numéro du cas",
+      "day0": "Jour 0",
+      "version": "Version",
+      "versionValue": "{no} ({kind})",
+      "meddra": "Version MedDRA",
+      "reporters": "Déclarants",
+      "patient": "Patient",
+      "fields": {
+        "givenName": "Prénom",
+        "familyName": "Nom",
+        "phone": "Téléphone",
+        "email": "Courriel",
+        "initials": "Initiales",
+        "birthDate": "Date de naissance",
+        "sex": "Sexe"
+      },
+      "unmaskedNotice": "Renseignements personnels affichés (motif : {reason}). Cette consultation est consignée à la piste d'audit.",
+      "mask": "Masquer de nouveau",
+      "unmaskReason": "Motif du démasquage",
+      "unmaskHint": "Les renseignements personnels sont masqués par défaut ; le démasquage exige un motif et il est audité.",
+      "unmask": "Démasquer",
+      "reasons": {
+        "medical_assessment": "Évaluation médicale",
+        "followup_contact": "Contact pour un suivi",
+        "duplicate_assessment": "Évaluation d'un doublon",
+        "regulatory_request": "Demande d'une autorité ou d'un partenaire",
+        "data_quality_check": "Contrôle de la qualité des données"
+      }
+    },
+    "coding": {
+      "caption": "Réactions et termes MedDRA (version {version})",
+      "verbatim": "Terme du déclarant",
+      "llt": "LLT",
+      "pt": "PT",
+      "soc": "SOC primaire",
+      "notCoded": "Non codé",
+      "target": "Réaction à coder",
+      "search": "Rechercher un LLT",
+      "searchButton": "Rechercher",
+      "noHit": "Aucun terme trouvé.",
+      "hits": "Termes trouvés",
+      "hit": "{llt} → PT {pt} ({soc})",
+      "nonCurrent": "LLT non courant",
+      "use": "Utiliser ce terme",
+      "coded": "Terme enregistré."
+    },
+    "triage": {
+      "caption": "Gravité par réaction (critères E.i.3.2)",
+      "reaction": "Réaction",
+      "criteria": "Critères de gravité",
+      "source": "Source",
+      "serious": {
+        "seriousDeath": "Décès",
+        "seriousLifeThreat": "Menace vitale",
+        "seriousHospital": "Hospitalisation",
+        "seriousDisability": "Invalidité",
+        "seriousCongenital": "Anomalie congénitale",
+        "seriousOtherMedical": "Autre médicalement important"
+      },
+      "nonSerious": "Non grave",
+      "sources": { "reporter": "Déclarant", "company": "Biomed", "both": "Déclarant et Biomed" },
+      "hint": "La gravité indiquée par le déclarant n'est jamais déclassée. La confirmation programme les échéances réglementaires.",
+      "decisions": "Décisions de déclarabilité",
+      "decision": "Déclarable : {rule}",
+      "notReportable": "Non déclarable en accéléré",
+      "confirm": "Confirmer le triage",
+      "confirmed": "Triage confirmé."
+    },
+    "narrative": {
+      "hint": "Récit H.1 : ne saisissez aucun nom, aucune date de naissance ni aucun numéro de dossier.",
+      "en": "Récit (anglais)",
+      "fr": "Récit (français)",
+      "draft": "Proposer un brouillon",
+      "save": "Enregistrer le récit",
+      "drafted": "Brouillon proposé à partir des champs structurés.",
+      "saved": "Récit enregistré."
+    },
+    "causality": {
+      "implicit": "Cas spontané : causalité implicite.",
+      "explicit": "Cas sollicité : une évaluation est exigée pour chaque couple.",
+      "caption": "Matrice produit suspect × réaction",
+      "pair": "Couple",
+      "current": "Possibilité raisonnable",
+      "whoUmc": "Évaluation OMS-UMC",
+      "pairValue": "Produit {product} × réaction {reaction}",
+      "missing": "Évaluation manquante",
+      "possible": "Oui",
+      "notPossible": "Non",
+      "whoUmcFor": "Évaluation OMS-UMC du produit {product} et de la réaction {reaction}",
+      "none": "— Aucune —",
+      "categories": {
+        "certain": "Certaine",
+        "probable_likely": "Probable",
+        "possible": "Possible",
+        "unlikely": "Peu probable",
+        "conditional_unclassified": "Conditionnelle",
+        "unassessable_unclassifiable": "Inévaluable"
+      },
+      "save": "Enregistrer l'évaluation",
+      "saved": "Évaluation enregistrée."
+    },
+    "review": {
+      "hint": "Faites avancer le cas, puis signez : la signature exige une réauthentification avec authentification multifacteur.",
+      "toCoding": "Passer au codage",
+      "toTriage": "Passer au triage",
+      "toReview": "Envoyer en revue médicale",
+      "signReviewed": "Signer la revue médicale",
+      "signApproved": "Signer l'approbation",
+      "statement": "En signant, vous attestez avoir revu la version affichée du cas ; la signature est liée à son instantané.",
+      "moved": "État du cas mis à jour."
+    },
+    "e2b": {
+      "status": "État :",
+      "errors": "Erreurs de validation : {count}",
+      "generate": "Générer le message E2B",
+      "submit": "Soumettre à Santé Canada (signature)",
+      "none": "Aucun message.",
+      "generated": "Message généré et validé."
+    },
+    "acks": {
+      "title": "Accusés de réception",
+      "ack": "ACK {code} / {message} reçu le",
+      "none": "Aucun message envoyé."
+    }
+  },
+  "acks": {
+    "title": "Suivi des accusés E2B",
+    "empty": "Aucun message.",
+    "caption": "Messages E2B, les plus récents d'abord, et leur dernier accusé.",
+    "case": "Cas",
+    "message": "Message",
+    "status": "État",
+    "sentAt": "Envoyé le",
+    "ack": "Accusé",
+    "pending": "En attente"
+  },
+  "sign": {
+    "title": "Signature électronique",
+    "working": "Signature en cours…",
+    "missing": "Retour de réauthentification invalide ou expiré ; recommencez depuis le cas.",
+    "doneCase": "Version du cas signée.",
+    "doneMessage": "Message E2B signé et soumis.",
+    "back": "Retour au cas"
   }
 }
