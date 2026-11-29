@@ -7,6 +7,7 @@
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { documentViewSchema, errorResponseSchema, type UUID } from '@biovigil/contracts';
+import type { DocumentRepository } from '@biovigil/documents/repository';
 import { hasDatabase } from './support/scratch-db.js';
 import { createPlatformTestEnv, type PlatformTestEnv } from './support/platform.js';
 import {
@@ -126,9 +127,7 @@ describe.skipIf(!hasDatabase)('M0-23 dépôt documentaire', () => {
       locale: 'fr' as const,
       correlationId: 'corr-search',
     };
-    const repository = env.app.get<import('@biovigil/documents/repository').DocumentRepository>(
-      'biovigil:api:DocumentRepository',
-    );
+    const repository = env.app.get<DocumentRepository>('biovigil:api:DocumentRepository');
     const hits = await repository.search(ctx, { q: 'procédures pharmacovigilance' });
     expect(hits.map((h) => h.number)).toContain('BIO-SOP-PV-001');
 

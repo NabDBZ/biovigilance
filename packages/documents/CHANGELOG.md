@@ -35,6 +35,32 @@ Versionnement sémantique ; propriété de M0.
 - Écart : retrait physique audité d'un rattachement (demande de contrat
   `2026-11-29-m0-document-links-suppression-logique`).
 
+### M0-24 Cycle de vie et plans de signatures
+
+- Sous-chemin `./lifecycle` : machine à états (`VERSION_TRANSITIONS`, `assertTransition` ;
+  transitions interdites = `INVALID_STATE`) et `DocumentLifecycle` :
+  - `submitForReview` : aucune suggestion (`insertion`/`deletion`) restante, champs fusionnés
+    résolus et figés (`merge_snapshot`, registre M0-30), contenu figé, hachage SHA-256 canonique
+    (JCS, `biovigil.version.v1` : contenu + instantané + métadonnées), plan complet (au moins une
+    étape `approved`, chaque étape assignée) ; une échéance `CORE_SIGNATURE_STEP` par étape
+    (interface `DeadlineService`) ;
+  - `assertCanSign` (pour `EsignService.createChallenge`) : version `in_review`, permission selon
+    la signification, étapes de rang inférieur signées, assignation (utilisateur, rôle approuvé
+    en base, désignation réglementaire), signataires distincts, séparation des tâches ;
+  - `onSignatureApplied` (dans la transaction de `EsignService.sign`) : signataire et hachage
+    vérifiés (`HASH_MISMATCH`), étape signée, échéance respectée ; dernière étape → `approved` et
+    crochet `onApproved` (rendu M0-27) ;
+  - `reject` (signataire assigné : étape `declined` ; auteur : retrait pour modification) et
+    `renderFailed` : retour à `draft`, signatures invalidées avec motif (REQ-M0-030) ;
+  - `completeSigning` (système) : `signed`, `locked_at`, version en vigueur, précédente
+    `superseded` ; `markSubmitted` (compte de service + signature `submitted`) ; `retire`
+    (`obsolete`, signature `approved` récente d'un membre de l'AQ, motif).
+- `PrismaDocumentService` : `DocumentService` complet ; gels juridiques (M0-29) et comparaison
+  (M0-33) non implémentés (`INVALID_STATE`).
+- `CORE_SIGNATURE_STEP_RULE` (3 jours civils, rappels J-1 et J0) en attendant
+  `packages/contracts/src/deadlines/m0.ts` (M0-45) ; escalade vers le propriétaire à ajouter par
+  M0-45.
+
 ## 0.3.0 — Fusion des lots M0-18 et M0-26/M0-30 (2026-11-29)
 
 - Réunion des sous-chemins `./storage`, `./storage/nest`, `./render/docx`, `./merge`, `./editor`, `./editor/react` et `./editor/editor.css` dans un seul paquet.

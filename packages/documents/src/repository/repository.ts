@@ -35,6 +35,7 @@ import {
   type ModuleCode,
   type Page,
   type RequestContext,
+  type SignatureView,
   type TxClient,
   type TxRequestContext,
   type UUID,
@@ -100,7 +101,8 @@ export interface DocumentSearchHit {
   rank: number;
 }
 
-const versionInclude = {
+/** Relations chargées avec une version. */
+export const versionInclude = {
   renditions: { include: { file: true }, orderBy: { createdAt: 'asc' } },
   signatureSteps: { orderBy: { order: 'asc' } },
 } satisfies Prisma.DocumentVersionInclude;
@@ -213,10 +215,11 @@ export class DocumentRepository {
   }
 
   /** Vue contractuelle d'une version. */
-  async versionView(version: VersionRow): Promise<VersionView> {
-    const signatures = await this.deps.signatures.listForTarget({
-      documentVersionId: version.id as UUID,
-    });
+  async versionView(version: VersionRow, known?: SignatureView[]): Promise<VersionView> {
+    // `known` : signatures lues dans la transaction en cours (pas encore visibles hors d'elle).
+    const signatures =
+      known ??
+      (await this.deps.signatures.listForTarget({ documentVersionId: version.id as UUID }));
     return {
       id: version.id as UUID,
       version: version.version,

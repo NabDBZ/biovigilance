@@ -56,3 +56,11 @@
   `POST /documents/{id}/versions`, `POST`/`DELETE /documents/{id}/links`.
 - Types d'entités : documents, versions, étapes de signature, signatures, rendus ; référentiels de
   M0 (cibles des rattachements, en attendant M0-42).
+
+### M0-24 Cycle de vie et plans de signatures
+
+- `POST /api/v1/m0/document-versions/{id}/submit-for-review`, `/reject`, `/retire` et
+  `/mark-submitted` (compte de service) ; `DocumentLifecycle` et `PrismaDocumentService` injectés
+  (`biovigil:api:DocumentLifecycle`, `biovigil:api:DocumentService`) pour `EsignService` (M0-25).
+- Option `documents` de `createApiApplication` : service d'échéances, champs fusionnés,
+  signatures, crochet `onApproved`.

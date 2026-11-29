@@ -17,6 +17,10 @@
       "types": "./dist/repository/index.d.ts",
       "default": "./dist/repository/index.js"
     },
+    "./lifecycle": {
+      "types": "./dist/lifecycle/index.d.ts",
+      "default": "./dist/lifecycle/index.js"
+    },
     "./render/docx": {
       "types": "./dist/render/docx/index.d.ts",
       "default": "./dist/render/docx/index.js"

@@ -49,11 +49,14 @@ describe('core.prisma (statique)', () => {
     expect(schemaSource).toMatch(/enum SubmissionStatus \{/);
   });
 
-  it('a une seule migration, nommée 0001_core', () => {
+  it('commence par 0001_core ; les migrations des lots suivent `<horodatage>_m<n>_<lot>_<slug>`', () => {
     const dirs = readdirSync(path.join(PKG_DIR, 'migrations'), { withFileTypes: true })
       .filter((d) => d.isDirectory())
-      .map((d) => d.name);
-    expect(dirs).toEqual(['0001_core']);
+      .map((d) => d.name)
+      .sort();
+    expect(dirs[0]).toBe('0001_core');
+    for (const d of dirs.slice(1)) expect(d).toMatch(/^\d{14}_m\d_\d{2}[a-z]?_[a-z0-9_]+$/);
+    expect(dirs).toContain('20261129020000_m0_24_signed_version_immutable');
   });
 });
 

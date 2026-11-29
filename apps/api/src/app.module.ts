@@ -18,7 +18,11 @@ import { CoreModule, type ApiConfig, type CoreModuleOptions } from './m0-core/co
 import { ApiFilesModule } from './m0-core/files/index.js';
 import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
 import type { PlatformServices } from './m0-core/platform/index.js';
-import { ApiDocumentsModule, createDocumentsServices } from './m0-core/documents/index.js';
+import {
+  ApiDocumentsModule,
+  createDocumentsServices,
+  type DocumentsOptions,
+} from './m0-core/documents/index.js';
 import { createDatabaseAuthz } from './m0-core/roles/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
@@ -53,6 +57,8 @@ export interface ApiAppOptions {
    * fichiers sous `/api/v1/m0`.
    */
   platform?: (deps: { authz: AuthzService }) => PlatformServices;
+  /** Options du dépôt documentaire (échéances, champs fusionnés, signatures, rendu PDF/A). */
+  documents?: DocumentsOptions;
 }
 
 /** Module racine. */
@@ -82,6 +88,7 @@ export class AppModule {
             authz: options.authz ?? (databaseAuthz as AuthzService),
             platform,
             ...(options.now ? { now: options.now } : {}),
+            ...(options.documents ? { options: options.documents } : {}),
           })
         : undefined;
     const services: CoreModuleOptions['services'] = {
