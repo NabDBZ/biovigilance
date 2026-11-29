@@ -366,6 +366,10 @@ export class PrismaM6Store implements M6Store {
         ...(r.sourceDocumentVersionId
           ? { sourceDocumentVersionId: r.sourceDocumentVersionId as UUID }
           : {}),
+        ...(r.pdfVersion ? { pdfVersion: r.pdfVersion } : {}),
+        ...(r.pageCount !== null ? { pageCount: r.pageCount } : {}),
+        ...(r.hasBookmarks !== null ? { hasBookmarks: r.hasBookmarks } : {}),
+        ...(r.isSearchable !== null ? { isSearchable: r.isSearchable } : {}),
       }),
     );
   }
@@ -383,6 +387,10 @@ export class PrismaM6Store implements M6Store {
           mime: r.mime,
           fileRef: r.fileRef ?? null,
           sourceDocumentVersionId: r.sourceDocumentVersionId ?? null,
+          pdfVersion: r.pdfVersion ?? null,
+          pageCount: r.pageCount ?? null,
+          hasBookmarks: r.hasBookmarks ?? null,
+          isSearchable: r.isSearchable ?? null,
         })),
       }),
     );

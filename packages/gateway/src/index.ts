@@ -21,3 +21,5 @@ export * from './rep/index.js';
 export * from './assembler/tree.js';
 export * from './validation/tree.js';
 export * from './validation/nonectd/index.js';
+export * from './validation/pdf/index.js';
+export * from './validation/pdf/synthetic.js';

@@ -10857,6 +10857,30 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF conforme : version, pages et signets consignés par fichier",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF protégé : BV-PDF-ENCRYPTED en erreur, paquet validation_failed",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF de plus de 10 pages sans signets",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF protégé par mot de passe",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
           "type": "acceptance",
           "executable": false,
@@ -10924,6 +10948,24 @@
         },
         {
           "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 paquet de référence valide : aucun constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 PDF conforme : version et pages lues, aucun constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 protection, JavaScript (même compressé), pièce jointe : erreurs",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -15076,6 +15118,24 @@
       "reqCodes": ["REQ-M6-017"]
     },
     {
+      "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF conforme : version, pages et signets consignés par fichier",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-09-pdf.test.ts",
+      "title": "@REQ-M6-017 PDF conforme : version, pages et signets consignés par fichier",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF protégé : BV-PDF-ENCRYPTED en erreur, paquet validation_failed",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-09-pdf.test.ts",
+      "title": "@REQ-M6-017 PDF protégé : BV-PDF-ENCRYPTED en erreur, paquet validation_failed",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
       "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
       "type": "unit",
       "executable": true,
@@ -18114,6 +18174,24 @@
       "reqCodes": ["REQ-M6-005"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF de plus de 10 pages sans signets",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/controles-pdf.feature",
+      "title": "Scénario: PDF de plus de 10 pages sans signets",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF protégé par mot de passe",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/controles-pdf.feature",
+      "title": "Scénario: PDF protégé par mot de passe",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Mode direct interdit sans inscription en production",
       "type": "acceptance",
       "executable": false,
@@ -20964,6 +21042,33 @@
       "result": "not_run",
       "filePath": "packages/gateway/test/nonectd.test.ts",
       "title": "@REQ-M6-017 paquet de référence valide : aucun constat",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 PDF conforme : version et pages lues, aucun constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/pdf.test.ts",
+      "title": "@REQ-M6-017 PDF conforme : version et pages lues, aucun constat",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 protection, JavaScript (même compressé), pièce jointe : erreurs",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/pdf.test.ts",
+      "title": "@REQ-M6-017 protection, JavaScript (même compressé), pièce jointe : erreurs",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/pdf.test.ts",
+      "title": "@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
       "reqCodes": ["REQ-M6-017"]
     },
     {

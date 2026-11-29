@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### [M6-09] Contrôles PDF
+
+- `validation/pdf` : `inspectPdf` (analyseur lexical derrière `PdfInspector`, flux
+  `FlateDecode` décompressés), `validatePdf` : protection, JavaScript, pièces jointes (erreurs),
+  signets au-delà de 10 pages et texte non interrogeable (avertissements). Codes `BV-PDF-*`
+  rattachés à la famille B01-B49 (correspondance à confirmer, QO-27). Corpus synthétique
+  `synthPdf`.
+
 ### [M6-08] Règles non-eCTD v5.3
 
 - `validation/nonectd` : `validateNonEctd` (A01, A03, A08, C05, I10) et catalogue versionné

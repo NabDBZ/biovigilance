@@ -23,6 +23,7 @@ import { RepXmlService } from './packages/rep.service.js';
 import { ValidationService } from './packages/validation.service.js';
 import { biovigilRuleset } from './packages/biovigil-rules.js';
 import { nonEctdRuleset } from './packages/hc-rules.js';
+import { pdfRuleset } from './packages/pdf-rules.js';
 import type { PackageRuleset } from './packages/validator.js';
 
 /** Dépendances de l'assemblage. */
@@ -74,7 +75,11 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const inbound = new InboundAs2Service(deps.platform, acks, deps.transport, deps.systemContext);
   const cvp = new CvpChannelService(deps.platform, deps.store, transmissions);
   const rep = new RepXmlService(deps.platform, deps.store, options);
-  const rulesets: PackageRuleset[] = [biovigilRuleset, nonEctdRuleset(deps.platform, rep, options)];
+  const rulesets: PackageRuleset[] = [
+    biovigilRuleset,
+    nonEctdRuleset(deps.platform, rep, options),
+    pdfRuleset,
+  ];
   const packages = new PackageService(deps.platform, deps.store, rulesets);
   const validation = new ValidationService(deps.platform, deps.store, rulesets);
   const manual = new ManualTransmissionService(deps.platform, deps.store, acks);

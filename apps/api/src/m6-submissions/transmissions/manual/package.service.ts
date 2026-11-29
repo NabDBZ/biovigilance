@@ -24,6 +24,7 @@ import {
 import {
   buildTarGz,
   buildZip,
+  inspectPdf,
   planPackageTree,
   type TreeEntry,
   type TreeInput,
@@ -170,6 +171,7 @@ export class PackageService {
       const target = await editablePackage(this.p, this.store, tctx, pkg, 'Assemblage du paquet');
       const files: PackageFileRow[] = entries.map((e) => {
         const [source, fileRef] = e.sourceId.split(':');
+        const pdf = e.mime === 'application/pdf' ? inspectPdf(e.bytes) : undefined;
         return {
           id: newId(this.p.clock),
           packageId: target.id,
@@ -180,6 +182,14 @@ export class PackageService {
           md5: e.md5,
           mime: e.mime,
           ...(fileRef ? { fileRef } : {}),
+          ...(pdf?.version ? { pdfVersion: pdf.version } : {}),
+          ...(pdf
+            ? {
+                pageCount: pdf.pageCount,
+                hasBookmarks: pdf.hasBookmarks,
+                isSearchable: pdf.isSearchable,
+              }
+            : {}),
           ...(source && source !== 'rep' ? { sourceDocumentVersionId: source as UUID } : {}),
         };
       });
