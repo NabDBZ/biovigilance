@@ -124,6 +124,10 @@ export interface PackageFileRow {
   mime: string;
   fileRef?: string;
   sourceDocumentVersionId?: UUID;
+  pdfVersion?: string;
+  pageCount?: number;
+  hasBookmarks?: boolean;
+  isSearchable?: boolean;
 }
 
 /** Transmission (`m6_transmission`). */

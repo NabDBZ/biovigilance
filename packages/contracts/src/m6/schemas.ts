@@ -360,7 +360,15 @@ export type M6PackageView = z.infer<typeof m6PackageViewSchema>;
 
 /** Corps de `POST /packages/{id}/rep-xml` : XML RT ou PI produit par le modèle REP. */
 export const m6ImportRepXmlBodySchema = z
-  .object({ kind: m6RepTemplateKindSchema, file: m6FileRefSchema })
+  .object({
+    kind: m6RepTemplateKindSchema,
+    file: m6FileRefSchema,
+    /** Nom du fichier tel que produit par le modèle (RT : `rt-*.xml`, REQ-M6-015). */
+    fileName: z
+      .string()
+      .regex(/^[A-Za-z0-9._-]{1,64}$/)
+      .optional(),
+  })
   .strict();
 
 /** Analyse d'un XML REP (règles I06, I09, I10, I11). */

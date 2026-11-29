@@ -138,4 +138,5 @@ export class M6SubmissionsModule implements OnModuleInit {
 const M6_EXTRA_SERVICE_TOKENS: [string, (s: M6Services) => unknown][] = [
   [M6_TOKENS.profile, (s) => s.profile],
   [M6_TOKENS.dossiers, (s) => s.dossiers],
+  [M6_TOKENS.rep, (s) => s.rep],
 ];

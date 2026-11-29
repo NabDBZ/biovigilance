@@ -2,6 +2,13 @@
 
 ## Non publié
 
+### [M6-06] XML REP
+
+- `rep/index.ts` : `analyzeRepXml` (I06, I08, I09, I11, nom `rt-*.xml`, cohérence avec le
+  profil). Numéro de dossier cherché dans tout le texte (aucun nom d'élément supposé) ; XSD
+  seulement si fournie (sinon avertissement `REP-XSD` à justifier) ; `validation/finding.ts`
+  (constat commun des jeux de règles).
+
 ### [M6-15] Mode paquet à télécharger
 
 - `assembler/index.ts` (sous-ensemble du lot M6-07) : `.zip` et `.tar.gz` **déterministes**

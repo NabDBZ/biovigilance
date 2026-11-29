@@ -19,6 +19,7 @@ import { SubmissionService } from './submissions/submission.service.js';
 import { TransmissionService } from './transmissions/transmission.service.js';
 import { ProfileService } from './profile/profile.service.js';
 import { DossierService } from './dossiers/dossier.service.js';
+import { RepXmlService } from './packages/rep.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M6ServiceDeps {
@@ -44,6 +45,7 @@ export interface M6Services {
   manual: ManualTransmissionService;
   profile: ProfileService;
   dossiers: DossierService;
+  rep: RepXmlService;
 }
 
 /** Construit les services de M6. */
@@ -70,7 +72,9 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const manual = new ManualTransmissionService(deps.platform, deps.store, acks);
   const profile = new ProfileService(deps.platform, deps.store, options);
   const dossiers = new DossierService(deps.platform, deps.store);
+  const rep = new RepXmlService(deps.platform, deps.store, options);
   return {
+    rep,
     profile,
     dossiers,
     enrollments,

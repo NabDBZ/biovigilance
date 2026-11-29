@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### [M6-06] Import et contrôle du XML REP
+
+- `RepXmlService` : `POST /packages/{id}/rep-xml` (RT ou PI déjà téléversé ; SHA-256 contrôlé ;
+  XML mal formé refusé `REP_XML_INVALID`) ; constats I06, I08, I09, I11 consignés dans une
+  exécution `HC_NONECTD` 5.3 ; champs REP rattachés au paquet ; `software_version` acceptées
+  paramétrables (`options.rep.acceptedVersions`, défaut : versions publiées au 2026-11-28).
+- `editablePackage` : un paquet assemblé n'est jamais modifié en place ; nouvelle version
+  `draft`, l'ancienne `superseded` (aucune suppression physique).
+
 ### [M6-03] Profil, contacts, dossiers
 
 - `ProfileService` : `GET|PUT /company-profile` (numéro de compagnie REP, dernier XML CO ; profil

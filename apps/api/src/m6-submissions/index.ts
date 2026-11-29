@@ -26,3 +26,6 @@ export * from './transmissions/manual/package.service.js';
 export * from './transmissions/manual/manual.service.js';
 export * from './profile/profile.service.js';
 export * from './dossiers/dossier.service.js';
+export * from './packages/rep.service.js';
+export * from './packages/views.js';
+export * from './packages/editable.js';

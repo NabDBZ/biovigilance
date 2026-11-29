@@ -21,4 +21,5 @@ export const M6_TOKENS = {
   cvp: 'biovigil:m6:CvpChannel',
   profile: 'biovigil:m6:ProfileService',
   dossiers: 'biovigil:m6:DossierService',
+  rep: 'biovigil:m6:RepXmlService',
 } as const;
