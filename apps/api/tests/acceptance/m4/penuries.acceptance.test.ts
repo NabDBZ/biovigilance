@@ -40,7 +40,7 @@ describe('Fonctionnalité: Pénuries et cessations', () => {
     expect(Date.parse(le!.dueAt)).toBe(eodEst('2027-01-20'));
   });
 
-  it('@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 Scénario: Mises à jour et fin dans les 2 jours', async () => {
+  it('@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours', async () => {
     const t = createM4TestBed('2027-01-15T16:00:00Z');
     const ra = t.as('regulatory_affairs');
     // Étant donné une pénurie affichée

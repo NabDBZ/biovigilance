@@ -1,5 +1,13 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-10] Retours et commandes écrites de M4
+
+- `schema/m4_returns.prisma` : `M4WrittenOrder`, `M4Return`, `M4ReturnLine`. Ajouts : `signature_id`,
+  `lines` (commande écrite), `incident_id`, `created_at` ; `document_version_id` de la commande
+  facultatif (rendu PDF/A par M0). Migration `20261130010000_m4_10_returns` : commande écrite exigée
+  pour une substance désignée hors de l'état `requested`, RQ/RQS présent à la réception,
+  conservation ≥ 2 ans, `m4_destruction_line.return_id` → retour, aucune suppression.
+
 ## Non publié — [M7-03] Schéma de la Loi 25 (M7)
 
 - `schema/m7_privacy.prisma` (M7 §5.3) : EFVP, communications hors Québec, registre des incidents de confidentialité (8 éléments du règlement, art. 7), avis.

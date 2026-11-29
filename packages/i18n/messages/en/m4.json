@@ -5,5 +5,210 @@
   },
   "nav": {
     "main": "Recalls, shortages and CDSR"
+  },
+  "common": {
+    "loading": "Loading…"
+  },
+  "countdown": {
+    "hoursMinutes": "{hours} h {minutes} min left",
+    "days": "{days} d left",
+    "overdueHoursMinutes": "Overdue by {hours} h {minutes} min",
+    "overdueDays": "Overdue by {days} d",
+    "due": "Due: {at} (ET)"
+  },
+  "errors": {
+    "UNKNOWN": "An error occurred.",
+    "FORBIDDEN": "Access denied.",
+    "NOT_FOUND": "Record not found.",
+    "NETWORK": "Service unreachable.",
+    "CONTRACT": "Unexpected service response.",
+    "M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY": "Launch blocked: the communications copy has not been sent to Health Canada."
+  },
+  "table": {
+    "dossier": "Record",
+    "status": "Status",
+    "deadline": "Deadline",
+    "owner": "Owner",
+    "nextAction": "Next action",
+    "empty": "No open record."
+  },
+  "screens": {
+    "dashboard": {
+      "title": "Compliance dashboard",
+      "intro": "Open records sorted by deadline (Eastern Time).",
+      "indicators": "Indicators",
+      "queue": "Work queue"
+    },
+    "recall": {
+      "title": "Recalls"
+    },
+    "shortage": {
+      "title": "Shortages"
+    },
+    "complaint": {
+      "title": "Quality complaints"
+    },
+    "rsd_incident": {
+      "title": "Designated substance incidents"
+    }
+  },
+  "recall": {
+    "title": "Recall {number}",
+    "intro": "Class {cls} — {status}",
+    "deadlines": "Deadlines",
+    "reports": "Reports to Health Canada",
+    "launch": "Launch",
+    "launchButton": "Launch the recall",
+    "owner": "Owner",
+    "met": "Met on {at}",
+    "sent": "sent on {at}",
+    "pending": "awaiting dispatch by M6"
+  },
+  "kinds": {
+    "recall": "Recall",
+    "shortage": "Shortage",
+    "complaint": "Complaint",
+    "rsd_incident": "CDSR incident"
+  },
+  "statuses": {
+    "received": "Received",
+    "triaged": "Triaged",
+    "investigating": "Investigating",
+    "licensor_responded": "Licensor responded",
+    "under_hha": "Under HHA",
+    "capa": "CAPA",
+    "closed": "Closed",
+    "cancelled": "Cancelled",
+    "decided": "Decided",
+    "hc_notified": "Health Canada notified",
+    "ready_to_launch": "Ready to launch",
+    "in_progress": "In progress",
+    "ended": "Ended",
+    "final_report_submitted": "Final report submitted",
+    "signal": "Signal",
+    "dismissed": "Dismissed",
+    "confirmed": "Confirmed",
+    "posted_anticipated": "Posted (anticipated)",
+    "posted_actual": "Posted (actual)",
+    "avoided": "Avoided",
+    "resolved": "Resolved",
+    "converted_to_discontinuation": "Converted to discontinuation",
+    "detected": "Detected",
+    "qualified": "Qualified",
+    "police_reported": "Reported to police",
+    "hc_reported": "Reported to the Minister",
+    "recorded": "Recorded",
+    "investigated": "Investigated",
+    "amendment_submitted": "Amendment submitted",
+    "not_applicable": "Not applicable"
+  },
+  "rules": {
+    "M4_COMPLAINT_AE_HANDOFF_1D": "Handoff to M1 (1 d)",
+    "M4_COMPLAINT_INVESTIGATION_30D": "Complaint investigation (30 d)",
+    "M4_COMPLAINT_TRIAGE_1BD": "Complaint triage (1 bus. d)",
+    "M4_DISCONTINUATION_GT12M": "Discontinuation posting (12 months before)",
+    "M4_DISCONTINUATION_LE12M_5D": "Discontinuation posting (5 d)",
+    "M4_DISCONTINUATION_MINISTER_30D": "Discontinuation notice to the Minister (30 d)",
+    "M4_DISCONTINUATION_UPDATE_5D": "Discontinuation update (5 d)",
+    "M4_NO_SALE_12M_MINISTER_30D": "No-sale notice (30 d)",
+    "M4_RAMQ_STOCK_INFO_24H": "Stock information response (24 h)",
+    "M4_RECALL_COMMS_PRELAUNCH": "Communications copy before launch",
+    "M4_RECALL_CUSTOMER_NOTICE_T1_24H": "Customer notice, type I (24 h)",
+    "M4_RECALL_CUSTOMER_NOTICE_T2_2BD": "Customer notice, type II (2 bus. d)",
+    "M4_RECALL_CUSTOMER_NOTICE_T3_3BD": "Customer notice, type III (3 bus. d)",
+    "M4_RECALL_FINAL_REPORT_30D": "Final report (30 d)",
+    "M4_RECALL_FOLLOWUP_NONRESPONDER": "Non-responder follow-up",
+    "M4_RECALL_HC_ADDITIONAL_COMMS": "Requested additional communications",
+    "M4_RECALL_HC_INITIAL_24H": "Initial FRM-0356 to Health Canada (24 h)",
+    "M4_RECALL_HC_STRATEGY_72H": "Recall strategy (72 h)",
+    "M4_RECALL_MOCK_ANNUAL": "Annual mock recall",
+    "M4_RECALL_ORDERED_END_24H": "Ordered recall end (24 h)",
+    "M4_RECALL_ORDERED_START_24H": "Ordered recall start (24 h)",
+    "M4_RECALL_PRELIM_REPORT_T1_5BD": "Preliminary report, type I (5 bus. d)",
+    "M4_RECALL_PRELIM_REPORT_T2_10BD": "Preliminary report, type II (10 bus. d)",
+    "M4_RECALL_PRELIM_REPORT_T3_15BD": "Preliminary report, type III (15 bus. d)",
+    "M4_RSD_DESTRUCTION_DECLARATION": "Destruction declaration",
+    "M4_RSD_FINAL_REPORT_3M": "Final licence report (3 months)",
+    "M4_RSD_LICENCE_PERMIT_LOSS_72H": "Licence or permit loss (72 h)",
+    "M4_RSD_LOSS_MINISTER_72H": "Loss report to the Minister (72 h)",
+    "M4_RSD_MONTHLY_REPORT_15D": "Monthly report (by the 15th)",
+    "M4_RSD_MONTHLY_RESUBMISSION": "Revised monthly report (5 d)",
+    "M4_RSD_MONTH_END_COUNT": "Month-end physical count",
+    "M4_RSD_PENDING_DESTRUCTION_AGE": "Stock pending destruction (90 d)",
+    "M4_RSD_RECEIPT_COUNT_24H": "Receipt count (24 h)",
+    "M4_RSD_SUSPICIOUS_TX_72H": "Suspicious transaction (72 h)",
+    "M4_RSD_THEFT_MINISTER_72H": "Theft report to the Minister (72 h)",
+    "M4_RSD_THEFT_POLICE_24H": "Theft report to police (24 h)",
+    "M4_SHORTAGE_ANTICIPATED_GT6M": "Shortage posting (6 months before)",
+    "M4_SHORTAGE_ANTICIPATED_LE6M_5D": "Anticipated shortage posting (5 d)",
+    "M4_SHORTAGE_END_2D": "Shortage end (2 d)",
+    "M4_SHORTAGE_HC_INFO_REQUEST": "Minister request (set deadline)",
+    "M4_SHORTAGE_UNANTICIPATED_5D": "Unanticipated shortage posting (5 d)",
+    "M4_SHORTAGE_UPDATE_2D": "Shortage update (2 d)"
+  },
+  "roles": {
+    "qa": "Quality assurance",
+    "qp_rsd": "Qualified person (CDSR)",
+    "regulatory_affairs": "Regulatory affairs"
+  },
+  "actions": {
+    "send_frm0356_initial": "Send the initial FRM-0356",
+    "send_strategy_and_comms_copy": "Send the strategy and the communications copy",
+    "launch": "Launch the recall",
+    "track_consignees_and_end": "Track consignees and end",
+    "send_final_report": "Send the final report",
+    "close": "Close",
+    "none": "None",
+    "triage": "Triage the complaint",
+    "notify_licensor": "Notify the licensor",
+    "record_licensor_response": "Record the licensor response",
+    "define_capa": "Define the CAPA",
+    "confirm_or_dismiss": "Confirm or dismiss the signal",
+    "post_on_hps": "Post on the shortages website",
+    "post_updates": "Post updates",
+    "qualify_or_report_police": "Qualify or report to police",
+    "qualify": "Qualify the incident",
+    "report_police": "Report to police",
+    "record_explained_loss": "Record the explained loss",
+    "report_minister": "Report to the Minister",
+    "investigate": "Complete the investigation",
+    "waive_deadlines": "Waive the deadlines"
+  },
+  "indicators": {
+    "deadlines": {
+      "missed": "Missed deadlines",
+      "due_24h": "Deadlines within 24 h"
+    },
+    "recalls": {
+      "open": "Open recalls",
+      "consignees_notified_pct": "% consignees notified",
+      "consignees_responded_pct": "% consignees responded"
+    },
+    "shortages": {
+      "open": "Open shortages"
+    },
+    "complaints": {
+      "open": "Open complaints"
+    },
+    "rsd": {
+      "incidents_open": "Open CDSR incidents"
+    },
+    "returns": {
+      "quarantined": "Returns in quarantine"
+    },
+    "imports": {
+      "stale": "Imports older than 24 h"
+    }
+  },
+  "reportTypes": {
+    "initial_24h": "Initial FRM-0356",
+    "additional_info": "Additional information",
+    "comms_prelaunch": "Communications copy",
+    "additional_comms": "Additional communications",
+    "strategy_72h": "Strategy (72 h)",
+    "preliminary_effectiveness": "Preliminary report",
+    "final_30d": "Final report",
+    "ordered_start": "Ordered recall start",
+    "ordered_end": "Ordered recall end"
   }
 }
