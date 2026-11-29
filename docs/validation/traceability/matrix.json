@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 133,
+    "covered": 142,
     "failing": 0,
-    "uncovered": 203,
+    "uncovered": 194,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 193,
-    "confirmedWithAnyTest": 127,
-    "confirmedWithExecutableTest": 127
+    "derogated": 184,
+    "confirmedWithAnyTest": 136,
+    "confirmedWithExecutableTest": 136
   },
   "byModule": {
     "m0": {
@@ -182,16 +182,16 @@
     },
     "m7": {
       "reqTotal": 42,
-      "covered": 7,
+      "covered": 16,
       "failing": 0,
-      "uncovered": 35,
+      "uncovered": 26,
       "toConfirm": 0,
       "confirmed": 42,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 35,
-      "confirmedWithAnyTest": 7,
-      "confirmedWithExecutableTest": 7
+      "derogated": 26,
+      "confirmedWithAnyTest": 16,
+      "confirmedWithExecutableTest": 16
     }
   },
   "requirements": [
@@ -7716,6 +7716,36 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-025 la barrière refuse tant que VSR, EFVP, matrice et couverture manquent",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-036 autorise la version validée (VSR approuvé, EFVP, matrice, tests)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m7-quality/store/prisma-store.db.test.ts::it::@REQ-M7-001 registre, version et matrice persistés ; barrière fermée sans VSR",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Déploiement refusé sans rapport de validation approuvé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m7/m7-01-validation.test.ts::it::REQ-M7-001 : une version ne passe à « validated » qu’avec un VSR approuvé",
           "type": "unit",
           "executable": true,
@@ -7770,9 +7800,16 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-004 @REQ-M7-011 seule l’AQ qualifie, après des OQ réussies exécutées par une autre personne",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-005",
@@ -7788,6 +7825,30 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-005 synchronisation : REQ inconnu refusé, disparition sans retrait refusée, retrait explicite publié",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m7-quality/store/prisma-store.db.test.ts::it::@REQ-M7-005 deuxième synchronisation : aucun changement, tests stables",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Échec de la CI pour un REQ confirmé sans test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m7/m7-01-validation.test.ts::it::REQ-M7-005 : une exécution de test est en ajout seulement (seule la revue est consignée)",
           "type": "unit",
@@ -7844,6 +7905,18 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Échec de la CI pour un REQ confirmé sans test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "tools/traceability/test/matrix.test.ts::it::@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
           "type": "unit",
           "executable": true,
@@ -7892,9 +7965,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-008 @REQ-M7-015 Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-009",
@@ -7910,6 +7996,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-009 un test en échec ou bloqué pour la version ferme la barrière",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "tools/traceability/test/test-collector.test.ts::it::@REQ-M7-009 JUnit : résultats et rapprochement exact (le pire résultat l’emporte)",
           "type": "unit",
@@ -7944,9 +8036,16 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-004 @REQ-M7-011 seule l’AQ qualifie, après des OQ réussies exécutées par une autre personne",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-012",
@@ -8007,6 +8106,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-008 @REQ-M7-015 Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "tools/traceability/test/matrix.test.ts::it::@REQ-M7-015 cliquet des dérogations ; mode strict ; écriture des sorties",
           "type": "unit",
@@ -8153,9 +8264,16 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-024 : la saisie rétrospective est vérifiée par une seconde personne",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-025",
@@ -8168,9 +8286,28 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-025 la barrière refuse tant que VSR, EFVP, matrice et couverture manquent",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Déploiement refusé sans rapport de validation approuvé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-026",
@@ -8198,9 +8335,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-027 : une CAPA n’est close qu’après une vérification d’efficacité concluante",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-027 : une déviation planifiée n’est appliquée qu’après approbation",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-028",
@@ -8302,6 +8452,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-033 : une demande d’inspecteur est due dans au plus 72 h",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -8346,9 +8502,40 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-036 autorise la version validée (VSR approuvé, EFVP, matrice, tests)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-036 @REQ-M7-040 M7_EFVP_BEFORE_GO_LIVE : système à PII sans EFVP approuvée → refus",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/db/test/m7/m7-03-privacy.test.ts::it::REQ-M7-040 @REQ-M7-036 : un flux hors Québec n’est actif qu’avec une EFVP approuvée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-037",
@@ -8391,9 +8578,16 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-2.1,%20r.%203.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "packages/db/test/m7/m7-03-privacy.test.ts::it::REQ-M7-039 : le registre est conservé au moins 5 ans après la prise de connaissance",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-040",
@@ -8406,9 +8600,34 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-2.1,%20r.%203.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-036 @REQ-M7-040 M7_EFVP_BEFORE_GO_LIVE : système à PII sans EFVP approuvée → refus",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/db/test/m7/m7-03-privacy.test.ts::it::REQ-M7-040 @REQ-M7-036 : un flux hors Québec n’est actif qu’avec une EFVP approuvée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-041",
@@ -9008,6 +9227,78 @@
       "filePath": "apps/api/src/m1-icsr/validity/validity.test.ts",
       "title": "@REQ-M1-034 tout employé crée un intake ; numéro BIO-INT, audit, événement sans PII",
       "reqCodes": ["REQ-M1-034"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-025 la barrière refuse tant que VSR, EFVP, matrice et couverture manquent",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/releases/validation.service.test.ts",
+      "title": "@REQ-M7-001 @REQ-M7-025 la barrière refuse tant que VSR, EFVP, matrice et couverture manquent",
+      "reqCodes": ["REQ-M7-001", "REQ-M7-025"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-036 autorise la version validée (VSR approuvé, EFVP, matrice, tests)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/releases/validation.service.test.ts",
+      "title": "@REQ-M7-001 @REQ-M7-036 autorise la version validée (VSR approuvé, EFVP, matrice, tests)",
+      "reqCodes": ["REQ-M7-001", "REQ-M7-036"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-004 @REQ-M7-011 seule l’AQ qualifie, après des OQ réussies exécutées par une autre personne",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/releases/validation.service.test.ts",
+      "title": "@REQ-M7-004 @REQ-M7-011 seule l’AQ qualifie, après des OQ réussies exécutées par une autre personne",
+      "reqCodes": ["REQ-M7-004", "REQ-M7-011"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-005 synchronisation : REQ inconnu refusé, disparition sans retrait refusée, retrait explicite publié",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/releases/validation.service.test.ts",
+      "title": "@REQ-M7-005 synchronisation : REQ inconnu refusé, disparition sans retrait refusée, retrait explicite publié",
+      "reqCodes": ["REQ-M7-005"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-009 un test en échec ou bloqué pour la version ferme la barrière",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/releases/validation.service.test.ts",
+      "title": "@REQ-M7-009 un test en échec ou bloqué pour la version ferme la barrière",
+      "reqCodes": ["REQ-M7-009"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-036 @REQ-M7-040 M7_EFVP_BEFORE_GO_LIVE : système à PII sans EFVP approuvée → refus",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/releases/validation.service.test.ts",
+      "title": "@REQ-M7-036 @REQ-M7-040 M7_EFVP_BEFORE_GO_LIVE : système à PII sans EFVP approuvée → refus",
+      "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/store/prisma-store.db.test.ts::it::@REQ-M7-001 registre, version et matrice persistés ; barrière fermée sans VSR",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/store/prisma-store.db.test.ts",
+      "title": "@REQ-M7-001 registre, version et matrice persistés ; barrière fermée sans VSR",
+      "reqCodes": ["REQ-M7-001"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/store/prisma-store.db.test.ts::it::@REQ-M7-005 deuxième synchronisation : aucun changement, tests stables",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/store/prisma-store.db.test.ts",
+      "title": "@REQ-M7-005 deuxième synchronisation : aucun changement, tests stables",
+      "reqCodes": ["REQ-M7-005"]
     },
     {
       "key": "apps/api/test/api.test.ts::describe::REQ-M0-003 : santé, inventaire et OpenAPI",
@@ -10162,6 +10453,78 @@
       "reqCodes": ["REQ-M6-001", "REQ-M6-013", "REQ-M6-037"]
     },
     {
+      "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts",
+      "title": "@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
+      "reqCodes": ["REQ-M7-001", "REQ-M7-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts",
+      "title": "@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-007"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-008 @REQ-M7-015 Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts",
+      "title": "@REQ-M7-008 @REQ-M7-015 Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+      "reqCodes": ["REQ-M7-008", "REQ-M7-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts",
+      "title": "@REQ-M7-036 @REQ-M7-040 Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+      "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.feature",
+      "title": "Scénario: Déploiement refusé sans EFVP approuvée pour un système qui traite des renseignements personnels",
+      "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Déploiement refusé sans rapport de validation approuvé",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.feature",
+      "title": "Scénario: Déploiement refusé sans rapport de validation approuvé",
+      "reqCodes": ["REQ-M7-001", "REQ-M7-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.feature",
+      "title": "Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
+      "reqCodes": ["REQ-M7-008", "REQ-M7-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/validation.feature::Scénario: Échec de la CI pour un REQ confirmé sans test",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/validation.feature",
+      "title": "Scénario: Échec de la CI pour un REQ confirmé sans test",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-007"]
+    },
+    {
       "key": "apps/web/tests/e2e/documents.spec.ts::test::@REQ-M0-027 @REQ-M0-028 @REQ-M0-031 @REQ-M0-032 @REQ-M0-047 créer → réviser → approuver → PDF/A",
       "type": "e2e",
       "executable": true,
@@ -10907,6 +11270,60 @@
       "filePath": "packages/db/test/m7/m7-01-validation.test.ts",
       "title": "REQ-M7-022 : aucune suppression physique",
       "reqCodes": ["REQ-M7-022"]
+    },
+    {
+      "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-024 : la saisie rétrospective est vérifiée par une seconde personne",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m7/m7-02-quality.test.ts",
+      "title": "REQ-M7-024 : la saisie rétrospective est vérifiée par une seconde personne",
+      "reqCodes": ["REQ-M7-024"]
+    },
+    {
+      "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-027 : une CAPA n’est close qu’après une vérification d’efficacité concluante",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m7/m7-02-quality.test.ts",
+      "title": "REQ-M7-027 : une CAPA n’est close qu’après une vérification d’efficacité concluante",
+      "reqCodes": ["REQ-M7-027"]
+    },
+    {
+      "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-027 : une déviation planifiée n’est appliquée qu’après approbation",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m7/m7-02-quality.test.ts",
+      "title": "REQ-M7-027 : une déviation planifiée n’est appliquée qu’après approbation",
+      "reqCodes": ["REQ-M7-027"]
+    },
+    {
+      "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-033 : une demande d’inspecteur est due dans au plus 72 h",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m7/m7-02-quality.test.ts",
+      "title": "REQ-M7-033 : une demande d’inspecteur est due dans au plus 72 h",
+      "reqCodes": ["REQ-M7-033"]
+    },
+    {
+      "key": "packages/db/test/m7/m7-03-privacy.test.ts::it::REQ-M7-039 : le registre est conservé au moins 5 ans après la prise de connaissance",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m7/m7-03-privacy.test.ts",
+      "title": "REQ-M7-039 : le registre est conservé au moins 5 ans après la prise de connaissance",
+      "reqCodes": ["REQ-M7-039"]
+    },
+    {
+      "key": "packages/db/test/m7/m7-03-privacy.test.ts::it::REQ-M7-040 @REQ-M7-036 : un flux hors Québec n’est actif qu’avec une EFVP approuvée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m7/m7-03-privacy.test.ts",
+      "title": "REQ-M7-040 @REQ-M7-036 : un flux hors Québec n’est actif qu’avec une EFVP approuvée",
+      "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
     },
     {
       "key": "packages/deadlines/test/compute/acceptance.test.ts::it::@REQ-M0-064 @REQ-M0-065 15 jours civils, politique none : 2027-06-24 23:59:59 HE malgré la Fête nationale",

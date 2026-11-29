@@ -5,5 +5,33 @@
   },
   "nav": {
     "main": "Quality and compliance"
+  },
+  "errors": {
+    "not_found": "Record not found.",
+    "release_exists": "This version already exists.",
+    "release_not_candidate": "The release is no longer a candidate.",
+    "vsr_version_not_signed": "The validation report is not frozen (review not completed).",
+    "vsr_signature_mismatch": "The signature is not on this validation report or does not mean “approved”.",
+    "matrix_missing": "Generate the release traceability matrix first.",
+    "connector_oq_missing": "OQ execution not found for this connector.",
+    "connector_oq_failed": "An OQ execution did not pass.",
+    "connector_self_approval": "A test executor cannot approve the qualification.",
+    "spec_malformed": "Malformed specification: invalid requirements table.",
+    "unknown_requirement": "A test cites an unknown requirement.",
+    "requirement_disappeared": "A requirement disappeared without explicit withdrawal.",
+    "invalid_input": "Invalid data.",
+    "esign_unavailable": "Electronic signature is unavailable."
+  },
+  "entities": {
+    "requirement_registry": "Requirement registry",
+    "test_registry": "Test registry",
+    "release": "Release",
+    "traceability_snapshot": "Traceability snapshot",
+    "connector_qualification": "Connector qualification"
+  },
+  "retention": {
+    "quality_records": {
+      "title": "Quality and validation records (duration to be set)"
+    }
   }
 }

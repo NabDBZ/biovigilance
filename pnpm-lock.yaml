@@ -80,6 +80,9 @@ importers:
       '@biovigil/tasks':
         specifier: workspace:*
         version: link:../../packages/tasks
+      '@biovigil/tools-traceability':
+        specifier: workspace:*
+        version: link:../../tools/traceability
       '@fastify/multipart':
         specifier: 9.4.0
         version: 9.4.0
