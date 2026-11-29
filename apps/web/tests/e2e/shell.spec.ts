@@ -32,11 +32,11 @@ test('accueil FR : en-tête, navigation et file « À faire aujourd’hui » vid
     'aria-current',
     'page',
   );
-  // Entrées des modules M1 à M8 visibles pour la session factice (pv_head).
+  // Entrées des modules M1 à M8 visibles pour l'utilisateur connecté (`GET /me` : pv_specialist).
   for (const ns of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'] as const) {
     await expect(nav.getByRole('link', { name: fr[ns].nav.main, exact: true })).toBeVisible();
   }
-  // Filtrage par rôle : pv_head n'administre pas les utilisateurs.
+  // Filtrage par rôle : pv_specialist n'administre pas les utilisateurs.
   await expect(nav.getByRole('link', { name: fr.core.nav.adminUsers })).toHaveCount(0);
 
   const today = page.getByRole('region', { name: fr.core.widgets.today.title });
@@ -79,17 +79,36 @@ test('lien d’évitement et menu utilisateur au clavier', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#contenu-principal$/);
 
-  const name = fr.core.userMenu.demoUser;
+  // Utilisateur connecté (`GET /me` de l'API simulée), pas un libellé de démonstration.
+  const name = 'Camille Rédactrice (synthétique)';
   const button = page.getByRole('button', {
     name: fr.core.userMenu.button.replace('{name}', name),
   });
   await expect(button).toHaveAttribute('aria-expanded', 'false');
   await button.click();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByText(fr.core.roles.pv_head)).toBeVisible();
+  await expect(page.getByText(fr.core.roles.pv_specialist)).toBeVisible();
+  await expect(page.getByText('redaction@exemple.test')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(button).toHaveAttribute('aria-expanded', 'false');
   await expect(button).toBeFocused();
+});
+
+test('en-tête et navigation suivent l’utilisateur connecté (AQ)', async ({ page, context }) => {
+  await context.addCookies([
+    { name: 'bv_mock_user', value: 'reviewer', domain: '127.0.0.1', path: '/' },
+  ]);
+  await page.goto('/fr');
+  const button = page.getByRole('button', {
+    name: fr.core.userMenu.button.replace('{name}', 'Dominique Réviseure AQ (synthétique)'),
+  });
+  await expect(button).toBeVisible();
+  await button.click();
+  await expect(page.getByText(fr.core.roles.qa, { exact: true })).toBeVisible();
+  const nav = page.getByRole('navigation', { name: fr.core.nav.label });
+  // L'AQ approuve la configuration (core.settings.approve) mais n'administre pas les utilisateurs.
+  await expect(nav.getByRole('link', { name: fr.core.nav.adminConfig })).toBeVisible();
+  await expect(nav.getByRole('link', { name: fr.core.nav.adminUsers })).toHaveCount(0);
 });
 
 for (const locale of ['fr', 'en'] as const) {

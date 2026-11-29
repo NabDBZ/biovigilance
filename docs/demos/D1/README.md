@@ -29,7 +29,11 @@ node tools/dev/demo/d1-walkthrough.cjs         # parcours automatisé, captures 
 
 Ou à la main : `docs/DEMARRAGE_LOCAL.md` §5.
 
-## Défauts constatés (à corriger, n'empêchent pas la démo)
+## Défauts constatés (corrigés sur `feat/m0-suite`, 2026-11-29)
+
+Les trois défauts ci-dessous sont corrigés : en-tête et navigation sur `GET /me` (coquille web),
+nom imprimé de l'acteur dans l'historique d'audit (`userDisplayNameResolver`), `GET /templates`,
+`GET /merge-fields` et résolution des champs fusionnés par `PrismaM0MergeSources` (API).
 
 1. **En-tête** : la coquille web affiche « Utilisateur de démonstration » au lieu de l'utilisateur
    connecté (session factice de M0-10 non branchée sur `GET /me`).

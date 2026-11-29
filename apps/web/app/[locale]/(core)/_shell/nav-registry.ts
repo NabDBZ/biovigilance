@@ -90,9 +90,16 @@ export class NavRegistry {
     );
   }
 
+  /** Toutes les entrées regroupées par section (filtrage côté client par la session). */
+  sections(): { section: NavSection; items: NavItem[] }[] {
+    return this.sectionsFor(null);
+  }
+
   /** Entrées visibles regroupées par section (sections vides omises). */
-  sectionsFor(permissions: ReadonlySet<string>): { section: NavSection; items: NavItem[] }[] {
-    const visible = this.visibleFor(permissions);
+  sectionsFor(
+    permissions: ReadonlySet<string> | null,
+  ): { section: NavSection; items: NavItem[] }[] {
+    const visible = permissions ? this.visibleFor(permissions) : this.all();
     return NAV_SECTIONS.map((section) => ({
       section,
       items: visible.filter((item) => item.section === section),

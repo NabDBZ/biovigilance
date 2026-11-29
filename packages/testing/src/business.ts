@@ -49,6 +49,7 @@ export * from './tasks/tasks.js';
 export * from './search/search.js';
 export * from './notifications/notifications.js';
 export * from './msw/handlers.js';
+export * from './msw/platform-handlers.js';
 
 /** Options de {@link createInMemoryBusiness}. */
 export interface InMemoryBusinessOptions {

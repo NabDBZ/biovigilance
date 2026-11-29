@@ -16,9 +16,11 @@
     "profile": "Mon profil",
     "preferences": "Préférences",
     "signOut": "Se déconnecter",
-    "demoUser": "Utilisateur de démonstration",
-    "demoNotice": "Session factice de développement (la connexion Entra ID arrive au lot M0-11)",
-    "rolesLabel": "Rôles"
+    "rolesLabel": "Rôles",
+    "loading": "Chargement de la session…",
+    "sessionError": "Session indisponible",
+    "signIn": "Se connecter",
+    "noRole": "Aucun rôle attribué"
   },
   "roles": {
     "admin_system": "Administration du système",
