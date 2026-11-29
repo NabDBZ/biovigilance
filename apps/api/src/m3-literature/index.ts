@@ -27,6 +27,7 @@ export * from './events/subscriptions.js';
 export * from './period-summary/period-summary.service.js';
 export * from './imports/import.service.js';
 export * from './imports/parsers.js';
+export * from './local-sources/local-source.service.js';
 export * from './coverage/coverage.service.js';
 export * from './connectors/pubmed/eutils.js';
 export * from './connectors/pubmed/fake.js';

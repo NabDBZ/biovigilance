@@ -1,5 +1,10 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-12] Sources locales
+
+- `LocalSourceService` : `GET /sources`, `GET /sources/:id`, `PUT /sources/:id` (audit `config_change` ; API Embase refusée, QO-55), `GET /local-sources` (dernière revue, échéance), `POST /local-sources/:id/reviews` (« rien trouvé » ou articles saisis et dédoublonnés, nombre contrôlé, `SearchRecord` dans la transaction, preuve facultative), échéance `M3_LIT_LOCAL_SOURCE_REVIEW` satisfaite puis replanifiée (`reviewEveryDays`), planification initiale par la passe quotidienne.
+- Écart : `literature.run.completed` (annoncé au §7 pour la revue locale) n'est pas émis — sa charge utile exige une exécution et une stratégie ; la revue est tracée par le `SearchRecord`.
+
 ## Non publié — [M3-06] Import manuel (Embase et autres)
 
 - `ImportService` : étape 1 de l'assistant (`GET /runs/:id/import-instructions` : requête exacte, empreinte, fenêtre), `POST /runs/:id/import` — exécution `manual_pending` seulement, format admis par la source, fichier et **preuve** obligatoires (présents dans le stockage), date et heure d'exécution (ni future, ni antérieure à la fin de la fenêtre), nombre importé = nombre affiché sinon justification ; dédoublonnage, `SearchRecord`, `M3_LIT_MANUAL_IMPORT` satisfaite, cycle suivant planifié, audit `import` (empreinte du fichier).
