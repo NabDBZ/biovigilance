@@ -4,6 +4,9 @@ import { join } from 'node:path';
 
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 const BASE_URL = `http://127.0.0.1:${PORT}`;
+/** API simulée (gestionnaires MSW de `@biovigil/testing`, `tests/mock-api`). */
+const MOCK_API_PORT = Number(process.env.MOCK_API_PORT ?? 4010);
+const MOCK_API_URL = `http://127.0.0.1:${MOCK_API_PORT}`;
 
 /**
  * Chromium préinstallé : si la révision attendue par @playwright/test n'est pas présente dans
@@ -40,11 +43,22 @@ export default defineConfig({
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    // Construit l'application et ses paquets (@biovigil/ui, @biovigil/i18n), puis la sert.
-    command: `pnpm --filter "@biovigil/web..." run build && pnpm exec next start -p ${PORT}`,
-    url: `${BASE_URL}/fr`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 300_000,
-  },
+  webServer: [
+    {
+      // API simulée : documents, signatures (réauthentification simulée), exports, échéances.
+      command: 'pnpm exec tsx tests/mock-api/server.ts',
+      url: `${MOCK_API_URL}/health`,
+      env: { MOCK_API_PORT: String(MOCK_API_PORT), E2E_PORT: String(PORT) },
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    {
+      // Construit l'application et ses paquets (@biovigil/ui, @biovigil/i18n), puis la sert.
+      command: `pnpm --filter "@biovigil/web..." run build && pnpm exec next start -p ${PORT}`,
+      url: `${BASE_URL}/fr`,
+      env: { NEXT_PUBLIC_API_BASE_URL: MOCK_API_URL },
+      reuseExistingServer: !process.env.CI,
+      timeout: 300_000,
+    },
+  ],
 });

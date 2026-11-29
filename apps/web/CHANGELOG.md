@@ -1,5 +1,37 @@
 # Changelog — @biovigil/web
 
+## 0.3.0 — M0-35 Bibliothèque, fiche document, signature (2026-11-29)
+
+- **E5 Bibliothèque** (`/documents`) : filtres type, statut, produit, DIN, langue et recherche
+  (numéro, titre) ; liste avec état et version. **Création** (`/documents/new`) depuis un gabarit
+  signé ou un document vide, avec langue, confidentialité, plan de classement, produit rattaché et
+  plan de signature (signification + rôle par étape).
+- **E6 Fiche document** (`/documents/[id]`) : suivi de la progression (état, échéance
+  `CORE_SIGNATURE_STEP` avec `Countdown`, responsable, prochaine action), métadonnées, versions,
+  plan de signature, signatures (nom imprimé, signification, date HE, hachage, invalidation),
+  rendus (DOCX à la demande, PDF/A de la version signée), rattachements, historique d'audit
+  (document, versions, signatures ; lecture seule). Bandeau de version signée verrouillée.
+- **E7 Éditeur** (`/documents/[id]/edit`) : la source de démonstration de M0-30 est remplacée par
+  l'API ; enregistrement à révision optimiste (`CONFLICT` signalé, rechargement), soumission en
+  revue avec rappel du plan de signature ; version figée ou signée en lecture seule.
+- **E9 Signature** (`/documents/[id]/sign`) : manifestation (signification et énoncé FR/EN, nom
+  imprimé, cible et hachage SHA-256 calculé par le serveur, échéance du défi, déclaration),
+  redirection vers la réauthentification OIDC, retour `/documents/sign/callback` (échange du code,
+  signature, résultat) ; rejet avec motif.
+- **Client API typé** (`documents/_lib/api-client.ts`) sur les schémas de `@biovigil/contracts`
+  (entrées et réponses validées) ; URL configurable `NEXT_PUBLIC_API_BASE_URL` (vide : même origine).
+- **API simulée** `tests/mock-api` (`pnpm --filter @biovigil/web mock-api`, `dev:mock`) :
+  gestionnaires MSW de `@biovigil/testing` servis en HTTP, utilisateurs fictifs (témoin
+  `bv_mock_user`), IdP simulé.
+- Tests : Vitest (progression, filtres, client contre MSW) ; Playwright : parcours D1 (créer,
+  éditer, soumettre, signer `reviewed` puis `approved`, version verrouillée, PDF/A téléchargé),
+  rejet, conflit de révision, filtres, axe-core FR/EN sur chaque écran. Captures FR ×2 dans
+  `tests/screenshots/`.
+- Dettes : demande de contrat `docs/contract-requests/2026-11-29-m0-documents-ui.md` (contenu d'une
+  version, identifiant des étapes, historique des versions, filtres, aperçu des champs,
+  gestionnaires MSW manquants, plan de classement). L'en-tête affiche encore la session factice de
+  la coquille (M0-11), distincte de l'utilisateur de l'API simulée.
+
 ## 0.2.0 — M0-30 Éditeur TipTap de base (2026-11-29)
 
 - Écran E7 en démonstration : `/[locale]/documents/[id]/edit` charge un document **synthétique**
