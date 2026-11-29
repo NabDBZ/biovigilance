@@ -16,10 +16,14 @@ import {
   type DeadlineService,
   type HolidayProvider,
   type ModuleCode,
+  type ObjectStore,
+  type BiovigilModuleManifest,
+  type SettingsService,
   type PiiCrypto,
   type RequestContext,
   type TxRequestContext,
 } from '@biovigil/contracts';
+import { BiovigilError } from '@biovigil/contracts';
 import { InMemoryHolidayProvider } from '@biovigil/deadlines';
 import type { PrismaClient } from '@prisma/client';
 
@@ -36,6 +40,8 @@ export interface PlatformTokensOptions {
   db: PrismaClient;
   transactions: CoreTransactionRunner;
   pii?: PiiCrypto;
+  /** Stockage objet WORM (`CORE_SERVICE_TOKENS.storage`). */
+  storage?: ObjectStore;
   /** Service des échéances (vue par module : `forModule(m)`, INT-03). */
   deadlines?: { forModule(module: ModuleCode): DeadlineService };
   /** Jeton Nest de l'`EsignService` (module des signatures, non global). */
@@ -45,6 +51,30 @@ export interface PlatformTokensOptions {
   /** Modules du socle à ré-exporter (signatures, tâches, référentiels). */
   reexport: DynamicModule[];
   now?: () => Date;
+  /** Réglages déjà fournis par le socle ; à défaut, valeurs prudentes des manifestes. */
+  settings?: SettingsService;
+  manifests?: readonly BiovigilModuleManifest[];
+}
+
+/**
+ * Réglages en lecture seule tant que le service de configuration n'est pas livré : chaque
+ * indicateur vaut sa **valeur prudente** déclarée au manifeste (INT-15) ; aucun changement.
+ */
+export function prudentSettings(manifests: readonly BiovigilModuleManifest[]): SettingsService {
+  const defaults = new Map<string, unknown>();
+  for (const m of manifests)
+    for (const f of m.featureFlags ?? []) defaults.set(f.key, f.prudentDefault);
+  return {
+    async get() {
+      throw new BiovigilError('NOT_FOUND', 'errors.settings.not_configured');
+    },
+    async flag(key: string) {
+      return defaults.get(key) === true;
+    },
+    async proposeChange() {
+      throw new BiovigilError('INVALID_STATE', 'errors.settings.not_configured');
+    },
+  } as SettingsService;
 }
 
 /** Charge les jours fériés approuvés. */
@@ -70,8 +100,19 @@ export class PlatformTokensModule {
     const providers: Provider[] = [
       { provide: CORE_SERVICE_TOKENS.transactions, useValue: options.transactions },
       { provide: CORE_SERVICE_TOKENS.clock, useValue: clock },
+      ...(options.settings
+        ? []
+        : [
+            {
+              provide: CORE_SERVICE_TOKENS.settings,
+              useValue: prudentSettings(options.manifests ?? []),
+            },
+          ]),
       { provide: CORE_HOLIDAYS_TOKEN, useFactory: () => loadHolidayProvider(options.db) },
       ...(options.pii ? [{ provide: CORE_SERVICE_TOKENS.pii, useValue: options.pii }] : []),
+      ...(options.storage
+        ? [{ provide: CORE_SERVICE_TOKENS.storage, useValue: options.storage }]
+        : []),
       ...(options.deadlines
         ? [{ provide: CORE_SERVICE_TOKENS.deadlines, useValue: options.deadlines }]
         : []),

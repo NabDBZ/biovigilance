@@ -6,6 +6,7 @@
  *
  * @packageDocumentation
  */
+import { z } from 'zod';
 import {
   criticalFieldDefSchema,
   entityTypeSchema,
@@ -20,6 +21,14 @@ import {
 import { satisfiesRange } from './semver.js';
 
 /** Contrôles d'un manifeste ; liste vide = conforme. Les messages ne contiennent que des codes. */
+/**
+ * Permission d'un manifeste : forme du socle, plus les rôles soumis à une condition ABAC (◐)
+ * déclarés par les modules (`conditionalRoles`, M1, M2, M7).
+ */
+const manifestPermissionSchema = permissionDefSchema.extend({
+  conditionalRoles: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).optional(),
+});
+
 export function validateManifest(
   manifest: BiovigilModuleManifest,
   contractsVersion: string,
@@ -41,7 +50,7 @@ export function validateManifest(
   const prefix = `${permissionPrefixFor(m)}.`;
   const seenPerms = new Set<string>();
   for (const p of manifest.permissions) {
-    if (!permissionDefSchema.safeParse(p).success) {
+    if (!manifestPermissionSchema.safeParse(p).success) {
       errors.push(`[PERMISSION_FORMAT] ${m} : ${String(p.code)}`);
     } else if (!p.code.startsWith(prefix)) {
       errors.push(`[PERMISSION_PREFIX] ${m} : ${p.code} doit commencer par ${prefix}`);
