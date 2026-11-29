@@ -2,6 +2,21 @@
 
 ## Non publié
 
+### [M2-04] Planificateur des RSA
+
+- `AsrScheduler` : création anticipée (horizon d'un an) et idempotente des rapports à
+  l'approbation du calendrier et à chaque cycle (`BIO-ASR-AAAA-NNNN`, `retentionUntil` =
+  création + 25 ans, échéance `M2_HC_ASR_DLP` explicite à la fin de la DLP, `safety.report.scheduled`) ;
+  gel passé la DLP (`data_locked`, DLP satisfaite à la fin de la DLP, `M2_HC_ASR_FINALIZE_70D`
+  à 70 j, `safety.report.data_locked`) ; `POST /reports/{id}/lock` (pv_head) ; abonnement
+  `m2.din_status_schedule` (dormant : maintien ; tous les DIN annulés : plus de nouveau rapport).
+- Travailleur : `apps/worker/src/m2/asr-scheduler.ts` (file BullMQ répétée, pilote sans Redis).
+  **Non branché dans `worker.ts`** (aucun registre de modules du travailleur).
+- Acceptation : `planification.feature` (REQ-M2-009, 010, 012).
+- Limites : délai de finalisation de 70 j aussi pour une période de plus de 12 mois (valeur
+  prudente, variante non représentable) ; statut des DIN gardé en mémoire du processus (le
+  référentiel des présentations n'est pas encore lu par M2).
+
 ### [M2-03] Référentiel et calendriers
 
 - Socle du module : plateforme (`M2Platform`, UUID v7, erreurs `m2.errors.*`, audit, outbox,

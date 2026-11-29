@@ -10,7 +10,12 @@ import { Module, type DynamicModule, type FactoryProvider, type Provider } from 
 import type { M2Platform } from './common/platform.js';
 import { M2_TOKENS } from './common/tokens.js';
 import { M2_CONTROLLERS } from './m2-safety.controllers.js';
-import { createM2Services, type M2Services, type M2ServicesDeps } from './services.js';
+import {
+  createM2Services,
+  registerM2Subscriptions,
+  type M2Services,
+  type M2ServicesDeps,
+} from './services.js';
 import type { M2Store } from './store/store.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
@@ -44,6 +49,7 @@ function service(token: string, pick: (s: M2Services) => unknown): Provider {
 /** Services exposés sous leur jeton. */
 const SERVICE_TOKENS: [string, (s: M2Services) => unknown][] = [
   [M2_TOKENS.reference, (s) => s.reference],
+  [M2_TOKENS.scheduler, (s) => s.scheduler],
 ];
 
 /** Module Nest de M2. */
@@ -56,8 +62,12 @@ export class M2SafetyModule {
       {
         provide: M2_TOKENS.services,
         inject: [M2_TOKENS.platform, M2_TOKENS.store],
-        useFactory: (platform: M2Platform, store: M2Store) =>
-          config.services ?? createM2Services({ ...config.deps, platform, store }),
+        useFactory: (platform: M2Platform, store: M2Store) => {
+          if (config.services) return config.services;
+          const services = createM2Services({ ...config.deps, platform, store });
+          registerM2Subscriptions(platform, services);
+          return services;
+        },
       },
       ...SERVICE_TOKENS.map(([token, pick]) => service(token, pick)),
     ];

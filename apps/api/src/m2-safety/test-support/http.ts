@@ -82,7 +82,7 @@ export async function startM2TestApp(t: M2TestBed): Promise<M2TestApp> {
       const res = await fetch(`${url}${path}`, {
         method,
         headers: {
-          'content-type': 'application/json',
+          ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
           'x-test-actor': JSON.stringify(actor),
         },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),

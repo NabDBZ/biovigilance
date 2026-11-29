@@ -8,6 +8,7 @@
   },
   "errors": {
     "append_only": "Enregistrement en ajout seulement : modification refusée.",
+    "dlp_not_reached": "La DLP n'est pas encore passée : gel des données impossible.",
     "duplicate": "Enregistrement en double.",
     "duplicate_id": "Identifiant en double.",
     "duplicate_number": "Numéro en double.",
@@ -18,6 +19,8 @@
     "period_overlap": "Cette période chevauche une période existante du calendrier.",
     "platform_service_missing": "Service de plateforme non disponible.",
     "reference_date_not_found": "Aucune date de référence pour cette substance.",
+    "report_not_found": "Rapport introuvable.",
+    "report_not_scheduled": "Le rapport n'est plus à l'état planifié.",
     "schedule_already_approved": "Ce calendrier est déjà approuvé.",
     "schedule_changed": "Le calendrier a changé depuis la création du défi de signature.",
     "schedule_inactive": "Ce calendrier n'est plus actif.",

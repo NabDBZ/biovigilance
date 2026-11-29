@@ -8,6 +8,7 @@
   },
   "errors": {
     "append_only": "Append-only record: change refused.",
+    "dlp_not_reached": "The data lock point has not passed yet: data cannot be locked.",
     "duplicate": "Duplicate record.",
     "duplicate_id": "Duplicate identifier.",
     "duplicate_number": "Duplicate number.",
@@ -18,6 +19,8 @@
     "period_overlap": "This period overlaps an existing period of the schedule.",
     "platform_service_missing": "Platform service unavailable.",
     "reference_date_not_found": "No reference date for this substance.",
+    "report_not_found": "Report not found.",
+    "report_not_scheduled": "The report is no longer scheduled.",
     "schedule_already_approved": "This schedule is already approved.",
     "schedule_changed": "The schedule changed since the signature challenge was created.",
     "schedule_inactive": "This schedule is no longer active.",

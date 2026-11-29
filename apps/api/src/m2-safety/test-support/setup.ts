@@ -11,7 +11,12 @@ import { InMemoryHolidayProvider } from '@biovigil/deadlines';
 import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
 import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing/business';
 import type { M2Platform } from '../common/platform.js';
-import { createM2Services, type M2Services, type M2ServicesDeps } from '../services.js';
+import {
+  createM2Services,
+  registerM2Subscriptions,
+  type M2Services,
+  type M2ServicesDeps,
+} from '../services.js';
 import { InMemoryM2Store } from '../store/store.js';
 
 /** Substances et présentations synthétiques (UUID v7 fixes, aucun lien avec un produit réel). */
@@ -73,6 +78,7 @@ export function createM2TestBed(
   };
   const store = new InMemoryM2Store((tx, fn) => core.transactions.onRollback(tx, fn));
   const services = createM2Services({ ...deps, platform, store } as M2ServicesDeps);
+  registerM2Subscriptions(platform, services);
   const actors = new Map<string, RequestContext>();
   return {
     ...services,
