@@ -22,6 +22,7 @@ import { DestructionService } from './rsd/destruction/destruction.service.js';
 import { RsdRegisterService } from './rsd/registers/registers.service.js';
 import { RsdMonthlyService } from './rsd/monthly/monthly.service.js';
 import { ReturnService } from './returns/return.service.js';
+import { ImportService } from './imports/import.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -58,6 +59,7 @@ export interface M4Services {
   registers: RsdRegisterService;
   monthly: RsdMonthlyService;
   returns: ReturnService;
+  imports: ImportService;
 }
 
 /** Construit les services de M4. */
@@ -107,6 +109,7 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     registers: new RsdRegisterService(platform, store),
     monthly,
     returns,
+    imports: new ImportService(platform, store, shortages),
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),

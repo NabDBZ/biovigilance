@@ -2,6 +2,7 @@
 // pilote sans Redis. Données synthétiques.
 import { describe, expect, it } from 'vitest';
 import { InlineM4JobRunner } from '../src/m4/jobs.js';
+import { importPickupJob } from '../src/m4/imports/index.js';
 import { shortageForecastJob, torontoDay } from '../src/m4/shortage-forecast/index.js';
 import { lastDayOfMonth, previousPeriod, rsdMonthlyJob } from '../src/m4/rsd-monthly/index.js';
 import {
@@ -81,5 +82,33 @@ describe('M4 — rapport mensuel RSD (REQ-M4-050, REQ-M4-052)', () => {
     expect(calls).toEqual(['count:f1:2027-02-28', 'draft:f1:2027-02']);
     expect(lastDayOfMonth('2028-02-10')).toBe('2028-02-29');
     expect(previousPeriod('2027-01-03')).toBe('2026-12');
+  });
+});
+
+describe('M4 — relève SFTP des imports (§11.3)', () => {
+  it('dépose les fichiers accompagnés de leur manifeste et laisse les autres', async () => {
+    const files = [
+      '/inbound/m4/sales/sales_20270110_1.csv',
+      '/inbound/m4/sales/sales_20270110_1.csv.manifest.json',
+      '/inbound/m4/sales/sales_20270110_2.csv',
+    ];
+    const submitted: string[] = [];
+    const archived: string[] = [];
+    const runner = new InlineM4JobRunner([
+      importPickupJob({
+        list: async () => files,
+        read: async (p) => `contenu:${p}`,
+        archive: async (p) => {
+          archived.push(p);
+        },
+        submit: async (f) => {
+          submitted.push(f.name);
+        },
+      }),
+    ]);
+    await runner.runAll();
+    expect(submitted).toEqual(['sales_20270110_1.csv']);
+    expect(archived).toHaveLength(2);
+    expect(runner.reports[0]!.report).toEqual({ submitted: 1, skipped: 1 });
   });
 });

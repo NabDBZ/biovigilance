@@ -2,6 +2,20 @@
 
 ## Non publié
 
+### [M4-04] Pipeline d'import
+
+- `ImportService` : dépôt JSON (`POST /imports`), intégrité (SHA-256 du contenu canonique, unique :
+  dépôt idempotent), validation par les schémas de colonnes et contrôles de référence (DIN connu,
+  lot inconnu sans expiration, doublon, hors période, **solde négatif par lot et emplacement**) →
+  rejet du lot en entier ; avertissements `W_MISSING_WRITTEN_ORDER` (REQ-M4-061) et
+  `W_CUSTOMER_TYPE_NOT_PERMITTED` (art. 50) ; acceptation : lots, mouvements (mg calculés),
+  clients (contacts chiffrés), prévisions de demande, remplacement (`supersedes`), surveillance de
+  l'absence de vente, `supply.import.batch_received` / `batch_accepted`. Contrôleur `/imports`.
+- Travailleur : relève SFTP toutes les 15 minutes (`imports-sftp-pickup`, port SFTP).
+- À faire : stockage WORM du fichier source (les lignes en attente sont gardées en mémoire du
+  processus jusqu'à l'acceptation), multipart CSV, matérialisation de `licensor_supply` (code du
+  concédant → Partner), `backorders`, `inventory_snapshot`, rapprochement de clôture.
+
 ### [M4-10] Retours et commandes écrites
 
 - `ReturnService` : demande, commande écrite signée `approved` par une personne désignée RQ/RQS

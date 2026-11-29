@@ -23,6 +23,8 @@ import { InMemoryM4Store } from '../store/store.js';
 export const SYNTH_FACILITY_LICENCE = '019acb00-0000-7000-9000-0000004c0001' as UUID;
 /** Présentation (DIN fictif) synthétique. */
 export const SYNTH_PRESENTATION = '019acb00-0000-7000-9000-0000004d0001' as UUID;
+/** DIN fictif de la présentation synthétique. */
+export const SYNTH_DIN = '99000001';
 /** Substance désignée synthétique (« Bio-Oxycodone »). */
 export const SYNTH_SUBSTANCE = '019acb00-0000-7000-9000-0000004e0001' as UUID;
 /** Concédant synthétique. */
@@ -96,6 +98,9 @@ export function createM4TestBed(
   );
   const system = () => core.context({ actor: { kind: 'system', roles: [], permissions: [] } });
   const services = createM4Services({ platform, store, numbers, systemContext: system });
+  services.imports.presentations = {
+    presentationIdByDin: async (din) => (din === SYNTH_DIN ? SYNTH_PRESENTATION : undefined),
+  };
   const users = new Map<string, RequestContext>();
   const as = (...roles: string[]) => {
     const key = [...roles].sort().join(',');
