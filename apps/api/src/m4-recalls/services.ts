@@ -9,6 +9,7 @@ import type { M4NumberAllocator } from './common/numbering.js';
 import type { M4Platform } from './common/platform.js';
 import { registerM4Subscriptions } from './subscriptions.js';
 import type { M4Store } from './store/store.js';
+import { HhaService } from './hha/hha.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -22,13 +23,15 @@ export interface M4ServiceDeps {
 /** Services de M4. */
 export interface M4Services {
   complaints: ComplaintService;
+  hha: HhaService;
 }
 
 /** Construit les services de M4. */
 export function createM4Services(deps: M4ServiceDeps): M4Services {
   const { platform, store, numbers } = deps;
   const complaints = new ComplaintService(platform, store, numbers);
-  const services: M4Services = { complaints };
+  const hha = new HhaService(platform, store, numbers, complaints);
+  const services: M4Services = { complaints, hha };
   if (deps.subscribe !== false) registerM4Subscriptions(platform, store, services);
   return services;
 }

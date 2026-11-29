@@ -1,5 +1,12 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-06] ERS de M4
+
+- `schema/m4_complaints.prisma` (ajouté après M4-05) : `M4HealthHazardAssessment`, énumérations
+  `M4HhaDecision`, `M4RecallClass` ; ajout `decision_signature_id`, `created_at`. Migration
+  `20261129200600_m4_06_hha` : décision datée et signée, classe exigée pour un rappel, ERS décidée
+  immuable, aucune suppression ; `m4_complaint.hha_id` → ERS.
+
 ## Non publié — [M4-05] Plaintes qualité de M4
 
 - `schema/m4_complaints.prisma` : modèle `M4Complaint` (M4 §5) ; ajout `ae_handoff_at`

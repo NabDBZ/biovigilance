@@ -67,3 +67,38 @@ model M4Complaint {
   @@index([productPresentationId, lotId])
   @@map("m4_complaint")
 }
+
+// ═════════════════════════ ERS (lot M4-06, ajouté après M4-05) ═════════════════════════
+
+enum M4HhaDecision {
+  recall
+  no_recall
+  monitor
+}
+
+enum M4RecallClass {
+  I
+  II
+  III
+}
+
+model M4HealthHazardAssessment {
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  number              String         @unique
+  sourceType          String         @map("source_type")
+  sourceId            String?        @map("source_id") @db.Uuid
+  hazard              String
+  exposedPopulation   String         @map("exposed_population")
+  probability         String
+  severity            String
+  proposedClass       M4RecallClass? @map("proposed_class")
+  medicalNecessity    Json           @map("medical_necessity")
+  shortageRisk        Boolean        @map("shortage_risk")
+  decision            M4HhaDecision?
+  decidedAt           DateTime?      @map("decided_at") @db.Timestamptz(6)
+  decisionSignatureId String?        @map("decision_signature_id") @db.Uuid
+  documentVersionId   String?        @map("document_version_id") @db.Uuid
+  createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m4_health_hazard_assessment")
+}
