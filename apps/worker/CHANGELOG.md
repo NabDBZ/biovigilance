@@ -7,6 +7,7 @@
   `m7.offline_kit.daily` (trousse hors ligne) et `m7.guidance_watch.monthly` (veille des
   lignes directrices : texte normalisé, empreinte, alerte sur changement, tâche manuelle sur
   échec). **À brancher dans `worker.ts`** (aucun registre des modules du travailleur).
+
 ## Non publié — M2 suite (2026-11-29)
 
 - `modules/m2.ts` (`m2WorkerModule`, une ligne dans `WORKER_MODULES`) : `M2AsrQueue` dont le
@@ -14,6 +15,7 @@
   de service), et files répétées `m2-detection`, `m2-foreign-watch`, `m2-rmp-commitments`
   (`M2RepeatQueue`, `m2/api-jobs.ts`). Configuration : `M2_INTERNAL_API_URL`,
   `M2_WORKER_SERVICE_TOKEN` (absents : non démarré), `M2_JOBS_EVERY_MS`.
+
 ## Non publié — [M4-24] Module M4 du travailleur
 
 - `src/modules/m4.ts` (`m4WorkerModule`, une ligne dans `WORKER_MODULES`) : file BullMQ
