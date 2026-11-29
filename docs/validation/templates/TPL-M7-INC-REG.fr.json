@@ -1,0 +1,47 @@
+{
+  "code": "TPL-M7-INC-REG",
+  "version": "1.0",
+  "language": "fr",
+  "signatures": [],
+  "output": "pdfa_csv",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Registre des incidents de confidentialité"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Registre (8 éléments, art. 7)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.incidents.register"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

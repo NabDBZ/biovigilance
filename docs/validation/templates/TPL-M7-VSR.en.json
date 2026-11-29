@@ -1,0 +1,142 @@
+{
+  "code": "TPL-M7-VSR",
+  "version": "1.0",
+  "language": "en",
+  "signatures": [
+    "reviewed",
+    "approved"
+  ],
+  "output": "docx_pdfa",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Validation summary report (VSR)"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Results"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.vsr.results"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Gaps and validation deviations"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.vsr.deviations"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Residual risks"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.vsr.residualRisks"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Audit trail review frequency"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.vsr.auditTrailReviewFrequency"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Release decision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.vsr.decision"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

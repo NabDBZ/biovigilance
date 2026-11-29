@@ -1,5 +1,11 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-08] Gabarits de validation
+
+- `templates/validation-templates.ts` : les 18 gabarits du §10.1 (plan de validation, risques, URS, protocoles, rapport IQ, matrice, VSR, changement, déviation, CAPA, revue périodique, formation, dossier et réponse d'inspection, EFVP, registre des incidents, trousse de continuité, rapprochement) avec sections, champs fusionnés `m7.*`, sortie et plan de signature ; `toTiptap` (FR et EN, mêmes nœuds que les gabarits de M0 ; filigrane « Copie pour inspection » pour le dossier d'inspection).
+- `docs/validation/templates/<code>.<langue>.json` (36 fichiers) générés par `write-templates.ts` ; un test vérifie qu'ils sont à jour.
+- Écart : le dépôt des gabarits dans M0 `documents` (types de documents, résolveurs des champs `m7.*`) est à brancher par M0 (les gabarits de `packages/documents/templates` appartiennent à M0).
+
 ## Non publié — [M7-09] Inventaire et évaluation des risques ; [M7-12] Exécution OQ/PQ manuelle
 
 - `SystemsService` (`/systems`, `/systems/:id/risk-assessments`) : inventaire (catégorie GAMP, impact GxP, renseignements personnels, région, description, détenteurs du processus et du système distincts ; `validation.system.updated`) ; un changement de catégorie, d'impact, de PII ou de région d'un système validé le remet à `revalidation_required` ; évaluation des risques avec classe calculée (gravité × probabilité × détectabilité ; seuils internes prudents : élevé si gravité 5 ou indice ≥ 45, moyen si ≥ 15) qu'on ne peut pas sous-estimer, et effort de test par classe (`testEffort`).

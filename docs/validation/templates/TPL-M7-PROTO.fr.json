@@ -1,0 +1,51 @@
+{
+  "code": "TPL-M7-PROTO",
+  "version": "1.0",
+  "language": "fr",
+  "signatures": [
+    "authored",
+    "reviewed",
+    "approved"
+  ],
+  "output": "docx_pdfa",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Protocoles IQ/OQ/PQ et scripts manuels"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Cas, pas et résultats attendus"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.protocol.cases"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

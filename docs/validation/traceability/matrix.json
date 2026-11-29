@@ -9949,6 +9949,12 @@
           "result": "not_run"
         },
         {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "tools/traceability/test/matrix.test.ts::it::@REQ-M7-001 refuse en cas de doute (statut HTTP, réponse invalide, réseau)",
           "type": "unit",
           "executable": true,
@@ -10080,6 +10086,12 @@
         },
         {
           "key": "apps/api/src/m7-quality/store/prisma-store.db.test.ts::it::@REQ-M7-005 deuxième synchronisation : aucun changement, tests stables",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -10331,6 +10343,12 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -10393,6 +10411,12 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -10410,6 +10434,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
           "type": "acceptance",
@@ -10741,6 +10771,12 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -10792,6 +10828,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
           "type": "acceptance",
@@ -11376,6 +11418,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::it::REQ-M7-037 avis Loi 25 en anglais",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-037 @REQ-M7-039 @REQ-M7-038 @REQ-M7-034 Scénario: Incident de confidentialité à risque sérieux",
           "type": "acceptance",
@@ -12692,6 +12740,24 @@
       "filePath": "apps/api/src/m7-quality/store/prisma-store.db.test.ts",
       "title": "@REQ-M7-005 deuxième synchronisation : aucun changement, tests stables",
       "reqCodes": ["REQ-M7-005"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/templates/templates.test.ts",
+      "title": "REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-013", "REQ-M7-023"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/templates/templates.test.ts::it::REQ-M7-037 avis Loi 25 en anglais",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/templates/templates.test.ts",
+      "title": "REQ-M7-037 avis Loi 25 en anglais",
+      "reqCodes": ["REQ-M7-037"]
     },
     {
       "key": "apps/api/test/access-report.test.ts::it::REQ-M0-012 : rapport CSV daté des personnes autorisées, export audité ; PDF refusé",
@@ -18016,6 +18082,15 @@
       "filePath": "tools/dev/e2e/documents-real-api.spec.ts",
       "title": "REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",
       "reqCodes": ["REQ-M0-013", "REQ-M0-025"]
+    },
+    {
+      "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+      "type": "iq",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/iq/test/iq.test.ts",
+      "title": "REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+      "reqCodes": ["REQ-M7-001", "REQ-M7-010", "REQ-M7-012", "REQ-M7-021"]
     },
     {
       "key": "tools/m6-simulator/test/simulator.test.ts::it::@REQ-M6-008 FDA : MDN signé (MIC), accusé FDA (Core ID) puis ACK Receipt HC horodaté",
