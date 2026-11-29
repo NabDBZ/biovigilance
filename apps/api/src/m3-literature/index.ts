@@ -25,6 +25,8 @@ export * from './handoff/handoff.service.js';
 export * from './adapters/m1/http.js';
 export * from './events/subscriptions.js';
 export * from './period-summary/period-summary.service.js';
+export * from './imports/import.service.js';
+export * from './imports/parsers.js';
 export * from './coverage/coverage.service.js';
 export * from './connectors/pubmed/eutils.js';
 export * from './connectors/pubmed/fake.js';

@@ -19,6 +19,7 @@ import { RefusingWatermarker } from './copies/watermark.js';
 import { OutcomeService } from './outcomes/outcome.service.js';
 import { HandoffService } from './handoff/handoff.service.js';
 import { PeriodSummaryService } from './period-summary/period-summary.service.js';
+import { ImportService } from './imports/import.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -41,6 +42,7 @@ export interface M3Services {
   outcomes: OutcomeService;
   handoff: HandoffService;
   periodSummary: PeriodSummaryService;
+  imports: ImportService;
 }
 
 /** Construit les services de M3. */
@@ -76,5 +78,6 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
     outcomes,
     handoff,
     periodSummary,
+    imports: new ImportService(platform, store, runs),
   };
 }

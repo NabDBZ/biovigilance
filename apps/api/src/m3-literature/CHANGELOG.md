@@ -1,5 +1,11 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-06] Import manuel (Embase et autres)
+
+- `ImportService` : étape 1 de l'assistant (`GET /runs/:id/import-instructions` : requête exacte, empreinte, fenêtre), `POST /runs/:id/import` — exécution `manual_pending` seulement, format admis par la source, fichier et **preuve** obligatoires (présents dans le stockage), date et heure d'exécution (ni future, ni antérieure à la fin de la fenêtre), nombre importé = nombre affiché sinon justification ; dédoublonnage, `SearchRecord`, `M3_LIT_MANUAL_IMPORT` satisfaite, cycle suivant planifié, audit `import` (empreinte du fichier).
+- Analyseurs RIS, CSV (RFC 4180, `,` ou `;`) et XML Embase (structure **à confirmer**), XML PubMed (mode dégradé) ; exports synthétiques `tests/fixtures/m3/imports/`.
+- Option API Embase désactivée (`M3_EMBASE_API_ENABLED = false`, QO-55). Écran de l'assistant : lot M3-15.
+
 ## Non publié — [M3-14] Synthèse de période (vers M2)
 
 - `PeriodSummaryService` : `GET /period-summary?substanceId&from&to&asOf` (compte de service M2 ; aucune PII ; reproductible à `asOf`) — couverture sans écart par source, exécutions avec `SearchRecord`, cas (jour 0, lien M1), signaux, constats RSA, études sur données secondaires ; consommation de `safety.report.data_locked` : échéance `M3_LIT_PERIOD_SUMMARY` (10 j), document `TPL-M3-PERIOD-SUMMARY` en FR et EN, `literature.period_summary.ready` (`coverageOk`) ; échéance satisfaite si la couverture est complète, sinon ouverte jusqu'à la régénération (`POST /period-summaries/:id/regenerate`).
