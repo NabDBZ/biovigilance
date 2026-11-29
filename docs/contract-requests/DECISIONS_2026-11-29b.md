@@ -21,3 +21,10 @@ Demande : `2026-11-29-int-api-montage-m1-m6.md` et `2026-11-29-m1-m6-ack-payload
 | `DocumentService.getVersion` | **A** | Contrat socle (lecture seule), implémenté par `@biovigil/documents`. |
 | `conditionalRoles` dans `permissionDefSchema` | **A** | Contrat socle ; le chargeur de l'API l'accepte ; M7 rétablit ses permissions complètes. |
 | Classe de conservation des enregistrements M7 | **AM** | `M7_QUALITY_RECORDS_INDEFINITE` (conservation indéterminée, prudent, QO-64) inscrite au registre 04 comme classe de conservation (INT-10) en attendant la SOP de Biomed. |
+
+## M1 (2026-11-29, soir)
+
+| Demande | Décision | Détail |
+|---|---|---|
+| `2026-11-29-m1-esign-retour-module.md` (retour de réauthentification vers l'écran métier) | **A** | Champ facultatif `returnTo` (chemin relatif interne seulement, liste blanche de préfixes `/{locale}/…`, jamais d'URL absolue) dans le contexte de signature M0. |
+| `2026-11-29-m1-literature-descripteurs.md` (descripteurs structurés pour `POST /cases/from-literature`) | **AM** | Descripteurs structurés **facultatifs** ajoutés au corps (patient identifiable, déclarant, produit, réaction). S'ils manquent, le cas est créé en `validity_pending` avec une tâche de revue (aucune validité présumée) : valeur prudente. |
