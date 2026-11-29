@@ -68,3 +68,7 @@ prévus, les données réelles sont absentes.
   signature des instantanés de M5 (`baseline`/`approved`, `regulatory_item`/`reviewed`) déclarées
   à `@biovigil/esign` ; `conditionalRoles` rétabli au manifeste. Services facultatifs absents
   (signatures, tâches, documents, référentiels) : appel refusé (`INVALID_STATE`), jamais ignoré.
+- [M5-08] Registre des recherches (`searches/`) : `GET/POST /searches`, `GET /searches/:id`,
+  `POST /searches/:id/link` ; preuves déposées dans le stockage WORM de M0, SHA-256 consigné et
+  **revérifié à chaque lecture** (`HASH_MISMATCH`), filtres par source, période et texte ; un lien
+  vers un fait de référence ouvre `M5_FACT_REVALIDATION_90D`.

@@ -110,5 +110,46 @@ export class M5SourcesController {
   }
 }
 
+/** Registre des recherches (M5-08). */
+@Controller('api/v1/m5/searches')
+export class M5SearchesController {
+  constructor(@Inject(SERVICES) private readonly s: M5Services) {}
+
+  @Get()
+  @RequirePermission('m5.watch.read')
+  list(@Query() q: unknown, @Req() req: unknown) {
+    return this.s.searches.list(toServiceContext(req), q);
+  }
+
+  @Get(':id')
+  @RequirePermission('m5.watch.read')
+  get(@Param() p: unknown, @Req() req: unknown) {
+    return this.s.searches.get(toServiceContext(req), id(p));
+  }
+
+  @Post()
+  @RequirePermission('m5.search.record')
+  create(@Body() body: unknown, @Req() req: unknown, @Res({ passthrough: true }) reply: Reply) {
+    reply.status(201);
+    return this.s.searches.create(toServiceContext(req), body);
+  }
+
+  @Post(':id/link')
+  @RequirePermission('m5.search.record')
+  async link(
+    @Param() p: unknown,
+    @Body() body: unknown,
+    @Req() req: unknown,
+    @Res({ passthrough: true }) reply: Reply,
+  ) {
+    await this.s.searches.link(toServiceContext(req), id(p), body);
+    reply.status(204);
+  }
+}
+
 /** Contrôleurs de la veille et des concédants. */
-export const M5_VEILLE_CONTROLLERS = [M5LicensorsController, M5SourcesController];
+export const M5_VEILLE_CONTROLLERS = [
+  M5LicensorsController,
+  M5SourcesController,
+  M5SearchesController,
+];
