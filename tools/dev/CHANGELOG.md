@@ -1,5 +1,18 @@
 # Changelog — @biovigil/tools-dev
 
+## 0.2.0 (non publié) — INT-APP : application complète
+
+- Comptes de service synthétiques (`seed/synthetic-cross` : `svc_m1_icsr`, `svc_m2_safety`,
+  `svc_m3_literature`, `svc_m4_supply`, `svc_m7_quality`, permissions techniques seulement) ;
+  jetons de développement (bouchon `dev-stub`) générés à chaque démarrage dans
+  `.data/secrets.json` (`serviceTokens`) ; variables des modules injectées (`M2_*`, `M4_*`, …).
+- Jeu commun amorcé par `dev:all` : licence RSD synthétique (M4), autorités étrangères (M2),
+  sources bibliographiques (M3), catalogue des sources de M5 (toutes désactivées).
+- Simulateur M6 démarré en processus (boucle locale, `DEV_SIM_PORT`, défaut 4080) ; identités AS2
+  de bac à sable dans `.data/as2/` ; canal Canada Vigilance du bac à sable pointé vers lui.
+- Ports propres : `DEV_API_PORT`, `DEV_WEB_PORT`, `DEV_ISSUER_PORT`, `DEV_SIM_PORT`.
+- Travailleur démarré une fois l'API à l'écoute (ses tâches M2/M4 appellent l'API).
+
 ## 0.1.0 (non publié) — INT-D1
 
 - `pnpm dev:all` (`src/dev-all.ts`) : construction, base `biovigil_dev` (création, migrations, jeu

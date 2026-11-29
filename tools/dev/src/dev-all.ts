@@ -1,14 +1,21 @@
 /**
- * `pnpm dev:all` — démarrage local de bout en bout (démonstration D1), données 100 % synthétiques :
+ * `pnpm dev:all` — démarrage local de l'application complète (M0 à M7), données 100 %
+ * synthétiques :
  *
  * 1. construction des paquets (sauf `--skip-build`) ;
- * 2. base `biovigil_dev` créée au besoin, migrations, jeu synthétique, catalogue des rôles ;
- * 3. émetteur OIDC de développement (`DevOidcIssuer`, http://127.0.0.1:4100) : un compte par rôle,
- *    MFA simulée, page de choix du compte ;
- * 4. API (http://localhost:4000), travailleur et web (http://localhost:3000, `next dev`).
+ * 2. base `biovigil_dev` créée au besoin, migrations, jeu synthétique, jeu commun inter-modules
+ *    (`seed/synthetic-cross` : comptes de service `svc_*`, licence RSD, référentiels de M2 et M3),
+ *    catalogue des rôles ;
+ * 3. jetons de développement des comptes de service (`tools/dev/.data/secrets.json`) et variables
+ *    des modules (M1 à M7) ;
+ * 4. émetteur OIDC de développement (`DevOidcIssuer`) : un compte par rôle, MFA simulée ;
+ * 5. simulateur M6 (boucle locale ; canal Canada Vigilance du bac à sable) ;
+ * 6. API et web (`next dev`), puis travailleur une fois l'API à l'écoute, et données de
+ *    démonstration synthétiques par l'API (sauf `--no-demo`).
  *
- * Options : `--skip-build`, `--prepare-only` (base et comptes, sans lancer les processus),
- * `--no-web`. Arrêt : Ctrl+C (tous les processus sont arrêtés).
+ * Ports : `DEV_API_PORT` (4000), `DEV_WEB_PORT` (3000), `DEV_ISSUER_PORT` (4100), `DEV_SIM_PORT`
+ * (4080). Options : `--skip-build`, `--prepare-only` (base et comptes, sans lancer les
+ * processus), `--no-web`, `--no-demo`. Arrêt : Ctrl+C (tous les processus sont arrêtés).
  *
  * @packageDocumentation
  */
@@ -16,8 +23,18 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { DevOidcIssuer } from '@biovigil/identity/oidc';
-import { DEV_PORTS, buildDevEnv, loadOrCreateSecrets } from './env.js';
-import { REPO_ROOT, ensureDatabase, migrate, prepareDevData, seedSynthetic } from './prepare.js';
+import { seedDemoData } from './demo-data.js';
+import { buildDevEnv, devPorts, loadOrCreateSecrets, saveSecrets } from './env.js';
+import {
+  REPO_ROOT,
+  ensureDatabase,
+  migrate,
+  prepareDevData,
+  seedSynthetic,
+  seedSyntheticCross,
+} from './prepare.js';
+import { loadServiceAccounts, serviceAccountEnv } from './service-accounts.js';
+import { ensureAs2Identities, startDevSimulator } from './simulator.js';
 
 const args = new Set(process.argv.slice(2));
 /** Sortie de la console (CLI de développement). */
@@ -49,12 +66,29 @@ async function runToEnd(cmd: string[], env: Record<string, string>, name: string
   });
 }
 
+async function waitFor(url: string, timeoutMs = 240_000): Promise<boolean> {
+  const until = Date.now() + timeoutMs;
+  while (Date.now() < until && !stopping) {
+    try {
+      const res = await fetch(url);
+      if (res.status < 500) return true;
+    } catch {
+      /* pas encore prêt */
+    }
+    await new Promise((r) => setTimeout(r, 1_000));
+  }
+  return false;
+}
+
 let stopping = false;
 
 async function main(): Promise<void> {
   if (process.env.NODE_ENV === 'production') throw new Error('dev:all interdit en production');
   const dataDir = path.join(REPO_ROOT, 'tools/dev/.data');
-  const env = buildDevEnv({ dataDir, secrets: loadOrCreateSecrets(dataDir) }, process.env);
+  const ports = devPorts(process.env);
+  const secrets = loadOrCreateSecrets(dataDir);
+  const env = buildDevEnv({ dataDir, secrets, ports }, process.env);
+  const apiUrl = `http://localhost:${ports.api}`;
 
   if (!args.has('--skip-build') && !args.has('--prepare-only')) {
     log('construction des paquets (turbo)…');
@@ -66,28 +100,36 @@ async function main(): Promise<void> {
         '--filter=@biovigil/api^...',
         '--filter=@biovigil/worker^...',
         '--filter=@biovigil/web^...',
+        '--filter=@biovigil/m6-simulator...',
       ],
       env,
       'build',
     );
   }
 
-  log('base de données : création, migrations, jeu synthétique…');
+  log('base de données : création, migrations, jeux synthétiques…');
   if (await ensureDatabase(env.DATABASE_URL as string)) log('base créée');
   await migrate(env);
   await seedSynthetic(env);
+  await seedSyntheticCross(env);
   const prisma = new PrismaClient({ datasourceUrl: env.DATABASE_URL });
   const accounts = await prepareDevData(prisma, { issuer: env.DEV_OIDC_ISSUER_URL as string });
+  // Comptes de service : jetons de développement (bouchon dev-stub) et variables des modules.
+  const services = serviceAccountEnv(await loadServiceAccounts(prisma), apiUrl, process.env);
   await prisma.$disconnect();
+  saveSecrets(dataDir, { ...secrets, serviceTokens: services.tokens });
+  Object.assign(env, services.env);
+  const as2 = ensureAs2Identities(dataDir);
 
   out('\nComptes de test (synthétiques, MFA simulée) :');
   for (const a of accounts) out(`  ${a.hint.padEnd(20)} ${a.roles.join(', ')}`);
+  out(`Comptes de service : ${Object.keys(services.tokens).sort().join(', ')}`);
   if (args.has('--prepare-only')) return;
 
   const issuer = await new DevOidcIssuer({
     clientId: env.OIDC_CLIENT_ID as string,
     clientSecret: env.OIDC_CLIENT_SECRET as string,
-    port: DEV_PORTS.issuer,
+    port: ports.issuer,
   }).start();
   for (const a of accounts) {
     issuer.registerProfile(a.hint, {
@@ -97,35 +139,60 @@ async function main(): Promise<void> {
     });
   }
   log(`émetteur OIDC de développement : ${issuer.issuer}`);
+  const sim = await startDevSimulator({ files: as2, port: ports.sim, apiPort: ports.api });
+  log(`simulateur M6 (bac à sable) : ${sim.cvpUrl}`);
 
   const children = [
     pnpm(['--filter', '@biovigil/api', 'exec', 'tsx', 'src/main.ts'], env, 'API'),
-    pnpm(['--filter', '@biovigil/worker', 'exec', 'tsx', 'src/main.ts'], env, 'travailleur'),
     ...(args.has('--no-web')
       ? []
       : [
           pnpm(
-            ['--filter', '@biovigil/web', 'exec', 'next', 'dev', '-p', String(DEV_PORTS.web)],
+            ['--filter', '@biovigil/web', 'exec', 'next', 'dev', '-p', String(ports.web)],
             env,
             'web',
           ),
         ]),
   ];
-  out(`
-  Web       http://localhost:${DEV_PORTS.web}/fr/documents
-  Connexion http://localhost:${DEV_PORTS.api}/api/v1/m0/auth/login
-  Santé     http://localhost:${DEV_PORTS.api}/api/v1/health
-  OpenAPI   http://localhost:${DEV_PORTS.api}/api/v1/openapi.json
-`);
   const stop = () => {
     if (stopping) return;
     stopping = true;
     log('arrêt…');
     for (const c of children) c.kill('SIGTERM');
-    void issuer.stop().finally(() => setTimeout(() => process.exit(0), 1_000));
+    void Promise.allSettled([issuer.stop(), sim.close()]).finally(() =>
+      setTimeout(() => process.exit(0), 1_000),
+    );
   };
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
+
+  if (await waitFor(`${apiUrl}/api/v1/health`)) {
+    // Le travailleur appelle l'API (tâches de M2 et M4) : démarré une fois l'API à l'écoute.
+    children.push(
+      pnpm(['--filter', '@biovigil/worker', 'exec', 'tsx', 'src/main.ts'], env, 'travailleur'),
+    );
+    if (!args.has('--no-demo')) {
+      try {
+        const summary = await seedDemoData({ apiUrl, env });
+        log(`données de démonstration (SYNTHÉTIQUE) : ${summary.join(' ; ')}`);
+      } catch (error) {
+        log(
+          `données de démonstration incomplètes : ${error instanceof Error ? error.message : 'erreur'}`,
+        );
+      }
+    }
+    out(`
+  Web        http://localhost:${ports.web}/fr
+  Connexion  ${apiUrl}/api/v1/m0/auth/login
+  Santé      ${apiUrl}/api/v1/health
+  OpenAPI    ${apiUrl}/api/v1/openapi.json
+  Simulateur ${sim.cvpUrl}
+  Guide      docs/DEMARRAGE_LOCAL.md
+`);
+    log('prêt');
+  } else if (!stopping) {
+    log(`API injoignable sur ${apiUrl}`);
+  }
 }
 
 main().catch((error: unknown) => {

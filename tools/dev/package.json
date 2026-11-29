@@ -1,6 +1,6 @@
 {
   "name": "@biovigil/tools-dev",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Démarrage local de bout en bout (pnpm dev:all) : base, migrations, données synthétiques, émetteur OIDC de développement, API, travailleur et web.",
   "private": true,
   "type": "module",
@@ -14,7 +14,9 @@
   },
   "dependencies": {
     "@biovigil/esign": "workspace:*",
+    "@biovigil/gateway": "workspace:*",
     "@biovigil/identity": "workspace:*",
+    "@biovigil/m6-simulator": "workspace:*",
     "@prisma/client": "6.19.3",
     "pg": "8.16.3",
     "tsx": "4.20.6"

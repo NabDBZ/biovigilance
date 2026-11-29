@@ -1,5 +1,13 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [INT-APP] Jeu commun de l'application complète
+
+- `seed/synthetic-cross` : comptes de service `svc_m2_safety`, `svc_m3_literature`,
+  `svc_m7_quality` (permissions techniques seulement, jamais de signature) ; permissions de
+  `svc_m1_icsr` alignées sur son contexte de service ; licence RSD d'installation synthétique
+  (`regulatory_authorizations`, `SYNTH-RSD-0001`) ; catalogue des sources de M5 (désactivées) ;
+  appel des amorçages de M2 (autorités étrangères) et de M3 (sources bibliographiques).
+
 ## Non publié — [M4-23] Compte de service de M4 dans le jeu commun
 
 - `seed/synthetic-cross` : compte de service `svc_m4_supply` (`M4_SERVICE_ACCOUNT_ID`) avec
