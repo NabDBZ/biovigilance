@@ -3,6 +3,10 @@
  * prudente par défaut et demandes de changement **à deux personnes** (le demandeur ne peut pas
  * approuver), auditées (`config_change`) et publiées (`core.config.changed`).
  *
+ * Flags des modules (INT-15, contrats 0.3.0) : tant qu'aucune valeur n'est approuvée, `flag()`
+ * renvoie la valeur prudente **déclarée au manifeste** (`featureFlags[].prudentDefault`), puis
+ * les valeurs prudentes connues de M0 ({@link prudentFlagDefault}).
+ *
  * @packageDocumentation
  */
 import {
@@ -13,6 +17,7 @@ import {
   type AuthzService,
   type ConfigChangeTargetKind,
   type EventBus,
+  type FeatureFlagDef,
   type IsoInstant,
   type JsonValue,
   type RequestContext,
@@ -64,7 +69,8 @@ export interface InMemorySettingsDeps {
 /** Simulacre des paramètres et des flags. */
 export class InMemorySettingsService implements SettingsService {
   private readonly settings = new Map<string, JsonValue>();
-  private readonly flags = new Map<string, boolean>();
+  private readonly flags = new Map<string, JsonValue>();
+  private readonly declared = new Map<string, FeatureFlagDef>();
   private readonly requests = new Map<UUID, ConfigChangeRequestRecord>();
 
   constructor(private readonly deps: InMemorySettingsDeps) {
@@ -78,8 +84,41 @@ export class InMemorySettingsService implements SettingsService {
     return structuredClone(this.settings.get(key)) as SettingsRegistry[K];
   }
 
+  /**
+   * Valeur d'un flag booléen : valeur approuvée, sinon valeur prudente du manifeste, sinon
+   * valeur prudente de M0. Un flag déclaré non booléen (ex. `m1.hc_cv_format`) se lit par
+   * {@link flagValue}.
+   */
   async flag(key: string): Promise<boolean> {
-    return this.flags.get(key) ?? prudentFlagDefault(key);
+    const value = await this.flagValue(key);
+    if (typeof value !== 'boolean') {
+      throw new BiovigilError('VALIDATION', 'errors.settings.flag_not_boolean', { key });
+    }
+    return value;
+  }
+
+  /** Valeur d'un flag de toute nature (hors contrat) : approuvée, sinon valeur prudente. */
+  async flagValue(key: string): Promise<JsonValue> {
+    const approved = this.flags.get(key);
+    if (approved !== undefined) return structuredClone(approved);
+    const def = this.declared.get(key);
+    if (def) return structuredClone(def.prudentDefault);
+    return prudentFlagDefault(key);
+  }
+
+  /** Enregistre les flags déclarés par un manifeste (`featureFlags`, INT-15). */
+  registerFeatureFlags(flags: readonly FeatureFlagDef[] = []): void {
+    for (const f of flags) {
+      if (this.declared.has(f.key)) {
+        throw new BiovigilError('CONFLICT', 'errors.settings.duplicate_flag', { key: f.key });
+      }
+      this.declared.set(f.key, structuredClone(f));
+    }
+  }
+
+  /** Flags déclarés par les manifestes enregistrés. */
+  declaredFlags(): FeatureFlagDef[] {
+    return [...this.declared.values()].map((f) => structuredClone(f));
   }
 
   private currentValue(kind: ConfigChangeTargetKind, key: string): JsonValue | null {
@@ -96,10 +135,15 @@ export class InMemorySettingsService implements SettingsService {
   ): Promise<{ changeRequestId: UUID }> {
     const input = configChangeInputSchema.parse({ target, proposed, reason });
     await this.deps.authz().assert(ctx, CONFIG_CHANGE_PERMISSIONS[input.target.kind].propose);
-    if (input.target.kind === 'flag' && typeof input.proposed !== 'boolean') {
-      throw new BiovigilError('VALIDATION', 'errors.settings.flag_boolean', {
-        key: input.target.key,
-      });
+    if (input.target.kind === 'flag') {
+      // Même nature que la valeur prudente déclarée (booléen par défaut).
+      const def = this.declared.get(input.target.key);
+      const expected = def ? typeof def.prudentDefault : 'boolean';
+      if (typeof input.proposed !== expected) {
+        throw new BiovigilError('VALIDATION', 'errors.settings.flag_boolean', {
+          key: input.target.key,
+        });
+      }
     }
     if (input.target.kind === 'setting' && !this.settings.has(input.target.key)) {
       throw new BiovigilError('NOT_FOUND', 'errors.settings.unknown_key', {
@@ -173,7 +217,7 @@ export class InMemorySettingsService implements SettingsService {
       });
       await this.deps.transactions.afterCommit(tctx.tx, () => {
         if (req.targetKind === 'setting') this.settings.set(req.targetKey, req.proposed);
-        if (req.targetKind === 'flag') this.flags.set(req.targetKey, req.proposed as boolean);
+        if (req.targetKind === 'flag') this.flags.set(req.targetKey, req.proposed);
         req.status = 'applied';
         req.approvedBy = ctx.actor.id;
         req.appliedAt = this.deps.clock.nowIso();
@@ -189,8 +233,8 @@ export class InMemorySettingsService implements SettingsService {
   }
 
   /** Fixe directement un flag (mise en place d'un test, sans audit). */
-  setFlagForTest(key: string, enabled: boolean): void {
-    this.flags.set(key, enabled);
+  setFlagForTest(key: string, value: JsonValue): void {
+    this.flags.set(key, structuredClone(value));
   }
 
   /** Fixe directement un paramètre (mise en place d'un test, sans audit). */

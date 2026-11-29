@@ -2,6 +2,13 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M0-59c] Adaptation aux contrats 0.3.0 — 2026-11-29
+
+### Modifié
+
+- `StructuredDescriptors` = `IntakeValidityDescriptors` du contrat ; `TriageInput` reprend `lackOfEfficacyUnusual`, `foreignExclusion`, `brandUnidentified` de `CaseTriageBody`.
+- `PARTNER_AWARENESS_STARTS_CLOCK` et `LICENSOR_FOREIGN_PRODUCT_IS_BIOMED` lus dans `M1_FEATURE_FLAGS` (manifeste) ; `M1_LOCAL_FLAG_DEFAULTS` et `M1LocalFlagName` retirés.
+
 ## [M1-26] Échéances M1 — 2026-11-29
 
 ### Ajouté

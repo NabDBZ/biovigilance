@@ -18,11 +18,15 @@ import {
 } from '../common.js';
 import { csvQuery } from '../api/m0/schemas.js';
 import {
+  ageGroupSchema,
+  ageUnitSchema,
   intakeChannelSchema,
   intakeLinkModeSchema,
   intakeStatusSchema,
   literatureCaseStatusSchema,
   literatureDay0BasisSchema,
+  reporterQualificationSchema,
+  sexSchema,
   sourceNatureSchema,
   specialSituationSchema,
   versionKindSchema,
@@ -30,6 +34,7 @@ import {
 import {
   caseNumberSchema,
   intakeNumberSchema,
+  meddraCodeSchema,
   piiTextInput,
   piiTextOutput,
   shortCodeSchema,
@@ -168,10 +173,63 @@ export const intakeViewSchema = z
 /** Vue d'une réception. */
 export type IntakeView = z.infer<typeof intakeViewSchema>;
 
+/**
+ * Descripteurs structurés des 4 critères minimaux (REQ-M1-006 ; demande `2026-11-29-m1-domaine`
+ * §1, contrats 0.3.0). **Aucune PII** : présences (`has…`), codes et valeurs non identifiantes.
+ * Un critère marqué rempli sans descripteur structuré est refusé (« descripteur présent seulement
+ * dans le récit ») ; `patientCount > 1` : groupe, chaque patient doit être identifié.
+ */
+export const intakeValidityDescriptorsSchema = z
+  .object({
+    reporter: z
+      .object({
+        qualification: reporterQualificationSchema.optional(),
+        hasName: z.boolean().optional(),
+        hasInitials: z.boolean().optional(),
+        hasContact: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
+    patient: z
+      .object({
+        ageAtOnset: z
+          .object({ value: z.number().nonnegative(), unit: ageUnitSchema })
+          .strict()
+          .optional(),
+        ageGroup: ageGroupSchema.optional(),
+        hasBirthDate: z.boolean().optional(),
+        sex: sexSchema.optional(),
+        hasInitials: z.boolean().optional(),
+        hasRecordNumber: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
+    suspectProduct: z
+      .object({
+        /** Nom du produit tel que déclaré (pas une donnée du patient). */
+        nameAsReported: z.string().trim().min(1).max(250).optional(),
+        productPresentationId: uuidSchema.optional(),
+        substanceName: z.string().trim().min(1).max(250).optional(),
+      })
+      .strict()
+      .optional(),
+    event: z
+      .object({ described: z.boolean().optional(), lltCode: meddraCodeSchema.optional() })
+      .strict()
+      .optional(),
+    /** Nombre de patients décrits (> 1 : groupe). */
+    patientCount: z.number().int().positive().optional(),
+  })
+  .strict();
+/** Descripteurs structurés des critères minimaux. */
+export type IntakeValidityDescriptors = z.infer<typeof intakeValidityDescriptorsSchema>;
+
 /** Corps de `POST /intakes/{id}/validity` : 4 critères, preuves et dates ; motif si incomplet. */
 export const intakeValidityBodySchema = z
   .object({
     criteria: minimumCriteriaSchema,
+    /** Descripteurs structurés (REQ-M1-006) ; facultatif (ajout compatible 0.3.0). */
+    descriptors: intakeValidityDescriptorsSchema.optional(),
     /** Information sans EI (abus, surdose, détournement sans effet) : `non_case_information`. */
     nonCaseInformation: z
       .object({ category: specialSituationSchema, rationale: reasonSchema })

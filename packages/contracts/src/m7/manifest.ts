@@ -22,7 +22,7 @@ import { M7_DEADLINE_RULES, M7_RETENTION_CLASSES } from '../deadlines/m7.js';
 import { M7_FEATURE_FLAGS, M7_PERMISSIONS } from './permissions.js';
 
 /** Plage de version des contrats attendue par M7. */
-export const M7_CONTRACTS_VERSION = '^0.2.0';
+export const M7_CONTRACTS_VERSION = '^0.3.0';
 
 /**
  * Classe de conservation des enregistrements de qualité et de validation : **aucune classe

@@ -171,10 +171,12 @@ describe.skipIf(!hasDatabase)('Audit : écriture chaînée (PostgreSQL)', () => 
     );
     const { rows } = await db.pg.query<{
       after: Record<string, unknown>;
+      metadata: Record<string, unknown> | null;
+      schema_version: number;
       changed_paths: string[];
       t: string;
     }>(
-      'SELECT after, changed_paths, to_jsonb(a)::text AS t FROM audit_events a WHERE entity_id = $1',
+      'SELECT after, metadata, schema_version, changed_paths, to_jsonb(a)::text AS t FROM audit_events a WHERE entity_id = $1',
       [e.id],
     );
     expect(rows[0]!.t).not.toContain(CANARY);
@@ -183,7 +185,10 @@ describe.skipIf(!hasDatabase)('Audit : écriture chaînée (PostgreSQL)', () => 
       $enc: expect.any(String),
       kid: expect.any(String),
     });
-    expect(rows[0]!.after[AUDIT_METADATA_KEY]).toEqual({ source: 'synthetic' });
+    // Contrats 0.3.0 : colonne `metadata` (forme 2 du hachage), plus sous `after.$metadata`.
+    expect(rows[0]!.metadata).toEqual({ source: 'synthetic' });
+    expect(rows[0]!.schema_version).toBe(2);
+    expect(rows[0]!.after[AUDIT_METADATA_KEY]).toBeUndefined();
     expect(rows[0]!.changed_paths).toEqual(['patient.initials', 'reporter.email', 'status']);
     // Métadonnées portant un champ PII : refusées sans renvoyer la valeur.
     const err = await prisma

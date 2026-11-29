@@ -22,6 +22,7 @@ import {
   coreDeadlineScheduled,
   coreDeadlineSuperseded,
   coreDeadlineWaived,
+  deadlineMetEvidenceSchema,
   deadlineRuleDefSchema,
   isoDateSchema,
   scheduleInputSchema,
@@ -46,6 +47,8 @@ import {
 import {
   compute,
   computeDetailed,
+  lateMinutes,
+  resolveMetAt,
   type ComputeInput,
   type ComputeOptions,
   type DeadlineComputationDetail,
@@ -95,6 +98,8 @@ export interface InMemoryDeadlineOptions extends BusinessMockOptions {
 
 interface DeadlineRecord {
   view: DeadlineView;
+  /** Instant du jour 0 (règles en heures) : borne inférieure de `metAt`. */
+  day0At?: string;
   rule: DeadlineRuleDef;
   detail: DeadlineComputationDetail;
   owner?: { userId?: UUID; role?: string };
@@ -268,6 +273,8 @@ export class InMemoryDeadlineService implements DeadlineService {
         day0: input.day0,
         ...(input.day0At ? { day0At: input.day0At } : {}),
         ...(input.dueAt ? { dueAt: input.dueAt } : {}),
+        // Plafond par l'échéance d'origine, comme `compute` et `PrismaDeadlineService`.
+        ...(input.notAfter ? { notAfter: input.notAfter } : {}),
       },
       await this.computeOptions(rule),
     );
@@ -286,6 +293,7 @@ export class InMemoryDeadlineService implements DeadlineService {
       view,
       rule: structuredClone(rule),
       detail,
+      ...(input.day0At ? { day0At: input.day0At } : {}),
       ...(input.owner ? { owner: { ...input.owner } } : {}),
       delivered: [],
     };
@@ -357,11 +365,12 @@ export class InMemoryDeadlineService implements DeadlineService {
   ): Promise<DeadlineView> {
     const rec = this.requireRecord(id);
     this.requireOwner(rec.rule);
+    if (typeof evidence?.ref !== 'string' || evidence.ref.trim().length === 0) {
+      fail('VALIDATION', 'deadlines.errors.evidence_ref');
+    }
+    evidence = parseOrFail(deadlineMetEvidenceSchema, evidence);
     if (!rec.rule.evidenceKinds.includes(evidence.kind)) {
       fail('VALIDATION', 'deadlines.errors.evidence_kind', { kind: evidence.kind });
-    }
-    if (typeof evidence.ref !== 'string' || evidence.ref.trim().length === 0) {
-      fail('VALIDATION', 'deadlines.errors.evidence_ref');
     }
     if (evidence.kind === 'manual_with_document' && !evidence.documentId) {
       fail('VALIDATION', 'deadlines.errors.evidence_document');
@@ -373,11 +382,22 @@ export class InMemoryDeadlineService implements DeadlineService {
     return this.kit.run(ctx, async (tctx) => {
       this.kit.stage(tctx, v);
       const before = v.status;
-      const now = this.kit.clock.now();
-      v.metAt = now.toISOString();
-      const late = Math.floor((now.getTime() - Date.parse(v.dueAt)) / 60_000);
-      if (late > 0) v.lateByMinutes = late;
-      if (v.status === 'open') v.status = late > 0 ? 'missed' : 'met';
+      // INT-03 : instant de la preuve (défaut : maintenant), ni futur ni antérieur au jour 0.
+      const metAt = resolveMetAt(
+        {
+          id,
+          day0: v.day0,
+          ...(rec.day0At ? { day0At: rec.day0At } : {}),
+          dueAt: v.dueAt,
+          computationKind: rec.rule.computation.kind,
+        },
+        evidence.metAt,
+        this.kit.clock.now(),
+      );
+      v.metAt = metAt.toISOString();
+      const late = lateMinutes(new Date(v.dueAt), metAt);
+      if (late !== null) v.lateByMinutes = late;
+      if (v.status === 'open') v.status = late !== null ? 'missed' : 'met';
       await this.kit.audit(tctx, {
         action: 'status_change',
         entity: m0Ref('deadline', id),

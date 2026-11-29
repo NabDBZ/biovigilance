@@ -7,13 +7,13 @@
  */
 import { Inject, Injectable, type CanActivate, type ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { BiovigilError, type AuthzService } from '@biovigil/contracts';
+import { BiovigilError, CORE_SERVICE_TOKENS, type AuthzService } from '@biovigil/contracts';
 import { ENDPOINT_CHECK } from '../authz/attributes.js';
 import { authenticationRequired, readRequestContext } from './request-context.js';
 import { ROUTE_ACCESS_METADATA, isSpecialAccess } from './require-permission.decorator.js';
 
-/** Jeton d'injection de l'`AuthzService` (identique à `CORE_SERVICE_TOKENS.authz`). */
-export const AUTHZ_SERVICE_TOKEN = 'biovigil:AuthzService';
+/** Jeton d'injection de l'`AuthzService` (`CORE_SERVICE_TOKENS.authz`, contrats 0.3.0). */
+export const AUTHZ_SERVICE_TOKEN = CORE_SERVICE_TOKENS.authz;
 
 /** Garde des permissions. */
 @Injectable()

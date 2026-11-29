@@ -12,7 +12,7 @@ export const PII_CANARY = 'ZZ-CANARI-PATIENT-42';
 
 export const syntheticManifest = defineManifest({
   module: 'm1',
-  contractsVersion: '^0.2.0',
+  contractsVersion: '^0.3.0',
   permissions: [
     {
       code: 'm1.synthetic_case.read',

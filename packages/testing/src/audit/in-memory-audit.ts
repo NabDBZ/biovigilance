@@ -14,6 +14,7 @@ import {
   AUDIT_ACTIONS,
   AUDIT_EXPORT_FORMATS,
   AUDIT_GENESIS_HASH,
+  AUDIT_SCHEMA_VERSION,
   BiovigilError,
   MASKED_VALUE,
   MAX_PAGE_LIMIT,
@@ -67,15 +68,25 @@ export interface StoredAuditEvent {
   correlationId: string;
   sessionId: string | null;
   metadata: Record<string, JsonValue> | null;
+  /** Version de la forme canonique (`AUDIT_SCHEMA_VERSION` = 2 : `metadata` hachées). */
+  schemaVersion: number;
   prevHash: string;
   hash: string;
 }
 
-/** Calcule le hachage d'un événement (forme canonique du contrat). */
+/**
+ * Calcule le hachage d'un événement (forme canonique du contrat, identique à `@biovigil/audit`) :
+ * la forme 2 ajoute `schemaVersion: 2` et `metadata` ; la forme 1 (défaut) ne les couvre pas.
+ */
 export function computeAuditHash(
-  e: Omit<StoredAuditEvent, 'hash' | 'id' | 'sessionId' | 'metadata'>,
+  e: Omit<StoredAuditEvent, 'hash' | 'id' | 'sessionId' | 'metadata' | 'schemaVersion'> & {
+    schemaVersion?: number;
+    metadata?: Record<string, JsonValue> | null;
+  },
 ): string {
+  const v2 = (e.schemaVersion ?? 1) >= 2;
   const material = canonicalize({
+    ...(v2 ? { schemaVersion: 2, metadata: e.metadata ?? null } : {}),
     seq: e.seq.toString(),
     at: e.at,
     actorType: e.actorType,
@@ -189,12 +200,13 @@ export class InMemoryAuditService implements AuditService {
         approvedBy: input.approvedBy ?? null,
         correlationId: ctx.correlationId,
         prevHash: prev?.hash ?? AUDIT_GENESIS_HASH,
+        schemaVersion: AUDIT_SCHEMA_VERSION,
+        metadata,
       };
       const stored: StoredAuditEvent = Object.freeze({
         ...base,
         id: uuidv7(this.deps.clock.now()),
         sessionId: ctx.actor.sessionId ?? null,
-        metadata,
         hash: computeAuditHash(base),
       }) as StoredAuditEvent;
       this.events.push(stored);
@@ -231,6 +243,7 @@ export class InMemoryAuditService implements AuditService {
       })),
       ...(e.reason !== null ? { reason: e.reason } : {}),
       ...(e.approvedBy !== null ? { approvedBy: e.approvedBy } : {}),
+      ...(e.metadata ? { metadata: structuredClone(e.metadata) } : {}),
       hash: e.hash,
       prevHash: e.prevHash,
     };

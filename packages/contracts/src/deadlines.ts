@@ -325,12 +325,33 @@ export const deadlineViewSchema = z
   })
   .strict();
 
-/** Preuve de respect fournie à `markMet`. */
+/**
+ * Preuve de respect fournie à `markMet` (INT-03). Le module propriétaire appelle `markMet` après
+ * la preuve (ex. `submission.receipt.confirmed`) : `metAt` porte l'instant **de la preuve**, pas
+ * celui de l'appel.
+ */
 export interface DeadlineMetEvidence {
   kind: DeadlineEvidenceKind;
   ref: string;
   documentId?: UUID;
+  /**
+   * Instant de la preuve : réception officielle par Santé Canada (`hcOfficialReceiptAt`), ou
+   * horodatage prouvé de l'envoi pour un canal sans accusé (INT-03). Défaut : instant de l'appel.
+   * Refusé s'il est futur ou antérieur au début du jour 0 (America/Toronto) ; `lateByMinutes` est
+   * calculé sur cet instant.
+   */
+  metAt?: IsoInstant;
 }
+
+/** Schéma d'une {@link DeadlineMetEvidence}. */
+export const deadlineMetEvidenceSchema = z
+  .object({
+    kind: deadlineEvidenceKindSchema,
+    ref: z.string().trim().min(1).max(500),
+    documentId: uuidSchema.optional(),
+    metAt: isoInstantSchema.optional(),
+  })
+  .strict();
 
 /** Résultat du calcul pur d'une échéance. */
 export interface DeadlineComputationResult {

@@ -12,12 +12,15 @@ import { jsonValueSchema, type JsonValue } from './common.js';
 
 /** Codes d'erreur normalisés. */
 export const BIOVIGIL_ERROR_CODES = [
+  /** Requête sans identité (aucune session valide) : 401 ; distinct de `REAUTH_REQUIRED`. */
+  'UNAUTHENTICATED',
   'FORBIDDEN',
   'NOT_FOUND',
   'CONFLICT',
   'VALIDATION',
   'REASON_REQUIRED',
   'INVALID_STATE',
+  /** Réauthentification exigée par une signature électronique (`esign`) seulement. */
   'REAUTH_REQUIRED',
   'REAUTH_FAILED',
   'HASH_MISMATCH',
@@ -35,6 +38,7 @@ export const biovigilErrorCodeSchema = z.enum(BIOVIGIL_ERROR_CODES);
 
 /** Statut HTTP associé à chaque code d'erreur (filtre d'erreurs de l'API, lot M0-09). */
 export const ERROR_HTTP_STATUS: Readonly<Record<BiovigilErrorCode, number>> = {
+  UNAUTHENTICATED: 401,
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,

@@ -1,5 +1,12 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-59c Contrats 0.3.0 (2026-11-29)
+
+- Jetons : `CORE_SERVICE_TOKENS` et `TASK_SERVICE` viennent de `@biovigil/contracts`.
+- Erreurs : un 401 du cadriciel devient `UNAUTHENTICATED`.
+- Manifestes : `validateManifest` applique le lint des contrats (`lintManifest`, flags compris) en plus des contrôles propres à l'API ; gabarit de test en `^0.3.0`.
+- Test : suite de contrat `DeadlineService` sur `PrismaDeadlineService` (`test/deadlines-contract.test.ts`).
+
 ## 0.1.0 (non publié)
 
 ### M0-09 Coquille API Nest

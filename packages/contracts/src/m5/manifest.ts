@@ -19,7 +19,7 @@ import { M5_DEADLINE_RULES } from '../deadlines/m5.js';
 import { M5_FEATURE_FLAGS, M5_PERMISSIONS } from './permissions.js';
 
 /** Plage de version des contrats attendue par M5. */
-export const M5_CONTRACTS_VERSION = '^0.2.0';
+export const M5_CONTRACTS_VERSION = '^0.3.0';
 
 /**
  * Champs PII de M5 (§5.2) : contacts des concédants, chiffrés et masqués. Les types d'entités ne

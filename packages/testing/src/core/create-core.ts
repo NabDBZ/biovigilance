@@ -153,6 +153,8 @@ export function createInMemoryCore(options: InMemoryCoreOptions = {}): InMemoryC
     permissions.register(manifest.module, manifest.permissions);
     for (const t of manifest.entityTypes) entityTypes.register(t);
     for (const p of manifest.policies ?? []) authz.registerPolicy(p);
+    // INT-15 : valeur prudente des flags du module tant qu'aucune valeur n'est approuvée.
+    settings.registerFeatureFlags(manifest.featureFlags);
     registered.add(manifest.module);
   };
   for (const m of options.manifests ?? []) registerManifest(m);

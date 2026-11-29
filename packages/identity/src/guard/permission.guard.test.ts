@@ -50,7 +50,7 @@ const guard = new PermissionGuard(new Reflector(), authz);
 describe('PermissionGuard', () => {
   it('401 sans identité, 403 sans permission, accès avec permission', async () => {
     await expect(guard.canActivate(exec('read'))).rejects.toMatchObject({
-      code: 'REAUTH_REQUIRED',
+      code: 'UNAUTHENTICATED',
     });
     await expect(guard.canActivate(exec('read', actor('user')))).rejects.toMatchObject({
       code: 'FORBIDDEN',

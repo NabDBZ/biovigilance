@@ -1,24 +1,11 @@
 /**
- * Jetons d'injection de la coquille API. Les jetons des services transverses ont les mêmes
- * valeurs que `@biovigil/testing` (`CORE_SERVICE_TOKENS`) et `@biovigil/identity/guard`
- * (`AUTHZ_SERVICE_TOKEN`), en attendant leur publication dans les contrats (demande
- * `2026-11-28-m0-jetons-injection`).
+ * Jetons d'injection de la coquille API. Les jetons des services transverses sont ceux des
+ * contrats (`CORE_SERVICE_TOKENS`, `@biovigil/contracts` 0.3.0) ; `AUTHZ_SERVICE_TOKEN` de
+ * `@biovigil/identity/guard` a la même valeur que `CORE_SERVICE_TOKENS.authz` (test de l'API).
  *
  * @packageDocumentation
  */
-import { AUTHZ_SERVICE_TOKEN } from '@biovigil/identity/guard';
-
-/** Jetons d'injection des services transverses de M0. */
-export const CORE_SERVICE_TOKENS = {
-  audit: 'biovigil:AuditService',
-  events: 'biovigil:EventBus',
-  authz: AUTHZ_SERVICE_TOKEN,
-  storage: 'biovigil:ObjectStore',
-  pii: 'biovigil:PiiCrypto',
-  transferGuard: 'biovigil:TransferGuard',
-  settings: 'biovigil:SettingsService',
-  referentials: 'biovigil:ReferentialService',
-} as const;
+export { CORE_SERVICE_TOKENS } from '@biovigil/contracts';
 
 /** Options de `CoreModule.forRoot`. */
 export const CORE_MODULE_OPTIONS = 'biovigil:api:CoreModuleOptions';

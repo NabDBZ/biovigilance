@@ -20,7 +20,7 @@ import { M1_DEADLINE_RULES, M1_RETENTION_CLASSES } from '../deadlines/m1.js';
 import { M1_FEATURE_FLAGS, M1_PERMISSIONS } from './permissions.js';
 
 /** Plage de version des contrats attendue par M1. */
-export const M1_CONTRACTS_VERSION = '^0.2.0';
+export const M1_CONTRACTS_VERSION = '^0.3.0';
 
 const RETENTION = 'M1_HC_CASE_RETENTION_25Y';
 

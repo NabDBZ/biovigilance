@@ -13,7 +13,7 @@
  * @packageDocumentation
  */
 import type { IsoInstant, UUID } from '@biovigil/contracts';
-import type { AgeGroup, AgeUnit, ReporterQualification, Sex } from '@biovigil/contracts/m1';
+import type { IntakeValidityDescriptors } from '@biovigil/contracts/m1';
 import { fail } from '../common/platform.js';
 import {
   earliest,
@@ -38,33 +38,10 @@ export interface CriterionInput {
 }
 
 /**
- * Descripteurs structurés présents (sans PII : présences, codes, valeurs non identifiantes).
- * Extension du corps `POST /intakes/{id}/validity` (demande `2026-11-29-m1-domaine.md`).
+ * Descripteurs structurés présents (sans PII : présences, codes, valeurs non identifiantes) :
+ * champ `descriptors` du corps `POST /intakes/{id}/validity` (contrats 0.3.0).
  */
-export interface StructuredDescriptors {
-  reporter?: {
-    qualification?: ReporterQualification;
-    hasName?: boolean;
-    hasInitials?: boolean;
-    hasContact?: boolean;
-  };
-  patient?: {
-    ageAtOnset?: { value: number; unit: AgeUnit };
-    ageGroup?: AgeGroup;
-    hasBirthDate?: boolean;
-    sex?: Sex;
-    hasInitials?: boolean;
-    hasRecordNumber?: boolean;
-  };
-  suspectProduct?: {
-    nameAsReported?: string;
-    productPresentationId?: UUID;
-    substanceName?: string;
-  };
-  event?: { described?: boolean; lltCode?: number };
-  /** Nombre de patients décrits (> 1 : groupe, chaque patient doit être identifié). */
-  patientCount?: number;
-}
+export type StructuredDescriptors = IntakeValidityDescriptors;
 
 /** Vrai si le critère est appuyé par au moins un descripteur structuré. */
 export function hasStructuredDescriptor(name: CriterionName, d: StructuredDescriptors): boolean {

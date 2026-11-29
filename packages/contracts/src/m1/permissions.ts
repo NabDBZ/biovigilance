@@ -156,4 +156,17 @@ export const M1_FEATURE_FLAGS: readonly M1FeatureFlagDef[] = [
   flag('CV_DB_CASES_AUTO_SUBMIT', false, 'prudence', 'Q-04'),
   flag('DUE_TIME_MODE', 'end_of_day_toronto', 'fin de journée HE', 'Q-07'),
   flag('INTERNAL_TARGET_ON_TIME_RATE', 0.95, 'cible interne Biomed (aucun seuil officiel)'),
+  // Contrats 0.3.0 (demande `2026-11-29-m1-domaine` §2 ; lots M1-17, M1-21).
+  flag(
+    'PARTNER_AWARENESS_STARTS_CLOCK',
+    true,
+    'jour 0 dès la connaissance par le concédant ou le tiers mandaté (délai le plus court)',
+    'QO-16',
+  ),
+  flag(
+    'LICENSOR_FOREIGN_PRODUCT_IS_BIOMED',
+    true,
+    'cas étranger du produit du concédant traité comme produit Biomed (déclarable)',
+    'QO-05',
+  ),
 ];

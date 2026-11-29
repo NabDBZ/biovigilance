@@ -146,6 +146,41 @@ describe('manifeste M1 et lint des registres', () => {
     expect(byName.HC_CV_FORMAT).toBe('R2');
     expect(byName.TRANSMIT_REPORTER_IDENTITY_TO_HC).toBe(false);
     expect(byName.CV_DB_CASES_AUTO_SUBMIT).toBe(false);
+    // Contrats 0.3.0 (QO-16, QO-05) : valeur prudente `true`.
+    expect(byName.PARTNER_AWARENESS_STARTS_CLOCK).toBe(true);
+    expect(byName.LICENSOR_FOREIGN_PRODUCT_IS_BIOMED).toBe(true);
+  });
+
+  it('descripteurs de validité et entrées du triage (REQ-M1-006, REQ-M1-011, REQ-M1-025)', () => {
+    const criteria = {
+      reporter: { met: true, metAt: '2027-06-09T14:00:00Z' },
+      patient: { met: true, metAt: '2027-06-09T14:00:00Z' },
+      suspectProduct: { met: true, metAt: '2027-06-09T14:00:00Z' },
+      event: { met: true, metAt: '2027-06-09T14:00:00Z' },
+    };
+    const body = m1.intakeValidityBodySchema.safeParse({
+      criteria,
+      descriptors: {
+        reporter: { qualification: 'physician', hasName: true },
+        patient: { ageAtOnset: { value: 54, unit: 'year' }, sex: 'female' },
+        suspectProduct: { nameAsReported: 'Produit synthétique' },
+        event: { described: true, lltCode: 10019211 },
+        patientCount: 1,
+      },
+    });
+    expect(body.success, JSON.stringify(body.error?.issues)).toBe(true);
+    // Aucun champ libre identifiant : clé inconnue refusée.
+    expect(
+      m1.intakeValidityDescriptorsSchema.safeParse({ patient: { initials: 'AB' } }).success,
+    ).toBe(false);
+    expect(m1.intakeValidityBodySchema.safeParse({ criteria }).success).toBe(true);
+    const triage = m1.caseTriageBodySchema.shape;
+    expect(triage.lackOfEfficacyUnusual.safeParse(true).success).toBe(true);
+    expect(
+      triage.foreignExclusion.safeParse({ criterion: 'avis_4_3_a', rationale: 'Motif synthétique' })
+        .success,
+    ).toBe(true);
+    expect(triage.brandUnidentified.safeParse(true).success).toBe(true);
   });
 });
 

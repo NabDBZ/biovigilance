@@ -4,6 +4,10 @@ Versionnement sémantique ; propriété de M0.
 
 ## Non publié
 
+### M0-59c Suppression logique des rattachements
+
+- `unlink` renseigne `deleted_at`, `deleted_by`, `delete_reason` (plus de suppression physique ni d'`eslint-disable`) ; les vues, la liste par entité et l'index de recherche ne lisent que les rattachements en vigueur ; `link` réactive un rattachement retiré (audité et annoncé).
+
 ### Intégration dans `apps/api` (flux C)
 
 - `./storage/nest` fonctionne aussi sous **Fastify** : `MultipartFileInterceptor` lit le fichier

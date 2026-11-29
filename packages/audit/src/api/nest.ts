@@ -25,11 +25,11 @@ import {
   Req,
   type DynamicModule,
 } from '@nestjs/common';
-import { BiovigilError, type RequestContext } from '@biovigil/contracts';
+import { BiovigilError, CORE_SERVICE_TOKENS, type RequestContext } from '@biovigil/contracts';
 import { AuditHttpHandlers, type AuditApiService } from './handlers.js';
 
-/** Jeton du service d'audit (même chaîne que `CORE_SERVICE_TOKENS.audit` de `@biovigil/testing`). */
-export const AUDIT_SERVICE_TOKEN = 'biovigil:AuditService';
+/** Jeton du service d'audit (`CORE_SERVICE_TOKENS.audit`, contrats 0.3.0). */
+export const AUDIT_SERVICE_TOKEN = CORE_SERVICE_TOKENS.audit;
 /** Jeton de la résolution du contexte de requête. */
 export const AUDIT_CONTEXT_RESOLVER_TOKEN = 'biovigil:audit:RequestContextResolver';
 const HANDLERS_TOKEN = 'biovigil:audit:HttpHandlers';

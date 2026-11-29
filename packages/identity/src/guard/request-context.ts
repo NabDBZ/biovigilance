@@ -45,9 +45,9 @@ export function readRequestContext(request: unknown): HttpRequestContext | undef
 
 /** Erreur « authentification requise » (401). */
 export function authenticationRequired(): BiovigilError {
-  // Le contrat 0.1.0 n'a pas de code `UNAUTHENTICATED` (demande de contrat
-  // 2026-11-28-m0-codes-erreur) : `REAUTH_REQUIRED` (401) avec une clé i18n distincte.
-  return new BiovigilError('REAUTH_REQUIRED', 'errors.auth.authentication_required');
+  // `UNAUTHENTICATED` (contrats 0.3.0, demande 2026-11-28-m0-codes-erreur) : `REAUTH_REQUIRED`
+  // reste réservé à la réauthentification de signature.
+  return new BiovigilError('UNAUTHENTICATED', 'errors.auth.authentication_required');
 }
 
 /** `RequestContext` de service d'une requête authentifiée ; lève 401 si elle est anonyme. */

@@ -9,7 +9,12 @@
  * @packageDocumentation
  */
 import type { RequestContext, UUID } from '@biovigil/contracts';
-import { icsrCaseTriaged, type SourceNature, type SpecialSituation } from '@biovigil/contracts/m1';
+import {
+  icsrCaseTriaged,
+  type CaseTriageBody,
+  type SourceNature,
+  type SpecialSituation,
+} from '@biovigil/contracts/m1';
 import type { M1Flags, TriageFlags } from '../common/flags.js';
 import {
   audit,
@@ -43,8 +48,12 @@ import type { ReportabilityScheduler } from './scheduler.js';
 export const BRAND_UNIDENTIFIED_NOTE =
   'The brand of the suspect product could not be identified; the case is presumed to concern the Biomed product.';
 
-/** Entrée du triage (corps `caseTriageBodySchema` + extensions de la demande `2026-11-29-m1-domaine`). */
-export interface TriageInput {
+/**
+ * Entrée du triage : corps `caseTriageBodySchema` (dont `lackOfEfficacyUnusual`,
+ * `foreignExclusion` et `brandUnidentified`, contrats 0.3.0) et données dérivées du cas.
+ */
+export interface TriageInput
+  extends Pick<CaseTriageBody, 'lackOfEfficacyUnusual' | 'foreignExclusion' | 'brandUnidentified'> {
   reactionSeriousness: (Pick<
     ReactionRecord,
     'seriousnessSource' | (typeof SERIOUSNESS_FIELDS)[number]
@@ -64,12 +73,6 @@ export interface TriageInput {
   sourceNature: SourceNature;
   specialSituations: SpecialSituation[];
   reason?: string;
-  /** Manque d'efficacité jugé inhabituel (REQ-M1-025). */
-  lackOfEfficacyUnusual?: boolean;
-  /** Exclusion d'un cas étranger par les critères de l'Avis 4.3 (REQ-M1-011). */
-  foreignExclusion?: { criterion: string; rationale: string };
-  /** Marque inconnue : produit Biomed présumé, mention au récit (REQ-M1-011). */
-  brandUnidentified?: boolean;
   /** Le produit est la marque étrangère du concédant (QO-05). */
   foreignLicensorBrand?: boolean;
   /** Statut « drogue nouvelle » (titre 8) connu du produit (QO-23). */

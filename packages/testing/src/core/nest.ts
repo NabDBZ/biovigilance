@@ -32,6 +32,7 @@ export function coreTestingProviders(core: InMemoryCore): Provider[] {
     { provide: CORE_SERVICE_TOKENS.transferGuard, useValue: core.transferGuard },
     { provide: CORE_SERVICE_TOKENS.settings, useValue: core.settings },
     { provide: CORE_SERVICE_TOKENS.referentials, useValue: core.referentials },
+    { provide: CORE_SERVICE_TOKENS.clock, useValue: core.clock },
   ];
 }
 

@@ -55,6 +55,8 @@ async function rewriteConsistently(env: AuditEnv, fromSeq: number): Promise<void
       approvedBy: r.approved_by,
       correlationId: r.correlation_id,
       prevHash: prev,
+      schemaVersion: r.schema_version,
+      metadata: (r.metadata ?? null) as never,
     });
     await env.db.pg.query(
       'UPDATE audit_events SET reason = $2, prev_hash = $3, hash = $4 WHERE seq = $1',
@@ -86,6 +88,15 @@ describe.skipIf(!hasDatabase)('Audit : vérification et ancrage (PostgreSQL)', (
       fromSeq: '1',
       toSeq: '1000',
     });
+    // M0 §12.1 (contrats 0.3.0) : la vérification et son résultat sont consignés (`verify_chain`),
+    // à la suite de l'intervalle vérifié (seq 1001).
+    const consigned = (await env.service.query(qa, { actions: ['verify_chain'] }, {})).items;
+    expect(consigned).toHaveLength(1);
+    expect(consigned[0]).toMatchObject({
+      seq: '1001',
+      entity: { module: 'm0', type: 'audit_chain' },
+      metadata: { fromSeq: '1', toSeq: '1000', ok: true, anchorsMatched: 0 },
+    });
     await tamper(env, `UPDATE audit_events SET after = '{"i": 9999}'::jsonb WHERE seq = $1`, [
       '437',
     ]);
@@ -93,7 +104,7 @@ describe.skipIf(!hasDatabase)('Audit : vérification et ancrage (PostgreSQL)', (
     expect(res).toMatchObject({ ok: false, firstBrokenSeq: '437' });
     const failed = env.core.events.published(coreAuditChainVerificationFailed.name);
     expect(failed).toHaveLength(1);
-    expect(failed[0]!.payload).toEqual({ fromSeq: '1', toSeq: '1000', firstBrokenSeq: '437' });
+    expect(failed[0]!.payload).toEqual({ fromSeq: '1', toSeq: '1001', firstBrokenSeq: '437' });
     // Intervalle : avant la rupture, la chaîne est valide ; à partir d'elle, non.
     expect((await env.service.verifyChain({ toSeq: 436n })).ok).toBe(true);
     expect(await env.service.verifyChain({ fromSeq: 437n, toSeq: 500n })).toMatchObject({
@@ -127,7 +138,7 @@ describe.skipIf(!hasDatabase)('Audit : vérification et ancrage (PostgreSQL)', (
     expect(first.verification.ok).toBe(true);
     expect(first.anchor).toMatchObject({ upToSeq: 5n });
     expect((await env.service.anchorHead(auditSystemContext('t'))).anchor).toBeNull();
-    const fileId = first.anchor!.objectKey as never;
+    const fileId = first.anchor!.fileId as never;
     const head = env.core.storage.head(fileId);
     expect(head?.filename).toBe(`${AUDIT_ANCHOR_PREFIX}5-${first.anchor!.lastHash}.json`);
     expect(head?.retainUntil && head.retainUntil > '2050-01-01').toBe(true);

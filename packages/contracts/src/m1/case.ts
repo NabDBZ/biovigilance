@@ -645,9 +645,27 @@ export const caseTriageBodySchema = z
     isDomestic: z.boolean(),
     sourceNature: sourceNatureSchema,
     specialSituations: z.array(specialSituationSchema).max(17),
+    /**
+     * Manque d'efficacité **inhabituel** (REQ-M1-025, règle `M1_HC_DOMESTIC_UNUSUAL_LOE_15D`) ;
+     * ajout 0.3.0 (demande `2026-11-29-m1-domaine` §3).
+     */
+    lackOfEfficacyUnusual: z.boolean().optional(),
+    /**
+     * Exclusion documentée d'un cas étranger par les critères de l'Avis 4.3 (REQ-M1-011) :
+     * réservée au `medical_reviewer` (contrôle côté service).
+     */
+    foreignExclusion: z
+      .object({ criterion: shortCodeSchema, rationale: reasonSchema })
+      .strict()
+      .optional(),
+    /** « Marque non identifiée » à reprendre dans le récit (REQ-M1-011). */
+    brandUnidentified: z.boolean().optional(),
     reason: reasonSchema.optional(),
   })
   .strict();
+
+/** Corps de `POST /cases/{id}/versions/{v}/triage`. */
+export type CaseTriageBody = z.infer<typeof caseTriageBodySchema>;
 
 /** Réponse du triage : décisions de déclarabilité et échéances (re)programmées. */
 export const caseTriageResultSchema = z

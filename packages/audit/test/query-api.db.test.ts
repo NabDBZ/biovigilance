@@ -145,11 +145,12 @@ describe.skipIf(!hasDatabase)('Audit : consultation et API REST (PostgreSQL)', (
       (i) => i.entity.id === exportId,
     );
     expect(evt).toBeDefined();
-    const { rows } = await env.db.pg.query<{ after: { $metadata: { fileId: string } } }>(
-      'SELECT after FROM audit_events WHERE entity_id = $1',
+    const { rows } = await env.db.pg.query<{ metadata: { fileId: string } }>(
+      'SELECT metadata FROM audit_events WHERE entity_id = $1',
       [exportId],
     );
-    const meta = rows[0]!.after.$metadata;
+    const meta = rows[0]!.metadata;
+    expect(evt?.metadata).toMatchObject({ format: 'csv', count: 2 });
     expect(meta).toMatchObject({ format: 'csv', count: 2 });
     const file = await env.core.storage.get(qa, meta.fileId as UUID);
     const csv = Buffer.from(await new Response(file.stream).arrayBuffer()).toString('utf8');

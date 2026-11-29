@@ -2,6 +2,14 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+## Non publié — M0-59c Contrats 0.3.0 (2026-11-29)
+
+- Échéances : le simulacre applique `notAfter` (comme `compute` et `PrismaDeadlineService`) ; `markMet` valide la preuve par le contrat et prend `metAt` (instant de la preuve ; ni futur ni antérieur au jour 0 : `resolveMetAt` de `@biovigil/deadlines`) ; retard en minutes entamées (arrondi au-dessus, comme l'implémentation réelle).
+- Suite de contrat `business` (`deadlineServiceContract`) : cas `notAfter`, `metAt` (à temps malgré un appel tardif, retard sur `metAt`, refus futur et avant le jour 0) ; échéance comparée en instant (millisecondes tolérées).
+- Paramètres (INT-15) : `createInMemoryCore` enregistre les `featureFlags` des manifestes ; `flag()` rend la valeur approuvée, sinon la valeur prudente du manifeste, sinon celle de M0 ; `flagValue()` (flag non booléen), `registerFeatureFlags()`, `declaredFlags()` ; une proposition de flag doit avoir la nature de sa valeur prudente.
+- `CORE_SERVICE_TOKENS` réexporté depuis `@biovigil/contracts` ; `CoreTestingModule` fournit aussi `clock`.
+- Audit : forme canonique 2 (`schemaVersion`, `metadata` hachées, comme `@biovigil/audit`) ; `metadata` dans la vue.
+
 ## 0.1.0 (non publié) — jalon C1 : M0-08 Simulacres B : métier
 
 - `createInMemoryBusiness({ core, rules, holidays, taskTypes, notificationTemplates, … })` :

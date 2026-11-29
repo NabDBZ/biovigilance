@@ -2,6 +2,13 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient ou de personne).
 
+## Non publié — M0-59c Contrats 0.3.0 (2026-11-29)
+
+- Métadonnées dans la colonne `audit_events.metadata` (plus sous `after.$metadata`), couvertes par la forme canonique 2 (`schema_version = 2`) ; les événements de forme 1 restent vérifiés et leurs métadonnées relues ; `AuditEventView.metadata`.
+- `verifyAndReport` consigne la vérification et son résultat (`verify_chain`, entité `m0/audit_chain`) dans la même transaction que l'événement publié ; pas le cycle d'ancrage horaire.
+- Ancrages : `audit_anchors.file_id` et clé de stockage réelle quand l'objet WORM est inscrit dans `file_objects` ; `AuditAnchorRecord.fileId` ; la vérification relit l'objet par `fileId`.
+- Tests : la base jetable applique toutes les migrations de `packages/db`.
+
 ## 0.1.0 (non publié)
 
 ### M0-17 Audit : écriture chaînée

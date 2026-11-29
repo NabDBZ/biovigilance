@@ -22,8 +22,20 @@ describe('CoreTestingModule', () => {
     }).compile();
     expect(moduleRef.get(NeedsAuthz).authz).toBe(core.authz);
     expect(moduleRef.get(IN_MEMORY_CORE_TOKEN)).toBe(core);
-    for (const token of Object.values(CORE_SERVICE_TOKENS))
-      expect(moduleRef.get(token)).toBeDefined();
+    // Services de plateforme (les services métier sont fournis par `@biovigil/testing/business`).
+    const platform = [
+      'audit',
+      'events',
+      'authz',
+      'storage',
+      'pii',
+      'transferGuard',
+      'settings',
+      'referentials',
+      'clock',
+    ] as const;
+    for (const name of platform) expect(moduleRef.get(CORE_SERVICE_TOKENS[name])).toBeDefined();
+    expect(moduleRef.get(CORE_SERVICE_TOKENS.clock)).toBe(core.clock);
     await moduleRef.close();
   });
 

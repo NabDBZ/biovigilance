@@ -693,6 +693,7 @@ model FileObject {
   purgedAt        DateTime?           @map("purged_at") @db.Timestamptz(6) // destruction contrôlée
   attachments     Attachment[]
   renditions      DocumentRendition[]
+  auditAnchors    AuditAnchor[]
 
   @@unique([bucket, objectKey, objectVersionId])
   @@index([sha256])
@@ -812,6 +813,11 @@ model DocumentLink {
   linkRole     String     @default("subject") @map("link_role") // subject, evidence, reference
   createdBy    String     @map("created_by") @db.Uuid
   createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  // AJOUT M0-59c — suppression logique d'un rattachement (motif obligatoire, audité). Un nouveau
+  // rattachement du même lien réactive la ligne ; l'historique complet est dans l'audit.
+  deletedAt    DateTime?  @map("deleted_at") @db.Timestamptz(6)
+  deletedBy    String?    @map("deleted_by") @db.Uuid
+  deleteReason String?    @map("delete_reason")
 
   @@id([documentId, entityModule, entityType, entityId, linkRole])
   @@index([entityModule, entityType, entityId])
@@ -1026,6 +1032,9 @@ model AuditEvent {
   sessionId     String?    @map("session_id")
   prevHash      String     @map("prev_hash") @db.Char(64)
   hash          String     @unique @db.Char(64)
+  // AJOUT M0-59c — métadonnées sans PII (preuves : finalité d'un démasquage, format d'un export…),
+  // couvertes par le hachage à partir de schema_version = 2.
+  metadata      Json?
   schemaVersion Int        @default(1) @map("schema_version")
 
   @@index([entityType, entityId, seq])
@@ -1047,12 +1056,15 @@ model NumberSequence {
 
 // AJOUT — ancrage périodique hors base (WORM)
 model AuditAnchor {
-  id         String   @id @default(uuid(7)) @db.Uuid
-  upToSeq    BigInt   @map("up_to_seq")
-  lastHash   String   @map("last_hash") @db.Char(64)
-  objectKey  String   @map("object_key")
-  tsaToken   Bytes?   @map("tsa_token") // jeton d'horodatage RFC 3161 (optionnel, à confirmer)
-  anchoredAt DateTime @default(now()) @map("anchored_at") @db.Timestamptz(6)
+  id         String      @id @default(uuid(7)) @db.Uuid
+  upToSeq    BigInt      @map("up_to_seq")
+  lastHash   String      @map("last_hash") @db.Char(64)
+  objectKey  String      @map("object_key")
+  // AJOUT M0-59c — objet WORM de l'ancrage (`ObjectStore.put`) ; `objectKey` = clé de stockage.
+  fileId     String?     @map("file_id") @db.Uuid
+  file       FileObject? @relation(fields: [fileId], references: [id], onDelete: Restrict)
+  tsaToken   Bytes?      @map("tsa_token") // jeton d'horodatage RFC 3161 (optionnel, à confirmer)
+  anchoredAt DateTime    @default(now()) @map("anchored_at") @db.Timestamptz(6)
 
   @@map("audit_anchors")
 }
@@ -1364,15 +1376,16 @@ model ContractRequest {
 
 // AJOUT — patron « outbox transactionnelle »
 model EventOutbox {
-  id            String    @id @default(uuid(7)) @db.Uuid
+  id            String     @id @default(uuid(7)) @db.Uuid
   name          String // module.entité.verbe_passé
-  schemaVersion Int       @map("schema_version")
+  schemaVersion Int        @map("schema_version")
   payload       Json // aucune PII
-  actorId       String?   @map("actor_id") @db.Uuid
-  correlationId String    @map("correlation_id")
-  occurredAt    DateTime  @default(now()) @map("occurred_at") @db.Timestamptz(6)
-  publishedAt   DateTime? @map("published_at") @db.Timestamptz(6)
-  attempts      Int       @default(0)
+  actorId       String?    @map("actor_id") @db.Uuid
+  actorKind     ActorType? @map("actor_kind") // AJOUT M0-59c — nature de l'acteur de l'enveloppe
+  correlationId String     @map("correlation_id")
+  occurredAt    DateTime   @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  publishedAt   DateTime?  @map("published_at") @db.Timestamptz(6)
+  attempts      Int        @default(0)
 
   @@index([publishedAt, occurredAt])
   @@map("event_outbox")

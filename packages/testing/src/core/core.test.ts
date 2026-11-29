@@ -4,6 +4,7 @@ import {
   BiovigilError,
   coreConfigChanged,
   coreReferentialUpdated,
+  m1,
   type UUID,
 } from '@biovigil/contracts';
 import { computeAuditHash } from '../audit/in-memory-audit.js';
@@ -81,7 +82,11 @@ describe('transactions et chaîne d’audit', () => {
       core.audit.record(t, { action: 'create', entity, after: { v: 1 } }),
     );
     const e = core.audit.all()[0]!;
+    // Forme 2 (contrats 0.3.0) : `schemaVersion` et `metadata` sont couverts par le hachage.
+    expect(e.schemaVersion).toBe(2);
     const material = canonicalize({
+      schemaVersion: 2,
+      metadata: null,
       seq: '1',
       at: e.at,
       actorType: 'user',
@@ -255,6 +260,46 @@ describe('paramètres, stockage, référentiels, autorisation', () => {
     ).rejects.toMatchObject({
       code: 'VALIDATION',
     });
+  });
+
+  it('INT-15 : flag() renvoie la valeur prudente du manifeste tant qu’aucune valeur n’est approuvée', async () => {
+    const core = createInMemoryCore({ manifests: [m1.M1_MANIFEST] });
+    // Valeur prudente `true` déclarée par M1 (QO-16), et non le `false` générique.
+    expect(await core.settings.flag('m1.partner_awareness_starts_clock')).toBe(true);
+    expect(await core.settings.flag('m1.licensor_foreign_product_is_biomed')).toBe(true);
+    expect(await core.settings.flag('m1.cv_db_cases_auto_submit')).toBe(false);
+    // Flag non booléen : lu par `flagValue`.
+    expect(await core.settings.flagValue('m1.hc_cv_format')).toBe('R2');
+    await expect(core.settings.flag('m1.hc_cv_format')).rejects.toMatchObject({
+      code: 'VALIDATION',
+    });
+    // Clé inconnue : valeurs prudentes de M0.
+    expect(await core.settings.flag('m9.inconnu')).toBe(false);
+    expect(await core.settings.flag('sod.nouveau')).toBe(true);
+    // Une valeur approuvée remplace la valeur prudente ; même nature exigée.
+    const admin = core.context({ actor: { roles: ['admin_system'] } });
+    await expect(
+      core.settings.proposeChange(
+        admin,
+        { kind: 'flag', key: 'm1.hc_cv_format' },
+        true,
+        'Nature incorrecte (synthétique)',
+      ),
+    ).rejects.toMatchObject({ code: 'VALIDATION' });
+    const { changeRequestId } = await core.settings.proposeChange(
+      admin,
+      { kind: 'flag', key: 'm1.partner_awareness_starts_clock' },
+      false,
+      'Réponse à QO-16 (synthétique)',
+    );
+    const qa = core.context({
+      actor: { roles: ['qa'], id: '0190b000-0000-7000-8000-0000000000a2' as UUID },
+    });
+    await core.settings.approveChange(qa, changeRequestId);
+    expect(await core.settings.flag('m1.partner_awareness_starts_clock')).toBe(false);
+    expect(core.settings.declaredFlags().map((f) => f.key)).toContain(
+      'm1.partner_awareness_starts_clock',
+    );
   });
 
   it('URL signée : vérifiée, puis expirée ; objet corrompu détecté', async () => {

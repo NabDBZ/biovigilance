@@ -18,7 +18,7 @@ import { M3_DEADLINE_RULES, M3_RETENTION_CLASSES } from '../deadlines/m3.js';
 import { M3_FEATURE_FLAGS, M3_PERMISSIONS } from './permissions.js';
 
 /** Plage de version des contrats attendue par M3. */
-export const M3_CONTRACTS_VERSION = '^0.2.0';
+export const M3_CONTRACTS_VERSION = '^0.3.0';
 
 function entity(
   type: string,

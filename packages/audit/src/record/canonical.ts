@@ -7,6 +7,9 @@
  *   sérialisés selon ECMAScript ;
  * - `seq` est sérialisé en chaîne décimale ; `at` en ISO 8601 UTC à la milliseconde
  *   (`YYYY-MM-DDTHH:MM:SS.mmmZ`) ; un champ absent vaut `null` ;
+ * - **version 2** (`schema_version = 2`, contrats 0.3.0) : la forme canonique ajoute
+ *   `schemaVersion: 2` et `metadata` (colonne `audit_events.metadata`, `null` si absente) ; un
+ *   événement de version 1 (métadonnées sous `after.$metadata`) reste vérifié par la forme 1 ;
  * - les PII de `before`/`after` sont déjà chiffrées (enveloppes `{$enc, kid}`) : le hachage ne
  *   dépend jamais d'une valeur en clair, et l'effacement cryptographique ne rompt pas la chaîne.
  *
@@ -55,11 +58,17 @@ export interface AuditHashMaterial {
   approvedBy: string | null;
   correlationId: string;
   prevHash: string;
+  /** Version de la forme canonique (défaut : 1, forme d'origine). */
+  schemaVersion?: number;
+  /** Métadonnées sans PII (forme 2 seulement). */
+  metadata?: Record<string, JsonValue> | null;
 }
 
 /** Forme canonique (JCS) d'un événement, sans `prev_hash`. */
 export function canonicalAuditEvent(e: AuditHashMaterial): string {
+  const v2 = (e.schemaVersion ?? 1) >= 2;
   return canonicalize({
+    ...(v2 ? { schemaVersion: 2, metadata: e.metadata ?? null } : {}),
     seq: e.seq.toString(),
     at: e.at,
     actorType: e.actorType,

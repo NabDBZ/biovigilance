@@ -14,7 +14,7 @@ export const AUDIT_ROW_COLUMNS = `a.id::text AS id, a.seq::text AS seq,
   a.on_behalf_of_id::text AS on_behalf_of_id, a.action, a.module::text AS module, a.entity_type,
   a.entity_id::text AS entity_id, a.before, a.after, a.changed_paths, a.reason,
   a.approved_by::text AS approved_by, a.correlation_id, a.session_id,
-  a.prev_hash::text AS prev_hash, a.hash::text AS hash`;
+  a.prev_hash::text AS prev_hash, a.hash::text AS hash, a.schema_version, a.metadata`;
 
 /** Ligne brute de `audit_events`. */
 export interface AuditRow {
@@ -37,6 +37,8 @@ export interface AuditRow {
   session_id: string | null;
   prev_hash: string;
   hash: string;
+  schema_version: number;
+  metadata: Record<string, JsonValue> | null;
 }
 
 /** Événement d'audit lu (forme TypeScript). */
@@ -68,5 +70,7 @@ export function fromRow(r: AuditRow): StoredAuditEvent {
     sessionId: r.session_id,
     prevHash: r.prev_hash,
     hash: r.hash,
+    schemaVersion: r.schema_version ?? 1,
+    metadata: r.metadata ?? null,
   };
 }

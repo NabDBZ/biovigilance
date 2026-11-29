@@ -1,5 +1,11 @@
 # Changelog — @biovigil/deadlines
 
+## Non publié — M0-59c Contrats 0.3.0 (2026-11-29)
+
+- `resolveMetAt`, `earliestMetAt`, `lateMinutes`, `MET_AT_FUTURE_TOLERANCE_MS` (`compute/met-at.ts`, fonctions pures partagées avec le simulacre) : `markMet` refuse un `metAt` futur ou antérieur au jour 0 (`day0At`, sinon 00:00 HE ; pas de borne pour `offset_before`), retard calculé sur `metAt` (INT-03).
+- `markMet` valide la preuve par `deadlineMetEvidenceSchema` du contrat ; `MarkMetEvidence` devient un alias de `DeadlineMetEvidence` (qui porte `metAt`).
+- `PrismaDeadlineService` passe la suite de contrat `business` (`apps/api/test/deadlines-contract.test.ts`), dont `notAfter` et `metAt`.
+
 ## 0.3.1 — M0-47 (2026-11-29)
 
 - `DeadlineSchedulerRunner.start` attend que le consommateur BullMQ soit prêt ; erreurs de la file transmises à `onError`.

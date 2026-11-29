@@ -17,7 +17,7 @@
  * @packageDocumentation
  */
 import type { Prisma, PrismaClient } from '@prisma/client';
-import { z } from 'zod';
+import type { z } from 'zod';
 import {
   BiovigilError,
   coreDeadlineEscalated,
@@ -27,7 +27,7 @@ import {
   coreDeadlineScheduled,
   coreDeadlineSuperseded,
   coreDeadlineWaived,
-  DEADLINE_EVIDENCE_KINDS,
+  deadlineMetEvidenceSchema,
   MAX_PAGE_LIMIT,
   businessDaysFlagKey,
   entityRefSchema,
@@ -66,6 +66,7 @@ import {
   type ComputeOptions,
   type DeadlineComputationDetail,
 } from '../compute/compute.js';
+import { lateMinutes, resolveMetAt } from '../compute/met-at.js';
 import { SystemClock } from '../clock/clock.js';
 import { PrismaHolidayRepository, dbDateOf, isoDateOf } from '../holidays/repository.js';
 import { PrismaSettingsReader, txOf, type Db, type FlagReader } from './db.js';
@@ -77,11 +78,11 @@ export type DeadlineRow = Prisma.DeadlineGetPayload<object>;
 
 type TxCtx = RequestContext & { tx: TxClient };
 
-/** Preuve de respect, avec l'instant de la preuve (`metAt`, défaut : maintenant ; INT-03). */
-export interface MarkMetEvidence extends DeadlineMetEvidence {
-  /** Instant de la preuve : réception officielle (`hcOfficialReceiptAt`) ou envoi prouvé. */
-  metAt?: IsoInstant;
-}
+/**
+ * Preuve de respect, avec l'instant de la preuve (`metAt`, défaut : maintenant ; INT-03).
+ * Alias de `DeadlineMetEvidence` depuis les contrats 0.3.0 (`metAt` y est publié).
+ */
+export type MarkMetEvidence = DeadlineMetEvidence;
 
 /** Options d'un recommencement (règles en heures : nouvel instant du jour 0). */
 export interface RestartOptions {
@@ -122,17 +123,7 @@ const EVENTS = {
 /** Définitions des événements `core.deadline.*` (contrats). */
 export const DEADLINE_EVENTS = EVENTS;
 
-const markMetSchema = z
-  .object({
-    kind: z.enum(DEADLINE_EVIDENCE_KINDS),
-    ref: z.string().trim().min(1).max(500),
-    documentId: uuidSchema.optional(),
-    metAt: isoInstantSchema.optional(),
-  })
-  .strict();
-
-/** Tolérance d'horloge acceptée pour un `metAt` futur. */
-const MET_AT_FUTURE_TOLERANCE_MS = 60_000;
+const markMetSchema = deadlineMetEvidenceSchema;
 
 /** Référence d'audit d'une échéance. */
 export function deadlineEntity(id: string): EntityRef {
@@ -177,12 +168,6 @@ function auditState(r: DeadlineRow): JsonValue {
     escalationLevel: r.escalationLevel,
     metEvidence: (r.metEvidence as JsonValue) ?? null,
   };
-}
-
-/** Minutes de retard (arrondies au-dessus), ou `null` à temps. */
-export function lateMinutes(dueAt: Date, at: Date): number | null {
-  const ms = at.getTime() - dueAt.getTime();
-  return ms > 0 ? Math.ceil(ms / 60_000) : null;
 }
 
 function zodIssues(error: z.ZodError): string[] {
@@ -466,10 +451,17 @@ export class PrismaDeadlineService {
     }
     if (ev.kind === 'manual_with_document') await this.assertManualEvidence(db, ev);
     const now = this.clock.now();
-    const metAt = ev.metAt ? new Date(ev.metAt) : now;
-    if (metAt.getTime() > now.getTime() + MET_AT_FUTURE_TOLERANCE_MS) {
-      throw new BiovigilError('VALIDATION', 'errors.deadlines.met_at_future', { deadlineId: id });
-    }
+    const metAt = resolveMetAt(
+      {
+        id,
+        day0: isoDateOf(row.day0),
+        day0At: row.day0At,
+        dueAt: row.dueAt,
+        computationKind: snapshot.rule.computation.kind,
+      },
+      ev.metAt,
+      now,
+    );
     const late = lateMinutes(row.dueAt, metAt);
     const status = row.status === 'missed' || late !== null ? 'missed' : 'met';
     const updated = await db.deadline.update({

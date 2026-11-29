@@ -25,7 +25,7 @@ export function m0WorkerManifest(
 ): BiovigilModuleManifest {
   return defineManifest({
     module: 'm0',
-    contractsVersion: '^0.2.0',
+    contractsVersion: '^0.3.0',
     permissions: [],
     entityTypes: [],
     deadlineRules: [],

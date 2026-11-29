@@ -13,20 +13,25 @@
  * tête signale une troncature.
  *
  * `verifyAndReport` publie `core.audit.chain_verified` ou `core.audit.chain_verification_failed`
- * (incident critique pour M7) dans l'outbox, dans une transaction.
+ * (incident critique pour M7) dans l'outbox et, si l'audit est fourni, consigne la vérification
+ * et son résultat dans la piste (`verify_chain`, M0 §12.1 ; contrats 0.3.0), dans une même
+ * transaction. L'événement `verify_chain` suit l'intervalle vérifié : il est couvert par la
+ * vérification suivante.
  *
  * @packageDocumentation
  */
 import {
+  AUDIT_CHAIN_ENTITY_TYPE,
   AUDIT_GENESIS_HASH,
   BiovigilError,
   coreAuditChainVerificationFailed,
   coreAuditChainVerified,
+  type AuditService,
   type ChainVerificationResult,
   type EventBus,
   type RequestContext,
 } from '@biovigil/contracts';
-import type { SqlClient, TransactionRunner } from '@biovigil/security';
+import { uuidv7, type SqlClient, type TransactionRunner } from '@biovigil/security';
 import type { AnchorDocument, AuditAnchorRecord } from '../anchor/anchorer.js';
 import { computeAuditHash } from '../record/canonical.js';
 import { AUDIT_ROW_COLUMNS, fromRow, type AuditRow } from '../query/rows.js';
@@ -39,8 +44,8 @@ export const AUDIT_JOBS_TIMEZONE = 'America/Toronto';
 /** Accès aux ancrages pour la vérification. */
 export interface AnchorSource {
   list(range: { fromSeq?: bigint; toSeq?: bigint }): Promise<AuditAnchorRecord[]>;
-  /** Document WORM d'un ancrage (`null` s'il est illisible). */
-  readDocument(objectKey: string): Promise<AnchorDocument | null>;
+  /** Document WORM d'un ancrage, par `fileId` (`null` s'il est illisible). */
+  readDocument(fileId: string): Promise<AnchorDocument | null>;
 }
 
 /** Dépendances de la vérification. */
@@ -55,6 +60,8 @@ export interface AuditChainVerifierDeps {
 export interface VerificationReportDeps {
   events: EventBus;
   transactions: TransactionRunner;
+  /** Piste d'audit : consigne `verify_chain` (facultatif). */
+  audit?: Pick<AuditService, 'record'>;
 }
 
 const min = (a: bigint | undefined, b: bigint) => (a === undefined || b < a ? b : a);
@@ -135,7 +142,7 @@ export class AuditChainVerifier {
         firstBroken = min(firstBroken, head + 1n); // troncature après un ancrage
         continue;
       }
-      const doc = await source.readDocument(a.objectKey);
+      const doc = await source.readDocument(a.fileId);
       const ok =
         doc !== null &&
         doc.upToSeq === a.upToSeq.toString() &&
@@ -170,11 +177,18 @@ export class AuditChainVerifier {
       toSeq: result.checkedTo,
       ...(result.firstBrokenSeq !== undefined ? { firstBrokenSeq: result.firstBrokenSeq } : {}),
     };
-    await report.transactions.run(ctx, (tctx) =>
-      result.ok
+    await report.transactions.run(ctx, async (tctx) => {
+      if (report.audit) {
+        await report.audit.record(tctx, {
+          action: 'verify_chain',
+          entity: { module: 'm0', type: AUDIT_CHAIN_ENTITY_TYPE, id: uuidv7() },
+          metadata: { ...payload, ok: result.ok, anchorsMatched: result.anchorsMatched },
+        });
+      }
+      await (result.ok
         ? report.events.publish(tctx, coreAuditChainVerified, payload)
-        : report.events.publish(tctx, coreAuditChainVerificationFailed, payload),
-    );
+        : report.events.publish(tctx, coreAuditChainVerificationFailed, payload));
+    });
     return result;
   }
 }
