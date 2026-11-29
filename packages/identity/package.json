@@ -12,6 +12,10 @@
     "./authz": {
       "types": "./dist/authz/index.d.ts",
       "default": "./dist/authz/index.js"
+    },
+    "./oidc": {
+      "types": "./dist/oidc/index.d.ts",
+      "default": "./dist/oidc/index.js"
     }
   },
   "files": [
@@ -28,7 +32,8 @@
   "dependencies": {
     "@biovigil/contracts": "workspace:*",
     "@biovigil/db": "workspace:*",
-    "@prisma/client": "6.19.3"
+    "@prisma/client": "6.19.3",
+    "jose": "6.2.14"
   },
   "peerDependencies": {
     "@nestjs/common": "^11.0.0",

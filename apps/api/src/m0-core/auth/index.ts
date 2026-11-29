@@ -1,0 +1,113 @@
+/**
+ * Authentification OIDC dans l'API (lot M0-11) : fournisseur d'identité (Entra ID en mode
+ * `entra-id`, ou fournisseur injecté, ex. émetteur de développement), service de connexion,
+ * authentificateur de session, contrôleurs `/auth/*` et `/me`.
+ *
+ * @packageDocumentation
+ */
+import type { Provider, Type } from '@nestjs/common';
+import type { AuditService, EventBus } from '@biovigil/contracts';
+import type { PrismaAuthzService } from '@biovigil/identity/authz';
+import {
+  InMemorySessionStore,
+  OidcLoginService,
+  createEntraIdProvider,
+  type IdentityProvider,
+  type OidcLoginOptions,
+  type SessionStore,
+} from '@biovigil/identity/oidc';
+import type { PrismaClient } from '@prisma/client';
+import { secureCookies, type ApiConfig } from '../core.module/config.js';
+import { AuthController } from './auth.controller.js';
+import { MeController } from './me.controller.js';
+import { SessionAuthenticator } from './session.authenticator.js';
+import { AUTH_OPTIONS, DATABASE_CLIENT, OIDC_LOGIN_SERVICE } from './tokens.js';
+
+export * from './cookies.js';
+export * from './tokens.js';
+export { AuthController } from './auth.controller.js';
+export { MeController } from './me.controller.js';
+export { SessionAuthenticator } from './session.authenticator.js';
+
+/** Options d'authentification passées à `CoreModule`. */
+export interface AuthModuleOptions {
+  /** Fournisseur d'identité (défaut : Entra ID en mode `entra-id`). */
+  identityProvider?: IdentityProvider;
+  sessions?: SessionStore;
+  /** Options de session (rotation, inactivité). */
+  login?: Partial<OidcLoginOptions>;
+}
+
+/** Dépendances. */
+export interface AuthDependencies {
+  config: ApiConfig;
+  db: PrismaClient;
+  authz: PrismaAuthzService;
+  audit?: AuditService;
+  events?: EventBus;
+  now?: () => Date;
+}
+
+/** Fournisseur d'identité selon la configuration (P-05 : Entra ID non testé contre un vrai locataire). */
+export function identityProviderFromConfig(config: ApiConfig): IdentityProvider | undefined {
+  if (config.OIDC_MODE !== 'entra-id' || !config.ENTRA_TENANT_ID || !config.OIDC_CLIENT_ID) {
+    return undefined;
+  }
+  return createEntraIdProvider({
+    tenantId: config.ENTRA_TENANT_ID,
+    clientId: config.OIDC_CLIENT_ID,
+    ...(config.OIDC_CLIENT_SECRET ? { clientSecret: config.OIDC_CLIENT_SECRET } : {}),
+    ...(config.ENTRA_MFA_AUTH_CONTEXT ? { mfaAuthContext: config.ENTRA_MFA_AUTH_CONTEXT } : {}),
+  });
+}
+
+/** Composants de l'authentification ; vide si aucun fournisseur d'identité n'est configuré. */
+export function authComponents(
+  deps: AuthDependencies,
+  options: AuthModuleOptions = {},
+): {
+  controllers: Type[];
+  providers: Provider[];
+  authenticator?: SessionAuthenticator;
+  login?: OidcLoginService;
+} {
+  const base = {
+    controllers: [MeController] as Type[],
+    providers: [{ provide: DATABASE_CLIENT, useValue: deps.db }] as Provider[],
+  };
+  const provider = options.identityProvider ?? identityProviderFromConfig(deps.config);
+  if (!provider) return base;
+  const redirectUri =
+    deps.config.OIDC_REDIRECT_URI ??
+    `http://${deps.config.API_HOST}:${deps.config.API_PORT}/api/v1/m0/auth/callback`;
+  const login = new OidcLoginService({
+    db: deps.db,
+    provider,
+    sessions: options.sessions ?? new InMemorySessionStore(deps.now),
+    authz: deps.authz,
+    ...(deps.audit ? { audit: deps.audit } : {}),
+    ...(deps.events ? { events: deps.events } : {}),
+    ...(deps.now ? { now: deps.now } : {}),
+    options: {
+      redirectUri,
+      ...(deps.config.AUTH_EVENT_HMAC_KEY
+        ? { subjectHashKey: deps.config.AUTH_EVENT_HMAC_KEY }
+        : {}),
+      ...options.login,
+    },
+  });
+  const secure = secureCookies(deps.config);
+  return {
+    controllers: [...base.controllers, AuthController],
+    providers: [
+      ...base.providers,
+      { provide: OIDC_LOGIN_SERVICE, useValue: login },
+      {
+        provide: AUTH_OPTIONS,
+        useValue: { webBaseUrl: deps.config.WEB_BASE_URL, secureCookies: secure },
+      },
+    ],
+    authenticator: new SessionAuthenticator(login, secure),
+    login,
+  };
+}

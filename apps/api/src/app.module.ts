@@ -36,6 +36,8 @@ export interface ApiAppOptions {
   services?: CoreModuleOptions['services'];
   /** Horloge (tests). */
   now?: () => Date;
+  /** Authentification OIDC (fournisseur d'identité, sessions). */
+  auth?: CoreModuleOptions['auth'];
 }
 
 /** Module racine. */
@@ -54,6 +56,7 @@ export class AppModule {
           ...(options.db ? { db: options.db } : {}),
           ...(options.services ? { services: options.services } : {}),
           ...(options.now ? { now: options.now } : {}),
+          ...(options.auth ? { auth: options.auth } : {}),
         }),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),

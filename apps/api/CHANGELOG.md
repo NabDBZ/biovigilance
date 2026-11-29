@@ -22,3 +22,14 @@
   et le bus sont fournis).
 - Démarrage : alignement du catalogue des rôles hors production ; en production, écart signalé
   seulement (synchronisation auditée requise).
+
+### M0-11 Connexion OIDC Entra ID
+
+- `GET /api/v1/m0/auth/login`, `GET /api/v1/m0/auth/callback`, `POST /api/v1/m0/auth/logout` ;
+  cookie de session `bv_session` (HttpOnly, SameSite=Strict, Secure hors dev/test), état OIDC
+  `bv_oidc_state` (SameSite=Lax) ; échecs redirigés vers `/login?error=<code>`.
+- `GET /api/v1/m0/me`, `PATCH /api/v1/m0/me` (langue, auditée).
+- Authentification des requêtes : session OIDC, puis bouchon `dev-stub` en développement.
+- Variables : `WEB_BASE_URL`, `OIDC_REDIRECT_URI`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`,
+  `ENTRA_TENANT_ID`, `ENTRA_MFA_AUTH_CONTEXT`, `AUTH_EVENT_HMAC_KEY` (les trois premières
+  d'Entra ID exigées en mode `entra-id`).

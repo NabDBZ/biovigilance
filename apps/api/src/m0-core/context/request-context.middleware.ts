@@ -47,7 +47,9 @@ export class RequestContextMiddleware implements NestMiddleware<IncomingMessage,
     const correlationId = resolveCorrelationId(req);
     let actor;
     try {
-      actor = await this.authenticator.authenticate(header(req, 'authorization'));
+      const result = await this.authenticator.authenticate(req);
+      actor = result.actor;
+      if (result.setCookies?.length) res.setHeader('set-cookie', result.setCookies);
     } catch {
       actor = undefined;
     }

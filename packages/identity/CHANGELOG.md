@@ -32,3 +32,22 @@
   - `syncRoleCatalog()` : aligne la table `roles` sur le catalogue (M0 + manifestes) et rapporte
     chaque écart (crochet `onChange` pour l'audit).
 - `PermissionGuard` : passe `ENDPOINT_CHECK` à `AuthzService.can`.
+
+## 0.1.0 (non publié) — M0-11 Connexion OIDC Entra ID
+
+- Sous-chemin `@biovigil/identity/oidc` :
+  - interface `IdentityProvider` ; `OidcIdentityProvider` générique (découverte, code
+    d'autorisation + PKCE S256, `state`, `nonce`, client confidentiel `client_secret_post`,
+    vérification du jeton par JWKS : signature, `iss`, `aud`, `exp`, `nonce`, `tid`) ;
+  - adaptateur Entra ID (`createEntraIdProvider`, `entraIdProviderOptions`) : émetteur v2.0 du
+    locataire, identifiant `oid`, MFA par `amr=mfa` ou contexte d'authentification (`acrs`,
+    demandé par `claims`). **Configuré mais non testé contre un vrai locataire (P-05).** ;
+  - `DevOidcIssuer` : émetteur OIDC conforme en processus pour le développement et les tests
+    (interdit en production) ;
+  - `OidcLoginService` : connexion, MFA obligatoire (REQ-M0-009), provisionnement au premier login
+    en `pending_activation` sans rôle (audité, `core.user.provisioned`), refus d'un compte
+    suspendu, désactivé ou expiré, session (jeton opaque haché, rotation, inactivité 15 min,
+    durée absolue 12 h), déconnexion, `core.user.logged_in` ; journal `auth_events`
+    (REQ-M0-013, REQ-M0-015) ;
+  - préparation de M0-25 : `auth_time`, `amr`, `acrs` conservés ; `assertFreshMfa` (MFA + même
+    utilisateur + `auth_time` ≤ 120 s, QO-51) ; demande `prompt=login&max_age=0` pour `reauth`.

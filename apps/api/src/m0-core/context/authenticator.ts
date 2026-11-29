@@ -1,8 +1,8 @@
 /**
  * Authentification des requêtes. `OIDC_MODE=dev-stub` : bouchon OIDC de développement (jeton
  * `Bearer dev-stub.<base64url(JSON)>`), **refusé en production** (`assertProductionSafety` de
- * `@biovigil/config`). `OIDC_MODE=entra-id` : non implémenté avant le lot M0-11, donc toute
- * requête est anonyme (401), valeur prudente.
+ * `@biovigil/config`). Session OIDC (cookie, lot M0-11) : `SessionAuthenticator`
+ * (`m0-core/auth`). Sans authentificateur configuré, toute requête est anonyme (401).
  *
  * @packageDocumentation
  */
@@ -14,15 +14,28 @@ import {
   type Actor,
   type UUID,
 } from '@biovigil/contracts';
+import type { IncomingMessage } from 'node:http';
 import { z } from 'zod';
 import type { ApiConfig } from '../core.module/config.js';
 import type { ManifestRegistry } from '../manifest-loader/manifest-registry.js';
 
-/** Authentifie une requête à partir de son en-tête `Authorization`. */
+/** Résultat de l'authentification d'une requête. */
+export interface AuthenticationResult {
+  /** Acteur authentifié ; absent pour une requête anonyme ou refusée. */
+  actor?: Actor;
+  /** En-têtes `Set-Cookie` à renvoyer (rotation ou fin de session). */
+  setCookies?: string[];
+}
+
+/** Authentifie une requête. */
 export interface Authenticator {
-  readonly mode: ApiConfig['OIDC_MODE'];
-  /** Acteur authentifié, ou `undefined` (requête anonyme ou jeton refusé). */
-  authenticate(authorization: string | undefined): Promise<Actor | undefined>;
+  authenticate(req: IncomingMessage): Promise<AuthenticationResult>;
+}
+
+/** En-tête `Authorization` d'une requête. */
+export function authorizationHeader(req: IncomingMessage): string | undefined {
+  const v = req.headers.authorization;
+  return Array.isArray(v) ? v[0] : v;
 }
 
 /** Préfixe des jetons du bouchon de développement. */
@@ -61,7 +74,13 @@ export class DevOidcStubAuthenticator implements Authenticator {
     if (config.OIDC_MODE !== 'dev-stub') throw new Error('bouchon OIDC hors du mode dev-stub');
   }
 
-  async authenticate(authorization: string | undefined): Promise<Actor | undefined> {
+  async authenticate(req: IncomingMessage): Promise<AuthenticationResult> {
+    const actor = await this.authenticateHeader(authorizationHeader(req));
+    return actor ? { actor } : {};
+  }
+
+  /** Acteur d'un en-tête `Authorization` du bouchon, ou `undefined`. */
+  async authenticateHeader(authorization: string | undefined): Promise<Actor | undefined> {
     const m = /^Bearer\s+(\S+)$/i.exec(authorization ?? '');
     const token = m?.[1];
     if (!token?.startsWith(DEV_STUB_TOKEN_PREFIX)) return undefined;
@@ -90,18 +109,32 @@ export class DevOidcStubAuthenticator implements Authenticator {
   }
 }
 
-/** Mode `entra-id` avant le lot M0-11 : aucune requête n'est authentifiée. */
-export class UnavailableOidcAuthenticator implements Authenticator {
-  readonly mode = 'entra-id' as const;
+/** Chaîne d'authentificateurs : le premier qui identifie l'acteur l'emporte. */
+export class CompositeAuthenticator implements Authenticator {
+  constructor(private readonly chain: readonly Authenticator[]) {}
 
-  async authenticate(): Promise<Actor | undefined> {
-    return undefined;
+  async authenticate(req: IncomingMessage): Promise<AuthenticationResult> {
+    const setCookies: string[] = [];
+    for (const a of this.chain) {
+      const r = await a.authenticate(req);
+      setCookies.push(...(r.setCookies ?? []));
+      if (r.actor) return { actor: r.actor, ...(setCookies.length ? { setCookies } : {}) };
+    }
+    return setCookies.length ? { setCookies } : {};
   }
 }
 
-/** Authentificateur selon `OIDC_MODE`. */
-export function createAuthenticator(config: ApiConfig, registry: ManifestRegistry): Authenticator {
-  return config.OIDC_MODE === 'dev-stub'
-    ? new DevOidcStubAuthenticator(config, registry)
-    : new UnavailableOidcAuthenticator();
+/**
+ * Authentificateur selon `OIDC_MODE` : la session OIDC (si fournie) d'abord, puis le bouchon de
+ * développement en mode `dev-stub`. En mode `entra-id`, seule la session authentifie.
+ */
+export function createAuthenticator(
+  config: ApiConfig,
+  registry: ManifestRegistry,
+  session?: Authenticator,
+): Authenticator {
+  const chain: Authenticator[] = [];
+  if (session) chain.push(session);
+  if (config.OIDC_MODE === 'dev-stub') chain.push(new DevOidcStubAuthenticator(config, registry));
+  return new CompositeAuthenticator(chain);
 }

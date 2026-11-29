@@ -27,6 +27,11 @@ const base = {
   DATABASE_URL: 'postgresql://synthetique:synthetique@localhost:5432/synthetique',
 };
 const sub = '0190b000-0000-7000-8000-00000000a0a1' as UUID;
+const entra = {
+  ENTRA_TENANT_ID: '00000000-0000-4000-8000-0000000000aa',
+  OIDC_CLIENT_ID: 'biovigil-synthetique',
+  OIDC_REDIRECT_URI: 'https://biovigil.example.test/api/v1/m0/auth/callback',
+};
 
 describe('configuration', () => {
   it('refuse le bouchon OIDC en production, sans révéler de valeur', () => {
@@ -38,7 +43,7 @@ describe('configuration', () => {
       expect((e as Error).message).not.toContain('synthetique');
     }
     expect(() =>
-      loadApiConfig({ ...base, NODE_ENV: 'production', OIDC_MODE: 'entra-id' }),
+      loadApiConfig({ ...base, ...entra, NODE_ENV: 'production', OIDC_MODE: 'entra-id' }),
     ).not.toThrow();
     expect(() => loadApiConfig({ NODE_ENV: 'test' })).toThrow(ConfigError);
   });
@@ -51,12 +56,14 @@ describe('configuration', () => {
     expect(() => new DevOidcStubAuthenticator(config, new ManifestRegistry())).toThrow(ConfigError);
   });
 
-  it('mode entra-id avant M0-11 : toute requête est anonyme', async () => {
-    const config = loadApiConfig({ ...base, NODE_ENV: 'test', OIDC_MODE: 'entra-id' });
+  it('mode entra-id : le bouchon n’authentifie pas ; variables Entra ID exigées', async () => {
+    const config = loadApiConfig({ ...base, ...entra, NODE_ENV: 'test', OIDC_MODE: 'entra-id' });
     const auth = createAuthenticator(config, new ManifestRegistry());
-    expect(
-      await auth.authenticate(`Bearer ${devStubToken({ sub, roles: ['qa'] })}`),
-    ).toBeUndefined();
+    const req = { headers: { authorization: `Bearer ${devStubToken({ sub, roles: ['qa'] })}` } };
+    expect(await auth.authenticate(req as never)).toEqual({});
+    expect(() => loadApiConfig({ ...base, NODE_ENV: 'test', OIDC_MODE: 'entra-id' })).toThrow(
+      /ENTRA_TENANT_ID.*OIDC_CLIENT_ID.*OIDC_REDIRECT_URI/,
+    );
   });
 
   it('empreinte de configuration indépendante des secrets', () => {
