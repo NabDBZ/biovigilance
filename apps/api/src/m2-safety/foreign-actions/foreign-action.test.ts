@@ -98,7 +98,7 @@ describe('M2-16 mesures prises à l’étranger', () => {
     expect((n?.payload as { withinDeadline: boolean }).withinDeadline).toBe(false);
   });
 
-  it('courriel de secours : 72 h satisfaites par la preuve, dépôt ESG dû', async () => {
+  it('REQ-M2-024 : courriel de secours : 72 h satisfaites par la preuve, dépôt ESG dû', async () => {
     const t = await setup('2027-05-01T14:00:00Z');
     const { id } = await ready(t);
     const mail = await t.core.storage.put(t.as('pv_head'), {

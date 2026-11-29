@@ -192,7 +192,10 @@ export class SignalService {
   /** Crée un signal (dans une transaction existante : consommateurs d'événements, détection). */
   async createInTx(
     tctx: TxRequestContext,
-    input: ReturnType<typeof m2SignalCreateBodySchema.parse>,
+    input: Omit<ReturnType<typeof m2SignalCreateBodySchema.parse>, 'meddraPtCode'> & {
+      /** Absent pour un candidat sans terme codé (littérature, plainte qualité). */
+      meddraPtCode: number | null;
+    },
   ): Promise<SignalRecord> {
     const id = newId(this.p.clock);
     const now = nowIso(this.p.clock);

@@ -40,6 +40,8 @@ export const CORE_SERVICE_TOKENS = {
   deadlines: 'biovigil:DeadlineService',
   /** `TaskService`. */
   tasks: 'biovigil:TaskService',
+  /** `SearchRecordService` (trace des recherches réglementaires, DC-M3-03). */
+  searchRecords: 'biovigil:SearchRecordService',
   /** `SearchService`. */
   search: 'biovigil:SearchService',
   /** `NotificationService`. */

@@ -10,6 +10,7 @@ import type { M1CasePort } from './adapters/m1/m1-client.js';
 import type { M3LiteraturePort } from './adapters/m3/m3-client.js';
 import type { M6SubmissionPort } from './adapters/m6/m6-client.js';
 import { registerM6Receipts } from './adapters/m6/receipts.js';
+import { registerM2Consumers } from './consumers/consumers.js';
 import { CompilationService } from './compilation/compilation.service.js';
 import { fail, type M2Platform } from './common/platform.js';
 import { ExposureService } from './exposure/exposure.service.js';
@@ -116,6 +117,7 @@ export function registerM2Subscriptions(
   store: M2Store,
 ): void {
   registerM6Receipts(platform, store);
+  registerM2Consumers(platform, store, services.signals);
   platform.events.subscribe(
     'm2.din_status_schedule',
     corePresentationDinStatusChanged,

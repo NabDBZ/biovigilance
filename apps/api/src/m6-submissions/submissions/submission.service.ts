@@ -119,7 +119,11 @@ export class SubmissionService {
     for (const id of body.documentVersionIds) {
       const v = await this.p.documents.getVersion(ctx, id as UUID);
       if (!v) m6Fail('DOCUMENT_VERSION_NOT_FOUND', { documentVersionId: id });
-      if (!FROZEN_VERSION_STATUSES.has(v.status)) {
+      // E2B (M1 → HC_CV) : le XML est un fichier déposé, figé par la signature `submitted` de
+      // M1 sur l'instantané du message (empreinte du XML, INT-04) et scellé par hachage au
+      // paquet ; la signature est vérifiée ci-dessous.
+      const e2b = Boolean(body.icsrMessageId && body.submittedSignatureId);
+      if (!e2b && !FROZEN_VERSION_STATUSES.has(v.status)) {
         m6Fail('DOCUMENT_VERSION_NOT_SIGNED', { documentVersionId: id, status: v.status });
       }
     }

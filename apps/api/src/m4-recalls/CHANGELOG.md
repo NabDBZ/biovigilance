@@ -2,6 +2,55 @@
 
 ## Non publié
 
+### [M4-22] Tests d'acceptation et traçabilité
+
+- 17 fichiers Gherkin (`apps/api/tests/acceptance/m4/*.feature`) et leurs tests exécutables
+  (titres identiques, une étiquette `@REQ-M4-NNN` par scénario), dont les jalons **D3** (rappel de
+  type I : 24 h, 72 h, lancement bloqué ; en mémoire et de bout en bout avec les services de M6)
+  et **D4** (alerte M1 → incident RSD → police 24 h → ministre 72 h, INT-05).
+- Matrice `docs/validation/m4/tracabilite.md` (générée) : 57 / 61 exigences couvertes ; non
+  couvertes : REQ-M4-026, -034, -035, -053.
+- Demande de contrat `docs/contract-requests/2026-11-29-m4-routes-ajoutees.md`.
+
+### [M4-20] Tableau de bord de conformité et file de travail
+
+- `M4DashboardService` : `GET /dashboard` (indicateurs : échéances manquées et dues dans 24 h,
+  rappels ouverts, % destinataires avisés et répondants, pénuries, plaintes, incidents RSD, retours
+  en quarantaine, fraîcheur des imports ; échéances ouvertes) et `GET /work-items` (route
+  ajoutée, schéma `m4WorkItemListSchema`) : chaque dossier ouvert avec son état, sa prochaine
+  échéance (`hourly` : compte à rebours à la minute pour 24 h et 72 h), son responsable et sa
+  prochaine action ; incidents RSD visibles avec `m4.rsd_incident.read` seulement.
+- Écrans (lots M4-17 à M4-19, version de démonstration) : `apps/web/app/[locale]/(supply)/m4` —
+  tableau de bord et file de travail (`/m4`), plaintes (`/m4/complaints`), pénuries
+  (`/m4/shortages`), incidents RSD (`/m4/rsd`), poste de commande d'un rappel
+  (`/m4/recalls/{id}` : échéances avec compte à rebours, rapports à SC, lancement verrouillé sans
+  copie des communications). Libellés `m4.json` FR/EN. Playwright + axe-core sans violation (FR,
+  EN). À faire : formulaires (triage, ERS, destinataires, qualification, preuves HPS), E4, E6, E7,
+  E9, E11 à E17, export PDF/A signé du tableau de bord.
+
+### [M4-04] Pipeline d'import
+
+- `ImportService` : dépôt JSON (`POST /imports`), intégrité (SHA-256 du contenu canonique, unique :
+  dépôt idempotent), validation par les schémas de colonnes et contrôles de référence (DIN connu,
+  lot inconnu sans expiration, doublon, hors période, **solde négatif par lot et emplacement**) →
+  rejet du lot en entier ; avertissements `W_MISSING_WRITTEN_ORDER` (REQ-M4-061) et
+  `W_CUSTOMER_TYPE_NOT_PERMITTED` (art. 50) ; acceptation : lots, mouvements (mg calculés),
+  clients (contacts chiffrés), prévisions de demande, remplacement (`supersedes`), surveillance de
+  l'absence de vente, `supply.import.batch_received` / `batch_accepted`. Contrôleur `/imports`.
+- Travailleur : relève SFTP toutes les 15 minutes (`imports-sftp-pickup`, port SFTP).
+- À faire : stockage WORM du fichier source (les lignes en attente sont gardées en mémoire du
+  processus jusqu'à l'acceptation), multipart CSV, matérialisation de `licensor_supply` (code du
+  concédant → Partner), `backorders`, `inventory_snapshot`, rapprochement de clôture.
+
+### [M4-10] Retours et commandes écrites
+
+- `ReturnService` : demande, commande écrite signée `approved` par une personne désignée RQ/RQS
+  (art. 92(3), 56 ; conservation 2 ans), autorisation refusée sans commande écrite pour une
+  substance désignée (`M4_RETURN_MISSING_WRITTEN_ORDER`, QO-36), réception en présence du RQ/RQS
+  avec emballage inviolable, écart ou emballage non intact → incident RSD, quarantaine, décision AQ
+  signée (destruction par défaut sans évaluation écrite, REQ-M4-018) ; quantités reçues par lot
+  pour la réconciliation des rappels. Contrôleur `/returns`, `/written-orders`.
+
 ### [M4-15] Inventaire physique et rapport mensuel RSD
 
 - `RsdMonthlyService` : inventaire physique signé (deux personnes distinctes), génération par

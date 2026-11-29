@@ -10,7 +10,7 @@ Fonctionnalité: Pénuries et cessations
     Alors la règle "M4_SHORTAGE_ANTICIPATED_GT6M" s'applique avec due_at le "2027-03-01"
     Mais si la rupture projetée est le "2027-06-01", la règle "M4_SHORTAGE_ANTICIPATED_LE6M_5D" s'applique avec due_at le "2027-01-20"
 
-  @REQ-M4-024 @REQ-M4-025 @REQ-M4-020
+  @REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032
   Scénario: Mises à jour et fin dans les 2 jours
     Étant donné une pénurie affichée
     Quand un changement de date de fin est constaté le "2027-05-03"
