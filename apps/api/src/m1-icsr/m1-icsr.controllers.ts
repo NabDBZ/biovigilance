@@ -6,6 +6,7 @@
  *
  * @packageDocumentation
  */
+import { CausalityController } from './causality/causality.controller.js';
 import { IntakeReceptionController } from './intake/intake.controller.js';
 import { MeddraController } from './meddra/meddra.controller.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
@@ -17,4 +18,5 @@ export const M1_CONTROLLERS = [
   MeddraController,
   MeddraUpversionController,
   NarrativeController,
+  CausalityController,
 ] as const;

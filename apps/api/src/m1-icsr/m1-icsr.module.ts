@@ -21,6 +21,7 @@ import { M1_TOKENS, type M1ModuleOptions } from './common/tokens.js';
 import { meddraProviders, type M1MeddraConfig } from './meddra/meddra.providers.js';
 import { intakeProviders, type M1IntakeConfig } from './intake/intake.providers.js';
 import { narrativeProviders } from './narrative/narrative.providers.js';
+import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
 export interface M1FactoryDef<T> {
@@ -87,6 +88,7 @@ export class M1IcsrModule {
       ...(config.meddra ? meddraProviders(config.meddra) : []),
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
+      ...CAUSALITY_PROVIDERS,
     ];
     return {
       module: M1IcsrModule,

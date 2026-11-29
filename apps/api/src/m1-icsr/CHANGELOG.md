@@ -2,6 +2,29 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-23] Causalité — 2026-11-29
+
+### Ajouté
+
+- `causality/methods.ts` : OMS-UMC (catégories, aide à la catégorie depuis les critères),
+  Naranjo (10 questions, score et catégorie), opinion du déclarant ; possibilité raisonnable
+  **prudente** : « unlikely » et « doubtful » seuls valent non, les catégories non classables
+  valent oui ; l'évaluateur peut retenir oui contre la méthode, jamais non.
+- `causality/causality.service.ts` : matrice produit suspect × réaction (causalité implicite d'un
+  cas spontané, évaluations manquantes d'un cas sollicité), proposition sans écriture
+  (`m1.assessment.propose`), confirmation (`m1.assessment.confirm`, médecin évaluateur ou
+  `pv_head`) dans la version brouillon : couple et source uniques, évaluateur et date tracés,
+  audit `update` avant/après, `icsr.case.updated` (section G) ; l'opinion du déclarant suffit à la
+  possibilité raisonnable (REQ-M1-008).
+- `causality/causality.controller.ts` (`GET`/`PUT …/causality`, `POST …/causality/proposal`) ;
+  acceptation `causalite.{feature,acceptance.test.ts}` (REQ-M1-008).
+
+### Écarts
+
+- Corps de `PUT …/causality` étendu (`whoUmc`, `naranjoAnswers`, `reasonablePossibility`
+  facultatif) par rapport à `causalityPutBodySchema` ; route `…/causality/proposal` et `GET
+…/causality` hors `M1_ROUTES` (demande de contrat). Composant UI `causality-matrix` non livré.
+
 ## [M1-24] Récit — 2026-11-29
 
 ### Ajouté
