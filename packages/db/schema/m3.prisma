@@ -1,0 +1,393 @@
+// packages/db/schema/m3.prisma — propriété exclusive de M3 (veille bibliographique, lot M3-01).
+// Transcription de M3_veille_bibliographique.md §5. Conventions (CLAUDE.md §3, 03_plan_agents.md §8) :
+//   - UUID v7 générés par l'application ; tables `m3_*`, colonnes snake_case ;
+//   - aucune relation Prisma vers core.prisma : colonne `…_id` + clé étrangère SQL (suffixe _xfk)
+//     dans la migration (substances, product_presentations, file_objects, documents,
+//     document_versions, search_records, users, partners, deadlines) ;
+//   - horodatages en timestamptz (UTC), dates civiles HE en `date` ;
+//   - PII : `correspondingAuthorContact` chiffré par l'application (AES-256-GCM, octets opaques),
+//     masqué en sortie ; aucune donnée de patient hormis un descripteur minimal ;
+//   - suppression logique seulement (déclencheurs de la migration).
+// Écarts à la spec §5 :
+//   - les pièces (`rawAttachmentId`, `evidenceAttachmentId`, `attachmentId`,
+//     `translationAttachmentId`) désignent un `FileObject` (`POST /api/v1/m0/files` renvoie un
+//     `fileId`, contrats M3-02) : clé étrangère vers `file_objects` ;
+//   - `M3LitStrategyTerm`/`Query` : `createdAt` ajouté (historique des versions).
+
+enum M3SourceCode {
+  pubmed
+  embase
+  local_journal
+  conference
+  licensor_feed
+  other
+}
+
+enum M3AccessMode {
+  api
+  manual_import
+  manual_review
+}
+
+enum M3StrategyStatus {
+  draft
+  in_review
+  approved
+  active
+  retired
+}
+
+enum M3TermCategory {
+  inn
+  indexed_term
+  synonym
+  chemical_name
+  metabolite
+  brand_name
+  alternative_name
+  drug_class
+  special_situation
+}
+
+enum M3RunStatus {
+  scheduled
+  running
+  completed
+  failed
+  manual_pending
+  cancelled
+}
+
+enum M3DedupeStatus {
+  new
+  duplicate_in_run
+  duplicate_prior
+  updated_prior
+}
+
+enum M3ScreenLevel {
+  L1
+  L2
+}
+
+enum M3L1Decision {
+  not_relevant
+  relevant_aggregate
+  potential_icsr
+  needs_full_text
+}
+
+enum M3NotRelevantReason {
+  no_drug_mention
+  no_safety_content
+  animal_or_in_vitro_only
+  other_substance
+  editorial_no_data
+  duplicate_content
+  other
+}
+
+enum M3OutcomeType {
+  valid_case
+  invalid_case
+  excluded_not_own_product
+  other_mah_product_suspected
+  secondary_data_study
+  signal_candidate
+  asr_relevant
+  not_applicable
+}
+
+enum M3MissingCriterion {
+  reporter
+  patient
+  suspect_product
+  adverse_reaction
+}
+
+enum M3ExclusionCriterion {
+  country_of_marketing
+  product_name
+  active_ingredient
+  pharmaceutical_form
+  batch_number
+  marketing_status
+  other_characteristic
+}
+
+enum M3Day0Basis {
+  notice_retrieval
+  full_text_receipt
+  contractor_receipt
+  author_followup
+  conference_abstract
+  followup_information
+}
+
+enum M3AcquisitionChannel {
+  open_access
+  subscription
+  pay_per_view
+  document_delivery
+  collective_licence
+  author_copy
+}
+
+enum M3HandoffStatus {
+  pending
+  sent
+  failed
+  linked_existing
+}
+
+model M3LitSource {
+  id              String       @id @db.Uuid
+  code            M3SourceCode
+  name            String
+  accessMode      M3AccessMode @map("access_mode")
+  issn            String?
+  importFormats   String[]     @map("import_formats")
+  reviewEveryDays Int?         @map("review_every_days")
+  licenceId       String?      @map("licence_id") @db.Uuid
+  indexedInPubmed Boolean?     @map("indexed_in_pubmed")
+  active          Boolean      @default(true)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([code, name])
+  @@map("m3_lit_source")
+}
+
+model M3LitStrategy {
+  id                String               @id @db.Uuid
+  substanceId       String               @map("substance_id") @db.Uuid
+  version           Int
+  status            M3StrategyStatus     @default(draft)
+  frequencyDays     Int                  @default(7) @map("frequency_days")
+  riskJustification String?              @map("risk_justification")
+  relevanceCriteria String               @map("relevance_criteria")
+  includeClass      Boolean              @default(true) @map("include_class")
+  effectiveFrom     DateTime?            @map("effective_from") @db.Date
+  effectiveTo       DateTime?            @map("effective_to") @db.Date
+  documentId        String?              @map("document_id") @db.Uuid
+  approvedVersionId String?              @map("approved_version_id") @db.Uuid
+  authorId          String               @map("author_id") @db.Uuid
+  approverId        String?              @map("approver_id") @db.Uuid
+  createdAt         DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?            @map("deleted_at") @db.Timestamptz(6)
+  deletedReason     String?              @map("deleted_reason")
+  terms             M3LitStrategyTerm[]
+  queries           M3LitStrategyQuery[]
+  runs              M3LitRun[]
+
+  @@unique([substanceId, version])
+  @@map("m3_lit_strategy")
+}
+
+model M3LitStrategyTerm {
+  id         String         @id @db.Uuid
+  strategyId String         @map("strategy_id") @db.Uuid
+  strategy   M3LitStrategy  @relation(fields: [strategyId], references: [id])
+  category   M3TermCategory
+  value      String
+  language   String?        @db.VarChar(2)
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([strategyId])
+  @@map("m3_lit_strategy_term")
+}
+
+model M3LitStrategyQuery {
+  id         String        @id @db.Uuid
+  strategyId String        @map("strategy_id") @db.Uuid
+  strategy   M3LitStrategy @relation(fields: [strategyId], references: [id])
+  sourceId   String        @map("source_id") @db.Uuid
+  queryText  String        @map("query_text")
+  queryHash  String        @map("query_hash") @db.Char(64)
+  limits     Json?
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([strategyId, sourceId])
+  @@map("m3_lit_strategy_query")
+}
+
+model M3LitRun {
+  id                         String         @id @db.Uuid
+  strategyId                 String         @map("strategy_id") @db.Uuid
+  strategy                   M3LitStrategy  @relation(fields: [strategyId], references: [id])
+  queryId                    String         @map("query_id") @db.Uuid
+  sourceId                   String         @map("source_id") @db.Uuid
+  windowFrom                 DateTime       @map("window_from") @db.Date
+  windowTo                   DateTime       @map("window_to") @db.Date
+  dateField                  String         @map("date_field") @db.VarChar(16)
+  scheduledFor               DateTime       @map("scheduled_for") @db.Timestamptz(6)
+  startedAt                  DateTime?      @map("started_at") @db.Timestamptz(6)
+  completedAt                DateTime?      @map("completed_at") @db.Timestamptz(6)
+  executedById               String?        @map("executed_by_id") @db.Uuid
+  status                     M3RunStatus    @default(scheduled)
+  reportedCount              Int?           @map("reported_count")
+  retrievedCount             Int?           @map("retrieved_count")
+  newCount                   Int?           @map("new_count")
+  duplicateCount             Int?           @map("duplicate_count")
+  splitParentRunId           String?        @map("split_parent_run_id") @db.Uuid
+  attempts                   Int            @default(0)
+  error                      String?
+  rawAttachmentId            String?        @map("raw_attachment_id") @db.Uuid
+  evidenceAttachmentId       String?        @map("evidence_attachment_id") @db.Uuid
+  searchRecordId             String?        @map("search_record_id") @db.Uuid
+  countMismatchJustification String?        @map("count_mismatch_justification")
+  deadlineId                 String?        @map("deadline_id") @db.Uuid
+  createdAt                  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  hits                       M3ArticleHit[]
+
+  @@index([strategyId, sourceId, windowTo])
+  @@map("m3_lit_run")
+}
+
+model M3Article {
+  id                         String         @id @db.Uuid
+  pmid                       String?        @unique
+  doi                        String?        @unique
+  embasePui                  String?        @unique @map("embase_pui")
+  fingerprint                String         @db.Char(64)
+  title                      String
+  abstract                   String?
+  authors                    Json
+  correspondingAuthorContact Bytes?         @map("corresponding_author_contact")
+  journal                    String?
+  pubYear                    Int?           @map("pub_year")
+  pubDate                    String?        @map("pub_date")
+  language                   String?        @db.VarChar(8)
+  publicationTypes           String[]       @map("publication_types")
+  isConferenceAbstract       Boolean        @default(false) @map("is_conference_abstract")
+  retracted                  Boolean        @default(false)
+  firstRetrievedAt           DateTime       @map("first_retrieved_at") @db.Timestamptz(6)
+  receivedByContractorAt     DateTime?      @map("received_by_contractor_at") @db.Timestamptz(6)
+  contractorPartnerId        String?        @map("contractor_partner_id") @db.Uuid
+  metadataVersion            Int            @default(1) @map("metadata_version")
+  createdAt                  DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  hits                       M3ArticleHit[]
+
+  @@index([fingerprint])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "m3_article_title_trgm")
+  @@map("m3_article")
+}
+
+model M3ArticleHit {
+  id           String         @id @db.Uuid
+  runId        String         @map("run_id") @db.Uuid
+  run          M3LitRun       @relation(fields: [runId], references: [id])
+  articleId    String         @map("article_id") @db.Uuid
+  article      M3Article      @relation(fields: [articleId], references: [id])
+  rawRecord    Json           @map("raw_record")
+  dedupeStatus M3DedupeStatus @map("dedupe_status")
+  matchedBy    String?        @map("matched_by") @db.VarChar(16)
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([runId, articleId])
+  @@map("m3_article_hit")
+}
+
+model M3Screening {
+  id                String               @id @db.Uuid
+  articleId         String               @map("article_id") @db.Uuid
+  substanceId       String               @map("substance_id") @db.Uuid
+  level             M3ScreenLevel
+  reviewerId        String               @map("reviewer_id") @db.Uuid
+  decidedAt         DateTime             @map("decided_at") @db.Timestamptz(6)
+  l1Decision        M3L1Decision?        @map("l1_decision")
+  notRelevantReason M3NotRelevantReason? @map("not_relevant_reason")
+  rationale         String?
+  criteriaChecklist Json?                @map("criteria_checklist")
+  qcSampled         Boolean              @default(false) @map("qc_sampled")
+  qcReviewerId      String?              @map("qc_reviewer_id") @db.Uuid
+  qcDecision        M3L1Decision?        @map("qc_decision")
+  qcAgree           Boolean?             @map("qc_agree")
+  qcAt              DateTime?            @map("qc_at") @db.Timestamptz(6)
+  supersededById    String?              @map("superseded_by_id") @db.Uuid
+
+  @@index([substanceId, level, decidedAt])
+  @@index([articleId, substanceId])
+  @@map("m3_screening")
+}
+
+model M3ArticleOutcome {
+  id                 String                @id @db.Uuid
+  articleId          String                @map("article_id") @db.Uuid
+  substanceId        String                @map("substance_id") @db.Uuid
+  presentationIds    String[]              @map("presentation_ids") @db.Uuid
+  type               M3OutcomeType
+  patientIndex       Int?                  @map("patient_index")
+  patientDescriptor  String?               @map("patient_descriptor") @db.VarChar(64)
+  missingCriterion   M3MissingCriterion?   @map("missing_criterion")
+  exclusionCriterion M3ExclusionCriterion? @map("exclusion_criterion")
+  presumedOwnProduct Boolean               @default(false) @map("presumed_own_product")
+  day0               DateTime?             @db.Date
+  day0Basis          M3Day0Basis?          @map("day0_basis")
+  day0OverrideReason String?               @map("day0_override_reason")
+  summary            String?
+  meddraPtCode       Int?                  @map("meddra_pt_code")
+  meddraVersion      String?               @map("meddra_version") @db.VarChar(8)
+  proposedById       String                @map("proposed_by_id") @db.Uuid
+  confirmedById      String?               @map("confirmed_by_id") @db.Uuid
+  confirmedAt        DateTime?             @map("confirmed_at") @db.Timestamptz(6)
+  handoffStatus      M3HandoffStatus?      @map("handoff_status")
+  m1CaseId           String?               @map("m1_case_id") @db.Uuid
+  m2SignalId         String?               @map("m2_signal_id") @db.Uuid
+  createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt          DateTime?             @map("deleted_at") @db.Timestamptz(6)
+  deletedReason      String?               @map("deleted_reason")
+
+  @@index([substanceId, type])
+  @@index([articleId])
+  @@map("m3_article_outcome")
+}
+
+model M3ArticleCopy {
+  id                      String                @id @db.Uuid
+  articleId               String                @map("article_id") @db.Uuid
+  attachmentId            String?               @map("attachment_id") @db.Uuid
+  acquisitionChannel      M3AcquisitionChannel? @map("acquisition_channel")
+  licenceId               String?               @map("licence_id") @db.Uuid
+  openAccessLicence       String?               @map("open_access_licence")
+  requestedAt             DateTime?             @map("requested_at") @db.Timestamptz(6)
+  receivedAt              DateTime?             @map("received_at") @db.Timestamptz(6)
+  cost                    Decimal?              @db.Decimal(10, 2)
+  currency                String?               @db.Char(3)
+  restrictions            String?
+  sharedWithHcAt          DateTime?             @map("shared_with_hc_at") @db.Timestamptz(6)
+  sharedWithHcRequestRef  String?               @map("shared_with_hc_request_ref")
+  translationAttachmentId String?               @map("translation_attachment_id") @db.Uuid
+
+  @@index([articleId])
+  @@map("m3_article_copy")
+}
+
+model M3CopyrightLicence {
+  id                      String    @id @db.Uuid
+  provider                String
+  scope                   String
+  allowsRegulatorySharing Boolean   @default(false) @map("allows_regulatory_sharing")
+  maxRetentionYears       Int?      @map("max_retention_years")
+  validFrom               DateTime  @map("valid_from") @db.Date
+  validTo                 DateTime? @map("valid_to") @db.Date
+  contractDocumentId      String    @map("contract_document_id") @db.Uuid
+
+  @@map("m3_copyright_licence")
+}
+
+model M3LocalSourceReview {
+  id                   String   @id @db.Uuid
+  sourceId             String   @map("source_id") @db.Uuid
+  issueLabel           String   @map("issue_label")
+  reviewedAt           DateTime @map("reviewed_at") @db.Timestamptz(6)
+  reviewerId           String   @map("reviewer_id") @db.Uuid
+  articlesFound        Int      @default(0) @map("articles_found")
+  searchRecordId       String   @map("search_record_id") @db.Uuid
+  evidenceAttachmentId String?  @map("evidence_attachment_id") @db.Uuid
+
+  @@index([sourceId, reviewedAt])
+  @@map("m3_local_source_review")
+}

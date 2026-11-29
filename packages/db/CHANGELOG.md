@@ -1,5 +1,12 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M3-01] Schéma Prisma de M3 (veille bibliographique)
+
+- `schema/m3.prisma` : 12 tables `m3_*` (sources, stratégies versionnées, termes, requêtes, exécutions, articles, notices par exécution, tris, issues, copies, licences, revues de sources locales), 15 énumérations.
+- Migration `20261129200100_m3_01_init` : clés étrangères SQL vers le socle (`_xfk`) ; contrôles (fenêtre, fréquence ≤ 14 j sans justification, exécution terminée ⇒ `SearchRecord`, critère manquant, critère d'exclusion, jour 0 d'un cas valide, voie d'obtention d'un texte intégral, séparation des tâches du contrôle qualité) ; index unique partiel (une stratégie active par substance) ; index `pg_trgm` du titre ; suppression physique interdite, notices et revues locales en ajout seulement.
+- `seed/m3` : sources PubMed, Embase (import manuel) et liste provisoire de revues locales et de congrès (à confirmer par Biomed).
+- Écart à la spec §5 : les pièces désignent un `FileObject` (`POST /api/v1/m0/files`).
+
 ## Non publié — [M0-59c] Corrections de contrat pour la démo D2
 
 - Migration `20261129030000_m0_59c_contrats_d2` : `audit_events.metadata` (objet, seulement en `schema_version >= 2`), `audit_anchors.file_id` (FK `file_objects`, `RESTRICT`), `event_outbox.actor_kind` (`ActorType`), `document_links.deleted_at`/`deleted_by`/`delete_reason` (renseignés ensemble, motif non vide). Aucune dérive du schéma.
