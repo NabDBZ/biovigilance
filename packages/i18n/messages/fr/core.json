@@ -183,6 +183,310 @@
       },
       "hashLabel": "Hachage SHA-256 de la version signée :",
       "notice": "Ce PDF n'est pas une signature en soi : le lien probant est l'enregistrement de chaque signature électronique et le hachage de la version, vérifiables dans BioVigil."
+    },
+    "common": {
+      "loading": "Chargement…",
+      "retry": "Réessayer",
+      "notFound": "Document introuvable.",
+      "backToLibrary": "Retour à la bibliothèque",
+      "backToDocument": "Retour à la fiche du document",
+      "dateTime": "{date} {zone}",
+      "none": "—",
+      "types": {
+        "template": "Gabarit",
+        "sop": "Procédure normalisée (SOP)",
+        "policy": "Politique",
+        "form": "Formulaire",
+        "report": "Rapport",
+        "correspondence": "Correspondance",
+        "evidence": "Pièce justificative",
+        "publication": "Publication",
+        "agreement": "Entente",
+        "submission_package": "Paquet de soumission",
+        "validation_record": "Dossier de validation",
+        "certificate": "Certificat",
+        "legacy": "Document antérieur",
+        "other": "Autre"
+      },
+      "languages": {
+        "fr": "Français",
+        "en": "Anglais",
+        "bilingual": "Bilingue"
+      },
+      "confidentialities": {
+        "internal": "Interne",
+        "confidential": "Confidentiel",
+        "restricted_pii": "Restreint (renseignements personnels)"
+      },
+      "meanings": {
+        "authored": "Rédaction",
+        "reviewed": "Revue",
+        "approved": "Approbation",
+        "submitted": "Soumission",
+        "acknowledged": "Lu et compris",
+        "witnessed": "Témoin"
+      },
+      "stepStatus": {
+        "pending": "En attente",
+        "signed": "Signée"
+      },
+      "errors": {
+        "CONFLICT": "Le document a été modifié entre-temps (révision périmée). Rechargez-le avant de continuer ; vos modifications non enregistrées seraient perdues.",
+        "FORBIDDEN": "Vous n’avez pas l’autorisation d’effectuer cette action.",
+        "NOT_FOUND": "Élément introuvable.",
+        "VALIDATION": "Les données saisies sont invalides ou incomplètes.",
+        "REASON_REQUIRED": "Un motif est obligatoire.",
+        "INVALID_STATE": "Cette action n’est pas possible dans l’état actuel du document.",
+        "LOCKED": "Cette version est verrouillée.",
+        "HASH_MISMATCH": "Le contenu a changé depuis le défi de signature : recommencez.",
+        "REAUTH_REQUIRED": "La réauthentification a échoué ou a expiré : recommencez la signature.",
+        "REAUTH_FAILED": "La réauthentification a échoué : recommencez la signature.",
+        "NETWORK": "Le service est injoignable. Vérifiez votre connexion puis réessayez.",
+        "CONTRACT": "Réponse inattendue du service (écart de contrat).",
+        "generic": "Une erreur est survenue ({code})."
+      }
+    },
+    "library": {
+      "title": "Bibliothèque documentaire",
+      "intro": "Documents natifs et importés, avec leur état et leur version en cours.",
+      "newDocument": "Nouveau document",
+      "filters": {
+        "legend": "Filtrer les documents",
+        "search": "Rechercher (numéro ou titre)",
+        "type": "Type",
+        "status": "Statut",
+        "product": "Produit",
+        "din": "DIN",
+        "language": "Langue",
+        "all": "Tous",
+        "reset": "Réinitialiser les filtres"
+      },
+      "results": "{count, plural, =0 {Aucun document} one {# document} other {# documents}}",
+      "table": {
+        "caption": "Documents correspondant aux filtres",
+        "number": "Numéro",
+        "title": "Titre",
+        "type": "Type",
+        "status": "Statut",
+        "version": "Version",
+        "language": "Langue"
+      },
+      "empty": "Aucun document ne correspond aux filtres.",
+      "dinOption": "{din} — {strength}"
+    },
+    "create": {
+      "title": "Nouveau document",
+      "intro": "Créez un document à partir d’un gabarit signé ou d’un document vide. Il est créé à l’état de brouillon.",
+      "source": {
+        "legend": "Point de départ",
+        "template": "À partir d’un gabarit",
+        "blank": "Document vide"
+      },
+      "template": "Gabarit",
+      "templateNone": "Aucun gabarit signé n’est disponible.",
+      "docType": "Type de document",
+      "docTitle": "Titre",
+      "language": "Langue du document",
+      "confidentiality": "Confidentialité",
+      "classification": "Code du plan de classement",
+      "classificationHint": "Nœud du plan de classement (la classe de conservation en découle), par exemple CORE-SOP.",
+      "product": "Produit rattaché (facultatif)",
+      "productNone": "Aucun",
+      "plan": {
+        "legend": "Plan de signature",
+        "hint": "Étapes signées dans l’ordre après la soumission en revue. Le rédacteur ne peut pas réviser ni approuver son propre document.",
+        "step": "Étape {order}",
+        "meaning": "Signification de l’étape {order}",
+        "role": "Rôle signataire de l’étape {order}",
+        "add": "Ajouter une étape",
+        "remove": "Retirer l’étape {order}"
+      },
+      "submit": "Créer le brouillon",
+      "creating": "Création…",
+      "cancel": "Annuler"
+    },
+    "detail": {
+      "title": "{number} — {title}",
+      "metadata": {
+        "title": "Métadonnées",
+        "number": "Numéro",
+        "type": "Type",
+        "language": "Langue",
+        "confidentiality": "Confidentialité",
+        "classification": "Plan de classement",
+        "retention": "Classe de conservation",
+        "retentionUntil": "Conserver jusqu’au",
+        "legalHold": "Gel juridique",
+        "yes": "Oui",
+        "no": "Non"
+      },
+      "progress": {
+        "title": "Suivi de la progression",
+        "status": "État",
+        "deadline": "Échéance de signature",
+        "noDeadline": "Aucune échéance ouverte",
+        "responsible": "Responsable",
+        "nextAction": "Prochaine action",
+        "responsibleAuthors": "Rédaction du document",
+        "responsibleSystem": "Système (rendu et verrouillage)",
+        "responsibleUser": "Signataire désigné",
+        "next": {
+          "edit": "Rédiger puis soumettre en revue",
+          "sign": "Signature « {meaning} »",
+          "render": "Rendu PDF/A et verrouillage",
+          "none": "Aucune : version verrouillée"
+        }
+      },
+      "actions": {
+        "edit": "Modifier le brouillon",
+        "view": "Afficher le contenu",
+        "sign": "Signer : {meaning}"
+      },
+      "locked": "Version {version} signée et verrouillée le {date} : elle ne peut plus être modifiée. Pour la changer, créez une nouvelle version.",
+      "versions": {
+        "title": "Versions",
+        "caption": "Versions du document",
+        "version": "Version",
+        "status": "Statut",
+        "hash": "Hachage SHA-256",
+        "lockedAt": "Verrouillée le",
+        "role": "Rôle",
+        "current": "Version courante",
+        "effective": "Version en vigueur",
+        "currentAndEffective": "Version courante et en vigueur"
+      },
+      "plan": {
+        "title": "Plan de signature",
+        "caption": "Étapes de signature de la version {version}",
+        "order": "Ordre",
+        "meaning": "Signification",
+        "assignee": "Signataire",
+        "status": "État",
+        "empty": "Aucune étape de signature."
+      },
+      "signatures": {
+        "title": "Signatures",
+        "caption": "Signatures apposées sur la version {version}",
+        "signer": "Nom imprimé",
+        "meaning": "Signification",
+        "signedAt": "Date et heure",
+        "hash": "Hachage signé",
+        "state": "Validité",
+        "valid": "Valide",
+        "invalidated": "Invalidée le {date}",
+        "empty": "Aucune signature sur cette version."
+      },
+      "links": {
+        "title": "Rattachements",
+        "caption": "Entités rattachées au document",
+        "entity": "Entité",
+        "role": "Rôle",
+        "roles": {
+          "subject": "Sujet",
+          "evidence": "Pièce justificative",
+          "reference": "Référence"
+        },
+        "product": "Produit {name}",
+        "presentation": "DIN {din} ({strength})",
+        "other": "{module} · {type}",
+        "empty": "Aucun rattachement."
+      },
+      "renditions": {
+        "title": "Rendus",
+        "intro": "Le DOCX d’une version non signée porte le filigrane « BROUILLON — NON APPROUVÉ ». Le PDF/A est produit à la signature finale, avec la page de signatures.",
+        "docx": "Télécharger le DOCX",
+        "pdfa": "Télécharger le PDF/A",
+        "pdfaPending": "Le PDF/A sera disponible après la signature d’approbation.",
+        "preparing": "Préparation du fichier…",
+        "fileHash": "{format} ({conformance}) — SHA-256 {hash}"
+      },
+      "audit": {
+        "title": "Historique d’audit",
+        "caption": "Événements d’audit du document (lecture seule)",
+        "at": "Date et heure",
+        "actor": "Acteur",
+        "action": "Action",
+        "detail": "Détail",
+        "empty": "Aucun événement d’audit.",
+        "changes": "{count, plural, =0 {—} one {# champ modifié} other {# champs modifiés}}",
+        "actions": {
+          "create": "Création",
+          "update": "Modification",
+          "soft_delete": "Suppression logique",
+          "restore": "Restauration",
+          "status_change": "Changement d’état",
+          "sign": "Signature",
+          "signature_invalidated": "Signature invalidée",
+          "export": "Export",
+          "submit": "Soumission",
+          "view_pii": "Consultation de renseignements personnels",
+          "grant": "Attribution",
+          "revoke": "Révocation",
+          "config_change": "Changement de configuration",
+          "dispose": "Destruction",
+          "import": "Import",
+          "link": "Rattachement",
+          "unlink": "Retrait d’un rattachement",
+          "legal_hold": "Gel juridique",
+          "login": "Connexion",
+          "reauth": "Réauthentification",
+          "verify_second_person": "Vérification par une deuxième personne"
+        }
+      }
+    },
+    "edit": {
+      "title": "Modifier : {title}",
+      "metadata": "Document {number}, version {version}",
+      "statusLabel": "Statut :",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré (révision {revision}).",
+      "unsaved": "Modifications non enregistrées.",
+      "upToDate": "Aucune modification depuis le dernier enregistrement.",
+      "reload": "Recharger le document",
+      "submit": "Soumettre en revue",
+      "submitDialog": {
+        "title": "Soumettre en revue",
+        "intro": "Le contenu sera figé : les champs fusionnés sont résolus et figés, le hachage SHA-256 est calculé et les étapes de signature ci-dessous sont créées.",
+        "confirm": "Confirmer la soumission",
+        "cancel": "Annuler"
+      }
+    },
+    "sign": {
+      "title": "Signature électronique",
+      "intro": "Vérifiez ce que vous signez. La signature est liée de façon indissociable à cette version par son hachage ; elle exige une réauthentification avec MFA.",
+      "manifestation": "Manifestation de la signature",
+      "meaning": "Signification",
+      "statement": "Énoncé",
+      "printedName": "Nom imprimé",
+      "target": "Document signé",
+      "targetValue": "{number}, version {version} — {title}",
+      "hash": "Hachage SHA-256 de la version",
+      "hashShort": "Hachage abrégé : {hash}",
+      "expires": "Défi valide jusqu’au",
+      "declaration": "En signant électroniquement, je reconnais que ma signature a la même valeur que ma signature manuscrite.",
+      "reauth": "Se réauthentifier et signer",
+      "reauthHint": "Vous serez redirigé vers le fournisseur d’identité (connexion et MFA), puis ramené ici.",
+      "preparing": "Préparation du défi de signature…",
+      "notSignable": "Aucune étape de signature ne vous est attribuée sur cette version.",
+      "reject": {
+        "legend": "Refuser de signer",
+        "reason": "Motif du rejet",
+        "reasonHint": "Le document revient à l’état de brouillon et ses signatures sont invalidées.",
+        "submit": "Rejeter la version",
+        "done": "Version rejetée et renvoyée en brouillon."
+      },
+      "callback": {
+        "title": "Retour de la réauthentification",
+        "working": "Vérification de la réauthentification et application de la signature…",
+        "missing": "Paramètres de retour absents ou invalides : recommencez la signature depuis la fiche du document."
+      },
+      "result": {
+        "success": "Signature « {meaning} » apposée.",
+        "signedBy": "Signé par {name} le {date}",
+        "hash": "Hachage signé : {hash}",
+        "failed": "La signature n’a pas été appliquée."
+      }
     }
   },
   "mergeFields": {
@@ -304,12 +608,6 @@
     }
   },
   "editor": {
-    "demo": {
-      "title": "Éditeur : {title}",
-      "intro": "Document synthétique de démonstration. Les modifications ne sont pas enregistrées.",
-      "metadata": "Document {number}, version {version}",
-      "statusLabel": "Statut :"
-    },
     "content": "Contenu du document",
     "readOnly": "Version {version} {status} : lecture seule. Pour la modifier, créez une nouvelle version.",
     "toolbar": {
