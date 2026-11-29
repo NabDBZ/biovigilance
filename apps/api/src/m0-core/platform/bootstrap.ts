@@ -163,7 +163,7 @@ export async function assembleApi(
       ...(platform ? { platform } : {}),
       ...(renderer ? { documents: { renderer } } : {}),
       ...(esign ? { esign } : {}),
-      ...(provider ? { auth: { identityProvider: provider } } : {}),
+      ...(provider ? { auth: { identityProvider: provider, ...(redis ? { redis } : {}) } } : {}),
     });
     return {
       config,

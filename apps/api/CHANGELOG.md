@@ -14,6 +14,10 @@
   `<WEB_BASE_URL>/fr/esign/return`) ; réauthentification en attente et preuves de déclaration dans
   Redis si `REDIS_URL` est défini. Routes de réauthentification à l'OpenAPI
   (`m0Api.M0_ESIGN_REAUTH_ROUTES`).
+- **Sessions (M0-12)** : politique `sessionPolicyOptions(...)` appliquée à la connexion (MFA
+  obligatoire, inactivité `session.idle_timeout_minutes` de 15 min par défaut, verrouillage après
+  5 échecs en 15 min) ; avec `AuthModuleOptions.redis` (`REDIS_URL` au démarrage), sessions
+  `RedisSessionStore` et verrou `RedisLoginLockout` partagés entre instances, sinon en mémoire.
 - `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
   l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
 

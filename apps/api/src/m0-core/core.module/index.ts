@@ -94,6 +94,7 @@ export class CoreModule implements NestModule {
               authz: dbAuthz,
               ...(services.audit ? { audit: services.audit } : {}),
               ...(services.events ? { events: services.events } : {}),
+              ...(services.settings ? { settings: services.settings } : {}),
               ...(options.now ? { now: options.now } : {}),
             },
             options.auth,
