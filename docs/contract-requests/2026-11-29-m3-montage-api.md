@@ -39,4 +39,9 @@ Le filigrane des textes intégraux (§3.5, REQ-M3-013, REQ-M3-023) est apposé c
 
 `SettingsService` ne lit que des indicateurs booléens (`flag`). Les paramètres de M3 `m3.qc.sample_rate` (0,1) et `m3.search.default_frequency_days` (7) sont lus à leur valeur prudente du manifeste. **Proposé** : `SettingsService.value(key)` au contrat (le simulacre expose déjà `flagValue`).
 
-- **Décision M0** : _à trancher._
+- **Décision M0** (orchestrateur, 2026-11-29) : point 1 **réglé** par `PlatformTokensModule`
+  (jetons globaux, dont `searchRecords`) ; points 2 à 8 **acceptés** avec valeurs prudentes et
+  livrés par le montage de M3 (`feat/m1-ecrans`) : variantes de règle (`DeadlineRuleDef.variants`,
+  `ScheduleInput.variant`), routes ajoutées à `M3_ROUTES`, `pdf-lib` dans `apps/api`
+  (`PdfLibWatermarker`), `attribution` facultatif, `brandUnidentified` (M1),
+  `SettingsService.value(key)`.

@@ -178,8 +178,22 @@ export class StrategyService {
   }
 
   private async defaultFrequency(ctx: RequestContext): Promise<number> {
-    // Paramètre `m3.search.default_frequency_days` : 7 j (valeur prudente, QO-22).
+    // Paramètre `m3.search.default_frequency_days` : valeur approuvée (entier de 1 à 14 j), sinon
+    // 7 j (valeur prudente, QO-22 ; demande 2026-11-29-m3-montage-api §8).
     void ctx;
+    try {
+      const v = await this.p.settings.value('m3.search.default_frequency_days');
+      if (
+        typeof v === 'number' &&
+        Number.isInteger(v) &&
+        v >= 1 &&
+        v <= M3_SEARCH_FREQUENCY_DAYS.maxWithoutJustification
+      ) {
+        return v;
+      }
+    } catch {
+      // Paramètre illisible : valeur prudente.
+    }
     return M3_SEARCH_FREQUENCY_DAYS.default;
   }
 

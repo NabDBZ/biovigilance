@@ -177,6 +177,11 @@ export class PrismaSettingsService implements SettingsService {
     return this.prudentDefault(key);
   }
 
+  /** `SettingsService.value` : paramètre de toute nature ; valeur prudente si la clé est absente. */
+  value(key: string): Promise<JsonValue> {
+    return this.flagValue(key);
+  }
+
   /** `SettingsService.flag` : flag booléen ; valeur prudente si la clé est absente. */
   async flag(key: string): Promise<boolean> {
     const value = await this.flagValue(key);

@@ -8,6 +8,7 @@
  */
 import type { z } from 'zod';
 import { pageSchema } from '../common.js';
+import { signatureChallengeSchema } from '../esign.js';
 import type { ApiResponseDef, ApiRouteDef, HttpMethod } from '../api/route.js';
 import type { LiteratureEventName } from '../events/m3.js';
 import type { M3PermissionCode } from './permissions.js';
@@ -155,6 +156,14 @@ export const M3_ROUTES: readonly ApiRouteDef[] = [
     ok: s.m3StrategySchema,
     tag: 'strategies',
   }),
+  route('post', '/strategies/{id}/sign-challenge', {
+    op: 'm3CreateStrategySignChallenge',
+    summary: 'Défi de signature de l’approbation (serveur : instantané de la version)',
+    access: 'm3.strategy.approve',
+    params: id,
+    ok: signatureChallengeSchema,
+    tag: 'strategies',
+  }),
   route('post', '/strategies/{id}/approve', {
     op: 'm3ApproveStrategy',
     summary: 'Approuver (e-sign `approved`, signataire ≠ auteur)',
@@ -190,6 +199,14 @@ export const M3_ROUTES: readonly ApiRouteDef[] = [
     body: s.m3RunCreateBodySchema,
     ok: s.m3RunSchema,
     status: 201,
+    tag: 'runs',
+  }),
+  route('get', '/runs/{id}', {
+    op: 'm3GetRun',
+    summary: 'Exécution',
+    access: 'm3.run.read',
+    params: id,
+    ok: s.m3RunSchema,
     tag: 'runs',
   }),
   route('post', '/runs/{id}/retry', {
@@ -272,6 +289,22 @@ export const M3_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'screening',
   }),
+  route('get', '/outcomes', {
+    op: 'm3ListOutcomes',
+    summary: 'Issues (filtre par substance et type)',
+    access: 'm3.article.read',
+    query: s.m3OutcomeListQuerySchema,
+    ok: pageSchema(s.m3OutcomeSchema),
+    tag: 'screening',
+  }),
+  route('post', '/outcomes/{id}/sign-challenge', {
+    op: 'm3CreateOutcomeSignChallenge',
+    summary: 'Défi de signature de la confirmation d’une issue',
+    access: 'm3.outcome.confirm',
+    params: id,
+    ok: signatureChallengeSchema,
+    tag: 'screening',
+  }),
   route('post', '/outcomes/{id}/confirm', {
     op: 'm3ConfirmOutcome',
     summary: 'Confirmer une issue (PSQ, e-sign `reviewed`)',
@@ -340,6 +373,13 @@ export const M3_ROUTES: readonly ApiRouteDef[] = [
     tag: 'copies',
   }),
   // ───────── Sources locales et contrôle qualité ─────────
+  route('get', '/local-sources', {
+    op: 'm3ListLocalSources',
+    summary: 'Sources locales à revoir (prochaine revue, retard)',
+    access: 'm3.source.read',
+    okContentType: 'application/json',
+    tag: 'sources',
+  }),
   route('post', '/local-sources/{id}/reviews', {
     op: 'm3CreateLocalSourceReview',
     summary: 'Revue d’un numéro de source locale (SearchRecord)',
@@ -375,6 +415,13 @@ export const M3_ROUTES: readonly ApiRouteDef[] = [
     query: s.m3PeriodSummaryQuerySchema,
     ok: s.m3PeriodSummarySchema,
     tag: 'restitution',
+  }),
+  route('get', '/dashboard', {
+    op: 'm3GetDashboard',
+    summary: 'Synthèse : files, échéances et alertes (§9)',
+    access: 'm3.kpi.read',
+    tag: 'restitution',
+    okContentType: 'application/json',
   }),
   route('get', '/kpis', {
     op: 'm3GetKpis',

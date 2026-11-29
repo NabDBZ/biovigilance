@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 212,
+    "covered": 231,
     "failing": 0,
-    "uncovered": 124,
+    "uncovered": 105,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 114,
-    "confirmedWithAnyTest": 206,
-    "confirmedWithExecutableTest": 206
+    "derogated": 96,
+    "confirmedWithAnyTest": 224,
+    "confirmedWithExecutableTest": 224
   },
   "byModule": {
     "m0": {
@@ -117,42 +117,42 @@
     },
     "m2": {
       "reqTotal": 36,
-      "covered": 25,
+      "covered": 28,
       "failing": 0,
-      "uncovered": 11,
+      "uncovered": 8,
       "toConfirm": 0,
       "confirmed": 36,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 11,
-      "confirmedWithAnyTest": 25,
-      "confirmedWithExecutableTest": 25
+      "derogated": 8,
+      "confirmedWithAnyTest": 28,
+      "confirmedWithExecutableTest": 28
     },
     "m3": {
       "reqTotal": 23,
-      "covered": 19,
+      "covered": 23,
       "failing": 0,
-      "uncovered": 4,
+      "uncovered": 0,
       "toConfirm": 1,
       "confirmed": 22,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 4,
-      "confirmedWithAnyTest": 18,
-      "confirmedWithExecutableTest": 18
+      "derogated": 0,
+      "confirmedWithAnyTest": 22,
+      "confirmedWithExecutableTest": 22
     },
     "m4": {
       "reqTotal": 61,
-      "covered": 44,
+      "covered": 56,
       "failing": 0,
-      "uncovered": 17,
+      "uncovered": 5,
       "toConfirm": 2,
       "confirmed": 59,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 15,
-      "confirmedWithAnyTest": 44,
-      "confirmedWithExecutableTest": 44
+      "derogated": 4,
+      "confirmedWithAnyTest": 55,
+      "confirmedWithExecutableTest": 55
     },
     "m5": {
       "reqTotal": 28,
@@ -247,6 +247,12 @@
         },
         {
           "key": "apps/api/test/config.test.ts::it::REQ-M0-003 : inventaire avec les migrations appliquées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/platform-tokens.test.ts::it::@REQ-M0-003 trace des recherches : création auditée dans la transaction, lecture paginée",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -2698,6 +2704,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/echeances.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 Scénario: Cas grave canadien reçu par le concédant avant Biomed",
           "type": "acceptance",
           "executable": true,
@@ -2891,6 +2903,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
           "type": "acceptance",
           "executable": true,
           "result": "not_run"
@@ -4021,6 +4039,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/recit.acceptance.test.ts::it::@REQ-M1-037 @REQ-M1-032 Scénario: Récit contenant le nom du déclarant",
           "type": "acceptance",
           "executable": true,
@@ -4168,6 +4192,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
           "type": "acceptance",
           "executable": true,
           "result": "not_run"
@@ -4647,9 +4677,16 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/preparing-annual-summary-reports-fdr.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/reports/merge-fields.test.ts::it::REQ-M2-008 : charge les 5 gabarits en FR et en EN, marqués « à remplacer par le formulaire officiel »",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-009",
@@ -5160,9 +5197,16 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/demandes-presentations/lignes-directrices/profil-mesures-prises-pays-etrangers/document-reference.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/foreign-actions/foreign-action.test.ts::it::REQ-M2-024 : courriel de secours : 72 h satisfaites par la preuve, dépôt ESG dû",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-025",
@@ -5291,9 +5335,16 @@
       "sourceUrl": "https://laws-lois.justice.gc.ca/fra/lois/F-27/page-3.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/hc-requests/hc-request.test.ts::it::REQ-M2-031 : ordre de la loi de Vanessa : règle propre et escalade dès la réception",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-032",
@@ -5434,6 +5485,48 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 Scénario: la passe quotidienne est consommée par l’API (file m3-literature)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 Scénario: Échéance du cycle de recherche",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Fréquence de plus de 14 jours refusée sans justification",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Échéance du cycle de recherche",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m3-scheduler.test.ts::it::@REQ-M3-001 une passe par jour HE, à partir de 02 h HE",
           "type": "unit",
           "executable": true,
@@ -5478,6 +5571,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-002 @REQ-M3-022 Scénario: Revue d’une source locale sans résultat",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Revue d'une source locale sans résultat",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -5502,6 +5607,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-003 @REQ-M3-004 Scénario: Termes obligatoires par catégorie",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Termes obligatoires par catégorie",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/web/tests/unit/m3-screening.test.ts::it::@REQ-M3-003 catégories obligatoires manquantes",
           "type": "unit",
           "executable": true,
@@ -5523,6 +5640,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-003 @REQ-M3-004 Scénario: Termes obligatoires par catégorie",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Termes obligatoires par catégorie",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/contracts/test/m3/rules.test.ts::it::REQ-M3-004 fréquence > 14 j : justification obligatoire",
           "type": "unit",
@@ -5555,6 +5684,18 @@
           "key": "apps/api/src/m3-literature/runs/run.service.test.ts::it::REQ-M3-005, REQ-M3-008 : échec puis relance sans écart de couverture",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-008 @REQ-M3-005 Scénario: Exécution sans résultat consignée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Exécution sans résultat consignée",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -5592,6 +5733,36 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-006 Scénario: Cas déjà présent dans M1",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-006 Scénario: Même PMID dans deux exécutions",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Cas déjà présent dans M1",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Même PMID dans deux exécutions",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-006 @REQ-M3-007 tri L1 au clavier : surlignage et raccourci « N »",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m3/rules.test.ts::describe::REQ-M3-006 dédoublonnage (§3.3)",
           "type": "unit",
           "executable": true,
@@ -5613,6 +5784,24 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-007 @REQ-M3-018 Scénario: Situation particulière et traduction transmises",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Situation particulière et traduction transmises",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-006 @REQ-M3-007 tri L1 au clavier : surlignage et raccourci « N »",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/web/tests/unit/m3-screening.test.ts::it::@REQ-M3-007 surligne les termes de la stratégie et les situations particulières",
           "type": "unit",
@@ -5672,6 +5861,66 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-008 @REQ-M3-016 Scénario: Paquet de preuves d'inspection",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Paquet de preuves d'inspection",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-008 @REQ-M3-005 Scénario: Exécution sans résultat consignée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-008 Scénario: Fenêtres contiguës sans écart",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-021 @REQ-M3-008 Scénario: Import manuel Embase avec preuve",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Exécution sans résultat consignée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Fenêtres contiguës sans écart",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Import manuel Embase avec preuve",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-008 @REQ-M3-020 écran ${s.path} (${locale}) : rendu et accessibilité",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m3/rules.test.ts::describe::REQ-M3-001 REQ-M3-008 fenêtres (§6)",
           "type": "unit",
           "executable": true,
@@ -5702,6 +5951,36 @@
         {
           "key": "apps/api/src/m3-literature/outcomes/outcome.service.test.ts::it::REQ-M3-009 : un cas par patient identifiable ; critère manquant obligatoire ; 4 critères exigés",
           "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-009 Scénario: Critère manquant",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-009 Scénario: Un cas par patient identifiable",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Critère manquant",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Un cas par patient identifiable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1",
+          "type": "e2e",
           "executable": true,
           "result": "not_run"
         },
@@ -5752,6 +6031,36 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-010 @REQ-M3-017 Scénario: Jour 0 à la réception par un tiers",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-010 Scénario: Jour 0 à la récupération de la notice",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Jour 0 à la réception par un tiers",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Jour 0 à la récupération de la notice",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m3/rules.test.ts::describe::REQ-M3-009 REQ-M3-010 computeLiteratureDay0 (§3.2)",
           "type": "unit",
           "executable": true,
@@ -5792,6 +6101,30 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-011 @REQ-M3-012 Scénario: Cas canadien, marque non identifiée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-011 Scénario: Cas étranger, marque non identifiée, hors du pays de commercialisation",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Cas canadien, marque non identifiée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Cas étranger, marque non identifiée, hors du pays de commercialisation",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m3/rules.test.ts::describe::REQ-M3-011 REQ-M3-012 attributeProduct (§3.4)",
           "type": "unit",
           "executable": true,
@@ -5817,6 +6150,30 @@
           "key": "apps/api/src/m3-literature/outcomes/outcome.service.test.ts::it::REQ-M3-011, REQ-M3-012 : assistant d’attribution (pays de commercialisation, présomption, autre titulaire)",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-011 @REQ-M3-012 Scénario: Cas canadien, marque non identifiée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-012 Scénario: Produit d'un autre titulaire suspecté par l'auteur",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Cas canadien, marque non identifiée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Produit d'un autre titulaire suspecté par l'auteur",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -5852,6 +6209,24 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m3-literature/copies/watermark.test.ts::describe::PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-013 @REQ-M3-016 Scénario: Affichage avec filigrane et audit",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Affichage avec filigrane et audit",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -5873,6 +6248,18 @@
           "key": "apps/api/src/m3-literature/outcomes/outcome.service.test.ts::it::REQ-M3-014, REQ-M3-015 : étude sur données secondaires et signal → événements vers M2, sans cas",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-014 @REQ-M3-015 Scénario: Étude sur données secondaires",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Étude sur données secondaires",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -5901,6 +6288,42 @@
           "key": "apps/api/src/m3-literature/period-summary/period-summary.service.test.ts::it::REQ-M3-015 : safety.report.data_locked, couverture complète → literature.period_summary.ready (coverageOk)",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-015 Scénario: Synthèse de période pour le RSA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Synthèse de période pour le RSA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-014 @REQ-M3-015 Scénario: Étude sur données secondaires",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-015 Scénario: Signal potentiel transmis à M2",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Signal potentiel transmis à M2",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Étude sur données secondaires",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -5932,6 +6355,30 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-008 @REQ-M3-016 Scénario: Paquet de preuves d'inspection",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-013 @REQ-M3-016 Scénario: Affichage avec filigrane et audit",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Affichage avec filigrane et audit",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Paquet de preuves d'inspection",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m3/m3-01-init.test.ts::it::REQ-M3-016 : aucune suppression physique ; notices en ajout seulement",
           "type": "unit",
           "executable": true,
@@ -5950,9 +6397,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/lignes-directrices-pharmacovigilance-0102/systeme-pharmacovigilance.html",
       "specPath": "docs/specs/modules/M3_veille_bibliographique.md",
       "specGitBlob": "36a5d91088756356ecc01d815f1c64941f011b4d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-010 @REQ-M3-017 Scénario: Jour 0 à la réception par un tiers",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Jour 0 à la réception par un tiers",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M3-018",
@@ -5965,9 +6425,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/reporting-adverse-reactions-marketed-health-products-guidance-industry/guidance-document.html",
       "specPath": "docs/specs/modules/M3_veille_bibliographique.md",
       "specGitBlob": "36a5d91088756356ecc01d815f1c64941f011b4d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-007 @REQ-M3-018 Scénario: Situation particulière et traduction transmises",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Situation particulière et traduction transmises",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M3-019",
@@ -5980,9 +6453,28 @@
       "sourceUrl": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-good-pharmacovigilance-practices-gvp-module-vi-collection-management-submission-reports_en.pdf",
       "specPath": "docs/specs/modules/M3_veille_bibliographique.md",
       "specGitBlob": "36a5d91088756356ecc01d815f1c64941f011b4d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Fréquence de plus de 14 jours refusée sans justification",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M3-020",
@@ -6011,7 +6503,43 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-020 Scénario: Plus de 10 000 notices",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-020 Scénario: Respect des limites du NCBI",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Plus de 10 000 notices",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Respect des limites du NCBI",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-008 @REQ-M3-020 écran ${s.path} (${locale}) : rendu et accessibilité",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m3-pubmed.test.ts::describe::M3-04 heures creuses du NCBI (REQ-M3-020)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m3-worker-module.test.ts::it::@REQ-M3-020 déclare la passe quotidienne répétée à 02 h HE",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -6043,6 +6571,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-021 @REQ-M3-008 Scénario: Import manuel Embase avec preuve",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Import manuel Embase avec preuve",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -6057,9 +6597,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/reporting-adverse-reactions-marketed-health-products-guidance-industry/guidance-document.html",
       "specPath": "docs/specs/modules/M3_veille_bibliographique.md",
       "specGitBlob": "36a5d91088756356ecc01d815f1c64941f011b4d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M3 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-002 @REQ-M3-022 Scénario: Revue d’une source locale sans résultat",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Revue d'une source locale sans résultat",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M3-023",
@@ -6079,6 +6632,24 @@
           "key": "apps/api/src/m3-literature/copies/copy.service.test.ts::it::REQ-M3-023 : texte intégral sans voie d’obtention refusé ; accès libre sans licence refusé",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m3-literature/copies/watermark.test.ts::describe::PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-023 Scénario: Texte intégral sans voie d'obtention refusé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Texte intégral sans voie d'obtention refusé",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -6153,6 +6724,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rappels.feature::Scénario: Échéance de 24 h à la décision de rappel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/tableau-de-bord.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-040 Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/tableau-de-bord.feature::Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -6648,9 +7231,22 @@
       "sourceUrl": "[S2]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 @REQ-M4-062 @REQ-M4-063 @REQ-M4-060 @REQ-M4-012 Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-013",
@@ -6695,6 +7291,18 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports.feature::Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/rappels-destinataires.acceptance.test.ts::it::@REQ-M4-014 Scénario: Liste des destinataires complète depuis les ventes importées",
           "type": "acceptance",
           "executable": true,
@@ -6725,9 +7333,22 @@
       "sourceUrl": "[S2], [S5]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts::it::@REQ-M4-015 Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/complements.feature::Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-016",
@@ -6808,9 +7429,22 @@
       "sourceUrl": "[S9]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-018 Scénario: Un retour du marché est dirigé par défaut vers la destruction",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Un retour du marché est dirigé par défaut vers la destruction",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-019",
@@ -6867,7 +7501,7 @@
       "derogation": null,
       "tests": [
         {
-          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 Scénario: Mises à jour et fin dans les 2 jours",
+          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours",
           "type": "acceptance",
           "executable": true,
           "result": "not_run"
@@ -7003,7 +7637,7 @@
       "derogation": null,
       "tests": [
         {
-          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 Scénario: Mises à jour et fin dans les 2 jours",
+          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours",
           "type": "acceptance",
           "executable": true,
           "result": "not_run"
@@ -7031,7 +7665,7 @@
       "derogation": null,
       "tests": [
         {
-          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 Scénario: Mises à jour et fin dans les 2 jours",
+          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours",
           "type": "acceptance",
           "executable": true,
           "result": "not_run"
@@ -7160,9 +7794,22 @@
       "sourceUrl": "[S13]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts::it::@REQ-M4-030 Scénario: Demande de renseignements du ministre sur une pénurie (échéance fixée)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/complements.feature::Scénario: Demande de renseignements du ministre sur une pénurie (échéance fixée)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-031",
@@ -7175,9 +7822,22 @@
       "sourceUrl": "[S14], [S15], [S16]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/penuries.feature::Scénario: Mises à jour et fin dans les 2 jours",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-032",
@@ -7190,9 +7850,22 @@
       "sourceUrl": "[S15], [S16]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/penuries.feature::Scénario: Mises à jour et fin dans les 2 jours",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-033",
@@ -7316,6 +7989,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.feature::Scénario: Vol déclaré à la police en 24 h et au ministre en 72 h",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/tableau-de-bord.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-040 Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/tableau-de-bord.feature::Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -7599,9 +8284,22 @@
       "sourceUrl": "[S22]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts::it::@REQ-M4-049 Scénario: Perte en transit déclarée au ministre en 72 h",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/complements.feature::Scénario: Perte en transit déclarée au ministre en 72 h",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-050",
@@ -7788,6 +8486,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports.feature::Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-destructions.acceptance.test.ts::it::@REQ-M4-055 @REQ-M4-056 @REQ-M4-057 @REQ-M4-058 @REQ-M4-054 Scénario: Parcours complet : demande signée par le RQ, autorisation, exécution, déclaration commune, registre",
           "type": "acceptance",
@@ -7979,9 +8689,34 @@
       "sourceUrl": "[S24], [S25], [S22]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 @REQ-M4-062 @REQ-M4-063 @REQ-M4-060 @REQ-M4-012 Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 Scénario: Retour d'une pharmacie sans commande écrite de Biomed",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour d'une pharmacie sans commande écrite de Biomed",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-060",
@@ -7994,9 +8729,22 @@
       "sourceUrl": "[S25], [S22]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 @REQ-M4-062 @REQ-M4-063 @REQ-M4-060 @REQ-M4-012 Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-061",
@@ -8009,9 +8757,22 @@
       "sourceUrl": "[S25]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-061 Scénario: Vente importée sans commande écrite signalée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports.feature::Scénario: Vente importée sans commande écrite signalée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-062",
@@ -8024,9 +8785,22 @@
       "sourceUrl": "[S25]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 @REQ-M4-062 @REQ-M4-063 @REQ-M4-060 @REQ-M4-012 Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-063",
@@ -8039,9 +8813,22 @@
       "sourceUrl": "[S25]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 @REQ-M4-062 @REQ-M4-063 @REQ-M4-060 @REQ-M4-012 Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-070",
@@ -9101,6 +9888,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/accuses.feature::Scénario: L'ACK Receipt de Santé Canada fixe la date officielle de réception",
           "type": "acceptance",
           "executable": false,
@@ -9650,6 +10443,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
           "type": "acceptance",
           "executable": true,
           "result": "not_run"
@@ -11603,6 +12402,24 @@
       "reqCodes": ["REQ-M2-034"]
     },
     {
+      "key": "apps/api/src/m2-safety/foreign-actions/foreign-action.test.ts::it::REQ-M2-024 : courriel de secours : 72 h satisfaites par la preuve, dépôt ESG dû",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/foreign-actions/foreign-action.test.ts",
+      "title": "REQ-M2-024 : courriel de secours : 72 h satisfaites par la preuve, dépôt ESG dû",
+      "reqCodes": ["REQ-M2-024"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/hc-requests/hc-request.test.ts::it::REQ-M2-031 : ordre de la loi de Vanessa : règle propre et escalade dès la réception",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/hc-requests/hc-request.test.ts",
+      "title": "REQ-M2-031 : ordre de la loi de Vanessa : règle propre et escalade dès la réception",
+      "reqCodes": ["REQ-M2-031"]
+    },
+    {
       "key": "apps/api/src/m2-safety/reports/merge-fields.test.ts::it::REQ-M2-007 : sections PBRER 1 à 20, annexe canadienne, absences à justifier",
       "type": "unit",
       "executable": true,
@@ -11610,6 +12427,15 @@
       "filePath": "apps/api/src/m2-safety/reports/merge-fields.test.ts",
       "title": "REQ-M2-007 : sections PBRER 1 à 20, annexe canadienne, absences à justifier",
       "reqCodes": ["REQ-M2-007"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/reports/merge-fields.test.ts::it::REQ-M2-008 : charge les 5 gabarits en FR et en EN, marqués « à remplacer par le formulaire officiel »",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/reports/merge-fields.test.ts",
+      "title": "REQ-M2-008 : charge les 5 gabarits en FR et en EN, marqués « à remplacer par le formulaire officiel »",
+      "reqCodes": ["REQ-M2-008"]
     },
     {
       "key": "apps/api/src/m2-safety/reports/workflow/report-workflow.test.ts::it::REQ-M2-020 : signataire non PSQ refusé ; séparation des tâches bloquante",
@@ -11682,6 +12508,15 @@
       "filePath": "apps/api/src/m3-literature/copies/copy.service.test.ts",
       "title": "REQ-M3-023 : texte intégral sans voie d’obtention refusé ; accès libre sans licence refusé",
       "reqCodes": ["REQ-M3-023"]
+    },
+    {
+      "key": "apps/api/src/m3-literature/copies/watermark.test.ts::describe::PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m3-literature/copies/watermark.test.ts",
+      "title": "PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
+      "reqCodes": ["REQ-M3-013", "REQ-M3-023"]
     },
     {
       "key": "apps/api/src/m3-literature/dashboard/dashboard.service.test.ts::it::REQ-M3-008, REQ-M3-016 : paquet de preuves ZIP (index, journal, pièces), WORM, audité",
@@ -12575,6 +13410,15 @@
       "reqCodes": ["REQ-M6-022"]
     },
     {
+      "key": "apps/api/test/platform-tokens.test.ts::it::@REQ-M0-003 trace des recherches : création auditée dans la transaction, lecture paginée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/platform-tokens.test.ts",
+      "title": "@REQ-M0-003 trace des recherches : création auditée dans la transaction, lecture paginée",
+      "reqCodes": ["REQ-M0-003"]
+    },
+    {
       "key": "apps/api/test/platform.test.ts::it::REQ-M0-009 REQ-M0-018 : provisionnement au premier login avec l’audit réel (PII chiffrées)",
       "type": "unit",
       "executable": true,
@@ -12905,6 +13749,22 @@
       "result": "not_run",
       "filePath": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts",
       "title": "@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
+      "reqCodes": [
+        "REQ-M1-002",
+        "REQ-M1-005",
+        "REQ-M1-037",
+        "REQ-M1-039",
+        "REQ-M6-008",
+        "REQ-M6-025"
+      ]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout sur la pile réelle",
       "reqCodes": [
         "REQ-M1-002",
         "REQ-M1-005",
@@ -13563,6 +14423,528 @@
       "reqCodes": ["REQ-M2-015", "REQ-M2-016"]
     },
     {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-008 @REQ-M3-016 Scénario: Paquet de preuves d'inspection",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts",
+      "title": "@REQ-M3-008 @REQ-M3-016 Scénario: Paquet de preuves d'inspection",
+      "reqCodes": ["REQ-M3-008", "REQ-M3-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-013 @REQ-M3-016 Scénario: Affichage avec filigrane et audit",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts",
+      "title": "@REQ-M3-013 @REQ-M3-016 Scénario: Affichage avec filigrane et audit",
+      "reqCodes": ["REQ-M3-013", "REQ-M3-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-015 Scénario: Synthèse de période pour le RSA",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts",
+      "title": "@REQ-M3-015 Scénario: Synthèse de période pour le RSA",
+      "reqCodes": ["REQ-M3-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-023 Scénario: Texte intégral sans voie d'obtention refusé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts",
+      "title": "@REQ-M3-023 Scénario: Texte intégral sans voie d'obtention refusé",
+      "reqCodes": ["REQ-M3-023"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Affichage avec filigrane et audit",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.feature",
+      "title": "Scénario: Affichage avec filigrane et audit",
+      "reqCodes": ["REQ-M3-013", "REQ-M3-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Paquet de preuves d'inspection",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.feature",
+      "title": "Scénario: Paquet de preuves d'inspection",
+      "reqCodes": ["REQ-M3-008", "REQ-M3-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Synthèse de période pour le RSA",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.feature",
+      "title": "Scénario: Synthèse de période pour le RSA",
+      "reqCodes": ["REQ-M3-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/droits-et-preuves.feature::Scénario: Texte intégral sans voie d'obtention refusé",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.feature",
+      "title": "Scénario: Texte intégral sans voie d'obtention refusé",
+      "reqCodes": ["REQ-M3-023"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+      "reqCodes": ["REQ-M3-001", "REQ-M3-019"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 Scénario: la passe quotidienne est consommée par l’API (file m3-literature)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M3-001 Scénario: la passe quotidienne est consommée par l’API (file m3-literature)",
+      "reqCodes": ["REQ-M3-001"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification",
+      "reqCodes": ["REQ-M3-001", "REQ-M3-019"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 Scénario: Échéance du cycle de recherche",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-001 Scénario: Échéance du cycle de recherche",
+      "reqCodes": ["REQ-M3-001"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-002 @REQ-M3-022 Scénario: Revue d’une source locale sans résultat",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-002 @REQ-M3-022 Scénario: Revue d’une source locale sans résultat",
+      "reqCodes": ["REQ-M3-002", "REQ-M3-022"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-003 @REQ-M3-004 Scénario: Termes obligatoires par catégorie",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-003 @REQ-M3-004 Scénario: Termes obligatoires par catégorie",
+      "reqCodes": ["REQ-M3-003", "REQ-M3-004"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-008 @REQ-M3-005 Scénario: Exécution sans résultat consignée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-008 @REQ-M3-005 Scénario: Exécution sans résultat consignée",
+      "reqCodes": ["REQ-M3-005", "REQ-M3-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-008 Scénario: Fenêtres contiguës sans écart",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-008 Scénario: Fenêtres contiguës sans écart",
+      "reqCodes": ["REQ-M3-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-020 Scénario: Plus de 10 000 notices",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-020 Scénario: Plus de 10 000 notices",
+      "reqCodes": ["REQ-M3-020"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-020 Scénario: Respect des limites du NCBI",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-020 Scénario: Respect des limites du NCBI",
+      "reqCodes": ["REQ-M3-020"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-021 @REQ-M3-008 Scénario: Import manuel Embase avec preuve",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts",
+      "title": "@REQ-M3-021 @REQ-M3-008 Scénario: Import manuel Embase avec preuve",
+      "reqCodes": ["REQ-M3-008", "REQ-M3-021"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Exécution sans résultat consignée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Exécution sans résultat consignée",
+      "reqCodes": ["REQ-M3-005", "REQ-M3-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Fenêtres contiguës sans écart",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Fenêtres contiguës sans écart",
+      "reqCodes": ["REQ-M3-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Fréquence de plus de 14 jours refusée sans justification",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Fréquence de plus de 14 jours refusée sans justification",
+      "reqCodes": ["REQ-M3-001", "REQ-M3-019"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Import manuel Embase avec preuve",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Import manuel Embase avec preuve",
+      "reqCodes": ["REQ-M3-008", "REQ-M3-021"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Plus de 10 000 notices",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Plus de 10 000 notices",
+      "reqCodes": ["REQ-M3-020"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Respect des limites du NCBI",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Respect des limites du NCBI",
+      "reqCodes": ["REQ-M3-020"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Revue d'une source locale sans résultat",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Revue d'une source locale sans résultat",
+      "reqCodes": ["REQ-M3-002", "REQ-M3-022"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Termes obligatoires par catégorie",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Termes obligatoires par catégorie",
+      "reqCodes": ["REQ-M3-003", "REQ-M3-004"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/strategies-executions.feature::Scénario: Échéance du cycle de recherche",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/strategies-executions.feature",
+      "title": "Scénario: Échéance du cycle de recherche",
+      "reqCodes": ["REQ-M3-001"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-006 Scénario: Cas déjà présent dans M1",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-006 Scénario: Cas déjà présent dans M1",
+      "reqCodes": ["REQ-M3-006"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-006 Scénario: Même PMID dans deux exécutions",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-006 Scénario: Même PMID dans deux exécutions",
+      "reqCodes": ["REQ-M3-006"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-007 @REQ-M3-018 Scénario: Situation particulière et traduction transmises",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-007 @REQ-M3-018 Scénario: Situation particulière et traduction transmises",
+      "reqCodes": ["REQ-M3-007", "REQ-M3-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-009 Scénario: Critère manquant",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-009 Scénario: Critère manquant",
+      "reqCodes": ["REQ-M3-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-009 Scénario: Un cas par patient identifiable",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-009 Scénario: Un cas par patient identifiable",
+      "reqCodes": ["REQ-M3-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-010 @REQ-M3-017 Scénario: Jour 0 à la réception par un tiers",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-010 @REQ-M3-017 Scénario: Jour 0 à la réception par un tiers",
+      "reqCodes": ["REQ-M3-010", "REQ-M3-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-010 Scénario: Jour 0 à la récupération de la notice",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-010 Scénario: Jour 0 à la récupération de la notice",
+      "reqCodes": ["REQ-M3-010"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-011 @REQ-M3-012 Scénario: Cas canadien, marque non identifiée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-011 @REQ-M3-012 Scénario: Cas canadien, marque non identifiée",
+      "reqCodes": ["REQ-M3-011", "REQ-M3-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-011 Scénario: Cas étranger, marque non identifiée, hors du pays de commercialisation",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-011 Scénario: Cas étranger, marque non identifiée, hors du pays de commercialisation",
+      "reqCodes": ["REQ-M3-011"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-012 Scénario: Produit d'un autre titulaire suspecté par l'auteur",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-012 Scénario: Produit d'un autre titulaire suspecté par l'auteur",
+      "reqCodes": ["REQ-M3-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-014 @REQ-M3-015 Scénario: Étude sur données secondaires",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-014 @REQ-M3-015 Scénario: Étude sur données secondaires",
+      "reqCodes": ["REQ-M3-014", "REQ-M3-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts::it::@REQ-M3-015 Scénario: Signal potentiel transmis à M2",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.acceptance.test.ts",
+      "title": "@REQ-M3-015 Scénario: Signal potentiel transmis à M2",
+      "reqCodes": ["REQ-M3-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Cas canadien, marque non identifiée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Cas canadien, marque non identifiée",
+      "reqCodes": ["REQ-M3-011", "REQ-M3-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Cas déjà présent dans M1",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Cas déjà présent dans M1",
+      "reqCodes": ["REQ-M3-006"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Cas étranger, marque non identifiée, hors du pays de commercialisation",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Cas étranger, marque non identifiée, hors du pays de commercialisation",
+      "reqCodes": ["REQ-M3-011"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Critère manquant",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Critère manquant",
+      "reqCodes": ["REQ-M3-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Jour 0 à la réception par un tiers",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Jour 0 à la réception par un tiers",
+      "reqCodes": ["REQ-M3-010", "REQ-M3-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Jour 0 à la récupération de la notice",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Jour 0 à la récupération de la notice",
+      "reqCodes": ["REQ-M3-010"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Même PMID dans deux exécutions",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Même PMID dans deux exécutions",
+      "reqCodes": ["REQ-M3-006"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Produit d'un autre titulaire suspecté par l'auteur",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Produit d'un autre titulaire suspecté par l'auteur",
+      "reqCodes": ["REQ-M3-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Signal potentiel transmis à M2",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Signal potentiel transmis à M2",
+      "reqCodes": ["REQ-M3-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Situation particulière et traduction transmises",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Situation particulière et traduction transmises",
+      "reqCodes": ["REQ-M3-007", "REQ-M3-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Un cas par patient identifiable",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Un cas par patient identifiable",
+      "reqCodes": ["REQ-M3-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/tri-et-cas.feature::Scénario: Étude sur données secondaires",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/tri-et-cas.feature",
+      "title": "Scénario: Étude sur données secondaires",
+      "reqCodes": ["REQ-M3-014", "REQ-M3-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts::it::@REQ-M4-015 Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts",
+      "title": "@REQ-M4-015 Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
+      "reqCodes": ["REQ-M4-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts::it::@REQ-M4-030 Scénario: Demande de renseignements du ministre sur une pénurie (échéance fixée)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts",
+      "title": "@REQ-M4-030 Scénario: Demande de renseignements du ministre sur une pénurie (échéance fixée)",
+      "reqCodes": ["REQ-M4-030"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts::it::@REQ-M4-049 Scénario: Perte en transit déclarée au ministre en 72 h",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/complements.acceptance.test.ts",
+      "title": "@REQ-M4-049 Scénario: Perte en transit déclarée au ministre en 72 h",
+      "reqCodes": ["REQ-M4-049"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/complements.feature::Scénario: Demande de renseignements du ministre sur une pénurie (échéance fixée)",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/complements.feature",
+      "title": "Scénario: Demande de renseignements du ministre sur une pénurie (échéance fixée)",
+      "reqCodes": ["REQ-M4-030"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/complements.feature::Scénario: Perte en transit déclarée au ministre en 72 h",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/complements.feature",
+      "title": "Scénario: Perte en transit déclarée au ministre en 72 h",
+      "reqCodes": ["REQ-M4-049"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/complements.feature::Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/complements.feature",
+      "title": "Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
+      "reqCodes": ["REQ-M4-015"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
       "type": "acceptance",
       "executable": true,
@@ -13662,6 +15044,42 @@
       "reqCodes": ["REQ-M4-001", "REQ-M4-006", "REQ-M4-011"]
     },
     {
+      "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts",
+      "title": "@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+      "reqCodes": ["REQ-M4-014", "REQ-M4-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-061 Scénario: Vente importée sans commande écrite signalée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts",
+      "title": "@REQ-M4-061 Scénario: Vente importée sans commande écrite signalée",
+      "reqCodes": ["REQ-M4-061"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports.feature::Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports.feature",
+      "title": "Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
+      "reqCodes": ["REQ-M4-014", "REQ-M4-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports.feature::Scénario: Vente importée sans commande écrite signalée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports.feature",
+      "title": "Scénario: Vente importée sans commande écrite signalée",
+      "reqCodes": ["REQ-M4-061"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-021 @REQ-M4-022 Scénario: Choix de la règle selon l'horizon de la pénurie prévue",
       "type": "acceptance",
       "executable": true,
@@ -13671,13 +15089,13 @@
       "reqCodes": ["REQ-M4-021", "REQ-M4-022"]
     },
     {
-      "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 Scénario: Mises à jour et fin dans les 2 jours",
+      "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours",
       "type": "acceptance",
       "executable": true,
       "result": "not_run",
       "filePath": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts",
-      "title": "@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 Scénario: Mises à jour et fin dans les 2 jours",
-      "reqCodes": ["REQ-M4-020", "REQ-M4-024", "REQ-M4-025"]
+      "title": "@REQ-M4-024 @REQ-M4-025 @REQ-M4-020 @REQ-M4-031 @REQ-M4-032 Scénario: Mises à jour et fin dans les 2 jours",
+      "reqCodes": ["REQ-M4-020", "REQ-M4-024", "REQ-M4-025", "REQ-M4-031", "REQ-M4-032"]
     },
     {
       "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-027 @REQ-M4-028 Scénario: Cessation décidée moins de 12 mois à l'avance",
@@ -13749,7 +15167,7 @@
       "result": "not_run",
       "filePath": "apps/api/tests/acceptance/m4/penuries.feature",
       "title": "Scénario: Mises à jour et fin dans les 2 jours",
-      "reqCodes": ["REQ-M4-020", "REQ-M4-024", "REQ-M4-025"]
+      "reqCodes": ["REQ-M4-020", "REQ-M4-024", "REQ-M4-025", "REQ-M4-031", "REQ-M4-032"]
     },
     {
       "key": "apps/api/tests/acceptance/m4/plaintes.acceptance.test.ts::it::@REQ-M4-016 @REQ-M4-017 @REQ-M4-070 Scénario: Dossier de plainte, PII chiffrée et masquée, clôture signée par le responsable AQ",
@@ -14022,6 +15440,60 @@
       "reqCodes": ["REQ-M4-001", "REQ-M4-006"]
     },
     {
+      "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-018 Scénario: Un retour du marché est dirigé par défaut vers la destruction",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts",
+      "title": "@REQ-M4-018 Scénario: Un retour du marché est dirigé par défaut vers la destruction",
+      "reqCodes": ["REQ-M4-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 @REQ-M4-062 @REQ-M4-063 @REQ-M4-060 @REQ-M4-012 Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts",
+      "title": "@REQ-M4-059 @REQ-M4-062 @REQ-M4-063 @REQ-M4-060 @REQ-M4-012 Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+      "reqCodes": ["REQ-M4-012", "REQ-M4-059", "REQ-M4-060", "REQ-M4-062", "REQ-M4-063"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts::it::@REQ-M4-059 Scénario: Retour d'une pharmacie sans commande écrite de Biomed",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/retours.acceptance.test.ts",
+      "title": "@REQ-M4-059 Scénario: Retour d'une pharmacie sans commande écrite de Biomed",
+      "reqCodes": ["REQ-M4-059"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/retours.feature",
+      "title": "Scénario: Retour RSD avec commande écrite, réception en présence du RQ, écart et quarantaine",
+      "reqCodes": ["REQ-M4-012", "REQ-M4-059", "REQ-M4-060", "REQ-M4-062", "REQ-M4-063"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Retour d'une pharmacie sans commande écrite de Biomed",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/retours.feature",
+      "title": "Scénario: Retour d'une pharmacie sans commande écrite de Biomed",
+      "reqCodes": ["REQ-M4-059"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/retours.feature::Scénario: Un retour du marché est dirigé par défaut vers la destruction",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/retours.feature",
+      "title": "Scénario: Un retour du marché est dirigé par défaut vers la destruction",
+      "reqCodes": ["REQ-M4-018"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m4/rsd-destructions.acceptance.test.ts::it::@REQ-M4-055 @REQ-M4-056 @REQ-M4-057 @REQ-M4-058 @REQ-M4-054 Scénario: Parcours complet : demande signée par le RQ, autorisation, exécution, déclaration commune, registre",
       "type": "acceptance",
       "executable": true,
@@ -14254,6 +15726,24 @@
       "filePath": "apps/api/tests/acceptance/m4/rsd-mensuel.feature",
       "title": "Scénario: Écart rattaché à un incident, rapport en unités et en mg signé et transmis par M6",
       "reqCodes": ["REQ-M4-050", "REQ-M4-051", "REQ-M4-052"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/tableau-de-bord.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-040 Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/tableau-de-bord.acceptance.test.ts",
+      "title": "@REQ-M4-001 @REQ-M4-040 Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
+      "reqCodes": ["REQ-M4-001", "REQ-M4-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/tableau-de-bord.feature::Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/tableau-de-bord.feature",
+      "title": "Scénario: Chaque dossier affiche son état, son échéance à la minute, son responsable et sa prochaine action",
+      "reqCodes": ["REQ-M4-001", "REQ-M4-040"]
     },
     {
       "key": "apps/api/tests/acceptance/m5/homologations.acceptance.test.ts::it::@REQ-M5-001 Scénario: Dépôt bloqué sans lettre d’autorisation du concédant",
@@ -14904,6 +16394,42 @@
       "reqCodes": ["REQ-M0-034"]
     },
     {
+      "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m3/m3.spec.ts",
+      "title": "@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action",
+      "reqCodes": ["REQ-M3-001", "REQ-M3-008"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-006 @REQ-M3-007 tri L1 au clavier : surlignage et raccourci « N »",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m3/m3.spec.ts",
+      "title": "@REQ-M3-006 @REQ-M3-007 tri L1 au clavier : surlignage et raccourci « N »",
+      "reqCodes": ["REQ-M3-006", "REQ-M3-007"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-008 @REQ-M3-020 écran ${s.path} (${locale}) : rendu et accessibilité",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m3/m3.spec.ts",
+      "title": "@REQ-M3-008 @REQ-M3-020 écran ${s.path} (${locale}) : rendu et accessibilité",
+      "reqCodes": ["REQ-M3-008", "REQ-M3-020"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m3/m3.spec.ts",
+      "title": "@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1",
+      "reqCodes": ["REQ-M3-009", "REQ-M3-010"]
+    },
+    {
       "key": "apps/web/tests/e2e/users.spec.ts::test::@REQ-M0-012 liste des comptes, courriels masqués, rapport d’accès CSV",
       "type": "e2e",
       "executable": true,
@@ -14992,6 +16518,15 @@
       "filePath": "apps/worker/test/m3-scheduler.test.ts",
       "title": "@REQ-M3-001 une passe par jour HE, à partir de 02 h HE",
       "reqCodes": ["REQ-M3-001"]
+    },
+    {
+      "key": "apps/worker/test/m3-worker-module.test.ts::it::@REQ-M3-020 déclare la passe quotidienne répétée à 02 h HE",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m3-worker-module.test.ts",
+      "title": "@REQ-M3-020 déclare la passe quotidienne répétée à 02 h HE",
+      "reqCodes": ["REQ-M3-020"]
     },
     {
       "key": "apps/worker/test/m4-jobs.test.ts::describe::M4 — prévision quotidienne des pénuries (REQ-M4-021)",

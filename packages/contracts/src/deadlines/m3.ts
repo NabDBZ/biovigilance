@@ -44,6 +44,8 @@ interface M3RuleSpec {
   reminders?: DeadlineReminderDef[];
   escalation?: { at: string; to: Recipient[] }[];
   taskType?: string;
+  /** Variantes de délai déclarées (jours), clé `days_<n>`. */
+  variantDays?: readonly number[];
 }
 
 /** Construit une règle M3 (`calendar_days`) à partir du registre généré. */
@@ -71,6 +73,14 @@ export function m3Rule(code: string, spec: M3RuleSpec): DeadlineRuleDef {
     ...(spec.escalation ? { escalation: spec.escalation } : {}),
     evidenceKinds: spec.evidenceKinds,
     ...(spec.taskType ? { taskType: spec.taskType } : {}),
+    ...(spec.variantDays
+      ? {
+          variants: spec.variantDays.map((days) => ({
+            key: `days_${days}`,
+            computation: { kind: 'calendar_days' as const, days },
+          })),
+        }
+      : {}),
   });
 }
 
@@ -83,6 +93,20 @@ const SIGNED: DeadlineEvidenceKind[] = ['document_signed'];
 
 /** Fréquence de recherche par défaut et maximum sans justification signée (`frequencyDays`). */
 export const M3_SEARCH_FREQUENCY_DAYS = { default: 7, maxWithoutJustification: 14 } as const;
+/**
+ * Variante de `M3_LIT_SEARCH_CYCLE` pour une fréquence de stratégie (1 à 14 j, demande
+ * 2026-11-29-m3-montage-api §2) ; `undefined` pour la valeur par défaut (7 j) ou au-delà de
+ * 14 j (justification signée : jour 0 décalé, valeur figée par la note de jour 0).
+ */
+export function m3SearchCycleVariant(frequencyDays: number): string | undefined {
+  if (!Number.isInteger(frequencyDays) || frequencyDays === M3_SEARCH_FREQUENCY_DAYS.default) {
+    return undefined;
+  }
+  return frequencyDays >= 1 && frequencyDays <= M3_SEARCH_FREQUENCY_DAYS.maxWithoutJustification
+    ? `days_${frequencyDays}`
+    : undefined;
+}
+
 /** Revue d'une source locale par défaut (`reviewEveryDays`). */
 export const M3_LOCAL_SOURCE_REVIEW_DAYS = 30;
 /** Revue de stratégie : annuelle, ou 30 j après `safety.signal.validated`. */
@@ -98,6 +122,7 @@ export const M3_MAX_RESULTS_PER_RUN = 10_000;
 export const M3_DEADLINE_RULES: readonly DeadlineRuleDef[] = [
   m3Rule('M3_LIT_SEARCH_CYCLE', {
     days: M3_SEARCH_FREQUENCY_DAYS.default,
+    variantDays: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14],
     reminders: before([2, 0]),
     escalation: [{ at: 'P1D', to: [pvHead] }],
     evidenceKinds: STATE,

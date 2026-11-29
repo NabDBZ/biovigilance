@@ -76,10 +76,8 @@ export class QcService {
     const all = await this.decisionsOf(month);
     const already = all.filter((s) => s.qcSampled);
     if (already.length > 0) return already;
-    const size = Math.min(
-      all.length,
-      Math.max(M3_QC_MIN_SAMPLE, Math.ceil(all.length * M3_QC_SAMPLE_RATE)),
-    );
+    const rate = await this.rate();
+    const size = Math.min(all.length, Math.max(M3_QC_MIN_SAMPLE, Math.ceil(all.length * rate)));
     const picked = [...all]
       .sort((a, b) => sha256Hex(`${month}:${a.id}`).localeCompare(sha256Hex(`${month}:${b.id}`)))
       .slice(0, size);
@@ -91,13 +89,26 @@ export class QcService {
       await audit(this.p, tctx, {
         action: 'create',
         entity: m3Ref('m3_qc_sample', id),
-        after: json({ month, rate: M3_QC_SAMPLE_RATE, screeningIds: picked.map((s) => s.id) }),
+        after: json({ month, rate, screeningIds: picked.map((s) => s.id) }),
       });
       await scheduleM3(this.p, tctx, 'M3_LIT_QC_SAMPLE', m3Ref('m3_qc_sample', id), runDate, {
         ownerRole: 'qa',
       });
     });
     return picked.map((s) => ({ ...s, qcSampled: true }));
+  }
+
+  /**
+   * Taux d'échantillonnage : valeur approuvée de `m3.qc.sample_rate` (nombre dans ]0, 1]), sinon
+   * valeur prudente du manifeste (demande 2026-11-29-m3-montage-api §8).
+   */
+  async rate(): Promise<number> {
+    try {
+      const v = await this.p.settings.value('m3.qc.sample_rate');
+      return typeof v === 'number' && v > 0 && v <= 1 ? v : M3_QC_SAMPLE_RATE;
+    } catch {
+      return M3_QC_SAMPLE_RATE;
+    }
   }
 
   /** Passe quotidienne, 1er du mois : échantillon du mois précédent. */
@@ -112,7 +123,7 @@ export class QcService {
     const sampled = (await this.decisionsOf(month)).filter((s) => s.qcSampled);
     return {
       month,
-      rate: M3_QC_SAMPLE_RATE,
+      rate: await this.rate(),
       screeningIds: sampled.map((s) => s.id),
       reviewed: sampled.filter((s) => s.qcAt !== null).length,
     };

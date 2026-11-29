@@ -75,6 +75,11 @@ export interface SettingsService {
   get<K extends keyof SettingsRegistry>(key: K): Promise<SettingsRegistry[K]>;
   /** Retourne `prudentDefault` si la clé est absente. */
   flag(key: string): Promise<boolean>;
+  /**
+   * Valeur d'un paramètre de toute nature (nombre, chaîne, objet ou booléen) : valeur approuvée,
+   * sinon valeur prudente déclarée au manifeste du module (demande 2026-11-29-m3-montage-api §8).
+   */
+  value(key: string): Promise<JsonValue>;
   proposeChange(
     ctx: RequestContext,
     target: { kind: ConfigChangeTargetKind; key: string },
