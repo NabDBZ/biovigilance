@@ -2,6 +2,21 @@
 
 ## Non publié
 
+### [M6-16] Canal E2B vers Canada Vigilance
+
+- `cvp/index.ts` : `e2bEnvelopeOf` (lot N.1.2, expéditeur, syntaxe R3/R2 ; en-tête seulement),
+  flag `m6.cvp.profile_confirmed` (défaut `false`, QO-01), délai prudent de l'ACK (24 h).
+  Aucun identifiant ni URL réels de CVP : profil à confirmer auprès du TPMO (P-03).
+- API (`apps/api/src/m6-submissions/cvp`) : `CvpChannelService` — paquet E2B d'un seul
+  fichier (message de M1 tel quel), **scellé par hachage** avec la signature `submitted` du
+  `pv_head` de M1 (INT-04 : aucune nouvelle signature), `submission.package.signed`, mise en
+  file `CVP_AS2` (lot N.1.2 enregistré pour le rapprochement de l'ACK). Mode direct impossible
+  tant que P-03 et la qualification M7 ne sont pas levées ; bac à sable vers le simulateur.
+- Chaîne de la démo D2 testée de bout en bout en HTTP : `POST /api/v1/m6/submissions` (compte
+  de service M1) → paquet → envoi AS2 → MDN → ACK E2B `AA` (`accepted`,
+  `submission.e2b.ack_received`, `submission.receipt.confirmed` avec `hcOfficialReceiptAt`),
+  `AE` et `AR` (`rejected`, pas de `receipt.confirmed`).
+
 ### [M6-13] Transport AS2 de dev et récepteur
 
 - `as2/node-transport.ts` : `NodeDevAs2Transport` (`engine = 'node-dev'`) derrière

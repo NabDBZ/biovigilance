@@ -8,6 +8,7 @@ import type { As2Transport } from '@biovigil/gateway';
 import { AckService } from './acknowledgements/ack.service.js';
 import { CertificateService } from './certificates/certificate.service.js';
 import { InboundAs2Service } from './inbound/inbound.service.js';
+import { CvpChannelService } from './cvp/cvp.service.js';
 import { validateM6Options, type M6ModuleOptions } from './common/options.js';
 import type { M6Platform } from './common/platform.js';
 import { EnrollmentService } from './enrollments/enrollment.service.js';
@@ -34,6 +35,7 @@ export interface M6Services {
   acks: AckService;
   certificates: CertificateService;
   inbound: InboundAs2Service;
+  cvp: CvpChannelService;
 }
 
 /** Construit les services de M6. */
@@ -55,5 +57,6 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   });
   const certificates = new CertificateService(deps.platform, deps.store, deps.systemContext);
   const inbound = new InboundAs2Service(deps.platform, acks, deps.transport, deps.systemContext);
-  return { enrollments, submissions, transmissions, acks, certificates, inbound };
+  const cvp = new CvpChannelService(deps.platform, deps.store, transmissions);
+  return { enrollments, submissions, transmissions, acks, certificates, inbound, cvp };
 }

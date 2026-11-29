@@ -29,6 +29,7 @@ import {
 } from '@biovigil/contracts/m6';
 import {
   As2TransportError,
+  e2bEnvelopeOf,
   retryDelayMs,
   type As2SendResult,
   type As2Transport,
@@ -147,6 +148,9 @@ export class TransmissionService implements M6TransmissionProcessor {
     }
 
     const mode = sandbox || gate.allowed ? 'direct' : 'package';
+    // E2B : lot N.1.2 lu dans l'en-tête du message (rapprochement de l'ACK, M6-16).
+    const e2b =
+      body.channel === 'CVP_AS2' ? e2bEnvelopeOf(integrity.payload.toString('utf8')) : undefined;
     const transmission = await write(this.p, ctx, null, undefined, async (tctx) => {
       const row: TransmissionRow = {
         id: newId(this.p.clock),
@@ -161,6 +165,7 @@ export class TransmissionService implements M6TransmissionProcessor {
         status: 'queued',
         queuedAt: this.p.clock.now(),
         initiatedById: ctx.actor.id,
+        ...(e2b ? { e2bBatchNumber: e2b.batchNumber } : {}),
       };
       await this.store.insertTransmission(tctx, row);
       await this.store.updateSubmission(tctx, {

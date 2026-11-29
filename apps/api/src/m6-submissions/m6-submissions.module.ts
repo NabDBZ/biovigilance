@@ -111,6 +111,7 @@ export class M6SubmissionsModule implements OnModuleInit {
       service(M6_TOKENS.acks, (s) => s.acks),
       service(M6_TOKENS.certificates, (s) => s.certificates),
       service(M6_TOKENS.inbound, (s) => s.inbound),
+      service(M6_TOKENS.cvp, (s) => s.cvp),
       ...M6_EXTRA_SERVICE_TOKENS.map(([token, pick]) => service(token, pick)),
     ];
     return {
