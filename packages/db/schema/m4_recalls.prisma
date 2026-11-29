@@ -1,0 +1,177 @@
+// packages/db/schema/m4_recalls.prisma — propriété de M4 (lot M4-07 ; destinataires et efficacité
+// utilisés par M4-08 et M4-09). Transcription de M4_rappels_penuries_rsd.md §5 (« m4_recalls »).
+// Conventions : voir m4_imports.prisma. `M4RecallClass` est déclarée dans m4_complaints.prisma.
+
+enum M4RecallStatus {
+  decided
+  hc_notified
+  ready_to_launch
+  in_progress
+  ended
+  final_report_submitted
+  closed
+  cancelled
+}
+
+enum M4DistributionLevel {
+  importer
+  distributor
+  wholesaler
+  retail_pharmacy
+  hospital
+  clinic
+  practitioner
+  consumer
+  samples
+  export
+}
+
+enum M4HcReportType {
+  initial_24h
+  additional_info
+  comms_prelaunch
+  additional_comms
+  strategy_72h
+  preliminary_effectiveness
+  final_30d
+  ordered_start
+  ordered_end
+}
+
+model M4Recall {
+  id                           String                  @id @default(uuid(7)) @db.Uuid
+  number                       String                  @unique
+  hhaId                        String                  @map("hha_id") @db.Uuid
+  recallClass                  M4RecallClass           @map("recall_class")
+  hcAssignedClass              M4RecallClass?          @map("hc_assigned_class")
+  levels                       M4DistributionLevel[]
+  retailExclusionJustification String?                 @map("retail_exclusion_justification")
+  reason                       String
+  problemIdentifiedAt          DateTime                @map("problem_identified_at") @db.Timestamptz(6)
+  decisionAt                   DateTime                @map("decision_at") @db.Timestamptz(6)
+  plannedStartAt               DateTime                @map("planned_start_at") @db.Timestamptz(6)
+  startedAt                    DateTime?               @map("started_at") @db.Timestamptz(6)
+  plannedEndAt                 DateTime                @map("planned_end_at") @db.Timestamptz(6)
+  endedAt                      DateTime?               @map("ended_at") @db.Timestamptz(6)
+  orderedByMinister            Boolean                 @default(false) @map("ordered_by_minister")
+  orderReceivedAt              DateTime?               @map("order_received_at") @db.Timestamptz(6)
+  publicCommunication          Boolean                 @default(false) @map("public_communication")
+  causesShortage               Boolean                 @map("causes_shortage")
+  shortageId                   String?                 @map("shortage_id") @db.Uuid
+  hcReference                  String?                 @map("hc_reference")
+  hcPhoneNotifiedAt            DateTime?               @map("hc_phone_notified_at") @db.Timestamptz(6)
+  type1WaiverDocVersionId      String?                 @map("type1_waiver_doc_version_id") @db.Uuid
+  consigneesFrozenAt           DateTime?               @map("consignees_frozen_at") @db.Timestamptz(6)
+  consigneesSignatureId        String?                 @map("consignees_signature_id") @db.Uuid
+  capaRef                      String?                 @map("capa_ref")
+  cancelReason                 String?                 @map("cancel_reason")
+  status                       M4RecallStatus          @default(decided)
+  closedAt                     DateTime?               @map("closed_at") @db.Timestamptz(6)
+  createdAt                    DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  lots                         M4RecallLot[]
+  hcReports                    M4RecallHcReport[]
+  consignees                   M4RecallConsignee[]
+  communications               M4RecallCommunication[]
+  effectivenessChecks          M4EffectivenessCheck[]
+
+  @@map("m4_recall")
+}
+
+model M4RecallLot {
+  id                         String    @id @default(uuid(7)) @db.Uuid
+  recallId                   String    @map("recall_id") @db.Uuid
+  recall                     M4Recall  @relation(fields: [recallId], references: [id])
+  lotId                      String    @map("lot_id") @db.Uuid
+  qtyManufacturedOrImported  Int       @map("qty_manufactured_or_imported")
+  qtyDistributedCa           Int       @map("qty_distributed_ca")
+  qtyExported                Int       @map("qty_exported")
+  qtyOnHandAtDecision        Int       @map("qty_on_hand_at_decision")
+  distributionFrom           DateTime  @map("distribution_from") @db.Date
+  distributionTo             DateTime? @map("distribution_to") @db.Date
+  qtyReturned                Int       @default(0) @map("qty_returned")
+  qtyDestroyed               Int       @default(0) @map("qty_destroyed")
+  qtyConsumedOrUnrecoverable Int       @default(0) @map("qty_consumed_or_unrecoverable")
+  qtyUnaccounted             Int       @default(0) @map("qty_unaccounted")
+
+  @@unique([recallId, lotId])
+  @@map("m4_recall_lot")
+}
+
+model M4RecallHcReport {
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  recallId            String         @map("recall_id") @db.Uuid
+  recall              M4Recall       @relation(fields: [recallId], references: [id])
+  type                M4HcReportType
+  deadlineId          String?        @map("deadline_id") @db.Uuid
+  documentVersionId   String         @map("document_version_id") @db.Uuid
+  submissionId        String?        @map("submission_id") @db.Uuid
+  sentAt              DateTime?      @map("sent_at") @db.Timestamptz(6)
+  hcRequestReceivedAt DateTime?      @map("hc_request_received_at") @db.Timestamptz(6)
+  createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([submissionId])
+  @@map("m4_recall_hc_report")
+}
+
+model M4RecallConsignee {
+  id                     String              @id @default(uuid(7)) @db.Uuid
+  recallId               String              @map("recall_id") @db.Uuid
+  recall                 M4Recall            @relation(fields: [recallId], references: [id])
+  customerId             String              @map("customer_id") @db.Uuid
+  level                  M4DistributionLevel
+  shippedByLot           Json                @map("shipped_by_lot")
+  notifiedAt             DateTime?           @map("notified_at") @db.Timestamptz(6)
+  notificationChannel    String?             @map("notification_channel")
+  ackToken               String?             @unique @map("ack_token")
+  ackReceivedAt          DateTime?           @map("ack_received_at") @db.Timestamptz(6)
+  response               String?
+  qtyReportedOnHand      Int?                @map("qty_reported_on_hand")
+  qtyReturned            Int                 @default(0) @map("qty_returned")
+  followUpCount          Int                 @default(0) @map("follow_up_count")
+  lastFollowUpAt         DateTime?           @map("last_follow_up_at") @db.Timestamptz(6)
+  returnFormAttachmentId String?             @map("return_form_attachment_id") @db.Uuid
+
+  @@unique([recallId, customerId])
+  @@map("m4_recall_consignee")
+}
+
+model M4RecallCommunication {
+  id                String    @id @default(uuid(7)) @db.Uuid
+  recallId          String    @map("recall_id") @db.Uuid
+  recall            M4Recall  @relation(fields: [recallId], references: [id])
+  audience          String
+  language          String    @db.Char(2)
+  documentVersionId String    @map("document_version_id") @db.Uuid
+  copySentToHcAt    DateTime? @map("copy_sent_to_hc_at") @db.Timestamptz(6)
+  sentAt            DateTime? @map("sent_at") @db.Timestamptz(6)
+
+  @@map("m4_recall_communication")
+}
+
+model M4EffectivenessCheck {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  recallId        String   @map("recall_id") @db.Uuid
+  recall          M4Recall @relation(fields: [recallId], references: [id])
+  performedAt     DateTime @map("performed_at") @db.Timestamptz(6)
+  performedById   String   @map("performed_by_id") @db.Uuid
+  method          String
+  consigneesTotal Int      @map("consignees_total")
+  notified        Int
+  responded       Int
+  nonResponders   Int      @map("non_responders")
+  result          String
+  notes           String?
+
+  @@map("m4_effectiveness_check")
+}
+
+model M4MockRecall {
+  id                      String   @id @default(uuid(7)) @db.Uuid
+  performedAt             DateTime @map("performed_at") @db.Timestamptz(6)
+  lotId                   String   @map("lot_id") @db.Uuid
+  hoursToFullTraceability Decimal  @map("hours_to_full_traceability") @db.Decimal(6, 2)
+  findings                String
+  documentVersionId       String   @map("document_version_id") @db.Uuid
+
+  @@map("m4_mock_recall")
+}

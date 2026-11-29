@@ -1,0 +1,130 @@
+// packages/db/schema/m4_shortages.prisma — propriété de M4 (lot M4-13 ; signaux calculés par M4-12).
+// Transcription de M4_rappels_penuries_rsd.md §5 (« m4_shortages »). Conventions : voir
+// m4_imports.prisma.
+
+enum M4ShortageStatus {
+  signal
+  dismissed
+  confirmed
+  posted_anticipated
+  posted_actual
+  avoided
+  resolved
+  converted_to_discontinuation
+}
+
+enum M4ShortageRule {
+  anticipated_gt_6m
+  anticipated_le_6m
+  unanticipated
+}
+
+model M4ShortageSignal {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  productPresentationId String    @map("product_presentation_id") @db.Uuid
+  computedAt            DateTime  @map("computed_at") @db.Timestamptz(6)
+  source                String
+  weeksOfCover          Decimal   @map("weeks_of_cover") @db.Decimal(8, 2)
+  projectedStockoutDate DateTime? @map("projected_stockout_date") @db.Date
+  inputsHash            String    @map("inputs_hash")
+
+  @@index([productPresentationId, computedAt])
+  @@map("m4_shortage_signal")
+}
+
+model M4Shortage {
+  id                    String             @id @default(uuid(7)) @db.Uuid
+  number                String             @unique
+  productPresentationId String             @map("product_presentation_id") @db.Uuid
+  signalId              String?            @map("signal_id") @db.Uuid
+  signalAt              DateTime?          @map("signal_at") @db.Timestamptz(6)
+  determinedAt          DateTime?          @map("determined_at") @db.Timestamptz(6)
+  identifiedAt          DateTime?          @map("identified_at") @db.Timestamptz(6)
+  day0At                DateTime           @map("day0_at") @db.Timestamptz(6)
+  rule                  M4ShortageRule?
+  anticipatedStartDate  DateTime?          @map("anticipated_start_date") @db.Date
+  actualStartDate       DateTime?          @map("actual_start_date") @db.Date
+  estimatedEndDate      DateTime?          @map("estimated_end_date") @db.Date
+  actualEndDate         DateTime?          @map("actual_end_date") @db.Date
+  reasonCode            String?            @map("reason_code")
+  reasonFr              String?            @map("reason_fr")
+  reasonEn              String?            @map("reason_en")
+  tier3                 Boolean            @default(false)
+  hpsReportId           String?            @map("hps_report_id")
+  postedAt              DateTime?          @map("posted_at") @db.Timestamptz(6)
+  postingEvidenceId     String?            @map("posting_evidence_id") @db.Uuid
+  recallId              String?            @map("recall_id") @db.Uuid
+  dismissJustification  String?            @map("dismiss_justification")
+  dismissSignatureId    String?            @map("dismiss_signature_id") @db.Uuid
+  status                M4ShortageStatus   @default(signal)
+  createdAt             DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updates               M4ShortageUpdate[]
+
+  @@map("m4_shortage")
+}
+
+model M4ShortageUpdate {
+  id                 String     @id @default(uuid(7)) @db.Uuid
+  shortageId         String     @map("shortage_id") @db.Uuid
+  shortage           M4Shortage @relation(fields: [shortageId], references: [id])
+  changeType         String     @map("change_type")
+  changeIdentifiedAt DateTime   @map("change_identified_at") @db.Timestamptz(6)
+  postedAt           DateTime?  @map("posted_at") @db.Timestamptz(6)
+  payload            Json
+  postingEvidenceId  String?    @map("posting_evidence_id") @db.Uuid
+
+  @@map("m4_shortage_update")
+}
+
+enum M4DiscontinuationStatus {
+  decided
+  posted
+  effective
+  minister_notified
+  closed
+  withdrawn
+}
+
+model M4Discontinuation {
+  id                         String                  @id @default(uuid(7)) @db.Uuid
+  number                     String                  @unique
+  productPresentationId      String                  @map("product_presentation_id") @db.Uuid
+  decisionAt                 DateTime                @map("decision_at") @db.Timestamptz(6)
+  decisionSignatureId        String                  @map("decision_signature_id") @db.Uuid
+  discontinuationDate        DateTime                @map("discontinuation_date") @db.Date
+  reasonFr                   String                  @map("reason_fr")
+  reasonEn                   String                  @map("reason_en")
+  hpsReportId                String?                 @map("hps_report_id")
+  postedAt                   DateTime?               @map("posted_at") @db.Timestamptz(6)
+  latestExpiryDate           DateTime?               @map("latest_expiry_date") @db.Date
+  latestExpiryLot            String?                 @map("latest_expiry_lot")
+  ministerNoticeSubmissionId String?                 @map("minister_notice_submission_id") @db.Uuid
+  status                     M4DiscontinuationStatus @default(decided)
+
+  @@map("m4_discontinuation")
+}
+
+model M4NoSaleWatch {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  productPresentationId String    @unique @map("product_presentation_id") @db.Uuid
+  lastSaleAt            DateTime? @map("last_sale_at") @db.Date
+  periodEndAt           DateTime? @map("period_end_at") @db.Date
+  alertAt               DateTime? @map("alert_at") @db.Date
+  noticeSubmissionId    String?   @map("notice_submission_id") @db.Uuid
+  resumedSaleAt         DateTime? @map("resumed_sale_at") @db.Date
+
+  @@map("m4_no_sale_watch")
+}
+
+model M4AuthorityRequest {
+  id                   String   @id @default(uuid(7)) @db.Uuid
+  authority            String
+  basis                String
+  receivedAt           DateTime @map("received_at") @db.Timestamptz(6)
+  dueAt                DateTime @map("due_at") @db.Timestamptz(6)
+  entityRef            String?  @map("entity_ref")
+  responseDocVersionId String?  @map("response_doc_version_id") @db.Uuid
+  submissionId         String?  @map("submission_id") @db.Uuid
+
+  @@map("m4_authority_request")
+}

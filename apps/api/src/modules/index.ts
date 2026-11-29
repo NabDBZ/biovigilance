@@ -15,6 +15,7 @@ import type { ApiModuleRegistration } from '../app.module.js';
 import type { ApiConfig } from '../m0-core/core.module/index.js';
 import { m2Module } from './m2.js';
 import { m3Module } from './m3.js';
+import { m4Module } from './m4.js';
 import { m5Module } from './m5.js';
 import { m7Module } from './m7.js';
 
