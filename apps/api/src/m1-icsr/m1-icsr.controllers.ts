@@ -9,10 +9,12 @@
 import { IntakeReceptionController } from './intake/intake.controller.js';
 import { MeddraController } from './meddra/meddra.controller.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
+import { NarrativeController } from './narrative/narrative.controller.js';
 
 /** Contrôleurs de M1 (ordre sans importance). */
 export const M1_CONTROLLERS = [
   IntakeReceptionController,
   MeddraController,
   MeddraUpversionController,
+  NarrativeController,
 ] as const;

@@ -2,6 +2,30 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-24] Récit — 2026-11-29
+
+### Ajouté
+
+- `narrative/template.ts` : gabarit versionné `m1-narrative@1.0.0`, H.1 en anglais et H.5.r en
+  français (QO-08), phrases à substitutions depuis les seuls champs structurés sans PII ;
+  `docs/templates/m1/narrative.{en,fr}.md` (alignement vérifié par test).
+- `narrative/pii-detector.ts` : courriel, téléphone, code postal canadien, NAM, NAS, mention d'une
+  date de naissance et valeurs PII connues du cas (déclarants, déchiffrées pour comparaison) ;
+  constats `nature@début-fin`, jamais la valeur.
+- `narrative/narrative.service.ts` : brouillon EN/FR (libellés MedDRA dans la langue, repli sur le
+  code du LLT ; mention « marque non identifiée » du triage reprise), enregistrement dans la
+  version brouillon par le service des cas (copie à l'écriture, audit `update` avec la version du
+  gabarit, `icsr.case.updated`) après contrôle PII de H.1, H.5.r, H.2 et H.4 ; historique par
+  version (empreintes SHA-256) ; version verrouillée immuable.
+- `narrative/narrative.controller.ts` (`POST …/narrative/draft`, `PUT …/narrative`,
+  `GET /cases/{id}/narrative/history`) ; acceptation `recit.{feature,acceptance.test.ts}`
+  (REQ-M1-037, REQ-M1-032).
+
+### Écarts
+
+- L'éditeur TipTap (M0 documents) n'est pas branché : `documentVersionId` est seulement conservé.
+- Routes `PUT …/narrative` et `GET …/narrative/history` hors `M1_ROUTES` (demande de contrat).
+
 ## [M1-15] Réception : formulaire, courriel, téléphone — 2026-11-29
 
 ### Ajouté

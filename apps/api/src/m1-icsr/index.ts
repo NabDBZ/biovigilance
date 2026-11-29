@@ -25,5 +25,6 @@ export * from './triage/triage.service.js';
 export * from './deadlines/m1-deadlines.service.js';
 export * from './meddra/index.js';
 export * from './intake/index.js';
+export * from './narrative/index.js';
 export * from './m1-icsr.controllers.js';
 export * from './m1-icsr.module.js';
