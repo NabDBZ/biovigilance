@@ -105,7 +105,7 @@ describe('chargement des manifestes', () => {
   it('refuse un manifeste non conforme (lint des contrats)', () => {
     const bad: BiovigilModuleManifest = {
       module: 'm1',
-      contractsVersion: '^0.2.0',
+      contractsVersion: '^9.0.0',
       permissions: [{ code: 'm2.case.read', labelKey: 'x', defaultRoles: [] }],
       entityTypes: [
         {
