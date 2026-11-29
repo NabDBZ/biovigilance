@@ -20,8 +20,7 @@
  *
  * @packageDocumentation
  */
-import type {
-  m0Api} from '@biovigil/contracts';
+import type { m0Api } from '@biovigil/contracts';
 import {
   BiovigilError,
   coreDocumentLegalHoldChanged,

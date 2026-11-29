@@ -17,3 +17,4 @@ test-results/
 # Arbres de travail des sous-agents
 .claude/
 tools/dev/demo/shots/
+dump.rdb

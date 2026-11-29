@@ -13,6 +13,7 @@
   facultatif (rendu PDF/A par M0). Migration `20261130010000_m4_10_returns` : commande écrite exigée
   pour une substance désignée hors de l'état `requested`, RQ/RQS présent à la réception,
   conservation ≥ 2 ans, `m4_destruction_line.return_id` → retour, aucune suppression.
+
 ## Non publié — M0-29 Destruction contrôlée (2026-11-29)
 
 - Migration `20261130010000_m0_29_disposal_purge` : la garde `biovigil_document_version_guard`
