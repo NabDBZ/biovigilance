@@ -15,6 +15,7 @@ import type { M5Platform } from '../common/platform.js';
 import { createM5Services, type M5Services } from '../services.js';
 import { createMemoryM5Store, type M5Store } from '../store/store.js';
 import { InMemorySearchRecordService } from './search-records.js';
+import { MemoryIngestionDispatcher } from '../sources/source.service.js';
 
 /** Banc d'essai de M5. */
 export interface M5TestBed extends M5Services {
@@ -24,6 +25,8 @@ export interface M5TestBed extends M5Services {
   platform: M5Platform;
   store: M5Store;
   searchRecords: InMemorySearchRecordService;
+  /** File des exécutions du travailleur (doublure). */
+  dispatcher: MemoryIngestionDispatcher;
   /** Contexte d'un acteur synthétique ayant ces rôles (un utilisateur par jeu de rôles). */
   as(...roles: string[]): RequestContext;
   /** Second utilisateur distinct ayant ces rôles (double vérification). */
@@ -68,9 +71,11 @@ export function createM5TestBed(now = '2026-12-01T15:00:00Z'): M5TestBed {
     searchRecords,
   };
   const store = createMemoryM5Store(onRollback);
+  const dispatcher = new MemoryIngestionDispatcher();
   const services = createM5Services({
     platform,
     store,
+    dispatcher,
     options: { biomedOrganizationId: SEED_IDS.orgBiomed },
   });
   const users = new Map<string, RequestContext>();
@@ -100,6 +105,7 @@ export function createM5TestBed(now = '2026-12-01T15:00:00Z'): M5TestBed {
     platform,
     store,
     searchRecords,
+    dispatcher,
     as,
     other,
     seedReference: async () => {

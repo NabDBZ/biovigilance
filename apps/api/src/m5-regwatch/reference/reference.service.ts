@@ -152,6 +152,68 @@ export class ReferenceService {
     });
   }
 
+  /**
+   * Proposition détectée par un connecteur (page surveillée S14, lot M5-22) : nouvelle version
+   * `proposed` du code, libellés et paramètres repris de la dernière version, auteur = compte de
+   * service du connecteur. Jamais utilisée avant la vérification par une personne (REQ-M5-028).
+   */
+  async proposeFromConnector(
+    tctx: TxRequestContext,
+    kind: ReferencePath,
+    b: {
+      code: string;
+      amountCad?: string;
+      totalDays?: number;
+      effectiveFrom: string;
+      sourceUrl: string;
+    },
+  ): Promise<ReferenceVersionView | undefined> {
+    const rows = (await (this.table(kind) as { list(w: { code: string }): Promise<AnyRow[]> }).list(
+      { code: b.code },
+    )) as AnyRow[];
+    const last = [...rows].sort((x, y) => y.version - x.version)[0] as
+      | (AnyRow & Record<string, unknown>)
+      | undefined;
+    if (!last) return undefined;
+    const same =
+      kind === 'fees'
+        ? Number((last as unknown as FeeScheduleRow).amountCad) === Number(b.amountCad)
+        : (last as unknown as ServiceStandardRow).totalDays === b.totalDays;
+    if (same) return undefined;
+    const pending = rows.find(
+      (r) =>
+        r.status === 'proposed' &&
+        (kind === 'fees'
+          ? Number((r as unknown as FeeScheduleRow).amountCad) === Number(b.amountCad)
+          : (r as unknown as ServiceStandardRow).totalDays === b.totalDays),
+    );
+    if (pending) return referenceView(pending);
+    const base = last as unknown as FeeScheduleRow & ServiceStandardRow;
+    const row = await this.insertProposal(tctx, kind, {
+      code: b.code,
+      labelFr: base.labelFr,
+      labelEn: base.labelEn,
+      ...(kind === 'fees'
+        ? {
+            amountCad: b.amountCad,
+            unit: base.unit,
+            smeReductionPct: base.smeReductionPct,
+            creditIfStdMissed: base.creditIfStdMissed,
+          }
+        : {
+            totalDays: b.totalDays,
+            startEvent: base.startEvent,
+            clockStopAllowed: base.clockStopAllowed,
+            authority: base.authority,
+          }),
+      effectiveFrom: b.effectiveFrom,
+      sourceUrl: b.sourceUrl,
+      proposedById: tctx.actor.id,
+      verification: 'to_confirm',
+    });
+    return referenceView(row);
+  }
+
   private async insertProposal(
     tctx: TxRequestContext,
     kind: ReferencePath,

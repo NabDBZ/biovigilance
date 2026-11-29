@@ -42,3 +42,17 @@ prévus, les données réelles sont absentes.
   triage, score réglementaire du §3.5.
 - [M5-33/34/39] Écrans E1, E3, E4 (Gantt accessible), E14 ; Playwright et axe-core en FR et en EN.
 - [M5-40] Tests d'acceptation `apps/api/tests/acceptance/m5/*.feature`.
+
+## Non publié — Suite de M5 (branche `feat/m5-suite`)
+
+- [M5-04/07] Travailleur branché (`apps/worker/src/modules/m5.ts`, une ligne dans
+  `WORKER_MODULES`) : file `m5-ingestion` (une exécution à la fois, tâche répétée par source
+  **active** seulement ; aucune par défaut, QO-57 ; aucun appel réseau par défaut), passe
+  quotidienne des horloges de norme (`m5-clocks`, 03 h 15 HE), commandes vers l'API par la file
+  `m5-api` (`apply_run`, `evaluate_clocks`). État des observations conservé comme curseur de
+  l'exécution (`M5IngestionRun.cursor`) ; disparitions détectées pour les listes complètes
+  (`snapshot`). Côté API : consommateur de `m5-api` et répartiteur vers `m5-ingestion` sur un
+  pilote injecté (demande `2026-11-29-m5-files-api.md`), service des sources (exécution manuelle,
+  téléversement en mode dégradé, configuration auditée), observations GSUR, AC, pénuries,
+  brevets, protection des données, extrait Canada Vigilance, réconciliation, propositions de
+  référentiel détectées (S14). Module désactivé sous `NODE_ENV=test` (sauf `M5_WORKER=on`).

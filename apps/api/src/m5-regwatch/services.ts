@@ -17,6 +17,11 @@ import { NpvService } from './npv/npv.service.js';
 import { TextPdfRenderer, type ReportRenderer } from './report/renderer.js';
 import { MonthlyReportService } from './report/report.service.js';
 import { IngestionService } from './sources/ingestion.service.js';
+import {
+  SourceService,
+  UnavailableIngestionDispatcher,
+  type M5IngestionDispatcher,
+} from './sources/source.service.js';
 import { WatchService } from './watch/watch.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import type { M5Store } from './store/store.js';
@@ -30,6 +35,8 @@ export interface M5ServicesDeps {
   npvConfig?: NpvConfigProvider;
   /** Rendu PDF du rapport (défaut : doublure texte). */
   renderer?: ReportRenderer;
+  /** File des exécutions du travailleur (défaut : indisponible, exécution refusée). */
+  dispatcher?: M5IngestionDispatcher;
 }
 
 /** Options de M5. */
@@ -46,6 +53,7 @@ export interface M5Services {
   kpis: KpiService;
   reports: MonthlyReportService;
   ingestion: IngestionService;
+  sources: SourceService;
   watch: WatchService;
 }
 
@@ -75,7 +83,12 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     npv,
     deps.renderer ?? new TextPdfRenderer(),
   );
-  const ingestion = new IngestionService(platform, store);
+  const ingestion = new IngestionService(platform, store, reference);
+  const sources = new SourceService(
+    platform,
+    store,
+    deps.dispatcher ?? new UnavailableIngestionDispatcher(),
+  );
   const watch = new WatchService(platform, store);
   return {
     flags,
@@ -87,6 +100,7 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     kpis,
     reports,
     ingestion,
+    sources,
     watch,
   };
 }

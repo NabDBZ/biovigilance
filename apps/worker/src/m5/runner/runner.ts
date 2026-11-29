@@ -40,6 +40,11 @@ export interface RunResult<N = unknown> {
   itemsNew: number;
   itemsChanged: number;
   searchRecord?: SearchRecordDraft;
+  /**
+   * État après l'exécution (clé d'observation → normalisé), conservé comme curseur de
+   * l'exécution (`M5IngestionRun.cursor`) pour la comparaison suivante.
+   */
+  state?: Record<string, N>;
   /** Message sans PII. */
   error?: string;
   licenceAttribution?: string;
@@ -56,6 +61,11 @@ export interface RunnerOptions<N> {
   backoffMs?: readonly number[];
   /** Fichier téléversé (mode dégradé). */
   upload?: { file: Uint8Array; filename: string };
+  /**
+   * Clés de l'état précédent : si le connecteur livre une liste complète (`snapshot`), chaque clé
+   * absente de l'exécution donne un changement `removed` (ex. disparition d'une entrée GSUR).
+   */
+  previousKeys?: () => Iterable<string>;
 }
 
 /** SHA-256 hexadécimal. */
@@ -124,11 +134,30 @@ export async function runConnector<R, N>(
       if (!source) throw new Error('mode manuel non pris en charge');
       for await (const it of source) items.push(it);
       const changes: ObservedChange<N>[] = [];
+      const seen = new Set<string>();
+      const state: Record<string, N> = {};
       for (const it of items) {
         for (const obs of connector.normalize(it)) {
+          seen.add(`${obs.table}:${obs.key}`);
+          state[obs.key] = obs.normalized;
           changes.push({
             observation: obs,
             change: connector.diff(options.previous(obs.key), obs.normalized),
+          });
+        }
+      }
+      if (connector.snapshot && options.previousKeys) {
+        for (const key of options.previousKeys()) {
+          const prev = options.previous(key);
+          if (prev === undefined || seen.has(`${connector.snapshot}:${key}`)) continue;
+          changes.push({
+            observation: {
+              table: connector.snapshot,
+              key,
+              normalized: prev,
+              contentHash: contentHash(prev),
+            },
+            change: { kind: 'removed' },
           });
         }
       }
@@ -140,7 +169,9 @@ export async function runConnector<R, N>(
       const summary = {
         itemsFetched: items.length,
         itemsNew: changes.filter((c) => c.change.kind === 'new').length,
-        itemsChanged: changes.filter((c) => c.change.kind === 'changed').length,
+        itemsChanged: changes.filter(
+          (c) => c.change.kind === 'changed' || c.change.kind === 'removed',
+        ).length,
       };
       return {
         ...base,
@@ -150,6 +181,7 @@ export async function runConnector<R, N>(
         changes,
         ...summary,
         searchRecord: connector.toSearchRecord(ctx, summary),
+        state,
       };
     } catch (e) {
       lastError = e instanceof Error ? e.message.slice(0, 300) : 'erreur inconnue';

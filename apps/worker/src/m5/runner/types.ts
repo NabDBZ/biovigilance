@@ -106,15 +106,24 @@ export interface ChangeSet {
   fields?: { field: string; old?: unknown; new?: unknown }[];
 }
 
+/** Table de M5 visée par une observation. */
+export type ObservationTable =
+  | 'externalProducts'
+  | 'recalls'
+  | 'regulatoryItems'
+  | 'genericsUnderReview'
+  | 'shortages'
+  | 'nocRecords'
+  | 'patents'
+  | 'dataProtection'
+  /** Écarts de réconciliation S01 / S02 (aucune table : rapport). */
+  | 'reconciliation'
+  /** Extrait brut transmis à un autre module (S08 → M2 ; aucune table M5). */
+  | 'rawExtracts';
+
 /** Observation normalisée (une ligne d'une table de M5). */
 export interface Observation<N> {
-  table:
-    | 'externalProducts'
-    | 'recalls'
-    | 'regulatoryItems'
-    | 'genericsUnderReview'
-    | 'shortages'
-    | 'nocRecords';
+  table: ObservationTable;
   key: string;
   normalized: N;
   contentHash: string;
@@ -149,6 +158,11 @@ export interface SourceConnector<TRaw, TNorm> {
   readonly version: string;
   readonly defaultCron: string;
   readonly licence: SourceLicence;
+  /**
+   * Table d'une liste livrée en entier à chaque exécution : les clés précédentes absentes sont
+   * signalées `removed` par le moteur.
+   */
+  readonly snapshot?: ObservationTable;
   healthcheck(ctx: ConnectorContext): Promise<{ ok: boolean; detail?: string }>;
   hasChanged?(ctx: ConnectorContext): Promise<boolean>;
   fetch(ctx: ConnectorContext): AsyncIterable<RawItem<TRaw>>;
