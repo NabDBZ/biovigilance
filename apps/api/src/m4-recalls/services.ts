@@ -13,6 +13,7 @@ import type { M4Store } from './store/store.js';
 import { HhaService } from './hha/hha.service.js';
 import { RecallService } from './recalls/core/recall.service.js';
 import { ConsigneeService } from './recalls/consignees/consignee.service.js';
+import { RecallCloseoutService } from './recalls/closeout/closeout.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -40,6 +41,7 @@ export interface M4Services {
   hha: HhaService;
   recalls: RecallService;
   consignees: ConsigneeService;
+  closeout: RecallCloseoutService;
 }
 
 /** Construit les services de M4. */
@@ -52,8 +54,10 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
   hha.recallIdFor = async (hhaId) => (await store.find('m4Recall', { hhaId }))[0]?.id ?? null;
   const consignees = new ConsigneeService(platform, store);
   if (deps.systemContext) consignees.systemContext = deps.systemContext;
+  const closeout = new RecallCloseoutService(platform, store, recalls);
   const services: M4Services = {
     complaints,
+    closeout,
     hha,
     recalls,
     consignees,

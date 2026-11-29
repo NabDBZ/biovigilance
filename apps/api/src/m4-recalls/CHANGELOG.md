@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### [M4-09] Rappel : efficacité, réconciliation, rapport final
+
+- `RecallCloseoutService` : vérifications d'efficacité documentées (REQ-M4-009) ; réconciliation par
+  lot (distribué, retourné, détruit, introuvable ; sources des retours et des destructions
+  branchées par M4-10 et M4-16) ; rapport final (REQ-M4-010) : tous les destinataires avisés,
+  réconciliation figée dans `m4_recall_lot`, puis soumission `final_30d` à M6 ; la fin de type I
+  avec non-répondants est refusée sans dérogation (`M4_TYPE1_NON_RESPONDERS`).
+
 ### [M4-08] Rappel : destinataires et communications
 
 - `ConsigneeService` : liste générée depuis les ventes importées (ventes, échantillons et envois en
