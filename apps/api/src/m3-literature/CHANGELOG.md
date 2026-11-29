@@ -1,5 +1,13 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-05] Planificateur et couverture
+
+- `RunService` : fenêtre due par paire stratégie × source (`nextWindow` sur la substance, toutes versions), planification quotidienne (`planDue`, 02 h HE), exécution immédiate (`POST /runs`), exécution PubMed (requête élargie de 7 j sur `edat`, bissection au-delà de 10 000 avec exécutions filles, EFetch par lots de 200, réponse brute stockée et hachée), `SearchRecord` dans la transaction même à 0 résultat (DC-M3-03), `literature.run.completed` / `literature.run.failed`, relance d'une exécution en échec (fenêtre prolongée jusqu'à la veille : aucun écart), source manuelle → `manual_pending` + tâche `m3.manual_import` + `M3_LIT_MANUAL_IMPORT`.
+- Échéance `M3_LIT_SEARCH_CYCLE` à chaque exécution terminée (jour 0 décalé de `frequencyDays − 7` en attendant une variante de règle : demande `2026-11-29-m3-montage-api` §2) ; cycles précédents satisfaits.
+- `CoverageService` (`GET /coverage`) : écarts par source dotée d'une requête, union des écarts ; aucun écart sur 2 ans simulés (changement de version, échecs relancés).
+- Passe quotidienne `M3DailyProcessorService` (activation, relance automatique ≤ 3 tentatives, planification, crochet de début de mois) ; travailleur : `apps/worker/src/m3/scheduler.ts` (BullMQ répété à 02 h HE, `InlineM3Scheduler`).
+- Test du dépôt PostgreSQL (`test/m3/m3-prisma-store.test.ts`).
+
 ## Non publié — [M3-04] Connecteur PubMed
 
 - Interface `PubmedConnector` ; `EutilsPubmedConnector` (ESearch avec historique et `datetype=edat`, EFetch XML en POST par lots de 200, `tool`/`email`/`api_key` dans chaque appel, limiteur à fenêtre glissante 8/s avec clé et 2/s sans clé, reprises 429/5xx à 30 s, 2 min, 10 min) ; `createPubmedConnector` **désactivé par défaut** (aucune clé, aucun appel réseau) ; `FakePubmedConnector` (doublure, notices synthétiques).

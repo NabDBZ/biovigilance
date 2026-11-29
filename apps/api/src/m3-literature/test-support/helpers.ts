@@ -11,6 +11,7 @@ import type {
   SignatureChallenge,
   UUID,
 } from '@biovigil/contracts';
+import type { FakePubmedRecord } from '../connectors/pubmed/fake.js';
 import { SYNTH_SOURCES, type M3TestBed } from './setup.js';
 
 /** Preuve e-sign d'un défi (jeton OIDC frais avec MFA, simulé). */
@@ -57,9 +58,10 @@ export async function draftStrategy(
     ...(opts.justification ? { riskJustification: opts.justification } : {}),
   });
   await t.strategies.putTerms(author, id, fullTerms(inn));
+  const embase = await t.store.get('sources', SYNTH_SOURCES.embase);
   await t.strategies.putQueries(author, id, [
     { sourceId: SYNTH_SOURCES.pubmed, queryText: `${inn}[tiab]` },
-    { sourceId: SYNTH_SOURCES.embase, queryText: `'${inn}'/exp` },
+    ...(embase?.active ? [{ sourceId: SYNTH_SOURCES.embase, queryText: `'${inn}'/exp` }] : []),
   ]);
   return { id, author };
 }
@@ -76,4 +78,35 @@ export async function approvedStrategy(
   const ch = await t.strategies.signChallenge(head, id);
   const b = await t.strategies.approve(head, id, { esign: proofFor(t, head, ch) });
   return { ...b, author, head };
+}
+
+/** Désactive Embase (stratégies PubMed seulement, tests de couverture). */
+export async function pubmedOnly(t: M3TestBed) {
+  const embase = await t.store.get('sources', SYNTH_SOURCES.embase);
+  if (!embase) return;
+  await t.core.transactions.run(t.core.ctx, (tctx) =>
+    t.store.update(tctx, 'sources', { ...embase, active: false }),
+  );
+}
+
+/** Avance l'horloge au jour HE donné, 02 h HE (heure de planification). */
+export function at(t: M3TestBed, date: string) {
+  t.clock.set(new Date(`${date}T07:00:00Z`));
+}
+
+/** Notice PubMed synthétique. */
+export function synthRecord(
+  pmid: string,
+  edat: string,
+  extra: Partial<FakePubmedRecord> = {},
+): FakePubmedRecord {
+  return {
+    pmid,
+    title: `Synthetic article ${pmid}`,
+    abstract: 'Synthetic abstract for testing only.',
+    authors: [{ last: `Auteur${pmid.slice(-3)}`, fore: 'Synth' }],
+    pubYear: Number(edat.slice(0, 4)),
+    edat,
+    ...extra,
+  };
 }

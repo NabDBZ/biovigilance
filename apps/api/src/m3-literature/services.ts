@@ -8,6 +8,9 @@ import type { RequestContext } from '@biovigil/contracts';
 import type { M3Platform } from './common/platform.js';
 import type { M3Store } from './store/store.js';
 import { StrategyService } from './strategies/strategy.service.js';
+import { RunService } from './runs/run.service.js';
+import { CoverageService } from './coverage/coverage.service.js';
+import { M3DailyProcessorService } from './runs/daily.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -20,11 +23,17 @@ export interface M3ServicesDeps {
 /** Services de M3. */
 export interface M3Services {
   strategies: StrategyService;
+  runs: RunService;
+  coverage: CoverageService;
+  daily: M3DailyProcessorService;
 }
 
 /** Construit les services de M3. */
 export function createM3Services(deps: M3ServicesDeps): M3Services {
   const { platform, store } = deps;
   const strategies = new StrategyService(platform, store);
-  return { strategies };
+  const runs = new RunService(platform, store);
+  const coverage = new CoverageService(platform, store);
+  const daily = new M3DailyProcessorService(strategies, runs, store, deps.systemContext);
+  return { strategies, runs, coverage, daily };
 }

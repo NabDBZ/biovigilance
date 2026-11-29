@@ -48,7 +48,7 @@ export async function openDeadlines(
   rule: string,
 ): Promise<DeadlineView[]> {
   const all = await p.deadlines.listForEntity(entity);
-  return all.filter((d) => d.rule === rule && (d.status === 'open' || d.status === 'missed'));
+  return all.filter((d) => d.rule === rule && d.status === 'open');
 }
 
 /** Marque `met` toutes les échéances ouvertes d'une règle sur une entité. */
