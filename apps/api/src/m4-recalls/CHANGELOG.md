@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### [M4-22] Tests d'acceptation et traçabilité
+
+- 17 fichiers Gherkin (`apps/api/tests/acceptance/m4/*.feature`) et leurs tests exécutables
+  (titres identiques, une étiquette `@REQ-M4-NNN` par scénario), dont les jalons **D3** (rappel de
+  type I : 24 h, 72 h, lancement bloqué ; en mémoire et de bout en bout avec les services de M6)
+  et **D4** (alerte M1 → incident RSD → police 24 h → ministre 72 h, INT-05).
+- Matrice `docs/validation/m4/tracabilite.md` (générée) : 57 / 61 exigences couvertes ; non
+  couvertes : REQ-M4-026, -034, -035, -053.
+- Demande de contrat `docs/contract-requests/2026-11-29-m4-routes-ajoutees.md`.
+
 ### [M4-20] Tableau de bord de conformité et file de travail
 
 - `M4DashboardService` : `GET /dashboard` (indicateurs : échéances manquées et dues dans 24 h,
