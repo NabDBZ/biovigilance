@@ -2,6 +2,40 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-13] MedDRA : chargement et recherche — 2026-11-29
+
+### Ajouté
+
+- `meddra/ascii-format.ts` : disposition des fichiers ASCII MSSO (`llt.asc`, `pt.asc`, `hlt.asc`,
+  `hlgt.asc`, `soc.asc`, `hlt_pt.asc`, `hlgt_hlt.asc`, `soc_hlgt.asc` ; `mdhier.asc` et
+  `meddra_release.asc` facultatifs), champs séparés par `$` ; refus d'une ligne au nombre de champs
+  inattendu (numéro de ligne seulement, jamais le contenu).
+- `meddra/zip.ts` : lecteur ZIP sans dépendance (stored, deflate, CRC-32).
+- `meddra/distribution.ts` : analyse d'une langue, SHA-256 par fichier, contrôle des sommes
+  attendues, intégrité référentielle LLT → PT → HLT → HLGT → SOC, chemin primaire de chaque PT
+  (multiaxialité), fusion EN/FR (mêmes codes exigés), comptes par niveau (spec §12, contrôle 6).
+- `meddra/store.ts` : port `MeddraStore` et dépôt en mémoire (version immuable, une seule active,
+  annulation transactionnelle), recherche plein texte insensible à la casse et aux accents.
+- `meddra/meddra.service.ts` : chargement versionné (`m1.meddra.load`, admin_system) audité avec
+  sommes et comptes, sans activation ; recherche LLT → PT → SOC primaire FR/EN (`m1.meddra.read`),
+  hiérarchie, codage dans la version active avec version enregistrée ; LLT non courant refusé pour
+  un nouveau codage.
+- `meddra/meddra.controller.ts` (`GET /meddra/search`, `GET /meddra/versions`,
+  `GET /meddra/llt/{code}/hierarchy`, `POST /meddra/versions`) et `meddra.providers.ts`
+  (`M1IcsrModuleConfig.meddra`).
+- Jeu **SYNTHETIC — NOT MedDRA** (`meddra/fixtures/synthetic-not-meddra/{29.1,30.0}/{en,fr}`),
+  codes `19999xxx`, libellés `SYNTH` ; acceptation `meddra.{feature,acceptance.test.ts}`
+  (REQ-M1-020, REQ-M1-021, REQ-M1-043) ; recherche < 300 ms sur 90 000 LLT.
+
+### Écarts
+
+- La spec (§11) ne décrit pas le format des fichiers ASCII : disposition MSSO reprise de la
+  documentation de distribution, à confirmer sur les fichiers réels (QO-54) ; encodage UTF-8, repli
+  Latin-1 signalé.
+- Dépôt SQL (`meddra_*`) non livré : comme `IcsrRepository`, l'implémentation Prisma relève de
+  l'intégration. Route `GET /meddra/llt/{code}/hierarchy` absente de `M1_ROUTES`.
+- `apps/worker/src/m1/meddra-load.ts` non livré (le travailleur ne peut pas importer `apps/api`).
+
 ## [M1-26] Échéances M1 — 2026-11-29
 
 ### Ajouté
