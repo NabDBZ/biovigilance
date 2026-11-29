@@ -16,6 +16,8 @@ export * from './runs/run.service.js';
 export * from './runs/ingest.js';
 export * from './runs/daily.js';
 export * from './dedupe/dedupe.service.js';
+export * from './articles/article.service.js';
+export * from './screening/l1/screening.service.js';
 export * from './coverage/coverage.service.js';
 export * from './connectors/pubmed/eutils.js';
 export * from './connectors/pubmed/fake.js';

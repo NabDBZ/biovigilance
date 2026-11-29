@@ -1,5 +1,11 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-08] Tri de niveau 1
+
+- `ArticleService` : `GET /articles` (recherche sur le titre et le résumé seulement, `m3.fulltext.indexing=false`), `GET /articles/:id` (tris, issues, copies ; contact de l'auteur **masqué**), `POST /articles/manual` (dédoublonnage, contact chiffré par `PiiCrypto`, réception par le tiers sous contrat = jour 0 de `M3_LIT_L1_SCREEN`) ; rattachement aux substances par les exécutions, sinon par les termes de la stratégie active.
+- `ScreeningService` : file L1/L2 par paire article × substance triée par âge avec l'échéance ouverte, décision L1 (motif obligatoire pour `not_relevant`) unitaire ou par lot, décision remplacée (`supersededById`), `literature.article.screened`, `M3_LIT_L1_SCREEN` satisfaite, `M3_LIT_FULLTEXT_REQUEST` et `M3_LIT_L2_REVIEW` planifiées ; notice `duplicate_prior` hors file, `updated_prior` en file.
+- Écrans (surlignage, raccourcis clavier, accessibilité) : lot M3-15.
+
 ## Non publié — [M3-07] Dédoublonnage
 
 - `DedupeService` (ingestion des notices des exécutions et imports) : identité exacte PMID → DOI normalisé → PUI, empreinte SHA-256 (titre normalisé, premier auteur, année ; refusée si identifiants contradictoires), similarité de trigrammes (calcul `pg_trgm`) ≥ 0,92 avec le même premier auteur → fusion **proposée** (`mergeProposals`, `decideMerge` audité), `duplicate_in_run`, `duplicate_prior`, `updated_prior` (résumé ajouté, rétractation, erratum ; version des métadonnées incrémentée), contrôle croisé M1 (DC-M3-02).

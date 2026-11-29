@@ -8,13 +8,20 @@ import { M3_TOKENS } from './common/tokens.js';
 import type { M3Services } from './services.js';
 import { StrategiesController } from './strategies/strategies.controller.js';
 import { RunsController } from './runs/runs.controller.js';
+import { ArticlesController } from './articles/articles.controller.js';
 
 /** Contrôleurs de M3. */
-export const M3_CONTROLLERS: readonly Type[] = [StrategiesController, RunsController];
+export const M3_CONTROLLERS: readonly Type[] = [
+  StrategiesController,
+  RunsController,
+  ArticlesController,
+];
 
 /** Services exposés sous leur jeton. */
 export const M3_SERVICE_TOKENS: readonly (readonly [string, keyof M3Services])[] = [
   [M3_TOKENS.strategies, 'strategies'],
   [M3_TOKENS.runs, 'runs'],
   [M3_TOKENS.coverage, 'coverage'],
+  [M3_TOKENS.articles, 'articles'],
+  [M3_TOKENS.screening, 'screening'],
 ];
