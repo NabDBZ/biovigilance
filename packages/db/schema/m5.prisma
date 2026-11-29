@@ -301,6 +301,7 @@ model M5ServiceStandard {
   proposedById         String         @map("proposed_by_id") @db.Uuid
   verifiedById         String?        @map("verified_by_id") @db.Uuid // 2e personne (REQ-M5-028)
   verifiedAt           DateTime?      @map("verified_at") @db.Timestamptz(6)
+  status               String         @default("proposed") // proposed, active, superseded, rejected (M5-03)
 
   @@unique([code, version])
   @@map("m5_service_standard")
@@ -326,6 +327,7 @@ model M5FeeSchedule {
   proposedById      String         @map("proposed_by_id") @db.Uuid
   verifiedById      String?        @map("verified_by_id") @db.Uuid
   verifiedAt        DateTime?      @map("verified_at") @db.Timestamptz(6)
+  status            String         @default("proposed") // proposed, active, superseded, rejected (M5-03)
 
   @@unique([code, version])
   @@map("m5_fee_schedule")
