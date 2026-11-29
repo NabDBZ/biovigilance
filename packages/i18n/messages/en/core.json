@@ -50,7 +50,8 @@
     "referentials": "Reference data",
     "audit": "Audit trail",
     "adminUsers": "Users and roles",
-    "adminConfig": "Settings and flags"
+    "adminConfig": "Settings and flags",
+    "adminSystem": "System"
   },
   "home": {
     "title": "Home",
@@ -900,5 +901,80 @@
         "core_daily_digest": "Daily digest"
       }
     }
+  },
+  "admin": {
+    "config": {
+      "title": "Settings and flags",
+      "intro": "Every change follows change control: a justified proposal, approval by a second person, audit trail (REQ-M0-005).",
+      "settingsTitle": "Current settings",
+      "flagsTitle": "Configuration indicators (flags)",
+      "flagsIntro": "Without approval, a flag takes its prudent default (declared in the module manifest or by the core).",
+      "flagsCaption": "{count, plural, one {# flag} other {# flags}}",
+      "module": "Module",
+      "effective": "Effective value",
+      "prudentDefault": "Prudent default",
+      "on": "On",
+      "off": "Off",
+      "proposeTitle": "Propose a change",
+      "proposeIntro": "The value is applied only after another person approves it.",
+      "kind": "Kind",
+      "kinds": {
+        "setting": "Setting",
+        "flag": "Flag",
+        "role": "Role",
+        "retention_class": "Retention class",
+        "holiday": "Holiday",
+        "template_policy": "Template policy"
+      },
+      "key": "Key",
+      "value": "Proposed value",
+      "valueHint": "JSON (e.g. 10, true, [\"P-5D\"]) or text.",
+      "reason": "Reason",
+      "submit": "Propose",
+      "proposed": "Request recorded: awaiting approval.",
+      "changesTitle": "Change requests",
+      "changesCaption": "{count, plural, one {# request} other {# requests}}",
+      "noChanges": "No requests.",
+      "createdAt": "Proposed on",
+      "current": "Current value",
+      "status": "Status",
+      "actions": "Decision",
+      "statuses": {
+        "proposed": "Pending",
+        "approved": "Approved",
+        "applied": "Applied",
+        "rejected": "Rejected"
+      },
+      "decisionReason": "Reason for the decision",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveLabel": "Approve the change to {key}",
+      "rejectLabel": "Reject the change to {key}",
+      "ownRequest": "Your request: another person must decide",
+      "approved": "Change to {key} approved and applied.",
+      "rejected": "Change to {key} rejected."
+    },
+    "system": {
+      "title": "System",
+      "intro": "Installation inventory (REQ-M0-003): versions, applied migrations, configuration fingerprint; no secrets.",
+      "version": "Application version",
+      "validatedRelease": "Validated release",
+      "notValidated": "No validated release declared",
+      "contracts": "Contracts version",
+      "region": "Data region",
+      "configHash": "Configuration fingerprint",
+      "lastRestoreTest": "Last restore test",
+      "noRestoreTest": "No test recorded (work package M0-52)",
+      "components": "Components",
+      "migrations": "{count, plural, =0 {No applied migrations} one {# applied migration} other {# applied migrations}}",
+      "export": "Export the inventory (JSON)"
+    }
+  },
+  "flags": {
+    "sod_author_cannot_review": "Authors cannot review their own document",
+    "sod_author_cannot_approve": "Authors cannot approve their own document",
+    "sod_admin_cannot_sign": "System administrators do not sign",
+    "sod_requester_cannot_approve": "Requesters cannot approve their own request",
+    "notifications_email_enabled": "Email sending (QO-52)"
   }
 }

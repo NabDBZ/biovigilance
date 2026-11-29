@@ -49,6 +49,12 @@ export const MOCK_USERS = {
     displayName: 'Alex Responsable PV (synthétique)',
     email: 'pv@exemple.test',
   },
+  admin: {
+    id: '0190a000-0000-7000-8000-00000000d105' as UUID,
+    roles: ['admin_system'],
+    displayName: 'Lou Administration (synthétique)',
+    email: 'admin@exemple.test',
+  },
   templateManager: {
     id: '0190a000-0000-7000-8000-00000000d104' as UUID,
     roles: ['regulatory_affairs'],

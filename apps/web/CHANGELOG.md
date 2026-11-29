@@ -1,5 +1,13 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-50 Paramètres et système (2026-11-29)
+
+- **E16** (`/admin/config`) : paramètres en vigueur, flags (valeur effective, valeur prudente),
+  proposition motivée, décisions d'approbation ou de rejet par une seconde personne (sa propre
+  demande n'est pas décidable).
+- **E18** (`/admin/system`) : inventaire (versions, contrats, région, empreinte, migrations,
+  dernier test de restauration) et export JSON. Entrée de navigation « Système ».
+
 ## Non publié — M0-48 File de travail, échéances, notifications ; M0-49 Accueil (2026-11-29)
 
 - **E3 File de travail** (`/tasks`) : onglets « Mes tâches », « Files de mes rôles », « En retard »

@@ -89,9 +89,22 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
     module: 'm0',
     href: '/admin/config',
     labelKey: 'core.nav.adminConfig',
-    requiredPermission: ['core.settings.propose', 'core.settings.approve'],
+    requiredPermission: [
+      'core.settings.propose',
+      'core.settings.approve',
+      'core.flags.propose',
+      'core.flags.approve',
+    ],
     section: 'admin',
     order: 30,
+  },
+  {
+    module: 'm0',
+    href: '/admin/system',
+    labelKey: 'core.nav.adminSystem',
+    requiredPermission: 'core.system.info',
+    section: 'admin',
+    order: 40,
   },
 ];
 

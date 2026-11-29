@@ -50,7 +50,8 @@
     "referentials": "Référentiels",
     "audit": "Piste d'audit",
     "adminUsers": "Utilisateurs et rôles",
-    "adminConfig": "Paramètres et indicateurs"
+    "adminConfig": "Paramètres et indicateurs",
+    "adminSystem": "Système"
   },
   "home": {
     "title": "Accueil",
@@ -900,5 +901,80 @@
         "core_daily_digest": "Résumé quotidien"
       }
     }
+  },
+  "admin": {
+    "config": {
+      "title": "Paramètres et flags",
+      "intro": "Toute modification suit la maîtrise des changements : proposition motivée, approbation par une seconde personne, piste d'audit (REQ-M0-005).",
+      "settingsTitle": "Paramètres en vigueur",
+      "flagsTitle": "Indicateurs de configuration (flags)",
+      "flagsIntro": "Sans approbation, un flag vaut sa valeur prudente (déclarée au manifeste du module ou par le socle).",
+      "flagsCaption": "{count, plural, one {# flag} other {# flags}}",
+      "module": "Module",
+      "effective": "Valeur effective",
+      "prudentDefault": "Valeur prudente",
+      "on": "Activé",
+      "off": "Désactivé",
+      "proposeTitle": "Proposer un changement",
+      "proposeIntro": "La valeur n'est appliquée qu'après l'approbation d'une autre personne.",
+      "kind": "Nature",
+      "kinds": {
+        "setting": "Paramètre",
+        "flag": "Flag",
+        "role": "Rôle",
+        "retention_class": "Classe de conservation",
+        "holiday": "Jour férié",
+        "template_policy": "Politique de gabarit"
+      },
+      "key": "Clé",
+      "value": "Valeur proposée",
+      "valueHint": "JSON (ex. 10, true, [\"P-5D\"]) ou texte.",
+      "reason": "Motif",
+      "submit": "Proposer",
+      "proposed": "Demande enregistrée : en attente d'approbation.",
+      "changesTitle": "Demandes de changement",
+      "changesCaption": "{count, plural, one {# demande} other {# demandes}}",
+      "noChanges": "Aucune demande.",
+      "createdAt": "Proposée le",
+      "current": "Valeur actuelle",
+      "status": "État",
+      "actions": "Décision",
+      "statuses": {
+        "proposed": "En attente",
+        "approved": "Approuvée",
+        "applied": "Appliquée",
+        "rejected": "Rejetée"
+      },
+      "decisionReason": "Motif de la décision",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "approveLabel": "Approuver le changement de {key}",
+      "rejectLabel": "Rejeter le changement de {key}",
+      "ownRequest": "Votre demande : une autre personne doit décider",
+      "approved": "Changement de {key} approuvé et appliqué.",
+      "rejected": "Changement de {key} rejeté."
+    },
+    "system": {
+      "title": "Système",
+      "intro": "Inventaire de l'installation (REQ-M0-003) : versions, migrations appliquées, empreinte de configuration ; aucun secret.",
+      "version": "Version de l'application",
+      "validatedRelease": "Version validée",
+      "notValidated": "Aucune version validée déclarée",
+      "contracts": "Version des contrats",
+      "region": "Région des données",
+      "configHash": "Empreinte de la configuration",
+      "lastRestoreTest": "Dernier test de restauration",
+      "noRestoreTest": "Aucun test enregistré (lot M0-52)",
+      "components": "Composants",
+      "migrations": "{count, plural, =0 {Aucune migration appliquée} one {# migration appliquée} other {# migrations appliquées}}",
+      "export": "Exporter l'inventaire (JSON)"
+    }
+  },
+  "flags": {
+    "sod_author_cannot_review": "L'auteur ne peut pas réviser son document",
+    "sod_author_cannot_approve": "L'auteur ne peut pas approuver son document",
+    "sod_admin_cannot_sign": "L'administration du système ne signe pas",
+    "sod_requester_cannot_approve": "Le demandeur ne peut pas approuver sa demande",
+    "notifications_email_enabled": "Envoi de courriels (QO-52)"
   }
 }

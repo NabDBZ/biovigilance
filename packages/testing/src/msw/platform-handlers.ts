@@ -11,7 +11,9 @@
  * - réauthentification OIDC simulée (`POST /esign/challenges` → IdP fictif
  *   `/mock-idp/authorize` → `POST /esign/reauth/complete` → `POST /esign/signatures`) ;
  * - URL de téléchargement servie en HTTP (`/mock-files/{id}`) ;
- * - `GET /tasks/today` et `POST /tasks` (endpoints ajoutés par M0-46, hors `M0_ROUTES`).
+ * - `GET /tasks/today` et `POST /tasks` (endpoints ajoutés par M0-46, hors `M0_ROUTES`) ;
+ * - configuration (M0-50) : `GET /settings`, `GET /feature-flags`, `GET|POST /config-changes`,
+ *   approbation à deux personnes et rejet, `GET /system/info` (inventaire synthétique).
  *
  * À placer **avant** {@link createBusinessHandlers} (les routes communes sont remplacées).
  * Données synthétiques seulement ; aucun secret.
@@ -19,6 +21,8 @@
  * @packageDocumentation
  */
 import { endOfTorontoDay, formatInstant, torontoDateOf } from '@biovigil/deadlines';
+import { KNOWN_FLAGS } from '../settings/defaults.js';
+import type { ConfigChangeRequestRecord } from '../settings/in-memory-settings.js';
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { z } from 'zod';
 import {
@@ -128,7 +132,129 @@ export function createPlatformHandlers(
   /** Codes de réauthentification en attente (code → défi, utilisateur). */
   const reauthCodes = new Map<string, { challengeId: UUID; userId: UUID }>();
 
+  const changeView = (r: ConfigChangeRequestRecord) =>
+    m0Api.configChangeViewSchema.parse({
+      id: r.id,
+      target: { kind: r.targetKind, key: r.targetKey },
+      proposed: r.proposed,
+      ...(r.current !== null ? { current: r.current } : {}),
+      reason: r.reason,
+      status: r.status,
+      proposedBy: r.proposedBy,
+      ...(r.approvedBy ? { approvedBy: r.approvedBy } : {}),
+      ...(r.appliedAt ? { appliedAt: r.appliedAt } : {}),
+      createdAt: r.createdAt,
+    });
+  const forbidden = () =>
+    HttpResponse.json(
+      { error: { code: 'FORBIDDEN', i18nKey: 'errors.forbidden' } },
+      { status: 403 },
+    );
+  const has = (request: Request, ...perms: string[]) =>
+    perms.some((p) => contextOf(request).actor.permissions.has(p));
+  const settings = biz.core.settings;
+
   return [
+    http.get(`*${API}/settings`, ({ request }) =>
+      guarded(request, async () =>
+        has(request, 'core.settings.propose')
+          ? HttpResponse.json(m0Api.settingsResponseSchema.parse(settings.allSettings()))
+          : forbidden(),
+      ),
+    ),
+    http.get(`*${API}/feature-flags`, ({ request }) =>
+      guarded(request, async () => {
+        const approved = settings.approvedFlags();
+        const declared = [
+          ...KNOWN_FLAGS.map((f) => ({ ...f, prudentDefault: f.prudentDefault as unknown })),
+          ...settings.declaredFlags().map((f) => ({
+            key: f.key,
+            prudentDefault: f.prudentDefault as unknown,
+            ownerModule: f.key.split('.')[0] as 'm0',
+            descriptionKey: f.descriptionKey,
+          })),
+        ];
+        return HttpResponse.json(
+          declared
+            .sort((a, b) => a.key.localeCompare(b.key))
+            .map((f) => {
+              const value = f.key in approved ? approved[f.key] : f.prudentDefault;
+              return m0Api.featureFlagViewSchema.parse({
+                key: f.key,
+                enabled: typeof value === 'boolean' ? value : true,
+                prudentDefault: f.prudentDefault,
+                ownerModule: f.ownerModule,
+                descriptionKey: f.descriptionKey,
+                version: 1,
+              });
+            }),
+        );
+      }),
+    ),
+    http.get(`*${API}/config-changes`, ({ request }) =>
+      guarded(request, async () => {
+        if (
+          !has(
+            request,
+            'core.settings.propose',
+            'core.settings.approve',
+            'core.flags.propose',
+            'core.flags.approve',
+          )
+        )
+          return forbidden();
+        return HttpResponse.json({ items: settings.listChanges().map(changeView) });
+      }),
+    ),
+    http.post(`*${API}/config-changes`, ({ request }) =>
+      guarded(request, async () => {
+        const body = (await request.json()) as {
+          target: { kind: never; key: string };
+          proposed: never;
+          reason: string;
+        };
+        const { changeRequestId } = await settings.proposeChange(
+          contextOf(request),
+          body.target,
+          body.proposed,
+          body.reason,
+        );
+        return HttpResponse.json(changeView(settings.changeRequest(changeRequestId)!), {
+          status: 201,
+        });
+      }),
+    ),
+    http.post(`*${API}/config-changes/:id/approve`, ({ request, params }) =>
+      guarded(request, async () =>
+        HttpResponse.json(
+          changeView(await settings.approveChange(contextOf(request), params.id as UUID)),
+        ),
+      ),
+    ),
+    http.post(`*${API}/config-changes/:id/reject`, ({ request, params }) =>
+      guarded(request, async () => {
+        const { reason } = m0Api.reasonBodySchema.parse(await request.json());
+        return HttpResponse.json(
+          changeView(await settings.rejectChange(contextOf(request), params.id as UUID, reason)),
+        );
+      }),
+    ),
+    http.get(`*${API}/system/info`, ({ request }) =>
+      guarded(request, async () =>
+        has(request, 'core.system.info')
+          ? HttpResponse.json(
+              m0Api.systemInfoResponseSchema.parse({
+                application: { version: '0.0.0-simulee', commitSha: 'simule' },
+                contractsVersion: '0.3.0',
+                components: [{ name: 'api-simulee', version: '0.0.0' }],
+                migrations: ['0001_core'],
+                configHash: '0'.repeat(64),
+                dataRegion: 'canadaeast',
+              }),
+            )
+          : forbidden(),
+      ),
+    ),
     http.get(`*${API}/tasks/today`, ({ request }) =>
       guarded(request, async () => {
         const ctx = contextOf(request);

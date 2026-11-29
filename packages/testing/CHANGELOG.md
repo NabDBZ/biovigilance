@@ -2,6 +2,12 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+## Non publié — M0-50 (2026-11-29)
+
+- `InMemorySettingsService` : `rejectChange`, `listChanges`, `allSettings`, `approvedFlags`.
+- `createPlatformHandlers` : `GET /settings`, `GET /feature-flags`, `GET|POST /config-changes`,
+  approbation et rejet, `GET /system/info` (inventaire synthétique).
+
 ## Non publié — M0-48 (2026-11-29)
 
 - `createPlatformHandlers` sert aussi `GET /tasks/today` (tâches échues au plus tard ce soir HE,
