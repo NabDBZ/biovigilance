@@ -43,6 +43,8 @@ export const m5WorkerModule: WorkerModuleFactory = (ctx) => {
     sources: new PrismaM5SourceRepository(ctx.prisma as unknown as M5SourcePrisma),
     rawStore: rawStoreFromEnv(ctx.env),
     sink,
+    // Secrets des sources : seuls les noms `M5_S<nn>_*` sont lisibles par un connecteur.
+    secret: (name) => (/^M5_S\d{2}_[A-Z_]+$/.test(name) ? ctx.env[name] : undefined),
     connection: ctx.connection,
     queuePrefix: ctx.queuePrefix,
     ...(ctx.onError ? { onError: ctx.onError } : {}),

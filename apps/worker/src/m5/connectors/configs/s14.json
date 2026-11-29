@@ -1,0 +1,72 @@
+{
+  "sourceCode": "S14",
+  "jurisdiction": "federal",
+  "mode": "auto",
+  "_verification": "to_confirm",
+  "_note": "Motifs de lignes et colonnes à confirmer sur les pages publiées (§16). Chaque montant détecté donne une proposition de référentiel, jamais appliquée sans double vérification (REQ-M5-028).",
+  "pages": [
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/financement-frais/frais-egard-medicaments-usage-humain-instruments-medicaux/examen-medicaments-pharmaceutiques-financement-frais-medicaments-produits.html",
+      "title": "Frais d'examen des présentations de drogues",
+      "docKind": "fee",
+      "rows": [
+        {
+          "code": "HC_FEE_ADMIN_SUB",
+          "kind": "fee",
+          "match": "administrative"
+        },
+        {
+          "code": "HC_FEE_LABEL_ONLY",
+          "kind": "fee",
+          "match": "étiquetage seulement"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/financement-frais/frais-egard-medicaments-usage-humain-instruments-medicaux/licence-etablissement-medicaments-financement-frais-medicaments-produits-sante.html",
+      "title": "Frais de licence d'établissement",
+      "docKind": "fee",
+      "rows": [
+        {
+          "code": "HC_FEE_DEL_IMPORT",
+          "kind": "fee",
+          "match": "importation"
+        },
+        {
+          "code": "HC_FEE_DEL_FOREIGN",
+          "kind": "fee",
+          "match": "bâtiment étranger"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/financement-frais/frais-egard-medicaments-usage-humain-instruments-medicaux/droit-vendre-medicaments-financement-frais-medicaments-produits-sante.html",
+      "title": "Droit de vendre",
+      "docKind": "fee",
+      "rows": [
+        {
+          "code": "HC_FEE_RTS_RX",
+          "kind": "fee",
+          "match": "ordonnance"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/demandes-presentations/lignes-directrices/gestion-presentations-demandes-drogue/normes-rendement.html",
+      "title": "Normes de rendement",
+      "docKind": "service_standard",
+      "rows": [
+        {
+          "code": "HC_ADMIN_45",
+          "kind": "standard",
+          "match": "administratif"
+        }
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/corporate/about-health-canada/legislation-guidelines/acts-regulations/service-standards-high-volume-regulatory-authorizations/service-standard-issuance-new-dealer-licence-controlled-substances.html",
+      "title": "Norme de service : nouvelle licence de distributeur",
+      "docKind": "service_standard"
+    }
+  ]
+}

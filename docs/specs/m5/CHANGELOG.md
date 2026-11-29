@@ -80,3 +80,14 @@ prévus, les données réelles sont absentes.
   /authority-questions` (`QuestionService`). Chaque alerte ouvre `M5_ALERT_TRIAGE`, marquée `met`
   au triage. Route provisoire `POST /regulatory-items/:id/review/challenge` (demande
   `2026-11-29-m5-routes-veille.md`).
+- [M5-11 à 15, 17, 18, 20 à 25] Connecteurs `dpd_extract` (S02, réconciliation S01/S02 ≥ 99 %),
+  `noc` (S03 + S04), `gsur` (S05, liste complète : ajouts et disparitions), `patent` (S06,
+  3 tables), `rdi` (S07, extracteur PDF derrière une interface ; sans extracteur, mode manuel par
+  CSV ; contrôles du nombre de lignes et de la date « Updated »), `shortages` (S10, jeton renouvelé
+  sur 401, 429 repris par le moteur, débit borné, URL de base configurable, compte de service par
+  secret), `cv_extract` (S08, aucune donnée en tables M5, événement pour M2), `hc_announcements`
+  (S12, dédoublonnage par URL), `justice_xml` (S13, diff par article), `html_watch` générique et
+  configurations `s14.json` à `s18.json` (propositions de frais et de normes, analyseurs RAMQ et
+  INESSS, mode manuel par défaut pour S15). Lecteurs ZIP, CSV, XLSX, RSS/Atom sans dépendance.
+  Tous **désactivés par défaut**, testés sur jeux figés synthétiques, sans appel réseau. Colonnes et
+  motifs des sources non confirmées : configurables et marqués « à confirmer ».

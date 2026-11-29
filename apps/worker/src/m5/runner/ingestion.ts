@@ -41,6 +41,8 @@ export interface M5IngestionDeps {
   now?: () => Date;
   sleep?: (ms: number) => Promise<void>;
   log?: { info(msg: string, meta?: Record<string, unknown>): void };
+  /** Secrets des sources (compte de service S10), jamais journalisés. */
+  secret?: (name: string) => string | undefined;
 }
 
 /** Exécute une tâche d'ingestion et transmet le résultat à l'API. */
@@ -68,6 +70,7 @@ export async function processIngestionJob(
         deps.rawStore.put(`m5/raw/${source.code}/${runId}/${name}`, body, mime),
       log: deps.log ?? { info: () => undefined },
       signal: controller.signal,
+      ...(deps.secret ? { secret: deps.secret } : {}),
     },
     {
       enabled: source.enabled,

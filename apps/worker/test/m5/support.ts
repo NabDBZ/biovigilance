@@ -1,5 +1,6 @@
 // Outils communs des tests de M5 (travailleur) : réexports et jeux figés synthétiques.
 export * from '../../src/m5/index.js';
+export type { DpdProduct } from '../../src/m5/connectors/dpd_api/connector.js';
 
 /** Fichier de rappels synthétique (forme de `SCRSAMDonneesOuvertes.json`). */
 export const RECALLS_SYNTH = JSON.stringify([

@@ -24,6 +24,12 @@ export interface HttpResponse {
 export interface GuardedHttpClient {
   get(url: string, init?: { headers?: Record<string, string> }): Promise<HttpResponse>;
   head?(url: string): Promise<HttpResponse>;
+  /** Requête JSON (connexion d'une API authentifiée, ex. S10). */
+  post?(
+    url: string,
+    body: unknown,
+    init?: { headers?: Record<string, string> },
+  ): Promise<HttpResponse>;
 }
 
 /** Erreur réseau ou de format d'un connecteur (message sans PII). */
@@ -47,6 +53,14 @@ export class DisabledHttpClient implements GuardedHttpClient {
   async get(url: string): Promise<HttpResponse> {
     throw new ConnectorError('network_disabled', `appel réseau désactivé (${new URL(url).host})`);
   }
+
+  async head(url: string): Promise<HttpResponse> {
+    return this.get(url);
+  }
+
+  async post(url: string): Promise<HttpResponse> {
+    return this.get(url);
+  }
 }
 
 /** Doublure : réponses figées par URL ; refuse tout hôte non listé. */
@@ -55,17 +69,33 @@ export class FixtureHttpClient implements GuardedHttpClient {
   constructor(
     private readonly fixtures: Record<
       string,
-      string | Uint8Array | { status: number; body: string }
+      | string
+      | Uint8Array
+      | { status: number; body: string; headers?: Record<string, string> }
+      | (() =>
+          | string
+          | Uint8Array
+          | { status: number; body: string; headers?: Record<string, string> })
     >,
   ) {}
 
+  async head(url: string): Promise<HttpResponse> {
+    const r = await this.get(`HEAD ${url}`);
+    return r;
+  }
+
+  async post(url: string): Promise<HttpResponse> {
+    return this.get(`POST ${url}`);
+  }
+
   async get(url: string): Promise<HttpResponse> {
     this.calls.push(url);
-    const f = this.fixtures[url];
+    const raw = this.fixtures[url];
+    const f = typeof raw === 'function' ? raw() : raw;
     if (f === undefined)
       throw new ConnectorError('host_not_allowed', `aucune réponse figée pour ${url}`);
     if (typeof f === 'object' && 'status' in f) {
-      return { status: f.status, headers: {}, body: new TextEncoder().encode(f.body) };
+      return { status: f.status, headers: f.headers ?? {}, body: new TextEncoder().encode(f.body) };
     }
     return {
       status: 200,
@@ -89,6 +119,8 @@ export interface ConnectorContext {
   ): Promise<{ objectKey: string; sha256: string }>;
   log: { info(msg: string, meta?: Record<string, unknown>): void };
   signal: AbortSignal;
+  /** Secret d'une source (compte de service S10), lu par `@biovigil/config` ; jamais journalisé. */
+  secret?(name: string): string | undefined;
 }
 
 /** Élément brut récupéré. */

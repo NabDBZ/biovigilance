@@ -1,0 +1,14 @@
+{
+  "sourceCode": "S17",
+  "jurisdiction": "pan_canadian",
+  "mode": "auto",
+  "_verification": "to_confirm",
+  "_note": "Accès au Generic Categories Report à confirmer (QO-6).",
+  "pages": [
+    {
+      "url": "https://www.pcpacanada.ca/generic-drug-framework",
+      "title": "APP — Cadre des médicaments génériques",
+      "docKind": "price_framework"
+    }
+  ]
+}

@@ -93,7 +93,11 @@ export class ObservationApplier {
     const label = `${String(n.ingredients)} — ${str(n.companyName) ?? 'n.d.'} — ${String(n.acceptedYearMonth)}`;
     if (c.change.kind === 'removed') {
       if (!existing || existing.removedFromListAsOf) return;
-      await this.store.genericsUnderReview.save(tctx, { ...existing, removedFromListAsOf: asOf });
+      // Date de détection de la disparition (la liste suivante, chargée dans cette exécution).
+      await this.store.genericsUnderReview.save(tctx, {
+        ...existing,
+        removedFromListAsOf: this.p.clock.now(),
+      });
       const hit = await this.matchText('ingredient', existing.ingredients);
       await raiseAlert(this.p, this.store, tctx, {
         type: 'gsur_removed',
