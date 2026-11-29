@@ -1,6 +1,6 @@
 {
   "name": "@biovigil/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Interface web de BioVigil (Next.js App Router, FR/EN).",
   "type": "module",
@@ -15,6 +15,8 @@
     "test:e2e": "playwright test --trace off"
   },
   "dependencies": {
+    "@biovigil/contracts": "workspace:*",
+    "@biovigil/documents": "workspace:*",
     "@biovigil/i18n": "workspace:*",
     "@biovigil/ui": "workspace:*",
     "next": "15.5.29",

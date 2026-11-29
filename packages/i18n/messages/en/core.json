@@ -87,5 +87,193 @@
   },
   "timezone": {
     "eastern": "ET"
+  },
+  "documents": {
+    "versionStatus": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "approved": "Approved",
+      "signed": "Signed",
+      "submitted": "Submitted",
+      "superseded": "Superseded",
+      "obsolete": "Obsolete"
+    },
+    "docx": {
+      "header": "{number} — version {version} — {status}",
+      "page": "Page",
+      "of": "of",
+      "watermark": "DRAFT — NOT APPROVED"
+    },
+    "errors": {
+      "invalidContent": "The document content is not a valid TipTap document.",
+      "unsupportedNode": "The document contains an element that the DOCX export cannot render.",
+      "unresolvedMergeField": "A merge field is not resolved in the version snapshot.",
+      "unknownMergeField": "No provider declares this merge field.",
+      "piiMergeField": "A field containing personal information requires a “restricted_pii” document."
+    }
+  },
+  "mergeFields": {
+    "namespaces": {
+      "org": "Organization",
+      "product": "Product",
+      "presentation": "Presentation (DIN)",
+      "authorization": "Authorization",
+      "person": "Designated persons",
+      "doc": "Document",
+      "sys": "System"
+    },
+    "labels": {
+      "org": {
+        "legal_name": "Legal name",
+        "name_on_rsd_licence": "Name on the licence",
+        "neq": "NEQ",
+        "del_number": "DEL number",
+        "address": {
+          "full": "Full address"
+        }
+      },
+      "product": {
+        "brand_name": "Brand name",
+        "substances": "Substances (INN)",
+        "dosage_form": "Dosage form",
+        "route": "Route of administration",
+        "rsd_schedule_label": "CDSA schedule",
+        "rsd_symbol": "CDSA symbol",
+        "sterile": "Sterile",
+        "storage_condition": "Storage condition"
+      },
+      "presentation": {
+        "strength": "Strength",
+        "din": "DIN",
+        "din_status_label": "DIN status",
+        "market_date": "Market date"
+      },
+      "authorization": {
+        "type_label": "Authorization type",
+        "number": "Authorization number",
+        "issued_at": "Issue date",
+        "expires_at": "Expiry date"
+      },
+      "person": {
+        "rp": {
+          "full_name": "Responsible person (RP): name",
+          "title": "Responsible person (RP): title"
+        },
+        "qp": {
+          "full_name": "Qualified person (QP): name",
+          "title": "Qualified person (QP): title"
+        },
+        "pv_head": {
+          "full_name": "Head of pharmacovigilance: name",
+          "title": "Head of pharmacovigilance: title"
+        },
+        "privacy_officer": {
+          "full_name": "Privacy officer: name",
+          "title": "Privacy officer: title"
+        }
+      },
+      "doc": {
+        "number": "Document number",
+        "version": "Document version",
+        "title": "Document title",
+        "effective_at": "Effective date"
+      },
+      "sys": {
+        "today": "Today's date",
+        "user": {
+          "display_name": "User name"
+        }
+      }
+    },
+    "values": {
+      "boolean": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "dinStatus": {
+        "pending": "Pending",
+        "assigned": "Assigned",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "cancelled": "Cancelled"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Schedule 1 — narcotic",
+        "annex2_part1_controlled": "Schedule 2, part 1 — controlled drug",
+        "annex2_part3_anabolic": "Schedule 2, part 3 — anabolic steroid",
+        "targeted": "Targeted substance",
+        "restricted": "Restricted drug",
+        "none": "None"
+      },
+      "rsdSymbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "None"
+      },
+      "authorizationType": {
+        "din": "Drug identification number (DIN)",
+        "noc": "Notice of compliance (NOC)",
+        "admin_submission": "Administrative submission",
+        "rsd_dealer_licence": "Licensed dealer licence (CDSA)",
+        "del": "Drug establishment licence (DEL)",
+        "import_permit": "Import permit",
+        "export_permit": "Export permit",
+        "ramq_listing": "RAMQ listing",
+        "ramq_manufacturer_recognition": "Manufacturer recognition (RAMQ)",
+        "del_amendment": "DEL amendment",
+        "pcpa_tpf": "pCPA / TPF",
+        "inesss_evaluation": "INESSS evaluation",
+        "market_notification": "Market notification",
+        "right_to_sell": "Right to sell",
+        "small_business_status": "Small business status"
+      }
+    }
+  },
+  "editor": {
+    "demo": {
+      "title": "Editor: {title}",
+      "intro": "Synthetic demonstration document. Changes are not saved.",
+      "metadata": "Document {number}, version {version}",
+      "statusLabel": "Status:"
+    },
+    "content": "Document content",
+    "readOnly": "Version {version} {status}: read-only. To change it, create a new version.",
+    "toolbar": {
+      "label": "Document formatting",
+      "hint": "Press Alt+F10 in the text to reach the toolbar; use the arrow keys to move within it.",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strike": "Strikethrough",
+      "paragraph": "Paragraph",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "blockquote": "Quote",
+      "insertTable": "Insert a table",
+      "addRow": "Add a row",
+      "addColumn": "Add a column",
+      "deleteRow": "Delete the row",
+      "deleteColumn": "Delete the column",
+      "deleteTable": "Delete the table",
+      "pageBreak": "Page break",
+      "undo": "Undo",
+      "redo": "Redo"
+    },
+    "mergeField": {
+      "picker": "Merge fields",
+      "select": "Field to insert",
+      "lock": "Lock the field (it cannot be deleted)",
+      "insert": "Insert the field",
+      "aria": "Merge field “{label}”: {value}",
+      "ariaLocked": "Locked merge field “{label}”: {value}",
+      "unresolved": "unresolved",
+      "preview": "Value preview",
+      "previewEmpty": "No merge field in the document.",
+      "frozen": "Values frozen at submission for review"
+    }
   }
 }

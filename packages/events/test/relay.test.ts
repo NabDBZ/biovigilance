@@ -204,6 +204,13 @@ describe.skipIf(!hasDatabase || !hasRedis)(
       await t.relay.runOnce();
       await waitFor(() => t.seen.m1.length === 1);
       expect(t.seen.m1).toEqual([eventId]);
+      // Le gestionnaire a réussi, mais BullMQ n'écrit l'état final de la tâche qu'ensuite :
+      // attendre la complétion avant de lire `attemptsMade` (sinon test instable sous charge).
+      await waitFor(
+        async () =>
+          (await (await t.queue.getJob(deliveryJobId(eventId, CONSUMER_M1)))?.isCompleted()) ??
+          false,
+      );
       const job = await t.queue.getJob(deliveryJobId(eventId, CONSUMER_M1));
       expect(job?.attemptsMade).toBe(3);
       expect(t.bus.metrics.snapshot().handlerFailures).toBe(2);

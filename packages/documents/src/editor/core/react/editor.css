@@ -1,0 +1,250 @@
+/*
+ * Styles de l'éditeur M0 (WCAG 2.1 AA). Jetons du thème @biovigil/ui avec valeurs de repli.
+ */
+.bv-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bv-editor-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border, #d5dbe3);
+  border-radius: 0.375rem;
+  background: var(--color-surface, #ffffff);
+}
+
+.bv-editor-toolbar,
+.bv-merge-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bv-editor-button {
+  min-height: 2rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--color-border-strong, #64748b);
+  border-radius: 0.25rem;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-foreground, #0f172a);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.bv-editor-button:hover {
+  background: var(--color-muted, #eef1f5);
+}
+
+.bv-editor-button.bv-group-start {
+  margin-left: 0.5rem;
+}
+
+.bv-editor-button[aria-pressed='true'] {
+  background: var(--color-primary, #1d4ed8);
+  border-color: var(--color-primary, #1d4ed8);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.bv-editor-button[aria-disabled='true'],
+.bv-editor-button:disabled {
+  cursor: not-allowed;
+  /* Contraste conservé (texte gris foncé), pas d'opacité. */
+  background: var(--color-muted, #eef1f5);
+  color: var(--color-muted-foreground, #475569);
+}
+
+.bv-editor-button:focus-visible,
+.bv-merge-picker-select:focus-visible,
+.bv-editor-content:focus-visible {
+  outline: 3px solid var(--color-focus, #1d4ed8);
+  outline-offset: 2px;
+}
+
+.bv-merge-picker-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-right: 0.25rem;
+}
+
+.bv-merge-picker-select {
+  min-height: 2rem;
+  max-width: 100%;
+  border: 1px solid var(--color-border-strong, #64748b);
+  border-radius: 0.25rem;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-foreground, #0f172a);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.bv-merge-picker-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.bv-editor-readonly {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--color-info, #1e40af);
+  background: var(--color-info-soft, #eff6ff);
+  color: var(--color-info, #1e40af);
+}
+
+.bv-editor-content {
+  min-height: 16rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border-strong, #64748b);
+  border-radius: 0.375rem;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-foreground, #0f172a);
+  line-height: 1.6;
+}
+
+.bv-editor[data-editable='false'] .bv-editor-content {
+  background: var(--color-muted, #eef1f5);
+}
+
+.bv-editor-content h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+
+.bv-editor-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.875rem 0 0.5rem;
+}
+
+.bv-editor-content h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.bv-editor-content p {
+  margin: 0 0 0.5rem;
+}
+
+.bv-editor-content ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.bv-editor-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.bv-editor-content blockquote {
+  border-left: 4px solid var(--color-border-strong, #64748b);
+  padding-left: 0.75rem;
+  font-style: italic;
+}
+
+.bv-editor-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.bv-editor-content th,
+.bv-editor-content td {
+  border: 1px solid var(--color-border-strong, #64748b);
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+}
+
+.bv-editor-content th {
+  background: var(--color-primary-soft, #dbeafe);
+  font-weight: 600;
+}
+
+.bv-editor-content .selectedCell {
+  outline: 2px solid var(--color-focus, #1d4ed8);
+}
+
+.bv-page-break {
+  border-top: 2px dashed var(--color-border-strong, #64748b);
+  margin: 1rem 0;
+}
+
+.bv-merge-field {
+  display: inline-block;
+  padding: 0 0.25rem;
+  border: 1px dashed var(--color-primary, #1d4ed8);
+  border-radius: 0.25rem;
+  background: var(--color-primary-soft, #dbeafe);
+  color: var(--color-primary-strong, #1e3a8a);
+}
+
+.bv-merge-field[data-locked] {
+  border-style: solid;
+  border-width: 2px;
+}
+
+.bv-merge-field[data-unresolved] {
+  border-color: var(--color-warning, #92400e);
+  background: var(--color-warning-soft, #fffbeb);
+  color: var(--color-warning, #92400e);
+}
+
+.bv-merge-field.ProseMirror-selectednode {
+  outline: 3px solid var(--color-focus, #1d4ed8);
+}
+
+.bv-merge-preview {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border, #d5dbe3);
+  border-radius: 0.375rem;
+  background: var(--color-surface, #ffffff);
+}
+
+.bv-merge-preview-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.bv-merge-preview-note {
+  color: var(--color-muted-foreground, #475569);
+  font-size: 0.875rem;
+}
+
+.bv-merge-preview-list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.bv-merge-preview-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bv-merge-preview-item dt {
+  font-weight: 600;
+  min-width: 14rem;
+}

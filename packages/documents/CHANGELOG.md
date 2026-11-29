@@ -2,6 +2,87 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## 0.3.0 — Fusion des lots M0-18 et M0-26/M0-30 (2026-11-29)
+
+- Réunion des sous-chemins `./storage`, `./storage/nest`, `./render/docx`, `./merge`, `./editor`, `./editor/react` et `./editor/editor.css` dans un seul paquet.
+
+## 0.2.0 — M0-30 Éditeur TipTap de base (2026-11-29)
+
+- Sous-chemins `./editor` (extensions, schéma, validation ; sans DOM), `./editor/react`
+  (composants), `./editor/editor.css` et `./merge`.
+- Éditeur **uniquement avec des extensions libres MIT** de TipTap 3.33.1 (QO-53) : StarterKit
+  (titres 1 à 6, listes, citation, code, règle, gras, italique, souligné, barré, liens http/https/
+  mailto seulement), tableaux (`@tiptap/extension-table`), saut de page `pageBreak` et nœud
+  `mergeField {key, fallback, locked}`.
+  - `mergeField` : nœud en ligne atomique (texte non saisissable), aperçu de la valeur, sinon repli,
+    sinon `[clé]` ; nom accessible traduit (`role="img"`) ; commande `insertMergeField` (clé
+    validée) ; **verrouillage** : une transaction qui supprime un champ `locked` est refusée, sauf
+    méta `ALLOW_LOCKED_REMOVAL_META`.
+  - `validateEditorContent(json)` (schéma ProseMirror sans DOM) pour l'API d'enregistrement ;
+    tout document produit par l'éditeur est accepté par le rendu DOCX (test croisé).
+  - `isEditableStatus` : seul `draft` est modifiable ; une version figée ou signée est en lecture
+    seule et lit `merge_snapshot`.
+- `DocumentEditor` (React, client) : barre d'outils au motif ARIA « toolbar » (un arrêt de
+  tabulation, flèches, Début/Fin, Échap vers le texte, **Alt+F10** depuis le texte,
+  `aria-pressed`, `aria-disabled`), choix et insertion d'un champ (liste groupée par espace de
+  noms, case « verrouiller »), panneau « Aperçu des valeurs », avis de lecture seule ; tous les
+  libellés fournis par l'appelant (`core.editor.*`), règle « aucun texte en dur » sur `src/**/*.tsx`.
+- Champs fusionnés : `MergeFieldRegistry` (espaces de noms et clés uniques et cohérents, liste
+  filtrée par confidentialité, `resolve` → instantané `{value, sourceRef, resolvedAt}` + clés non
+  résolues ; clé inconnue `VALIDATION` ; champ `pii` hors `restricted_pii` `FORBIDDEN`),
+  `collectMergeFieldKeys`, fournisseurs M0 du §10.2 (`org`, `product`, `presentation`,
+  `authorization`, `person`, `doc`, `sys`) sur le port `M0MergeSources`, valeurs mises en forme
+  dans la langue du document (dates longues `fr-CA`/`en-CA`, heure de l'Est ; libellés
+  `core.mergeFields.*`).
+- Tests : Vitest (schéma, nœud, verrouillage, lecture seule, registre, fournisseurs, gel des
+  valeurs) ; Playwright dans `apps/web` (saisie, clavier, insertion, lecture seule, axe-core).
+
+### Écarts et points à reprendre
+
+- `doc.signatures_table` n'est pas fourni (page de signatures, M0-27).
+- Les noms et titres des personnes désignées (`person.*`) sont déclarés `pii: false`
+  (coordonnées professionnelles d'un responsable réglementaire) : à confirmer par le responsable
+  de la protection des renseignements personnels.
+- Sauvegarde, indicateur de sauvegarde et soumission en revue : M0-35 ; suivi des modifications et
+  commentaires : M0-31 ; collaboration Hocuspocus : M0-32.
+
+## 0.1.0 — M0-26 Rendu DOCX (2026-11-28)
+
+- Nouveau paquet `@biovigil/documents` ; sous-chemin `./render/docx`.
+- `renderDocx(input)` : JSON TipTap (`frozen_content` ou brouillon) + métadonnées de la version +
+  `merge_snapshot` → octets DOCX (bibliothèque `docx` 9.15.3), SHA-256, nom de fichier, langue,
+  version du générateur (`document_renditions.generator_version`, REQ-M0-003).
+  - Titres 1 à 6, paragraphes (alignement), retours à la ligne, gras, italique, souligné, barré,
+    code, indice, exposant, liens web et courriel (tout autre schéma est rendu en texte simple).
+  - Listes à puces et numérotées, imbriquées (9 niveaux), départ particulier (`start`).
+  - Tableaux : première ligne d'en-têtes répétée sur chaque page et ombrée, `colspan`/`rowspan`,
+    lignes insécables.
+  - Citation, règle horizontale, saut de page, bloc de code.
+  - Champs fusionnés (`mergeField {key, fallback}`) : version figée (`in_review` et au-delà) rendue
+    **uniquement** depuis `merge_snapshot`, sinon `INVALID_STATE`
+    (`core.documents.errors.unresolvedMergeField`) ; brouillon : instantané provisoire, valeur de
+    repli, sinon repère `[clé]` surligné.
+  - En-tête « numéro — version — statut », pied « numéro — vN » + « Page X de Y » (champs Word).
+  - Filigrane « BROUILLON — NON APPROUVÉ » / « DRAFT — NOT APPROVED » (WordArt reconnu par Word)
+    sur les versions `draft`, `in_review` et `approved`.
+  - Langue du rendu : celle du document (`bilingual` et `other` → `fr`) ou celle demandée ;
+    `w:lang` `fr-CA` / `en-CA` ; libellés tirés de `@biovigil/i18n` (`core.documents.*`).
+  - Styles Biomed (`biomed-styles.ts`, proposition neutre à valider par Biomed).
+  - Nœud ou marque inconnus refusés (`VALIDATION`, `core.documents.errors.unsupportedNode`) :
+    aucune perte silencieuse de contenu.
+- `docxFileName` : `<numéro>_v<version>_<langue>.docx`, jamais le titre ni un texte libre (PII).
+- Tests : fidélité (DOCX dézippé + `mammoth`), 20 documents de référence en instantanés, ouverture
+  et conversion par LibreOffice (`soffice`, test sauté s'il est absent).
+
+### Écarts et points à reprendre
+
+- Les styles vivent dans `src/render/docx/biomed-styles.ts` et non dans
+  `packages/documents/styles/biomed.docx.json` (hors des fichiers possédés par M0-26).
+- `ExportService.renderDocx` (stockage, audit `export`, `core.export.generated`,
+  `DocumentRendition`) reste à brancher (M0-18, M0-23, M0-27).
+- Marques de suivi des modifications (`insertion`/`deletion`) : refusées tant que M0-31 n'est pas
+  livré (une version figée n'a plus de suggestion non résolue).
+
 ## 0.1.0 — M0-18 Stockage objet (2026-11-28)
 
 - Sous-chemin `@biovigil/documents/storage` : adaptateur `ObjectBackend` et implémentation `PrismaObjectStore` du contrat `ObjectStore` (M0 §7.1.12), adossée à `file_objects` (M0 §5.2 A8).
