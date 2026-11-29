@@ -2,11 +2,29 @@
 
 ## Non publié
 
+### [M2-08] Flux RSA : revue, signature, conclusion
+
+- `ReportWorkflowService` (§3.8) : conclusion sur le changement important obligatoire avant la
+  revue (« significatif » crée l'avis `BIO-SCN` et l'échéance `M2_HC_SIG_CHANGE_NOTIFY` à 72 h,
+  `safety.significant_change.concluded`, sans attendre la fin du RSA ; conclusion non retirable) ;
+  `drafting` → `in_review` (version figée par M0, signature `authored`) ; révision commentée
+  (signatures invalidées) ; `in_review` → `final` par `reviewed` puis `approved`, signataires PSQ
+  (`m2.qhp_roles`) et séparation des tâches bloquante ; version signée verrouillée par M0 ;
+  `M2_HC_ASR_FINALIZE_70D` satisfaite ; `safety.report.finalized` et `safety.report.final` ;
+  annulation motivée ; soumission refusée sans demande liée (`409`, `m2.errors.asrRequiresRequest`).
+- Endpoints `GET /reports`, `GET /reports/{id}` (avec échéances), `/reports/{id}/sign-challenge`,
+  `/transition`, `/significant-change`, `/submit`.
+- `SignificantChangeService` (socle de M2-17) : création de l'avis depuis un RSA, lecture.
+- Acceptation : `rsa.feature` (REQ-M2-003, 004, 005 ; parcours D5 : REQ-M2-001, 007, 020, 034).
+- Limites : contrôle « sections vides justifiées » non bloquant (aucune lecture du contenu de
+  version dans le contrat `DocumentService`) ; écran `/reports/[id]` reporté au lot M2-21 ;
+  transmission M6 au lot M2-10.
+
 ### [M2-07] Gabarits RSA, RSSP et note au réviseur
 
 - Gabarits TipTap versionnés dans le dépôt documentaire :
   `packages/documents/templates/m2/asr/{TPL-M2-ASR-CA, TPL-M2-ASR-CA-ADDENDUM, TPL-M2-ASR-NTR,
-  TPL-M2-IRSR-CA, TPL-M2-LINELIST}.{fr,en}.json` (sections PBRER 1 à 20 et annexe régionale
+TPL-M2-IRSR-CA, TPL-M2-LINELIST}.{fr,en}.json` (sections PBRER 1 à 20 et annexe régionale
   canadienne ; RSSP C.01.019 ; note au réviseur ; listings). Gabarits Biomed marqués « à remplacer
   par le formulaire officiel » (P-14, Q-09).
 - `reports/merge-fields.ts` : résolution des champs fusionnés depuis le rapport, le dernier

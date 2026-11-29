@@ -107,7 +107,12 @@ export function createM2TestBed(
     as: (...roles) => {
       const key = roles.join('+');
       let ctx = actors.get(key);
-      if (!ctx) actors.set(key, (ctx = core.context({ actor: { roles } })));
+      if (!ctx) {
+        // Identité synthétique distincte par combinaison de rôles (séparation des tâches).
+        const n = (actors.size + 1).toString(16).padStart(12, '0');
+        const id = `019ac100-0000-7000-8000-${n}` as UUID;
+        actors.set(key, (ctx = core.context({ actor: { id, roles } })));
+      }
       return ctx;
     },
     system: () => core.context({ actor: { kind: 'system', roles: [], permissions: [] } }),
