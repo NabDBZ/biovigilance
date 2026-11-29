@@ -26,6 +26,7 @@ import {
 export interface IcsrRepository {
   getIntake(id: UUID): Promise<IntakeRecord | undefined>;
   findIntakeByExternalRef(type: string, ref: string): Promise<IntakeRecord | undefined>;
+  listIntakesForCase(caseId: UUID): Promise<IntakeRecord[]>;
   insertIntake(tctx: TxRequestContext, rec: IntakeRecord): Promise<void>;
   updateIntake(tctx: TxRequestContext, rec: IntakeRecord): Promise<void>;
 
@@ -107,6 +108,9 @@ export class InMemoryIcsrRepository implements IcsrRepository {
       (i) => i.externalRefType === type && i.externalRef === ref,
     );
     return r && clone(r);
+  }
+  async listIntakesForCase(caseId: UUID) {
+    return [...this.s.intakes.values()].filter((i) => i.caseId === caseId).map(clone);
   }
   async insertIntake(tctx: TxRequestContext, rec: IntakeRecord) {
     this.stage(tctx);

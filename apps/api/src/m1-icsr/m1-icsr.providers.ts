@@ -13,6 +13,9 @@ import type { NumberAllocator } from './numbering/numbering.js';
 import type { IcsrRepository } from './store/repository.js';
 import type { IntakeService } from './validity/intake.service.js';
 import { RsiService } from './rsi/rsi.service.js';
+import { TriageService } from './triage/triage.service.js';
+import { BasicReportabilityScheduler } from './triage/scheduler.js';
+import type { CaseService as CaseServiceType } from './cases/case.service.js';
 import type { M1Flags } from './common/flags.js';
 
 /** Fournisseurs des services de domaine (au-delà de la réception). */
@@ -39,5 +42,29 @@ export const M1_SERVICE_FACTORIES: Provider[] = [
     inject: [M1_TOKENS.platform, M1_TOKENS.repository, M1_TOKENS.flags],
     useFactory: (p: M1Platform, repo: IcsrRepository, flags: M1Flags) =>
       new RsiService(p, repo, flags),
+  },
+  {
+    provide: M1_TOKENS.deadlines,
+    inject: [M1_TOKENS.platform],
+    useFactory: (p: M1Platform) => new BasicReportabilityScheduler(p),
+  },
+  {
+    provide: M1_TOKENS.triage,
+    inject: [
+      M1_TOKENS.platform,
+      M1_TOKENS.repository,
+      M1_TOKENS.cases,
+      M1_TOKENS.rsi,
+      M1_TOKENS.flags,
+      M1_TOKENS.deadlines,
+    ],
+    useFactory: (
+      p: M1Platform,
+      repo: IcsrRepository,
+      cases: CaseServiceType,
+      rsi: RsiService,
+      flags: M1Flags,
+      scheduler: BasicReportabilityScheduler,
+    ) => new TriageService(p, repo, cases, rsi, flags, scheduler),
   },
 ];

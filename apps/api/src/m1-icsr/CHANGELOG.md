@@ -2,6 +2,27 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-21] Triage et déclarabilité — 2026-11-29
+
+### Ajouté
+
+- `rules/reportability-rules.ts` (pur, version `m1-hc-reportability@1.0.0` tracée dans chaque
+  décision, REQ-M1-033) : gravité RAD (E.i.3.2f = grave, QO-03), cas graves canadiens quel que soit
+  le caractère prévu, cas étrangers graves et imprévus non exclus par l'Avis 4.3 (produit du
+  concédant vendu à l'étranger présumé Biomed, QO-05), manque d'efficacité inhabituel pour tous les
+  DIN (QO-23), cas sollicités sans possibilité raisonnable non déclarables (REQ-M1-008), suivis
+  importants, amendements et annulations de cas soumis (délais internes), reclassement non grave
+  (`M1_HC_DOWNGRADE_STOP`), cas connus seulement par Canada Vigilance (échéance prudente, revue
+  manuelle, QO-04), échanges sortants avec le concédant.
+- `triage/triage.service.ts` : confirmation humaine (`m1.assessment.confirm`) de la gravité (sans
+  déclasser le déclarant), du caractère prévu (proposition RSI recalculée, motif si différent ;
+  imprévu sans RSI), du pays (inconnu ⇒ canadien), des situations spéciales ; mention « marque non
+  identifiée » au récit ; décisions enregistrées, échéances programmées, audit, `icsr.case.triaged`.
+- `triage/scheduler.ts` : port `ReportabilityScheduler` et programmation de base par
+  `DeadlineService.schedule` (vue `m1`).
+- Matrice exhaustive (48 combinaisons gravité × caractère prévu × pays × source × licence) et
+  tests d'acceptation `triage.{feature,acceptance.test.ts}`.
+
 ## [M1-22] RSI et monographies — 2026-11-29
 
 ### Ajouté
