@@ -15,6 +15,7 @@ import { ComplaintsController, HhaController } from './complaints/complaints.con
 import { RecallExtrasController, RecallsController } from './recalls/core/recalls.controller.js';
 import { RsdIncidentsController } from './rsd/incidents/incidents.controller.js';
 import { ShortagesController } from './shortages/core/shortages.controller.js';
+import { RsdDestructionsController } from './rsd/destruction/destructions.controller.js';
 import { createM4Services, type M4Services } from './services.js';
 import type { M4Store } from './store/store.js';
 
@@ -51,6 +52,7 @@ export const M4_CONTROLLERS = [
   RecallExtrasController,
   RsdIncidentsController,
   ShortagesController,
+  RsdDestructionsController,
 ];
 
 /** Module Nest de M4. */

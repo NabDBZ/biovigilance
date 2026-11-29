@@ -481,6 +481,43 @@ export interface AuthorityRequestRow {
   submissionId: UUID | null;
 }
 
+export interface DestructionRow {
+  id: UUID;
+  number: string;
+  facilityLicenceId: UUID;
+  mode: string;
+  vendorPartnerId: UUID | null;
+  method: string;
+  plannedAt: Iso;
+  requestDocVersionId: UUID | null;
+  requestSignatureId: UUID | null;
+  requestSubmissionId: UUID | null;
+  hcAuthorizationRef: string | null;
+  authorizedAt: Iso | null;
+  performedAt: Iso | null;
+  performerPersonId: UUID | null;
+  witness1PersonId: UUID | null;
+  witness2PersonId: UUID | null;
+  vendorWitnessName: string | null;
+  qpPresentPersonId: UUID | null;
+  declarationDocVersionId: UUID | null;
+  wetInkAttachmentId: UUID | null;
+  status: string;
+  createdAt: Iso;
+}
+
+export interface DestructionLineRow {
+  id: UUID;
+  destructionId: UUID;
+  lotId: UUID;
+  qtyUnits: number;
+  qtyBase: Dec | null;
+  marketValueCad: Dec | null;
+  origin: string;
+  returnId: UUID | null;
+  recallId: UUID | null;
+}
+
 /** Tables de M4 (nom du délégué Prisma → ligne). */
 export interface M4Tables {
   m4ImportBatch: ImportBatchRow;
@@ -511,6 +548,8 @@ export interface M4Tables {
   m4Discontinuation: DiscontinuationRow;
   m4NoSaleWatch: NoSaleWatchRow;
   m4AuthorityRequest: AuthorityRequestRow;
+  m4Destruction: DestructionRow;
+  m4DestructionLine: DestructionLineRow;
 }
 
 /** Nom d'une table de M4. */

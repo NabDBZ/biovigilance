@@ -1,5 +1,12 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-16] Destructions RSD de M4
+
+- `schema/m4_rsd.prisma` (ajouté après M4-14) : `M4Destruction`, `M4DestructionLine`. Ajouts :
+  `request_signature_id`, `performer_person_id`, `wet_ink_attachment_id` (QO-33), `created_at`.
+  Migration `20261129201600_m4_16_rsd_destruction` : témoins distincts entre eux et de l'exécutant,
+  exécution impossible sans autorisation, quantités positives, aucune suppression.
+
 ## Non publié — [M4-13] Pénuries et cessations de M4
 
 - `schema/m4_shortages.prisma` : signaux, pénuries, mises à jour, cessations, surveillance de

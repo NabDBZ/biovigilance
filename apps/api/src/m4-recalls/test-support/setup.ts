@@ -37,6 +37,8 @@ export interface M4TestBed extends M4Services {
   store: InMemoryM4Store;
   flagSource: InMemoryM4FlagSource;
   submissions: M4SubmissionPort;
+  /** Désignations réglementaires synthétiques (personne → rp, qp, aqp). */
+  designations: Map<string, string[]>;
   /** Contexte d'un acteur synthétique ayant ces rôles. */
   as(...roles: string[]): RequestContext;
   /** Contexte système (consommateurs d'événements). */
@@ -67,6 +69,7 @@ export function createM4TestBed(
   const clock = core.clock as FakeClock;
   const biz = opts.biz ?? createInMemoryBusiness({ core, rules: M4_DEADLINE_RULES });
   const flagSource = new InMemoryM4FlagSource();
+  const designations = new Map<string, string[]>();
   const submissions = opts.submissions ?? new RecordingSubmissionPort();
   const platform: M4Platform = {
     clock,
@@ -81,6 +84,7 @@ export function createM4TestBed(
     flags: new M4Flags(flagSource),
     submissions,
     options: { defaultFacilityLicenceId: SYNTH_FACILITY_LICENCE },
+    persons: { activeRegulatoryRoles: async (id) => designations.get(id) ?? [] },
   };
   const store = new InMemoryM4Store((tx, fn) => core.transactions.onRollback(tx, fn));
   const numbers = new InMemoryM4NumberAllocator((tctx, fn) =>
@@ -123,6 +127,7 @@ export function createM4TestBed(
     store,
     flagSource,
     submissions,
+    designations,
     as,
     system,
     proof,

@@ -69,6 +69,11 @@ export interface M4Platform {
   /** Soumissions à M6 (`POST /api/v1/m6/submissions`, INT-02). */
   submissions: M4SubmissionPort;
   options: M4Options;
+  /**
+   * Désignations réglementaires actives d'une personne (`PersonRegulatoryRole` de M0, lues par
+   * son API) : `rp`, `qp`, `aqp`… Absent : aucune désignation (refus prudent).
+   */
+  persons?: { activeRegulatoryRoles(personId: UUID, at: string): Promise<string[]> };
 }
 
 /** UUID v7 (horodatage ms + aléa), généré côté application (QO-69). */

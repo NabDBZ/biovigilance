@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M4-16] Destructions et registres RSD
+
+- `DestructionService` : planification, demande signée `authored` par une personne désignée RQ
+  ou RQS (contrôle §4-1 par le port `persons`), transmise par M6 (destructions@, mode paquet),
+  autorisation ou refus (pièce jointe), exécution refusée sans autorisation
+  (`M4_DESTRUCTION_NOT_AUTHORIZED`) ou sans témoin RP/RQ/RQS sur place, RQ/RQS hors site
+  (`M4_WITNESS_NOT_QUALIFIED`), déclaration commune `witnessed` avec signature manuscrite
+  numérisée exigée (QO-33), échéance de déclaration (24 h), `supply.destruction.recorded` ;
+  quantités détruites par lot pour la réconciliation des rappels.
+- `RsdRegisterService` : registres des art. 75 à 84 (réceptions, ventes, entreposage, commandes,
+  livraisons, pertes explicables, destructions, retours) exportés en CSV horodaté avec SHA-256,
+  audit `export` et `supply.register.exported`. PDF/A : à produire par M0 (non fait).
+
 ### [M4-12] Prévision des pénuries
 
 - `computeCoverage` (fonction pure, §11.3) : demande = prévision importée sinon moyenne mobile de
