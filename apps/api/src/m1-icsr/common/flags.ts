@@ -22,28 +22,14 @@ export type M1FlagName =
   | 'CV_DB_IMPORT_ENABLED'
   | 'CV_DB_CASES_AUTO_SUBMIT'
   | 'DUE_TIME_MODE'
-  | 'INTERNAL_TARGET_ON_TIME_RATE';
-
-/**
- * Indicateurs propres à M1 introduits par les lots M1-17 et M1-21 pour des questions ouvertes
- * sans indicateur au manifeste (demande de contrat `2026-11-29-m1-domaine.md`) :
- * - `PARTNER_AWARENESS_STARTS_CLOCK` (QO-16) : la connaissance par le partenaire ou le tiers
- *   mandaté fait courir le jour 0 ; prudent : `true` ;
- * - `LICENSOR_FOREIGN_PRODUCT_IS_BIOMED` (QO-05, Q-06) : un cas étranger du produit du concédant
- *   concerne le produit Biomed ; prudent : `true`.
- */
-export type M1LocalFlagName =
+  | 'INTERNAL_TARGET_ON_TIME_RATE'
+  /** QO-16 : la connaissance par le tiers mandaté fait courir le jour 0 (prudent : `true`). */
   | 'PARTNER_AWARENESS_STARTS_CLOCK'
+  /** QO-05 (Q-06) : cas étranger du produit du concédant = produit Biomed (prudent : `true`). */
   | 'LICENSOR_FOREIGN_PRODUCT_IS_BIOMED';
 
 /** Valeur d'un indicateur. */
 export type M1FlagValue = boolean | string | number;
-
-/** Valeurs prudentes des indicateurs locaux (non encore au manifeste). */
-export const M1_LOCAL_FLAG_DEFAULTS: Readonly<Record<M1LocalFlagName, boolean>> = {
-  PARTNER_AWARENESS_STARTS_CLOCK: true,
-  LICENSOR_FOREIGN_PRODUCT_IS_BIOMED: true,
-};
 
 /** Source des valeurs approuvées (clé `m1.<nom>` ; `undefined` si aucune valeur approuvée). */
 export interface M1FlagSource {
@@ -54,7 +40,7 @@ export interface M1FlagSource {
 export class InMemoryM1FlagSource implements M1FlagSource {
   private readonly values = new Map<string, M1FlagValue>();
 
-  set(name: M1FlagName | M1LocalFlagName, value: M1FlagValue): void {
+  set(name: M1FlagName, value: M1FlagValue): void {
     this.values.set(`m1.${name.toLowerCase()}`, value);
   }
 
@@ -67,22 +53,20 @@ export class InMemoryM1FlagSource implements M1FlagSource {
 export class M1Flags {
   constructor(private readonly source: M1FlagSource = new InMemoryM1FlagSource()) {}
 
-  /** Valeur prudente du manifeste ou des indicateurs locaux. */
-  static prudentDefault(name: M1FlagName | M1LocalFlagName): M1FlagValue {
-    const local = (M1_LOCAL_FLAG_DEFAULTS as Record<string, boolean>)[name];
-    if (local !== undefined) return local;
+  /** Valeur prudente du manifeste (`M1_FEATURE_FLAGS`, contrats 0.3.0). */
+  static prudentDefault(name: M1FlagName): M1FlagValue {
     const def = M1_FEATURE_FLAGS.find((f) => f.specName === name);
     if (!def) throw new Error(`indicateur M1 inconnu : ${name}`);
     return def.prudentDefault;
   }
 
-  async value(name: M1FlagName | M1LocalFlagName): Promise<M1FlagValue> {
+  async value(name: M1FlagName): Promise<M1FlagValue> {
     return (
       (await this.source.approvedValue(`m1.${name.toLowerCase()}`)) ?? M1Flags.prudentDefault(name)
     );
   }
 
-  async bool(name: M1FlagName | M1LocalFlagName): Promise<boolean> {
+  async bool(name: M1FlagName): Promise<boolean> {
     return (await this.value(name)) === true;
   }
 

@@ -4,6 +4,38 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 
 ## Non publié
 
+Aucun changement en attente.
+
+## 0.3.0 — M0-59c Corrections de contrat pour la démo D2 (2026-11-29)
+
+Publie les changesets `m0-42-referentiels-api`, `m0-45-regles-core`, `m2-contrats`, `m3-contrats`, `m5-contrats`, `m7-contrats` et les décisions de `docs/contract-requests/DECISIONS_2026-11-29.md`. Version **mineure** : ajouts compatibles (voir « Compatibilité »).
+
+### M0-59c
+
+- **Échéances** (INT-03, demande `2026-11-29-m0-echeances-metat`) : `DeadlineMetEvidence.metAt` (instant de la preuve : réception officielle par Santé Canada ou envoi prouvé ; ni futur, ni antérieur au jour 0 sauf `offset_before`) et `deadlineMetEvidenceSchema` ; `CORE_DEADLINE_RULES` exporté par l'index (déjà en place, testé).
+- **Erreurs** : code `UNAUTHENTICATED` (401) pour une requête sans identité ; `REAUTH_REQUIRED` réservé à la réauthentification de signature.
+- **Jetons d'injection** : `CORE_SERVICE_TOKENS` (`src/tokens.ts`) — `audit`, `events`, `authz`, `storage`, `pii`, `transferGuard`, `settings`, `referentials`, `documents`, `exports`, `imports`, `esign`, `deadlines`, `tasks`, `search`, `notifications`, `clock`, `transactions` ; types `CoreServiceTokenName`, `CoreServiceToken`.
+- **Lint des manifestes** : `lintEventDefs`, `lintManifest`, `lintManifests` (`src/registry/lint-manifest.ts`, fonctions pures, type `LintErrors`), réexportés par `tools/contracts` et utilisés par l'API au démarrage.
+- **Audit** : action `verify_chain` ; `AUDIT_SCHEMA_VERSION = 2` (forme canonique couvrant `metadata`) ; `AUDIT_CHAIN_ENTITY_TYPE` ; `AuditEventView.metadata` (schéma compris).
+- **M1** (demande `2026-11-29-m1-domaine`) : `intakeValidityDescriptorsSchema` et `descriptors` facultatif de `POST /intakes/{id}/validity` (REQ-M1-006) ; `lackOfEfficacyUnusual`, `foreignExclusion`, `brandUnidentified` facultatifs de `caseTriageBodySchema` (REQ-M1-011, REQ-M1-025), type `CaseTriageBody` ; flags `m1.partner_awareness_starts_clock` (QO-16) et `m1.licensor_foreign_product_is_biomed` (QO-05), valeur prudente `true` (15 flags).
+- **Manifestes** M1 à M7 : `contractsVersion: '^0.3.0'`.
+
+### Compatibilité
+
+Aucun retrait ni champ obligatoire ajouté. Points d'attention :
+
+- `BiovigilErrorCode` gagne `UNAUTHENTICATED` et `AuditAction` gagne `verify_chain` : un `switch` exhaustif ou un `Record<…>` complet doit les traiter (aucun dans le dépôt hors `ERROR_HTTP_STATUS`).
+- Une plage `^0.2.0` n'admet pas 0.3.0 (versions 0.x) : les manifestes hors de ce paquet doivent passer à `^0.3.0` (fait pour `apps/worker` et les gabarits de test de l'API).
+- `markMet` refuse désormais un `metAt` antérieur au jour 0 (`errors.deadlines.met_at_before_day0`).
+
+### M0-42 Référentiels (changeset `m0-42-referentiels-api`)
+
+- `m0Api.referentials` (`src/api/m0/referentials/**`) — `M0_REFERENTIAL_ROUTES` (10 endpoints hors catalogue : suppression logique, statut du DIN, désignations datées, ententes des partenaires, demandes de jours fériés et leur approbation, fin d'une autorisation de communication hors Québec), `DIN_STATUS_TRANSITIONS` et `isDinStatusTransitionAllowed` (graphe prudent, `cancelled` terminal), `DIN_REQUIRED_STATUSES`, `dinStatusChangeBodySchema`, `referentialListQuerySchema` (`includeDeleted`, `role` + `asOf`, `din`, `productId`, `organizationId`, `status`), `referentialDeleteBodySchema`, `designationBodySchema`, `designationEndBodySchema`, `designationParamsSchema`, `partnerAgreementBodySchema`, `partnerAgreementViewSchema`, `holidayChangesQuerySchema`, `transferAuthorizationEndBodySchema`. Ajout seulement ; `M0_ROUTES` inchangé (concaténation à faire par M0, demande `2026-11-28-m0-taches-referentiels-api`).
+
+### M0-45 Règles d'échéance de M0 (changeset `m0-45-regles-core`)
+
+- Règles d'échéance de M0 (`src/deadlines/m0.ts`) : les 6 règles datées `CORE_*` du registre 04 §2 (lignes 5 à 10), construites par `m0Rule` depuis `RULE_CODE_REGISTRY`, `CORE_DEADLINE_RULES` et durées par défaut. Ajout compatible ; exportées par l'index.
+
 ### M2-02 Contrats de M2 (changeset `m2-contrats`)
 
 - `m2/` (sous-chemin `./m2` à exposer par M0) : 37 énumérations du modèle M2 §5, DTO stricts de l'API (`/api/v1/m2`, aucune PII : M2 §5), 67 routes `M2_ROUTES` (§7), 43 permissions `m2.*` (§4), 9 flags `m2.*` (INT-15, valeurs prudentes), API consommées (`m2/consumed.ts` : référence au contrat M1 `GET /api/v1/m1/aggregate/cases`, DC-M2-03).

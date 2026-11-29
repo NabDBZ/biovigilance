@@ -14,6 +14,7 @@
  */
 export * from './compute/compute.js';
 export * from './compute/errors.js';
+export * from './compute/met-at.js';
 export * from './compute/holiday-provider.js';
 export * from './compute/registry-support.js';
 export {

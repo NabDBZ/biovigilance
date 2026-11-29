@@ -99,7 +99,7 @@ describe('chargement des manifestes', () => {
   });
 
   it('manifeste conforme', () => {
-    expect(validateManifest(syntheticManifest, '0.2.0')).toEqual([]);
+    expect(validateManifest(syntheticManifest, '0.3.0')).toEqual([]);
   });
 
   it('refuse un manifeste non conforme (lint des contrats)', () => {
@@ -141,7 +141,7 @@ describe('chargement des manifestes', () => {
       ],
       subscriptions: [{ consumer: 'm1.sync', event: 'core.config.changed' }],
     };
-    const errors = validateManifest(bad, '0.2.0').join('\n');
+    const errors = validateManifest(bad, '0.3.0').join('\n');
     for (const code of [
       'MANIFEST_CONTRACTS_VERSION',
       'PERMISSION_PREFIX',
@@ -203,6 +203,7 @@ describe('chargement des manifestes', () => {
 
 describe('normalisation des erreurs', () => {
   it('statuts du cadriciel', () => {
+    expect(codeForStatus(401)).toBe('UNAUTHENTICATED');
     expect(codeForStatus(415)).toBe('VALIDATION');
     expect(codeForStatus(405)).toBe('NOT_FOUND');
     expect(codeForStatus(409)).toBe('CONFLICT');

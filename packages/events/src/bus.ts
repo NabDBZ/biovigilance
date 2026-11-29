@@ -145,6 +145,7 @@ export class PrismaEventBus implements EventBus {
         schemaVersion: def.schemaVersion,
         payload: payload as Prisma.InputJsonValue,
         actorId: ctx.actor.id,
+        actorKind: ctx.actor.kind,
         correlationId,
         occurredAt,
       },
@@ -219,8 +220,11 @@ export class PrismaEventBus implements EventBus {
       name: row.name,
       schemaVersion: row.schemaVersion,
       occurredAt: row.occurredAt.toISOString(),
-      // `event_outbox` ne conserve pas la nature de l'acteur (demande de contrat
-      // 2026-11-28-m0-outbox-actor-kind) : l'acteur est omis de l'enveloppe livrée.
+      // `actor_kind` (contrats 0.3.0, demande 2026-11-28-m0-outbox-actor-kind) : l'acteur est
+      // reconstitué ; un événement écrit avant la colonne est livré sans acteur.
+      ...(row.actorId && row.actorKind
+        ? { actor: { kind: row.actorKind, id: row.actorId as UUID } }
+        : {}),
       correlationId: row.correlationId,
       payload: row.payload,
     };

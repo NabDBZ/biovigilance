@@ -112,7 +112,8 @@ export type VersionRow = Prisma.DocumentVersionGetPayload<{ include: typeof vers
 
 const documentInclude = {
   classificationNode: true,
-  links: { orderBy: { createdAt: 'asc' } },
+  // Rattachements en vigueur seulement (suppression logique, contrats 0.3.0).
+  links: { where: { deletedAt: null }, orderBy: { createdAt: 'asc' } },
 } satisfies Prisma.DocumentInclude;
 
 /** Ligne de document avec son nœud de classement et ses liens. */
@@ -307,6 +308,7 @@ export class DocumentRepository {
                   entityModule: query.entity.module,
                   entityType: query.entity.type,
                   entityId: query.entity.id,
+                  deletedAt: null,
                 },
               },
             }
@@ -813,7 +815,10 @@ export class DocumentRepository {
 
   // ───────────────────────────── Rattachements ─────────────────────────────
 
-  /** `DocumentService.link` (idempotent). */
+  /**
+   * `DocumentService.link` (idempotent). Un rattachement retiré (suppression logique) est
+   * réactivé ; le retrait et le nouveau rattachement restent dans la piste d'audit.
+   */
   async link(
     ctx: RequestContext,
     documentId: UUID,
@@ -835,8 +840,21 @@ export class DocumentRepository {
       const existing = await tx.documentLink.findUnique({
         where: { documentId_entityModule_entityType_entityId_linkRole: key },
       });
-      if (existing) return;
-      await tx.documentLink.create({ data: { ...key, createdBy: ctx.actor.id } });
+      if (existing && existing.deletedAt === null) return;
+      if (existing) {
+        await tx.documentLink.update({
+          where: { documentId_entityModule_entityType_entityId_linkRole: key },
+          data: {
+            deletedAt: null,
+            deletedBy: null,
+            deleteReason: null,
+            createdBy: ctx.actor.id,
+            createdAt: this.now(),
+          },
+        });
+      } else {
+        await tx.documentLink.create({ data: { ...key, createdBy: ctx.actor.id } });
+      }
       await this.deps.audit.record(tctx, {
         action: 'link',
         entity: { module: 'm0', type: DOCUMENT_ENTITY_TYPE, id: documentId },
@@ -847,7 +865,7 @@ export class DocumentRepository {
     });
   }
 
-  /** `DocumentService.unlink` (motif obligatoire). */
+  /** `DocumentService.unlink` (motif obligatoire) : suppression logique auditée. */
   async unlink(
     ctx: RequestContext,
     documentId: UUID,
@@ -865,15 +883,17 @@ export class DocumentRepository {
         entityModule: e.module,
         entityType: e.type,
         entityId: e.id,
+        deletedAt: null,
       };
       const rows = await tx.documentLink.findMany({ where });
       if (rows.length === 0) {
         throw new BiovigilError('NOT_FOUND', 'core.documents.errors.linkNotFound');
       }
-      // Table d'association sans colonne `deleted_at` (M0 §5.2) : le lien retiré reste dans la piste
-      // d'audit (`unlink`, état antérieur et motif). Demande de contrat : suppression logique.
-      // eslint-disable-next-line no-restricted-syntax -- retrait audité d'un rattachement
-      await tx.documentLink.deleteMany({ where });
+      // Suppression logique (`deleted_at`, `deleted_by`, `delete_reason` ; contrats 0.3.0).
+      await tx.documentLink.updateMany({
+        where,
+        data: { deletedAt: this.now(), deletedBy: ctx.actor.id, deleteReason: reason.trim() },
+      });
       await this.deps.audit.record(tctx, {
         action: 'unlink',
         entity: { module: 'm0', type: DOCUMENT_ENTITY_TYPE, id: documentId },
@@ -932,7 +952,7 @@ export class DocumentRepository {
   async reindex(tx: Tx, documentId: string): Promise<void> {
     const doc = await tx.document.findUniqueOrThrow({
       where: { id: documentId },
-      include: { links: true },
+      include: { links: { where: { deletedAt: null } } },
     });
     const current = doc.currentVersionId
       ? await tx.documentVersion.findUnique({ where: { id: doc.currentVersionId } })

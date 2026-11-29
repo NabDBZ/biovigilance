@@ -113,6 +113,16 @@ export class AuditReader {
     };
     const before = business(e.before);
     const after = business(e.after);
+    // Forme 2 : colonne `metadata` ; forme 1 : clé réservée `$metadata` de `after`.
+    const legacy =
+      e.after !== null && typeof e.after === 'object' && !Array.isArray(e.after)
+        ? e.after[AUDIT_METADATA_KEY]
+        : undefined;
+    const metadata =
+      e.metadata ??
+      (legacy !== null && typeof legacy === 'object' && !Array.isArray(legacy)
+        ? (legacy as Record<string, JsonValue>)
+        : null);
     const valueAt = (v: JsonValue | null, path: string): JsonValue | typeof MASKED_VALUE => {
       if (isUnderAny(path, pii)) return MASKED_VALUE;
       const x = getAt(v, path);
@@ -140,6 +150,7 @@ export class AuditReader {
       })),
       ...(e.reason !== null ? { reason: e.reason } : {}),
       ...(e.approvedBy !== null ? { approvedBy: e.approvedBy as UUID } : {}),
+      ...(metadata ? { metadata } : {}),
       hash: e.hash,
       prevHash: e.prevHash,
     };

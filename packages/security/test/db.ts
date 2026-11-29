@@ -1,10 +1,10 @@
 /**
  * Base PostgreSQL jetable pour les tests (`biovigil_m016_<suffixe>`), créée à partir de
- * TEST_DATABASE_URL, migrée avec `packages/db/migrations/0001_core`, puis supprimée.
+ * TEST_DATABASE_URL, migrée avec toutes les migrations de `packages/db`, puis supprimée.
  * Sans TEST_DATABASE_URL, les tests base de données sont sautés (erreur en CI).
  */
 import { randomBytes } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
@@ -15,10 +15,21 @@ if (!hasDatabase && process.env.CI) {
   throw new Error('TEST_DATABASE_URL est obligatoire en CI.');
 }
 
-const MIGRATION = path.resolve(
+const MIGRATIONS = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../../db/migrations/0001_core/migration.sql',
+  '../../db/migrations',
 );
+
+/** Applique toutes les migrations de `packages/db`, dans l'ordre (comme `migrate deploy`). */
+async function migrate(client: pg.Client): Promise<void> {
+  const dirs = (await readdir(MIGRATIONS, { withFileTypes: true }))
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+  for (const dir of dirs) {
+    await client.query(await readFile(path.join(MIGRATIONS, dir, 'migration.sql'), 'utf8'));
+  }
+}
 
 async function admin<T>(fn: (c: pg.Client) => Promise<T>): Promise<T> {
   const client = new pg.Client({ connectionString: TEST_DATABASE_URL });
@@ -45,7 +56,7 @@ export async function createScratchDb(label: string): Promise<ScratchDb> {
   url.pathname = `/${name}`;
   const client = new pg.Client({ connectionString: url.toString() });
   await client.connect();
-  await client.query(await readFile(MIGRATION, 'utf8'));
+  await migrate(client);
   return {
     url: url.toString(),
     pg: client,

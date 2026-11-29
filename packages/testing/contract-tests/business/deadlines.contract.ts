@@ -86,7 +86,8 @@ export function deadlineServiceContract(name: string, setup: Setup<DeadlineSetup
     it('@REQ-M0-064 schedule : échéance = compute (jour 0 + 15 j, 23:59:59 HE), idempotent', async () => {
       const entity = syntheticEntity();
       const a = await m1.schedule(s.ctx, { rule: r15.code, entity, day0: '2027-06-09' });
-      expect(a.dueAt).toBe(compute(r15, { day0: '2027-06-09' }).dueAt);
+      // Même instant que `compute` (la sérialisation ISO peut porter ou non les millisecondes).
+      expect(Date.parse(a.dueAt)).toBe(Date.parse(compute(r15, { day0: '2027-06-09' }).dueAt));
       expect(Date.parse(a.dueAt)).toBe(Date.parse('2027-06-25T03:59:59Z'));
       expect(a.status).toBe('open');
       expect(a.ruleVersion).toBe(1);
@@ -149,6 +150,90 @@ export function deadlineServiceContract(name: string, setup: Setup<DeadlineSetup
       const late = await m1.markMet(s.ctx, v.id, { kind: 'submission_ack', ref: 'ACK-LATE' });
       expect(late.status).toBe('missed');
       expect(late.lateByMinutes).toBe(61);
+    });
+
+    it('@REQ-M0-064 notAfter : l’échéance calculée est plafonnée, comme compute', async () => {
+      const notAfter = '2027-06-20T12:00:00Z';
+      const capped = await m1.schedule(s.ctx, {
+        rule: r15.code,
+        entity: syntheticEntity(),
+        day0: '2027-06-09',
+        notAfter,
+      });
+      expect(Date.parse(capped.dueAt)).toBe(
+        Date.parse(compute(r15, { day0: '2027-06-09', notAfter }).dueAt),
+      );
+      expect(Date.parse(capped.dueAt)).toBe(Date.parse(notAfter));
+      // Un plafond postérieur à l'échéance calculée est sans effet.
+      const loose = await m1.schedule(s.ctx, {
+        rule: r15.code,
+        entity: syntheticEntity(),
+        day0: '2027-06-09',
+        notAfter: '2027-07-31T12:00:00Z',
+      });
+      expect(Date.parse(loose.dueAt)).toBe(Date.parse('2027-06-25T03:59:59Z'));
+    });
+
+    it('INT-03 markMet : metAt = instant de la preuve ; retard calculé sur metAt', async () => {
+      const v = await m1.schedule(s.ctx, {
+        rule: r15.code,
+        entity: syntheticEntity(),
+        day0: '2027-06-09',
+      });
+      s.setNow('2027-06-28T14:00:00Z'); // appel après l'échéance
+      // Réception officielle avant l'échéance : respectée à temps, même si l'appel est tardif.
+      const onTime = await m1.markMet(s.ctx, v.id, {
+        kind: 'submission_ack',
+        ref: 'ACK-SYNTH-METAT',
+        metAt: '2027-06-24T15:00:00Z',
+      });
+      expect(onTime.status).toBe('met');
+      expect(Date.parse(onTime.metAt ?? '')).toBe(Date.parse('2027-06-24T15:00:00Z'));
+      expect(onTime.lateByMinutes).toBeUndefined();
+
+      const w = await m1.schedule(s.ctx, {
+        rule: r15.code,
+        entity: syntheticEntity(),
+        day0: '2027-06-09',
+      });
+      const late = await m1.markMet(s.ctx, w.id, {
+        kind: 'submission_ack',
+        ref: 'ACK-SYNTH-METAT-LATE',
+        metAt: '2027-06-25T05:00:59Z',
+      });
+      expect(late.status).toBe('missed');
+      expect(late.lateByMinutes).toBe(61);
+    });
+
+    it('INT-03 markMet : metAt futur ou antérieur au jour 0 refusé', async () => {
+      const v = await m1.schedule(s.ctx, {
+        rule: r15.code,
+        entity: syntheticEntity(),
+        day0: '2027-06-09',
+      });
+      await expectBiovigilError(
+        m1.markMet(s.ctx, v.id, {
+          kind: 'submission_ack',
+          ref: 'ACK-FUTUR',
+          metAt: '2027-06-10T14:00:00Z',
+        }),
+        'VALIDATION',
+      );
+      // 2027-06-09 00:00 HAE = 04:00Z : 03:59Z est la veille du jour 0.
+      await expectBiovigilError(
+        m1.markMet(s.ctx, v.id, {
+          kind: 'submission_ack',
+          ref: 'ACK-AVANT',
+          metAt: '2027-06-09T03:59:00Z',
+        }),
+        'VALIDATION',
+      );
+      const met = await m1.markMet(s.ctx, v.id, {
+        kind: 'submission_ack',
+        ref: 'ACK-JOUR0',
+        metAt: '2027-06-09T04:00:00Z',
+      });
+      expect(met.status).toBe('met');
     });
 
     it('@REQ-M0-064 restart : superseded + enfant lié avec le nouveau jour 0', async () => {
@@ -221,6 +306,7 @@ export function deadlineServiceContract(name: string, setup: Setup<DeadlineSetup
         entity: syntheticEntity(),
         day0: '2027-07-09',
       });
+      s.setNow('2027-07-10T14:00:00Z'); // metAt jamais antérieur au jour 0 (INT-03)
       await m1.markMet(s.ctx, b.id, { kind: 'submission_ack', ref: 'ACK' });
       const open = await m1.query(s.ctx, { status: ['open'] }, { limit: 50 });
       expect(open.items.map((x) => x.id)).toContain(a.id);

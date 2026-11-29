@@ -131,7 +131,7 @@ describe('manifestes des 8 modules (réels pour les 7 modules métier ; M0 simul
       expect(man.events.map((e) => e.name).sort(), module).toEqual(published.sort());
       expect(lintManifest(man), module).toEqual([]);
     }
-    expect(M1_MANIFEST.featureFlags).toHaveLength(13);
+    expect(M1_MANIFEST.featureFlags).toHaveLength(15);
   });
 
   it('les événements des sous-chemins m1 à m7 sont conformes', () => {

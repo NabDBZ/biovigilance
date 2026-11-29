@@ -35,7 +35,7 @@ export function codeForStatus(status: number): BiovigilErrorCode {
     case 422:
       return 'VALIDATION';
     case 401:
-      return 'REAUTH_REQUIRED';
+      return 'UNAUTHENTICATED';
     case 403:
       return 'FORBIDDEN';
     case 404:

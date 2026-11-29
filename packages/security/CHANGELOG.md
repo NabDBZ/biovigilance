@@ -2,6 +2,10 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient ou de personne).
 
+## Non publié — M0-59c (2026-11-29)
+
+- Tests : la base jetable applique toutes les migrations de `packages/db`.
+
 ## 0.1.0 (non publié) — M0-16 Paquet sécurité (PII)
 
 - Chiffrement en enveloppe AES-256-GCM (`EnvelopeEncryption`) : une clé de données (DEK) par

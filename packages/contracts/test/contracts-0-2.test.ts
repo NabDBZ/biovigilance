@@ -132,8 +132,8 @@ describe('flags de manifeste (INT-15)', () => {
   });
 
   it('M1 déclare ses 13 indicateurs au manifeste, valeurs prudentes et approbation pv_head', () => {
-    expect(m1.M1_MANIFEST.featureFlags).toHaveLength(13);
-    expect(m1.M1_MANIFEST.contractsVersion).toBe('^0.2.0');
+    expect(m1.M1_MANIFEST.featureFlags).toHaveLength(15);
+    expect(m1.M1_MANIFEST.contractsVersion).toBe('^0.3.0');
     expect(featureFlagIssues('m1', m1.M1_MANIFEST.featureFlags)).toEqual([]);
     for (const f of m1.M1_MANIFEST.featureFlags ?? []) expect(f.approverRole).toBe('pv_head');
     const format = m1.M1_FEATURE_FLAGS.find((f) => f.specName === 'HC_CV_FORMAT');

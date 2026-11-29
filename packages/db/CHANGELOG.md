@@ -1,5 +1,9 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M0-59c] Corrections de contrat pour la démo D2
+
+- Migration `20261129030000_m0_59c_contrats_d2` : `audit_events.metadata` (objet, seulement en `schema_version >= 2`), `audit_anchors.file_id` (FK `file_objects`, `RESTRICT`), `event_outbox.actor_kind` (`ActorType`), `document_links.deleted_at`/`deleted_by`/`delete_reason` (renseignés ensemble, motif non vide). Aucune dérive du schéma.
+
 ## Non publié — [M0-24] Immuabilité des versions signées
 
 - Migration `20261129020000_m0_24_signed_version_immutable` (SQL brut, aucune dérive du schéma) :

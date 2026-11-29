@@ -8,7 +8,9 @@ import { errorResponseSchema, m0Api, type UUID } from '@biovigil/contracts';
 import { createInMemoryCore, CORE_SERVICE_TOKENS as TESTING_TOKENS } from '@biovigil/testing';
 import { createApiApplication } from '../src/app.module.js';
 import { devStubToken } from '../src/m0-core/context/authenticator.js';
+import { AUTHZ_SERVICE_TOKEN } from '@biovigil/identity/guard';
 import { CORE_SERVICE_TOKENS, loadApiConfig } from '../src/m0-core/core.module/index.js';
+import { TASK_SERVICE } from '../src/m0-core/tasks/index.js';
 import {
   PII_CANARY,
   SyntheticModule,
@@ -51,6 +53,7 @@ describe('REQ-M0-009 : garde des permissions sur un endpoint de module enregistr
     const res = await get(url);
     expect(res.statusCode).toBe(401);
     const body = errorResponseSchema.parse(res.json());
+    expect(body.error.code).toBe('UNAUTHENTICATED');
     expect(body.error.i18nKey).toBe('errors.auth.authentication_required');
     expect(body.error.correlationId).toBe(res.headers['x-correlation-id']);
   });
@@ -178,7 +181,7 @@ describe('REQ-M0-003 : santé, inventaire et OpenAPI', () => {
     const info = m0Api.systemInfoResponseSchema.parse(res.json());
     expect(info.dataRegion).toBe('canada-east-test');
     expect(info.application.version).toBe('0.1.0');
-    expect(info.contractsVersion).toBe('0.2.0');
+    expect(info.contractsVersion).toBe('0.3.0');
     expect(res.body).not.toContain('synthetique:synthetique');
     expect(res.body).not.toContain('postgresql');
     expect(
@@ -200,6 +203,9 @@ describe('REQ-M0-003 : santé, inventaire et OpenAPI', () => {
 describe('cohérence des jetons d’injection', () => {
   it('identiques à ceux de @biovigil/testing', () => {
     expect(CORE_SERVICE_TOKENS).toEqual(TESTING_TOKENS);
+    // Contrats 0.3.0 : une seule source (`@biovigil/contracts`), y compris pour les tâches.
+    expect(CORE_SERVICE_TOKENS.authz).toBe(AUTHZ_SERVICE_TOKEN);
+    expect(TASK_SERVICE).toBe(CORE_SERVICE_TOKENS.tasks);
   });
 });
 

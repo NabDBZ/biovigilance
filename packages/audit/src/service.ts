@@ -136,7 +136,7 @@ export class PostgresAuditService implements AuditService {
 
   /**
    * Vérification à la demande ou planifiée, avec publication du résultat
-   * (`POST /audit-chain/verify`, tâche quotidienne). `ctx` doit porter `core.audit.verify_chain`,
+   * (`POST /audit-chain/verify`, tâche quotidienne) et consignation `verify_chain` (M0 §12.1). `ctx` doit porter `core.audit.verify_chain`,
    * sauf pour un acteur système (travailleur).
    */
   async verifyAndReport(
@@ -147,7 +147,7 @@ export class PostgresAuditService implements AuditService {
     if (!this.deps.events) throw new BiovigilError('INVALID_STATE', 'errors.audit.events_missing');
     return this.verifier.verifyAndReport(
       ctx,
-      { events: this.deps.events, transactions: this.transactions },
+      { events: this.deps.events, transactions: this.transactions, audit: this.recorder },
       range,
     );
   }
@@ -161,6 +161,8 @@ export class PostgresAuditService implements AuditService {
     if (!this.anchorer) throw new BiovigilError('INVALID_STATE', 'errors.audit.storage_missing');
     const last = await this.anchorer.latest();
     const range = last ? { fromSeq: last.upToSeq } : {};
+    // Cycle horaire : résultat publié, sans événement `verify_chain` (il déplacerait la tête à
+    // chaque cycle ; la vérification quotidienne et à la demande sont, elles, consignées).
     const verification = this.deps.events
       ? await this.verifier.verifyAndReport(
           ctx,

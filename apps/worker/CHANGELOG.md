@@ -1,5 +1,9 @@
 # Changelog — @biovigil/worker
 
+## Non publié — M0-59c (2026-11-29)
+
+- Manifeste M0 du travailleur en `contractsVersion: '^0.3.0'`.
+
 ## 0.2.0 — M0-47 Notifications (2026-11-29)
 
 - `src/m0-core/notifications` : service de notifications, pont des rappels et escalades d'échéances (notifications internes créées dans la transaction du rappel), envoi des courriels en file (chaque minute) et résumé quotidien (08:00 HE) ; adaptateur courriel désactivé par défaut (QO-52). Gabarits de M0 déclarés dans le manifeste M0 du travailleur. Variable facultative `WEB_BASE_URL` (lien des courriels).

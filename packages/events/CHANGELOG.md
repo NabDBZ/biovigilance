@@ -2,6 +2,10 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — M0-59c (2026-11-29)
+
+- `publish` écrit `event_outbox.actor_kind` ; l'enveloppe livrée porte `actor {kind, id}` (un événement antérieur à la colonne est livré sans acteur).
+
 ## 0.1.0 — M0-20 Bus d'événements (2026-11-29)
 
 - `PrismaEventBus` (contrat `EventBus`, M0 §7.1.11) : `publish` valide l'événement (inscrit au registre 04 §3.3, préfixe et émetteur du module propriétaire, charge utile stricte sans PII ni type ouvert, enveloppe conforme au schéma du contrat ; erreurs sans valeur de charge utile) puis l'insère dans `event_outbox` **avec le client de la transaction métier** ; refus hors transaction ; refus d'un événement absent du manifeste de son émetteur quand celui-ci est chargé.

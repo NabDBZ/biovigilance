@@ -19,15 +19,17 @@
  * 6. hachage JCS + SHA-256 puis INSERT ; le déclencheur `audit_events_chain_guard` revérifie le
  *    chaînage sous le même verrou.
  *
- * Les métadonnées (sans PII) n'ont pas de colonne propre dans `audit_events` (M0 §5.2) : elles
- * sont rangées sous la clé réservée `$metadata` de `after`, donc couvertes par le hachage
- * (demande de contrat `2026-11-28-m0-audit-metadata`).
+ * Les métadonnées (sans PII) sont écrites dans la colonne `audit_events.metadata` et couvertes
+ * par le hachage de la forme 2 (`schema_version = 2`, contrats 0.3.0, demande
+ * `2026-11-28-m0-audit-metadata`). Les événements de version 1, qui les rangeaient sous la clé
+ * réservée `$metadata` de `after`, restent lisibles et vérifiables ; la clé reste réservée.
  *
  * @packageDocumentation
  */
 import {
   AUDIT_ACTIONS,
   AUDIT_GENESIS_HASH,
+  AUDIT_SCHEMA_VERSION,
   BiovigilError,
   REASON_REQUIRED_ACTIONS,
   entityRefSchema,
@@ -144,9 +146,6 @@ export class AuditRecorder {
         // Seuls les chemins sont renvoyés, jamais les valeurs.
         throw new BiovigilError('VALIDATION', 'errors.audit.metadata_pii', { paths: bad });
       }
-      if (input.after !== undefined && input.after !== null && !afterIsObject) {
-        throw new BiovigilError('VALIDATION', 'errors.audit.metadata_requires_object');
-      }
       metadata = input.metadata;
     }
 
@@ -154,13 +153,7 @@ export class AuditRecorder {
     const changed = diffPaths(input.before ?? null, input.after ?? null);
     // PII chiffrées avant le hachage, hors du verrou (le chiffrement peut créer la clé de données).
     const before = await this.deps.sealer.seal(entity, input.before, def.piiPaths, db);
-    let after = await this.deps.sealer.seal(entity, input.after, def.piiPaths, db);
-    if (metadata) {
-      after = {
-        ...((after as Record<string, JsonValue> | null) ?? {}),
-        [AUDIT_METADATA_KEY]: metadata,
-      };
-    }
+    const after = await this.deps.sealer.seal(entity, input.after, def.piiPaths, db);
 
     await db.$executeRawUnsafe('SELECT pg_advisory_xact_lock($1::bigint)', AUDIT_CHAIN_LOCK_KEY);
     const rows = await db.$queryRawUnsafe<HeadRow[]>(
@@ -190,6 +183,8 @@ export class AuditRecorder {
       approvedBy: input.approvedBy ?? null,
       correlationId: ctx.correlationId,
       prevHash: head.hash ?? AUDIT_GENESIS_HASH,
+      schemaVersion: AUDIT_SCHEMA_VERSION,
+      metadata,
     };
     const hash = computeAuditHash(material);
     const id: UUID = uuidv7();
@@ -197,11 +192,11 @@ export class AuditRecorder {
       `INSERT INTO audit_events
          (id, seq, at, actor_type, actor_id, on_behalf_of_id, action, module, entity_type, entity_id,
           before, after, changed_paths, reason, approved_by, correlation_id, session_id,
-          prev_hash, hash, schema_version)
+          prev_hash, hash, schema_version, metadata)
        VALUES ($1::uuid, $2::bigint, $3::timestamptz, $4::"ActorType", $5::uuid, $6::uuid, $7,
                $8::"ModuleCode", $9, $10::uuid, $11::jsonb, $12::jsonb,
                ARRAY(SELECT jsonb_array_elements_text($13::jsonb)), $14, $15::uuid, $16, $17,
-               $18, $19, 1)`,
+               $18, $19, $20::int, $21::jsonb)`,
       id,
       material.seq.toString(),
       material.at,
@@ -221,6 +216,8 @@ export class AuditRecorder {
       ctx.actor.sessionId ?? null,
       material.prevHash,
       hash,
+      AUDIT_SCHEMA_VERSION,
+      metadata === null ? null : JSON.stringify(metadata),
     );
     return { id, seq: material.seq, hash, at: material.at };
   }

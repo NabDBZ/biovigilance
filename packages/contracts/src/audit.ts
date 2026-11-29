@@ -54,6 +54,12 @@ export const AUDIT_ACTIONS = [
   'login',
   'reauth',
   'verify_second_person',
+  /**
+   * Vérification de la chaîne d'audit (M0 §12.1 ; contrats 0.3.0) : entité
+   * `{module: 'm0', type: 'audit_chain', id: <identifiant de la vérification>}`, métadonnées
+   * `{fromSeq, toSeq, ok, firstBrokenSeq?}`.
+   */
+  'verify_chain',
 ] as const;
 /** Action auditée. */
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
@@ -67,6 +73,15 @@ export const REASON_REQUIRED_ACTIONS: readonly AuditAction[] = [
   'restore',
   'dispose',
 ];
+
+/**
+ * Version courante de la forme canonique d'un événement d'audit : `2` couvre `metadata`
+ * (colonne `audit_events.metadata`) ; `1` = forme d'origine (métadonnées sous `after.$metadata`).
+ */
+export const AUDIT_SCHEMA_VERSION = 2;
+
+/** Entité d'audit d'une vérification de chaîne (action `verify_chain`). */
+export const AUDIT_CHAIN_ENTITY_TYPE = 'audit_chain';
 
 /** Valeur de premier `prev_hash` de la chaîne d'audit (64 zéros). */
 export const AUDIT_GENESIS_HASH = '0'.repeat(64);
@@ -134,6 +149,8 @@ export interface AuditEventView {
   }[];
   reason?: string;
   approvedBy?: UUID;
+  /** Métadonnées sans PII (colonne `audit_events.metadata`, contrats 0.3.0). */
+  metadata?: Record<string, JsonValue>;
   hash: string;
   prevHash: string;
 }
@@ -160,6 +177,7 @@ export const auditEventViewSchema = z
     ),
     reason: z.string().optional(),
     approvedBy: uuidSchema.optional(),
+    metadata: z.record(jsonValueSchema).optional(),
     hash: z.string().regex(/^[0-9a-f]{64}$/),
     prevHash: z.string().regex(/^[0-9a-f]{64}$/),
   })

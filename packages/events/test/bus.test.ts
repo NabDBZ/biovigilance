@@ -206,11 +206,21 @@ describe.skipIf(!hasDatabase)('PrismaEventBus — outbox transactionnelle (Postg
       schemaVersion: 1,
       payload: p,
       actorId: ctx.actor.id,
+      actorKind: ctx.actor.kind,
       correlationId: ctx.correlationId,
       publishedAt: null,
       attempts: 0,
     });
     expect(eventId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7/);
+    // Contrats 0.3.0 (`event_outbox.actor_kind`) : l'enveloppe livrée porte l'acteur.
+    expect((await bus.envelope(eventId))?.actor).toEqual({
+      kind: ctx.actor.kind,
+      id: ctx.actor.id,
+    });
+    // La nature de l'acteur est figée comme les autres colonnes (déclencheur de la base).
+    await expect(
+      prisma.eventOutbox.update({ where: { id: eventId }, data: { actorKind: 'system' } }),
+    ).rejects.toThrow(/BIOVIGIL_APPEND_ONLY/);
   });
 
   it('REQ-M0-022 : un événement publié est immuable et jamais supprimé (déclencheur de la base)', async () => {

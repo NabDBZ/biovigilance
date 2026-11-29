@@ -234,6 +234,36 @@ describe.skipIf(!hasDatabase)('M0-23 dépôt documentaire', () => {
         .body,
     );
     expect(view.links.some((l) => l.entity.type === 'product')).toBe(false);
+    // Suppression logique (contrats 0.3.0) : la ligne reste, avec l'auteur et le motif du retrait.
+    const kept = await env.db.prisma.documentLink.findMany({
+      where: { documentId: ids.sop, entityType: 'product', entityId: entity.id },
+    });
+    expect(kept.length).toBeGreaterThan(0);
+    for (const k of kept) {
+      expect(k).toMatchObject({
+        deletedBy: ids.writer,
+        deleteReason: 'Rattachement erroné (synthétique)',
+      });
+      expect(k.deletedAt).toBeInstanceOf(Date);
+    }
+    // Un nouveau rattachement réactive la ligne (audité et annoncé).
+    const relinked = await post(`/api/v1/m0/documents/${ids.sop}/links`, ids.writer!).send({
+      entity,
+      role: 'evidence',
+    });
+    expect(relinked.status).toBe(204);
+    const active = await env.db.prisma.documentLink.findMany({
+      where: { documentId: ids.sop, entityType: 'product', entityId: entity.id, deletedAt: null },
+    });
+    expect(active.map((l) => l.linkRole)).toEqual(['evidence']);
+    expect(
+      (
+        await env.db.prisma.auditEvent.findMany({
+          where: { entityId: ids.sop, action: { in: ['link', 'unlink'] } },
+          orderBy: { seq: 'asc' },
+        })
+      ).map((e) => e.action),
+    ).toEqual(['link', 'unlink', 'link']);
   });
 
   it('REQ-M0-060 REQ-M0-063 : confidentialité (jamais sous le nœud), restricted_pii non indexé et refusé à l’inspecteur', async () => {

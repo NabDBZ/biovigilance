@@ -1,5 +1,9 @@
 # Changelog — @biovigil/identity
 
+## Non publié — M0-59c (2026-11-29)
+
+- 401 : `authenticationRequired()` lève `UNAUTHENTICATED` (contrats 0.3.0) ; `AUTHZ_SERVICE_TOKEN` = `CORE_SERVICE_TOKENS.authz`.
+
 ## 0.1.0 (non publié) — M0-09 Coquille API Nest
 
 - Sous-chemin `@biovigil/identity/guard` : décorateurs `@RequirePermission()`, `@RequireAccess()`

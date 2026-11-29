@@ -47,4 +47,37 @@ describe('Forme canonique JCS (RFC 8785) et SHA-256', () => {
     expect(computeAuditHash({ ...e, reason: 'autre' })).not.toBe(h);
     expect(computeAuditHash({ ...e, prevHash: 'b'.repeat(64) })).not.toBe(h);
   });
+
+  it('REQ-M0-022 : forme 2 (0.3.0) — metadata hachées, même hachage que le simulacre', () => {
+    const e = {
+      seq: 7n,
+      at: '2026-11-29T12:00:00.000Z',
+      actorType: 'system' as const,
+      actorId: '0190b000-0000-7000-8000-000000000001',
+      onBehalfOfId: null,
+      action: 'verify_chain' as const,
+      module: 'm0' as const,
+      entityType: 'audit_chain',
+      entityId: '0190b000-0000-7000-8000-000000000003',
+      before: null,
+      after: null,
+      changedPaths: [],
+      reason: null,
+      approvedBy: null,
+      correlationId: 'corr-2',
+      prevHash: 'c'.repeat(64),
+      schemaVersion: 2,
+      metadata: { fromSeq: '1', toSeq: '6', ok: true },
+    };
+    const h = computeAuditHash(e);
+    expect(h).toBe(mockHash(e as never));
+    // Une métadonnée modifiée, retirée, ou un retour à la forme 1 change le hachage.
+    expect(computeAuditHash({ ...e, metadata: { ...e.metadata, ok: false } })).not.toBe(h);
+    expect(computeAuditHash({ ...e, metadata: null })).not.toBe(h);
+    expect(computeAuditHash({ ...e, schemaVersion: 1 })).not.toBe(h);
+    // Forme 1 : les métadonnées ne sont pas couvertes (elles étaient sous `after.$metadata`).
+    expect(computeAuditHash({ ...e, schemaVersion: 1, metadata: { x: 1 } })).toBe(
+      computeAuditHash({ ...e, schemaVersion: 1, metadata: null }),
+    );
+  });
 });

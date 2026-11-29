@@ -230,7 +230,7 @@ describe.skipIf(!hasDatabase)('Service d’échéances (PostgreSQL)', () => {
           kind: 'submission_ack',
           ref: 'BIO-SUB-2027-000001',
           metAt: '2027-06-20T14:00:00Z',
-        } as never),
+        }),
       );
       expect(met.status).toBe('met');
       expect(met.metAt).toBe('2027-06-20T14:00:00.000Z');
@@ -294,11 +294,27 @@ describe.skipIf(!hasDatabase)('Service d’échéances (PostgreSQL)', () => {
                 kind: 'submission_ack',
                 ref: 'x',
                 metAt: '2030-01-01T00:00:00Z',
-              } as never),
+              }),
             ),
           )
         ).key,
       ).toBe('errors.deadlines.met_at_future');
+      // INT-03 (M0-59c) : la preuve ne précède jamais le jour 0 (00:00 HE du 9 juin = 04:00Z).
+      env.clock.set('2027-06-21T00:00:00Z');
+      expect(
+        (
+          await rejection(
+            env.inTx(context(), (ctx) =>
+              m1().markMet(ctx, view.id, {
+                kind: 'submission_ack',
+                ref: 'x',
+                metAt: '2027-06-09T03:59:00Z',
+              }),
+            ),
+          )
+        ).key,
+      ).toBe('errors.deadlines.met_at_before_day0');
+      env.clock.set('2027-03-01T15:00:00Z');
       expect(
         (
           await rejection(
@@ -373,7 +389,7 @@ describe.skipIf(!hasDatabase)('Service d’échéances (PostgreSQL)', () => {
           kind: 'submission_ack',
           ref: 'BIO-SUB-2027-000003',
           metAt: '2027-02-17T06:00:00Z',
-        } as never),
+        }),
       );
       expect(met.status).toBe('missed');
       expect(met.lateByMinutes).toBe(61);

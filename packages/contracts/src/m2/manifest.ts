@@ -20,7 +20,7 @@ import { M2_DEADLINE_RULES, M2_RETENTION_CLASSES } from '../deadlines/m2.js';
 import { M2_FEATURE_FLAGS, M2_PERMISSIONS } from './permissions.js';
 
 /** Plage de version des contrats attendue par M2. */
-export const M2_CONTRACTS_VERSION = '^0.2.0';
+export const M2_CONTRACTS_VERSION = '^0.3.0';
 
 function entity(type: string, path: (id: UUID) => string, searchable = true): EntityTypeDef {
   return {

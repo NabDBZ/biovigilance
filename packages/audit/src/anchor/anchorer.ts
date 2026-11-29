@@ -54,8 +54,13 @@ export interface AuditAnchorRecord {
   id: UUID;
   upToSeq: bigint;
   lastHash: string;
-  /** Identifiant `fileId` de l'objet WORM (voir la demande de contrat m0-audit-metadata §3). */
+  /**
+   * Clé de stockage de l'objet WORM (`file_objects.object_key`) ; pour un ancrage antérieur à
+   * 0.3.0, ou un objet non inscrit dans `file_objects`, l'identifiant `fileId`.
+   */
   objectKey: string;
+  /** Objet WORM à relire par `ObjectStore.get` (`audit_anchors.file_id`, contrats 0.3.0). */
+  fileId: UUID;
   anchoredAt: IsoInstant;
 }
 
@@ -73,6 +78,7 @@ interface AnchorRow {
   up_to_seq: string;
   last_hash: string;
   object_key: string;
+  file_id: string | null;
   anchored_at: string;
 }
 
@@ -99,6 +105,7 @@ export class AuditAnchorer {
   async list(range: { fromSeq?: bigint; toSeq?: bigint } = {}): Promise<AuditAnchorRecord[]> {
     const rows = await this.deps.db.$queryRawUnsafe<AnchorRow[]>(
       `SELECT id::text AS id, up_to_seq::text AS up_to_seq, last_hash::text AS last_hash, object_key,
+              file_id::text AS file_id,
               to_char(anchored_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS anchored_at
          FROM audit_anchors
         WHERE up_to_seq >= $1::bigint AND ($2::bigint IS NULL OR up_to_seq <= $2::bigint)
@@ -111,6 +118,7 @@ export class AuditAnchorer {
       upToSeq: BigInt(r.up_to_seq),
       lastHash: r.last_hash,
       objectKey: r.object_key,
+      fileId: (r.file_id ?? r.object_key) as UUID,
       anchoredAt: r.anchored_at,
     }));
   }
@@ -168,9 +176,15 @@ export class AuditAnchorer {
       throw new BiovigilError('HASH_MISMATCH', 'errors.audit.anchor_hash_mismatch');
     }
     const id = uuidv7(anchoredAt.getTime());
-    await this.deps.db.$executeRawUnsafe(
-      `INSERT INTO audit_anchors (id, up_to_seq, last_hash, object_key, anchored_at)
-       VALUES ($1::uuid, $2::bigint, $3, $4, $5::timestamptz)`,
+    // `file_id` (FK `file_objects`) et la clé de stockage réelle quand l'objet y est inscrit
+    // (stockage S3 de M0) ; sinon (stockage sans catalogue, tests) `object_key` = `fileId`.
+    const rows = await this.deps.db.$queryRawUnsafe<
+      { object_key: string; file_id: string | null }[]
+    >(
+      `INSERT INTO audit_anchors (id, up_to_seq, last_hash, object_key, file_id, anchored_at)
+       SELECT $1::uuid, $2::bigint, $3, COALESCE(f.object_key, $4), f.id, $5::timestamptz
+         FROM (SELECT 1) AS one LEFT JOIN file_objects f ON f.id = $4::uuid
+       RETURNING object_key, file_id::text AS file_id`,
       id,
       doc.upToSeq,
       doc.lastHash,
@@ -181,15 +195,16 @@ export class AuditAnchorer {
       id,
       upToSeq: head.seq,
       lastHash: head.hash,
-      objectKey: stored.fileId,
+      objectKey: rows[0]?.object_key ?? stored.fileId,
+      fileId: stored.fileId as UUID,
       anchoredAt: doc.anchoredAt,
     };
   }
 
   /** Relit le document WORM d'un ancrage ; `null` s'il est illisible ou invalide. */
-  async readDocument(ctx: RequestContext, objectKey: string): Promise<AnchorDocument | null> {
+  async readDocument(ctx: RequestContext, fileId: string): Promise<AnchorDocument | null> {
     try {
-      const obj = await this.deps.storage.get(ctx, objectKey as UUID);
+      const obj = await this.deps.storage.get(ctx, fileId as UUID);
       const bytes = await readAll(obj.stream);
       if (createHash('sha256').update(bytes).digest('hex') !== obj.sha256) return null;
       const parsed = anchorDocumentSchema.safeParse(

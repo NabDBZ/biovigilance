@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 import {
+  AUDIT_CHAIN_ENTITY_TYPE,
   BiovigilError,
   type EntityRef,
   type EntityTypeDef,
@@ -31,8 +32,11 @@ const internal = (type: string): EntityTypeDef => ({
   searchable: false,
 });
 
-/** Types d'entités propres à la piste d'audit (exports d'inspection). */
-export const AUDIT_INTERNAL_ENTITY_TYPES: readonly EntityTypeDef[] = [internal('audit_export')];
+/** Types d'entités propres à la piste d'audit (exports d'inspection, vérifications de chaîne). */
+export const AUDIT_INTERNAL_ENTITY_TYPES: readonly EntityTypeDef[] = [
+  internal('audit_export'),
+  internal(AUDIT_CHAIN_ENTITY_TYPE),
+];
 
 /** Registre statique de types d'entités (alimenté par les manifestes des modules). */
 export class StaticEntityTypeRegistry implements EntityTypeResolver {

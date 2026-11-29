@@ -96,6 +96,8 @@ export interface StoredRow {
   session_id: string | null;
   prev_hash: string;
   hash: string;
+  schema_version: number;
+  metadata: unknown;
 }
 
 /** Lit toute la chaîne (connexion `pg` du propriétaire du schéma). */
@@ -106,7 +108,8 @@ export async function readChain(client: pg.Client): Promise<StoredRow[]> {
             actor_type::text AS actor_type, actor_id::text AS actor_id,
             on_behalf_of_id::text AS on_behalf_of_id, action, module::text AS module, entity_type,
             entity_id::text AS entity_id, before, after, changed_paths, reason,
-            approved_by::text AS approved_by, correlation_id, session_id, prev_hash, hash
+            approved_by::text AS approved_by, correlation_id, session_id, prev_hash, hash,
+            schema_version, metadata
        FROM audit_events ORDER BY audit_events.seq`,
   );
   return rows;
@@ -134,6 +137,8 @@ export function firstBrokenSeq(rows: StoredRow[]): string | undefined {
       approvedBy: r.approved_by,
       correlationId: r.correlation_id,
       prevHash: r.prev_hash,
+      schemaVersion: r.schema_version,
+      metadata: (r.metadata ?? null) as never,
     });
     if (BigInt(r.seq) !== expected || r.prev_hash !== prev || hash !== r.hash) return r.seq;
     prev = r.hash;

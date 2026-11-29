@@ -25,9 +25,11 @@ export * from './security.js';
 export * from './pii.js';
 export * from './search-records.js';
 export * from './submissions.js';
+export * from './tokens.js';
 export * from './deadlines/m0.js';
 export * from './events/index.js';
 export * from './registry/index.js';
+export * from './registry/lint-manifest.js';
 export * from './api/route.js';
 /** Schémas et catalogue des endpoints REST de M0. */
 export * as m0Api from './api/m0/index.js';
