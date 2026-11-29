@@ -1,0 +1,163 @@
+/**
+ * Interface commune des connecteurs de veille de M5 (spec §11.2, lot M5-07).
+ *
+ * Chaque connecteur est une classe autonome (`src/m5/connectors/<clé>/`). Il ne fait **aucun appel
+ * réseau direct** : il passe par un {@link GuardedHttpClient} (liste d'hôtes autorisés, délai,
+ * reprises, User-Agent générique « BioVigil/<version> »). Par défaut, les sources sont
+ * **désactivées** et le client est {@link DisabledHttpClient} (QO-57) ; les tests utilisent
+ * {@link FixtureHttpClient} avec des jeux figés synthétiques.
+ *
+ * @packageDocumentation
+ */
+
+/** Code de source du catalogue (§11.1). */
+export type SourceCode = `S${string}`;
+
+/** Réponse HTTP minimale. */
+export interface HttpResponse {
+  status: number;
+  headers: Record<string, string>;
+  body: Uint8Array;
+}
+
+/** Client HTTP protégé. */
+export interface GuardedHttpClient {
+  get(url: string, init?: { headers?: Record<string, string> }): Promise<HttpResponse>;
+  head?(url: string): Promise<HttpResponse>;
+}
+
+/** Erreur réseau ou de format d'un connecteur (message sans PII). */
+export class ConnectorError extends Error {
+  constructor(
+    readonly code:
+      | 'network_disabled'
+      | 'host_not_allowed'
+      | 'http_error'
+      | 'format_changed'
+      | 'parse_error',
+    message: string,
+  ) {
+    super(message);
+    this.name = 'ConnectorError';
+  }
+}
+
+/** Client par défaut : aucun appel réseau (sources désactivées, QO-57). */
+export class DisabledHttpClient implements GuardedHttpClient {
+  async get(url: string): Promise<HttpResponse> {
+    throw new ConnectorError('network_disabled', `appel réseau désactivé (${new URL(url).host})`);
+  }
+}
+
+/** Doublure : réponses figées par URL ; refuse tout hôte non listé. */
+export class FixtureHttpClient implements GuardedHttpClient {
+  readonly calls: string[] = [];
+  constructor(
+    private readonly fixtures: Record<
+      string,
+      string | Uint8Array | { status: number; body: string }
+    >,
+  ) {}
+
+  async get(url: string): Promise<HttpResponse> {
+    this.calls.push(url);
+    const f = this.fixtures[url];
+    if (f === undefined)
+      throw new ConnectorError('host_not_allowed', `aucune réponse figée pour ${url}`);
+    if (typeof f === 'object' && 'status' in f) {
+      return { status: f.status, headers: {}, body: new TextEncoder().encode(f.body) };
+    }
+    return {
+      status: 200,
+      headers: {},
+      body: typeof f === 'string' ? new TextEncoder().encode(f) : f,
+    };
+  }
+}
+
+/** Contexte d'exécution. */
+export interface ConnectorContext {
+  sourceCode: SourceCode;
+  runId: string;
+  since?: Date;
+  config: Record<string, unknown>;
+  http: GuardedHttpClient;
+  storeRaw(
+    name: string,
+    body: Uint8Array,
+    mime: string,
+  ): Promise<{ objectKey: string; sha256: string }>;
+  log: { info(msg: string, meta?: Record<string, unknown>): void };
+  signal: AbortSignal;
+}
+
+/** Élément brut récupéré. */
+export interface RawItem<T> {
+  externalId: string;
+  fetchedAt: Date;
+  payload: T;
+  objectKey: string;
+  sha256: string;
+}
+
+/** Changement d'une observation. */
+export interface ChangeSet {
+  kind: 'new' | 'changed' | 'removed' | 'unchanged';
+  fields?: { field: string; old?: unknown; new?: unknown }[];
+}
+
+/** Observation normalisée (une ligne d'une table de M5). */
+export interface Observation<N> {
+  table:
+    | 'externalProducts'
+    | 'recalls'
+    | 'regulatoryItems'
+    | 'genericsUnderReview'
+    | 'shortages'
+    | 'nocRecords';
+  key: string;
+  normalized: N;
+  contentHash: string;
+}
+
+/** Résumé d'une exécution (pour le `SearchRecord`). */
+export interface RunSummary {
+  itemsFetched: number;
+  itemsNew: number;
+  itemsChanged: number;
+}
+
+/** Entrée de `SearchRecord` produite par le connecteur (un par exécution). */
+export interface SearchRecordDraft {
+  source: string;
+  sourceDetail: string;
+  query: string;
+  endpointUrl?: string;
+  resultsCount: number;
+  resultSummary: string;
+}
+
+/** Licence de la source. */
+export interface SourceLicence {
+  id: 'OGL-Canada-2.0' | 'Canada.ca-terms' | 'reproduction-order' | 'unknown';
+  attribution?: string;
+}
+
+/** Connecteur de source. */
+export interface SourceConnector<TRaw, TNorm> {
+  readonly key: string;
+  readonly version: string;
+  readonly defaultCron: string;
+  readonly licence: SourceLicence;
+  healthcheck(ctx: ConnectorContext): Promise<{ ok: boolean; detail?: string }>;
+  hasChanged?(ctx: ConnectorContext): Promise<boolean>;
+  fetch(ctx: ConnectorContext): AsyncIterable<RawItem<TRaw>>;
+  normalize(item: RawItem<TRaw>): Observation<TNorm>[];
+  diff(prev: TNorm | undefined, next: TNorm): ChangeSet;
+  toSearchRecord(ctx: ConnectorContext, summary: RunSummary): SearchRecordDraft;
+  parseManualUpload?(file: Uint8Array, filename: string): AsyncIterable<RawItem<TRaw>>;
+}
+
+/** Attribution de la Licence du gouvernement ouvert (REQ-M5-024). */
+export const OGL_ATTRIBUTION =
+  'Contient de l’information visée par la Licence du gouvernement ouvert – Canada';
