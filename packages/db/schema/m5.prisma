@@ -386,6 +386,7 @@ model M5Milestone {
   baseEndDate           DateTime                @map("base_end_date") @db.Timestamptz(6)
   forecastEndDate       DateTime?               @map("forecast_end_date") @db.Timestamptz(6)
   forecastNote          String?                 @map("forecast_note")
+  forecastInputDate     DateTime?               @map("forecast_input_date") @db.Timestamptz(6) // prévision saisie (M5-28)
   actualStartDate       DateTime?               @map("actual_start_date") @db.Timestamptz(6)
   actualEndDate         DateTime?               @map("actual_end_date") @db.Timestamptz(6)
   status                M5MilestoneStatus       @default(not_started)
