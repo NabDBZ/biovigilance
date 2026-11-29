@@ -1,5 +1,10 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-13] Contrôle qualité
+
+- `QcService` : échantillon mensuel déterministe des décisions L1 `not_relevant` du mois précédent (10 %, valeur prudente du manifeste ; au moins 20 ; toutes s'il y en a moins), tiré par la passe quotidienne le 1er du mois, échéance `M3_LIT_QC_SAMPLE` ; `GET /qc/samples` (aveugle : identifiants seulement) ; `POST /qc/samples` (second réviseur ≠ auteur de la décision L1, bloquant ; audit `verify_second_person`) ; désaccord sur un cas potentiel → décision L1 remplacée et paire remise en file L1 ; taux de désaccord (`stats`) ; échéance satisfaite quand l'échantillon est revu.
+- Écart : le taux est la valeur prudente du manifeste (aucun lecteur de paramètre non booléen au contrat `SettingsService` ; demande §8).
+
 ## Non publié — [M3-12] Sources locales
 
 - `LocalSourceService` : `GET /sources`, `GET /sources/:id`, `PUT /sources/:id` (audit `config_change` ; API Embase refusée, QO-55), `GET /local-sources` (dernière revue, échéance), `POST /local-sources/:id/reviews` (« rien trouvé » ou articles saisis et dédoublonnés, nombre contrôlé, `SearchRecord` dans la transaction, preuve facultative), échéance `M3_LIT_LOCAL_SOURCE_REVIEW` satisfaite puis replanifiée (`reviewEveryDays`), planification initiale par la passe quotidienne.

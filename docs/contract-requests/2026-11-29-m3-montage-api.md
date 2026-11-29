@@ -35,4 +35,8 @@ Le filigrane des textes intégraux (§3.5, REQ-M3-013, REQ-M3-023) est apposé c
 
 `literatureCaseCreateBodySchema` n'a pas de champ pour la mention : M3 l'ajoute à la fin de `literatureReference.citation` (« [marque non identifiée — produit présumé Biomed] ») en plus de `presumedOwnProduct`. **Proposé** (M1) : champ `brandUnidentified: boolean` (même nom que le triage M1).
 
+## 8. Paramètres non booléens
+
+`SettingsService` ne lit que des indicateurs booléens (`flag`). Les paramètres de M3 `m3.qc.sample_rate` (0,1) et `m3.search.default_frequency_days` (7) sont lus à leur valeur prudente du manifeste. **Proposé** : `SettingsService.value(key)` au contrat (le simulacre expose déjà `flagValue`).
+
 - **Décision M0** : _à trancher._

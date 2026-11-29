@@ -21,6 +21,7 @@ import { HandoffService } from './handoff/handoff.service.js';
 import { PeriodSummaryService } from './period-summary/period-summary.service.js';
 import { ImportService } from './imports/import.service.js';
 import { LocalSourceService } from './local-sources/local-source.service.js';
+import { QcService } from './qc/qc.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -45,6 +46,7 @@ export interface M3Services {
   periodSummary: PeriodSummaryService;
   imports: ImportService;
   localSources: LocalSourceService;
+  qc: QcService;
 }
 
 /** Construit les services de M3. */
@@ -70,6 +72,8 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
   const periodSummary = new PeriodSummaryService(platform, store, coverage);
   const localSources = new LocalSourceService(platform, store, articles);
   daily.dailyHooks.push((ctx) => localSources.planReviews(ctx).then(() => undefined));
+  const qc = new QcService(platform, store);
+  daily.monthStart = (ctx, runDate) => qc.monthly(ctx, runDate);
   return {
     strategies,
     runs,
@@ -84,5 +88,6 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
     periodSummary,
     imports: new ImportService(platform, store, runs),
     localSources,
+    qc,
   };
 }
