@@ -1,5 +1,11 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-09] Inventaire et évaluation des risques ; [M7-12] Exécution OQ/PQ manuelle
+
+- `SystemsService` (`/systems`, `/systems/:id/risk-assessments`) : inventaire (catégorie GAMP, impact GxP, renseignements personnels, région, description, détenteurs du processus et du système distincts ; `validation.system.updated`) ; un changement de catégorie, d'impact, de PII ou de région d'un système validé le remet à `revalidation_required` ; évaluation des risques avec classe calculée (gravité × probabilité × détectabilité ; seuils internes prudents : élevé si gravité 5 ou indice ≥ 45, moyen si ≥ 15) qu'on ne peut pas sous-estimer, et effort de test par classe (`testEffort`).
+- `ManualTestsService` (`/manual-tests/executions`) : exécution d'un script OQ ou PQ (◐ `admin_system` : OQ seulement) avec preuves ; échec ou blocage → déviation `validation` ; exécution immuable, revue (`PATCH` vide) par une personne autre que l'exécutant (`verify_second_person`).
+- Écart : les seuils de classe de risque sont internes (la spec ne les fixe pas) : à confirmer par l'AQ (QO 4).
+
 ## Non publié — [M7-26] Continuité
 
 - `ContinuityService` et `ContinuityController` (`/continuity/...`) : activation N1 à N3, une seule ouverte à la fois (`continuity.plan.activated` / `.deactivated`) ; au retour d'un N2 ou N3, déviation `continuity` ouverte d'office ; saisie rétrospective `retro_entry` vérifiée par une seconde personne (`verify_second_person`) ; rapport de rapprochement signé seulement quand toutes les saisies sont vérifiées (`retro_not_verified`) ; test du plan (`M7_CONTINUITY_TEST`, 365 j ; échec → déviation) ; trousse hors ligne (manifeste daté et haché : formulaires, canaux de repli, liste de travail, PNF ; export audité).

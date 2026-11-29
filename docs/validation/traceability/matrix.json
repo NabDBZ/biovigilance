@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 231,
+    "covered": 235,
     "failing": 0,
-    "uncovered": 105,
+    "uncovered": 101,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 95,
-    "confirmedWithAnyTest": 225,
-    "confirmedWithExecutableTest": 225
+    "derogated": 91,
+    "confirmedWithAnyTest": 229,
+    "confirmedWithExecutableTest": 229
   },
   "byModule": {
     "m0": {
@@ -182,16 +182,16 @@
     },
     "m7": {
       "reqTotal": 42,
-      "covered": 38,
+      "covered": 42,
       "failing": 0,
-      "uncovered": 4,
+      "uncovered": 0,
       "toConfirm": 0,
       "confirmed": 42,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 4,
-      "confirmedWithAnyTest": 38,
-      "confirmedWithExecutableTest": 38
+      "derogated": 0,
+      "confirmedWithAnyTest": 42,
+      "confirmedWithExecutableTest": 42
     }
   },
   "requirements": [
@@ -9967,9 +9967,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-003",
@@ -9993,6 +10006,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -10072,6 +10097,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
           "type": "acceptance",
           "executable": true,
@@ -10120,9 +10157,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-007",
@@ -10237,6 +10287,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "tools/traceability/test/test-collector.test.ts::it::@REQ-M7-009 JUnit : résultats et rapprochement exact (le pire résultat l’emporte)",
           "type": "unit",
           "executable": true,
@@ -10255,9 +10317,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-manufacturing-practices/guidance-documents/pharmacovigilance-guidelines-0102/pharmacovigilance-system.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-011",
@@ -11504,9 +11579,46 @@
       "sourceUrl": "https://ispe.org/pharmaceutical-engineering/january-february-2023/what-you-need-know-about-gampr-5-guide-2nd-edition",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-001",
@@ -15629,6 +15741,60 @@
       "filePath": "apps/api/tests/acceptance/m7/sops-training.feature",
       "title": "Scénario: La bibliothèque des 49 PNF du §10.2 est chargée une seule fois",
       "reqCodes": ["REQ-M7-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts",
+      "title": "@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "reqCodes": ["REQ-M7-002", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts",
+      "title": "@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-009", "REQ-M7-010", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts",
+      "title": "@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-006", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.feature",
+      "title": "Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-006", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.feature",
+      "title": "Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "reqCodes": ["REQ-M7-002", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.feature",
+      "title": "Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-009", "REQ-M7-010", "REQ-M7-042"]
     },
     {
       "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
