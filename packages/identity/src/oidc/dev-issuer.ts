@@ -49,6 +49,8 @@ export interface DevOidcIssuerOptions {
   now?: () => Date;
   /** `NODE_ENV` : l'émetteur refuse de démarrer en production. */
   nodeEnv?: string;
+  /** Port d'écoute sur la boucle locale (défaut : port libre ; ex. 4100 pour `pnpm dev:all`). */
+  port?: number;
 }
 
 interface PendingCode {
@@ -91,7 +93,10 @@ export class DevOidcIssuer {
       });
     });
     this.server = server;
-    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    await new Promise<void>((resolve, reject) => {
+      server.once('error', reject);
+      server.listen(this.options.port ?? 0, '127.0.0.1', () => resolve());
+    });
     const { port } = server.address() as AddressInfo;
     this.issuer = `http://127.0.0.1:${port}`;
     return this;
@@ -177,6 +182,7 @@ export class DevOidcIssuer {
       return this.json(res, 400, { error: 'invalid_request' });
     }
     const hint = q.get('login_hint');
+    if (!hint && !this.next && this.profiles.size > 0) return this.chooser(url, res);
     const profile = (hint ? this.profiles.get(hint) : undefined) ?? this.next;
     this.next = undefined;
     const back = new URL(redirectUri);
@@ -198,6 +204,28 @@ export class DevOidcIssuer {
     res.statusCode = 302;
     res.setHeader('location', back.toString());
     res.end();
+  }
+
+  /**
+   * Page de choix du compte synthétique (développement local, navigateur) : un lien par profil
+   * enregistré, qui reprend la demande d'autorisation avec `login_hint`. Aucune saisie de secret.
+   */
+  private chooser(url: URL, res: ServerResponse): void {
+    const esc = (v: string) => v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const items = [...this.profiles.entries()]
+      .map(([hint, p]) => {
+        const next = new URL(url);
+        next.searchParams.set('login_hint', hint);
+        return `<li><a href="${esc(next.pathname + next.search)}">${esc(p.name ?? hint)}</a> <code>${esc(hint)}</code></li>`;
+      })
+      .join('');
+    res.statusCode = 200;
+    res.setHeader('content-type', 'text/html; charset=utf-8');
+    res.setHeader('cache-control', 'no-store');
+    res.end(
+      `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Émetteur OIDC de développement</title></head>` +
+        `<body><h1>Compte synthétique (développement)</h1><p>MFA simulée. Aucune donnée réelle.</p><ul>${items}</ul></body></html>`,
+    );
   }
 
   private async tokenEndpoint(req: IncomingMessage, res: ServerResponse): Promise<void> {

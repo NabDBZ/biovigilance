@@ -9,7 +9,11 @@
 import { pathToFileURL } from 'node:url';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
-import { baseEnvSchema, loadConfig } from '@biovigil/config';
+import { ConfigError, baseEnvSchema, loadConfig } from '@biovigil/config';
+import type { EventBus } from '@biovigil/contracts';
+import { createObjectBackend, loadStorageConfig } from '@biovigil/documents/storage';
+import { localSecurityFromEnv } from '@biovigil/security';
+import { createWorkerAudit } from './m0-core/audit/index.js';
 import { createWorker, type Worker, type WorkerOptions } from './worker.js';
 
 /** Variables d'environnement du travailleur. */
@@ -34,6 +38,40 @@ export interface RunningWorker {
   stopped: Promise<void>;
 }
 
+/**
+ * Audit réel à partir de l'environnement (KEK locales `PII_LOCAL_KEKS`, stockage
+ * `STORAGE_DRIVER`), hors production seulement : en production, le fournisseur de KEK du coffre
+ * de clés n'est pas encore livré (valeur prudente : aucune écriture auditée). `undefined` si la
+ * configuration manque.
+ */
+export function auditPlatformFromEnv(
+  env: Record<string, string | undefined>,
+  prisma: PrismaClient,
+  onMissing: (reason: string) => void = () => undefined,
+): WorkerOptions['platform'] {
+  if (env.NODE_ENV === 'production') {
+    onMissing('production');
+    return undefined;
+  }
+  try {
+    const security = localSecurityFromEnv(env);
+    const backend = createObjectBackend(loadStorageConfig(env));
+    return (bus: EventBus) => {
+      const { audit } = createWorkerAudit({
+        prisma,
+        bus,
+        keyProvider: security.keyProvider,
+        objectBackend: backend,
+      });
+      return { audit, jobs: audit };
+    };
+  } catch (error) {
+    if (!(error instanceof ConfigError)) throw error;
+    onMissing('config');
+    return undefined;
+  }
+}
+
 /** Démarre le travailleur et installe l'arrêt sur signal. */
 export async function runWorker(
   env: Record<string, string | undefined> = process.env,
@@ -42,9 +80,15 @@ export async function runWorker(
 ): Promise<RunningWorker> {
   const config = loadConfig(workerEnvSchema, env);
   const prisma = new PrismaClient({ datasourceUrl: config.DATABASE_URL });
+  const platform = overrides.audit
+    ? undefined
+    : auditPlatformFromEnv(env, prisma, (reason) =>
+        console.warn(`[worker] audit non configuré (${reason}) : écritures auditées refusées`),
+      );
   const worker = createWorker({
     prisma,
     redisUrl: config.REDIS_URL,
+    ...(platform ? { platform } : {}),
     ...(config.WORKER_TICK_EVERY_MS ? { tickEveryMs: config.WORKER_TICK_EVERY_MS } : {}),
     ...(config.WEB_BASE_URL ? { webBaseUrl: config.WEB_BASE_URL } : {}),
     onError: (error) => {

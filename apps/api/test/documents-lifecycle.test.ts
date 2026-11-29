@@ -14,7 +14,8 @@ import {
   type TxClient,
   type UUID,
 } from '@biovigil/contracts';
-import { CORE_SIGNATURE_STEP_RULE, type DocumentLifecycle } from '@biovigil/documents/lifecycle';
+import type { DocumentLifecycle } from '@biovigil/documents/lifecycle';
+import { M0_DEADLINE_RULES } from '../src/m0-core/platform/index.js';
 import { InMemoryDeadlineService } from '@biovigil/testing/business';
 import { devStubToken } from '../src/m0-core/context/authenticator.js';
 import { simulateSignature, userContext } from './support/esign.js';
@@ -25,7 +26,10 @@ import { NODE_CODE, seedDocumentFixtures, sopContent } from './support/documents
 describe.skipIf(!hasDatabase)('M0-24 cycle de vie et plans de signatures', () => {
   let env: PlatformTestEnv;
   let lifecycle: DocumentLifecycle;
-  const deadlines = new InMemoryDeadlineService({ rules: [CORE_SIGNATURE_STEP_RULE] });
+  // Règles de M0 de l'API (`CORE_SIGNATURE_STEP` avec la preuve `entity_state` des remises à zéro).
+  const deadlines = new InMemoryDeadlineService({
+    rules: M0_DEADLINE_RULES.filter((r) => r.code === 'CORE_SIGNATURE_STEP'),
+  });
   const approved: UUID[] = [];
   const ids: Record<string, UUID> = {};
   const server = () => env.app.getHttpServer() as Parameters<typeof request>[0];

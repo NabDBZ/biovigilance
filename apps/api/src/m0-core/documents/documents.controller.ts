@@ -56,6 +56,8 @@ export class DocumentsController {
       ...(entity ? { entity } : {}),
       ...(q.type ? { types: q.type } : {}),
       ...(q.status ? { status: q.status } : {}),
+      ...(q.language ? { language: q.language } : {}),
+      ...(q.q ? { q: q.q } : {}),
       ...(q.cursor ? { cursor: q.cursor } : {}),
       ...(q.limit ? { limit: q.limit } : {}),
     });
@@ -67,6 +69,14 @@ export class DocumentsController {
   async get(@Param() params: unknown, @Req() req: unknown) {
     const { id } = m0Api.idParamsSchema.parse(params);
     return documentViewSchema.parse(await this.repository.get(toServiceContext(req), id as UUID));
+  }
+
+  @Get('document-versions/:id/content')
+  @RequirePermission('core.document.read')
+  async content(@Param() params: unknown, @Req() req: unknown) {
+    const { id } = m0Api.idParamsSchema.parse(params);
+    const out = await this.repository.getContent(toServiceContext(req), id as UUID);
+    return m0Api.versionContentSchema.parse(out);
   }
 
   @Put('document-versions/:id/content')

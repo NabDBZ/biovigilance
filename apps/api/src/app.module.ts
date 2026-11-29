@@ -14,7 +14,12 @@ import fastifyMultipart from '@fastify/multipart';
 import type { ApiRouteDef, AuthzService, BiovigilModuleManifest } from '@biovigil/contracts';
 import { m0Api } from '@biovigil/contracts';
 import { auditApiModule } from './m0-core/audit/index.js';
-import { CoreModule, type ApiConfig, type CoreModuleOptions } from './m0-core/core.module/index.js';
+import {
+  CoreModule,
+  corsOrigins,
+  type ApiConfig,
+  type CoreModuleOptions,
+} from './m0-core/core.module/index.js';
 import { ApiFilesModule } from './m0-core/files/index.js';
 import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
 import type { PlatformServices } from './m0-core/platform/index.js';
@@ -24,6 +29,16 @@ import {
   type DocumentsOptions,
 } from './m0-core/documents/index.js';
 import { createDatabaseAuthz } from './m0-core/roles/index.js';
+import {
+  ESIGN_ROUTES,
+  EsignApiModule,
+  lateSignatureRecords,
+  type EsignApiModuleOptions,
+} from './m0-core/esign/index.js';
+import { PrismaDesignationResolver } from '@biovigil/identity/authz';
+import { REFERENTIAL_ROUTES, ReferentialsModule } from './m0-core/referentials/index.js';
+import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tasks/index.js';
+import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -59,6 +74,26 @@ export interface ApiAppOptions {
   platform?: (deps: { authz: AuthzService }) => PlatformServices;
   /** Options du dépôt documentaire (échéances, champs fusionnés, signatures, rendu PDF/A). */
   documents?: DocumentsOptions;
+  /**
+   * Signatures électroniques (M0-25 ; exige `platform`) : réauthentification OIDC, règles. Le
+   * service est relié au cycle de vie documentaire (`assertCanSign`, `onSignatureApplied`) et
+   * sert au dépôt pour lire et invalider les signatures.
+   */
+  esign?: Omit<EsignApiModuleOptions, 'db'>;
+  /**
+   * Référentiels (M0-42 : produits, présentations, partenaires, personnes, désignations, jours
+   * fériés, autorisations de communication hors Québec). Exige `db`, l'audit et le bus.
+   */
+  referentials?: boolean;
+  /** Tâches (M0-46 : files, « À faire aujourd'hui », création). Exige `db`, l'audit et le bus. */
+  tasks?: boolean | TasksModuleOptions;
+  /**
+   * Échéances (M0-45, `@biovigil/deadlines/nest`) : service réel (exige `platform`), utilisé aussi
+   * par le cycle de vie documentaire (`CORE_SIGNATURE_STEP`) sauf `documents.deadlines` explicite.
+   */
+  deadlines?: boolean;
+  /** Notifications (M0-47, `@biovigil/notifications/nest`, exige `platform`). */
+  notifications?: boolean;
 }
 
 /** Module racine. */
@@ -81,6 +116,32 @@ export class AppModule {
       );
       platform = options.platform({ authz: options.authz ?? databaseAuthz });
     }
+    const deadlineServices =
+      platform && options.db && (options.deadlines || options.notifications)
+        ? createDeadlinesServices({
+            db: options.db,
+            platform,
+            authz: options.authz ?? (databaseAuthz as AuthzService),
+            manifests,
+            ...(options.now ? { now: options.now } : {}),
+          })
+        : undefined;
+    const deadlineService = options.deadlines ? deadlineServices?.deadlines : undefined;
+    const notificationService = options.notifications ? deadlineServices?.notifications : undefined;
+    // Signatures : le dépôt lit et invalide les signatures par `EsignService` (lié à la
+    // construction du module), plus par l'accès direct provisoire `PrismaSignatureRecords`.
+    const esign = platform && options.db && options.esign ? options.esign : undefined;
+    const signatures = esign && !options.documents?.signatures ? lateSignatureRecords() : undefined;
+    const documentsOptions: DocumentsOptions | undefined =
+      signatures || deadlineService
+        ? {
+            ...options.documents,
+            ...(signatures ? { signatures } : {}),
+            ...(deadlineService && !options.documents?.deadlines
+              ? { deadlines: deadlineService.forModule('m0') }
+              : {}),
+          }
+        : options.documents;
     const documents =
       platform && options.db
         ? createDocumentsServices({
@@ -88,20 +149,43 @@ export class AppModule {
             authz: options.authz ?? (databaseAuthz as AuthzService),
             platform,
             ...(options.now ? { now: options.now } : {}),
-            ...(options.documents ? { options: options.documents } : {}),
+            ...(documentsOptions ? { options: documentsOptions } : {}),
+          })
+        : undefined;
+    const esignModule =
+      esign && options.db && platform
+        ? EsignApiModule.forRoot({
+            db: options.db,
+            designations: new PrismaDesignationResolver(options.db),
+            sealer: platform.sealer,
+            ...(options.now ? { now: options.now } : {}),
+            ...esign,
+            onService: (service) => {
+              signatures?.bind(service);
+              esign.onService?.(service);
+            },
           })
         : undefined;
     const services: CoreModuleOptions['services'] = {
       ...(platform ? { audit: platform.audit, events: platform.events } : {}),
       ...options.services,
     };
+    const writable = Boolean(options.db && services.audit && services.events);
+    const referentials = options.referentials === true && writable;
+    const tasks = options.tasks !== undefined && options.tasks !== false && writable;
     return {
       module: AppModule,
       imports: [
         CoreModule.forRoot({
           config: options.config,
           manifests,
-          routes: modules.flatMap((m) => m.routes ?? []),
+          routes: [
+            ...(esignModule ? ESIGN_ROUTES : []),
+            ...(referentials ? REFERENTIAL_ROUTES : []),
+            ...(tasks ? TASK_ROUTES : []),
+            ...(documents ? m0Api.M0_VERSION_CONTENT_ROUTES : []),
+            ...modules.flatMap((m) => m.routes ?? []),
+          ],
           ...(options.authz ? { authz: options.authz } : {}),
           ...(options.db ? { db: options.db } : {}),
           ...(databaseAuthz ? { databaseAuthz } : {}),
@@ -113,6 +197,17 @@ export class AppModule {
           ? [auditApiModule(platform.audit), ApiFilesModule.forRoot(platform.store)]
           : []),
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
+        ...(esignModule ? [esignModule] : []),
+        ...(referentials ? [ReferentialsModule.forRoot()] : []),
+        ...(options.db && (deadlineService || notificationService)
+          ? deadlinesModules(options.db, {
+              ...(deadlineService ? { deadlines: deadlineService } : {}),
+              ...(notificationService ? { notifications: notificationService } : {}),
+            })
+          : []),
+        ...(tasks
+          ? [TasksModule.forRoot(typeof options.tasks === 'object' ? options.tasks : {})]
+          : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],
@@ -135,6 +230,27 @@ export async function createApiApplication(
     { logger: logLevels(options.config), abortOnError: false },
   );
   app.enableShutdownHooks();
+  // CORS avec témoins pour les seules origines admises (application web sur une autre origine).
+  const origins = new Set(corsOrigins(options.config));
+  if (origins.size > 0) {
+    const fastify = app.getHttpAdapter().getInstance();
+    fastify.addHook('onRequest', async (req, reply) => {
+      const origin = req.headers.origin;
+      if (!origin || !origins.has(origin)) return;
+      reply.header('access-control-allow-origin', origin);
+      reply.header('access-control-allow-credentials', 'true');
+      reply.header('vary', 'Origin');
+      if (req.method === 'OPTIONS') {
+        reply.header('access-control-allow-methods', 'GET,POST,PUT,PATCH,DELETE');
+        reply.header(
+          'access-control-allow-headers',
+          'content-type,accept,accept-language,x-correlation-id',
+        );
+        reply.header('access-control-max-age', '600');
+        await reply.code(204).send();
+      }
+    });
+  }
   // Téléversements `multipart/form-data` (`POST /api/v1/m0/files`) ; la taille est contrôlée par
   // l'intercepteur des fichiers (`MAX_UPLOAD_BYTES`).
   await app.register(fastifyMultipart as never, {

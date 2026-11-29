@@ -16,6 +16,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "dev:services": "docker compose -f docker/dev/docker-compose.yml up -d",
+    "dev:all": "pnpm --filter @biovigil/tools-dev dev:all",
     "changeset": "changeset"
   },
   "devDependencies": {

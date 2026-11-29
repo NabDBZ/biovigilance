@@ -7,7 +7,11 @@ import { randomUUID } from 'node:crypto';
 import { Test } from '@nestjs/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { RequestContext, UUID } from '@biovigil/contracts';
-import { DeadlinesController, DeadlinesHttpModule } from '../../src/service/http/index.js';
+import {
+  DeadlineHolidaysController,
+  DeadlinesController,
+  DeadlinesHttpModule,
+} from '../../src/service/http/index.js';
 import {
   IDS,
   context,
@@ -25,6 +29,7 @@ describe.skipIf(!hasDatabase)('DeadlinesHttpModule', () => {
   let db: ScratchDb;
   let env: Env;
   let controller: DeadlinesController;
+  let holidays: DeadlineHolidaysController;
   const req = (ctx: RequestContext) => ({ ctx });
 
   beforeAll(async () => {
@@ -41,6 +46,7 @@ describe.skipIf(!hasDatabase)('DeadlinesHttpModule', () => {
       ],
     }).compile();
     controller = moduleRef.get(DeadlinesController);
+    holidays = moduleRef.get(DeadlineHolidaysController);
   });
 
   afterAll(async () => {
@@ -107,8 +113,8 @@ describe.skipIf(!hasDatabase)('DeadlinesHttpModule', () => {
     );
 
     const admin = context(IDS.executive, ['core.holiday.manage']);
-    expect((await rejection(controller.holidays(req(reader), {}))).code).toBe('FORBIDDEN');
-    const created = await controller.proposeHoliday(req(admin), {
+    expect((await rejection(holidays.holidays(req(reader), {}))).code).toBe('FORBIDDEN');
+    const created = await holidays.proposeHoliday(req(admin), {
       calendar: 'CA_FED',
       date: '2027-07-01',
       nameFr: 'Fête du Canada',
@@ -116,6 +122,18 @@ describe.skipIf(!hasDatabase)('DeadlinesHttpModule', () => {
       sourceUrl: 'https://exemple.test/feries',
     });
     expect(created.changeRequestId).toBeDefined();
-    expect(await controller.holidays(req(admin), { calendar: 'CA_FED', year: '2027' })).toEqual([]);
+    expect(await holidays.holidays(req(admin), { calendar: 'CA_FED', year: '2027' })).toEqual([]);
+  });
+});
+
+describe('DeadlinesHttpModule sans jours fériés', () => {
+  it('ne monte pas `/holidays` avec `holidays: false` (doublon des référentiels de l’API)', () => {
+    const mod = DeadlinesHttpModule.forRoot({
+      prisma: {} as never,
+      service: {} as never,
+      context: () => ({}) as never,
+      holidays: false,
+    });
+    expect(mod.controllers).toEqual([DeadlinesController]);
   });
 });

@@ -69,9 +69,16 @@ describe.skipIf(!hasDatabase)('M0-23 dépôt documentaire', () => {
       lifecycle: 'active',
       currentVersion: { version: '1.0', status: 'draft', renditions: [], signatures: [] },
     });
+    // `steps[].id` : entité `signature_step` de l'échéance `CORE_SIGNATURE_STEP` (M0-35).
     expect(view.currentVersion.steps).toEqual([
-      { order: 1, meaning: 'reviewed', assignee: 'qa', status: 'pending' },
-      { order: 2, meaning: 'approved', assignee: 'pv_head', status: 'pending' },
+      { id: expect.any(String), order: 1, meaning: 'reviewed', assignee: 'qa', status: 'pending' },
+      {
+        id: expect.any(String),
+        order: 2,
+        meaning: 'approved',
+        assignee: 'pv_head',
+        status: 'pending',
+      },
     ]);
     const until = new Date(view.retentionUntil ?? 0);
     expect(until.getUTCFullYear() - new Date(before).getUTCFullYear()).toBe(25);

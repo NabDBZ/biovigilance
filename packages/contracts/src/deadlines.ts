@@ -384,6 +384,11 @@ export interface DeadlineQuery {
   dueBefore?: IsoInstant;
   module?: ModuleCode;
   ownerUserId?: UUID;
+  /** Code de la règle (ex. `CORE_SIGNATURE_STEP`). */
+  rule?: string;
+  /** Entité de l'échéance (type, et identifiant) ; son module est celui de la règle. */
+  entityType?: string;
+  entityId?: UUID;
 }
 
 /** Service d'échéances. */

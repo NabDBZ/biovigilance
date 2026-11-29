@@ -4,6 +4,11 @@ Versionnement sémantique ; propriété de M0.
 
 ## 0.1.0 — M0-46 Service de tâches (2026-11-29)
 
+### INT-D1
+
+- Schémas et routes ajoutés (`GET /tasks/today`, `POST /tasks`) publiés dans
+  `@biovigil/contracts` (`m0Api.M0_TASK_EXTRA_ROUTES`) ; `src/api.ts` les réexporte (mêmes noms).
+
 - `PrismaTaskService` (contrat `TaskService`, M0 §7.1.8) sur la table `tasks` : numéro lisible
   `BIO-TSK-AAAA-NNNNNN` (`biovigil_number('TSK')`, transactionnel), titre = clé i18n + paramètres
   sans PII.

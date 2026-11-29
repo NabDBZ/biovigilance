@@ -91,16 +91,14 @@ export const SIGNATURE_STEP_RULE = 'CORE_SIGNATURE_STEP';
 
 /**
  * Échéance ouverte d'une version : rattachée à la version (`document_version`) ou à l'une de ses
- * étapes (`signature_step`, quand la vue des étapes portera leur identifiant). La plus proche.
+ * étapes (`signature_step`, identifiant `steps[].id` de la vue). La plus proche.
  */
 export function deadlineForVersion(
   deadlines: readonly DeadlineView[],
   version: VersionView,
 ): DeadlineView | undefined {
-  const stepIds = new Set(
-    version.steps
-      .map((s) => (s as PlanStep & { id?: string }).id)
-      .filter((id): id is string => id !== undefined),
+  const stepIds = new Set<string>(
+    version.steps.map((s) => s.id).filter((id): id is NonNullable<typeof id> => id !== undefined),
   );
   return deadlines
     .filter((d) => d.rule === SIGNATURE_STEP_RULE && !d.metAt)

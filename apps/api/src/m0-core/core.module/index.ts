@@ -30,7 +30,11 @@ import { BiovigilExceptionFilter } from '../errors/biovigil-exception.filter.js'
 import { RbacAuthzService } from '../guards/rbac-authz.service.js';
 import { ManifestRegistry } from '../manifest-loader/manifest-registry.js';
 import { createDatabaseAuthz, rolesComponents } from '../roles/index.js';
-import { authComponents, type AuthModuleOptions } from '../auth/index.js';
+import {
+  authComponents,
+  serviceAccountAuthenticator,
+  type AuthModuleOptions,
+} from '../auth/index.js';
 import type { ApiConfig } from './config.js';
 import { PlatformController } from './platform.controller.js';
 import { AUTHENTICATOR, CORE_MODULE_OPTIONS, CORE_SERVICE_TOKENS } from './tokens.js';
@@ -94,11 +98,27 @@ export class CoreModule implements NestModule {
               authz: dbAuthz,
               ...(services.audit ? { audit: services.audit } : {}),
               ...(services.events ? { events: services.events } : {}),
+              ...(services.settings ? { settings: services.settings } : {}),
               ...(options.now ? { now: options.now } : {}),
             },
             options.auth,
           )
         : { controllers: [], providers: [] };
+    const serviceAuth =
+      deps && dbAuthz
+        ? serviceAccountAuthenticator(
+            {
+              config: options.config,
+              db: deps.db,
+              authz: dbAuthz,
+              catalog: registry,
+              ...(services.audit ? { audit: services.audit } : {}),
+              ...(services.events ? { events: services.events } : {}),
+              ...(options.now ? { now: options.now } : {}),
+            },
+            options.auth,
+          )
+        : undefined;
     const serviceProviders = [
       ...(services.audit ? [{ provide: CORE_SERVICE_TOKENS.audit, useValue: services.audit }] : []),
       ...(services.events
@@ -117,6 +137,7 @@ export class CoreModule implements NestModule {
           options.config,
           registry,
           'authenticator' in auth ? auth.authenticator : undefined,
+          serviceAuth,
         ),
       },
       {

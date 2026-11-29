@@ -140,6 +140,8 @@ export class ApiDocumentsModule {
   static forRoot(services: DocumentsServices): DynamicModule {
     return {
       module: ApiDocumentsModule,
+      // Global : le cycle de vie est injecté par le module des signatures (`DOCUMENT_LIFECYCLE`).
+      global: true,
       controllers: [
         DocumentsController,
         DocumentLifecycleController,

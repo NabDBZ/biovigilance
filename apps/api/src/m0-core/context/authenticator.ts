@@ -125,16 +125,19 @@ export class CompositeAuthenticator implements Authenticator {
 }
 
 /**
- * Authentificateur selon `OIDC_MODE` : la session OIDC (si fournie) d'abord, puis le bouchon de
- * développement en mode `dev-stub`. En mode `entra-id`, seule la session authentifie.
+ * Authentificateur selon `OIDC_MODE` : la session OIDC (si fournie) d'abord, puis le jeton d'un
+ * compte de service (`client_credentials`, lot M0-15, si configuré), puis le bouchon de
+ * développement en mode `dev-stub`. En mode `entra-id`, le bouchon n'est jamais monté.
  */
 export function createAuthenticator(
   config: ApiConfig,
   registry: ManifestRegistry,
   session?: Authenticator,
+  serviceAccounts?: Authenticator,
 ): Authenticator {
   const chain: Authenticator[] = [];
   if (session) chain.push(session);
+  if (serviceAccounts) chain.push(serviceAccounts);
   if (config.OIDC_MODE === 'dev-stub') chain.push(new DevOidcStubAuthenticator(config, registry));
   return new CompositeAuthenticator(chain);
 }

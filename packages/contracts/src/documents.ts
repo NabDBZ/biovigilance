@@ -140,7 +140,14 @@ export interface VersionView {
     conformance?: string;
   }[];
   signatures: SignatureView[];
-  steps: { order: number; meaning: SignatureMeaning; assignee?: string; status: string }[];
+  steps: {
+    /** Identifiant de l'étape (entité `signature_step` de l'échéance `CORE_SIGNATURE_STEP`). */
+    id?: UUID;
+    order: number;
+    meaning: SignatureMeaning;
+    assignee?: string;
+    status: string;
+  }[];
 }
 
 /** Schéma d'une {@link VersionView}. */
@@ -166,6 +173,7 @@ export const versionViewSchema = z
     steps: z.array(
       z
         .object({
+          id: uuidSchema.optional(),
           order: z.number().int().positive(),
           meaning: signatureMeaningSchema,
           assignee: z.string().optional(),

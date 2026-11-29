@@ -4,6 +4,14 @@ Données synthétiques seulement (aucune donnée réelle de patient ou de person
 
 ## 0.1.0 (non publié)
 
+### INT-D1 Intégration au cycle de vie documentaire
+
+- `SignatureLifecycleHook.assertCanSign` (facultatif, `DocumentLifecycle` de M0-24) : pour une
+  version `in_review`, le cycle de vie désigne l'étape au défi et la recontrôle sous verrou à la
+  signature ; `onSignatureApplied` passe ensuite l'étape à `signed` (et la version à `approved`
+  à la dernière étape) dans la transaction de `sign`. Le service ne met plus l'étape à jour
+  lui-même dans ce cas (aucun double traitement). Sans `assertCanSign`, comportement inchangé.
+
 ### M0-25 Signatures électroniques
 
 - `PrismaEsignService` (implémentation réelle d'`EsignService`, DC-M0-ESIGN) :

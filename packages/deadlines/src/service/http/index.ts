@@ -50,6 +50,11 @@ export interface DeadlinesHttpOptions {
   service: PrismaDeadlineService;
   /** Contexte de la requête (fourni par l'intergiciel `RequestContext` de `apps/api`). */
   context: (req: unknown) => RequestContext;
+  /**
+   * Monte `GET/POST /holidays` (défaut : oui). `apps/api` les sert déjà par le module des
+   * référentiels (M0-42, approbation par une seconde personne) : `false` évite le doublon.
+   */
+  holidays?: boolean;
 }
 
 function parse<S extends z.ZodTypeAny>(schema: S, value: unknown): z.infer<S> {
@@ -91,6 +96,9 @@ export class DeadlinesController {
         ...(q.dueBefore ? { dueBefore: q.dueBefore } : {}),
         ...(q.module ? { module: q.module } : {}),
         ...(q.ownerUserId ? { ownerUserId: q.ownerUserId } : {}),
+        ...(q.rule ? { rule: q.rule } : {}),
+        ...(q.entityType ? { entityType: q.entityType } : {}),
+        ...(q.entityId ? { entityId: q.entityId as UUID } : {}),
       },
       { ...(q.cursor ? { cursor: q.cursor } : {}), ...(q.limit ? { limit: q.limit } : {}) },
     );
@@ -134,6 +142,20 @@ export class DeadlinesController {
     });
     return { dueAt: d.dueAt, reminders: d.reminders.map((r) => ({ label: r.label, at: r.at })) };
   }
+}
+
+/** `/api/v1/m0/holidays` (facultatif : `DeadlinesHttpOptions.holidays`). */
+@Controller('api/v1/m0')
+export class DeadlineHolidaysController {
+  constructor(@Inject(DEADLINES_HTTP_OPTIONS) private readonly opts: DeadlinesHttpOptions) {}
+
+  private ctx(req: unknown): RequestContext {
+    return this.opts.context(req);
+  }
+
+  private inTx<T>(ctx: RequestContext, fn: (c: RequestContext & { tx: TxClient }) => Promise<T>) {
+    return this.opts.prisma.$transaction((tx) => fn({ ...ctx, tx: tx as unknown as TxClient }));
+  }
 
   @Get('holidays')
   async holidays(@Req() req: unknown, @Query() query: unknown): Promise<HolidayView[]> {
@@ -166,7 +188,10 @@ export class DeadlinesHttpModule {
   static forRoot(options: DeadlinesHttpOptions): DynamicModule {
     return {
       module: DeadlinesHttpModule,
-      controllers: [DeadlinesController],
+      controllers: [
+        DeadlinesController,
+        ...(options.holidays === false ? [] : [DeadlineHolidaysController]),
+      ],
       providers: [{ provide: DEADLINES_HTTP_OPTIONS, useValue: options }],
     };
   }

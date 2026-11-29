@@ -14,21 +14,14 @@ import type {
   AuthzService,
   BiovigilModuleManifest,
   EntityTypeDef,
-  UUID,
 } from '@biovigil/contracts';
 import {
   PostgresAuditService,
   StaticEntityTypeRegistry,
   auditSystemContext,
 } from '@biovigil/audit';
-import {
-  PrismaObjectStore,
-  STORED_FILE_ENTITY_TYPE,
-  type ObjectBackend,
-} from '@biovigil/documents/storage';
+import { PrismaObjectStore, type ObjectBackend } from '@biovigil/documents/storage';
 import { PrismaEventBus } from '@biovigil/events';
-import { IDENTITY_ENTITY_TYPES } from '@biovigil/identity/authz';
-import { DOCUMENT_ENTITY_TYPES } from '@biovigil/documents/repository';
 import {
   EnvelopeEncryption,
   EnvelopePiiJsonSealer,
@@ -36,54 +29,17 @@ import {
   type KeyProvider,
 } from '@biovigil/security';
 import type { PrismaClient } from '@prisma/client';
+import { M0_ENTITY_TYPES } from './m0-manifest.js';
 
-const m0 = (
-  type: string,
-  opts: { piiPaths?: string[]; retentionClass: string; url: (id: UUID) => string },
-): EntityTypeDef => ({
-  module: 'm0',
-  type,
-  labelKey: `entities.m0.${type}`,
-  regulated: true,
-  piiPaths: opts.piiPaths ?? [],
-  retentionClass: opts.retentionClass,
-  urlPath: opts.url,
-  searchable: false,
-});
+export {
+  M0_DEADLINE_RULES,
+  M0_ENTITY_TYPES,
+  M0_MANIFEST,
+  uniqueEntityTypes,
+} from './m0-manifest.js';
 
-/** Référentiels de M0 (cibles des rattachements de documents), en attendant le lot M0-42. */
-const REFERENTIAL_TYPES = [
-  'product',
-  'presentation',
-  'substance',
-  'organization',
-  'partner',
-  'authorization',
-].map((t) =>
-  m0(t, { retentionClass: 'CORE_REFERENTIALS', url: (id) => `/referentials/${t}/${id}` }),
-);
-
-/**
- * Types d'entités de M0 connus de la piste d'audit (en attendant le manifeste de M0) : fichiers
- * stockés, utilisateurs (nom et courriel PII, Loi 25), attributions de rôles, référentiels,
- * documents, versions, étapes de signature, signatures et rendus.
- */
-export const M0_CORE_ENTITY_TYPES: readonly EntityTypeDef[] = [
-  m0(STORED_FILE_ENTITY_TYPE, { retentionClass: 'CORE_FILES', url: (id) => `/files/${id}` }),
-  m0('user', {
-    piiPaths: ['displayName', 'email'],
-    retentionClass: 'CORE_ACCESS_RECORDS',
-    url: (id) => `/admin/users/${id}`,
-  }),
-  m0('person', {
-    piiPaths: ['fullName', 'workEmail'],
-    retentionClass: 'CORE_REFERENTIALS',
-    url: (id) => `/referentials/person/${id}`,
-  }),
-  ...REFERENTIAL_TYPES,
-  ...IDENTITY_ENTITY_TYPES,
-  ...DOCUMENT_ENTITY_TYPES,
-];
+/** Types d'entités de M0 connus de la piste d'audit (manifeste de M0, `m0-manifest.ts`). */
+export const M0_CORE_ENTITY_TYPES: readonly EntityTypeDef[] = M0_ENTITY_TYPES;
 
 /** Options de {@link createPlatformServices}. */
 export interface PlatformServicesOptions {
@@ -106,6 +62,8 @@ export interface PlatformServices {
   events: PrismaEventBus;
   store: PrismaObjectStore;
   entityTypes: StaticEntityTypeRegistry;
+  /** Chiffrement en enveloppe des PII d'un JSON (instantanés signés, audit). */
+  sealer: EnvelopePiiJsonSealer;
 }
 
 /** Délègue à un `AuditService` construit plus tard (dépendance circulaire stockage ↔ audit). */
@@ -142,16 +100,17 @@ export function createPlatformServices(options: PlatformServicesOptions): Platfo
     audit: lateAudit(() => holder.audit as PostgresAuditService),
     ...(options.now ? { now: options.now } : {}),
   });
+  const sealer = new EnvelopePiiJsonSealer(encryption);
   const audit = new PostgresAuditService({
     db: options.db,
     authz: options.authz,
     entityTypes,
-    sealer: new EnvelopePiiJsonSealer(encryption),
+    sealer,
     storage: store,
     events,
     systemContext: () => auditSystemContext('api'),
     ...(options.now ? { now: options.now } : {}),
   });
   holder.audit = audit;
-  return { audit, events, store, entityTypes };
+  return { audit, events, store, entityTypes, sealer };
 }

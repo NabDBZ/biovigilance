@@ -4,6 +4,12 @@
 
 - 401 : `authenticationRequired()` lève `UNAUTHENTICATED` (contrats 0.3.0) ; `AUTHZ_SERVICE_TOKEN` = `CORE_SERVICE_TOKENS.authz`.
 
+## Non publié — INT-D1
+
+- `DevOidcIssuer` : option `port` (port fixe, `pnpm dev:all` : 4100) et page de choix du compte
+  synthétique quand aucun profil n'est imposé (`registerProfile` + `login_hint` ; liens échappés,
+  aucune saisie). Sans profil enregistré, comportement inchangé (refus `access_denied`).
+
 ## 0.1.0 (non publié) — M0-09 Coquille API Nest
 
 - Sous-chemin `@biovigil/identity/guard` : décorateurs `@RequirePermission()`, `@RequireAccess()`

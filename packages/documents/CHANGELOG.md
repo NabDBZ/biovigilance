@@ -2,6 +2,16 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — INT-D1
+
+- `DocumentRepository.getContent` (`GET /document-versions/{id}/content`, M0-35) : brouillon et
+  révision, ou contenu figé et champs fusionnés à partir de `in_review` ; `steps[].id` dans la vue
+  d'une version ; filtres `language` et `q` (numéro, titre) de la liste.
+- `CORE_SIGNATURE_STEP_RULE` est la règle publiée par le contrat (`CORE_SIGNATURE_STEP` de
+  `@biovigil/contracts`, lot M0-45) : la définition locale est retirée. Écart signalé : la preuve
+  `entity_state` des remises à zéro (rejet, retrait, échec de rendu) n'est pas acceptée par la
+  règle du contrat (demande `2026-11-29-m0-signature-step-preuve` ; l'API l'ajoute en attendant).
+
 ## Non publié
 
 ### M0-59c Suppression logique des rattachements

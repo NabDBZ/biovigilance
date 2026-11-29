@@ -30,6 +30,7 @@ export * from './service/db.js';
 export * from './service/rules.js';
 export * from './service/snapshot.js';
 export * from './service/service.js';
+export * from './service/entity-types.js';
 export * from './scheduler/dispatcher.js';
 export * from './scheduler/scheduler.js';
 export * from './scheduler/runner.js';

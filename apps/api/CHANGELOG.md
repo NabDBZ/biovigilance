@@ -9,6 +9,53 @@
 
 ## 0.1.0 (non publié)
 
+### INT-D1 Intégration D1
+
+- **Écran documentaire (M0-35)** : `GET /document-versions/{id}/content` (OpenAPI), filtres des
+  documents (`language`, `q`) et des échéances (`rule`, `entityType`, `entityId`), `steps[].id` ;
+  CORS avec témoins pour l'application web (`API_CORS_ORIGINS`, défaut `WEB_BASE_URL` en
+  développement et en test) ; retour de réauthentification par défaut
+  `<WEB_BASE_URL>/fr/documents/sign/callback`.
+- **Signatures (M0-25)** : `ApiAppOptions.esign` monte `EsignApiModule` sur les services de
+  plateforme réels ; le service injecte le cycle de vie (`biovigil:api:DocumentLifecycle`,
+  `ApiDocumentsModule` global) : `assertCanSign` au défi, `onSignatureApplied` dans la transaction
+  de la signature. Le dépôt lit et invalide les signatures par `EsignService`
+  (`lateSignatureRecords`) : l'accès direct provisoire `PrismaSignatureRecords` n'est plus utilisé
+  quand les signatures sont montées. `ESIGN_ENTITY_TYPES` au registre des types d'audit (doublon
+  `signature` du dépôt retiré). Variable `ESIGN_REAUTH_REDIRECT_URI` (défaut
+  `<WEB_BASE_URL>/fr/documents/sign/callback`, page de retour de l'écran E9) ; réauthentification en attente et preuves de déclaration dans
+  Redis si `REDIS_URL` est défini. Routes de réauthentification à l'OpenAPI
+  (`m0Api.M0_ESIGN_REAUTH_ROUTES`).
+- **Sessions (M0-12)** : politique `sessionPolicyOptions(...)` appliquée à la connexion (MFA
+  obligatoire, inactivité `session.idle_timeout_minutes` de 15 min par défaut, verrouillage après
+  5 échecs en 15 min) ; avec `AuthModuleOptions.redis` (`REDIS_URL` au démarrage), sessions
+  `RedisSessionStore` et verrou `RedisLoginLockout` partagés entre instances, sinon en mémoire.
+- **Comptes de service (M0-15)** : `ServiceAccountAuthenticator` dans le `CompositeAuthenticator`
+  (session, puis jeton `client_credentials`, puis bouchon de dev), configuré par
+  `SERVICE_ACCOUNT_ISSUER` et `SERVICE_ACCOUNT_AUDIENCE` (ou `AuthModuleOptions.serviceAccounts`) ;
+  monté seulement avec l'audit et le bus.
+- **Manifeste de M0** (`m0-core/platform/m0-manifest.ts`, `M0_MANIFEST`) : types d'entités des
+  paquets du socle sans doublon (signatures, référentiels `REFERENTIAL_ENTITY_TYPES`, tâches
+  `TASK_ENTITY_TYPES`, fichiers, utilisateurs, identité, documents), règles `CORE_DEADLINE_RULES`,
+  événements `core.*`, types de tâches de M0 ; enregistré au démarrage et validé.
+- **Référentiels et tâches (M0-42, M0-46)** : `ApiAppOptions.referentials` et `tasks` montent
+  `ReferentialsModule.forRoot()` et `TasksModule.forRoot()` (audit et bus exigés) ; leurs routes
+  (`m0Api.M0_ADDED_ROUTES`) sont servies dans l'OpenAPI.
+- **Échéances et notifications (M0-45, M0-47)** : `ApiAppOptions.deadlines` et `notifications`
+  montent `@biovigil/deadlines/nest` (sans `/holidays`, servi par les référentiels) et
+  `@biovigil/notifications/nest` sur les services réels (`PrismaDeadlineService` avec les règles
+  `CORE_*` du contrat et des manifestes, `PrismaNotificationService`) ; l'accès de chaque endpoint
+  est déclaré par l'API (catalogue M0 §7.2). Le cycle de vie documentaire planifie et clôt les
+  échéances `CORE_SIGNATURE_STEP` avec ce service.
+- **`CORE_SIGNATURE_STEP`** : règle du contrat (`M0_DEADLINE_RULES`), avec la preuve
+  `entity_state` ajoutée provisoirement (demande `2026-11-29-m0-signature-step-preuve`).
+- **Démarrage local** : `DEV_OIDC_ISSUER_URL` (émetteur OIDC de développement, refusé en
+  production et en validation) ; test de fumée `test/smoke.test.ts` (API réelle par
+  `assembleApi`, base jetable, HTTP : santé, endpoint protégé, connexion OIDC, OpenAPI des
+  modules D1).
+- `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
+  l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
+
 ### M0-09 Coquille API Nest
 
 - NestJS 11 sur Fastify ; `CoreModule.forRoot` (global) : intergiciel `RequestContext`

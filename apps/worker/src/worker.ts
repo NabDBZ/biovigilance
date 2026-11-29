@@ -3,10 +3,15 @@
  * échéances (manquements, rappels, escalades) et notifications (pont des rappels et escalades,
  * envoi des courriels en file, résumé quotidien).
  *
- * **Audit** : `packages/audit` (M0-17) n'est pas encore sur `main`. Le travailleur reçoit un
- * `AuditService` ; à défaut, {@link UnavailableAuditService} refuse toute écriture auditée, si
- * bien qu'aucun manquement, rappel ou escalade n'est enregistré sans audit (`CLAUDE.md` §2).
- * Intégration à faire : brancher l'implémentation de `@biovigil/audit` dans `main.ts`.
+ * **Audit** : `main.ts` branche la piste réelle de `@biovigil/audit` (`PostgresAuditService`,
+ * `m0-core/audit`) sur le bus du travailleur et enregistre les tâches `AUDIT_JOBS` (ancrage
+ * horaire, vérification quotidienne). Sans audit configuré (production sans coffre de clés,
+ * KEK locales absentes), {@link UnavailableAuditService} refuse toute écriture auditée : aucun
+ * manquement, rappel ou escalade n'est enregistré sans audit (`CLAUDE.md` §2).
+ *
+ * **Rendus PDF/A** : la file reste en processus dans l'API (`InProcessRenditionQueue`) ; la
+ * déplacer ici demande le dépôt documentaire, le cycle de vie et le moteur dans le travailleur et
+ * une file partagée (à faire).
  *
  * @packageDocumentation
  */
@@ -16,12 +21,14 @@ import {
   type AuditService,
   type BiovigilModuleManifest,
   type Clock,
+  type EventBus,
 } from '@biovigil/contracts';
 import { connectionFromUrl, type EventsRuntime } from '@biovigil/events';
 import type { DeadlineAlertDispatcher, TickReport } from '@biovigil/deadlines';
 import { CORE_NOTIFICATION_TEMPLATES, type EmailTransport } from '@biovigil/notifications';
 import { createDeadlinesWorker, type DeadlinesWorker } from './m0-core/deadlines/index.js';
 import { MODULE_MANIFESTS, m0WorkerManifest } from './m0-core/manifest.js';
+import { AuditJobsRunner, type AuditJobTarget } from './m0-core/audit/index.js';
 import {
   createNotificationsWorker,
   type NotificationsWorker,
@@ -55,6 +62,11 @@ export interface WorkerOptions {
   prisma: PrismaClient;
   redisUrl: string;
   audit?: AuditService;
+  /**
+   * Audit construit sur le bus du travailleur (audit réel : le bus publie les résultats de
+   * vérification par l'outbox) ; `jobs` reçoit les tâches `AUDIT_JOBS`. Ignoré si `audit` est fourni.
+   */
+  platform?: (bus: EventBus) => { audit: AuditService; jobs?: AuditJobTarget };
   clock?: Clock;
   /** Manifestes supplémentaires (modules chargés). */
   manifests?: readonly BiovigilModuleManifest[];
@@ -79,6 +91,10 @@ export interface Worker {
   events: EventsRuntime;
   deadlines: DeadlinesWorker;
   notifications: NotificationsWorker;
+  /** Tâches planifiées de l'audit (absentes sans audit réel). */
+  auditJobs?: AuditJobsRunner;
+  /** Audit utilisé (réel, fourni, ou indisponible). */
+  audit: AuditService;
   start(): Promise<void>;
   close(): Promise<void>;
 }
@@ -113,10 +129,20 @@ export function createWorker(opts: WorkerOptions): Worker {
     ...(opts.emailEveryMs ? { everyMs: opts.emailEveryMs } : {}),
     ...(opts.onError ? { onError: opts.onError } : {}),
   });
+  const platform = opts.audit ? undefined : opts.platform?.(events.bus);
+  const audit = opts.audit ?? platform?.audit ?? new UnavailableAuditService();
+  const auditJobs = platform?.jobs
+    ? new AuditJobsRunner({
+        service: platform.jobs,
+        connection,
+        ...(opts.queuePrefix ? { queueName: `${prefix}-audit` } : {}),
+        ...(opts.onError ? { onError: opts.onError } : {}),
+      })
+    : undefined;
   const deadlines = createDeadlinesWorker({
     prisma: opts.prisma,
     bus: events.bus,
-    audit: opts.audit ?? new UnavailableAuditService(),
+    audit,
     connection,
     dispatcher: opts.dispatcher ?? notifications.deadlineDispatcher,
     ...(opts.clock ? { clock: opts.clock } : {}),
@@ -130,16 +156,20 @@ export function createWorker(opts: WorkerOptions): Worker {
     events,
     deadlines,
     notifications,
+    ...(auditJobs ? { auditJobs } : {}),
+    audit,
     async start() {
       if (started) return;
       started = true;
       events.start();
       await deadlines.runner.start();
       await notifications.runner.start();
+      await auditJobs?.start();
     },
     async close() {
       await deadlines.runner.close();
       await notifications.runner.close();
+      await auditJobs?.close();
       await events.close();
     },
   };
