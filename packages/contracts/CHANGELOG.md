@@ -2,6 +2,37 @@
 
 Versionnement sémantique ; voir `.changeset/README.md`. Les changements non publiés sont dans `.changeset/*.md`.
 
+## Non publié
+
+### M2-02 Contrats de M2 (changeset `m2-contrats`)
+
+- `m2/` (sous-chemin `./m2` à exposer par M0) : 37 énumérations du modèle M2 §5, DTO stricts de l'API (`/api/v1/m2`, aucune PII : M2 §5), 67 routes `M2_ROUTES` (§7), 43 permissions `m2.*` (§4), 9 flags `m2.*` (INT-15, valeurs prudentes), API consommées (`m2/consumed.ts` : référence au contrat M1 `GET /api/v1/m1/aggregate/cases`, DC-M2-03).
+- `events/m2.ts` : les 29 événements `safety.*` du registre 04 §3.3.
+- `deadlines/m2.ts` : 28 règles `M2_*` construites depuis `RULE_CODE_REGISTRY`, classe de conservation `M2_RETENTION_25Y` (INT-10), calculs `computePeriods`, `findPeriodGaps`, `validateNoGap`, `addHoursUtc`, `dueCalendarDays`, `addMonthsToDate`, `asrFinalizeDays` ; variantes non représentables dans `M2_RULE_VARIANTS` (demande `2026-11-28-m2-variantes-echeance`).
+- `M2_MANIFEST` : 28 abonnements (13 de la colonne 3, 15 de la colonne 4) ; lint des registres vert.
+
+### M3-02 Contrats de M3 (changeset `m3-contrats`)
+
+- `m3/` (sous-chemin `./m3` à exposer par M0) : 19 énumérations (M3 §5), DTO stricts (`/api/v1/m3` ; seule PII : `correspondingAuthorContact`, marquée `pii()` et masquée en sortie), 37 routes `M3_ROUTES` (§7) dont `GET /period-summary` sans PII avec `asOf`, 26 permissions `m3.*`, 7 flags `m3.*` ; règles codées `computeLiteratureDay0` (§3.2), `attributeProduct` (§3.4), `dedupeKey`, `normalizeDoi`, `fingerprintSource` (§3.3) ; API consommées (DC-M3-01, DC-M3-02, DC-M3-03) par référence aux contrats M1 et M0.
+- `events/m3.ts` : les 9 événements `literature.*`.
+- `deadlines/m3.ts` : 10 règles `M3_*` depuis `RULE_CODE_REGISTRY`, classe `M3_LIT_RETENTION_25Y`, `nextWindow`, `coverageGaps`, `splitWindowIfOver`.
+- `M3_MANIFEST` : 9 abonnements (6 de la colonne 3, 3 de la colonne 4) ; lint des registres vert.
+
+### M5-02 Contrats de M5 (changeset `m5-contrats`)
+
+- `m5/` (sous-chemin `./m5` à exposer par M0) : 28 énumérations (M5 §5.1, CR-M5-01), DTO stricts (`/api/v1/m5` ; seule PII : contacts des concédants, marqués `pii()` et masqués ; conditions financières réservées à `m5.deal.financials` ; tableau de bord et indicateurs agrégés avec `asOf`), 55 routes `M5_ROUTES` (§7), 31 permissions `m5.*` (CR-M5-03 : `executive_reader` en lecture seule), 5 flags `m5.*`.
+- `events/m5/` : 35 événements (20 `homologation.*`, 15 `regwatch.*`, CR-M5-04).
+- `deadlines/m5.ts` : 21 règles `M5_*` depuis `RULE_CODE_REGISTRY` (`offset_before`, `anchor` annuelle, `business_days`), gabarit `m5HcClockRule` (`M5_HC_CLOCK_<code>`), `M5_PENDING_RULES` (`M5_RSD_IMPORT_PERMIT_EXPIRY`, demande `2026-11-28-m5-formes-echeance`), `M5_RULE_VARIANTS`.
+- `M5_MANIFEST` : 28 abonnements (6 de la colonne 3, 22 de la colonne 4) ; lint des registres vert.
+
+### M7-04 Contrats de M7 (changeset `m7-contrats`)
+
+- `m7/` (sous-chemin `./m7` à exposer par M0) : énumérations (M7 §3, §5), DTO stricts (`/api/v1/m7` ; PII : textes libres des incidents Loi 25 et noms des inspecteurs, marqués `pii()` et masqués ; tableau GVP agrégé avec `asOf`), 89 routes `M7_ROUTES` (§7 ; sessions inspecteur déléguées à M0, `/inspector/unmask` retiré), 35 permissions `m7.*` (`employee` : changement, déviation, incident, formation ; comptes de service `m7.ci.sync`, `m7.release.gate`), 3 flags `m7.*`.
+- `events/m7/` : 26 événements, un fichier par préfixe (`validation`, `quality`, `training`, `inspection`, `privacy`, `continuity`).
+- `deadlines/m7.ts` : 17 règles `M7_*` depuis `RULE_CODE_REGISTRY`, barrières `M7_BARRIERS`, classe `M7_INCIDENT_REGISTER_RETENTION` (5 ans), `M7_PENDING_RULES` (`M7_NEW_HIRE_TRAINING`, demande `2026-11-28-m7-formes-echeance`), `M7_RULE_VARIANTS`.
+- `M7_MANIFEST` : 69 abonnements (13 de la colonne 3, 56 de la colonne 4) ; lint des registres vert.
+- `tools/contracts` : `lint:registry` collecte les sous-chemins `m2`, `m3`, `m5`, `m7` et lint les manifestes réels des 7 modules métier ; le test des outils exclut les règles en attente (`M5_PENDING_RULES`, `M7_PENDING_RULES`).
+
 ## 0.2.0 — M0-59b Contrats 0.2.0 : décisions de la vague 0 (2026-11-28)
 
 Publie les changesets `m0-05-catalogue-evenements`, `m1-01-contrats`, `m4-00-contrats`, `m6-02-contrats` et `m0-59b-contrats-0-2` (décisions de `docs/contract-requests/DECISIONS_2026-11-28.md`). Version **mineure** : ajouts compatibles (voir « Compatibilité »).
