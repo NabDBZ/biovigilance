@@ -562,6 +562,53 @@ export interface MonthlyReportLineRow {
   varianceIncidentIds: UUID[];
 }
 
+// ───────────────────────────── Retours et commandes écrites (M4-10) ─────────────────────────────
+
+export interface WrittenOrderRow {
+  id: UUID;
+  number: string;
+  counterpartyId: UUID;
+  basis: string;
+  forDestruction: boolean;
+  orderDate: Day;
+  signedByPersonId: UUID;
+  signatureId: UUID;
+  documentVersionId: UUID | null;
+  lines: JsonValue;
+  retentionUntil: Day;
+}
+
+export interface ReturnRow {
+  id: UUID;
+  number: string;
+  type: string;
+  customerId: UUID;
+  recallId: UUID | null;
+  controlled: boolean;
+  writtenOrderId: UUID | null;
+  authorizationNo: string | null;
+  receivedAt: Iso | null;
+  receivedById: UUID | null;
+  qpPresentPersonId: UUID | null;
+  tamperEvident: boolean | null;
+  qaEvaluation: string | null;
+  qaDecisionById: UUID | null;
+  qaDecisionAt: Iso | null;
+  disposition: string | null;
+  incidentId: UUID | null;
+  status: string;
+  createdAt: Iso;
+}
+
+export interface ReturnLineRow {
+  id: UUID;
+  returnId: UUID;
+  lotId: UUID;
+  qtyDeclared: number;
+  qtyReceived: number | null;
+  discrepancy: number | null;
+}
+
 /** Tables de M4 (nom du délégué Prisma → ligne). */
 export interface M4Tables {
   m4ImportBatch: ImportBatchRow;
@@ -596,6 +643,9 @@ export interface M4Tables {
   m4DestructionLine: DestructionLineRow;
   m4RsdMonthlyReport: MonthlyReportRow;
   m4RsdMonthlyReportLine: MonthlyReportLineRow;
+  m4WrittenOrder: WrittenOrderRow;
+  m4Return: ReturnRow;
+  m4ReturnLine: ReturnLineRow;
 }
 
 /** Nom d'une table de M4. */

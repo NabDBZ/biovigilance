@@ -1,5 +1,17 @@
 # Changelog — @biovigil/api
 
+## Non publié — INT-D2 socle, compléments (2026-11-29)
+
+- `SearchRecordService` (DC-M3-03, demandes `m3-montage-api` §1 et `m5-api-d6`) :
+  `PrismaSearchRecordService` (ajout seul, audité `create` dans la transaction de l'appelant,
+  lecture paginée par curseur, `core.search.use`) publié sous `CORE_SERVICE_TOKENS.searchRecords` ;
+  type d'entité d'audit `m0/search_record` (conservation `PV_RECORDS_25Y`).
+- `PlatformTokensModule` : `CORE_SERVICE_TOKENS.storage` et `settings` (valeurs prudentes des
+  manifestes tant que le service de configuration n'est pas livré) ; tests `platform-tokens`.
+- Validation des manifestes : `conditionalRoles` admis dans les permissions des modules.
+- Montage de M1 et M6 (`modules/m1.ts`, `modules/m6.ts`), processeur des transmissions de M6 dans
+  l'API ; démo D2 sur la pile réelle (`tests/acceptance/m1/d2-pile-reelle`).
+
 ## Non publié — M0-14 Utilisateurs et rapport d'accès (2026-11-29)
 
 - `GET /users`, `GET /users/{id}` (`core.user.manage`) : comptes, statuts, attributions de rôles

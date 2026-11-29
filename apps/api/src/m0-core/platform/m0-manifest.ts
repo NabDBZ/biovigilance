@@ -75,6 +75,8 @@ export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
   }),
   ...IDENTITY_ENTITY_TYPES,
   ...DOCUMENT_ENTITY_TYPES,
+  // Trace des recherches réglementaires (DC-M3-03) : preuve de veille, conservation PV.
+  m0('search_record', { retentionClass: 'PV_RECORDS_25Y', url: () => '/search-records' }),
 ]);
 
 /**
