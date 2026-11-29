@@ -13,7 +13,9 @@ describe('Fiche d’enregistrement d’un produit', () => {
       strengths: ['10 mg', '20 mg'],
     });
     const r = await productRegistration(t.platform, t.store, t.authorizations, ra, productId);
-    expect(r.presentations.map((p) => p.presentationId).sort()).toEqual([...presentationIds].sort());
+    expect(r.presentations.map((p) => p.presentationId).sort()).toEqual(
+      [...presentationIds].sort(),
+    );
     expect(r.presentations.every((p) => p.din === null)).toBe(true);
     expect(r.authorizations).toEqual([]);
     await expect(
