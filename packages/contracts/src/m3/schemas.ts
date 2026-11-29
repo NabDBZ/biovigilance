@@ -426,9 +426,27 @@ export const m3ScreeningSchema = z
   })
   .strict();
 
+/** Entrée de l'assistant d'attribution du produit (§3.4, `attributeProduct`). */
+export const m3AttributionInputSchema = z
+  .object({
+    sameActiveIngredient: z.boolean().optional(),
+    authorSuspectsProduct: z.boolean().optional(),
+    citedBrand: z.enum(['biomed', 'other_mah', 'licensor_identical', 'none']).optional(),
+    eventCountryMarketedByBiomed: z.boolean().optional(),
+    dosageFormMarketedByBiomed: z.boolean().optional(),
+    exposureBeforeFirstSale: z.boolean().optional(),
+  })
+  .strict();
+
 /** Issue proposée (jour 0 calculé par le serveur, §3.2). */
 export const m3OutcomeProposalSchema = z
   .object({
+    /**
+     * Entrée de l'assistant d'attribution : le serveur calcule `presumedOwnProduct` et le critère
+     * d'exclusion par `attributeProduct` (demande 2026-11-29-m3-montage-api §6). Absent : produit
+     * présumé Biomed, marque non identifiée (valeur prudente, REQ-M3-011).
+     */
+    attribution: m3AttributionInputSchema.optional(),
     substanceId: uuidSchema,
     type: e.m3OutcomeTypeSchema,
     presentationIds: z.array(uuidSchema).default([]),
@@ -451,6 +469,11 @@ export const m3OutcomeProposalSchema = z
 
 /** Corps de `POST /articles/:id/outcomes`. */
 export const m3OutcomesBodySchema = z.array(m3OutcomeProposalSchema).min(1).max(100);
+
+/** Requête de `GET /outcomes`. */
+export const m3OutcomeListQuerySchema = z
+  .object({ substanceId: uuidSchema.optional(), type: e.m3OutcomeTypeSchema.optional() })
+  .strict();
 
 /** Vue `ArticleOutcome`. */
 export const m3OutcomeSchema = z

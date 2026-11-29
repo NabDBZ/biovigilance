@@ -19,6 +19,7 @@ import type { IsoDate, RequestContext, TxRequestContext, UUID } from '@biovigil/
 import {
   M3_MAX_RESULTS_PER_RUN,
   M3_SEARCH_FREQUENCY_DAYS,
+  m3SearchCycleVariant,
   addDays,
   literatureRunCompleted,
   literatureRunFailed,
@@ -441,7 +442,10 @@ export class RunService {
         });
       }
       await meetM3(this.p, tctx, runRef(run.id), 'M3_LIT_MANUAL_IMPORT', { ref: record.id });
-      const shift = strategy.frequencyDays - M3_SEARCH_FREQUENCY_DAYS.default;
+      // Fréquence 1 à 14 j : variante déclarée de la règle ; au-delà (justification signée) :
+      // jour 0 décalé, justifié dans la note.
+      const variant = m3SearchCycleVariant(strategy.frequencyDays);
+      const shift = variant ? 0 : strategy.frequencyDays - M3_SEARCH_FREQUENCY_DAYS.default;
       const deadline = await scheduleM3(
         this.p,
         tctx,
@@ -450,9 +454,10 @@ export class RunService {
         addDays(done.windowTo, shift),
         {
           ownerRole: 'pv_specialist',
+          ...(variant ? { variant } : {}),
           ...(shift !== 0
             ? {
-                note: `windowTo ${done.windowTo} + fréquence ${strategy.frequencyDays} j (jour 0 décalé de ${shift} j, demande 2026-11-29-m3-montage-api §2)`,
+                note: `windowTo ${done.windowTo} + fréquence ${strategy.frequencyDays} j (au-delà de 14 j : jour 0 décalé de ${shift} j)`,
               }
             : {}),
         },

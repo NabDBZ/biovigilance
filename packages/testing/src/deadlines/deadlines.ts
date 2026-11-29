@@ -25,6 +25,7 @@ import {
   deadlineMetEvidenceSchema,
   deadlineRuleDefSchema,
   isoDateSchema,
+  resolveRuleVariant,
   scheduleInputSchema,
   type DeadlineComputationResult,
   type DeadlineMetEvidence,
@@ -341,7 +342,7 @@ export class InMemoryDeadlineService implements DeadlineService {
     input: ScheduleInput,
   ): Promise<DeadlineView> {
     const parsed = parseOrFail(scheduleInputSchema, input);
-    const rule = this.requireRule(parsed.rule);
+    const rule = resolveRuleVariant(this.requireRule(parsed.rule), parsed.variant);
     this.requireOwner(rule);
     // Idempotent sur (rule, entity, day0).
     const existing = [...this.s.records.values()].find(

@@ -656,6 +656,11 @@ export const m2DetectionRunSchema = z
   })
   .strict();
 
+/** Chaîne de requête de `GET /detection-runs` (journal d'exécution). */
+export const m2DetectionRunListQuerySchema = pageRequestQuerySchema
+  .extend({ ruleId: uuidSchema.optional(), substanceId: uuidSchema.optional() })
+  .strict();
+
 /** Corps de `POST /detection-runs/:id/review` (PSQ). */
 export const m2DetectionRunReviewBodySchema = z
   .object({
@@ -688,8 +693,37 @@ export const m2SafetyMeetingSchema = z
     attendeeIds: z.array(uuidSchema),
     signalIds: z.array(uuidSchema),
     minutesDocumentId: uuidSchema.nullable(),
+    /** Procès-verbal signé (version `signed` ou `approved`), si connu. */
+    minutesSigned: z.boolean().optional(),
     ...audit,
   })
+  .strict();
+
+/** Ordre du jour généré d'une réunion d'innocuité (signaux à revoir, §3.3 étape 7). */
+export const m2SafetyMeetingAgendaSchema = z
+  .object({
+    asOf: isoInstantSchema,
+    lastMeetingAt: isoInstantSchema.nullable(),
+    nextMeetingDueAt: isoInstantSchema.nullable(),
+    items: z.array(
+      z
+        .object({
+          signalId: uuidSchema,
+          number: m2NumberSchema,
+          title: z.string(),
+          status: e.m2SignalStatusSchema,
+          priority: e.m2PrioritySchema.nullable(),
+          /** Motif d'inscription : signal ouvert, décision ou clôture depuis la dernière réunion. */
+          reason: z.enum(['open', 'decided_since_last', 'closed_since_last', 'overdue']),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+/** Corps de `POST /safety-meetings/:id/minutes` (procès-verbal `TPL-M2-MINUTES`). */
+export const m2SafetyMeetingMinutesBodySchema = z
+  .object({ language: localeSchema.default('fr'), decisions: text })
   .strict();
 
 // ───────────────────────────── Autorités et veille étrangères ─────────────────────────────
@@ -726,8 +760,16 @@ export const m2ForeignAuthoritySchema = z
     hcListVersion: isoDateSchema,
     active: z.boolean(),
     inactiveJustification: z.string().nullable(),
+    /** Dernière exécution (grille de l'écran de veille). */
+    lastRunAt: isoInstantSchema.nullable().optional(),
+    lastRunStatus: e.m2WatchRunStatusSchema.nullable().optional(),
+    /** Échéance du cycle en cours (`M2_FOREIGN_WATCH_CYCLE`). */
+    nextDueAt: isoInstantSchema.nullable().optional(),
   })
   .strict();
+
+/** Corps de `POST /foreign-watch/inbox/:id/dismiss` (élément écarté au tri). */
+export const m2ForeignWatchItemDismissBodySchema = z.object({ reason: text }).strict();
 
 /** Corps de `POST /foreign-watch-runs` (revue manuelle avec preuve). */
 export const m2ForeignWatchRunBodySchema = z
@@ -1024,6 +1066,20 @@ export const m2RmpSchema = z
   })
   .strict();
 
+/** Documents d'un PGR (§3.6 étape 2 ; gabarits `TPL-M2-RMP-*` et `TPL-M2-CSO-TRMP`). */
+export const M2_RMP_DOCUMENT_KINDS = [
+  'body',
+  'csa',
+  'summary_fr',
+  'summary_en',
+  'note_to_reviewer',
+] as const;
+
+/** Corps de `POST /rmps/:id/documents`. */
+export const m2RmpDocumentBodySchema = z
+  .object({ kind: z.enum(M2_RMP_DOCUMENT_KINDS), language: localeSchema.default('fr') })
+  .strict();
+
 /** Corps de `POST /rmps/:id/transition` (vers `approved_internal` : e-sign `approved`). */
 export const m2RmpTransitionBodySchema = m2TransitionBodySchema(e.m2RmpStatusSchema);
 
@@ -1113,6 +1169,27 @@ export const m2RiskCommCreateBodySchema = z
 /** Corps de `POST /risk-communications/:id/transition`. */
 export const m2RiskCommTransitionBodySchema = m2TransitionBodySchema(e.m2RiskCommStatusSchema);
 
+/** Corps de `PATCH /risk-communications/:id` (versions finales FR et EN, plans). */
+export const m2RiskCommPatchBodySchema = z
+  .object({
+    finalFrVersionId: uuidSchema.optional(),
+    finalEnVersionId: uuidSchema.optional(),
+    distributionPlan: z
+      .object({
+        groups: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).min(1),
+        methods: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).min(1),
+      })
+      .strict()
+      .optional(),
+    effectivenessPlan: text.optional(),
+  })
+  .strict();
+
+/** Corps de `POST /risk-communications/:id/draft` (brouillon `TPL-M2-HPRC`, filigrane ÉBAUCHE). */
+export const m2RiskCommDraftBodySchema = z
+  .object({ language: localeSchema.default('fr') })
+  .strict();
+
 /** Corps de `POST /risk-communications/:id/distribution-report`. */
 export const m2DistributionReportBodySchema = z
   .object({
@@ -1168,6 +1245,35 @@ export const m2DashboardSchema = z
       })
       .strict(),
     upcomingDeadlines: z.array(deadlineViewSchema),
+    /**
+     * Dossiers ouverts (§9 écran 1) : état, échéance la plus proche (compte à rebours), responsable
+     * et prochaine action (clé i18n `m2.next_actions.*`).
+     */
+    dossiers: z.array(
+      z
+        .object({
+          kind: z.enum([
+            'report',
+            'hc_request',
+            'signal',
+            'foreign_action',
+            'notice',
+            'rmp',
+            'risk_communication',
+          ]),
+          id: uuidSchema,
+          number: m2NumberSchema,
+          title: z.string(),
+          status: z.string().regex(/^[a-z][a-z0-9_]*$/),
+          dueAt: isoInstantSchema.nullable(),
+          rule: m2RuleCodeSchema.nullable(),
+          /** Règle en heures : compte à rebours à la minute. */
+          hourly: z.boolean(),
+          ownerRole: z.string().regex(/^[a-z][a-z0-9_]*$/),
+          nextAction: z.string().regex(/^[a-z][a-z0-9_]*$/),
+        })
+        .strict(),
+    ),
   })
   .strict();
 
@@ -1194,6 +1300,45 @@ export const m2KpiResponseSchema = z
 /** Corps de `POST /inspection-packages`. */
 export const m2InspectionPackageBodySchema = z
   .object({ substanceId: uuidSchema.optional(), from: isoDateSchema, to: isoDateSchema })
+  .strict();
+
+/** Paramètre `:job` de `POST /jobs/:job/run`. */
+export const m2JobParamsSchema = z.object({ job: e.m2JobSchema }).strict();
+
+/** Bilan d'une tâche de fond (compteurs nommés, jamais de PII). */
+export const m2JobRunResultSchema = z
+  .object({
+    job: e.m2JobSchema,
+    ranAt: isoInstantSchema,
+    counts: z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), count),
+  })
+  .strict();
+
+/** Vue `GET /inspection-packages/:id` (index et paquet). */
+export const m2InspectionPackageSchema = z
+  .object({
+    jobId: uuidSchema,
+    status: z.enum(['completed', 'index_only']),
+    from: isoDateSchema,
+    to: isoDateSchema,
+    substanceId: uuidSchema.nullable(),
+    generatedAt: isoInstantSchema,
+    indexDocumentId: uuidSchema,
+    /** ZIP PDF/A (service d'export de M0) ; absent si le service n'est pas monté. */
+    packageFileId: uuidSchema.nullable(),
+    packageSha256: sha256HexSchema.nullable(),
+    items: z.array(
+      z
+        .object({
+          kind: z.string().regex(/^[a-z][a-z0-9_]*$/),
+          number: z.string(),
+          status: z.string(),
+          at: isoInstantSchema,
+          documentVersionId: uuidSchema.nullable(),
+        })
+        .strict(),
+    ),
+  })
   .strict();
 
 /** Réponse `202` de `POST /inspection-packages` (ZIP PDF/A + index produit par un travail). */

@@ -1,0 +1,171 @@
+{
+  "code": "TPL-M2-RMP-CSA",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Addenda canadien au plan de gestion des risques (ACS)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné (données synthétiques en test). À remplacer par le gabarit ou formulaire officiel de Santé Canada dès sa réception, le cas échéant (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "PGR : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.number"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — version "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.version"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Substance : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.substance"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Contexte canadien (épidémiologie, utilisation)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.canadian_context"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Préoccupations de sécurité"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.concerns",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Activités de pharmacovigilance et d’atténuation au Canada"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.commitments",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Écarts avec le PGR de référence"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.differences"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

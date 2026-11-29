@@ -8,7 +8,7 @@
  * @packageDocumentation
  */
 import type { EsignProof, JsonValue, RequestContext, UUID } from '@biovigil/contracts';
-import { M4_DEADLINE_RULES } from '@biovigil/contracts/m4';
+import { M4_DEADLINE_RULES, M4_TASK_TYPES } from '@biovigil/contracts/m4';
 import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
 import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing/business';
 import { InMemoryM4FlagSource, M4Flags } from '../common/flags.js';
@@ -69,7 +69,9 @@ export function createM4TestBed(
       actor: { roles: ['qa'] },
     });
   const clock = core.clock as FakeClock;
-  const biz = opts.biz ?? createInMemoryBusiness({ core, rules: M4_DEADLINE_RULES });
+  const biz =
+    opts.biz ??
+    createInMemoryBusiness({ core, rules: M4_DEADLINE_RULES, taskTypes: M4_TASK_TYPES });
   const flagSource = new InMemoryM4FlagSource();
   const designations = new Map<string, string[]>();
   const submissions = opts.submissions ?? new RecordingSubmissionPort();

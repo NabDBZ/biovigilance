@@ -5,8 +5,8 @@
  * rapports, gel des données passé la DLP, échéances de finalisation. Ce module ne fait
  * qu'ordonnancer ; {@link InlineM2AsrScheduler} rejoue le même cycle sans Redis.
  *
- * Branchement : le travailleur n'a pas de registre des modules ; à brancher dans `worker.ts`
- * par l'orchestrateur (une ligne, voir le rapport du lot M2-04).
+ * Branchement : `apps/worker/src/modules/m2.ts` (registre `WORKER_MODULES`) ; le processeur
+ * appelle `POST /api/v1/m2/jobs/asr_tick/run` (compte de service), qui exécute `AsrScheduler.tick`.
  *
  * @packageDocumentation
  */

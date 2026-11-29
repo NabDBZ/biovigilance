@@ -52,6 +52,28 @@ def resolve_json(path):
         f.write("\n")
 
 
+def _module_key(line):
+    m = re.search(r"m(\d+)", line)
+    return (int(m.group(1)) if m else 99, line)
+
+
+def resolve_union_hunks(path):
+    """Registres : chaque bloc en conflit n'ajoute que des lignes ; on garde l'union triée M1 → M8."""
+    text = open(path).read()
+
+    def merge(m):
+        lines = []
+        for line in (m.group(1) + m.group(2)).splitlines(keepends=True):
+            if line not in lines:
+                lines.append(line)
+        return "".join(sorted(lines, key=_module_key))
+
+    text = re.sub(r"<<<<<<< [^\n]*\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n", merge, text, flags=re.S)
+    if "<<<<<<<" in text or re.search(r"\[\s*(//[^\n]*\n\s*)?\];", text.split("MODULES")[1] if "MODULES" in text else ""):
+        pass
+    open(path, "w").write(text)
+
+
 def resolve_registry(path):
     ours, theirs = show(2, path), show(3, path)
     imports = sorted(
@@ -90,6 +112,7 @@ def main():
     )
     unresolved = [p for p in git("diff", "--name-only", "--diff-filter=U").split() if p]
     lock = False
+    regen = False
     for p in unresolved:
         if p.endswith("CHANGELOG.md"):
             resolve_changelog(p, branch)
@@ -98,8 +121,16 @@ def main():
             continue
         elif p.startswith("packages/i18n/messages/") and p.endswith(".json"):
             resolve_json(p)
-        elif p == "apps/api/src/modules/index.ts":
-            resolve_registry(p)
+        elif p in ("apps/api/src/modules/index.ts", "apps/worker/src/modules/index.ts"):
+            resolve_union_hunks(p)
+        elif p == "docs/validation/traceability/derogations.json":
+            # Cliquet : la liste de main ne fait que diminuer ; la régénération retire les inutiles.
+            git("checkout", "--ours", p)
+            regen = True
+        elif p.startswith("docs/validation/"):
+            # Fichiers générés : régénérés après la fusion.
+            git("checkout", "--theirs", p)
+            regen = True
         else:
             print(f"CONFLIT NON RÉSOLU : {p}")
             sys.exit(2)
@@ -107,6 +138,12 @@ def main():
     if lock or "pnpm-lock.yaml" in unresolved:
         git("checkout", "--theirs", "pnpm-lock.yaml", check=False)
     subprocess.run(["pnpm", "install"], capture_output=True, text=True)
+    if regen:
+        subprocess.run(
+            ["pnpm", "--filter", "@biovigil/tools-traceability", "exec", "tsx", "src/cli.ts",
+             "generate", "--prune-derogations"],
+            capture_output=True, text=True,
+        )
     git("add", "-A")
     if r.returncode != 0 and not unresolved:
         print(r.stdout + r.stderr)

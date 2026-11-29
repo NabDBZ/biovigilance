@@ -41,7 +41,15 @@
       "types": "./dist/editor/core/react/index.d.ts",
       "default": "./dist/editor/core/react/index.js"
     },
-    "./editor/editor.css": "./src/editor/core/react/editor.css"
+    "./editor/editor.css": "./src/editor/core/react/editor.css",
+    "./package": {
+      "types": "./dist/package/index.d.ts",
+      "default": "./dist/package/index.js"
+    },
+    "./retention": {
+      "types": "./dist/retention/index.d.ts",
+      "default": "./dist/retention/index.js"
+    }
   },
   "sideEffects": [
     "*.css"
@@ -72,6 +80,7 @@
     "@tiptap/react": "3.33.1",
     "@tiptap/starter-kit": "3.33.1",
     "docx": "9.15.3",
+    "jszip": "3.10.1",
     "pdf-lib": "1.17.1",
     "zod": "3.25.76"
   },
@@ -111,7 +120,6 @@
     "eslint": "9.39.5",
     "globals": "16.5.0",
     "jsdom": "30.1.3",
-    "jszip": "3.10.1",
     "mammoth": "1.13.0",
     "pg": "8.16.3",
     "prisma": "6.19.3",

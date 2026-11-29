@@ -1,0 +1,121 @@
+{
+  "code": "TPL-M2-HPRC-DIST",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Risk communication distribution report (14 days)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template (synthetic data in tests). Replace with the official Health Canada template or form upon receipt, where applicable (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Communication: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dissemination date: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hprc.disseminated_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Target groups: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "dist.groups"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Methods: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "dist.methods"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Number of recipients: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "dist.recipients"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Correspondence: riskcommunications-communicationdesrisques@hc-sc.gc.ca"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "code": "TPL-M2-RMP-CSA",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Canadian-specific addendum to the risk management plan (CSA)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template (synthetic data in tests). Replace with the official Health Canada template or form upon receipt, where applicable (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "RMP: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.number"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — version "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.version"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Substance: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.substance"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Canadian context (epidemiology, use)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.canadian_context"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Safety concerns"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.concerns",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Pharmacovigilance and risk minimisation activities in Canada"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.commitments",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Differences from the reference RMP"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.differences"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

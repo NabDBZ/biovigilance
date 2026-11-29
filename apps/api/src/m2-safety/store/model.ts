@@ -30,6 +30,7 @@ export interface M2Models {
   meeting: P.M2SafetyMeeting;
   foreignAuthority: P.M2ForeignAuthority;
   foreignWatchRun: P.M2ForeignWatchRun;
+  foreignWatchItem: P.M2ForeignWatchItem;
   foreignAction: P.M2ForeignAction;
   notice: P.M2SignificantChangeNotice;
   rmp: P.M2RiskManagementPlan;
@@ -59,6 +60,7 @@ export const M2_KINDS: Readonly<Record<M2Kind, { model: string; entityType: stri
   meeting: { model: 'M2SafetyMeeting', entityType: 'm2_safety_meeting' },
   foreignAuthority: { model: 'M2ForeignAuthority', entityType: 'm2_foreign_authority' },
   foreignWatchRun: { model: 'M2ForeignWatchRun', entityType: 'm2_foreign_watch_run' },
+  foreignWatchItem: { model: 'M2ForeignWatchItem', entityType: 'm2_foreign_watch_item' },
   foreignAction: { model: 'M2ForeignAction', entityType: 'm2_foreign_action' },
   notice: { model: 'M2SignificantChangeNotice', entityType: 'm2_significant_change_notice' },
   rmp: { model: 'M2RiskManagementPlan', entityType: 'm2_risk_management_plan' },
@@ -77,6 +79,7 @@ export type SignalRecord = M2Rec<'signal'>;
 export type SignalActionRecord = M2Rec<'signalAction'>;
 export type ForeignAuthorityRecord = M2Rec<'foreignAuthority'>;
 export type ForeignWatchRunRecord = M2Rec<'foreignWatchRun'>;
+export type ForeignWatchItemRecord = M2Rec<'foreignWatchItem'>;
 export type ForeignActionRecord = M2Rec<'foreignAction'>;
 export type NoticeRecord = M2Rec<'notice'>;
 export type RmpRecord = M2Rec<'rmp'>;

@@ -44,6 +44,14 @@ export const M2_TEMPLATE_FOLDERS: Readonly<Record<string, string>> = {
   'TPL-M2-SIGCHANGE': 'sigchange',
   'TPL-M2-FOREIGN': 'foreign',
   'TPL-M2-FOREIGN-FU': 'foreign',
+  'TPL-M2-MINUTES': 'minutes',
+  'TPL-M2-RMP-CSA': 'rmp',
+  'TPL-M2-RMP-SUMMARY': 'rmp',
+  'TPL-M2-RMP-NTR': 'rmp',
+  'TPL-M2-CSO-TRMP': 'cso-trmp',
+  'TPL-M2-HPRC': 'hprc',
+  'TPL-M2-HPRC-DIST': 'hprc',
+  'TPL-M2-INSPECTION-INDEX': 'inspection',
 };
 
 /** Marqueur d'une justification à fournir par l'auteur. */

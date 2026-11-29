@@ -85,7 +85,7 @@ export interface M3Platform {
   searchRecords: SearchRecordService;
   storage: ObjectStore;
   pii: Pick<PiiCrypto, 'encrypt' | 'decrypt' | 'mask'>;
-  settings: Pick<SettingsService, 'flag'>;
+  settings: Pick<SettingsService, 'flag' | 'value'>;
   /** API de M1 (DC-M3-01, DC-M3-02). */
   m1: M3M1Port;
   /** Connecteur PubMed (désactivé par défaut : aucune clé, aucun appel réseau). */

@@ -79,6 +79,14 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
   },
   {
     module: 'm0',
+    href: '/inspection',
+    labelKey: 'core.nav.inspection',
+    requiredPermission: ['core.inspection.manage', 'core.audit.export'],
+    section: 'admin',
+    order: 15,
+  },
+  {
+    module: 'm0',
     href: '/admin/users',
     labelKey: 'core.nav.adminUsers',
     requiredPermission: 'core.user.manage',
@@ -97,6 +105,14 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
     ],
     section: 'admin',
     order: 30,
+  },
+  {
+    module: 'm0',
+    href: '/admin/retention',
+    labelKey: 'core.nav.adminRetention',
+    requiredPermission: ['core.disposal.request', 'core.legal_hold.manage'],
+    section: 'admin',
+    order: 35,
   },
   {
     module: 'm0',

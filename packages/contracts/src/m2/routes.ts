@@ -23,7 +23,8 @@ const BASE = '/api/v1/m2';
 interface RouteSpec {
   op: string;
   summary: string;
-  access: M2PermissionCode;
+  /** Permission de M2, ou `service_account` (tâches de fond du travailleur). */
+  access: M2PermissionCode | 'service_account';
   params?: z.AnyZodObject;
   query?: z.AnyZodObject;
   body?: z.ZodTypeAny;
@@ -434,6 +435,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'detection',
   }),
+  route('get', '/detection-runs', {
+    op: 'm2ListDetectionRuns',
+    summary: 'Journal des exécutions de détection',
+    access: 'm2.signal.read',
+    query: s.m2DetectionRunListQuerySchema,
+    ok: pageSchema(s.m2DetectionRunSchema),
+    tag: 'detection',
+  }),
   route('post', '/detection-runs', {
     op: 'm2CreateDetectionRun',
     summary: 'Exécuter une règle de détection',
@@ -460,6 +469,23 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     summary: 'Réunions d’innocuité',
     access: 'm2.meeting.read',
     ok: pageSchema(s.m2SafetyMeetingSchema),
+    tag: 'meetings',
+  }),
+  route('get', '/safety-meetings/agenda', {
+    op: 'm2GetSafetyMeetingAgenda',
+    summary: 'Ordre du jour généré (signaux à revoir)',
+    access: 'm2.meeting.read',
+    ok: s.m2SafetyMeetingAgendaSchema,
+    tag: 'meetings',
+  }),
+  route('post', '/safety-meetings/{id}/minutes', {
+    op: 'm2CreateSafetyMeetingMinutes',
+    summary: 'Procès-verbal `TPL-M2-MINUTES` à signer `approved` (pv_head), lié aux signaux',
+    access: 'm2.meeting.manage',
+    params: id,
+    body: s.m2SafetyMeetingMinutesBodySchema,
+    ok: s.m2DocumentCreatedSchema,
+    status: 201,
     tag: 'meetings',
   }),
   route('post', '/safety-meetings', {
@@ -520,6 +546,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     access: 'm2.foreign_watch.review',
     query: s.m2ForeignWatchInboxQuerySchema,
     ok: pageSchema(s.m2ForeignWatchItemSchema),
+    tag: 'foreign',
+  }),
+  route('post', '/foreign-watch/inbox/{id}/dismiss', {
+    op: 'm2DismissForeignWatchItem',
+    summary: 'Écarter un élément de veille au tri (motif audité)',
+    access: 'm2.foreign_watch.review',
+    params: id,
+    body: s.m2ForeignWatchItemDismissBodySchema,
     tag: 'foreign',
   }),
   route('post', '/foreign-actions', {
@@ -661,6 +695,32 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'rmp',
   }),
+  route('get', '/rmps/{id}', {
+    op: 'm2GetRmp',
+    summary: 'PGR (versions, documents, échéances)',
+    access: 'm2.rmp.read',
+    params: id,
+    tag: 'rmp',
+  }),
+  route('post', '/rmps/{id}/documents', {
+    op: 'm2CreateRmpDocument',
+    summary: 'Générer un document du PGR (ACS, résumés FR et EN, note au réviseur, CSO-tRMP)',
+    access: 'm2.rmp.edit',
+    params: id,
+    body: s.m2RmpDocumentBodySchema,
+    ok: s.m2DocumentCreatedSchema,
+    status: 201,
+    tag: 'rmp',
+  }),
+  route('post', '/rmps/{id}/sign-challenge', {
+    op: 'm2CreateRmpSignChallenge',
+    summary: 'Défi de signature `approved` du PGR (pv_head)',
+    access: 'm2.rmp.approve',
+    params: id,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'rmp',
+  }),
   route('post', '/rmps/{id}/transition', {
     op: 'm2TransitionRmp',
     summary: 'Transition d’état du PGR (§3.8)',
@@ -735,6 +795,42 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'risk-communications',
   }),
+  route('get', '/risk-communications/{id}', {
+    op: 'm2GetRiskCommunication',
+    summary: 'CRPS (chemin critique, versions, échéances)',
+    access: 'm2.risk_comm.read',
+    params: id,
+    tag: 'risk-communications',
+  }),
+  route('patch', '/risk-communications/{id}', {
+    op: 'm2PatchRiskCommunication',
+    summary: 'Versions finales FR et EN, liste de diffusion, plan d’efficacité',
+    access: 'm2.risk_comm.edit',
+    params: id,
+    body: s.m2RiskCommPatchBodySchema,
+    ok: s.m2RiskCommunicationSchema,
+    tag: 'risk-communications',
+  }),
+  route('post', '/risk-communications/{id}/draft', {
+    op: 'm2CreateRiskCommunicationDraft',
+    summary:
+      'Brouillon `TPL-M2-HPRC` (CRPS seulement ; jamais pour une communication non approuvée)',
+    access: 'm2.risk_comm.edit',
+    params: id,
+    body: s.m2RiskCommDraftBodySchema,
+    ok: s.m2DocumentCreatedSchema,
+    status: 201,
+    tag: 'risk-communications',
+  }),
+  route('post', '/risk-communications/{id}/sign-challenge', {
+    op: 'm2CreateRiskCommunicationSignChallenge',
+    summary: 'Défi de signature `approved` des copies signées (pv_head)',
+    access: 'm2.risk_comm.sign',
+    params: id,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'risk-communications',
+  }),
   route('post', '/risk-communications/{id}/transition', {
     op: 'm2TransitionRiskCommunication',
     summary: 'Transition d’état d’une CRPS (§3.8)',
@@ -780,5 +876,22 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 202,
     events: ['safety.inspection_package.generated'],
     tag: 'inspection',
+  }),
+  route('get', '/inspection-packages/{id}', {
+    op: 'm2GetInspectionPackage',
+    summary: 'Paquet d’inspection (index horodaté, ZIP PDF/A)',
+    access: 'm2.inspection_package.generate',
+    params: id,
+    ok: s.m2InspectionPackageSchema,
+    tag: 'inspection',
+  }),
+  // ───────── Tâches de fond (travailleur) ─────────
+  route('post', '/jobs/{job}/run', {
+    op: 'm2RunJob',
+    summary: 'Exécuter une tâche de fond de M2 (compte de service du travailleur)',
+    access: 'service_account',
+    params: s.m2JobParamsSchema,
+    ok: s.m2JobRunResultSchema,
+    tag: 'jobs',
   }),
 ];

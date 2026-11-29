@@ -107,7 +107,7 @@ export async function meetRule(
   tctx: TxRequestContext,
   entity: EntityRef,
   rule: string,
-  evidence: { kind: DeadlineEvidenceKind; ref: string; metAt?: Date },
+  evidence: { kind: DeadlineEvidenceKind; ref: string; metAt?: Date; documentId?: UUID },
 ): Promise<DeadlineView[]> {
   const open = (await p.deadlines.listForEntity(entity)).filter(
     (d) => d.rule === rule && d.status === 'open',
@@ -118,6 +118,7 @@ export async function meetRule(
       await p.deadlines.markMet(tctx, d.id, {
         kind: evidence.kind,
         ref: evidence.ref,
+        ...(evidence.documentId ? { documentId: evidence.documentId } : {}),
         ...(evidence.metAt ? { metAt: evidence.metAt.toISOString() as IsoInstant } : {}),
       }),
     );

@@ -10,7 +10,7 @@ import type { RuleRegistryEntry } from './types.js';
 
 /** Empreinte SHA-256 du §2 au moment de la génération. */
 export const RULE_REGISTRY_SOURCE_SHA256 =
-  'd3dff6e23afc107520da8757175d8e16bcacd33e411d65c52dd9c0b171ee5fa1';
+  '27e4e2a52fd4e64bb44762bb0c5f935bcbc9082d06541876028b780fcbe4b830';
 
 /** Registre des RULE_CODE (une entrée par code ; lignes groupées développées). */
 export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
@@ -2203,6 +2203,20 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     computation: 'classe de conservation (INT-10)',
     legalBasis: 'interne (DECISIONS_2026-11-29b)',
     reqs: [],
+    status: 'retention_class',
+  },
+  {
+    row: 167,
+    code: 'M4_SUPPLY_RETENTION_NO_PURGE',
+    module: 'm4',
+    isPattern: false,
+    day0: "création de l'enregistrement",
+    delay:
+      'Au moins le plus long de « DLU + 1 an » et « 2 ans » ; aucune purge automatique dans M4 (revue par M7)',
+    shape: null,
+    computation: 'classe de conservation (INT-10)',
+    legalBasis: 'RAD C.02.021 à C.02.023 ; RSD art. 87 (décision 2026-11-29-m4-routes-ajoutees)',
+    reqs: ['REQ-M4-071'],
     status: 'retention_class',
   },
 ];

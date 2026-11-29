@@ -10,6 +10,9 @@
 import type { PrismaClient } from '@prisma/client';
 import type { AuditService, EventBus } from '@biovigil/contracts';
 import type { ConnectionOptions } from 'bullmq';
+import { m2WorkerModule } from './m2.js';
+import { m3WorkerModule } from './m3.js';
+import { m4WorkerModule } from './m4.js';
 import { m5WorkerModule } from './m5.js';
 
 /** Ce que le travailleur fournit à une fabrique de module. */
@@ -38,6 +41,9 @@ export type WorkerModuleFactory = (ctx: WorkerModuleContext) => WorkerModuleRunt
 /** Modules du travailleur, dans l'ordre M1 → M8. Une ligne par module. */
 export const WORKER_MODULES: readonly WorkerModuleFactory[] = [
   // Une ligne par module, dans l'ordre M1 → M8 (évite les conflits de fusion).
+  m2WorkerModule,
+  m3WorkerModule,
+  m4WorkerModule,
   m5WorkerModule,
 ];
 

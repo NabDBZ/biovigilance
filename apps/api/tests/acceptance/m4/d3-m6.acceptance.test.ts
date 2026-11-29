@@ -12,7 +12,6 @@ import { FakeClock, createInMemoryCore } from '@biovigil/testing';
 import { createInMemoryBusiness } from '@biovigil/testing/business';
 import { describe, expect, it } from 'vitest';
 import { M4_MANIFEST } from '../../../src/m4-recalls/common/manifest.js';
-import { newId } from '../../../src/m4-recalls/common/platform.js';
 import { InProcessM6SubmissionPort } from '../../../src/m4-recalls/common/submissions.js';
 import {
   freezeConsignees,
@@ -76,7 +75,7 @@ function createCross(now: string): Cross {
     core.context({
       actor: {
         kind: 'service',
-        roles: ['svc_m4_synth'],
+        roles: ['svc_m4_supply'],
         permissions: ['m6.submission.request', 'm6.submission.read', 'core.deadline.read'],
       },
     });
@@ -103,29 +102,9 @@ const pdf = (x: Cross, name: string) =>
 async function sendInPackageMode(x: Cross, submissionId: UUID, sentAt: string) {
   const t = x.m4;
   const ra = t.as('regulatory_affairs');
-  let pkg = (await x.store6.listPackages(submissionId)).at(-1)!;
-  // Écart M6 : l'assembleur exige un dossier, même pour un courriel au ROEB. Les affaires
-  // réglementaires rattachent ici un dossier synthétique (à lever côté M6, voir le rapport).
-  if (!pkg.dossierId) {
-    const dossier = {
-      id: newId(t.clock),
-      dossierCode: `r${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}`,
-      format: 'non_ectd' as const,
-      kind: 'other' as const,
-      status: 'active' as const,
-      createdAt: t.clock.now(),
-    };
-    pkg = {
-      ...pkg,
-      dossierId: dossier.id,
-      format: 'non_ectd',
-      topLevelFolder: dossier.dossierCode,
-    };
-    await t.core.transactions.run(t.system(), async (tctx) => {
-      await x.store6.insertDossier(tctx, dossier);
-      await x.store6.updatePackage(tctx, pkg);
-    });
-  }
+  // Paquet sans dossier : canal courriel (décision 2026-11-29-m4-routes-ajoutees §5).
+  const pkg = (await x.store6.listPackages(submissionId)).at(-1)!;
+  expect(pkg.dossierId).toBeUndefined();
   await x.m6.packages.assemble(ra, pkg.id, { format: 'non_ectd' });
   const challenge = await x.m6.packages.signChallenge(ra, pkg.id);
   await x.m6.packages.sign(ra, pkg.id, { esign: t.proof(ra, challenge) });

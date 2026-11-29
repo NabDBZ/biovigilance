@@ -53,4 +53,4 @@ aucune purge automatique dans M4) : à inscrire au registre 04 §2.
 - `HC_SHORTAGES` n'admet que `portal` : l'avis au ministre (C.01.014.7, C.01.014.71) par courriel
   (QO-45) n'a pas de canal ; M4 n'envoie pas d'indice de canal.
 
-- **Décision M0** : _à trancher._
+- **Décision M0** : **AM** (orchestrateur, 2026-11-29). §1 et §2 : routes et champs ajoutés au contrat M4 (`M4_ADDED_ROUTES`, changeset mineur `m4-23-routes-ajoutees`). §3 : **refusé** — aucun code 422 au socle ; les refus restent en 400 `VALIDATION` avec `details.reason`. §4 : classe `M4_SUPPLY_RETENTION_NO_PURGE` inscrite au registre 04 §2 (ligne 167, INT-10). §5 : accepté — paquet sans dossier pour les canaux sans dossier (courriel, télécopie, courrier, portail ; eCTD exclu), `core.deadline.read` accordé au compte de service de M4 (`svc_m4_supply`, jeu `seed/synthetic-cross`), `HC_SHORTAGES` admet le courriel en repli (QO-45) et M4 envoie l’indice `email` pour l’avis au ministre. Mis en œuvre par le lot M4-23.

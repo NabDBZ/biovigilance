@@ -8,6 +8,7 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, Req } from '@nestjs/common';
 import type { UUID } from '@biovigil/contracts';
 import {
+  m3AttributionInputSchema,
   m3HandoffResultSchema,
   m3IdParamsSchema,
   m3OutcomeSchema,
@@ -26,16 +27,7 @@ import type { HandoffService } from '../handoff/handoff.service.js';
 /** Vue `ArticleOutcome`. */
 export const outcomeView = (o: OutcomeRow) => m3OutcomeSchema.parse(outcomeViewRow(o));
 
-const attributionSchema = z
-  .object({
-    sameActiveIngredient: z.boolean().optional(),
-    authorSuspectsProduct: z.boolean().optional(),
-    citedBrand: z.enum(['biomed', 'other_mah', 'licensor_identical', 'none']).optional(),
-    eventCountryMarketedByBiomed: z.boolean().optional(),
-    dosageFormMarketedByBiomed: z.boolean().optional(),
-    exposureBeforeFirstSale: z.boolean().optional(),
-  })
-  .strict();
+const attributionSchema = m3AttributionInputSchema;
 
 const listQuery = z
   .object({ substanceId: z.string().uuid().optional(), type: m3OutcomeTypeSchema.optional() })

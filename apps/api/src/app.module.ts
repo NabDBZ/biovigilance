@@ -41,6 +41,9 @@ import { TASK_ROUTES, TasksModule, type TasksModuleOptions } from './m0-core/tas
 import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/index.js';
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
 import { AccessReportModule } from './m0-core/access-report/index.js';
+import { SearchApiModule } from './m0-core/search/index.js';
+import { INSPECTION_EXTRA_ROUTES, InspectionApiModule } from './m0-core/inspection/index.js';
+import { RETENTION_EXTRA_ROUTES, RetentionApiModule } from './m0-core/retention/index.js';
 import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
 import { PrismaSearchRecordService } from './m0-core/search-records/index.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
@@ -105,6 +108,11 @@ export interface ApiAppOptions {
    * `platform` et `db`, sauf `services.settings` explicite ; `false` pour ne pas les monter.
    */
   settings?: boolean;
+  /**
+   * Recherche unifiée (M0-41, `@biovigil/search`) : montée par défaut avec `platform` et `db` ;
+   * `false` pour ne pas la monter.
+   */
+  search?: boolean;
 }
 
 /** Module racine. */
@@ -242,6 +250,8 @@ export class AppModule {
             ...(referentials ? REFERENTIAL_ROUTES : []),
             ...(tasks ? TASK_ROUTES : []),
             ...(documents ? m0Api.M0_VERSION_CONTENT_ROUTES : []),
+            ...(platform && options.db ? INSPECTION_EXTRA_ROUTES : []),
+            ...(documents ? RETENTION_EXTRA_ROUTES : []),
             ...modules.flatMap((m) => m.routes ?? []),
           ],
           ...(options.authz ? { authz: options.authz } : {}),
@@ -255,8 +265,28 @@ export class AppModule {
           ? [auditApiModule(platform.audit), ApiFilesModule.forRoot(platform.store)]
           : []),
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
+        ...(documents && platform && options.db
+          ? [
+              RetentionApiModule.forRoot({
+                db: options.db,
+                platform,
+                repository: documents.repository,
+                ...(options.now ? { now: options.now } : {}),
+              }),
+            ]
+          : []),
         ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
         ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
+        ...(platform && options.db && options.search !== false ? [SearchApiModule.forRoot()] : []),
+        ...(platform && options.db
+          ? [
+              InspectionApiModule.forRoot({
+                db: options.db,
+                audit: platform.audit,
+                events: platform.events,
+              }),
+            ]
+          : []),
         ...(esignModule ? [esignModule] : []),
         ...(referentialsModule ? [referentialsModule] : []),
         ...(options.db && (deadlineService || notificationService)

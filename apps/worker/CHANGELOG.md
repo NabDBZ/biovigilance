@@ -1,5 +1,29 @@
 # Changelog — @biovigil/worker
 
+## Non publié — M7 (M7-20, M7-26, M7-30)
+
+- `src/m7/jobs.ts` : file BullMQ `m7-jobs` (une tâche répétée par travail) et `InlineM7Jobs` ;
+  travaux `m7.reviews.daily` (formations échues, CAPA à échéance prochaine),
+  `m7.offline_kit.daily` (trousse hors ligne) et `m7.guidance_watch.monthly` (veille des
+  lignes directrices : texte normalisé, empreinte, alerte sur changement, tâche manuelle sur
+  échec). **À brancher dans `worker.ts`** (aucun registre des modules du travailleur).
+## Non publié — M2 suite (2026-11-29)
+
+- `modules/m2.ts` (`m2WorkerModule`, une ligne dans `WORKER_MODULES`) : `M2AsrQueue` dont le
+  processeur est `AsrScheduler.tick` de l'API (appel `POST /api/v1/m2/jobs/asr_tick/run`, compte
+  de service), et files répétées `m2-detection`, `m2-foreign-watch`, `m2-rmp-commitments`
+  (`M2RepeatQueue`, `m2/api-jobs.ts`). Configuration : `M2_INTERNAL_API_URL`,
+  `M2_WORKER_SERVICE_TOKEN` (absents : non démarré), `M2_JOBS_EVERY_MS`.
+## Non publié — [M4-24] Module M4 du travailleur
+
+- `src/modules/m4.ts` (`m4WorkerModule`, une ligne dans `WORKER_MODULES`) : file BullMQ
+  `<préfixe>-m4-jobs` avec les relances des destinataires (chaque heure), la prévision des
+  pénuries (06 h 30 HE), le rapport mensuel RSD (07 h 00 HE) et, si `M4_IMPORT_INBOX_DIR` est
+  défini, la relève des imports (15 min). Non monté sans `M4_API_BASE_URL` et `M4_WORKER_TOKEN`.
+- `src/m4/http-ports.ts` : ports HTTP vers `/api/v1/m4/jobs/...` (compte de service,
+  `m4.job.run`) et dépôt multipart sur `POST /api/v1/m4/imports` ; `DirectoryImportInbox`,
+  doublure locale du serveur SFTP (aucun adaptateur SFTP réel).
+
 ## Non publié — INT-D2 (2026-11-29)
 
 - Relais unique de l'outbox routé par module consommateur ; le travailleur ne consomme que la file

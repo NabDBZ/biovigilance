@@ -27,4 +27,5 @@ export const M7_TOKENS = {
   continuity: 'biovigil:m7:ContinuityService',
   systems: 'biovigil:m7:SystemsService',
   manualTests: 'biovigil:m7:ManualTestsService',
+  dossiers: 'biovigil:m7:DossiersService',
 } as const;

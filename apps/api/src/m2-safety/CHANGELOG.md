@@ -2,6 +2,121 @@
 
 ## Non publié
 
+### [M2-21] Tableau de bord, indicateurs et paquet d'inspection (API)
+
+- `DashboardService` : `GET /dashboard` (compteurs, échéances à 30 j, **dossiers ouverts** avec
+  état, échéance la plus proche — à la minute pour les règles en heures —, responsable et
+  prochaine action ; mesures étrangères en tête) ; `GET /kpis` (10 indicateurs du §9 en
+  numérateur et dénominateur, vérifiés sur un jeu fixe).
+- `InspectionPackageService` : `POST /inspection-packages` (index horodaté `TPL-M2-INSPECTION-INDEX`
+  des rapports, signaux, mesures, avis, PGR, CRPS, exécutions de veille et réunions de la
+  période ; ZIP PDF/A par `ExportService.buildPackage` si le service d'export est monté),
+  `GET /inspection-packages/{id}` relu depuis la piste d'audit (`export`, sans PII).
+
+### [M2-20] Communications sur les risques
+
+- `RiskCommunicationService` : `BIO-HPRC-AAAA-NNNN`, jour 0 = accord avec Santé Canada, chemin
+  critique S26 (`M2_HC_HPRC_STANDARD` 25 j, `EXPEDITED` 10 j — jours civils tant que
+  `m2.hprc.use_business_days` est faux —, `URGENT_48H`), brouillon `TPL-M2-HPRC` « ÉBAUCHE »
+  (**refusé pour une communication non approuvée**), cycle §3.8 (révisions motivées, version
+  bilingue FR et EN exigée, copies signées `approved` du pv_head après approbation de SC, liste
+  de diffusion exigée), diffusion (`safety.risk_communication.disseminated`,
+  `M2_HC_HPRC_DISTRIBUTION_14D`), rapport de diffusion à 14 j (`TPL-M2-HPRC-DIST`, groupes,
+  méthodes, destinataires ; `safety.risk_communication.distribution_reported`), clôture.
+- Endpoints `GET/POST /risk-communications`, `GET/PATCH /risk-communications/{id}`,
+  `POST /risk-communications/{id}/draft`, `/sign-challenge`, `/transition`,
+  `/distribution-report`.
+- Gabarits `packages/documents/templates/m2/hprc/` (le gabarit normalisé de SC reste à importer).
+
+### [M2-18] PGR : registre et documents
+
+- `RmpService` : registre `BIO-RMP-AAAA-NNNN`, versions (`previousVersionId` ; l'ancienne passe à
+  `superseded` à l'acceptation de la nouvelle ; préoccupations reprises : présentation
+  administrative, REQ-M2-027), préoccupations ICH E2E liées aux signaux, documents générés
+  (`POST /rmps/{id}/documents` : ACS `TPL-M2-RMP-CSA`, résumés FR et EN `TPL-M2-RMP-SUMMARY`,
+  note au réviseur `TPL-M2-RMP-NTR`, corps `TPL-M2-CSO-TRMP`), machine à états §3.8
+  (approbation interne signée `approved` du pv_head sur l'instantané, soumission via M6
+  `HC_MHPD` avec les versions signées, clarification `M2_HC_RMP_CLARIFICATION` à 15 j, mise à jour
+  `M2_HC_RMP_UPDATE_ON_CHANGE`), `safety.rmp.submitted` / `accepted` ; « PGR existant » si accepté
+  avant le 2027-04-01 (C.01.701, texte à confirmer).
+- Endpoints `GET/POST /rmps`, `GET /rmps/{id}`, `POST /rmps/{id}/documents`,
+  `POST /rmps/{id}/sign-challenge`, `POST /rmps/{id}/transition`, `GET/POST /rmps/{id}/concerns`.
+- Gabarits `packages/documents/templates/m2/rmp/` et `cso-trmp/` (FR, EN ; gabarits officiels à
+  importer).
+
+### [M2-19] Engagements PGR et CSO-tRMP
+
+- `CommitmentService` : engagements avec règle d'échéance (jour 0 : lettre de conditions pour
+  `M2_HC_CSO_*`, acceptation sinon), engagements d'études créés d'office pour un CSO-tRMP
+  (24, 30, 48 mois, multisurveillance annuelle), `M2_HC_CSO_TRMP_90D` et
+  `M2_HC_CSO_PROPOSED_TC_90D`, révision annuelle `M2_HC_CSO_TRMP_ANNUAL` à l'acceptation, plan
+  conjoint (collaborateurs obligatoires, partenaire délégué), preuve exigée pour « terminé »,
+  `safety.rmp_commitment.completed` ; tâche de fond `commitments_overdue`
+  (`safety.rmp_commitment.overdue`) ; refus de l'ACS pour un CSO-tRMP (données canadiennes).
+- Endpoints `GET/POST /rmps/{id}/commitments`, `PATCH /commitments/{id}`.
+- Preuve des échéances : nature déclarée par la règle (`evidenceKind`).
+
+### [M2-15] Veille des autorités étrangères
+
+- `ForeignWatchService` : paramétrage (`GET/PUT /foreign-authorities[/:code]` ; cycle ≤ 72 h ;
+  désactivation motivée et auditée ; `admin_system` : paramétrage technique, jamais l'activation),
+  cycles `M2_FOREIGN_WATCH_CYCLE` par autorité (tâche de revue manuelle pour une autorité sans
+  connecteur), connecteurs RSS/Atom et JSON Feed (`connectors.ts`, 3 tentatives à délai croissant
+  puis échec consigné et tâche de revue manuelle), filtre par ingrédient actif, boîte de tri
+  (`GET /foreign-watch/inbox`, `POST /foreign-watch/inbox/{id}/dismiss`), revue manuelle avec
+  preuve (`POST /foreign-watch-runs`), cycles manqués comptés ; chaque exécution crée un
+  `M2ForeignWatchRun` et un `SearchRecord` (source `foreign_authority`), même vide ;
+  `safety.foreign_watch.completed` ; tâche de fond `foreign_watch_due`.
+- Migration `m2_15_foreign_watch_items` : table `m2_foreign_watch_item` (ajout de lignes,
+  suppression physique refusée).
+- `docs/specs/m2-foreign-sources.md` : 13 autorités amorcées (celles des specs) ; **les 9 autres
+  de la liste officielle ne figurent dans aucune spec** et restent à saisir ; aucune URL
+  confirmée (toutes les autorités en revue manuelle à l'amorçage).
+
+### [M2] Montage réel dans l'API
+
+- `apps/api/src/modules/m2.ts` (`M2MountModule`) : services du socle par les jetons globaux
+  (`PlatformTokensModule`, obligatoires : plus de service « manquant » à l'usage), transactions
+  du socle, M6 et M3 en processus (`SubmissionService.request`, `PeriodSummaryService.get`) sous
+  le compte de service `svc_m2_safety`, règles de signature des instantanés de M2
+  (`common/signing-rules.ts`) déclarées à `@biovigil/esign`.
+- `withDay0Evidence` : preuve du jour 0 exigée par le moteur d'échéances réel (note citant la
+  règle, l'instant et l'enregistrement M2) ; sans elle, toute planification échouait en production.
+- API agrégée de M1 non servie par M1 dans l'API : client HTTP si `M2_M1_BASE_URL`, sinon
+  compilation et détection refusées (`m2.errors.m1_not_connected`).
+- Acceptation sur la pile réelle : `pile-reelle.acceptance.test.ts`.
+
+### [M2-14] Réunions d'innocuité
+
+- `SafetyMeetingService` : ordre du jour généré (`GET /safety-meetings/agenda` : signaux ouverts,
+  en retard, décidés ou clos depuis la dernière réunion), réunion (`POST /safety-meetings`,
+  signaux revus tracés à l'audit de chaque signal), cycle `M2_SAFETY_MEETING_CYCLE` (30 j)
+  satisfait par la réunion suivante puis replanifié ; procès-verbal `TPL-M2-MINUTES`
+  (`POST /safety-meetings/{id}/minutes`, signature `approved` du pv_head, lié à la réunion et aux
+  signaux ; `minutesSigned` dans la vue).
+- Gabarit `packages/documents/templates/m2/minutes/` (FR, EN).
+
+### [M2-12] Moteur de détection
+
+- `detection/methods.ts` (pur) : seuil de cas, variation de taux par exposition (patients-années
+  validées), événements médicaux désignés, situations particulières, PRR (critères d'Evans) et ROR
+  (IC 95 % de Woolf) contre la base de fond de M1, revue manuelle ; calculs vérifiés sur un jeu de
+  référence.
+- `DetectionService` : règles (cadence justifiée ; PRR et ROR refusés tant que
+  `m2.detection.disproportionality_enabled` est faux), échéance `M2_SIGNAL_DETECTION_CYCLE`
+  (cadence plus courte : plafond), exécutions journalisées avec hachage de l'entrée,
+  `safety.detection.completed`, revue PSQ créant les signaux retenus (`aggregate_detection`),
+  tâche de fond `detection_due` (règles « toutes substances » sur les calendriers actifs).
+- Endpoints `GET/POST /detection-rules`, `GET/POST /detection-runs`, `POST /detection-runs/{id}/review`.
+- Limites : une cadence de plus de 30 j garde l'échéance à 30 j (valeur prudente) ; candidats
+  immédiats sur `icsr.case.created` (cas fatal ou événement désigné) non branchés : la charge utile
+  de M1 ne porte pas la gravité.
+
+### [M2-04] Branchement du travailleur
+
+- `M2JobsService` et `POST /api/v1/m2/jobs/:job/run` (accès `service_account`) : le travailleur
+  ordonnance, l'API exécute ; `asr_tick` = `AsrScheduler.tick` (création anticipée, gel à la DLP).
+
 ### [M2-13] Consommateurs d'événements
 
 - `consumers/consumers.ts` : `literature.signal_candidate.raised` → signal `literature` ;

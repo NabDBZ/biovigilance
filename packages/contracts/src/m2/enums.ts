@@ -465,3 +465,17 @@ export const M2_RISK_COMM_STATUSES = [
 export type M2RiskCommStatus = (typeof M2_RISK_COMM_STATUSES)[number];
 /** Schéma de `M2RiskCommStatus`. */
 export const m2RiskCommStatusSchema = z.enum(M2_RISK_COMM_STATUSES);
+
+/** Tâches de fond de M2 déclenchées par le travailleur (`POST /jobs/{job}/run`). */
+export const M2_JOBS = [
+  /** Planificateur des RSA (création anticipée, gel à la DLP ; M2-04). */
+  'asr_tick',
+  /** Exécutions de détection dues (cadence des règles ; M2-12). */
+  'detection_due',
+  /** Cycles de veille étrangère dus et cycles manqués (M2-15). */
+  'foreign_watch_due',
+  /** Engagements de PGR en retard (M2-19). */
+  'commitments_overdue',
+] as const;
+export type M2Job = (typeof M2_JOBS)[number];
+export const m2JobSchema = z.enum(M2_JOBS);

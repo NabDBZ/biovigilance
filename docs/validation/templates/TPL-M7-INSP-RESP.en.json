@@ -1,0 +1,49 @@
+{
+  "code": "TPL-M7-INSP-RESP",
+  "version": "1.0",
+  "language": "en",
+  "signatures": [
+    "approved"
+  ],
+  "output": "docx_pdfa",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Response to observations"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Observations and CAPA"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.inspection.observations"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

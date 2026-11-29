@@ -124,7 +124,6 @@ export class DeviationsService {
         )
         .sort((a, b) => a.number.localeCompare(b.number))
         .map(view),
-      nextCursor: null,
     };
   }
 

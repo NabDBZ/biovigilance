@@ -11,6 +11,44 @@
 - Validation des manifestes : `conditionalRoles` admis dans les permissions des modules.
 - Montage de M1 et M6 (`modules/m1.ts`, `modules/m6.ts`), processeur des transmissions de M6 dans
   l'API ; démo D2 sur la pile réelle (`tests/acceptance/m1/d2-pile-reelle`).
+## Non publié — M0-28/29 Paquets, garde de transfert, conservation et destruction (2026-11-29)
+
+- `RetentionApiModule` (`m0-core/retention`, monté avec les documents) : `POST /packages`,
+  `POST /legal-holds`, `/legal-holds/{id}/release`, `GET|POST /disposals`,
+  `/disposals/{id}/approve|execute` ; ajoutés (`RETENTION_EXTRA_ROUTES`, demande de contrat
+  `2026-11-29-m0-retention-ui`) : `GET /legal-holds`, `GET /retention/eligible`,
+  `GET /retention-classes` (JSON ou CSV).
+- **Correctif** : le stockage objet de la plateforme reçoit le chiffrement d'enveloppe
+  (`envelopeObjectEncryption`) ; un `put` avec `encryptionScope` (DOCX ou ZIP d'un document
+  `restricted_pii`) n'échoue plus en `errors.storage.encryption_unavailable`.
+- Manifeste de M0 : types `legal_hold`, `disposal_request`, `package`.
+- Acceptation : `tests/acceptance/m0/conservation.feature` (REQ-M0-042, 048, 058, 061).
+
+## Non publié — M0-22 Espace inspecteur et revue de l'audit (2026-11-29)
+
+- `InspectionApiModule` (`m0-core/inspection`, monté avec `platform` et `db`) :
+  `GET|POST /inspection-sessions`, `POST /inspection-sessions/{id}/items`, `/close`
+  (`core.inspection.manage`) ; inspecteurs `read_only_auditor` actifs dont la fin d'accès couvre
+  la session (valeur prudente) ; écritures auditées (`inspection_session`, ajouté au manifeste de
+  M0) et `core.inspection.opened|closed` dans la transaction.
+- Endpoints ajoutés (`INSPECTION_EXTRA_ROUTES`, OpenAPI ; demande de contrat
+  `2026-11-29-m0-inspection-ui`) : `GET /inspection-sessions/mine`, `GET /inspection-sessions/{id}`
+  (gestionnaire ou inspecteur), `POST /inspection-sessions/{id}/audit-exports` (export CSV/JSONL
+  remis automatiquement, session ouverte seulement), `GET /audit-review/sample` (REQ-M0-024 :
+  échantillon pseudo-aléatoire reproductible à graine consignée, comptes des actions à risque).
+- Acceptation : `tests/acceptance/m0/audit-inspection.feature` (REQ-M0-023, 024, 047).
+- Écart : export PDF de la chronologie toujours refusé par `@biovigil/audit` (CSV et JSONL).
+
+## Non publié — M0-41, M0-44 Recherche (2026-11-29)
+
+- `SearchApiModule` (`m0-core/search`) : `PrismaSearchService` de `@biovigil/search` sous
+  `CORE_SERVICE_TOKENS.search` (exporté), monté par défaut avec `platform` et `db`
+  (`ApiAppOptions.search: false` pour le retirer). Endpoints `GET /search` (ACL, facettes,
+  extraits), `GET|POST /saved-searches`, `DELETE /saved-searches/{id}` (auteur seulement).
+- `reindexDocuments(db, reindex)` : réindexation complète des documents par lots (après
+  migration ou restauration).
+- Acceptation : `tests/acceptance/m0/recherche.feature` (REQ-M0-043 : FR/EN, DIN, < 2 s, aucun
+  document inaccessible, `restricted_pii` visible du seul démasquage ; recherche partagée).
 
 ## Non publié — M0-14 Utilisateurs et rapport d'accès (2026-11-29)
 

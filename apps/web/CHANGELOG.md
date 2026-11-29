@@ -1,5 +1,53 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-29 Conservation (2026-11-29)
+
+- **E17** (`/admin/retention`) : règles de conservation en vigueur (version, approbation, export
+  CSV), documents admissibles, gels juridiques (placer, lever avec motif), demandes de
+  destruction (statut ; approbation et exécution par signature électronique). Entrée de
+  navigation « Conservation ».
+- API simulée : `tests/mock-api/retention.ts`. Playwright `retention.spec.ts` (REQ-M0-048,
+  axe-core FR/EN).
+
+## Non publié — M0-22 Piste d'audit et espace inspecteur (2026-11-29)
+
+- **E14** (`/audit`) : recherche multicritère (module, entité, acteur, action, période HE),
+  chronologie avant → après et motif, « Afficher plus », vérification de la chaîne (état et
+  ancrages), exports CSV/JSONL audités, **revue** (échantillon reproductible et filtres ciblés).
+- **Espace inspecteur** (`/inspection`, `/inspection/[id]`) : sessions (ouverture par l'AQ, le
+  responsable PV ou la PQ RSD), « Mes sessions » de l'inspecteur, éléments remis, export de la
+  piste d'audit remis à la session, clôture ; inspecteur en lecture seule. Entrée de navigation
+  « Espace inspecteur ».
+- API simulée : piste d'audit et sessions (`tests/mock-api/audit.ts`), utilisateur fictif
+  `inspector` (`read_only_auditor`).
+- Tests : Playwright `audit.spec.ts` (REQ-M0-020, 023, 024, 047 ; axe-core FR/EN).
+
+## Non publié — M0-43 Référentiels : UI (2026-11-29)
+
+- **E13** (`/referentials`, `/referentials/[kind]`, `/referentials/[kind]/[id]`) : listes par
+  type (produits, teneurs et DIN, substances, organisations, partenaires, personnes,
+  autorisations), fiches (valeurs en vigueur, teneurs et DIN d'un produit, désignations datées
+  d'une personne), modification avec **motif obligatoire** (`REASON_REQUIRED` affiché), création
+  des produits et substances, ajout d'une désignation, **historique d'audit** avant → après et
+  motif. Nom et courriel des personnes masqués par défaut (bouton « Afficher »).
+- `AuditTimeline` / `AuditEventsTable` (`(core)/audit/_components`) : chronologie d'audit
+  réutilisable (E13, E14).
+- API simulée : gestionnaires des référentiels (`tests/mock-api/referentials.ts`) sur le
+  simulacre (validation, motif, audit).
+- Tests : unitaires (`referentials.test.ts`), Playwright `referentials.spec.ts` (motif,
+  historique, masquage, lecture seule, axe-core FR/EN sur liste et fiche).
+
+## Non publié — M0-41 Recherche (2026-11-29)
+
+- **E12** (`/search`) : termes (syntaxe guillemets, `OR`, `-`), DIN, langue, tri ; résultats
+  avec extraits surlignés (`<mark>`, rendus par segments, sans `innerHTML`), facettes (type,
+  état, module, langue) en cases à cocher, « Afficher plus » ; recherches sauvegardées
+  (nom, partage, ouverture, suppression). Requête dans l'URL (lien partageable).
+- **Barre globale** dans l'en-tête : Ctrl+K / ⌘K place le focus, la validation ouvre `/search`.
+- API simulée : entrées d'index de démonstration (dont une inaccessible à la rédactrice).
+- Tests : unitaires (`search.test.ts`), Playwright `search.spec.ts` (REQ-M0-043, ⌘K, recherche
+  partagée entre deux utilisateurs, axe-core FR/EN).
+
 ## Non publié — M0-14 Utilisateurs et rôles (2026-11-29)
 
 - **E15** (`/admin/users`) : comptes (nom, courriel **masqué** par défaut, statut, rôles et

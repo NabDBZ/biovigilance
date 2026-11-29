@@ -160,7 +160,7 @@ export class ChangesService {
       .filter((r) => !filter.status || r.status === filter.status)
       .sort((a, b) => a.number.localeCompare(b.number))
       .map(view);
-    return { items, nextCursor: null };
+    return { items };
   }
 
   async get(ctx: RequestContext, id: string) {

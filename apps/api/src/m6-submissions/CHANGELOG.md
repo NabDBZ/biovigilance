@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### Décision 2026-11-29-m4-routes-ajoutees §5 (lot M4-23)
+
+- Assembleur : paquet **sans dossier** pour les canaux qui n'en ont pas (`email`, `fax`, `mail`,
+  `portal` ; `M6_DOSSIERLESS_CHANNELS`), dossier de tête `sub-<id de la soumission>` ; un paquet
+  eCTD ou un canal CESG sans dossier reste refusé (`DOSSIER_NOT_FOUND`).
+- `HC_SHORTAGES` admet `email` en repli (QO-45 ; `M6_CHANNELS_BY_AUTHORITY`).
+- Compte de service de M4 : `core.deadline.read` (lecture de l'échéance amont avec le contexte de
+  l'appelant), accordé dans le jeu `seed/synthetic-cross` (`svc_m4_supply`).
+
 ### [M6-12] File d'envoi
 
 - `TransmissionService` (§3.3) : mise en file d'un paquet `signed` (`POST /packages/{id}/transmit`)

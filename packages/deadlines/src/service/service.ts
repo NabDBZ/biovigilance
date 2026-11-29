@@ -35,6 +35,7 @@ import {
   isoDateSchema,
   isoInstantSchema,
   reasonSchema,
+  resolveRuleVariant,
   scheduleInputSchema,
   uuidSchema,
   type AuditService,
@@ -315,7 +316,8 @@ export class PrismaDeadlineService {
         module,
       });
     }
-    return this.create(ctx, rule, parsed.data as ScheduleInput, null);
+    const data = parsed.data as ScheduleInput;
+    return this.create(ctx, resolveRuleVariant(rule, data.variant), data, null);
   }
 
   private async create(
@@ -589,7 +591,11 @@ export class PrismaDeadlineService {
         status: row.status,
       });
     }
-    const rule = this.rules.get(row.ruleCode);
+    // La variante planifiée (fréquence propre à l'entité) est conservée au redémarrage.
+    const registered = this.rules.get(row.ruleCode);
+    const frozen = JSON.stringify(readSnapshot(row.ruleSnapshot).rule.computation);
+    const variant = registered.variants?.find((v) => JSON.stringify(v.computation) === frozen);
+    const rule = variant ? { ...registered, computation: variant.computation } : registered;
     const updated = await db.deadline.update({
       where: { id },
       data: { status: 'superseded', justification: why.data },
