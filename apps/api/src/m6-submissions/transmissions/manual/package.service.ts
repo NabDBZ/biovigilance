@@ -1,0 +1,306 @@
+/**
+ * Mode « paquet à télécharger » (lot M6-15 ; §3.1 étapes 5-7, §3.4, §10) : assemblage des versions
+ * signées en archives déterministes (`.zip` de téléchargement, `.tar.gz` AS2), manifeste SHA-256
+ * et MD5, contrôles BioVigil avant envoi, signature `submitted` du manifeste (`@biovigil/esign`,
+ * une seule par `Submission`, INT-04), paquet signé immuable (WORM), téléchargement audité
+ * (`export`). C'est le **seul mode actif** tant que la barrière du mode direct tient (§11.1).
+ *
+ * Sous-ensemble du lot M6-07 (assembleur) et M6-11 (signature) : le rendu PDF/A des versions
+ * (M0 `documents`) et les règles non-eCTD v5.3 complètes (M6-08) restent à brancher.
+ *
+ * @packageDocumentation
+ */
+import type { EsignProof, RequestContext, SignatureChallenge, UUID } from '@biovigil/contracts';
+import {
+  m6AssemblePackageBodySchema,
+  m6DownloadPackageQuerySchema,
+  m6SignPackageBodySchema,
+  submissionPackageAssembled,
+  submissionPackageSigned,
+  submissionPackageValidated,
+  submissionPackageValidationFailed,
+  type M6ArchiveFormat,
+} from '@biovigil/contracts/m6';
+import { buildTarGz, buildZip, checkPaths, digests, type ArchiveEntry } from '@biovigil/gateway';
+import {
+  audit,
+  m6Fail,
+  m6Ref,
+  newId,
+  parseM6Input,
+  publish,
+  readAll,
+  sha256Hex,
+  write,
+  type M6Platform,
+} from '../../common/platform.js';
+import { buildManifest, manifestSha256 } from '../../packages/manifest.js';
+import type { PackageFileRow, PackageRow } from '../../store/model.js';
+import type { M6Store } from '../../store/store.js';
+
+/** Extension par type MIME (nom de fichier normalisé dans le paquet). */
+const EXT: Record<string, string> = {
+  'application/pdf': 'pdf',
+  'application/xml': 'xml',
+  'text/xml': 'xml',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+};
+
+/** Conservation WORM des archives signées (25 ans, REQ-M6-036). */
+function retainUntil(now: Date): string {
+  return new Date(
+    Date.UTC(now.getUTCFullYear() + 25, now.getUTCMonth(), now.getUTCDate()),
+  ).toISOString();
+}
+
+/** Paquets (assemblage, signature, téléchargement). */
+export class PackageService {
+  constructor(
+    private readonly p: M6Platform,
+    private readonly store: M6Store,
+  ) {}
+
+  private async requirePackage(id: UUID): Promise<PackageRow> {
+    const pkg = await this.store.getPackage(id);
+    if (!pkg) m6Fail('PACKAGE_NOT_FOUND', { packageId: id });
+    return pkg;
+  }
+
+  /** `POST /packages/{id}/assemble` : archives, manifeste, contrôles BioVigil. */
+  async assemble(ctx: RequestContext, packageId: UUID, raw: unknown): Promise<PackageRow> {
+    const body = parseM6Input(m6AssemblePackageBodySchema, raw);
+    await this.p.authz.assert(ctx, 'm6.package.prepare');
+    const pkg = await this.requirePackage(packageId);
+    if (pkg.lockedAt) m6Fail('PACKAGE_LOCKED', { packageId });
+    if (pkg.status !== 'draft') m6Fail('PACKAGE_INVALID_STATE', { packageId, status: pkg.status });
+    const submission = await this.store.getSubmission(pkg.submissionId);
+    if (!submission) m6Fail('SUBMISSION_NOT_FOUND', { submissionId: pkg.submissionId });
+    const dossier = pkg.dossierId ? await this.store.getDossier(pkg.dossierId) : undefined;
+    if (!dossier) m6Fail('DOSSIER_NOT_FOUND', { packageId });
+    const top = dossier.dossierCode;
+    const base = body.format === 'ectd' && body.sequence ? `${top}/${body.sequence}` : top;
+    const entries: (ArchiveEntry & { versionId: UUID; fileId: UUID; mime: string })[] = [];
+    let n = 0;
+    for (const versionId of submission.payloadDocumentVersionIds) {
+      const version = await this.p.documents.getVersion(ctx, versionId);
+      const rendition =
+        version?.renditions.find((r) => r.format === 'pdfa') ?? version?.renditions[0];
+      if (!version || !rendition)
+        m6Fail('DOCUMENT_VERSION_NOT_FOUND', { documentVersionId: versionId });
+      const stored = await this.p.storage.get(ctx, rendition.fileId);
+      const bytes = await readAll(stored.stream);
+      if (sha256Hex(bytes) !== rendition.sha256) {
+        m6Fail(
+          'PACKAGE_HASH_MISMATCH',
+          { documentVersionId: versionId },
+          'm6.errors.hash_mismatch',
+        );
+      }
+      n += 1;
+      const ext = EXT[stored.mime] ?? 'bin';
+      entries.push({
+        path: `${base}/doc-${String(n).padStart(3, '0')}-v${version.version.replace('.', '-')}.${ext}`,
+        bytes,
+        versionId,
+        fileId: rendition.fileId,
+        mime: stored.mime,
+      });
+    }
+    const findings = checkPaths(entries, top, body.format);
+    const zip = buildZip(entries);
+    const targz = buildTarGz(entries);
+    const now = this.p.clock.now();
+    const worm = { retainUntil: retainUntil(now) };
+    const zipStored = await this.p.storage.put(ctx, {
+      bytes: zip,
+      mime: 'application/zip',
+      filename: `${top}.zip`,
+      worm,
+    });
+    const tarStored = await this.p.storage.put(ctx, {
+      bytes: targz,
+      mime: 'application/gzip',
+      filename: `${top}.tar.gz`,
+      worm,
+    });
+    const files: PackageFileRow[] = entries.map((e) => {
+      const d = digests(e.bytes);
+      return {
+        id: newId(this.p.clock),
+        packageId,
+        relativePath: e.path.slice(0, 200),
+        fileName: (e.path.split('/').at(-1) ?? e.path).slice(0, 64),
+        bytes: e.bytes.length,
+        sha256: d.sha256,
+        md5: d.md5,
+        mime: e.mime,
+        fileRef: e.fileId,
+        sourceDocumentVersionId: e.versionId,
+      };
+    });
+    const errors = findings.filter((f) => f.severity === 'error').length;
+    const warnings = findings.length - errors;
+    const next: PackageRow = {
+      ...pkg,
+      format: body.format,
+      ...(body.sequence ? { sequence: body.sequence } : {}),
+      topLevelFolder: top,
+      zipRef: zipStored.fileId,
+      tarGzRef: tarStored.fileId,
+      archiveSha256: tarStored.sha256,
+      totalBytes: files.reduce((s, f) => s + f.bytes, 0),
+      fileCount: files.length,
+      status: errors ? 'validation_failed' : 'validated',
+    };
+    return write(this.p, ctx, null, undefined, async (tctx) => {
+      await this.store.insertPackageFiles(tctx, files);
+      await this.store.updatePackage(tctx, next);
+      await this.store.updateSubmission(tctx, { ...submission, status: 'packaging' });
+      await audit(this.p, tctx, {
+        action: 'update',
+        entity: m6Ref('submission_package', pkg.id),
+        before: { status: pkg.status },
+        after: {
+          status: next.status,
+          fileCount: next.fileCount,
+          archiveSha256: next.archiveSha256 ?? null,
+          zipSha256: zipStored.sha256,
+        },
+        reason: 'Assemblage du paquet',
+        metadata: { findings: findings.map((f) => f.ruleCode) },
+      });
+      const payload = {
+        packageId: pkg.id,
+        submissionId: pkg.submissionId,
+        packageVersion: pkg.packageVersion,
+        errorCount: errors,
+        warningCount: warnings,
+        ...(next.archiveSha256 ? { archiveSha256: next.archiveSha256 } : {}),
+      };
+      await publish(this.p, tctx, submissionPackageAssembled, payload);
+      await publish(
+        this.p,
+        tctx,
+        errors ? submissionPackageValidationFailed : submissionPackageValidated,
+        payload,
+      );
+      return next;
+    });
+  }
+
+  /** Instantané signé : manifeste canonique (calculé côté serveur). */
+  private async snapshot(pkg: PackageRow) {
+    const files = await this.store.listPackageFiles(pkg.id);
+    return { files, manifest: buildManifest(pkg, files), sha: manifestSha256(pkg, files) };
+  }
+
+  /** Défi de signature `submitted` du manifeste (étape 1, `@biovigil/esign`). */
+  async signChallenge(ctx: RequestContext, packageId: UUID): Promise<SignatureChallenge> {
+    await this.p.authz.assert(ctx, 'm6.package.sign');
+    const pkg = await this.requirePackage(packageId);
+    await this.assertSignable(ctx, pkg);
+    const { manifest } = await this.snapshot(pkg);
+    return this.p.esign.createChallenge(ctx, {
+      target: {
+        kind: 'entity_snapshot',
+        entity: m6Ref('submission_package', pkg.id),
+        snapshot: manifest as never,
+      },
+      meaning: 'submitted',
+    });
+  }
+
+  private async assertSignable(ctx: RequestContext, pkg: PackageRow): Promise<void> {
+    if (pkg.status !== 'validated')
+      m6Fail('PACKAGE_INVALID_STATE', { packageId: pkg.id, status: pkg.status });
+    const submission = await this.store.getSubmission(pkg.submissionId);
+    const request = await this.store.getRequestForSubmission(pkg.submissionId);
+    // INT-04 : une seule signature `submitted` par Submission (E2B : celle de M1).
+    if (request?.submittedSignatureId)
+      m6Fail('SUBMISSION_ALREADY_SIGNED', { submissionId: pkg.submissionId });
+    for (const other of await this.store.listPackages(pkg.submissionId)) {
+      if (other.signatureId && other.status === 'signed') {
+        m6Fail('SUBMISSION_ALREADY_SIGNED', { submissionId: pkg.submissionId });
+      }
+    }
+    // §4 : un envoi au BSC exige qp_rsd.
+    if (submission?.authority === 'HC_OCS' && !ctx.actor.roles.includes('qp_rsd')) {
+      m6Fail('SIGNER_NOT_AUTHORIZED', { authority: 'HC_OCS' });
+    }
+  }
+
+  /** `POST /packages/{id}/sign` : signature `submitted`, paquet immuable. */
+  async sign(ctx: RequestContext, packageId: UUID, raw: unknown): Promise<PackageRow> {
+    const body = parseM6Input(m6SignPackageBodySchema, raw);
+    await this.p.authz.assert(ctx, 'm6.package.sign');
+    const pkg = await this.requirePackage(packageId);
+    await this.assertSignable(ctx, pkg);
+    const { sha } = await this.snapshot(pkg);
+    return write(this.p, ctx, null, undefined, async (tctx) => {
+      const signature = await this.p.esign.sign(tctx, body.esign as EsignProof);
+      const signed: PackageRow = {
+        ...pkg,
+        status: 'signed',
+        signatureId: signature.id,
+        lockedAt: this.p.clock.now(),
+        manifestSha256: sha,
+      };
+      await this.store.updatePackage(tctx, signed);
+      const submission = await this.store.getSubmission(pkg.submissionId);
+      if (submission) await this.store.updateSubmission(tctx, { ...submission, status: 'ready' });
+      await audit(this.p, tctx, {
+        action: 'sign',
+        entity: m6Ref('submission_package', pkg.id),
+        before: { status: pkg.status },
+        after: { status: 'signed', manifestSha256: sha, signatureId: signature.id },
+      });
+      await publish(this.p, tctx, submissionPackageSigned, {
+        packageId: pkg.id,
+        submissionId: pkg.submissionId,
+        packageVersion: pkg.packageVersion,
+        ...(pkg.archiveSha256 ? { archiveSha256: pkg.archiveSha256 } : {}),
+      });
+      return signed;
+    });
+  }
+
+  /** `GET /packages/{id}/download?format=zip|targz` : flux binaire, export audité. */
+  async download(
+    ctx: RequestContext,
+    packageId: UUID,
+    rawQuery: unknown,
+  ): Promise<{
+    bytes: Buffer;
+    mime: string;
+    fileName: string;
+    sha256: string;
+    format: M6ArchiveFormat;
+  }> {
+    const { format } = parseM6Input(m6DownloadPackageQuerySchema, rawQuery);
+    await this.p.authz.assert(ctx, 'm6.package.download');
+    const pkg = await this.requirePackage(packageId);
+    const ref = format === 'zip' ? pkg.zipRef : pkg.tarGzRef;
+    if (!ref) m6Fail('PACKAGE_INVALID_STATE', { packageId, status: pkg.status });
+    const stored = await this.p.storage.get(ctx, ref as UUID);
+    const bytes = await readAll(stored.stream);
+    const sha256 = sha256Hex(bytes);
+    if (format === 'targz' && pkg.archiveSha256 && sha256 !== pkg.archiveSha256) {
+      m6Fail('PACKAGE_HASH_MISMATCH', { packageId }, 'm6.errors.hash_mismatch');
+    }
+    await this.p.transactions.run(ctx, (tctx) =>
+      audit(this.p, tctx, {
+        action: 'export',
+        entity: m6Ref('submission_package', pkg.id),
+        after: { format, sha256 },
+      }),
+    );
+    const top = pkg.topLevelFolder ?? pkg.id;
+    return {
+      bytes,
+      mime: format === 'zip' ? 'application/zip' : 'application/gzip',
+      fileName: `${top}-v${pkg.packageVersion}.${format === 'zip' ? 'zip' : 'tar.gz'}`,
+      sha256,
+      format,
+    };
+  }
+}

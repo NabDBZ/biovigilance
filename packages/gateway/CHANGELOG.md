@@ -2,6 +2,28 @@
 
 ## Non publié
 
+### [M6-15] Mode paquet à télécharger
+
+- `assembler/index.ts` (sous-ensemble du lot M6-07) : `.zip` et `.tar.gz` **déterministes**
+  (entrées triées, horodatages fixes ; même entrée = même condensé), `listZip`, CRC-32,
+  condensés SHA-256 et MD5, contrôles C05 (chemin ≤ 200, nom ≤ 64 en non-eCTD) et dossier de
+  premier niveau (REQ-M6-013, REQ-M6-017).
+- API (`apps/api/src/m6-submissions/transmissions/manual`) : `PackageService` — assemblage des
+  versions figées (condensé du rendu recontrôlé), archives en WORM 25 ans, manifeste canonique,
+  `submission.package.assembled` / `.validated` / `.validation_failed` ; défi et signature
+  `submitted` du manifeste (`@biovigil/esign`, une seule par `Submission`, refus si la signature
+  E2B de M1 existe — INT-04 ; BSC : `qp_rsd`) → paquet immuable, `submission.package.signed` ;
+  téléchargement audité (`export`) `zip` ou `targz`. `ManualTransmissionService` — consignation
+  d'un envoi USP (`manual_pending` → `manual_recorded`, preuves vérifiées par SHA-256,
+  `submission.transmission.sent` avec `sentAt` prouvé) et analyse des accusés déposés (accusé
+  FDA, _ACK Receipt_ HC → `hc_receipt_received`, `submission.receipt.confirmed`).
+- Endpoints : `POST /packages/{id}/assemble`, `POST /packages/{id}/sign-challenge`,
+  `POST /packages/{id}/sign`, `GET /packages/{id}/download`, `POST /transmissions/{id}/manual-record`,
+  `POST /acknowledgements/import`, `POST /acknowledgements/{id}/match`.
+- Parcours complet sans AS2 testé en HTTP. Écart : `M6ValidationRun`/`M6ValidationFinding` ne
+  sont pas encore enregistrés (règles non-eCTD v5.3 et PDF : lots M6-08, M6-09) ; rendu PDF/A
+  des versions : rendu `pdfa` s'il existe, sinon le premier rendu (M0-27).
+
 ### [M6-16] Canal E2B vers Canada Vigilance
 
 - `cvp/index.ts` : `e2bEnvelopeOf` (lot N.1.2, expéditeur, syntaxe R3/R2 ; en-tête seulement),

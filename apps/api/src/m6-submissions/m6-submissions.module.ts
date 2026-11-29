@@ -29,6 +29,7 @@ import {
   registerAs2ContentTypes,
   type ContentTypeParserHost,
 } from './inbound/inbound.controller.js';
+import { ManualPackageController } from './transmissions/manual/manual.controller.js';
 import { EnrollmentsController } from './enrollments/enrollments.controller.js';
 import { createM6Services, type M6Services } from './services.js';
 import type { M6Store } from './store/store.js';
@@ -112,6 +113,8 @@ export class M6SubmissionsModule implements OnModuleInit {
       service(M6_TOKENS.certificates, (s) => s.certificates),
       service(M6_TOKENS.inbound, (s) => s.inbound),
       service(M6_TOKENS.cvp, (s) => s.cvp),
+      service(M6_TOKENS.packages, (s) => s.packages),
+      service(M6_TOKENS.manual, (s) => s.manual),
       ...M6_EXTRA_SERVICE_TOKENS.map(([token, pick]) => service(token, pick)),
     ];
     return {
@@ -122,6 +125,7 @@ export class M6SubmissionsModule implements OnModuleInit {
         TransmissionsController,
         CertificatesController,
         InboundAs2Controller,
+        ManualPackageController,
         ...M6_EXTRA_CONTROLLERS,
       ],
       providers,

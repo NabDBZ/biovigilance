@@ -22,3 +22,5 @@ export * from './certificates/certificate.service.js';
 export * from './inbound/inbound.service.js';
 export * from './inbound/inbound.controller.js';
 export * from './cvp/cvp.service.js';
+export * from './transmissions/manual/package.service.js';
+export * from './transmissions/manual/manual.service.js';

@@ -9,6 +9,8 @@ import { AckService } from './acknowledgements/ack.service.js';
 import { CertificateService } from './certificates/certificate.service.js';
 import { InboundAs2Service } from './inbound/inbound.service.js';
 import { CvpChannelService } from './cvp/cvp.service.js';
+import { ManualTransmissionService } from './transmissions/manual/manual.service.js';
+import { PackageService } from './transmissions/manual/package.service.js';
 import { validateM6Options, type M6ModuleOptions } from './common/options.js';
 import type { M6Platform } from './common/platform.js';
 import { EnrollmentService } from './enrollments/enrollment.service.js';
@@ -36,6 +38,8 @@ export interface M6Services {
   certificates: CertificateService;
   inbound: InboundAs2Service;
   cvp: CvpChannelService;
+  packages: PackageService;
+  manual: ManualTransmissionService;
 }
 
 /** Construit les services de M6. */
@@ -58,5 +62,17 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const certificates = new CertificateService(deps.platform, deps.store, deps.systemContext);
   const inbound = new InboundAs2Service(deps.platform, acks, deps.transport, deps.systemContext);
   const cvp = new CvpChannelService(deps.platform, deps.store, transmissions);
-  return { enrollments, submissions, transmissions, acks, certificates, inbound, cvp };
+  const packages = new PackageService(deps.platform, deps.store);
+  const manual = new ManualTransmissionService(deps.platform, deps.store, acks);
+  return {
+    enrollments,
+    submissions,
+    transmissions,
+    acks,
+    certificates,
+    inbound,
+    cvp,
+    packages,
+    manual,
+  };
 }
