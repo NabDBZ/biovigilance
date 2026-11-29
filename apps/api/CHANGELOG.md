@@ -1,5 +1,10 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-21 Santé et journaux (2026-11-29)
+
+- `m0-core/health` : `readiness` et `databaseProbe` (`GET /m0/health/ready` vérifie la base) ;
+  journal Nest `PinoNestLogger` sur `@biovigil/config/telemetry` (aucune PII dans les journaux).
+
 ## Non publié — M0-36 à M0-39 Import antérieur (2026-11-29)
 
 - `ImportsApiModule` (`m0-core/imports`) : `POST /imports`, `/imports/{id}/files` (avec

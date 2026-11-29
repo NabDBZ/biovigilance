@@ -9,7 +9,7 @@
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 260 / 320 (81.3 %)** ; par un test exécutable : 260 / 320 (81.3 %).
 - Tous REQ : couverts 267, en échec 0, Gherkin seul 0, non couverts 69 (dont 60 sous dérogation transitoire).
-- Tests citant au moins un REQ : 877.
+- Tests citant au moins un REQ : 879.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -97,7 +97,7 @@
 | REQ-M0-057 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-058 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-059 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-060 | confirmé    | couvert                      | 20 (19 exéc.) | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-060 | confirmé    | couvert                      | 22 (21 exéc.) | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-061 | confirmé    | couvert                      | 7 (6 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-062 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-063 | à confirmer | couvert                      | 6 (6 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |

@@ -2661,6 +2661,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/health.test.ts::it::REQ-M0-060 : le journal de l’API ne contient aucune valeur canari",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/test/referentials.test.ts::it::REQ-M0-060 : désignations datées, listPersonsByRole, conditions ◐, aucune PII en clair dans l’audit",
           "type": "unit",
           "executable": true,
@@ -2686,6 +2692,12 @@
         },
         {
           "key": "packages/audit/test/record.db.test.ts::it::REQ-M0-060 : PII chiffrées en enveloppe avant le hachage ; métadonnées sans PII",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/config/test/telemetry.test.ts::it::REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -14853,6 +14865,15 @@
       "reqCodes": ["REQ-M0-032"]
     },
     {
+      "key": "apps/api/test/health.test.ts::it::REQ-M0-060 : le journal de l’API ne contient aucune valeur canari",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/health.test.ts",
+      "title": "REQ-M0-060 : le journal de l’API ne contient aucune valeur canari",
+      "reqCodes": ["REQ-M0-060"]
+    },
+    {
       "key": "apps/api/test/integration-d1.test.ts::it::REQ-M0-018 : création d’un référentiel auditée ; file du jour ; routes ajoutées à l’OpenAPI",
       "type": "unit",
       "executable": true,
@@ -19365,6 +19386,15 @@
       "filePath": "packages/audit/test/verify-anchor.db.test.ts",
       "title": "REQ-M0-061 : après effacement cryptographique, la chaîne reste vérifiable et les PII illisibles",
       "reqCodes": ["REQ-M0-061"]
+    },
+    {
+      "key": "packages/config/test/telemetry.test.ts::it::REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/config/test/telemetry.test.ts",
+      "title": "REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
+      "reqCodes": ["REQ-M0-060"]
     },
     {
       "key": "packages/contracts/test/m1/manifest.test.ts::it::descripteurs de validité et entrées du triage (REQ-M1-006, REQ-M1-011, REQ-M1-025)",

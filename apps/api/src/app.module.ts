@@ -43,6 +43,7 @@ import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/i
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
 import { AccessReportModule } from './m0-core/access-report/index.js';
 import { SearchApiModule } from './m0-core/search/index.js';
+import { apiLogger } from './m0-core/health/index.js';
 import { INSPECTION_EXTRA_ROUTES, InspectionApiModule } from './m0-core/inspection/index.js';
 import { RETENTION_EXTRA_ROUTES, RetentionApiModule } from './m0-core/retention/index.js';
 import { CommentsApiModule } from './m0-core/comments/index.js';
@@ -340,7 +341,7 @@ export async function createApiApplication(
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule.forRoot(options),
     new FastifyAdapter({ trustProxy: false, bodyLimit: 10 * 1024 * 1024 }),
-    { logger: logLevels(options.config), abortOnError: false },
+    { logger: apiLogger(logLevels(options.config)), abortOnError: false },
   );
   app.enableShutdownHooks();
   // CORS avec témoins pour les seules origines admises (application web sur une autre origine).
