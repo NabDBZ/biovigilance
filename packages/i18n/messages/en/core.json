@@ -87,5 +87,33 @@
   },
   "timezone": {
     "eastern": "ET"
+  },
+  "deadlines": {
+    "rules": {
+      "archive_readability_check": {
+        "title": "Archive readability check",
+        "day0": "Last check or major change"
+      },
+      "doc_periodic_review": {
+        "title": "Periodic document review",
+        "day0": "Effective date of the current version"
+      },
+      "signature_step": {
+        "title": "Pending signature step",
+        "day0": "Creation of the signature step"
+      },
+      "inspector_access_expiry": {
+        "title": "Inspector account access expiry",
+        "day0": "Access opening date"
+      },
+      "disposal_review": {
+        "title": "Review of documents eligible for disposal",
+        "day0": "Eligibility date"
+      },
+      "import_review": {
+        "title": "Review of import items to confirm",
+        "day0": "End of batch ingestion"
+      }
+    }
   }
 }

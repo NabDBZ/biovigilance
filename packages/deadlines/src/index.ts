@@ -1,10 +1,14 @@
 /**
  * `@biovigil/deadlines` — moteur d'échéances réglementaires (M0 §6.1, §7.1.6).
  *
- * Lot M0-06 : calcul pur (`compute`, `computeDetailed`), fournisseur de jours fériés en
- * mémoire, horloges (`SystemClock`, `FakeClock`). La persistance, la planification, les rappels
- * envoyés et l'escalade effective relèvent du lot M0-45. Aucune règle de module n'est codée ici
- * (INT-17).
+ * - Lot M0-06 : calcul pur (`compute`, `computeDetailed`), fournisseur de jours fériés en
+ *   mémoire, horloges (`SystemClock`, `FakeClock`). Aucune règle de module n'est codée ici
+ *   (INT-17).
+ * - Lot M0-45 : service persistant (`PrismaDeadlineService` : `schedule`, `markMet`, `waive`,
+ *   `restart`, consultation), registre des règles des manifestes, travailleur planifié des
+ *   manquements, rappels et escalades (`DeadlineScheduler`, `DeadlineSchedulerRunner` BullMQ),
+ *   jours fériés par demande de changement (`PrismaHolidayRepository`). Les contrôleurs REST
+ *   sont dans le sous-chemin `@biovigil/deadlines/nest`.
  *
  * @packageDocumentation
  */
@@ -21,3 +25,11 @@ export {
   torontoWallTimeToEpoch,
 } from './compute/time.js';
 export * from './clock/clock.js';
+export * from './service/db.js';
+export * from './service/rules.js';
+export * from './service/snapshot.js';
+export * from './service/service.js';
+export * from './scheduler/dispatcher.js';
+export * from './scheduler/scheduler.js';
+export * from './scheduler/runner.js';
+export * from './holidays/repository.js';

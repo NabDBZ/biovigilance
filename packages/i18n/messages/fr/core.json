@@ -87,5 +87,33 @@
   },
   "timezone": {
     "eastern": "HE"
+  },
+  "deadlines": {
+    "rules": {
+      "archive_readability_check": {
+        "title": "Vérification de la lisibilité des archives",
+        "day0": "Dernière vérification ou changement majeur"
+      },
+      "doc_periodic_review": {
+        "title": "Revue périodique d'un document",
+        "day0": "Date d'entrée en vigueur de la version en vigueur"
+      },
+      "signature_step": {
+        "title": "Étape de signature en attente",
+        "day0": "Création de l'étape de signature"
+      },
+      "inspector_access_expiry": {
+        "title": "Fin d'accès d'un compte inspecteur",
+        "day0": "Date d'ouverture de l'accès"
+      },
+      "disposal_review": {
+        "title": "Examen des documents admissibles à la destruction",
+        "day0": "Date d'admissibilité"
+      },
+      "import_review": {
+        "title": "Revue des items d'import à confirmer",
+        "day0": "Fin de l'ingestion du lot"
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "outDir": "dist", "rootDir": "." },
+  "compilerOptions": { "outDir": "dist", "rootDir": ".", "experimentalDecorators": true },
   "include": ["src", "test", "vitest.config.ts"]
 }
