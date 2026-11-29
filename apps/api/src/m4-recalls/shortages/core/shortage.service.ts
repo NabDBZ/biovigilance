@@ -19,6 +19,7 @@ import type { JsonValue, RequestContext, TxRequestContext, UUID } from '@biovigi
 import {
   m4AddMonths,
   m4AuthorityRequestCreateBodySchema,
+  m4AuthorityResponseBodySchema,
   m4DiscontinuationCreateBodySchema,
   m4MinisterNoticeBodySchema,
   m4PostingBodySchema,
@@ -150,6 +151,21 @@ export class ShortageService {
   async confirm(ctx: RequestContext, raw: unknown) {
     const b = parseM4Input(m4ShortageCreateBodySchema, raw);
     const row = await write(this.p, ctx, 'm4.shortage.manage', undefined, async (tctx) => {
+      // REQ-M4-026 (C.01.014.9(5)) : une pénurie qui résulte d'une décision de cesser la vente
+      // suit le régime de la cessation (C.01.014.91), jamais celui de C.01.014.9.
+      const [disc] = (
+        await this.store.find(
+          'm4Discontinuation',
+          { productPresentationId: b.productPresentationId as UUID },
+          tctx,
+        )
+      ).filter((d) => d.status !== 'withdrawn');
+      if (disc || b.reasonCode === 'discontinuation') {
+        m4Fail('M4_SHORTAGE_IS_DISCONTINUATION', {
+          productPresentationId: b.productPresentationId,
+          ...(disc ? { discontinuationId: disc.id } : {}),
+        });
+      }
       const fromSignal = await this.p.flags.bool('SHORTAGE_DAY0_FROM_SIGNAL');
       const candidates = (
         fromSignal
@@ -584,7 +600,11 @@ export class ShortageService {
     return write(this.p, ctx, 'm4.authority_request.respond', undefined, async (tctx) => {
       const receivedAt = iso(b.receivedAt);
       const ramq = b.basis === 'A-29.01_60.0.6';
+      // REQ-M4-034 : avis du ministre (art. 60.0.5, 60.1) consignés avec leurs effets, pendant
+      // l'avis ; aucune règle d'échéance au registre (aucune échéance programmée).
+      const notice = b.basis === 'A-29.01_60.0.5' || b.basis === 'A-29.01_60.1';
       if (!ramq && !b.dueAt) m4Fail('M4_MISSING_FIELD', { field: 'dueAt' });
+      if (notice && !b.effects) m4Fail('M4_MISSING_FIELD', { field: 'effects' });
       const r: AuthorityRequestRow = {
         id: newId(this.p.clock),
         authority: b.authority,
@@ -603,18 +623,25 @@ export class ShortageService {
         : b.basis === 'C.01.051(2)'
           ? 'M4_RECALL_HC_ADDITIONAL_COMMS'
           : 'M4_SHORTAGE_HC_INFO_REQUEST';
-      await scheduleDeadline(
-        this.p,
-        tctx,
-        rule,
-        aref(r.id),
-        receivedAt,
-        ramq ? {} : { dueAt: r.dueAt },
-      );
+      if (!notice) {
+        await scheduleDeadline(
+          this.p,
+          tctx,
+          rule,
+          aref(r.id),
+          receivedAt,
+          ramq ? {} : { dueAt: r.dueAt },
+        );
+      }
       await audit(this.p, tctx, {
         action: 'create',
         entity: aref(r.id),
-        after: { authority: r.authority, basis: r.basis, dueAt: r.dueAt },
+        after: {
+          authority: r.authority,
+          basis: r.basis,
+          dueAt: r.dueAt,
+          ...(notice ? { noticeEndsAt: r.dueAt, effects: b.effects ?? null } : {}),
+        },
       });
       await publish(this.p, tctx, supplyAuthorityRequestReceived, {
         authorityRequestId: r.id,
@@ -623,6 +650,52 @@ export class ShortageService {
         actorId: tctx.actor.id,
       });
       return { ...r, deadlines: await this.p.deadlines.listForEntity(aref(r.id)) };
+    });
+  }
+
+  /**
+   * `POST /authority-requests/{id}/respond` : réponse transmise par M6 (mode paquet) ; l'échéance
+   * est marquée `met` à l'envoi consigné (INT-03). La génération automatique depuis les stocks
+   * n'est pas livrée : la version de document de la réponse est exigée.
+   */
+  async respondToAuthority(ctx: RequestContext, id: UUID, raw: unknown) {
+    const b = parseM4Input(m4AuthorityResponseBodySchema, raw);
+    await this.p.authz.assert(ctx, 'm4.authority_request.respond', { entity: aref(id) });
+    const a0 = await mustGet(this.store, 'm4AuthorityRequest', id);
+    if (a0.basis === 'A-29.01_60.0.5' || a0.basis === 'A-29.01_60.1') {
+      m4Fail('M4_INVALID_TRANSITION', { action: 'respond', basis: a0.basis });
+    }
+    if (!b.documentVersionId) m4Fail('M4_MISSING_FIELD', { field: 'documentVersionId' });
+    const dest = m4Destination(
+      a0.authority === 'MSSS_RAMQ'
+        ? 'ramq_stock_info'
+        : a0.authority === 'HC_ROEB'
+          ? 'recall_hc_roeb'
+          : 'shortage_minister',
+    );
+    const [deadline] = await openDeadlines(this.p, aref(id));
+    const sub = await this.p.submissions.request({
+      sourceModule: 'm4',
+      sourceRef: `m4:authority_request:${id}:response`,
+      sourceEntity: aref(id),
+      authority: dest.authority,
+      ...(dest.channel ? { channelHint: dest.channel } : {}),
+      documentVersionIds: [b.documentVersionId as UUID],
+      ...(deadline ? { deadlineId: deadline.id } : {}),
+    });
+    return write(this.p, ctx, null, undefined, async (tctx) => {
+      const a = await mustGet(this.store, 'm4AuthorityRequest', id, tctx);
+      Object.assign(a, {
+        responseDocVersionId: b.documentVersionId,
+        submissionId: sub.submissionId,
+      });
+      await this.store.update(tctx, 'm4AuthorityRequest', a);
+      await audit(this.p, tctx, {
+        action: 'submit',
+        entity: aref(id),
+        after: { submissionId: sub.submissionId, addresses: dest.addresses },
+      });
+      return { ...a, deadlines: await this.p.deadlines.listForEntity(aref(id)) };
     });
   }
 

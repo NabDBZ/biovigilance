@@ -388,6 +388,11 @@ export const M4_AUTHORITY_REQUEST_BASES = [
   'A-29.01_60.0.6',
   'C.01.051(2)',
   'GUI-0039_prelim',
+  // Avis du ministre (REQ-M4-034) : suspension des ententes d'approvisionnement préférentielles
+  // (art. 60.0.5 : approvisionner tout pharmacien qui en fait la demande) et médicament de
+  // substitution autorisé par la Régie (art. 60.1). Consignés « pendant l'avis », sans échéance.
+  'A-29.01_60.0.5',
+  'A-29.01_60.1',
 ] as const;
 /** Base légale d'une demande. */
 export type M4AuthorityRequestBasis = (typeof M4_AUTHORITY_REQUEST_BASES)[number];

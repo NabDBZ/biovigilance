@@ -22,7 +22,9 @@
     "NOT_FOUND": "Record not found.",
     "NETWORK": "Service unreachable.",
     "CONTRACT": "Unexpected service response.",
-    "M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY": "Launch blocked: the communications copy has not been sent to Health Canada."
+    "M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY": "Launch blocked: the communications copy has not been sent to Health Canada.",
+    "M4_SHORTAGE_IS_DISCONTINUATION": "This shortage results from a decision to discontinue sale: follow the discontinuation process.",
+    "M4_FINAL_REPORT_COUNT_REQUIRED": "The final report requires the physical count at the licence end date."
   },
   "table": {
     "dossier": "Record",
@@ -217,6 +219,7 @@
     }
   },
   "tasks": {
-    "recall_follow_up": "Follow up with the recall consignee (follow-up no. {rank})"
+    "recall_follow_up": "Follow up with the recall consignee (follow-up no. {rank})",
+    "stakeholder_notify": "Notify customers ({audience}) of the shortage, discontinuation or recall"
   }
 }

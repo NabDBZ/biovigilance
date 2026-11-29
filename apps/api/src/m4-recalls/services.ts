@@ -25,6 +25,7 @@ import { ReturnService } from './returns/return.service.js';
 import { ImportService } from './imports/import.service.js';
 import { M4DashboardService } from './dashboard/dashboard.service.js';
 import { M4JobsService } from './jobs/jobs.service.js';
+import { StakeholderNoticeService } from './shortages/notices/stakeholder.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -65,6 +66,8 @@ export interface M4Services {
   dashboard: M4DashboardService;
   /** Tâches de fond appelées par le travailleur (lot M4-24). */
   jobs: M4JobsService;
+  /** Avis aux parties prenantes (REQ-M4-035). */
+  notices: StakeholderNoticeService;
 }
 
 /** Construit les services de M4. */
@@ -118,6 +121,7 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     imports: new ImportService(platform, store, shortages),
     dashboard: new M4DashboardService(platform, store),
     jobs: new M4JobsService(platform, store, { consignees, forecast, monthly }),
+    notices: new StakeholderNoticeService(platform, store),
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),

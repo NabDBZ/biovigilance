@@ -78,6 +78,14 @@ export const M4_TASK_TYPES: readonly TaskTypeDef[] = [
     defaultRole: 'qa',
     requiresOutcome: true,
   },
+  {
+    /** Avis aux clients (grossistes, CAG) d'une pénurie, cessation ou rappel (REQ-M4-035). */
+    code: 'm4.stakeholder.notify',
+    module: 'm4',
+    titleKey: 'm4.tasks.stakeholder_notify',
+    defaultRole: 'regulatory_affairs',
+    requiresOutcome: true,
+  },
 ];
 
 /** Manifeste de M4. */

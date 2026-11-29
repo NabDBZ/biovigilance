@@ -17,6 +17,7 @@ import {
   icsrCaseSpecialSituationFlagged,
   submissionTransmissionSent,
 } from '@biovigil/contracts';
+import { homologationAuthorizationStatusChanged } from '@biovigil/contracts/m5';
 import { iso, type M4Platform } from './common/platform.js';
 import type { M4Services } from './services.js';
 import type { M4Store } from './store/store.js';
@@ -84,6 +85,18 @@ export function registerM4Subscriptions(p: M4Platform, store: M4Store, services:
         substanceIds: evt.payload.substanceIds as UUID[],
         rsdSchedules: evt.payload.rsdSchedules,
       });
+    },
+  );
+
+  // REQ-M4-053 (RSD 85(2)) : licence RSD expirée sans renouvellement ou révoquée → rapport final
+  // dans les 3 mois, avec l'inventaire physique à cette date.
+  p.events.subscribe(
+    'm4.rsd_licence_final_report',
+    homologationAuthorizationStatusChanged,
+    async (evt, ctx) => {
+      const { authorizationId, from, to, at } = evt.payload;
+      if (!['expired', 'cancelled'].includes(to) || ['expired', 'cancelled'].includes(from)) return;
+      await services.monthly.onLicenceEnded(ctx as TxRequestContext, authorizationId as UUID, at);
     },
   );
 

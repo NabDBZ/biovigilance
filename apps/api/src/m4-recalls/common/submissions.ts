@@ -194,6 +194,15 @@ export const M4_DESTINATIONS: readonly M4Destination[] = [
     enabled: true,
   },
   {
+    // Avis de pénurie, cessation ou rappel d'un DIN inscrit (REQ-M4-035, à confirmer : QO-45).
+    key: 'ramq_supply_notice',
+    authority: 'RAMQ',
+    channel: 'email',
+    addresses: [],
+    openQuestion: 'QO-45',
+    enabled: true,
+  },
+  {
     key: 'ramq_stock_info',
     authority: 'RAMQ',
     channel: 'email',

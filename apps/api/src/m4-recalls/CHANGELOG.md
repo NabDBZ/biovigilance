@@ -2,6 +2,27 @@
 
 ## Non publié
 
+### [M4-26] Les 4 exigences non couvertes
+
+- REQ-M4-026 : une pénurie confirmée pour un DIN qui fait l'objet d'une décision de cesser la vente
+  (ou de motif `discontinuation`) est refusée (`M4_SHORTAGE_IS_DISCONTINUATION`) : régime de la
+  cessation (C.01.014.9(5)).
+- REQ-M4-034 : avis du ministre art. 60.0.5 (approvisionner tout pharmacien) et 60.1 (substitution)
+  consignés comme demandes d'autorité avec leurs effets (exigés) et la fin de l'avis, sans
+  échéance (aucune règle au registre) ; aucune réponse attendue.
+- REQ-M4-035 : `StakeholderNoticeService` (`POST /stakeholder-notices`) — avis à la RAMQ par M6
+  (courriel, adresse à confirmer, QO-45 ; destination `ramq_supply_notice`) et tâches d'avis aux
+  grossistes et au CAG (`m4.stakeholder.notify`), idempotent ; permission du dossier visé.
+- REQ-M4-053 : abonnement `m4.rsd_licence_final_report` (`homologation.authorization.status_changed`,
+  licence connue de M4 passée à `expired` ou `cancelled`) → `M4_RSD_FINAL_REPORT_3M` ; rapport final
+  refusé sans inventaire physique (`M4_FINAL_REPORT_COUNT_REQUIRED`) ; échéance `met` à l'envoi.
+- Routes du catalogue servies : `POST /authority-requests/{id}/respond` (réponse par M6, échéance
+  `met` à l'envoi) et `GET /rsd/loss-thresholds` ; défi de signature d'un seuil
+  (`POST /rsd/loss-thresholds/{id}/challenge`). `POST /rsd/loss-thresholds` (sans identifiant)
+  reste non servi : la signature lie l'instantané à l'identifiant (forme `/{id}`). Test de
+  cohérence routes servies ↔ contrat (`routes-coverage.test.ts`).
+- Matrice `docs/validation/m4/tracabilite.md` : 61 / 61.
+
 ### [M4-25] Montage complet sur la pile réelle (M4 ↔ M6)
 
 - `modules/m4.ts` : `M4MountModule` — soumissions à M6 par l'API réelle (`M4_M6_BASE_URL` +

@@ -106,6 +106,32 @@ export class RsdIncidentsController {
     return this.s.rsd.deadlinesToWaive(idOf(p));
   }
 
+  @Get('loss-thresholds')
+  @RequirePermission('m4.rsd_incident.read')
+  thresholds(@Req() req: unknown) {
+    return this.s.rsd.listThresholds(toServiceContext(req));
+  }
+
+  /** Défi de signature d'un seuil (`authored` : qp_rsd ; `approved` : AQ). */
+  @Post('loss-thresholds/:id/challenge')
+  @HttpCode(200)
+  @RequirePermission('m4.rsd_incident.read')
+  thresholdChallenge(
+    @Param() p: unknown,
+    @Body() body: { meaning?: string } & Record<string, unknown>,
+    @Req() req: unknown,
+  ) {
+    const { meaning, ...data } = body ?? {};
+    const m = meaning === 'approved' ? 'approved' : 'authored';
+    const id = idOf(p);
+    return this.s.rsd.thresholdChallenge(
+      toServiceContext(req),
+      m === 'approved' ? { id, approve: true } : { id, ...data },
+      m,
+      id,
+    );
+  }
+
   @Post('loss-thresholds/:id')
   @HttpCode(201)
   @RequirePermission('m4.rsd_threshold.author')

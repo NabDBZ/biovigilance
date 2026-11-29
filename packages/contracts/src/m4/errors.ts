@@ -30,6 +30,10 @@ export const M4_ERROR_REASONS = {
   M4_NOT_FOUND: 'NOT_FOUND',
   /** Saisie antérieure à la création sans motif (audit, §12). */
   M4_BACKDATED_REASON_REQUIRED: 'REASON_REQUIRED',
+  /** Pénurie issue d'une décision de cesser la vente : régime de la cessation (REQ-M4-026). */
+  M4_SHORTAGE_IS_DISCONTINUATION: 'VALIDATION',
+  /** Rapport final RSD sans inventaire physique à la date de fin de licence (REQ-M4-053). */
+  M4_FINAL_REPORT_COUNT_REQUIRED: 'VALIDATION',
 } as const satisfies Record<string, BiovigilErrorCode>;
 
 /** Motif métier de M4. */

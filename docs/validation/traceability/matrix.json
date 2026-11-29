@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 263,
+    "covered": 267,
     "failing": 0,
-    "uncovered": 73,
+    "uncovered": 69,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 64,
-    "confirmedWithAnyTest": 256,
-    "confirmedWithExecutableTest": 256
+    "derogated": 61,
+    "confirmedWithAnyTest": 259,
+    "confirmedWithExecutableTest": 259
   },
   "byModule": {
     "m0": {
@@ -143,16 +143,16 @@
     },
     "m4": {
       "reqTotal": 61,
-      "covered": 56,
+      "covered": 60,
       "failing": 0,
-      "uncovered": 5,
+      "uncovered": 1,
       "toConfirm": 2,
       "confirmed": 59,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 4,
-      "confirmedWithAnyTest": 55,
-      "confirmedWithExecutableTest": 55
+      "derogated": 1,
+      "confirmedWithAnyTest": 58,
+      "confirmedWithExecutableTest": 58
     },
     "m5": {
       "reqTotal": 28,
@@ -8080,9 +8080,22 @@
       "sourceUrl": "[S11]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-026 Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-027",
@@ -8297,9 +8310,22 @@
       "sourceUrl": "[S17]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-034 Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-035",
@@ -8312,9 +8338,22 @@
       "sourceUrl": "[S18], [S19]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-035 Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-040",
@@ -8901,9 +8940,22 @@
       "sourceUrl": "[S21]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-053 Scénario: Rapport final RSD à la fin de la licence",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Rapport final RSD à la fin de la licence",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-054",
@@ -16781,6 +16833,78 @@
       "filePath": "apps/api/tests/acceptance/m4/ers.feature",
       "title": "Scénario: L'assistant propose la classe du rappel selon la probabilité et la gravité",
       "reqCodes": ["REQ-M4-005"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-026 Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-026 Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "reqCodes": ["REQ-M4-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-034 Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-034 Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "reqCodes": ["REQ-M4-034"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-035 Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-035 Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "reqCodes": ["REQ-M4-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-053 Scénario: Rapport final RSD à la fin de la licence",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-053 Scénario: Rapport final RSD à la fin de la licence",
+      "reqCodes": ["REQ-M4-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "reqCodes": ["REQ-M4-034"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "reqCodes": ["REQ-M4-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Rapport final RSD à la fin de la licence",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Rapport final RSD à la fin de la licence",
+      "reqCodes": ["REQ-M4-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "reqCodes": ["REQ-M4-026"]
     },
     {
       "key": "apps/api/tests/acceptance/m4/gabarits.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-006 @REQ-M4-011 Scénario: FRM-0356 prérempli depuis le rappel, en français et en anglais (gabarit Biomed)",

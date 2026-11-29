@@ -266,6 +266,8 @@ export class RsdMonthlyService {
         m4Fail('M4_INVALID_TRANSITION', { action: 'generate', period, from: lastVersion.status });
       }
       const { lines, activity, closing } = await this.computeUnits(facility, period, tctx);
+      // REQ-M4-053 : le rapport final porte l'inventaire physique arrêté à la date de fin.
+      if (b.isFinal && !closing) m4Fail('M4_FINAL_REPORT_COUNT_REQUIRED', { period });
       const isNil = !activity && [...lines.values()].every((l) => (l.opening ?? 0) === 0);
       const { last } = periodBounds(period);
       const r: MonthlyReportRow = {
@@ -475,6 +477,23 @@ export class RsdMonthlyService {
   }
 
   /** Envoi consigné par M6 : `submitted` (ou `resubmitted`), échéance respectée. */
+  /**
+   * Licence RSD expirée sans renouvellement ou révoquée (`homologation.authorization.status_changed`,
+   * REQ-M4-053, RSD 85(2)) : échéance du rapport final (3 mois) sur l'installation ; le rapport
+   * final (`isFinal`) exige l'inventaire physique à cette date. Licence inconnue de M4 : ignorée.
+   */
+  async onLicenceEnded(tctx: TxRequestContext, licenceId: UUID, at: string) {
+    const known =
+      licenceId === this.p.options.defaultFacilityLicenceId ||
+      (await this.store.find('m4InventorySnapshot', { facilityLicenceId: licenceId }, tctx))
+        .length > 0;
+    if (!known) return undefined;
+    return scheduleDeadline(this.p, tctx, 'M4_RSD_FINAL_REPORT_3M', cref(licenceId), at, {
+      note: `fin de la licence RSD ${licenceId} à ${iso(at)} (RSD 85(2))`,
+      ownerRole: 'qp_rsd',
+    });
+  }
+
   async onSubmissionSent(tctx: TxRequestContext, submissionId: UUID, sentAt: string) {
     const [r] = await this.store.find('m4RsdMonthlyReport', { submissionId }, tctx);
     if (!r) return false;
@@ -484,6 +503,13 @@ export class RsdMonthlyService {
       status: r.version > 1 ? 'resubmitted' : 'submitted',
     });
     await this.store.update(tctx, 'm4RsdMonthlyReport', r);
+    if (r.isFinal) {
+      await meetDeadlines(this.p, tctx, cref(r.facilityLicenceId), 'M4_RSD_FINAL_REPORT_3M', {
+        kind: 'submission_ack',
+        ref: `submission:${submissionId}`,
+        metAt: iso(sentAt),
+      });
+    }
     for (const rule of ['M4_RSD_MONTHLY_REPORT_15D', 'M4_RSD_MONTHLY_RESUBMISSION']) {
       await meetDeadlines(this.p, tctx, rref(r.id), rule, {
         kind: 'submission_ack',
