@@ -72,3 +72,11 @@ prévus, les données réelles sont absentes.
   `POST /searches/:id/link` ; preuves déposées dans le stockage WORM de M0, SHA-256 consigné et
   **revérifié à chaque lecture** (`HASH_MISMATCH`), filtres par source, période et texte ; un lien
   vers un fait de référence ouvre `M5_FACT_REVALIDATION_90D`.
+- [M5-26/27] Routes REST de la veille : `GET /watch/products`, `GET/POST/PATCH /watchlist`,
+  `GET /alerts` (avec `triageDueAt`), `POST /alerts/:id/triage`, `GET /regulatory-items`,
+  `POST /regulatory-items/:id/{screen|assess|plan|close}` (service `RegchangeService` : score
+  corrigé avec motif, tâche et échéance `M5_REGCHANGE_ASSESS`, évaluation `critical` signée
+  `reviewed` par QA, plan d'action, clôture ou `not_applicable`), `GET/POST/PATCH
+  /authority-questions` (`QuestionService`). Chaque alerte ouvre `M5_ALERT_TRIAGE`, marquée `met`
+  au triage. Route provisoire `POST /regulatory-items/:id/review/challenge` (demande
+  `2026-11-29-m5-routes-veille.md`).

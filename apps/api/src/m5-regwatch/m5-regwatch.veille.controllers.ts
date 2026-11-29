@@ -10,12 +10,14 @@ import { Body, Controller, Get, Inject, Param, Patch, Post, Query, Req, Res } fr
 import {
   m5DiligenceParamsSchema,
   m5IdParamsSchema,
+  m5RegItemActionParamsSchema,
   m5SourceParamsSchema,
 } from '@biovigil/contracts/m5';
 import { RequirePermission, toServiceContext } from '@biovigil/identity/guard';
 import { parseInput } from './common/platform.js';
 import type { M5Services } from './services.js';
 import { runView, sourceView } from './sources/source.service.js';
+import { watchEntryView } from './watch/watch.service.js';
 
 /** Jeton des services de M5 (même valeur que `M5_SERVICES`). */
 const SERVICES = 'biovigil:m5:Services';
@@ -147,9 +149,114 @@ export class M5SearchesController {
   }
 }
 
+/** Veille concurrentielle : produits observés, liste de veille, alertes (M5-26). */
+@Controller('api/v1/m5')
+export class M5WatchController {
+  constructor(@Inject(SERVICES) private readonly s: M5Services) {}
+
+  @Get('watch/products')
+  @RequirePermission('m5.watch.read')
+  products(@Query() q: unknown, @Req() req: unknown) {
+    return this.s.watch.products(toServiceContext(req), q);
+  }
+
+  @Get('watchlist')
+  @RequirePermission('m5.watch.read')
+  async watchlist(@Req() req: unknown) {
+    const items = await this.s.watch.listEntries(toServiceContext(req));
+    return { items, total: items.length };
+  }
+
+  @Post('watchlist')
+  @RequirePermission('m5.watchlist.manage')
+  async addEntry(
+    @Body() body: unknown,
+    @Req() req: unknown,
+    @Res({ passthrough: true }) reply: Reply,
+  ) {
+    reply.status(201);
+    return watchEntryView(await this.s.watch.addEntry(toServiceContext(req), body));
+  }
+
+  @Patch('watchlist/:id')
+  @RequirePermission('m5.watchlist.manage')
+  patchEntry(@Param() p: unknown, @Body() body: unknown, @Req() req: unknown) {
+    return this.s.watch.patchEntry(toServiceContext(req), id(p), body);
+  }
+
+  @Get('alerts')
+  @RequirePermission('m5.watch.read')
+  alerts(@Query() q: unknown, @Req() req: unknown) {
+    return this.s.watch.alerts(toServiceContext(req), q);
+  }
+
+  @Post('alerts/:id/triage')
+  @RequirePermission('m5.alert.triage')
+  async triage(@Param() p: unknown, @Body() body: unknown, @Req() req: unknown) {
+    return this.s.watch.alertView(await this.s.watch.triage(toServiceContext(req), id(p), body));
+  }
+}
+
+/** Veille réglementaire et questions aux autorités (M5-27). */
+@Controller('api/v1/m5')
+export class M5RegulatoryController {
+  constructor(@Inject(SERVICES) private readonly s: M5Services) {}
+
+  @Get('regulatory-items')
+  @RequirePermission('m5.watch.read')
+  list(@Query() q: unknown, @Req() req: unknown) {
+    return this.s.regchanges.list(toServiceContext(req), q);
+  }
+
+  /** Route provisoire (hors catalogue) : défi `reviewed` de QA pour un impact `critical`. */
+  @Post('regulatory-items/:id/review/challenge')
+  @RequirePermission('m5.regchange.review_critical')
+  challenge(@Param() p: unknown, @Body() body: unknown, @Req() req: unknown) {
+    return this.s.regchanges.reviewChallenge(toServiceContext(req), id(p), body ?? {});
+  }
+
+  @Post('regulatory-items/:id/:action')
+  @RequirePermission('m5.regchange.assess')
+  act(@Param() p: unknown, @Body() body: unknown, @Req() req: unknown) {
+    const v = parseInput(m5RegItemActionParamsSchema, p);
+    return this.s.regchanges.act(toServiceContext(req), v.id, v.action, body);
+  }
+
+  @Get('authority-questions')
+  @RequirePermission('m5.authorization.read')
+  questions(@Req() req: unknown) {
+    return this.s.questions.list(toServiceContext(req));
+  }
+
+  @Get('authority-questions/:id')
+  @RequirePermission('m5.authorization.read')
+  question(@Param() p: unknown, @Req() req: unknown) {
+    return this.s.questions.get(toServiceContext(req), id(p));
+  }
+
+  @Post('authority-questions')
+  @RequirePermission('m5.question.manage')
+  createQuestion(
+    @Body() body: unknown,
+    @Req() req: unknown,
+    @Res({ passthrough: true }) reply: Reply,
+  ) {
+    reply.status(201);
+    return this.s.questions.create(toServiceContext(req), body);
+  }
+
+  @Patch('authority-questions/:id')
+  @RequirePermission('m5.question.manage')
+  patchQuestion(@Param() p: unknown, @Body() body: unknown, @Req() req: unknown) {
+    return this.s.questions.patch(toServiceContext(req), id(p), body);
+  }
+}
+
 /** Contrôleurs de la veille et des concédants. */
 export const M5_VEILLE_CONTROLLERS = [
   M5LicensorsController,
   M5SourcesController,
   M5SearchesController,
+  M5WatchController,
+  M5RegulatoryController,
 ];

@@ -7,6 +7,7 @@
  */
 import type { TxRequestContext, UUID } from '@biovigil/contracts';
 import { regwatchAlertRaised, type M5AlertType, type M5Severity } from '@biovigil/contracts/m5';
+import { torontoDay } from '../common/dates.js';
 import { audit, m5Ref, newId, publish, type M5Platform } from '../common/platform.js';
 import type { AlertRow, M5Store } from '../store/store.js';
 
@@ -59,6 +60,13 @@ export async function raiseAlert(
     action: 'create',
     entity: m5Ref('alert', alert.id),
     after: { type: alert.type, severity: alert.severity, dedupKey: alert.dedupKey },
+  });
+  // Échéance de tri (`M5_ALERT_TRIAGE`, valeur prudente : délai `critical`, §6).
+  await p.deadlines.schedule(tctx, {
+    rule: 'M5_ALERT_TRIAGE',
+    entity: m5Ref('alert', alert.id),
+    day0: torontoDay(alert.createdAt),
+    day0Evidence: { note: `Création de l'alerte (${alert.severity})` },
   });
   await publish(p, tctx, regwatchAlertRaised, {
     alertId: alert.id as UUID,

@@ -25,6 +25,8 @@ import {
 import { WatchService } from './watch/watch.service.js';
 import { LicensorService } from './licensors/licensor.service.js';
 import { SearchService } from './searches/search.service.js';
+import { RegchangeService } from './regchange/regchange.service.js';
+import { QuestionService } from './regchange/question.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import type { M5Store } from './store/store.js';
 
@@ -59,6 +61,8 @@ export interface M5Services {
   watch: WatchService;
   licensors: LicensorService;
   searches: SearchService;
+  regchanges: RegchangeService;
+  questions: QuestionService;
 }
 
 /** Construit les services de M5. */
@@ -96,6 +100,8 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
   const watch = new WatchService(platform, store);
   const licensors = new LicensorService(platform, store);
   const searches = new SearchService(platform, store);
+  const regchanges = new RegchangeService(platform, store);
+  const questions = new QuestionService(platform, store);
   return {
     flags,
     reference,
@@ -110,5 +116,7 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     watch,
     licensors,
     searches,
+    regchanges,
+    questions,
   };
 }
