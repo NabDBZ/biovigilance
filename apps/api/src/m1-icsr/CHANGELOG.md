@@ -2,6 +2,33 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-04] Prisma : messages, ACK, partenaires, RSI, MedDRA — 2026-11-29
+
+### Ajouté
+
+- `m1-icsr.prisma` (section échanges) : `IcsrReferenceSafetyInfo`, `IcsrRsiTerm`, `IcsrExpectedness`,
+  `IcsrOtherIdentifier`, `IcsrLinkedReport`, `IcsrDuplicateCandidate`, `IcsrReportabilityDecision`,
+  `IcsrFollowUpRequest`, `IcsrE2bMessage`, `IcsrE2bAck`, `IcsrSdeaTerms`, `IcsrPartnerExchange`,
+  `IcsrPartnerReconciliation`, `MeddraVersion`, `MeddraLlt`, `MeddraPt`, `MeddraHierarchy`,
+  `MeddraTermName`, `MeddraSmqContent` ; relation `IcsrCaseVersion.rsiVersion`.
+- Migration `20261129002408_m1_04_exchanges` : 21 clés `_xfk` vers `core` (dont `deadlines`,
+  `submissions`, `signatures`, `documents`) ; contrôles (RSI active ⇒ signée, motif obligatoire si la
+  décision de caractère prévu diffère de la proposition, décision « déclarable » ⇒ code `M1_*`, message
+  `approved_for_submission` et au-delà ⇒ signature `submitted`, entente : DAMM = Biomed, délais ≥ 0,
+  demande de suivi close ⇒ réponse ou motif d'arrêt) ; une seule version MedDRA active (déclencheur) ;
+  termes d'une RSI activée figés ; caractère prévu et décisions d'une version verrouillée immuables ;
+  aucune suppression physique des messages, ACK, échanges, ententes, RSI et décisions ; TRUNCATE
+  interdit.
+- Tests PostgreSQL `packages/db/test/m1/m1-04-exchanges.test.ts`.
+
+### Écarts avec la spec
+
+- `IcsrReferenceSafetyInfo` reçoit `status` (`draft|active|retired`), `activatedAt` et `createdAt`
+  (activation signée, lot M1-22) ; `IcsrSdeaTerms.createdAt` ; `IcsrFollowUpRequest` unique par
+  (`caseId`, `attemptNo`) ; `MeddraLlt` et `MeddraPt` reliés à `MeddraVersion`.
+- Les références internes à M1 (message remplacé, échange ↔ message et version, candidats doublons ↔
+  cas et intake) sont des relations Prisma (contrôlées par `prisma migrate diff`).
+
 ## [M1-03] Prisma : entités cliniques + PII — 2026-11-29
 
 ### Ajouté

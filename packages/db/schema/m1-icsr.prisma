@@ -104,43 +104,44 @@ enum SpecialSituation {
 
 /// Réception d'un signalement, tout canal (§3.1 étape 1, machine à états §3.2).
 model IcsrIntake {
-  id                  String             @id @default(uuid(7)) @db.Uuid
+  id                  String                   @id @default(uuid(7)) @db.Uuid
   /// BIO-INT-AAAA-NNNNNN (biovigil_number('INT'))
-  intakeNumber        String             @unique @map("intake_number")
+  intakeNumber        String                   @unique @map("intake_number")
   channel             IntakeChannel
-  sourceNature        SourceNature       @default(unsolicited) @map("source_nature")
-  status              IntakeStatus       @default(received)
+  sourceNature        SourceNature             @default(unsolicited) @map("source_nature")
+  status              IntakeStatus             @default(received)
   /// Motif de la dernière transition (non PII) : critère manquant, catégorie, etc.
-  statusReason        String?            @map("status_reason")
+  statusReason        String?                  @map("status_reason")
   /// Réception par Biomed (UTC)
-  receivedAt          DateTime           @map("received_at") @db.Timestamptz(6)
+  receivedAt          DateTime                 @map("received_at") @db.Timestamptz(6)
   /// → users
-  receivedByUserId    String?            @map("received_by_user_id") @db.Uuid
+  receivedByUserId    String?                  @map("received_by_user_id") @db.Uuid
   /// → organizations (Biomed ou partenaire qui l'a reçu en premier)
-  awarenessPartyOrgId String             @map("awareness_party_org_id") @db.Uuid
+  awarenessPartyOrgId String                   @map("awareness_party_org_id") @db.Uuid
   /// Date de connaissance par le partenaire ou la partie mandatée (REQ-M1-005, QO-16)
-  partnerReceivedAt   DateTime?          @map("partner_received_at") @db.Timestamptz(6)
+  partnerReceivedAt   DateTime?                @map("partner_received_at") @db.Timestamptz(6)
   /// {reporter,patient,suspectProduct,event}: {met, metAt, evidence} — sans PII
-  minimumCriteria     Json               @default("{}") @map("minimum_criteria")
+  minimumCriteria     Json                     @default("{}") @map("minimum_criteria")
   /// Jour 0 calculé (REQ-M1-005)
-  day0At              DateTime?          @map("day0_at") @db.Timestamptz(6)
+  day0At              DateTime?                @map("day0_at") @db.Timestamptz(6)
   /// n° de cas partenaire, AER, id article M3, id plainte M4
-  externalRef         String?            @map("external_ref")
+  externalRef         String?                  @map("external_ref")
   /// partner_case|cv_aer|m3_article|m4_complaint|psp_id
-  externalRefType     String?            @map("external_ref_type")
+  externalRefType     String?                  @map("external_ref_type")
   /// → attachments (courriel, fichier E2B, enregistrement)
-  rawAttachmentId     String?            @map("raw_attachment_id") @db.Uuid
+  rawAttachmentId     String?                  @map("raw_attachment_id") @db.Uuid
   /// PII (texte libre initial, peut contenir des données de santé)
-  summaryFree         Bytes?             @map("summary_free")
-  specialSituations   SpecialSituation[] @map("special_situations")
+  summaryFree         Bytes?                   @map("summary_free")
+  specialSituations   SpecialSituation[]       @map("special_situations")
   /// REQ-M1-011
-  exclusionRationale  String?            @map("exclusion_rationale")
-  caseId              String?            @map("case_id") @db.Uuid
-  case                IcsrCase?          @relation(fields: [caseId], references: [id], onDelete: Restrict)
-  createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt           DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
-  deletedAt           DateTime?          @map("deleted_at") @db.Timestamptz(6)
-  deletionReason      String?            @map("deletion_reason")
+  exclusionRationale  String?                  @map("exclusion_rationale")
+  caseId              String?                  @map("case_id") @db.Uuid
+  case                IcsrCase?                @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  createdAt           DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt           DateTime?                @map("deleted_at") @db.Timestamptz(6)
+  deletionReason      String?                  @map("deletion_reason")
+  duplicateCandidates IcsrDuplicateCandidate[]
 
   @@index([status, receivedAt])
   @@index([caseId])
@@ -199,6 +200,15 @@ model IcsrCase {
   versions IcsrCaseVersion[] @relation("IcsrCaseVersions")
   intakes  IcsrIntake[]
 
+  otherIdentifiers  IcsrOtherIdentifier[]
+  linkedReports     IcsrLinkedReport[]       @relation("IcsrLinkedFrom")
+  linkedFrom        IcsrLinkedReport[]       @relation("IcsrLinkedTo")
+  followUps         IcsrFollowUpRequest[]
+  exchanges         IcsrPartnerExchange[]
+  duplicateAsA      IcsrDuplicateCandidate[] @relation("IcsrDuplicateA")
+  duplicateAsB      IcsrDuplicateCandidate[] @relation("IcsrDuplicateB")
+  duplicateAsMaster IcsrDuplicateCandidate[] @relation("IcsrDuplicateMaster")
+
   @@index([status])
   @@index([day0At])
   @@index([isSerious, isDomestic])
@@ -207,39 +217,40 @@ model IcsrCase {
 
 /// Version d'un cas (copie à l'écriture). Verrouillée ⇒ immuable (déclencheur SQL).
 model IcsrCaseVersion {
-  id                  String        @id @default(uuid(7)) @db.Uuid
-  caseId              String        @map("case_id") @db.Uuid
-  case                IcsrCase      @relation("IcsrCaseVersions", fields: [caseId], references: [id], onDelete: Restrict)
-  currentOf           IcsrCase?     @relation("IcsrCaseCurrentVersion")
+  id                  String                   @id @default(uuid(7)) @db.Uuid
+  caseId              String                   @map("case_id") @db.Uuid
+  case                IcsrCase                 @relation("IcsrCaseVersions", fields: [caseId], references: [id], onDelete: Restrict)
+  currentOf           IcsrCase?                @relation("IcsrCaseCurrentVersion")
   /// 1, 2, 3…
-  versionNo           Int           @map("version_no")
+  versionNo           Int                      @map("version_no")
   kind                VersionKind
-  status              VersionStatus @default(draft)
+  status              VersionStatus            @default(draft)
   /// C.1.5
-  latestInfoAt        DateTime      @map("latest_info_at") @db.Timestamptz(6)
+  latestInfoAt        DateTime                 @map("latest_info_at") @db.Timestamptz(6)
   /// Vrai ⇒ nouveau jour 0 (REQ-M1-014)
-  significantNewInfo  Boolean       @default(false) @map("significant_new_info")
+  significantNewInfo  Boolean                  @default(false) @map("significant_new_info")
   /// NULL si et seulement si kind = amendment (REQ-M1-015, CHECK SQL)
-  day0At              DateTime?     @map("day0_at") @db.Timestamptz(6)
+  day0At              DateTime?                @map("day0_at") @db.Timestamptz(6)
   /// Motif ou résumé des changements (non PII)
-  changeSummary       String        @map("change_summary")
+  changeSummary       String                   @map("change_summary")
   /// C.1.11.2
-  nullificationReason String?       @map("nullification_reason")
+  nullificationReason String?                  @map("nullification_reason")
   /// Version MedDRA de codage de la version (ex. "29.1")
-  meddraVersion       String        @map("meddra_version")
+  meddraVersion       String                   @map("meddra_version")
   /// RSI utilisée pour le caractère prévu (→ icsr_reference_safety_info, lot M1-04)
-  rsiVersionId        String?       @map("rsi_version_id") @db.Uuid
+  rsiVersionId        String?                  @map("rsi_version_id") @db.Uuid
+  rsiVersion          IcsrReferenceSafetyInfo? @relation(fields: [rsiVersionId], references: [id], onDelete: Restrict)
   /// Instantané canonique SANS PII (PII par référence)
   snapshot            Json?
-  snapshotSha256      String?       @map("snapshot_sha256") @db.Char(64)
+  snapshotSha256      String?                  @map("snapshot_sha256") @db.Char(64)
   /// → signatures (reviewed)
-  reviewSignatureId   String?       @map("review_signature_id") @db.Uuid
+  reviewSignatureId   String?                  @map("review_signature_id") @db.Uuid
   /// → signatures (approved)
-  approvalSignatureId String?       @map("approval_signature_id") @db.Uuid
-  lockedAt            DateTime?     @map("locked_at") @db.Timestamptz(6)
+  approvalSignatureId String?                  @map("approval_signature_id") @db.Uuid
+  lockedAt            DateTime?                @map("locked_at") @db.Timestamptz(6)
   /// → users
-  createdById         String        @map("created_by_id") @db.Uuid
-  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdById         String                   @map("created_by_id") @db.Uuid
+  createdAt           DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
 
   reporters      IcsrReporter[]
   patient        IcsrPatient?
@@ -252,6 +263,10 @@ model IcsrCaseVersion {
   study          IcsrStudy?
   attachments    IcsrAttachmentLink[]
   flags          IcsrCaseFlag[]
+  expectedness   IcsrExpectedness[]
+  decisions      IcsrReportabilityDecision[]
+  messages       IcsrE2bMessage[]
+  exchanges      IcsrPartnerExchange[]
 
   @@unique([caseId, versionNo])
   @@map("icsr_case_version")
@@ -480,40 +495,41 @@ model IcsrDeathCause {
 
 /// Produit (G.k).
 model IcsrProduct {
-  id                    String           @id @default(uuid(7)) @db.Uuid
-  caseVersionId         String           @map("case_version_id") @db.Uuid
-  caseVersion           IcsrCaseVersion  @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
+  id                    String             @id @default(uuid(7)) @db.Uuid
+  caseVersionId         String             @map("case_version_id") @db.Uuid
+  caseVersion           IcsrCaseVersion    @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
   seq                   Int
   /// G.k.1
   role                  DrugRole
-  isBiomedProduct       Boolean          @map("is_biomed_product")
+  isBiomedProduct       Boolean            @map("is_biomed_product")
   /// → product_presentations (DIN Biomed)
-  productPresentationId String?          @map("product_presentation_id") @db.Uuid
+  productPresentationId String?            @map("product_presentation_id") @db.Uuid
   /// → products
-  productId             String?          @map("product_id") @db.Uuid
+  productId             String?            @map("product_id") @db.Uuid
   /// G.k.2.2
-  nameAsReported        String           @map("name_as_reported")
+  nameAsReported        String             @map("name_as_reported")
   /// G.k.2.3.r [{name, termIdVersion, termId, strength, unit}]
-  substances            Json             @default("[]")
+  substances            Json               @default("[]")
   /// G.k.2.4
-  countryObtained       String?          @map("country_obtained") @db.Char(2)
+  countryObtained       String?            @map("country_obtained") @db.Char(2)
   /// G.k.3.1 (DIN si canadien)
-  authorisationNumber   String?          @map("authorisation_number")
+  authorisationNumber   String?            @map("authorisation_number")
   /// G.k.3.2
-  authorisationCountry  String?          @map("authorisation_country") @db.Char(2)
+  authorisationCountry  String?            @map("authorisation_country") @db.Char(2)
   /// G.k.3.3
-  mahName               String?          @map("mah_name")
+  mahName               String?            @map("mah_name")
   /// G.k.5a/b
-  cumulativeDose        Json?            @map("cumulative_dose")
+  cumulativeDose        Json?              @map("cumulative_dose")
   /// G.k.6a/b
-  gestationAtExposure   Json?            @map("gestation_at_exposure")
+  gestationAtExposure   Json?              @map("gestation_at_exposure")
   /// G.k.8
-  actionTaken           ActionTaken?     @map("action_taken")
+  actionTaken           ActionTaken?       @map("action_taken")
   /// G.k.10.r (1..11)
-  additionalInfoCodes   Int[]            @map("additional_info_codes")
+  additionalInfoCodes   Int[]              @map("additional_info_codes")
   /// G.k.11
-  additionalInfoText    String?          @map("additional_info_text")
+  additionalInfoText    String?            @map("additional_info_text")
   dosages               IcsrDosage[]
+  expectedness          IcsrExpectedness[]
   indications           IcsrIndication[]
   causalities           IcsrCausality[]
 
@@ -563,53 +579,54 @@ model IcsrIndication {
 
 /// Réaction (E.i).
 model IcsrReaction {
-  id                  String          @id @default(uuid(7)) @db.Uuid
-  caseVersionId       String          @map("case_version_id") @db.Uuid
-  caseVersion         IcsrCaseVersion @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
+  id                  String             @id @default(uuid(7)) @db.Uuid
+  caseVersionId       String             @map("case_version_id") @db.Uuid
+  caseVersion         IcsrCaseVersion    @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
   seq                 Int
   /// E.i.1.1a (texte du déclarant mot pour mot, REQ-M1-021 ; relu sans identifiant)
   verbatim            String
   /// E.i.1.1b ISO 639-2
-  verbatimLanguage    String          @map("verbatim_language") @db.Char(3)
+  verbatimLanguage    String             @map("verbatim_language") @db.Char(3)
   /// E.i.1.2
   translation         String?
   /// E.i.2.1a
-  meddraVersion       String          @map("meddra_version")
+  meddraVersion       String             @map("meddra_version")
   /// E.i.2.1b
-  lltCode             Int             @map("llt_code")
+  lltCode             Int                @map("llt_code")
   /// Dérivé
-  ptCode              Int             @map("pt_code")
+  ptCode              Int                @map("pt_code")
   /// Dérivé
-  primarySocCode      Int             @map("primary_soc_code")
+  primarySocCode      Int                @map("primary_soc_code")
   /// E.i.3.1 (1..4)
-  termHighlighted     Int?            @map("term_highlighted")
+  termHighlighted     Int?               @map("term_highlighted")
   /// E.i.3.2a
-  seriousDeath        Boolean         @default(false) @map("serious_death")
+  seriousDeath        Boolean            @default(false) @map("serious_death")
   /// E.i.3.2b
-  seriousLifeThreat   Boolean         @default(false) @map("serious_life_threat")
+  seriousLifeThreat   Boolean            @default(false) @map("serious_life_threat")
   /// E.i.3.2c
-  seriousHospital     Boolean         @default(false) @map("serious_hospital")
+  seriousHospital     Boolean            @default(false) @map("serious_hospital")
   /// E.i.3.2d
-  seriousDisability   Boolean         @default(false) @map("serious_disability")
+  seriousDisability   Boolean            @default(false) @map("serious_disability")
   /// E.i.3.2e
-  seriousCongenital   Boolean         @default(false) @map("serious_congenital")
+  seriousCongenital   Boolean            @default(false) @map("serious_congenital")
   /// E.i.3.2f
-  seriousOtherMedical Boolean         @default(false) @map("serious_other_medical")
+  seriousOtherMedical Boolean            @default(false) @map("serious_other_medical")
   /// reporter|company|both (le déclarant prévaut, REQ-M1-007)
-  seriousnessSource   String          @map("seriousness_source")
+  seriousnessSource   String             @map("seriousness_source")
   /// E.i.4
-  startDate           String?         @map("start_date")
+  startDate           String?            @map("start_date")
   /// E.i.5
-  endDate             String?         @map("end_date")
+  endDate             String?            @map("end_date")
   /// E.i.6a/b
   duration            Json?
   /// E.i.7
-  outcome             Outcome         @default(unknown)
+  outcome             Outcome            @default(unknown)
   /// E.i.8
-  medicallyConfirmed  Boolean?        @map("medically_confirmed")
+  medicallyConfirmed  Boolean?           @map("medically_confirmed")
   /// E.i.9
-  country             String?         @db.Char(2)
+  country             String?            @db.Char(2)
   causalities         IcsrCausality[]
+  expectedness        IcsrExpectedness[]
 
   @@unique([caseVersionId, seq])
   @@index([ptCode])
@@ -750,4 +767,461 @@ model IcsrCaseFlag {
 
   @@unique([caseVersionId, situation])
   @@map("icsr_case_flag")
+}
+
+// ═══════════ Section échanges, RSI et MedDRA (lot M1-04) ═══════════
+
+enum Destination {
+  HC_CV
+  LICENSOR
+}
+
+enum E2bFormat {
+  R3
+  R2
+  CIOMS_PDF
+}
+
+enum MessageStatus {
+  generated
+  validation_failed
+  valid
+  approved_for_submission
+  queued
+  sent
+  ack_accepted
+  ack_error
+  ack_rejected
+  superseded
+}
+
+/// ACK.A.4
+enum AckBatchCode {
+  AA
+  AE
+  AR
+}
+
+/// ACK.B.r.6
+enum AckMessageCode {
+  CA
+  CR
+}
+
+enum DuplicateDecision {
+  pending
+  duplicate
+  not_duplicate
+  followup_of
+}
+
+enum FollowUpStatus {
+  planned
+  sent
+  answered
+  no_answer
+  closed
+}
+
+enum ExchangeDirection {
+  inbound
+  outbound
+}
+
+/// RSI = monographie canadienne versionnée (caractère prévu, REQ-M1-004).
+model IcsrReferenceSafetyInfo {
+  id                  String             @id @default(uuid(7)) @db.Uuid
+  /// → products
+  productId           String             @map("product_id") @db.Uuid
+  /// → document_versions (monographie)
+  documentVersionId   String             @map("document_version_id") @db.Uuid
+  effectiveFrom       DateTime           @map("effective_from") @db.Timestamptz(6)
+  effectiveTo         DateTime?          @map("effective_to") @db.Timestamptz(6)
+  meddraVersion       String             @map("meddra_version")
+  /// draft|active|retired (activation signée : icsr.rsi.activated)
+  status              String             @default("draft")
+  /// → signatures (approved)
+  approvedSignatureId String?            @map("approved_signature_id") @db.Uuid
+  activatedAt         DateTime?          @map("activated_at") @db.Timestamptz(6)
+  createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  terms               IcsrRsiTerm[]
+  expectedness        IcsrExpectedness[]
+  caseVersions        IcsrCaseVersion[]
+
+  @@index([productId, effectiveFrom])
+  @@map("icsr_reference_safety_info")
+}
+
+model IcsrRsiTerm {
+  id          String                  @id @default(uuid(7)) @db.Uuid
+  rsiId       String                  @map("rsi_id") @db.Uuid
+  rsi         IcsrReferenceSafetyInfo @relation(fields: [rsiId], references: [id], onDelete: Restrict)
+  ptCode      Int                     @map("pt_code")
+  /// Gravité ou fréquence mentionnée (ex. « fatal » non listé)
+  qualifier   String?
+  fatalListed Boolean                 @default(false) @map("fatal_listed")
+
+  @@unique([rsiId, ptCode])
+  @@map("icsr_rsi_term")
+}
+
+/// Caractère prévu par couple (suspect Biomed, réaction) : proposition du système + décision humaine.
+model IcsrExpectedness {
+  id             String                  @id @default(uuid(7)) @db.Uuid
+  caseVersionId  String                  @map("case_version_id") @db.Uuid
+  caseVersion    IcsrCaseVersion         @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
+  productId      String                  @map("product_id") @db.Uuid
+  product        IcsrProduct             @relation(fields: [productId], references: [id], onDelete: Restrict)
+  reactionId     String                  @map("reaction_id") @db.Uuid
+  reaction       IcsrReaction            @relation(fields: [reactionId], references: [id], onDelete: Restrict)
+  rsiId          String                  @map("rsi_id") @db.Uuid
+  rsi            IcsrReferenceSafetyInfo @relation(fields: [rsiId], references: [id], onDelete: Restrict)
+  /// true = prévu selon la RSI
+  systemProposal Boolean                 @map("system_proposal")
+  /// Décision humaine
+  expected       Boolean
+  /// Obligatoire si ≠ proposition (CHECK SQL)
+  rationale      String?
+  /// → users
+  assessedById   String                  @map("assessed_by_id") @db.Uuid
+  assessedAt     DateTime                @map("assessed_at") @db.Timestamptz(6)
+
+  @@unique([caseVersionId, productId, reactionId])
+  @@map("icsr_expectedness")
+}
+
+/// Autres identifiants du cas (C.1.9.1.r).
+model IcsrOtherIdentifier {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  caseId     String   @map("case_id") @db.Uuid
+  case       IcsrCase @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  /// ex. « HC-CV », « LICENSOR:<nom> », « LIT »
+  source     String
+  identifier String
+
+  @@unique([source, identifier])
+  @@map("icsr_other_identifier")
+}
+
+/// Rapports liés (C.1.10.r : parent/enfant, etc.).
+model IcsrLinkedReport {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  fromCaseId String    @map("from_case_id") @db.Uuid
+  fromCase   IcsrCase  @relation("IcsrLinkedFrom", fields: [fromCaseId], references: [id], onDelete: Restrict)
+  toCaseId   String?   @map("to_case_id") @db.Uuid
+  toCase     IcsrCase? @relation("IcsrLinkedTo", fields: [toCaseId], references: [id], onDelete: Restrict)
+  externalId String?   @map("external_id")
+  /// parent_child|same_patient|other
+  linkType   String    @map("link_type")
+
+  @@map("icsr_linked_report")
+}
+
+/// Candidat doublon (score sur index aveugles ; décision à deux personnes, REQ-M1-016).
+model IcsrDuplicateCandidate {
+  id           String            @id @default(uuid(7)) @db.Uuid
+  intakeId     String?           @map("intake_id") @db.Uuid
+  intake       IcsrIntake?       @relation(fields: [intakeId], references: [id], onDelete: Restrict)
+  caseAId      String?           @map("case_a_id") @db.Uuid
+  caseA        IcsrCase?         @relation("IcsrDuplicateA", fields: [caseAId], references: [id], onDelete: Restrict)
+  caseBId      String            @map("case_b_id") @db.Uuid
+  caseB        IcsrCase          @relation("IcsrDuplicateB", fields: [caseBId], references: [id], onDelete: Restrict)
+  score        Decimal           @db.Decimal(5, 2)
+  /// Détail des règles déclenchées (sans PII)
+  ruleHits     Json              @map("rule_hits")
+  decision     DuplicateDecision @default(pending)
+  masterCaseId String?           @map("master_case_id") @db.Uuid
+  masterCase   IcsrCase?         @relation("IcsrDuplicateMaster", fields: [masterCaseId], references: [id], onDelete: Restrict)
+  /// → users
+  decidedById  String?           @map("decided_by_id") @db.Uuid
+  decidedAt    DateTime?         @map("decided_at") @db.Timestamptz(6)
+  rationale    String?
+
+  @@index([decision])
+  @@map("icsr_duplicate_candidate")
+}
+
+/// Décision de déclarabilité par destinataire (moteur de règles versionné, REQ-M1-033).
+model IcsrReportabilityDecision {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  caseVersionId  String          @map("case_version_id") @db.Uuid
+  caseVersion    IcsrCaseVersion @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
+  destination    Destination
+  /// → partners (si LICENSOR)
+  partnerId      String?         @map("partner_id") @db.Uuid
+  required       Boolean
+  /// ex. M1_HC_SERIOUS_DOMESTIC_ADR_15D
+  ruleCode       String?         @map("rule_code")
+  /// Version du jeu de règles (REQ-M1-033)
+  ruleSetVersion String          @map("rule_set_version")
+  rationale      String
+  /// → deadlines
+  deadlineId     String?         @map("deadline_id") @db.Uuid
+  /// → users
+  decidedById    String          @map("decided_by_id") @db.Uuid
+  decidedAt      DateTime        @map("decided_at") @db.Timestamptz(6)
+
+  @@index([caseVersionId])
+  @@map("icsr_reportability_decision")
+}
+
+/// Demande de suivi (REQ-M1-014).
+model IcsrFollowUpRequest {
+  id                String         @id @default(uuid(7)) @db.Uuid
+  caseId            String         @map("case_id") @db.Uuid
+  case              IcsrCase       @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  /// id IcsrReporter (version courante)
+  reporterRef       String?        @map("reporter_ref") @db.Uuid
+  attemptNo         Int            @map("attempt_no")
+  /// email|phone|mail|partner
+  channel           String
+  /// Liste de questions (gabarit)
+  questions         Json
+  /// → document_versions (lettre générée)
+  documentVersionId String?        @map("document_version_id") @db.Uuid
+  plannedAt         DateTime       @map("planned_at") @db.Timestamptz(6)
+  sentAt            DateTime?      @map("sent_at") @db.Timestamptz(6)
+  dueAt             DateTime?      @map("due_at") @db.Timestamptz(6)
+  answeredAt        DateTime?      @map("answered_at") @db.Timestamptz(6)
+  status            FollowUpStatus @default(planned)
+  /// REQ-M1-014
+  stopReason        String?        @map("stop_reason")
+
+  @@unique([caseId, attemptNo])
+  @@map("icsr_follow_up_request")
+}
+
+/// Message E2B (machine à états §3.4).
+model IcsrE2bMessage {
+  id                    String                @id @default(uuid(7)) @db.Uuid
+  caseVersionId         String                @map("case_version_id") @db.Uuid
+  caseVersion           IcsrCaseVersion       @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
+  destination           Destination
+  /// → partners
+  partnerId             String?               @map("partner_id") @db.Uuid
+  format                E2bFormat
+  /// ex. hc-cv-r2@1.0, ich-r3@1.11
+  profile               String
+  /// N.1.2
+  batchNumber           String                @unique @map("batch_number")
+  /// N.2.r.1
+  messageNumber         String                @unique @map("message_number")
+  /// N.1.3
+  senderId              String                @map("sender_id")
+  /// N.1.4
+  receiverId            String                @map("receiver_id")
+  reportKind            VersionKind           @map("report_kind")
+  /// → attachments (WORM)
+  xmlAttachmentId       String?               @map("xml_attachment_id") @db.Uuid
+  xmlSha256             String?               @map("xml_sha256") @db.Char(64)
+  xsdValid              Boolean?              @map("xsd_valid")
+  /// [{ruleId, severity, path, message}] sans PII
+  ruleResults           Json?                 @map("rule_results")
+  status                MessageStatus         @default(generated)
+  /// → signatures (submitted)
+  submissionSignatureId String?               @map("submission_signature_id") @db.Uuid
+  /// → submissions (M6)
+  submissionId          String?               @map("submission_id") @db.Uuid
+  sentAt                DateTime?             @map("sent_at") @db.Timestamptz(6)
+  supersededById        String?               @unique @map("superseded_by_id") @db.Uuid
+  supersededBy          IcsrE2bMessage?       @relation("IcsrMessageSupersede", fields: [supersededById], references: [id], onDelete: Restrict)
+  supersedes            IcsrE2bMessage?       @relation("IcsrMessageSupersede")
+  /// → users
+  generatedById         String                @map("generated_by_id") @db.Uuid
+  generatedAt           DateTime              @default(now()) @map("generated_at") @db.Timestamptz(6)
+  acks                  IcsrE2bAck[]
+  exchanges             IcsrPartnerExchange[]
+
+  @@index([status])
+  @@index([caseVersionId])
+  @@map("icsr_e2b_message")
+}
+
+/// Accusé de réception E2B (REQ-M1-039).
+model IcsrE2bAck {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  /// null si non rapproché (ACK orphelin)
+  messageId       String?         @map("message_id") @db.Uuid
+  message         IcsrE2bMessage? @relation(fields: [messageId], references: [id], onDelete: Restrict)
+  /// → attachments (XML brut)
+  ackAttachmentId String          @map("ack_attachment_id") @db.Uuid
+  receivedAt      DateTime        @map("received_at") @db.Timestamptz(6)
+  /// ACK.A.1 (lot ICSR acquitté)
+  ackBatchRef     String          @map("ack_batch_ref")
+  /// ACK.B.r.2 / C.1.1 acquitté
+  ackMessageRef   String?         @map("ack_message_ref")
+  batchCode       AckBatchCode    @map("batch_code")
+  messageCode     AckMessageCode? @map("message_code")
+  /// n° local attribué par SC (ex. AER), si fourni
+  receiverLocalNo String?         @map("receiver_local_no")
+  /// ACK.B.r.7
+  errors          Json?
+  reconciled      Boolean         @default(false)
+
+  @@index([messageId])
+  @@map("icsr_e2b_ack")
+}
+
+/// Conditions d'échange par partenaire (paramètres de l'entente de PV, REQ-M1-017).
+model IcsrSdeaTerms {
+  id                      String    @id @default(uuid(7)) @db.Uuid
+  /// → partners
+  partnerId               String    @map("partner_id") @db.Uuid
+  /// → documents (entente signée)
+  agreementDocumentId     String    @map("agreement_document_id") @db.Uuid
+  effectiveFrom           DateTime  @map("effective_from") @db.Timestamptz(6)
+  effectiveTo             DateTime? @map("effective_to") @db.Timestamptz(6)
+  productIds              String[]  @map("product_ids") @db.Uuid
+  /// Partenaire → Biomed (cas graves)
+  inboundSeriousDays      Int       @map("inbound_serious_days")
+  inboundNonSeriousDays   Int       @map("inbound_non_serious_days")
+  /// Biomed → partenaire
+  outboundSeriousDays     Int       @map("outbound_serious_days")
+  outboundNonSeriousDays  Int       @map("outbound_non_serious_days")
+  /// calendar|business
+  dayType                 String    @default("calendar") @map("day_type")
+  /// e2b_r3|e2b_r2|cioms|line_listing
+  exchangeFormat          String    @map("exchange_format")
+  /// biomed|partner (REQ-M1-010)
+  literatureOwner         String    @map("literature_owner")
+  /// Règles d'exclusion (REQ-M1-011)
+  foreignCasesScope       String    @map("foreign_cases_scope")
+  /// monthly|quarterly
+  reconciliationFrequency String    @map("reconciliation_frequency")
+  /// Toujours Biomed (DAMM)
+  hcSubmitter             String    @default("biomed") @map("hc_submitter")
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([partnerId, effectiveFrom])
+  @@map("icsr_sdea_terms")
+}
+
+/// Échange de cas avec un partenaire (entrant ou sortant).
+model IcsrPartnerExchange {
+  id             String            @id @default(uuid(7)) @db.Uuid
+  /// → partners
+  partnerId      String            @map("partner_id") @db.Uuid
+  caseId         String            @map("case_id") @db.Uuid
+  case           IcsrCase          @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  caseVersionId  String?           @map("case_version_id") @db.Uuid
+  caseVersion    IcsrCaseVersion?  @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
+  direction      ExchangeDirection
+  partnerCaseNo  String?           @map("partner_case_no")
+  /// Date de connaissance par le partenaire (jour 0)
+  partnerAwareAt DateTime?         @map("partner_aware_at") @db.Timestamptz(6)
+  dueAt          DateTime?         @map("due_at") @db.Timestamptz(6)
+  exchangedAt    DateTime?         @map("exchanged_at") @db.Timestamptz(6)
+  /// e2b|cioms|secure_email|portal|sftp
+  method         String
+  messageId      String?           @map("message_id") @db.Uuid
+  message        IcsrE2bMessage?   @relation(fields: [messageId], references: [id], onDelete: Restrict)
+  acknowledgedAt DateTime?         @map("acknowledged_at") @db.Timestamptz(6)
+  lateDays       Int?              @map("late_days")
+
+  @@index([partnerId, direction])
+  @@map("icsr_partner_exchange")
+}
+
+/// Réconciliation périodique avec un partenaire.
+model IcsrPartnerReconciliation {
+  id                String   @id @default(uuid(7)) @db.Uuid
+  /// → partners
+  partnerId         String   @map("partner_id") @db.Uuid
+  periodStart       DateTime @map("period_start") @db.Timestamptz(6)
+  periodEnd         DateTime @map("period_end") @db.Timestamptz(6)
+  biomedCount       Int      @map("biomed_count")
+  partnerCount      Int      @map("partner_count")
+  /// [{partnerCaseNo, caseNumber, issue}]
+  discrepancies     Json
+  /// open|resolved
+  status            String
+  /// → document_versions (rapport signé)
+  documentVersionId String?  @map("document_version_id") @db.Uuid
+
+  @@map("icsr_partner_reconciliation")
+}
+
+// ---- MedDRA (données de référence versionnées ; lecture exposée à M2/M3) ----
+
+model MeddraVersion {
+  /// "29.1"
+  version              String      @id
+  /// ["en","fr"]
+  languages            String[]
+  releasedAt           DateTime    @map("released_at") @db.Date
+  loadedAt             DateTime    @map("loaded_at") @db.Timestamptz(6)
+  filesSha256          Json        @map("files_sha256")
+  /// Une seule active (déclencheur SQL)
+  active               Boolean     @default(false)
+  /// → signatures
+  activatedSignatureId String?     @map("activated_signature_id") @db.Uuid
+  llts                 MeddraLlt[]
+  pts                  MeddraPt[]
+
+  @@map("meddra_version")
+}
+
+model MeddraLlt {
+  version String
+  meddra  MeddraVersion @relation(fields: [version], references: [version], onDelete: Restrict)
+  code    Int
+  nameEn  String        @map("name_en")
+  nameFr  String?       @map("name_fr")
+  ptCode  Int           @map("pt_code")
+  current Boolean
+
+  @@id([version, code])
+  @@index([version, ptCode])
+  @@map("meddra_llt")
+}
+
+model MeddraPt {
+  version    String
+  meddra     MeddraVersion @relation(fields: [version], references: [version], onDelete: Restrict)
+  code       Int
+  nameEn     String        @map("name_en")
+  nameFr     String?       @map("name_fr")
+  primarySoc Int           @map("primary_soc")
+
+  @@id([version, code])
+  @@map("meddra_pt")
+}
+
+/// PT → HLT → HLGT → SOC (multiaxial).
+model MeddraHierarchy {
+  version  String
+  ptCode   Int     @map("pt_code")
+  hltCode  Int     @map("hlt_code")
+  hlgtCode Int     @map("hlgt_code")
+  socCode  Int     @map("soc_code")
+  primary  Boolean
+
+  @@id([version, ptCode, hltCode, hlgtCode, socCode])
+  @@map("meddra_hierarchy")
+}
+
+/// Libellés HLT, HLGT, SOC et SMQ.
+model MeddraTermName {
+  version String
+  /// hlt|hlgt|soc|smq
+  level   String
+  code    Int
+  nameEn  String  @map("name_en")
+  nameFr  String? @map("name_fr")
+
+  @@id([version, level, code])
+  @@map("meddra_term_name")
+}
+
+/// Contenu des SMQ (M2 : abus, dépendance et sevrage, etc.).
+model MeddraSmqContent {
+  version   String
+  smqCode   Int    @map("smq_code")
+  termCode  Int    @map("term_code")
+  termLevel Int    @map("term_level")
+  /// narrow|broad
+  scope     String
+
+  @@id([version, smqCode, termCode])
+  @@map("meddra_smq_content")
 }
