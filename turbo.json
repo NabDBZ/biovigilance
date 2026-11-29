@@ -11,12 +11,12 @@
     "lint": {},
     "test": {
       "dependsOn": ["^build"],
-      "env": ["DATABASE_URL", "TEST_DATABASE_URL", "CI"]
+      "env": ["DATABASE_URL", "TEST_DATABASE_URL", "CI", "REDIS_URL"]
     },
     "test:coverage": {
       "dependsOn": ["^build"],
       "outputs": ["coverage/**"],
-      "env": ["DATABASE_URL", "TEST_DATABASE_URL", "CI"]
+      "env": ["DATABASE_URL", "TEST_DATABASE_URL", "CI", "REDIS_URL"]
     },
     "dev": {
       "cache": false,
