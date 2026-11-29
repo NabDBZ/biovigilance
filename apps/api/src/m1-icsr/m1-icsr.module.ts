@@ -1,0 +1,87 @@
+/**
+ * Module Nest de M1 (cas individuels). Autonome tant que la coquille `apps/api` (M0-09) n'est pas
+ * sur `main` : il reçoit ses dépendances de plateforme ({@link M1Platform}) par une fabrique qui
+ * lit les jetons de M0 (`CORE_SERVICE_TOKENS` : audit, events, authz, pii…), son dépôt et sa
+ * numérotation, puis expose les services de domaine sous les jetons {@link M1_TOKENS}.
+ *
+ * Les contrôleurs REST (`/api/v1/m1/...`, catalogue `M1_ROUTES`) sont branchés à l'intégration dans
+ * `apps/api` (gardes RBAC et filtre d'erreurs de la coquille) : lot M1-34 et suivants.
+ *
+ * @packageDocumentation
+ */
+import { Module, type DynamicModule, type FactoryProvider, type Provider } from '@nestjs/common';
+import { M1Flags, type M1FlagSource } from './common/flags.js';
+import type { M1Platform } from './common/platform.js';
+import { IcsrPiiCodec } from './crypto/pii-codec.js';
+import type { NumberAllocator } from './numbering/numbering.js';
+import type { IcsrRepository } from './store/repository.js';
+import { IntakeService } from './validity/intake.service.js';
+import { M1_SERVICE_FACTORIES } from './m1-icsr.providers.js';
+import { M1_TOKENS, type M1ModuleOptions } from './common/tokens.js';
+
+/** Fabrique d'un fournisseur (jetons injectés → valeur). */
+export interface M1FactoryDef<T> {
+  inject: string[];
+  useFactory: (...deps: never[]) => T;
+}
+
+/** Paramètres de `M1IcsrModule.forRoot`. */
+export interface M1IcsrModuleConfig {
+  options: M1ModuleOptions;
+  platform: M1Platform | M1FactoryDef<M1Platform>;
+  repository: IcsrRepository | M1FactoryDef<IcsrRepository>;
+  numbers: NumberAllocator | M1FactoryDef<NumberAllocator>;
+  flagSource?: M1FlagSource;
+}
+
+function provider<T>(token: string, def: T | M1FactoryDef<T>): Provider {
+  const d = def as Partial<M1FactoryDef<T>>;
+  if (typeof d.useFactory === 'function' && Array.isArray(d.inject)) {
+    return { provide: token, inject: d.inject, useFactory: d.useFactory } as FactoryProvider;
+  }
+  return { provide: token, useValue: def };
+}
+
+/** Module Nest de M1. */
+@Module({})
+export class M1IcsrModule {
+  static forRoot(config: M1IcsrModuleConfig): DynamicModule {
+    const providers: Provider[] = [
+      { provide: M1_TOKENS.options, useValue: config.options },
+      provider(M1_TOKENS.platform, config.platform),
+      provider(M1_TOKENS.repository, config.repository),
+      provider(M1_TOKENS.numbers, config.numbers),
+      { provide: M1_TOKENS.flags, useValue: new M1Flags(config.flagSource) },
+      {
+        provide: M1_TOKENS.codec,
+        inject: [M1_TOKENS.platform],
+        useFactory: (p: M1Platform) => new IcsrPiiCodec(p.pii),
+      },
+      {
+        provide: M1_TOKENS.intakes,
+        inject: [
+          M1_TOKENS.platform,
+          M1_TOKENS.repository,
+          M1_TOKENS.numbers,
+          M1_TOKENS.codec,
+          M1_TOKENS.flags,
+          M1_TOKENS.options,
+        ],
+        useFactory: (
+          p: M1Platform,
+          repo: IcsrRepository,
+          numbers: NumberAllocator,
+          codec: IcsrPiiCodec,
+          flags: M1Flags,
+          options: M1ModuleOptions,
+        ) => new IntakeService(p, repo, numbers, codec, flags, options),
+      },
+      ...M1_SERVICE_FACTORIES,
+    ];
+    return {
+      module: M1IcsrModule,
+      providers,
+      exports: providers.map((p) => (p as { provide: string }).provide),
+    };
+  }
+}
