@@ -1,0 +1,570 @@
+// packages/db/schema/m6-submissions.prisma — propriété exclusive de M6 (soumissions, lot M6-01).
+// Transcription de M6_soumissions.md §5. Conventions (CLAUDE.md §3, 03_plan_agents.md §8) :
+//   - aucune relation Prisma vers core.prisma : colonne `…_id` + clé étrangère SQL (suffixe _xfk)
+//     dans la migration m6 (submissions, users, products, document_versions, signatures,
+//     deadlines, tasks, organizations, persons) ;
+//   - horodatages en timestamptz (UTC) ; aucun champ PII de patient (l'XML E2B est un fichier
+//     WORM référencé, jamais copié en base) ; les coordonnées des contacts sont des renseignements
+//     personnels professionnels (Loi 25) : accès restreint, exclus des journaux et des événements ;
+//   - aucune suppression physique des tables réglementées (déclencheurs de la migration) ;
+//   - paquet `signed` immuable (déclencheur) ; une seule transmission non terminale par dossier
+//     (index unique partiel, REQ-M6-010).
+// Écarts à la spec §5 (voir CHANGELOG de @biovigil/gateway) :
+//   - ajout de M6SubmissionRequest : clé d'idempotence (sourceModule, sourceRef) de
+//     POST /api/v1/m6/submissions (INT-02) — la table commune `submissions` n'a pas d'index unique
+//     et appartient à M0 ;
+//   - M6SubmissionPackage.dossierId nullable (dossier rattaché plus tard ; E2B sans dossier) ;
+//   - M6Transmission.dossierId (dénormalisé depuis le paquet) pour l'index partiel ;
+//   - M6ChannelConfig.qaApprovedById/qaApprovedAt (double approbation RA + QA, §11.1 d) ;
+//   - M6Transmission.as2MessageId/mic : condensé MIC attendu du MDN (§3.3).
+
+enum M6DossierFormat {
+  ectd
+  non_ectd
+}
+
+enum M6DossierKind {
+  human_drug
+  master_file
+  clinical_trial
+  other
+}
+
+enum M6Channel {
+  cesg_as2
+  cesg_usp
+  cesg_api
+  cvp_as2
+  email
+  portal
+  fax
+  mail
+  physical_media
+}
+
+enum M6Mode {
+  direct
+  package
+}
+
+enum M6Environment {
+  test
+  production
+}
+
+enum M6PackageStatus {
+  draft
+  assembling
+  assembled
+  validating
+  validation_failed
+  validated
+  signed
+  superseded
+}
+
+enum M6TransmissionStatus {
+  queued
+  sending
+  failed_transport
+  sent_awaiting_mdn
+  mdn_received
+  gateway_ack
+  hc_receipt_received
+  hc_validation_failed
+  accepted
+  rejected
+  manual_pending
+  manual_recorded
+  cancelled
+}
+
+enum M6AckType {
+  as2_mdn
+  fda_ack
+  hc_ack_receipt
+  hc_validation_report
+  e2b_ack
+  email_auto_reply
+  portal_confirmation
+  fax_report
+  courier_receipt
+  other
+}
+
+enum M6Severity {
+  error
+  warning
+  info
+}
+
+enum M6EnrollmentKind {
+  fda_esg_account_test
+  fda_esg_account_prod
+  fda_lnr
+  hc_rep_company_id
+  tpmo_e2b_test
+  tpmo_e2b_prod
+  ocs_csps_portal
+  ocs_email_confirmed
+  shortages_site
+  inesss_portal
+  ramq_contacts
+  pcpa_contacts
+  fax_provider
+  shared_mailbox
+  hpfb_esign_policy
+  guidance_documents_received
+}
+
+enum M6EnrollmentStatus {
+  not_started
+  in_progress
+  test_passed
+  production
+  suspended
+  expired
+}
+
+enum M6ContactRole {
+  regulatory_primary
+  regulatory_alternate
+  pv_primary
+  pv_alternate
+  billing
+  ocs_official_individual
+  qp_rsd
+  esg_administrator
+  inesss_access_manager
+  shortages_poster
+  other
+}
+
+enum M6ProofKind {
+  eml
+  email_headers
+  auto_reply
+  portal_confirmation_pdf
+  portal_screenshot
+  fax_report
+  courier_tracking
+  manual_note
+}
+
+model M6CompanyProfile {
+  id                     String                @id @default(uuid(7)) @db.Uuid
+  /// → organizations (Biomed)
+  organizationId         String                @unique @map("organization_id") @db.Uuid
+  /// numéro de compagnie REP (format à confirmer, QO-28)
+  hcCompanyId            String?               @unique @map("hc_company_id")
+  /// → document_versions (dernier XML CO transmis)
+  repCoDocumentVersionId String?               @map("rep_co_document_version_id") @db.Uuid
+  repCoLastSentAt        DateTime?             @map("rep_co_last_sent_at") @db.Timestamptz(6)
+  createdAt              DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  contacts               M6RegulatoryContact[]
+
+  @@map("m6_company_profile")
+}
+
+model M6RegulatoryContact {
+  id               String           @id @default(uuid(7)) @db.Uuid
+  companyProfileId String           @map("company_profile_id") @db.Uuid
+  /// → persons
+  personId         String?          @map("person_id") @db.Uuid
+  role             M6ContactRole
+  /// valeur de Submission.authority (HC_CV, HC_OCS, INESSS…)
+  authority        String?
+  /// renseignement personnel (professionnel, Loi 25) : jamais journalisé
+  fullName         String           @map("full_name")
+  email            String
+  phone            String?
+  fax              String?
+  validFrom        DateTime         @map("valid_from") @db.Timestamptz(6)
+  validTo          DateTime?        @map("valid_to") @db.Timestamptz(6)
+  deletedAt        DateTime?        @map("deleted_at") @db.Timestamptz(6)
+  deletedReason    String?          @map("deleted_reason")
+  companyProfile   M6CompanyProfile @relation(fields: [companyProfileId], references: [id], onDelete: Restrict)
+
+  @@index([role, authority])
+  @@map("m6_regulatory_contact")
+}
+
+model M6Dossier {
+  id              String                @id @default(uuid(7)) @db.Uuid
+  /// ex. e123456 (eCTD), p123456 (non-eCTD) ; contrôle I08 (CHECK SQL)
+  dossierCode     String                @unique @map("dossier_code")
+  format          M6DossierFormat
+  kind            M6DossierKind
+  /// → products
+  productId       String?               @map("product_id") @db.Uuid
+  /// eCTD : dernière séquence reçue (ACK HC)
+  lastSequence    Int?                  @map("last_sequence")
+  /// eCTD : réservée
+  nextSequence    Int?                  @map("next_sequence")
+  /// conversion non-eCTD → eCTD
+  convertedFromId String?               @map("converted_from_id") @db.Uuid
+  /// active | requested | closed
+  status          String                @default("active")
+  createdAt       DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  packages        M6SubmissionPackage[]
+
+  @@index([productId])
+  @@map("m6_dossier")
+}
+
+model M6DossierIdRequest {
+  id                  String   @id @default(uuid(7)) @db.Uuid
+  /// → products
+  productId           String?  @map("product_id") @db.Uuid
+  plannedFilingDate   DateTime @map("planned_filing_date") @db.Date
+  /// → document_versions (formulaire de demande)
+  requestDocVersionId String?  @map("request_doc_version_id") @db.Uuid
+  /// → submissions (canal courriel)
+  sentSubmissionId    String?  @map("sent_submission_id") @db.Uuid
+  assignedDossierId   String?  @map("assigned_dossier_id") @db.Uuid
+  /// draft | sent | assigned | cancelled
+  status              String   @default("draft")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m6_dossier_id_request")
+}
+
+/// Demande reçue par POST /api/v1/m6/submissions (INT-02) : idempotence sur (sourceModule, sourceRef).
+model M6SubmissionRequest {
+  id                   String   @id @default(uuid(7)) @db.Uuid
+  /// → submissions (une demande = une Submission)
+  submissionId         String   @unique @map("submission_id") @db.Uuid
+  /// m1 | m2 | m4 | m5 | m6 | m7
+  sourceModule         String   @map("source_module")
+  /// référence technique du module source (jamais de PII)
+  sourceRef            String   @map("source_ref")
+  /// condensé SHA-256 du corps canonique (contenu identique = relecture idempotente)
+  requestSha256        String   @map("request_sha256") @db.Char(64)
+  /// EntityRef amont (lien profond)
+  sourceEntity         Json?    @map("source_entity")
+  /// E2B seulement : message ICSR de M1 et signature `submitted` du pv_head (INT-04)
+  icsrMessageId        String?  @map("icsr_message_id") @db.Uuid
+  /// → signatures
+  submittedSignatureId String?  @map("submitted_signature_id") @db.Uuid
+  /// mode de remise retenu à la demande (`package` tant que la barrière §11.1 tient)
+  deliveryMode         M6Mode   @default(package) @map("delivery_mode")
+  /// → users (compte de service ou regulatory_affairs)
+  requestedById        String   @map("requested_by_id") @db.Uuid
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([sourceModule, sourceRef])
+  @@map("m6_submission_request")
+}
+
+model M6SubmissionPackage {
+  id                        String            @id @default(uuid(7)) @db.Uuid
+  /// → submissions
+  submissionId              String            @map("submission_id") @db.Uuid
+  /// 1, 2… (correction après rejet)
+  packageVersion            Int               @map("package_version")
+  dossierId                 String?           @map("dossier_id") @db.Uuid
+  format                    M6DossierFormat?
+  /// "0000"… (eCTD seulement)
+  sequence                  String?
+  regulatoryActivityType    String?           @map("regulatory_activity_type")
+  transactionDescription    String?           @map("transaction_description")
+  repRtFileRef              String?           @map("rep_rt_file_ref")
+  repPiFileRef              String?           @map("rep_pi_file_ref")
+  repTemplateVersion        String?           @map("rep_template_version")
+  /// = dossierCode (CESG) ; identifiant technique pour un message E2B
+  topLevelFolder            String?           @map("top_level_folder")
+  /// → stored_files (archive de téléchargement)
+  zipRef                    String?           @map("zip_ref")
+  /// → stored_files (archive AS2, FDA Appendix B)
+  tarGzRef                  String?           @map("tar_gz_ref")
+  archiveSha256             String?           @map("archive_sha256") @db.Char(64)
+  /// condensé SHA-256 du manifeste canonique (scellé ; E2B : scellé par hachage seul, INT-04)
+  manifestSha256            String?           @map("manifest_sha256") @db.Char(64)
+  totalBytes                BigInt            @default(0) @map("total_bytes")
+  fileCount                 Int               @default(0) @map("file_count")
+  status                    M6PackageStatus   @default(draft)
+  /// → document_versions (manifeste signé)
+  manifestDocumentVersionId String?           @map("manifest_document_version_id") @db.Uuid
+  /// → signatures (meaning = submitted)
+  signatureId               String?           @map("signature_id") @db.Uuid
+  lockedAt                  DateTime?         @map("locked_at") @db.Timestamptz(6)
+  /// → users
+  createdById               String            @map("created_by_id") @db.Uuid
+  createdAt                 DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  dossier                   M6Dossier?        @relation(fields: [dossierId], references: [id], onDelete: Restrict)
+  files                     M6PackageFile[]
+  validationRuns            M6ValidationRun[]
+  transmissions             M6Transmission[]
+
+  @@unique([submissionId, packageVersion])
+  @@index([dossierId, sequence])
+  @@map("m6_submission_package")
+}
+
+model M6PackageFile {
+  id                      String              @id @default(uuid(7)) @db.Uuid
+  packageId               String              @map("package_id") @db.Uuid
+  /// REQ-M6-013/017 : ≤ 200 caractères, nom compris
+  relativePath            String              @map("relative_path") @db.VarChar(200)
+  /// REQ-M6-017 (non-eCTD) : ≤ 64 caractères
+  fileName                String              @map("file_name") @db.VarChar(64)
+  bytes                   BigInt
+  sha256                  String              @db.Char(64)
+  md5                     String              @db.Char(32)
+  mime                    String
+  /// → stored_files (contenu WORM)
+  fileRef                 String?             @map("file_ref")
+  /// → document_versions
+  sourceDocumentVersionId String?             @map("source_document_version_id") @db.Uuid
+  /// → attachments
+  sourceAttachmentId      String?             @map("source_attachment_id") @db.Uuid
+  pdfVersion              String?             @map("pdf_version")
+  pageCount               Int?                @map("page_count")
+  hasBookmarks            Boolean?            @map("has_bookmarks")
+  isSearchable            Boolean?            @map("is_searchable")
+  package                 M6SubmissionPackage @relation(fields: [packageId], references: [id], onDelete: Restrict)
+
+  @@unique([packageId, relativePath])
+  @@map("m6_package_file")
+}
+
+model M6ValidationRun {
+  id                      String                @id @default(uuid(7)) @db.Uuid
+  packageId               String                @map("package_id") @db.Uuid
+  /// HC_NONECTD | HC_ECTD | BIOVIGIL_PRE | PDF
+  rulesetCode             String                @map("ruleset_code")
+  /// ex. "5.3"
+  rulesetVersion          String                @map("ruleset_version")
+  startedAt               DateTime              @map("started_at") @db.Timestamptz(6)
+  finishedAt              DateTime?             @map("finished_at") @db.Timestamptz(6)
+  errorCount              Int                   @default(0) @map("error_count")
+  warningCount            Int                   @default(0) @map("warning_count")
+  /// pass | fail
+  result                  String
+  /// → document_versions
+  reportDocumentVersionId String?               @map("report_document_version_id") @db.Uuid
+  package                 M6SubmissionPackage   @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  findings                M6ValidationFinding[]
+
+  @@map("m6_validation_run")
+}
+
+model M6ValidationFinding {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  runId          String          @map("run_id") @db.Uuid
+  /// ex. NONECTD-A03b, PDF-B24, BV-SEQ-01
+  ruleCode       String          @map("rule_code")
+  severity       M6Severity
+  filePath       String?         @map("file_path")
+  /// clé i18n
+  messageKey     String          @map("message_key")
+  messageParams  Json?           @map("message_params")
+  /// → users (avertissement accepté seulement)
+  acceptedById   String?         @map("accepted_by_id") @db.Uuid
+  acceptedReason String?         @map("accepted_reason")
+  run            M6ValidationRun @relation(fields: [runId], references: [id], onDelete: Restrict)
+
+  @@map("m6_validation_finding")
+}
+
+model M6ChannelConfig {
+  id                   String        @id @default(uuid(7)) @db.Uuid
+  channel              M6Channel
+  /// valeur de Submission.authority
+  authority            String
+  environment          M6Environment
+  mode                 M6Mode        @default(package)
+  enabled              Boolean       @default(false)
+  /// AS2 / API ; jamais d'URL réelle de la FDA, de SC ou de CVP par défaut (§11.1)
+  endpointUrl          String?       @map("endpoint_url")
+  as2LocalId           String?       @map("as2_local_id")
+  as2PartnerId         String?       @map("as2_partner_id")
+  /// centre=HC, type de soumission…
+  routingHeaders       Json?         @map("routing_headers")
+  certificateId        String?       @map("certificate_id") @db.Uuid
+  partnerCertificateId String?       @map("partner_certificate_id") @db.Uuid
+  /// courriel(s), télécopieur(s) institutionnels
+  recipients           Json?
+  portalUrl            String?       @map("portal_url")
+  /// OQ/PQ approuvé par M7, exigé pour mode = direct
+  validationRecordId   String?       @map("validation_record_id")
+  /// → users (regulatory_affairs)
+  approvedById         String?       @map("approved_by_id") @db.Uuid
+  approvedAt           DateTime?     @map("approved_at") @db.Timestamptz(6)
+  /// → users (qa, co-approbation du mode direct)
+  qaApprovedById       String?       @map("qa_approved_by_id") @db.Uuid
+  qaApprovedAt         DateTime?     @map("qa_approved_at") @db.Timestamptz(6)
+  /// unknown | healthy | degraded | down
+  healthStatus         String        @default("unknown") @map("health_status")
+  lastHealthCheckAt    DateTime?     @map("last_health_check_at") @db.Timestamptz(6)
+
+  @@unique([channel, authority, environment])
+  @@map("m6_channel_config")
+}
+
+model M6Certificate {
+  id                String        @id @default(uuid(7)) @db.Uuid
+  /// as2_own | as2_partner_fda | as2_partner_cvp | tls
+  purpose           String
+  environment       M6Environment
+  subjectDn         String        @map("subject_dn")
+  issuerDn          String        @map("issuer_dn")
+  serialNumber      String        @map("serial_number")
+  fingerprintSha256 String        @unique @map("fingerprint_sha256") @db.Char(64)
+  notBefore         DateTime      @map("not_before") @db.Timestamptz(6)
+  notAfter          DateTime      @map("not_after") @db.Timestamptz(6)
+  /// clé privée dans le coffre (jamais en base)
+  keyVaultRef       String?       @map("key_vault_ref")
+  /// → stored_files (certificat public PEM)
+  publicCertRef     String        @map("public_cert_ref")
+  /// active | pending | expired | revoked
+  status            String        @default("active")
+
+  @@map("m6_certificate")
+}
+
+model M6Transmission {
+  id                  String               @id @default(uuid(7)) @db.Uuid
+  /// → submissions
+  submissionId        String               @map("submission_id") @db.Uuid
+  packageId           String?              @map("package_id") @db.Uuid
+  /// dénormalisé depuis le paquet : une seule transmission non terminale par dossier (REQ-M6-010)
+  dossierId           String?              @map("dossier_id") @db.Uuid
+  channel             M6Channel
+  environment         M6Environment
+  mode                M6Mode
+  attempt             Int                  @default(1)
+  /// submissionId + packageVersion + channel
+  idempotencyKey      String               @unique @map("idempotency_key")
+  status              M6TransmissionStatus @default(queued)
+  queuedAt            DateTime             @map("queued_at") @db.Timestamptz(6)
+  sentAt              DateTime?            @map("sent_at") @db.Timestamptz(6)
+  /// AS2 Message-ID / Message-ID courriel
+  messageId           String?              @map("message_id")
+  /// condensé MIC attendu dans le MDN (§3.3)
+  mic                 String?
+  /// E2B : numéro de lot N.1.2 du message envoyé (rapprochement de l'ACK E2B)
+  e2bBatchNumber      String?              @map("e2b_batch_number")
+  /// FDA Core ID
+  coreId              String?              @map("core_id")
+  /// REQ-M6-008
+  hcOfficialReceiptAt DateTime?            @map("hc_official_receipt_at") @db.Timestamptz(6)
+  /// jour ouvrable HC (REQ-M6-009)
+  deemedReceiptDate   DateTime?            @map("deemed_receipt_date") @db.Date
+  /// jamais de PII
+  lastErrorCode       String?              @map("last_error_code")
+  nextRetryAt         DateTime?            @map("next_retry_at") @db.Timestamptz(6)
+  /// → users
+  initiatedById       String               @map("initiated_by_id") @db.Uuid
+  fallbackOfId        String?              @map("fallback_of_id") @db.Uuid
+  outageId            String?              @map("outage_id") @db.Uuid
+  createdAt           DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  package             M6SubmissionPackage? @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  acknowledgements    M6Acknowledgement[]
+  proofs              M6DeliveryProof[]
+
+  @@index([submissionId])
+  @@index([status, channel])
+  @@index([messageId])
+  @@index([coreId])
+  @@index([e2bBatchNumber])
+  @@map("m6_transmission")
+}
+
+model M6Acknowledgement {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  /// null tant que non rapproché
+  transmissionId    String?         @map("transmission_id") @db.Uuid
+  type              M6AckType
+  receivedAt        DateTime        @map("received_at") @db.Timestamptz(6)
+  /// → stored_files (WORM, 25 ans)
+  rawRef            String          @map("raw_ref")
+  rawSha256         String          @map("raw_sha256") @db.Char(64)
+  /// champs extraits, sans PII
+  parsed            Json
+  messageId         String?         @map("message_id")
+  coreId            String?         @map("core_id")
+  officialTimestamp DateTime?       @map("official_timestamp") @db.Timestamptz(6)
+  /// E2B : AA / AE / AR (à confirmer, QO-01)
+  ackCode           String?         @map("ack_code")
+  /// message_id | core_id | subject | manual
+  matchMethod       String?         @map("match_method")
+  /// → users
+  matchedById       String?         @map("matched_by_id") @db.Uuid
+  transmission      M6Transmission? @relation(fields: [transmissionId], references: [id], onDelete: Restrict)
+
+  @@index([messageId])
+  @@index([coreId])
+  @@map("m6_acknowledgement")
+}
+
+model M6DeliveryProof {
+  id                 String         @id @default(uuid(7)) @db.Uuid
+  transmissionId     String         @map("transmission_id") @db.Uuid
+  kind               M6ProofKind
+  /// → stored_files
+  fileRef            String         @map("file_ref")
+  sha256             String         @db.Char(64)
+  confirmationNumber String?        @map("confirmation_number")
+  capturedAt         DateTime       @map("captured_at") @db.Timestamptz(6)
+  /// → users
+  capturedById       String         @map("captured_by_id") @db.Uuid
+  transmission       M6Transmission @relation(fields: [transmissionId], references: [id], onDelete: Restrict)
+
+  @@map("m6_delivery_proof")
+}
+
+model M6ChannelOutage {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  channel      M6Channel
+  authority    String?
+  startedAt    DateTime  @map("started_at") @db.Timestamptz(6)
+  endedAt      DateTime? @map("ended_at") @db.Timestamptz(6)
+  /// monitoring | hc_notice | fda_notice | user
+  source       String
+  /// → users
+  declaredById String    @map("declared_by_id") @db.Uuid
+  description  String
+  /// n° de billet FDA/HC
+  externalRef  String?   @map("external_ref")
+
+  @@map("m6_channel_outage")
+}
+
+model M6ExternalEnrollment {
+  id                  String             @id @default(uuid(7)) @db.Uuid
+  kind                M6EnrollmentKind
+  environment         M6Environment?
+  status              M6EnrollmentStatus @default(not_started)
+  /// → persons
+  ownerPersonId       String?            @map("owner_person_id") @db.Uuid
+  startedAt           DateTime?          @map("started_at") @db.Timestamptz(6)
+  testPassedAt        DateTime?          @map("test_passed_at") @db.Timestamptz(6)
+  productionAt        DateTime?          @map("production_at") @db.Timestamptz(6)
+  expiresAt           DateTime?          @map("expires_at") @db.Timestamptz(6)
+  evidenceDocumentIds String[]           @map("evidence_document_ids") @db.Uuid
+  notes               String?
+
+  @@unique([kind, environment])
+  @@map("m6_external_enrollment")
+}
+
+model M6Reconciliation {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  runAt        DateTime  @map("run_at") @db.Timestamptz(6)
+  periodFrom   DateTime  @map("period_from") @db.Timestamptz(6)
+  periodTo     DateTime  @map("period_to") @db.Timestamptz(6)
+  checkedCount Int       @map("checked_count")
+  /// [{transmissionId, code}]
+  anomalies    Json
+  /// → users
+  reviewedById String?   @map("reviewed_by_id") @db.Uuid
+  reviewedAt   DateTime? @map("reviewed_at") @db.Timestamptz(6)
+
+  @@map("m6_reconciliation")
+}
+
+// M6BusinessDay : RETIRÉ (INT-09). Jours ouvrables de Santé Canada : HolidayProvider de M0
+// (calendriers CA_FED + ON, table core HolidayCalendarDay).
