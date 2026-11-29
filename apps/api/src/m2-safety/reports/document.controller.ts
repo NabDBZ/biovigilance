@@ -16,6 +16,13 @@ import type { ReportDocumentService } from './document.service.js';
 export class ReportDocumentController {
   constructor(@Inject(M2_TOKENS.documents) private readonly svc: ReportDocumentService) {}
 
+  @Post('reports/:id/note-to-reviewer')
+  @RequirePermission('m2.submission.transmit')
+  async noteToReviewer(@Param() params: unknown, @Req() req: unknown) {
+    const { id } = parseInput(m2IdParamsSchema, params);
+    return this.svc.createNoteToReviewer(toServiceContext(req), id as UUID);
+  }
+
   @Post('reports/:id/document')
   @RequirePermission('m2.report.edit')
   async create(@Param() params: unknown, @Body() body: unknown, @Req() req: unknown) {

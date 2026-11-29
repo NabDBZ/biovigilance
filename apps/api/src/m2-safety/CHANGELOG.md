@@ -2,6 +2,20 @@
 
 ## Non publié
 
+### [M2-10] Client M6 (soumissions M2)
+
+- `HttpM6SubmissionClient` (`POST /api/v1/m6/submissions`, INT-02 ; corps et réponse validés par
+  le contrat de M6) et simulacre `M6SubmissionsFake` (idempotent sur `sourceRef`, mode paquet).
+- Soumission d'un RSA sur demande (`POST /reports/{id}/submit`) : demande ouverte, note au
+  réviseur signée (`POST /reports/{id}/note-to-reviewer`, gabarit `TPL-M2-ASR-NTR`, `approved`
+  pv_head) ; autorité `HC_MHPD`, échéance amont = échéance de la demande ;
+  `safety.report.submission_requested`.
+- Accusés (`m2.submission_sent`, `m2.submission_receipt_met`, `m2.submission_rejected`) :
+  rapport `submitted` puis `acknowledged`, demande `closed`, échéances M2 marquées `met` par M2 à
+  la réception officielle ; rejet : échéances ouvertes, tâche critique au pv_head.
+- Limite : examens étrangers (`foreignReviewAttachmentIds`) non transmis dans
+  `documentVersionIds` (fichiers, pas des versions de documents).
+
 ### [M2-09] Demandes de Santé Canada
 
 - `HcRequestService` (§3.2) : registre `BIO-HCR-AAAA-NNNN`, jour 0 = réception, règle selon le

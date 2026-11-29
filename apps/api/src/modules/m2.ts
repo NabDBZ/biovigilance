@@ -15,6 +15,7 @@ import { BiovigilError, CORE_SERVICE_TOKENS, type Clock } from '@biovigil/contra
 import { M2_MANIFEST, M2_ROUTES } from '@biovigil/contracts/m2';
 import { HttpM1AggregateClient } from '../m2-safety/adapters/m1/m1-client.js';
 import { HttpM3LiteratureClient } from '../m2-safety/adapters/m3/m3-client.js';
+import { HttpM6SubmissionClient } from '../m2-safety/adapters/m6/m6-client.js';
 import type { M2Platform } from '../m2-safety/common/platform.js';
 import { PrismaM2Transactions } from '../m2-safety/common/prisma-transactions.js';
 import { M2SafetyModule } from '../m2-safety/m2-safety.module.js';
@@ -73,6 +74,7 @@ export const m2Module: BusinessModuleFactory = (ctx) => {
             deps: {
               m1: new HttpM1AggregateClient({ baseUrl: apiUrl, headers }),
               m3: new HttpM3LiteratureClient({ baseUrl: apiUrl, headers }),
+              m6: new HttpM6SubmissionClient({ baseUrl: apiUrl, headers }),
             },
           }
         : {}),

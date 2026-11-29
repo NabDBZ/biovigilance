@@ -8,6 +8,8 @@ import { corePresentationDinStatusChanged, icsrMeddraVersionActivated } from '@b
 import { literaturePeriodSummaryReady } from '@biovigil/contracts/m3';
 import type { M1CasePort } from './adapters/m1/m1-client.js';
 import type { M3LiteraturePort } from './adapters/m3/m3-client.js';
+import type { M6SubmissionPort } from './adapters/m6/m6-client.js';
+import { registerM6Receipts } from './adapters/m6/receipts.js';
 import { CompilationService } from './compilation/compilation.service.js';
 import { fail, type M2Platform } from './common/platform.js';
 import { ExposureService } from './exposure/exposure.service.js';
@@ -27,6 +29,8 @@ export interface M2ServicesDeps {
   m1?: M1CasePort;
   /** Synthèse de période de M3 ; absente : section « non disponible ». */
   m3?: M3LiteraturePort;
+  /** Soumissions de M6 (`POST /api/v1/m6/submissions`, INT-02). */
+  m6?: M6SubmissionPort;
 }
 
 /** Services de M2. */
@@ -69,7 +73,10 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   });
   const documents = new ReportDocumentService(platform, store, compilation);
   const notices = new SignificantChangeService(platform, store);
-  const reports = new ReportWorkflowService(platform, store, notices);
+  const reports = new ReportWorkflowService(platform, store, notices, {
+    ...(deps.m6 ? { m6: deps.m6 } : {}),
+    documents,
+  });
   const hcRequests = new HcRequestService(platform, store);
   return {
     reference,
@@ -88,7 +95,12 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
  * Abonnements de M2 (noms des consommateurs déclarés au manifeste, `M2_SUBSCRIPTIONS`). Le bus
  * garantit l'idempotence par `(consommateur, eventId)`.
  */
-export function registerM2Subscriptions(platform: M2Platform, services: M2Services): void {
+export function registerM2Subscriptions(
+  platform: M2Platform,
+  services: M2Services,
+  store: M2Store,
+): void {
+  registerM6Receipts(platform, store);
   platform.events.subscribe(
     'm2.din_status_schedule',
     corePresentationDinStatusChanged,

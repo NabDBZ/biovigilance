@@ -36,6 +36,7 @@ import {
   m2SignificantChangeConclusionBodySchema,
   safetyReportFinal,
   safetyReportFinalized,
+  safetyReportSubmissionRequested,
 } from '@biovigil/contracts/m2';
 import {
   audit,
@@ -48,7 +49,9 @@ import {
   write,
   type M2Platform,
 } from '../../common/platform.js';
+import type { M6SubmissionPort } from '../../adapters/m6/m6-client.js';
 import type { SignificantChangeService } from '../../significant-change/notice.service.js';
+import type { ReportDocumentService } from '../document.service.js';
 import type { ReportRecord } from '../../store/model.js';
 import type { M2Store } from '../../store/store.js';
 import { reportView } from '../views.js';
@@ -69,6 +72,7 @@ export class ReportWorkflowService {
     private readonly p: M2Platform,
     private readonly store: M2Store,
     private readonly notices: SignificantChangeService,
+    private readonly deps: { m6?: M6SubmissionPort; documents?: ReportDocumentService } = {},
   ) {}
 
   /** Rôles PSQ en vigueur (indicateur `m2.qhp_roles`, sinon valeur prudente). */
@@ -355,6 +359,61 @@ export class ReportWorkflowService {
     if (!hcRequestId) {
       throw new BiovigilError('INVALID_STATE', 'm2.errors.asrRequiresRequest', { reportId: id });
     }
-    return fail('INVALID_STATE', 'm6_not_connected', { reportId: id });
+    const req = await this.store.get('hcRequest', hcRequestId);
+    if (!req || req.deletedAt || req.status === 'closed') {
+      throw new BiovigilError('INVALID_STATE', 'm2.errors.asrRequiresRequest', { reportId: id });
+    }
+    if (r.hcRequestId && r.hcRequestId !== hcRequestId) {
+      fail('CONFLICT', 'report_linked_other_request', { reportId: id });
+    }
+    if (!this.deps.m6) fail('INVALID_STATE', 'm6_not_connected', { reportId: id });
+    if (!this.deps.documents) fail('INVALID_STATE', 'm6_not_connected', { reportId: id });
+    const ntr = await this.deps.documents.signedNoteToReviewer(ctx, r);
+    if (!ntr) fail('INVALID_STATE', 'ntr_not_signed', { reportId: id });
+    const finalVersionId =
+      r.finalVersionId ?? fail('INVALID_STATE', 'report_not_final', { reportId: id });
+    // Examens étrangers : fichiers joints au rapport (`foreignReviewAttachmentIds`), transmis par
+    // M6 avec le paquet ; seules les versions de documents signées vont dans `documentVersionIds`.
+    const versions = [finalVersionId as UUID, ntr];
+    // Demande à M6 (INT-02 ; hors transaction de M2 : appel synchrone et idempotent).
+    const out = await this.deps.m6.request({
+      sourceModule: 'm2',
+      sourceRef: `m2:report:${r.id}`,
+      sourceEntity: reportRef(r.id),
+      authority: 'HC_MHPD',
+      channelHint: input.channel,
+      documentVersionIds: versions,
+      ...(req.deadlineId ? { deadlineId: req.deadlineId as UUID } : {}),
+    });
+    return write(this.p, ctx, 'm2.submission.transmit', { entity: reportRef(id) }, async (tctx) => {
+      const current = await this.require(id);
+      const now = nowIso(this.p.clock);
+      await this.store.update(tctx, 'report', {
+        ...current,
+        hcRequestId,
+        submissionId: out.submissionId,
+        status: 'submission_pending',
+        updatedAt: now,
+      });
+      await this.store.update(tctx, 'hcRequest', {
+        ...req,
+        submissionId: out.submissionId,
+        status: 'ready_to_submit',
+        updatedAt: now,
+      });
+      await audit(this.p, tctx, {
+        action: 'submit',
+        entity: reportRef(id),
+        after: { submissionId: out.submissionId, hcRequestId, documentVersionIds: versions },
+        metadata: { replayed: out.replayed, deliveryMode: out.deliveryMode },
+      });
+      await publish(this.p, tctx, safetyReportSubmissionRequested, {
+        reportId: id,
+        hcRequestId: hcRequestId as UUID,
+        documentVersionIds: versions,
+        submissionId: out.submissionId,
+      });
+      return { submissionId: out.submissionId };
+    });
   }
 }

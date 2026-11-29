@@ -13,6 +13,7 @@ import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing
 import { HttpM1AggregateClient } from '../adapters/m1/m1-client.js';
 import { M1AggregateFake } from '../adapters/m1/m1-fake.js';
 import { HttpM3LiteratureClient, M3PeriodSummaryFake } from '../adapters/m3/m3-client.js';
+import { M6SubmissionsFake } from '../adapters/m6/m6-client.js';
 import type { M2Platform } from '../common/platform.js';
 import {
   createM2Services,
@@ -43,6 +44,8 @@ export interface M2TestBed extends M2Services {
   m1Fake: M1AggregateFake;
   /** Simulacre de la synthèse de période de M3. */
   m3Fake: M3PeriodSummaryFake;
+  /** Simulacre de `POST /api/v1/m6/submissions`. */
+  m6Fake: M6SubmissionsFake;
   /** Contexte d'un utilisateur synthétique ayant ces rôles (même identité pour mêmes rôles). */
   as(...roles: string[]): RequestContext;
   /** Contexte système (travailleur). */
@@ -87,14 +90,16 @@ export function createM2TestBed(
   const store = new InMemoryM2Store((tx, fn) => core.transactions.onRollback(tx, fn));
   const m1Fake = new M1AggregateFake();
   const m3Fake = new M3PeriodSummaryFake();
+  const m6Fake = new M6SubmissionsFake();
   const services = createM2Services({
     m1: new HttpM1AggregateClient({ baseUrl: 'http://m1.test', fetch: m1Fake.fetch, pageSize: 5 }),
     m3: new HttpM3LiteratureClient({ baseUrl: 'http://m3.test', fetch: m3Fake.fetch }),
+    m6: m6Fake,
     ...deps,
     platform,
     store,
   } as M2ServicesDeps);
-  registerM2Subscriptions(platform, services);
+  registerM2Subscriptions(platform, services, store);
   const actors = new Map<string, RequestContext>();
   return {
     ...services,
@@ -105,6 +110,7 @@ export function createM2TestBed(
     store,
     m1Fake,
     m3Fake,
+    m6Fake,
     as: (...roles) => {
       const key = roles.join('+');
       let ctx = actors.get(key);

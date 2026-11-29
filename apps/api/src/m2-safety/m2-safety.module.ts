@@ -71,7 +71,7 @@ export class M2SafetyModule {
         useFactory: (platform: M2Platform, store: M2Store) => {
           if (config.services) return config.services;
           const services = createM2Services({ ...config.deps, platform, store });
-          registerM2Subscriptions(platform, services);
+          registerM2Subscriptions(platform, services, store);
           return services;
         },
       },

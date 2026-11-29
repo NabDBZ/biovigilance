@@ -7,7 +7,13 @@
  *
  * @packageDocumentation
  */
-import type { JsonValue, Locale, RequestContext, UUID } from '@biovigil/contracts';
+import {
+  BiovigilError,
+  type JsonValue,
+  type Locale,
+  type RequestContext,
+  type UUID,
+} from '@biovigil/contracts';
 import { m2ReportDocumentBodySchema } from '@biovigil/contracts/m2';
 import { renderDocx } from '@biovigil/documents/render/docx';
 import {
@@ -82,6 +88,69 @@ export class ReportDocumentService {
     return { template, ...fillTemplate(template, values) };
   }
 
+  /**
+   * Note au réviseur (`TPL-M2-ASR-NTR`, REQ-M2-006) d'un rapport final lié à une demande : document
+   * généré, à signer `approved` par le pv_head dans le dépôt documentaire avant la soumission.
+   */
+  async createNoteToReviewer(ctx: RequestContext, reportId: UUID, language?: Locale) {
+    const entity = m2Ref('m2_periodic_report', reportId);
+    await this.p.authz.assert(ctx, 'm2.submission.transmit', { entity });
+    const r = await this.store.get('report', reportId);
+    if (!r || r.deletedAt) fail('NOT_FOUND', 'report_not_found', { reportId });
+    if (!['final', 'submission_pending'].includes(r.status)) {
+      fail('INVALID_STATE', 'report_not_final', { reportId, status: r.status });
+    }
+    if (!r.hcRequestId) {
+      throw new BiovigilError('INVALID_STATE', 'm2.errors.asrRequiresRequest', { reportId });
+    }
+    if (r.noteToReviewerVersionId) fail('INVALID_STATE', 'ntr_exists', { reportId });
+    const lang = language ?? (r.language as Locale);
+    const signed = r.finalVersionId
+      ? (await this.p.esign.listForTarget({ documentVersionId: r.finalVersionId as UUID })).find(
+          (s) => s.meaning === 'approved',
+        )?.signedAt
+      : undefined;
+    const built = await this.build(
+      r,
+      'TPL-M2-ASR-NTR',
+      lang,
+      signed ? { signedAt: signed.slice(0, 10) } : {},
+    );
+    return write(this.p, ctx, 'm2.submission.transmit', { entity }, async (tctx) => {
+      const doc = await this.p.documents.create(tctx, {
+        type: 'correspondence',
+        title: `${r.number} — TPL-M2-ASR-NTR`,
+        module: 'm2',
+        language: lang,
+        classificationCode: M2_REPORT_CLASSIFICATION,
+        links: [{ entity, role: 'reference' }],
+        source: { kind: 'generated', tiptapJson: built.content as unknown as JsonValue },
+        signaturePlanOverride: NTR_SIGNATURE_PLAN,
+      });
+      const updated: ReportRecord = {
+        ...r,
+        noteToReviewerVersionId: doc.currentVersion.id,
+        updatedAt: nowIso(this.p.clock),
+      };
+      await this.store.update(tctx, 'report', updated);
+      await audit(this.p, tctx, {
+        action: 'create',
+        entity,
+        after: { noteToReviewerDocumentId: doc.id, versionId: doc.currentVersion.id },
+        metadata: { templateCode: 'TPL-M2-ASR-NTR', templateVersion: built.template.version },
+      });
+      return { documentId: doc.id, versionId: doc.currentVersion.id };
+    });
+  }
+
+  /** Version signée de la note au réviseur, sinon `undefined`. */
+  async signedNoteToReviewer(ctx: RequestContext, r: ReportRecord): Promise<UUID | undefined> {
+    if (!r.noteToReviewerVersionId) return undefined;
+    const docs = await this.p.documents.listForEntity(ctx, m2Ref('m2_periodic_report', r.id));
+    const ntr = docs.find((d) => d.currentVersion.id === r.noteToReviewerVersionId);
+    return ntr && ntr.currentVersion.status === 'signed' ? ntr.currentVersion.id : undefined;
+  }
+
   /** `POST /reports/:id/document` : crée le document de travail du rapport. */
   async create(ctx: RequestContext, reportId: UUID, body: unknown): Promise<{ documentId: UUID }> {
     const input = parseInput(m2ReportDocumentBodySchema, body);
@@ -135,6 +204,11 @@ export class ReportDocumentService {
     });
   }
 }
+
+/** Plan de signature de la note au réviseur (`approved`, pv_head). */
+export const NTR_SIGNATURE_PLAN = [
+  { order: 1, meaning: 'approved' as const, assigneeRole: 'pv_head' },
+];
 
 /** Rendu DOCX d'un contenu de rapport (aperçu, contrôle du gabarit). */
 export function renderReportDocx(

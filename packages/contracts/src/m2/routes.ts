@@ -227,6 +227,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     status: 201,
     tag: 'reports',
   }),
+  route('post', '/reports/{id}/note-to-reviewer', {
+    op: 'm2CreateNoteToReviewer',
+    summary: 'Note au réviseur (`TPL-M2-ASR-NTR`) d’un RSA final lié à une demande, à signer',
+    access: 'm2.submission.transmit',
+    params: id,
+    status: 201,
+    tag: 'reports',
+  }),
   route('post', '/reports/{id}/significant-change', {
     op: 'm2ConcludeReportSignificantChange',
     summary: 'Conclure sur le changement important (crée l’avis si significatif)',
