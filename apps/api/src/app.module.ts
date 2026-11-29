@@ -42,6 +42,7 @@ import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/i
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
 import { AccessReportModule } from './m0-core/access-report/index.js';
 import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
+import { PrismaSearchRecordService } from './m0-core/search-records/index.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
 import { DOCUMENT_SERVICE } from './m0-core/documents/tokens.js';
 
@@ -212,6 +213,11 @@ export class AppModule {
             transactions: platform.transactions,
             ...(platform.pii ? { pii: platform.pii } : {}),
             storage: platform.store,
+            searchRecords: new PrismaSearchRecordService({
+              db: options.db,
+              audit: platform.audit,
+              authz: options.authz ?? (databaseAuthz as AuthzService),
+            }),
             manifests,
             ...(services.settings ? { settings: services.settings } : {}),
             ...(deadlineService ? { deadlines: deadlineService } : {}),

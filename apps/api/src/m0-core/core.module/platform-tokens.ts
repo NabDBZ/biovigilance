@@ -19,6 +19,7 @@ import {
   type ObjectStore,
   type BiovigilModuleManifest,
   type SettingsService,
+  type SearchRecordService,
   type PiiCrypto,
   type RequestContext,
   type TxRequestContext,
@@ -40,6 +41,8 @@ export interface PlatformTokensOptions {
   db: PrismaClient;
   transactions: CoreTransactionRunner;
   pii?: PiiCrypto;
+  /** Trace des recherches (`CORE_SERVICE_TOKENS.searchRecords`). */
+  searchRecords?: SearchRecordService;
   /** Stockage objet WORM (`CORE_SERVICE_TOKENS.storage`). */
   storage?: ObjectStore;
   /** Service des échéances (vue par module : `forModule(m)`, INT-03). */
@@ -110,6 +113,9 @@ export class PlatformTokensModule {
           ]),
       { provide: CORE_HOLIDAYS_TOKEN, useFactory: () => loadHolidayProvider(options.db) },
       ...(options.pii ? [{ provide: CORE_SERVICE_TOKENS.pii, useValue: options.pii }] : []),
+      ...(options.searchRecords
+        ? [{ provide: CORE_SERVICE_TOKENS.searchRecords, useValue: options.searchRecords }]
+        : []),
       ...(options.storage
         ? [{ provide: CORE_SERVICE_TOKENS.storage, useValue: options.storage }]
         : []),
