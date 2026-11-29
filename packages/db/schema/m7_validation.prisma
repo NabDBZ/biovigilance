@@ -1,0 +1,351 @@
+// packages/db/schema/m7_validation.prisma — propriété exclusive de M7 (lot M7-01, validation).
+// Transcription de M7_qualite_validation.md §5.1. Conventions (CLAUDE.md §3, 03_plan_agents.md §8) :
+//   - aucune relation Prisma vers core.prisma : colonne `…_id` + clé étrangère SQL (suffixe _xfk)
+//     dans la migration m7 (users, organizations, documents, document_versions, signatures) ;
+//   - horodatages en timestamptz(6) (UTC) ; aucune PII dans ce fichier ;
+//   - aucune suppression physique (déclencheurs de la migration) ; exécutions de tests et
+//     instantanés de matrice en ajout seulement (preuves de validation, Annexe 11 §4).
+// Écarts à la spec §5.1 (voir CHANGELOG de @biovigil/db) :
+//   - createdAt / updatedAt ajoutés aux tables modifiables (vues `…audit` des contrats M7-04) ;
+//   - M7Release.vsrApprovedAt / vsrSignatureId : preuve de la signature `approved` du VSR
+//     (barrière M7_RELEASE_GATE, `GET /releases/:id/gate`) ;
+//   - M7ConnectorQualification : enregistrement de la qualification d'un canal M6
+//     (`validation.connector.qualified`, `POST /connectors/:channel/qualify`) ; jamais automatique ;
+//   - M7RiskAssessment.systemId : relation Prisma vers l'inventaire (même module).
+
+enum M7RiskClass {
+  high
+  medium
+  low
+}
+
+enum M7GampCategory {
+  cat1
+  cat3
+  cat4
+  cat5
+}
+
+enum M7TestType {
+  iq
+  oq
+  pq
+  unit
+  e2e
+  acceptance
+  manual
+}
+
+enum M7TestResult {
+  pass
+  fail
+  blocked
+  not_run
+}
+
+enum M7ReqStatus {
+  confirmed
+  to_confirm
+  withdrawn
+}
+
+/// Annexe 11 §4.3 : inventaire des systèmes
+model M7SystemInventoryItem {
+  id                   String             @id @default(uuid(7)) @db.Uuid
+  /// BioVigil, Entra ID, M365, AS2, télécopieur, S3, Postgres…
+  name                 String
+  /// → organizations (fournisseur)
+  supplierId           String?            @map("supplier_id") @db.Uuid
+  gampCategory         M7GampCategory     @map("gamp_category")
+  gxpImpact            Boolean            @map("gxp_impact")
+  /// déclenche une EFVP (Loi 25 art. 3.3)
+  personalInfo         Boolean            @map("personal_info")
+  hostingRegion        String?            @map("hosting_region")
+  /// → documents (description : flux, interfaces, sécurité)
+  descriptionDocId     String?            @map("description_doc_id") @db.Uuid
+  /// → users (détenteur du processus)
+  ownerProcessId       String             @map("owner_process_id") @db.Uuid
+  /// → users (détenteur du système)
+  ownerSystemId        String             @map("owner_system_id") @db.Uuid
+  /// not_validated | validated | revalidation_required | retired
+  validationStatus     String             @default("not_validated") @map("validation_status")
+  lastPeriodicReviewAt DateTime?          @map("last_periodic_review_at") @db.Timestamptz(6)
+  nextPeriodicReviewAt DateTime?          @map("next_periodic_review_at") @db.Timestamptz(6)
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  riskAssessments      M7RiskAssessment[]
+
+  @@map("m7_system_inventory_item")
+}
+
+model M7RiskAssessment {
+  id                String                @id @default(uuid(7)) @db.Uuid
+  systemId          String                @map("system_id") @db.Uuid
+  /// ex. "M1.expedited_submission"
+  functionRef       String                @map("function_ref")
+  hazard            String
+  severity          Int
+  probability       Int
+  detectability     Int
+  riskClass         M7RiskClass           @map("risk_class")
+  controls          String
+  reqCodes          String[]              @map("req_codes")
+  /// → document_versions (évaluation signée)
+  documentVersionId String?               @map("document_version_id") @db.Uuid
+  createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  system            M7SystemInventoryItem @relation(fields: [systemId], references: [id], onDelete: Restrict)
+
+  @@index([systemId])
+  @@map("m7_risk_assessment")
+}
+
+/// Registre des REQ, généré depuis les tableaux §2 des specs (tools/traceability)
+model M7Requirement {
+  /// REQ-M1-001
+  code          String       @id
+  /// m0…m8
+  module        String
+  text          String
+  basis         String
+  timing        String?
+  sourceUrl     String       @map("source_url")
+  status        M7ReqStatus
+  /// docs/specs/modules/M1_*.md
+  specPath      String       @map("spec_path")
+  /// hachage git de la spec à l'import
+  specGitBlob   String       @map("spec_git_blob")
+  riskClass     M7RiskClass? @map("risk_class")
+  firstSeenAt   DateTime     @map("first_seen_at") @db.Timestamptz(6)
+  lastChangedAt DateTime     @map("last_changed_at") @db.Timestamptz(6)
+  withdrawnAt   DateTime?    @map("withdrawn_at") @db.Timestamptz(6)
+
+  @@index([module, status])
+  @@map("m7_requirement")
+}
+
+/// URS métier ajoutées par Biomed
+model M7UserRequirement {
+  id                String      @id @default(uuid(7)) @db.Uuid
+  /// URS-001
+  code              String      @unique
+  text              String
+  reqCodes          String[]    @map("req_codes")
+  riskClass         M7RiskClass @map("risk_class")
+  /// → document_versions
+  approvedVersionId String?     @map("approved_version_id") @db.Uuid
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("m7_user_requirement")
+}
+
+model M7TestCase {
+  id                    String            @id @default(uuid(7)) @db.Uuid
+  /// chemin + nom du scénario
+  key                   String            @unique
+  type                  M7TestType
+  filePath              String            @map("file_path")
+  title                 String
+  /// extraits des étiquettes @REQ-…
+  reqCodes              String[]          @map("req_codes")
+  /// → document_versions (script OQ/PQ manuel)
+  manualScriptVersionId String?           @map("manual_script_version_id") @db.Uuid
+  active                Boolean           @default(true)
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  executions            M7TestExecution[]
+
+  @@map("m7_test_case")
+}
+
+/// Preuve d'exécution (ajout seulement ; seule la revue peut être consignée ensuite)
+model M7TestExecution {
+  id           String       @id @default(uuid(7)) @db.Uuid
+  testCaseId   String       @map("test_case_id") @db.Uuid
+  releaseId    String       @map("release_id") @db.Uuid
+  /// ci | validation | production
+  environment  String
+  result       M7TestResult
+  executedAt   DateTime     @map("executed_at") @db.Timestamptz(6)
+  /// → users ; null si automatisé (compte CI)
+  executedById String?      @map("executed_by_id") @db.Uuid
+  ciRunUrl     String?      @map("ci_run_url")
+  commitSha    String       @map("commit_sha")
+  /// JUnit, captures, journaux (S3 WORM)
+  evidenceRefs String[]     @map("evidence_refs")
+  /// → users ; ≠ executedById (séparation des tâches)
+  reviewedById String?      @map("reviewed_by_id") @db.Uuid
+  /// → m7_deviation (lot M7-02 ; clé SQL ajoutée par la migration m7_quality)
+  deviationId  String?      @map("deviation_id") @db.Uuid
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  testCase     M7TestCase   @relation(fields: [testCaseId], references: [id], onDelete: Restrict)
+  release      M7Release    @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+
+  @@index([releaseId, result])
+  @@map("m7_test_execution")
+}
+
+model M7Release {
+  id                      String                   @id @default(uuid(7)) @db.Uuid
+  /// semver
+  version                 String                   @unique
+  commitSha               String                   @map("commit_sha")
+  imageDigests            Json                     @map("image_digests")
+  /// → document_versions
+  validationPlanVersionId String?                  @map("validation_plan_version_id") @db.Uuid
+  /// → document_versions (rapport de validation signé)
+  vsrVersionId            String?                  @map("vsr_version_id") @db.Uuid
+  /// → signatures (signification `approved`, qa)
+  vsrSignatureId          String?                  @map("vsr_signature_id") @db.Uuid
+  vsrApprovedAt           DateTime?                @map("vsr_approved_at") @db.Timestamptz(6)
+  matrixSnapshotId        String?                  @map("matrix_snapshot_id") @db.Uuid
+  /// candidate | validated | released | rejected | rolled_back
+  status                  String                   @default("candidate")
+  deployedValidationAt    DateTime?                @map("deployed_validation_at") @db.Timestamptz(6)
+  releasedAt              DateTime?                @map("released_at") @db.Timestamptz(6)
+  createdAt               DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  executions              M7TestExecution[]
+  snapshots               M7TraceabilitySnapshot[]
+
+  @@map("m7_release")
+}
+
+/// Instantané de la matrice (ajout seulement)
+model M7TraceabilitySnapshot {
+  id                String    @id @default(uuid(7)) @db.Uuid
+  releaseId         String    @map("release_id") @db.Uuid
+  generatedAt       DateTime  @map("generated_at") @db.Timestamptz(6)
+  /// docs/validation/traceability/matrix-<version>.json (+ S3)
+  jsonRef           String    @map("json_ref")
+  csvRef            String    @map("csv_ref")
+  /// → document_versions (DOCX/PDF-A signé)
+  documentVersionId String?   @map("document_version_id") @db.Uuid
+  sha256            String
+  /// {reqTotal, covered, failing, uncovered, toConfirm}
+  stats             Json
+  release           M7Release @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+
+  @@index([releaseId])
+  @@map("m7_traceability_snapshot")
+}
+
+/// Qualification d'un canal M6 par l'AQ (validation.connector.qualified) : jamais automatique
+model M7ConnectorQualification {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  /// SubmissionChannel (contrats)
+  channel        String
+  /// SubmissionAuthority (contrats)
+  authority      String
+  /// ci | validation | production
+  environment    String
+  oqExecutionIds String[] @map("oq_execution_ids") @db.Uuid
+  /// → signatures (signification `approved`, qa)
+  signatureId    String   @map("signature_id") @db.Uuid
+  /// → users
+  qualifiedById  String   @map("qualified_by_id") @db.Uuid
+  qualifiedAt    DateTime @map("qualified_at") @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([channel, authority, environment])
+  @@map("m7_connector_qualification")
+}
+
+model M7ChangeRequest {
+  id                   String    @id @default(uuid(7)) @db.Uuid
+  /// BIO-CR-2027-0001
+  number               String    @unique
+  title                String
+  description          String
+  reason               String
+  /// minor | major | emergency | configuration | infrastructure
+  category             String
+  status               String    @default("draft")
+  gxpImpact            Boolean   @map("gxp_impact")
+  impactedReqCodes     String[]  @map("impacted_req_codes")
+  revalidationScope    String?   @map("revalidation_scope")
+  /// EFVP requise ?
+  privacyImpact        Boolean   @default(false) @map("privacy_impact")
+  linkedPrUrls         String[]  @map("linked_pr_urls")
+  targetReleaseId      String?   @map("target_release_id") @db.Uuid
+  /// → users
+  requestedById        String    @map("requested_by_id") @db.Uuid
+  approvedSignatureIds String[]  @map("approved_signature_ids") @db.Uuid
+  implementedAt        DateTime? @map("implemented_at") @db.Timestamptz(6)
+  closedAt             DateTime? @map("closed_at") @db.Timestamptz(6)
+  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([status])
+  @@map("m7_change_request")
+}
+
+model M7PeriodicReview {
+  id                String    @id @default(uuid(7)) @db.Uuid
+  systemId          String    @map("system_id") @db.Uuid
+  periodFrom        DateTime  @map("period_from") @db.Date
+  periodTo          DateTime  @map("period_to") @db.Date
+  /// incidents, changements, déviations, revues de piste d'audit, accès, restaurations
+  inputs            Json
+  /// remains_validated | actions_required | revalidation_required
+  conclusion        String
+  documentVersionId String?   @map("document_version_id") @db.Uuid
+  dueAt             DateTime  @map("due_at") @db.Timestamptz(6)
+  completedAt       DateTime? @map("completed_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([systemId])
+  @@map("m7_periodic_review")
+}
+
+model M7AuditTrailReview {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  /// module/entité
+  scope       String
+  /// targeted | random
+  method      String
+  sampleQuery Json     @map("sample_query")
+  sampleSize  Int      @map("sample_size")
+  /// vérification de la chaîne de hachage M0
+  hashChainOk Boolean  @map("hash_chain_ok")
+  findings    String?
+  reviewerId  String   @map("reviewer_id") @db.Uuid
+  reviewedAt  DateTime @map("reviewed_at") @db.Timestamptz(6)
+  deviationId String?  @map("deviation_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m7_audit_trail_review")
+}
+
+model M7AccessReview {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  periodTo     DateTime @map("period_to") @db.Date
+  usersChecked Int      @map("users_checked")
+  removals     Int
+  findings     String?
+  reviewerId   String   @map("reviewer_id") @db.Uuid
+  reviewedAt   DateTime @map("reviewed_at") @db.Timestamptz(6)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m7_access_review")
+}
+
+model M7BackupRestoreTest {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  performedAt   DateTime @map("performed_at") @db.Timestamptz(6)
+  backupDate    DateTime @map("backup_date") @db.Timestamptz(6)
+  /// db | objets | pistes d'audit
+  scope         String
+  rtoMinutes    Int      @map("rto_minutes")
+  rpoMinutes    Int      @map("rpo_minutes")
+  /// nombres d'enregistrements, hachages, chaîne d'audit
+  integrityOk   Boolean  @map("integrity_ok")
+  evidenceRefs  String[] @map("evidence_refs")
+  performedById String   @map("performed_by_id") @db.Uuid
+  reviewedById  String?  @map("reviewed_by_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m7_backup_restore_test")
+}

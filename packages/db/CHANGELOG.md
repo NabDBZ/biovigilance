@@ -24,6 +24,11 @@
 - Migration `20261129200100_m3_01_init` : clés étrangères SQL vers le socle (`_xfk`) ; contrôles (fenêtre, fréquence ≤ 14 j sans justification, exécution terminée ⇒ `SearchRecord`, critère manquant, critère d'exclusion, jour 0 d'un cas valide, voie d'obtention d'un texte intégral, séparation des tâches du contrôle qualité) ; index unique partiel (une stratégie active par substance) ; index `pg_trgm` du titre ; suppression physique interdite, notices et revues locales en ajout seulement.
 - `seed/m3` : sources PubMed, Embase (import manuel) et liste provisoire de revues locales et de congrès (à confirmer par Biomed).
 - Écart à la spec §5 : les pièces désignent un `FileObject` (`POST /api/v1/m0/files`).
+## Non publié — [M7-01] Schéma de la validation (M7)
+
+- `schema/m7_validation.prisma` (M7 §5.1) : 14 tables `m7_*` (inventaire, évaluations des risques, registre des REQ, URS, cas et exécutions de tests, versions, instantanés de matrice, qualification des connecteurs M6, changements, revues périodiques, revues de piste d'audit et d'accès, tests de restauration) et 5 énumérations.
+- Migration `20261129200000_m7_01_validation` : clés `_xfk` vers le socle, contrôles (format des REQ, VSR obligatoire pour `validated`/`released`, exécutant ≠ réviseur), exécutions en ajout seulement (seules la revue et la déviation sont consignées), instantanés, qualifications et revues techniques immuables, aucune suppression physique.
+- Écarts à la spec : `createdAt`/`updatedAt` ajoutés ; `M7Release.vsrSignatureId`/`vsrApprovedAt` (preuve de la barrière) ; table `m7_connector_qualification` (qualification d'un canal M6 par l'AQ, jamais automatique).
 
 ## Non publié — [M0-59c] Corrections de contrat pour la démo D2
 
