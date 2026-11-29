@@ -2,6 +2,26 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-17] Validité, jour 0, numérotation — 2026-11-29
+
+### Ajouté
+
+- `validity/criteria.ts` (pur) : 4 critères minimaux appuyés par des descripteurs **structurés**
+  (REQ-M1-006 ; groupe de patients refusé), jour 0 = connaissance du dernier critère par Biomed **ou
+  par la partie mandatée** (REQ-M1-005, QO-16 : un critère reçu du partenaire est connu depuis
+  `partnerReceivedAt`), date civile HE (changement d'heure, fin d'année, 29 février), retard du
+  partenaire en jours civils.
+- `validity/intake.service.ts` : création d'intake (tout canal, `BIO-INT-AAAA-NNNNNN`, texte libre
+  chiffré), contrôle de validité (`valid`, `incomplete` + tâche de suivi, `non_case_information`),
+  exclusion `out_of_scope` (medical_reviewer), rattachement à un cas ; machine à états §3.2 ;
+  audit (jour 0 et dates d'entrée) et événements `icsr.intake.received|validated|excluded`.
+- `numbering/numbering.ts` : `SqlNumberAllocator` (`biovigil_number`, testé sur PostgreSQL),
+  `InMemoryNumberAllocator`, C.1.1 `CA-BIOMED-AAAANNNNNN`, C.1.8.1 hérité ou égal à C.1.1.
+- Socle du module : `common/` (plateforme sur les interfaces des contrats, UUID v7, temps HE,
+  indicateurs à valeur prudente, jetons), `store/` (modèle et dépôt en mémoire transactionnel, mêmes
+  invariants que la base), `M1IcsrModule` (Nest, autonome sur `CoreTestingModule`).
+- Demande de contrat `docs/contract-requests/2026-11-29-m1-domaine.md`.
+
 ## [M1-04] Prisma : messages, ACK, partenaires, RSI, MedDRA — 2026-11-29
 
 ### Ajouté
