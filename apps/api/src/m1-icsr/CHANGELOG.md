@@ -2,6 +2,34 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-14] Changement de version MedDRA — 2026-11-29
+
+### Ajouté
+
+- `meddra/upversion/upversion.service.ts` (`MeddraUpversionService`, REQ-M1-020, QO-09) :
+  - échéance `M1_MEDDRA_UPVERSION` ouverte au chargement d'une version plus récente que l'active
+    (jour 0 = date de publication MSSO, 60 jours, rappel J-15 à `pv_head`) ;
+  - rapport d'impact sans PII : LLT des cas ouverts non courants ou absents dans la version
+    cible, PT changés, LLT devenus non courants, RSI actives codées dans une autre version
+    (comptes de `meddraActivationResultSchema.impact`) ;
+  - activation signée `approved` par `pv_head` (défi sur l'instantané de la version) ; refus d'une
+    version plus ancienne que l'active ou déjà active ; l'ancienne reste active jusqu'à la
+    signature, puis est désactivée dans la même transaction ; échéances de bascule des versions
+    ≤ cible marquées `met` (preuve : signature) ; audit ; `icsr.meddra_version.activated` ;
+  - recodage de la version brouillon d'un cas ouvert (LLT encore courants recodés, PT et SOC
+    rederivés ; LLT non courants signalés ; verbatim intact) ; versions verrouillées inchangées.
+- `meddra/upversion/usage.ts` : port `MeddraUsageSource` (chemins E2B stables des termes codés)
+  et `RepositoryMeddraUsageSource` sur le dépôt de M1.
+- `meddra/upversion/upversion.controller.ts` : défi, activation, aperçu d'impact, recodage.
+- `MeddraStore.listLlts` ; acceptation `meddra-upversion.{feature,acceptance.test.ts}`.
+
+### Écarts
+
+- Routes `GET /meddra/versions/{v}/impact` et `POST /cases/{id}/meddra-recode` absentes de
+  `M1_ROUTES` (demande de contrat à rédiger).
+- L'énumération des cas ouverts et des RSI (`RepositoryMeddraUsageSource`) vient d'une fonction
+  fournie par l'intégration (requête SQL) : `IcsrRepository` n'a pas de liste.
+
 ## [M1-13] MedDRA : chargement et recherche — 2026-11-29
 
 ### Ajouté

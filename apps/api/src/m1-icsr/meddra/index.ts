@@ -11,3 +11,4 @@ export * from './zip.js';
 export * from './meddra.service.js';
 export * from './meddra.providers.js';
 export * from './meddra.controller.js';
+export * from './upversion/index.js';

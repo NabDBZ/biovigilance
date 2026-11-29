@@ -10,6 +10,9 @@ import type { M1Platform } from '../common/platform.js';
 import { M1_TOKENS } from '../common/tokens.js';
 import { MeddraService, type MeddraFileSource } from './meddra.service.js';
 import type { MeddraStore } from './store.js';
+import type { IcsrRepository } from '../store/repository.js';
+import { MeddraUpversionService } from './upversion/upversion.service.js';
+import type { MeddraUsageSource } from './upversion/usage.js';
 
 /** Jetons d'injection MedDRA. */
 export const M1_MEDDRA_TOKENS = {
@@ -24,6 +27,8 @@ export const M1_MEDDRA_TOKENS = {
 export interface M1MeddraConfig {
   store: MeddraStore;
   files: MeddraFileSource;
+  /** Usages des termes dans les cas ouverts et les RSI (lot M1-14, rapport d'impact). */
+  usage: MeddraUsageSource;
 }
 
 /** Fournisseurs du service MedDRA. */
@@ -36,6 +41,22 @@ export function meddraProviders(config: M1MeddraConfig): Provider[] {
       inject: [M1_TOKENS.platform, M1_MEDDRA_TOKENS.store, M1_MEDDRA_TOKENS.files],
       useFactory: (p: M1Platform, store: MeddraStore, files: MeddraFileSource) =>
         new MeddraService(p, store, files),
+    },
+    { provide: M1_MEDDRA_TOKENS.usage, useValue: config.usage },
+    {
+      provide: M1_MEDDRA_TOKENS.upversion,
+      inject: [
+        M1_TOKENS.platform,
+        M1_MEDDRA_TOKENS.meddra,
+        M1_MEDDRA_TOKENS.usage,
+        M1_TOKENS.repository,
+      ],
+      useFactory: (
+        p: M1Platform,
+        meddra: MeddraService,
+        usage: MeddraUsageSource,
+        repo: IcsrRepository,
+      ) => new MeddraUpversionService(p, meddra, usage, repo),
     },
   ];
 }

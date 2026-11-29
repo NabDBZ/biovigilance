@@ -43,6 +43,8 @@ export interface MeddraStore {
     at: IsoInstant,
   ): Promise<MeddraVersionRecord>;
   getLlts(version: string, codes: readonly number[]): Promise<MeddraLltRow[]>;
+  /** Tous les LLT d'une version (rapport d'impact du changement de version). */
+  listLlts(version: string): Promise<MeddraLltRow[]>;
   getPt(version: string, code: number): Promise<MeddraPtRow | undefined>;
   getTermName(
     version: string,
@@ -186,6 +188,9 @@ export class InMemoryMeddraStore implements MeddraStore {
       const l = ix.llt.get(c);
       return l ? [clone(l)] : [];
     });
+  }
+  async listLlts(version: string) {
+    return this.idx(version).data.llts.map(clone);
   }
   async getPt(version: string, code: number) {
     const p = this.idx(version).pt.get(code);
