@@ -22,6 +22,7 @@ import {
   type M2ServicesDeps,
 } from '../services.js';
 import { InMemoryM2Store } from '../store/store.js';
+import { InMemorySearchRecords } from './search-records.js';
 
 /** Substances et présentations synthétiques (UUID v7 fixes, aucun lien avec un produit réel). */
 export const SYNTH = {
@@ -46,6 +47,8 @@ export interface M2TestBed extends M2Services {
   m3Fake: M3PeriodSummaryFake;
   /** Simulacre de `POST /api/v1/m6/submissions`. */
   m6Fake: M6SubmissionsFake;
+  /** Trace des recherches en mémoire. */
+  searchRecords: InMemorySearchRecords;
   /** Contexte d'un utilisateur synthétique ayant ces rôles (même identité pour mêmes rôles). */
   as(...roles: string[]): RequestContext;
   /** Contexte système (travailleur). */
@@ -74,6 +77,7 @@ export function createM2TestBed(
     taskTypes: M2_TASK_TYPES,
     holidays: new InMemoryHolidayProvider([]),
   });
+  const searchRecords = new InMemorySearchRecords();
   const platform: M2Platform = {
     clock,
     transactions: core.transactions,
@@ -86,6 +90,7 @@ export function createM2TestBed(
     storage: core.storage,
     documents: biz.documents,
     settings: core.settings,
+    searchRecords,
   };
   const store = new InMemoryM2Store((tx, fn) => core.transactions.onRollback(tx, fn));
   const m1Fake = new M1AggregateFake();
@@ -95,6 +100,13 @@ export function createM2TestBed(
     m1: new HttpM1AggregateClient({ baseUrl: 'http://m1.test', fetch: m1Fake.fetch, pageSize: 5 }),
     m3: new HttpM3LiteratureClient({ baseUrl: 'http://m3.test', fetch: m3Fake.fetch }),
     m6: m6Fake,
+    foreignWatch: { sleep: async () => undefined },
+    ingredients: {
+      list: async () => [
+        { substanceId: SYNTH.oxycodone, names: ['oxycodone', 'oxycodone'] },
+        { substanceId: SYNTH.tapentadol, names: ['tapentadol', 'tapentadol'] },
+      ],
+    },
     ...deps,
     platform,
     store,
@@ -111,6 +123,7 @@ export function createM2TestBed(
     m1Fake,
     m3Fake,
     m6Fake,
+    searchRecords,
     as: (...roles) => {
       const key = roles.join('+');
       let ctx = actors.get(key);

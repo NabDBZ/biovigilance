@@ -25,6 +25,11 @@ import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
 import { M2JobsService } from './jobs/jobs.service.js';
 import { DetectionService } from './detection/detection.service.js';
 import { SafetyMeetingService } from './meetings/meeting.service.js';
+import {
+  ForeignWatchService,
+  type ForeignWatchDeps,
+  type IngredientPort,
+} from './foreign-watch/foreign-watch.service.js';
 import type { M2Store } from './store/store.js';
 
 /** Dépendances de l'assemblage. */
@@ -39,6 +44,10 @@ export interface M2ServicesDeps {
   m6?: M6SubmissionPort;
   /** Licence croisée des produits (REQ-M2-019) ; absente : vrai (valeur prudente). */
   licensing?: LicensingPort;
+  /** Noms des ingrédients actifs (filtre de la veille étrangère) ; absent : aucun. */
+  ingredients?: IngredientPort;
+  /** Options des connecteurs de veille (tests). */
+  foreignWatch?: Omit<ForeignWatchDeps, 'ingredients'>;
 }
 
 /** Services de M2. */
@@ -59,6 +68,8 @@ export interface M2Services {
   detection: DetectionService;
   /** Réunions d'innocuité (M2-14). */
   meetings: SafetyMeetingService;
+  /** Veille des autorités étrangères (M2-15). */
+  foreignWatch: ForeignWatchService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -105,6 +116,11 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   jobs.register('asr_tick', async (ctx) => ({ ...(await scheduler.tick(ctx)) }));
   const detection = new DetectionService(platform, store, signals, m1);
   jobs.register('detection_due', async (ctx) => ({ ...(await detection.runDue(ctx)) }));
+  const foreignWatch = new ForeignWatchService(platform, store, {
+    ingredients: deps.ingredients ?? { list: async () => [] },
+    ...deps.foreignWatch,
+  });
+  jobs.register('foreign_watch_due', (ctx) => foreignWatch.runDue(ctx));
   return {
     reference,
     scheduler,
@@ -119,6 +135,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     jobs,
     detection,
     meetings: new SafetyMeetingService(platform, store),
+    foreignWatch,
     state,
   };
 }

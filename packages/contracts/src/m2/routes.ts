@@ -548,6 +548,14 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     ok: pageSchema(s.m2ForeignWatchItemSchema),
     tag: 'foreign',
   }),
+  route('post', '/foreign-watch/inbox/{id}/dismiss', {
+    op: 'm2DismissForeignWatchItem',
+    summary: 'Écarter un élément de veille au tri (motif audité)',
+    access: 'm2.foreign_watch.review',
+    params: id,
+    body: s.m2ForeignWatchItemDismissBodySchema,
+    tag: 'foreign',
+  }),
   route('post', '/foreign-actions', {
     op: 'm2CreateForeignAction',
     summary: 'Enregistrer une mesure étrangère (échéance 72 h)',

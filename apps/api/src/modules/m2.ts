@@ -31,12 +31,14 @@ import {
   type ModuleCode,
   type ObjectStore,
   type RequestContext,
+  type SearchRecordService,
   type SettingsService,
   type TaskService,
   type UUID,
 } from '@biovigil/contracts';
 import { M2_MANIFEST, M2_ROUTES } from '@biovigil/contracts/m2';
 import type { SigningRuleRegistry } from '@biovigil/esign';
+import type { PrismaClient } from '@prisma/client';
 import { HttpM1AggregateClient } from '../m2-safety/adapters/m1/m1-client.js';
 import type { M3LiteraturePort } from '../m2-safety/adapters/m3/m3-client.js';
 import type { M6SubmissionPort } from '../m2-safety/adapters/m6/m6-client.js';
@@ -139,6 +141,7 @@ type Scoped<T> = T & { forModule(m: ModuleCode): T };
 export class M2MountModule {
   static forRoot(input: {
     store: PrismaM2Store;
+    db: PrismaClient;
     env: Record<string, string | undefined>;
     serviceAccountId: string;
   }): DynamicModule {
@@ -159,6 +162,16 @@ export class M2MountModule {
           : {}),
         m3: m3Port(late, input.serviceAccountId),
         m6: m6Port(late, input.serviceAccountId),
+        // Filtre de la veille étrangère : noms FR et EN des substances (entité commune de M0).
+        ingredients: {
+          list: async () =>
+            (
+              await input.db.substance.findMany({
+                where: { deletedAt: null },
+                select: { id: true, innFr: true, innEn: true },
+              })
+            ).map((s) => ({ substanceId: s.id, names: [s.innFr, s.innEn] })),
+        },
       },
       platform: {
         inject: [
@@ -173,6 +186,7 @@ export class M2MountModule {
           CORE_SERVICE_TOKENS.storage,
           CORE_SERVICE_TOKENS.documents,
           CORE_SERVICE_TOKENS.settings,
+          { token: CORE_SERVICE_TOKENS.searchRecords, optional: true },
         ],
         useFactory: ((
           clock: Clock,
@@ -186,6 +200,7 @@ export class M2MountModule {
           storage: ObjectStore,
           documents: DocumentService,
           settings: SettingsService,
+          searchRecords: SearchRecordService | undefined,
         ): M2Platform => ({
           clock,
           transactions,
@@ -198,6 +213,7 @@ export class M2MountModule {
           storage,
           documents,
           settings,
+          ...(searchRecords ? { searchRecords } : {}),
         })) as never,
       },
     });
@@ -223,6 +239,7 @@ export const m2Module: BusinessModuleFactory = (ctx) => {
     routes: M2_ROUTES,
     nestModule: M2MountModule.forRoot({
       store: new PrismaM2Store(ctx.db),
+      db: ctx.db,
       env: ctx.env,
       serviceAccountId: ctx.env['M2_SERVICE_ACCOUNT_ID'] ?? SYNTH_M2_SERVICE_ACCOUNT,
     }),

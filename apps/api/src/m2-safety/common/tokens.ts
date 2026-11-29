@@ -20,4 +20,5 @@ export const M2_TOKENS = {
   jobs: 'biovigil:m2:JobsService',
   detection: 'biovigil:m2:DetectionService',
   meetings: 'biovigil:m2:SafetyMeetingService',
+  foreignWatch: 'biovigil:m2:ForeignWatchService',
 } as const;

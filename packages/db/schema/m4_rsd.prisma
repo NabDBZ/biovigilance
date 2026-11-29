@@ -113,29 +113,29 @@ enum M4DestructionStatus {
 }
 
 model M4Destruction {
-  id                       String              @id @default(uuid(7)) @db.Uuid
-  number                   String              @unique
-  facilityLicenceId        String              @map("facility_licence_id") @db.Uuid
-  mode                     String
-  vendorPartnerId          String?             @map("vendor_partner_id") @db.Uuid
-  method                   String
-  plannedAt                DateTime            @map("planned_at") @db.Timestamptz(6)
-  requestDocVersionId      String?             @map("request_doc_version_id") @db.Uuid
-  requestSignatureId       String?             @map("request_signature_id") @db.Uuid
-  requestSubmissionId      String?             @map("request_submission_id") @db.Uuid
-  hcAuthorizationRef       String?             @map("hc_authorization_ref")
-  authorizedAt             DateTime?           @map("authorized_at") @db.Timestamptz(6)
-  performedAt              DateTime?           @map("performed_at") @db.Timestamptz(6)
-  performerPersonId        String?             @map("performer_person_id") @db.Uuid
-  witness1PersonId         String?             @map("witness1_person_id") @db.Uuid
-  witness2PersonId         String?             @map("witness2_person_id") @db.Uuid
-  vendorWitnessName        String?             @map("vendor_witness_name")
-  qpPresentPersonId        String?             @map("qp_present_person_id") @db.Uuid
-  declarationDocVersionId  String?             @map("declaration_doc_version_id") @db.Uuid
-  wetInkAttachmentId       String?             @map("wet_ink_attachment_id") @db.Uuid
-  status                   M4DestructionStatus @default(planned)
-  createdAt                DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
-  lines                    M4DestructionLine[]
+  id                      String              @id @default(uuid(7)) @db.Uuid
+  number                  String              @unique
+  facilityLicenceId       String              @map("facility_licence_id") @db.Uuid
+  mode                    String
+  vendorPartnerId         String?             @map("vendor_partner_id") @db.Uuid
+  method                  String
+  plannedAt               DateTime            @map("planned_at") @db.Timestamptz(6)
+  requestDocVersionId     String?             @map("request_doc_version_id") @db.Uuid
+  requestSignatureId      String?             @map("request_signature_id") @db.Uuid
+  requestSubmissionId     String?             @map("request_submission_id") @db.Uuid
+  hcAuthorizationRef      String?             @map("hc_authorization_ref")
+  authorizedAt            DateTime?           @map("authorized_at") @db.Timestamptz(6)
+  performedAt             DateTime?           @map("performed_at") @db.Timestamptz(6)
+  performerPersonId       String?             @map("performer_person_id") @db.Uuid
+  witness1PersonId        String?             @map("witness1_person_id") @db.Uuid
+  witness2PersonId        String?             @map("witness2_person_id") @db.Uuid
+  vendorWitnessName       String?             @map("vendor_witness_name")
+  qpPresentPersonId       String?             @map("qp_present_person_id") @db.Uuid
+  declarationDocVersionId String?             @map("declaration_doc_version_id") @db.Uuid
+  wetInkAttachmentId      String?             @map("wet_ink_attachment_id") @db.Uuid
+  status                  M4DestructionStatus @default(planned)
+  createdAt               DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  lines                   M4DestructionLine[]
 
   @@map("m4_destruction")
 }
@@ -169,26 +169,26 @@ enum M4MonthlyReportStatus {
 }
 
 model M4RsdMonthlyReport {
-  id                String                   @id @default(uuid(7)) @db.Uuid
-  number            String                   @unique
-  facilityLicenceId String                   @map("facility_licence_id") @db.Uuid
-  period            String
-  isFinal           Boolean                  @default(false) @map("is_final")
-  isNil             Boolean                  @default(false) @map("is_nil")
-  version           Int                      @default(1)
-  revisionOfId      String?                  @map("revision_of_id") @db.Uuid
-  revisionReason    String?                  @map("revision_reason")
-  sourceBatchIds    String[]                 @map("source_batch_ids") @db.Uuid
-  physicalCountId   String?                  @map("physical_count_id") @db.Uuid
-  templateVersion   String                   @map("template_version")
-  documentVersionId String?                  @map("document_version_id") @db.Uuid
-  authoredSignatureId String?                @map("authored_signature_id") @db.Uuid
-  deadlineId        String?                  @map("deadline_id") @db.Uuid
-  submissionId      String?                  @map("submission_id") @db.Uuid
-  submittedAt       DateTime?                @map("submitted_at") @db.Timestamptz(6)
-  status            M4MonthlyReportStatus    @default(scheduled)
-  createdAt         DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
-  lines             M4RsdMonthlyReportLine[]
+  id                  String                   @id @default(uuid(7)) @db.Uuid
+  number              String                   @unique
+  facilityLicenceId   String                   @map("facility_licence_id") @db.Uuid
+  period              String
+  isFinal             Boolean                  @default(false) @map("is_final")
+  isNil               Boolean                  @default(false) @map("is_nil")
+  version             Int                      @default(1)
+  revisionOfId        String?                  @map("revision_of_id") @db.Uuid
+  revisionReason      String?                  @map("revision_reason")
+  sourceBatchIds      String[]                 @map("source_batch_ids") @db.Uuid
+  physicalCountId     String?                  @map("physical_count_id") @db.Uuid
+  templateVersion     String                   @map("template_version")
+  documentVersionId   String?                  @map("document_version_id") @db.Uuid
+  authoredSignatureId String?                  @map("authored_signature_id") @db.Uuid
+  deadlineId          String?                  @map("deadline_id") @db.Uuid
+  submissionId        String?                  @map("submission_id") @db.Uuid
+  submittedAt         DateTime?                @map("submitted_at") @db.Timestamptz(6)
+  status              M4MonthlyReportStatus    @default(scheduled)
+  createdAt           DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  lines               M4RsdMonthlyReportLine[]
 
   @@unique([facilityLicenceId, period, version])
   @@map("m4_rsd_monthly_report")

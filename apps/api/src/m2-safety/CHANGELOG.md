@@ -2,6 +2,23 @@
 
 ## Non publié
 
+### [M2-15] Veille des autorités étrangères
+
+- `ForeignWatchService` : paramétrage (`GET/PUT /foreign-authorities[/:code]` ; cycle ≤ 72 h ;
+  désactivation motivée et auditée ; `admin_system` : paramétrage technique, jamais l'activation),
+  cycles `M2_FOREIGN_WATCH_CYCLE` par autorité (tâche de revue manuelle pour une autorité sans
+  connecteur), connecteurs RSS/Atom et JSON Feed (`connectors.ts`, 3 tentatives à délai croissant
+  puis échec consigné et tâche de revue manuelle), filtre par ingrédient actif, boîte de tri
+  (`GET /foreign-watch/inbox`, `POST /foreign-watch/inbox/{id}/dismiss`), revue manuelle avec
+  preuve (`POST /foreign-watch-runs`), cycles manqués comptés ; chaque exécution crée un
+  `M2ForeignWatchRun` et un `SearchRecord` (source `foreign_authority`), même vide ;
+  `safety.foreign_watch.completed` ; tâche de fond `foreign_watch_due`.
+- Migration `m2_15_foreign_watch_items` : table `m2_foreign_watch_item` (ajout de lignes,
+  suppression physique refusée).
+- `docs/specs/m2-foreign-sources.md` : 13 autorités amorcées (celles des specs) ; **les 9 autres
+  de la liste officielle ne figurent dans aucune spec** et restent à saisir ; aucune URL
+  confirmée (toutes les autorités en revue manuelle à l'amorçage).
+
 ### [M2] Montage réel dans l'API
 
 - `apps/api/src/modules/m2.ts` (`M2MountModule`) : services du socle par les jetons globaux

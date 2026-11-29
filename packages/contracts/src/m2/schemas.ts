@@ -760,8 +760,16 @@ export const m2ForeignAuthoritySchema = z
     hcListVersion: isoDateSchema,
     active: z.boolean(),
     inactiveJustification: z.string().nullable(),
+    /** Dernière exécution (grille de l'écran de veille). */
+    lastRunAt: isoInstantSchema.nullable().optional(),
+    lastRunStatus: e.m2WatchRunStatusSchema.nullable().optional(),
+    /** Échéance du cycle en cours (`M2_FOREIGN_WATCH_CYCLE`). */
+    nextDueAt: isoInstantSchema.nullable().optional(),
   })
   .strict();
+
+/** Corps de `POST /foreign-watch/inbox/:id/dismiss` (élément écarté au tri). */
+export const m2ForeignWatchItemDismissBodySchema = z.object({ reason: text }).strict();
 
 /** Corps de `POST /foreign-watch-runs` (revue manuelle avec preuve). */
 export const m2ForeignWatchRunBodySchema = z

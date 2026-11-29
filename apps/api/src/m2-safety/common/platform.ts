@@ -25,6 +25,7 @@ import {
   type EventDef,
   type JsonValue,
   type ObjectStore,
+  type SearchRecordService,
   type RequestContext,
   type SettingsService,
   type TaskService,
@@ -55,6 +56,8 @@ export interface M2Platform {
   storage: ObjectStore;
   documents: DocumentService;
   settings: Pick<SettingsService, 'flag'>;
+  /** Trace des recherches (`SearchRecord`, DC-M3-03) : veille étrangère (M2-15). */
+  searchRecords?: SearchRecordService;
 }
 
 /** UUID v7 (horodatage ms + aléa), généré côté application (QO-69). */

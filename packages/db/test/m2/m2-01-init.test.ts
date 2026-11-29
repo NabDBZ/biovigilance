@@ -39,6 +39,7 @@ const TABLES = [
   'm2_safety_meeting',
   'm2_foreign_authority',
   'm2_foreign_watch_run',
+  'm2_foreign_watch_item',
   'm2_foreign_action',
   'm2_significant_change_notice',
   'm2_risk_management_plan',
@@ -104,7 +105,7 @@ describe.skipIf(!hasDatabase)('M2-01 Prisma : rapports et signaux (PostgreSQL)',
     await db?.drop();
   });
 
-  it('crée les 19 tables de M2 (sans toucher aux tables des autres modules)', async () => {
+  it('crée les 20 tables de M2 (sans toucher aux tables des autres modules)', async () => {
     const { rows } = await c.query<{ table_name: string }>(
       `SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE 'm2\\_%'`,
     );
