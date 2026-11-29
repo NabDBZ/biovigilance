@@ -41,7 +41,7 @@ async function compiledReport() {
 }
 
 describe('M2-07 gabarits RSA, RSSP et note au réviseur', () => {
-  it('charge les 5 gabarits en FR et en EN, marqués « à remplacer par le formulaire officiel »', () => {
+  it('REQ-M2-008 : charge les 5 gabarits en FR et en EN, marqués « à remplacer par le formulaire officiel »', () => {
     for (const code of M2_REPORT_TEMPLATES) {
       for (const lang of ['fr', 'en'] as const) {
         const t = loadTemplate(code, lang);
