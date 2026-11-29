@@ -11,6 +11,7 @@ import type { M3LiteraturePort } from './adapters/m3/m3-client.js';
 import { CompilationService } from './compilation/compilation.service.js';
 import { fail, type M2Platform } from './common/platform.js';
 import { ExposureService } from './exposure/exposure.service.js';
+import { HcRequestService } from './hc-requests/hc-request.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import { ReportDocumentService } from './reports/document.service.js';
 import { ReportWorkflowService } from './reports/workflow/report-workflow.service.js';
@@ -37,6 +38,7 @@ export interface M2Services {
   documents: ReportDocumentService;
   notices: SignificantChangeService;
   reports: ReportWorkflowService;
+  hcRequests: HcRequestService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -68,7 +70,18 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   const documents = new ReportDocumentService(platform, store, compilation);
   const notices = new SignificantChangeService(platform, store);
   const reports = new ReportWorkflowService(platform, store, notices);
-  return { reference, scheduler, exposure, compilation, documents, notices, reports, state };
+  const hcRequests = new HcRequestService(platform, store);
+  return {
+    reference,
+    scheduler,
+    exposure,
+    compilation,
+    documents,
+    notices,
+    reports,
+    hcRequests,
+    state,
+  };
 }
 
 /**

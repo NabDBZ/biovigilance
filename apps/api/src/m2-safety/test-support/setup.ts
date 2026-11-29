@@ -6,7 +6,7 @@
  * @packageDocumentation
  */
 import type { EsignProof, RequestContext, SignatureChallenge, UUID } from '@biovigil/contracts';
-import { M2_DEADLINE_RULES, M2_MANIFEST } from '@biovigil/contracts/m2';
+import { M2_DEADLINE_RULES, M2_MANIFEST, M2_TASK_TYPES } from '@biovigil/contracts/m2';
 import { InMemoryHolidayProvider } from '@biovigil/deadlines';
 import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
 import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing/business';
@@ -68,6 +68,7 @@ export function createM2TestBed(
   const biz = createInMemoryBusiness({
     core,
     rules: M2_DEADLINE_RULES,
+    taskTypes: M2_TASK_TYPES,
     holidays: new InMemoryHolidayProvider([]),
   });
   const platform: M2Platform = {

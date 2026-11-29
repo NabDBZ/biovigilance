@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 import type { UUID } from '../common.js';
+import type { TaskTypeDef } from '../tasks.js';
 import {
   defineManifest,
   type BiovigilModuleManifest,
@@ -94,6 +95,34 @@ export const M2_SUBSCRIPTIONS: readonly EventSubscriptionDef[] = [
   { consumer: 'm2.recall_decided', event: 'supply.recall.decided' },
 ];
 
+function task(code: string, defaultRole: string, requiresOutcome = true): TaskTypeDef {
+  return {
+    code: `m2.${code}`,
+    module: 'm2',
+    titleKey: `m2.tasks.${code}`,
+    defaultRole,
+    requiresOutcome,
+  };
+}
+
+/** Types de tâches créés par M2 (§3 et §6). */
+export const M2_TASK_TYPES: readonly TaskTypeDef[] = [
+  /** Demande sans date : obtenir l'échéance auprès de Santé Canada (§3.2 étape 2). */
+  task('hc_request.obtain_due_date', 'regulatory_affairs'),
+  /** RSSP à moins de 30 j sans risque grave et imminent : répondre à la lettre (C.01.019(3)). */
+  task('hc_request.respond_hearing', 'pv_head'),
+  /** Demande à moins de 10 j : escalade immédiate. */
+  task('hc_request.escalation', 'pv_head'),
+  /** Échéance manquée : justification de retard (`core.deadline.missed`). */
+  task('deadline.late_justification', 'pv_head'),
+  /** Revue manuelle d'une autorité étrangère (connecteur en échec). */
+  task('foreign_watch.manual_review', 'pv_specialist'),
+  /** Suivi d'une mesure étrangère « décision à venir ». */
+  task('foreign_action.follow_up', 'pv_head'),
+  /** Mesure étrangère BPF ou qualité : aviser M4. */
+  task('foreign_action.notify_m4', 'qa'),
+];
+
 /** Manifeste de M2. */
 export const M2_MANIFEST: BiovigilModuleManifest = defineManifest({
   module: 'm2',
@@ -111,6 +140,7 @@ export const M2_MANIFEST: BiovigilModuleManifest = defineManifest({
   subscriptions: [...M2_SUBSCRIPTIONS],
   retentionClasses: [...M2_RETENTION_CLASSES],
   featureFlags: [...M2_FEATURE_FLAGS],
+  taskTypes: [...M2_TASK_TYPES],
   navigation: [
     {
       key: 'm2.reports',

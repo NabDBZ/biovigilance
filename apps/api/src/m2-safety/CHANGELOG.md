@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M2-09] Demandes de Santé Canada
+
+- `HcRequestService` (§3.2) : registre `BIO-HCR-AAAA-NNNN`, jour 0 = réception, règle selon le
+  type (`M2_HC_ASR_REQUEST_DUE`, `_IRSR_DUE`, `_CASE_FORMS_DUE`, `_VANESSA_ORDER_DUE`,
+  `_RMP_CLARIFICATION`), échéance de la lettre ou provisoire (30 j ; 15 j pour une clarification de
+  PGR) avec tâche `m2.hc_request.obtain_due_date`, avertissement « moins de 30 jours » d'un RSSP
+  sans risque grave et imminent avec tâche `m2.hc_request.respond_hearing`, escalade immédiate
+  (moins de 10 j ou ordre de la loi de Vanessa), `safety.hc_request.received` ; `PATCH`, lien vers
+  le rapport (RSA final → `submission_pending`), création d'un RSSP (`POST /reports`).
+- Contrats : `M2_TASK_TYPES` (7 types) déclarés au manifeste de M2.
+- Demande de contrat `2026-11-29-m2-echeance-explicite-modifiable` (date confirmée).
+- Acceptation : `demandes.feature` (REQ-M2-005, 011).
+
 ### [M2-08] Flux RSA : revue, signature, conclusion
 
 - `ReportWorkflowService` (§3.8) : conclusion sur le changement important obligatoire avant la
