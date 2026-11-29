@@ -76,6 +76,12 @@ export const PDF_CATALOGUE: readonly RuleDef[] = [
     messageKey: 'm6.findings.pdf_bookmarks',
   },
   {
+    code: 'BV-PDF-UNPARSED',
+    source: SRC,
+    status: 'to_confirm',
+    messageKey: 'm6.findings.pdf_structure_unparsed',
+  },
+  {
     code: 'BV-PDF-SEARCHABLE',
     source: SRC,
     status: 'to_confirm',
@@ -154,6 +160,12 @@ export function validatePdf(path: string, info: PdfInfo): RuleFinding[] {
   if (info.encrypted) add('BV-PDF-ENCRYPTED', 'error', 'pdf_encrypted');
   if (info.hasJavaScript) add('BV-PDF-JAVASCRIPT', 'error', 'pdf_javascript');
   if (info.hasAttachments) add('BV-PDF-ATTACHMENT', 'error', 'pdf_attachment');
+  if (info.pageCount === 0) {
+    // Structure illisible par l'analyseur lexical (flux d'objets, PDF incomplet) : signets et
+    // texte non concluants ; le rendu PDF/A de M0 (QO-29) reste le contrôle de référence.
+    add('BV-PDF-UNPARSED', 'info', 'pdf_structure_unparsed');
+    return out;
+  }
   if (info.pageCount > PDF_BOOKMARKS_MIN_PAGES && !info.hasBookmarks) {
     add('BV-PDF-BOOKMARKS', 'warning', 'pdf_bookmarks', { pages: info.pageCount });
   }

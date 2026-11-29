@@ -86,7 +86,7 @@ describe('M6-08 — non-eCTD v5.3', () => {
       t.validation.accept(t.as('pv_specialist'), pkg.id, warning.id, { reason: 'x' }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' });
     const rerun = await t.validation.validate(ra, pkg.id);
-    expect(rerun.runs.map((r) => r.rulesetCode)).toEqual(['BIOVIGIL_PRE', 'HC_NONECTD']);
-    expect((await t.validation.runs(ra, pkg.id)).length).toBe(5);
+    expect(rerun.runs.map((r) => r.rulesetCode)).toEqual(['BIOVIGIL_PRE', 'HC_NONECTD', 'PDF']);
+    expect((await t.validation.runs(ra, pkg.id)).length).toBe(7);
   });
 });

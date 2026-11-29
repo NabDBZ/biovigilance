@@ -24,3 +24,4 @@ export * from './validation/nonectd/index.js';
 export * from './validation/pdf/index.js';
 export * from './validation/pdf/synthetic.js';
 export * from './validation/ectd/index.js';
+export * from './lock/index.js';

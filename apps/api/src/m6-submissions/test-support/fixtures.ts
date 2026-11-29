@@ -169,3 +169,30 @@ export async function importSynthRt(t: M6TestBed, packageId: UUID, dossierCode: 
     fileName: `rt-${dossierCode}.xml`,
   });
 }
+
+/** Accepte chaque avertissement en attente du paquet (raison synthétique, lot M6-08). */
+export async function acceptAllWarnings(
+  t: M6TestBed,
+  packageId: UUID,
+  roles = ['regulatory_affairs'],
+) {
+  const ctx = t.as(...roles);
+  for (const f of (await t.validation.pending(packageId)).unacceptedWarnings) {
+    await t.validation.accept(ctx, packageId, f.id, {
+      reason: 'Avertissement justifié (essai synthétique)',
+    });
+  }
+}
+
+/** Preuve de signature (jeton OIDC frais simulé) pour un défi. */
+export function esignProof(
+  t: M6TestBed,
+  ctx: { actor: { id: string } },
+  challenge: { challengeId: string },
+) {
+  const idToken = t.biz.oidc.issueIdToken({
+    sub: ctx.actor.id,
+    nonce: t.biz.esign.nonceOf(challenge.challengeId as UUID) ?? '',
+  });
+  return { challengeId: challenge.challengeId, idToken };
+}

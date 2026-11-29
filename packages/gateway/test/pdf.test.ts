@@ -35,6 +35,7 @@ describe('contrôles PDF', () => {
 
   it('fichier qui n’est pas un PDF ; catalogue « à confirmer »', () => {
     expect(codes(Buffer.from('pas un pdf'))).toEqual(['BV-PDF-HEADER:error']);
+    expect(codes(Buffer.from('%PDF-1.7 SYNTH sans objets'))).toEqual(['BV-PDF-UNPARSED:info']);
     expect(PDF_CATALOGUE.every((r) => r.status === 'to_confirm')).toBe(true);
     const f = validatePdf('p1/a.pdf', inspectPdf(synthPdf({ encrypt: true })))[0]!;
     expect(f.messageParams).toMatchObject({ hcRef: 'B01-B49' });

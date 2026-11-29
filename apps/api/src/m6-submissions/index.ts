@@ -34,3 +34,4 @@ export * from './packages/validator.js';
 export * from './packages/hc-rules.js';
 export * from './packages/biovigil-rules.js';
 export * from './packages/pdf-rules.js';
+export * from './packages/sign.js';

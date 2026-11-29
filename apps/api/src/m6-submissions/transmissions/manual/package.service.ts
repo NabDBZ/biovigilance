@@ -29,6 +29,7 @@ import {
   extractZip,
   inspectPdf,
   sequenceOf,
+  wormRetainUntil,
   planPackageTree,
   type TreeEntry,
   type TreeInput,
@@ -37,6 +38,7 @@ import { biovigilRuleset } from '../../packages/biovigil-rules.js';
 import { editablePackage } from '../../packages/editable.js';
 import { repFileName } from '../../packages/rep.service.js';
 import { persistRuns, runRulesets, type PackageRuleset } from '../../packages/validator.js';
+import { assertSignableValidation } from '../../packages/sign.js';
 import {
   audit,
   m6Fail,
@@ -70,11 +72,7 @@ export function dossierlessFolder(submissionId: string): string {
 }
 
 /** Conservation WORM des archives signées (25 ans, REQ-M6-036). */
-function retainUntil(now: Date): string {
-  return new Date(
-    Date.UTC(now.getUTCFullYear() + 25, now.getUTCMonth(), now.getUTCDate()),
-  ).toISOString();
-}
+const retainUntil = (now: Date): string => wormRetainUntil(now);
 
 /** Paquets (assemblage, signature, téléchargement). */
 export class PackageService {
@@ -397,8 +395,6 @@ export class PackageService {
   }
 
   private async assertSignable(ctx: RequestContext, pkg: PackageRow): Promise<void> {
-    if (pkg.status !== 'validated')
-      m6Fail('PACKAGE_INVALID_STATE', { packageId: pkg.id, status: pkg.status });
     const submission = await this.store.getSubmission(pkg.submissionId);
     const request = await this.store.getRequestForSubmission(pkg.submissionId);
     // INT-04 : une seule signature `submitted` par Submission (E2B : celle de M1).
@@ -409,6 +405,9 @@ export class PackageService {
         m6Fail('SUBMISSION_ALREADY_SIGNED', { submissionId: pkg.submissionId });
       }
     }
+    if (pkg.lockedAt) m6Fail('PACKAGE_LOCKED', { packageId: pkg.id });
+    // M6-11 : `validated`, aucune erreur, avertissements acceptés (dernières exécutions).
+    await assertSignableValidation(this.store, pkg);
     // §4 : un envoi au BSC exige qp_rsd.
     if (submission?.authority === 'HC_OCS' && !ctx.actor.roles.includes('qp_rsd')) {
       m6Fail('SIGNER_NOT_AUTHORIZED', { authority: 'HC_OCS' });

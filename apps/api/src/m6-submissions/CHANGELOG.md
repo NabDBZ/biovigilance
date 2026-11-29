@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M6-11] Signature et verrouillage du paquet
+
+- `packages/sign.ts` : signature refusée sans validation (`PACKAGE_INVALID_STATE`), avec une
+  erreur en attente (`VALIDATION_ERRORS_PENDING`) ou un avertissement non accepté
+  (`WARNINGS_NOT_ACCEPTED`) dans la dernière exécution de chaque jeu ; paquet signé immuable
+  (import REP, réassemblage, revalidation : `PACKAGE_LOCKED`). Correction après rejet : les XML
+  REP sont repris dans la nouvelle version. Conservation WORM par `wormRetainUntil`.
+- Écart d'interprétation (INT-04) : une seule signature `submitted` **active** par `Submission` ;
+  la version corrigée après un rejet de Santé Canada (ancienne `superseded`) est signée à nouveau
+  (§3.4).
+- PDF dont la structure n'est pas analysable (aucune page lue) : constat `BV-PDF-UNPARSED`
+  (info) au lieu des avertissements de signets et de texte.
+
 ### [M6-10] Séquence eCTD
 
 - `POST /packages/{id}/ectd-sequence` : ZIP d'une séquence produite par un outil externe, repris

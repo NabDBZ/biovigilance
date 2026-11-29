@@ -10911,6 +10911,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 avertissement non accepté : WARNINGS_NOT_ACCEPTED ; accepté : signature permise",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 erreurs en attente : signature refusée (VALIDATION_ERRORS_PENDING ou état)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF de plus de 10 pages sans signets",
           "type": "acceptance",
           "executable": false,
@@ -10930,6 +10942,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Rejet avant envoi d'un PDF trop volumineux et d'un nom trop long",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Avertissement non justifié",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -11481,6 +11499,18 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-036 conservation WORM de 25 ans",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -11498,6 +11528,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-037 paquet signé immuable : import REP, réassemblage et acceptation refusés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-036 @REQ-M6-037 Scénario: Intégrité et conservation de la preuve",
           "type": "unit",
@@ -11529,6 +11565,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-037 : paquet signé immuable (fichiers compris) ; seul `superseded` est permis",
           "type": "unit",
           "executable": true,
@@ -11536,6 +11578,18 @@
         },
         {
           "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-037 déterministe : même entrée = même manifeste = même archive",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 sceau stable (ordre des clés indifférent) et vérification des fichiers",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 signabilité : erreurs, avertissements non acceptés, non validé",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -15226,6 +15280,33 @@
       "reqCodes": ["REQ-M6-013", "REQ-M6-018"]
     },
     {
+      "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 avertissement non accepté : WARNINGS_NOT_ACCEPTED ; accepté : signature permise",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-11-sign-lock.test.ts",
+      "title": "@REQ-M6-017 avertissement non accepté : WARNINGS_NOT_ACCEPTED ; accepté : signature permise",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 erreurs en attente : signature refusée (VALIDATION_ERRORS_PENDING ou état)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-11-sign-lock.test.ts",
+      "title": "@REQ-M6-017 erreurs en attente : signature refusée (VALIDATION_ERRORS_PENDING ou état)",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-037 paquet signé immuable : import REP, réassemblage et acceptation refusés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-11-sign-lock.test.ts",
+      "title": "@REQ-M6-037 paquet signé immuable : import REP, réassemblage et acceptation refusés",
+      "reqCodes": ["REQ-M6-037"]
+    },
+    {
       "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
       "type": "unit",
       "executable": true,
@@ -18399,6 +18480,24 @@
       "reqCodes": ["REQ-M6-010", "REQ-M6-018"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Avertissement non justifié",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/signature-verrouillage.feature",
+      "title": "Scénario: Avertissement non justifié",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/signature-verrouillage.feature",
+      "title": "Scénario: Paquet signé immuable",
+      "reqCodes": ["REQ-M6-036", "REQ-M6-037"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
       "type": "acceptance",
       "executable": false,
@@ -21133,6 +21232,33 @@
       "filePath": "packages/gateway/test/gate.test.ts",
       "title": "@REQ-M6-022 Canada Vigilance exige la démarche TPMO (P-03)",
       "reqCodes": ["REQ-M6-022"]
+    },
+    {
+      "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-036 conservation WORM de 25 ans",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/lock.test.ts",
+      "title": "@REQ-M6-036 conservation WORM de 25 ans",
+      "reqCodes": ["REQ-M6-036"]
+    },
+    {
+      "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 sceau stable (ordre des clés indifférent) et vérification des fichiers",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/lock.test.ts",
+      "title": "@REQ-M6-037 sceau stable (ordre des clés indifférent) et vérification des fichiers",
+      "reqCodes": ["REQ-M6-037"]
+    },
+    {
+      "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 signabilité : erreurs, avertissements non acceptés, non validé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/lock.test.ts",
+      "title": "@REQ-M6-037 signabilité : erreurs, avertissements non acceptés, non validé",
+      "reqCodes": ["REQ-M6-037"]
     },
     {
       "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A01 dossier vide ; A08 majuscules, extension à confirmer puis refusée ; I10 deux RT",

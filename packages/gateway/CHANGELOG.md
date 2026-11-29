@@ -2,6 +2,11 @@
 
 ## Non publié
 
+### [M6-11] Verrouillage
+
+- `lock/index.ts` : `sealManifest`, `canonicalize`, `verifyAgainstManifest`, `signBlock`,
+  `wormRetainUntil` (25 ans, REQ-M6-036).
+
 ### [M6-10] Séquence eCTD
 
 - `validation/ectd` : `validateEctdSequence`, `sequenceOf`, `extractZip` (stocké et deflate,

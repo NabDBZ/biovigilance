@@ -7,7 +7,11 @@ import { randomUUID } from 'node:crypto';
 import type { UUID } from '@biovigil/contracts';
 import { buildSimulatedAck, listZip } from '@biovigil/gateway';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { importSynthRt, seedDossier } from '../../src/m6-submissions/test-support/fixtures.js';
+import {
+  acceptAllWarnings,
+  importSynthRt,
+  seedDossier,
+} from '../../src/m6-submissions/test-support/fixtures.js';
 import { startM6TestApp, type M6TestApp } from '../../src/m6-submissions/test-support/http.js';
 import { createM6TestBed, type M6TestBed } from '../../src/m6-submissions/test-support/setup.js';
 
@@ -86,6 +90,9 @@ describe('M6-15 — mode paquet à télécharger (sans AS2)', () => {
       status: 'validated',
       fileCount: 2,
     });
+
+    // 2 bis. Avertissements justifiés (REQ-M6-017 : un avertissement exige une raison).
+    await acceptAllWarnings(t, packageId);
 
     // 3. Signature `submitted` du manifeste (défi + jeton OIDC frais).
     const ch = await json<{ challengeId: UUID }>(

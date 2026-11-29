@@ -23,19 +23,13 @@ import {
   write,
   type M6Platform,
 } from '../common/platform.js';
-import type { PackageRow, ValidationFindingRow } from '../store/model.js';
+import type { PackageRow } from '../store/model.js';
 import type { M6Store } from '../store/store.js';
 import { packageSummary } from '../submissions/views.js';
 import { dossierlessFolder } from '../transmissions/manual/package.service.js';
 import { persistRuns, runRulesets, type PackageRuleset } from './validator.js';
+import { pendingFindings, type PendingFindings } from './sign.js';
 import { findingView, latestRuns, packageView, runView } from './views.js';
-
-/** État des constats en attente (dernière exécution de chaque jeu). */
-export interface PendingFindings {
-  errors: ValidationFindingRow[];
-  unacceptedWarnings: ValidationFindingRow[];
-  runs: number;
-}
 
 /** Validation des paquets. */
 export class ValidationService {
@@ -52,14 +46,8 @@ export class ValidationService {
   }
 
   /** Constats bloquants des dernières exécutions (signature, M6-11). */
-  async pending(packageId: UUID): Promise<PendingFindings> {
-    const runs = latestRuns(await this.store.listValidationRuns(packageId));
-    const all = runs.flatMap((r) => r.findings);
-    return {
-      errors: all.filter((f) => f.severity === 'error'),
-      unacceptedWarnings: all.filter((f) => f.severity === 'warning' && !f.acceptedById),
-      runs: runs.length,
-    };
+  pending(packageId: UUID): Promise<PendingFindings> {
+    return pendingFindings(this.store, packageId);
   }
 
   /** `GET /packages/{id}`. */
