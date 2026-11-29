@@ -2,6 +2,30 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [INT-D2b] Dépôts PostgreSQL de M1 — 2026-11-29
+
+### Ajouté
+
+- `store/prisma-repository.ts` (`PrismaIcsrRepository`) sur les tables `icsr_*` : intakes, cas,
+  versions et toutes les sections (réécriture d'une version brouillon, décisions jamais
+  supprimées), RSI (termes figés après activation), conditions d'entente ; erreurs de la base
+  traduites (`LOCKED`, `CONFLICT`). `prismaM1Transactions` et `m1TxScope` : les lectures d'un
+  service voient ses écritures dans la transaction.
+- `submission/prisma-message-store.ts` (`icsr_e2b_message`, `icsr_e2b_ack`) ;
+  `meddra/prisma-store.ts` (`meddra_*`, index de lecture par version immuable).
+- Migration `20261130000000_m1_27_message_files` : fichiers XML et ACK reliés à `file_objects`
+  (WORM), `document_version_id` et `deadline_id` du message, `hc_official_receipt_at` de l'ACK,
+  un ACK par fichier.
+- Tests PostgreSQL : `store/prisma-repository.db.test.ts` (aller-retour, immuabilité, MedDRA) et
+  la démo D2 rejouée sur les dépôts PostgreSQL (`d2-bout-en-bout`, variante « PostgreSQL »).
+
+### Écarts
+
+- `IcsrMedicalHistory`, `IcsrIndication`, `IcsrPastDrug`, `IcsrDeathCause` ne stockent que le LLT :
+  PT et SOC des antécédents et indications ne sont pas relus (les réactions les gardent).
+- `meddra_version` n'a pas d'instant d'activation : `activatedAt` n'est pas relu.
+- Tests PostgreSQL avec M0 simulé : les clés `*_xfk` sont retirées de la base jetable.
+
 ## [M1-19b] Endpoints REST du cycle d'un cas — 2026-11-29
 
 ### Ajouté

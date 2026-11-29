@@ -1011,8 +1011,12 @@ model IcsrE2bMessage {
   /// N.1.4
   receiverId            String                @map("receiver_id")
   reportKind            VersionKind           @map("report_kind")
-  /// → attachments (WORM)
+  /// → file_objects (WORM ; migration m1_27)
   xmlAttachmentId       String?               @map("xml_attachment_id") @db.Uuid
+  /// → document_versions (version remise à M6, INT-02)
+  documentVersionId     String?               @map("document_version_id") @db.Uuid
+  /// → deadlines (échéance marquée `met` à l'ACK, INT-03)
+  deadlineId            String?               @map("deadline_id") @db.Uuid
   xmlSha256             String?               @map("xml_sha256") @db.Char(64)
   xsdValid              Boolean?              @map("xsd_valid")
   /// [{ruleId, severity, path, message}] sans PII
@@ -1039,24 +1043,26 @@ model IcsrE2bMessage {
 
 /// Accusé de réception E2B (REQ-M1-039).
 model IcsrE2bAck {
-  id              String          @id @default(uuid(7)) @db.Uuid
+  id                  String          @id @default(uuid(7)) @db.Uuid
   /// null si non rapproché (ACK orphelin)
-  messageId       String?         @map("message_id") @db.Uuid
-  message         IcsrE2bMessage? @relation(fields: [messageId], references: [id], onDelete: Restrict)
-  /// → attachments (XML brut)
-  ackAttachmentId String          @map("ack_attachment_id") @db.Uuid
-  receivedAt      DateTime        @map("received_at") @db.Timestamptz(6)
+  messageId           String?         @map("message_id") @db.Uuid
+  message             IcsrE2bMessage? @relation(fields: [messageId], references: [id], onDelete: Restrict)
+  /// → file_objects (fichier de l'ACK déposé par M6 ; migration m1_27)
+  ackAttachmentId     String          @unique @map("ack_attachment_id") @db.Uuid
+  /// Réception officielle par Santé Canada (INT-03)
+  hcOfficialReceiptAt DateTime?       @map("hc_official_receipt_at") @db.Timestamptz(6)
+  receivedAt          DateTime        @map("received_at") @db.Timestamptz(6)
   /// ACK.A.1 (lot ICSR acquitté)
-  ackBatchRef     String          @map("ack_batch_ref")
+  ackBatchRef         String          @map("ack_batch_ref")
   /// ACK.B.r.2 / C.1.1 acquitté
-  ackMessageRef   String?         @map("ack_message_ref")
-  batchCode       AckBatchCode    @map("batch_code")
-  messageCode     AckMessageCode? @map("message_code")
+  ackMessageRef       String?         @map("ack_message_ref")
+  batchCode           AckBatchCode    @map("batch_code")
+  messageCode         AckMessageCode? @map("message_code")
   /// n° local attribué par SC (ex. AER), si fourni
-  receiverLocalNo String?         @map("receiver_local_no")
+  receiverLocalNo     String?         @map("receiver_local_no")
   /// ACK.B.r.7
-  errors          Json?
-  reconciled      Boolean         @default(false)
+  errors              Json?
+  reconciled          Boolean         @default(false)
 
   @@index([messageId])
   @@map("icsr_e2b_ack")

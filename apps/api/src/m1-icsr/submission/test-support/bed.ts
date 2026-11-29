@@ -37,7 +37,11 @@ import {
   InMemoryDocumentVersions,
   type M6TestBed,
 } from '../../../m6-submissions/test-support/setup.js';
-import { InMemoryIcsrMessageRepository } from '../message-store.js';
+import { InMemoryIcsrMessageRepository, type IcsrMessageRepository } from '../message-store.js';
+import { PrismaIcsrMessageRepository } from '../prisma-message-store.js';
+import { PrismaIcsrRepository } from '../../store/prisma-repository.js';
+import type { IcsrRepository } from '../../store/repository.js';
+import type { PrismaClient } from '@prisma/client';
 import type { M6SubmissionClient } from '../ports.js';
 import {
   ACK_REJECTED_TASK_TYPE,
@@ -83,7 +87,9 @@ export interface D2TestBed extends M1TestBed {
   m6Platform: M6Platform;
   m6Store: InMemoryM6Store;
   documents: InMemoryDocumentVersions;
-  messages: InMemoryIcsrMessageRepository;
+  messages: IcsrMessageRepository;
+  /** Client PostgreSQL (dépôts réels), s'il est fourni. */
+  prisma?: PrismaClient;
   submission: IcsrSubmissionService;
   /** Dépendances de la soumission (partagées avec l'application HTTP du bac à sable). */
   submissionDeps: M1SubmissionDeps;
@@ -117,6 +123,8 @@ export function createD2TestBed(
     submission?: M1SubmissionOptions;
     /** Remise automatique au simulateur (bac à sable). */
     sandboxSend?: boolean;
+    /** Dépôts PostgreSQL de M1 (base migrée) au lieu des dépôts en mémoire. */
+    prisma?: PrismaClient;
   } = {},
 ): D2TestBed {
   const clock = new FakeClock(new Date(now));
@@ -145,7 +153,9 @@ export function createD2TestBed(
     deadlines: biz.deadlines.forModule('m1'),
     tasks: biz.tasks,
   };
-  const repo = new InMemoryIcsrRepository(onRollback);
+  const repo: IcsrRepository = opts.prisma
+    ? new PrismaIcsrRepository(opts.prisma)
+    : new InMemoryIcsrRepository(onRollback);
   const numbers = new InMemoryNumberAllocator((tctx, fn) => onRollback(tctx.tx, fn));
   const codec = new IcsrPiiCodec(core.pii);
   const flagSource = new InMemoryM1FlagSource();
@@ -220,7 +230,9 @@ export function createD2TestBed(
         }
       : {}),
   };
-  const messages = new InMemoryIcsrMessageRepository(onRollback);
+  const messages: IcsrMessageRepository = opts.prisma
+    ? new PrismaIcsrMessageRepository(opts.prisma)
+    : new InMemoryIcsrMessageRepository(onRollback);
   const submissionDeps: M1SubmissionDeps = {
     messages,
     m6: client,
@@ -280,6 +292,7 @@ export function createD2TestBed(
     messages,
     submission,
     submissionDeps,
+    ...(opts.prisma ? { prisma: opts.prisma } : {}),
     m1Service,
     system,
     async deliver() {

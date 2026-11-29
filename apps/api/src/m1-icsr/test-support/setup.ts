@@ -14,7 +14,7 @@ import { InMemoryM1FlagSource, M1Flags } from '../common/flags.js';
 import type { M1Platform } from '../common/platform.js';
 import { IcsrPiiCodec } from '../crypto/pii-codec.js';
 import { InMemoryNumberAllocator } from '../numbering/numbering.js';
-import { InMemoryIcsrRepository } from '../store/repository.js';
+import { InMemoryIcsrRepository, type IcsrRepository } from '../store/repository.js';
 import { IntakeService } from '../validity/intake.service.js';
 import { CaseService } from '../cases/case.service.js';
 import { RsiService } from '../rsi/rsi.service.js';
@@ -34,7 +34,7 @@ export interface M1TestBed {
   biz: InMemoryBusiness;
   clock: FakeClock;
   platform: M1Platform;
-  repo: InMemoryIcsrRepository;
+  repo: IcsrRepository;
   numbers: InMemoryNumberAllocator;
   codec: IcsrPiiCodec;
   flagSource: InMemoryM1FlagSource;

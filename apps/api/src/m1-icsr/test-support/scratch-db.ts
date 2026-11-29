@@ -122,3 +122,15 @@ export async function seedReferences(c: pg.Client): Promise<void> {
     [SYNTH_REF.product],
   );
 }
+
+/**
+ * Retire les clés vers les tables du socle (`*_xfk`) d'une base jetable : M0 reste simulé
+ * (utilisateurs, signatures, échéances en mémoire) ; contraintes et déclencheurs de M1 conservés.
+ */
+export async function dropCoreForeignKeys(client: pg.Client): Promise<void> {
+  await client.query(`DO $$ DECLARE r record; BEGIN
+    FOR r IN SELECT conrelid::regclass AS t, conname FROM pg_constraint
+      WHERE conname LIKE '%\\_xfk' LOOP
+      EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I', r.t, r.conname);
+    END LOOP; END $$`);
+}
