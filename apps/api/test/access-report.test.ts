@@ -77,7 +77,7 @@ describe.skipIf(!hasDatabase)('M0-14 : utilisateurs et rapport d’accès', () =
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toContain('text/csv');
     expect(res.headers['content-disposition']).toMatch(/biovigil-acces-\d{4}-\d{2}-\d{2}\.csv/);
-    const text = res.text.replace(/^﻿/, '');
+    const text = res.text.replace(/^\uFEFF/, '');
     const lines = text.trim().split('\r\n');
     expect(lines[0]).toMatch(/^# BioVigil : personnes autorisées au \d{4}-/);
     expect(lines[1]).toBe(
