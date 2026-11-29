@@ -2,6 +2,29 @@
 
 ## Non publié
 
+### [M4-24] Travailleur de M4
+
+- `M4JobsService` et `M4JobsController` (`/api/v1/m4/jobs/...`, permission `m4.job.run`,
+  compte de service) : destinataires à relancer et relance consignée (compteur, tâche de M0
+  `m4.recall.follow_up`, audit, idempotente par rang ; aucun envoi réel), DIN suivis et
+  prévision, installations RSD, inventaire de fin de mois (`M4_RSD_MONTH_END_COUNT`) et brouillon
+  du rapport mensuel (une fois par période). Les permissions du domaine sont ajoutées à l'appel
+  pour la seule tâche exécutée (piste d'audit au nom du compte de service).
+- Travailleur : `apps/worker/src/modules/m4.ts`, une ligne dans `WORKER_MODULES`, file `m4-jobs`
+  (relances, prévision, rapport mensuel, relève SFTP) — l'écart « file non branchée » de M4-08 est
+  levé.
+
+### [M4-23] Décision sur les routes ajoutées (contrat, conservation, M6)
+
+- Contrat : `M4_ADDED_ROUTES` (35 routes) servies avec `M4_ROUTES` par la fabrique
+  `modules/m4.ts` (OpenAPI) ; champs `operationQtyUnits`, `signerPersonId`, `wetInkAttachmentId`
+  dans les schémas stricts. Refus métier : 400 `VALIDATION` + `details.reason` (pas de 422).
+- Conservation : `M4_SUPPLY_RETENTION_NO_PURGE` inscrite au registre 04 §2 (ligne 167, INT-10)
+  et déclarée au manifeste (`M4_RETENTION_CLASSES`).
+- M6 : paquet sans dossier pour le courriel (le test D3 de bout en bout ne rattache plus de
+  dossier synthétique) ; `svc_m4_supply` (jeu `synthetic-cross`) détient `core.deadline.read` ;
+  avis au ministre (`shortage_minister`) envoyé avec l'indice `email` (`HC_SHORTAGES`, QO-45).
+
 ### [M4-22] Tests d'acceptation et traçabilité
 
 - 17 fichiers Gherkin (`apps/api/tests/acceptance/m4/*.feature`) et leurs tests exécutables

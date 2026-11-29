@@ -28,7 +28,7 @@ import {
   type TxClient,
   type UUID,
 } from '@biovigil/contracts';
-import { M4_ROUTES } from '@biovigil/contracts/m4';
+import { M4_ADDED_ROUTES, M4_ROUTES } from '@biovigil/contracts/m4';
 import { SYSTEM_ACTOR_ID } from '@biovigil/events';
 import { M4Flags, type M4FlagSource } from '../m4-recalls/common/flags.js';
 import { M4_MANIFEST } from '../m4-recalls/common/manifest.js';
@@ -93,7 +93,7 @@ export const m4Module: BusinessModuleFactory = (ctx) => {
   const T = CORE_SERVICE_TOKENS;
   return {
     manifest: M4_MANIFEST,
-    routes: M4_ROUTES,
+    routes: [...M4_ROUTES, ...M4_ADDED_ROUTES],
     nestModule: M4RecallsModule.forRoot({
       systemContext,
       platform: {

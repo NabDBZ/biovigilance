@@ -863,6 +863,12 @@ export const m4RsdIncidentQualifyBodySchema = z
     type: m4RsdIncidentTypeSchema,
     explanation: text().optional(),
     thresholdId: uuidSchema.optional(),
+    /**
+     * Quantité de l'opération (unités) : base du pourcentage d'une perte explicable ; sans elle,
+     * le pourcentage n'est pas calculable et la perte est refusée (prudence ; décision
+     * 2026-11-29-m4-routes-ajoutees §2).
+     */
+    operationQtyUnits: z.number().int().positive().optional(),
     notApplicable: z
       .object({ justification: reasonSchema, esign: esignProofSchema })
       .strict()
@@ -1080,7 +1086,12 @@ export const m4DestructionCreateBodySchema = z
 
 /** Corps de `POST /rsd/destructions/{id}/request` (demande signée `authored`, transmise par M6). */
 export const m4DestructionRequestBodySchema = z
-  .object({ requestDocVersionId: uuidSchema, esign: esignProofSchema })
+  .object({
+    requestDocVersionId: uuidSchema,
+    /** Personne désignée RQ ou RQS qui signe la demande (§4, contrôle 1). */
+    signerPersonId: uuidSchema.optional(),
+    esign: esignProofSchema,
+  })
   .strict();
 
 /** Corps de `POST /rsd/destructions/{id}/authorization`. */
@@ -1115,7 +1126,12 @@ export const m4DestructionPerformBodySchema = z
 
 /** Corps de `POST /rsd/destructions/{id}/declaration` (signatures `witnessed`). */
 export const m4DestructionDeclarationBodySchema = z
-  .object({ declarationDocVersionId: uuidSchema, esign: esignProofSchema })
+  .object({
+    declarationDocVersionId: uuidSchema,
+    /** Signature manuscrite numérisée (pièce jointe ; exigée par `RSD_WET_INK_DESTRUCTION`, QO-33). */
+    wetInkAttachmentId: uuidSchema.optional(),
+    esign: esignProofSchema,
+  })
   .strict();
 
 /** Destruction (`Destruction`). */
@@ -1311,3 +1327,102 @@ export const m4WorkItemSchema = z
 
 /** Réponse de `GET /work-items`. */
 export const m4WorkItemListSchema = z.object({ items: z.array(m4WorkItemSchema) }).strict();
+
+// ───────────────────────────── Routes ajoutées (décision 2026-11-29-m4-routes-ajoutees) ─────────────────────────────
+
+/** Langue d'un document prérempli (`?lang=fr|en`, défaut `fr`). */
+export const m4LangQuerySchema = z.object({ lang: z.enum(['fr', 'en']).optional() }).strict();
+
+/** Document prérempli (gabarit M4 rendu : titre et texte dans la langue choisie). */
+export const m4RenderedDocumentSchema = z.object({ title: z.string(), text: z.string() }).strict();
+
+/**
+ * Corps d'un défi de signature (`…/challenge`) : le corps de l'action signée, sans `esign`.
+ * L'instantané signé est recalculé côté serveur à partir de ce corps et de l'enregistrement.
+ */
+export const m4ChallengeBodySchema = z.record(z.string(), z.unknown());
+
+/** Paramètres de `/rsd/monthly-reports/{id}/lines/{lineId}/incident`. */
+export const m4MonthlyLineParamsSchema = z.object({ id: uuidSchema, lineId: uuidSchema }).strict();
+
+/** Paramètres d'une action à défi (`/{id}/{action}/challenge`). */
+export const m4ActionChallengeParamsSchema = z
+  .object({ id: uuidSchema, action: z.string().regex(/^[a-z_]+$/) })
+  .strict();
+
+/** Paramètre du jeton d'accusé public (32 caractères aléatoires ; aucune PII). */
+export const m4AckTokenParamsSchema = z
+  .object({ token: z.string().regex(/^[A-Za-z0-9_-]{32}$/) })
+  .strict();
+
+/** Corps de `POST /complaints/{id}/capa`. */
+export const m4ComplaintCapaBodySchema = z.object({ rootCause: text(), capaRef }).strict();
+
+/** Corps de `POST /recalls/{id}/communications` (FR et EN exigées pour la copie prélancement). */
+export const m4RecallCommunicationBodySchema = z
+  .object({
+    audience: z.string().trim().min(1).max(64),
+    language: z.enum(['fr', 'en']),
+    documentVersionId: uuidSchema,
+  })
+  .strict();
+
+/** Corps de `POST /recalls/{id}/phone-notice` (avis téléphonique d'un type I, QO-41). */
+export const m4PhoneNoticeBodySchema = z.object({ at: isoInstantSchema }).strict();
+
+/** Corps de `POST /recalls/{id}/final-report`. */
+export const m4FinalReportBodySchema = z.object({ documentVersionId: uuidSchema }).strict();
+
+/** Réponse de `POST /recalls/{id}/final-report`. */
+export const m4FinalReportCreatedSchema = z
+  .object({ reportId: uuidSchema, submissionId: uuidSchema })
+  .strict();
+
+/** Corps de l'accusé public d'un destinataire (`POST /recall-acks/{token}` ; aucune PII). */
+export const m4RecallAckBodySchema = z
+  .object({
+    response: z.string().trim().max(64).optional(),
+    qtyReportedOnHand: z.number().int().nonnegative().optional(),
+  })
+  .strict();
+
+/** Corps de `POST /rsd/monthly-reports/{id}/lines/{lineId}/incident`. */
+export const m4MonthlyLineIncidentBodySchema = z.object({ incidentId: uuidSchema }).strict();
+
+// ───────────────────────────── Tâches du travailleur (lot M4-24) ─────────────────────────────
+
+/** Destinataire avisé sans accusé (identifiants seulement ; aucune PII). */
+export const m4JobPendingConsigneeSchema = z
+  .object({
+    recallId: uuidSchema,
+    consigneeId: uuidSchema,
+    notifiedAt: isoInstantSchema,
+    followUpCount: z.number().int().nonnegative(),
+  })
+  .strict();
+
+/** Corps de `POST /jobs/recall-follow-ups`. */
+export const m4JobFollowUpBodySchema = z
+  .object({
+    recallId: uuidSchema,
+    consigneeId: uuidSchema,
+    at: isoInstantSchema,
+    /** Rang de la relance attendu (idempotence : ignoré si déjà fait). */
+    rank: z.number().int().nonnegative().optional(),
+  })
+  .strict();
+
+/** Corps de `POST /jobs/shortage-forecast`. */
+export const m4JobForecastBodySchema = z
+  .object({ productPresentationId: uuidSchema, today: isoDateSchema })
+  .strict();
+
+/** Corps de `POST /jobs/rsd-monthly/month-end-count`. */
+export const m4JobMonthEndBodySchema = z
+  .object({ facilityLicenceId: uuidSchema, day: isoDateSchema })
+  .strict();
+
+/** Corps de `POST /jobs/rsd-monthly/draft`. */
+export const m4JobDraftBodySchema = z
+  .object({ facilityLicenceId: uuidSchema, period: m4PeriodSchema })
+  .strict();

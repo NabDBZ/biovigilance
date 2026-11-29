@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-23] Compte de service de M4 dans le jeu commun
+
+- `seed/synthetic-cross` : compte de service `svc_m4_supply` (`M4_SERVICE_ACCOUNT_ID`) avec
+  `m6.submission.request`, `m6.submission.read` et `core.deadline.read` (décision
+  `2026-11-29-m4-routes-ajoutees` §5) ; boucle commune avec `svc_m1_icsr`.
+
 ## Non publié — [M4-10] Retours et commandes écrites de M4
 
 - `schema/m4_returns.prisma` : `M4WrittenOrder`, `M4Return`, `M4ReturnLine`. Ajouts : `signature_id`,

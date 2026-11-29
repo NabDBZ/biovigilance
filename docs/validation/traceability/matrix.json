@@ -7362,6 +7362,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m4-recalls/jobs/jobs.service.test.ts::it::@REQ-M4-009 relance due : compteur, tâche de M0 (aucun envoi), idempotente par rang",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/rappels-fin.acceptance.test.ts::it::@REQ-M4-009 @REQ-M4-010 @REQ-M4-004 Scénario: Vérification d'efficacité, réconciliation figée, rapport final transmis et clôture",
           "type": "acceptance",
           "executable": true,
@@ -7387,6 +7393,12 @@
         },
         {
           "key": "apps/worker/test/m4-jobs.test.ts::describe::M4 — relances des destinataires (REQ-M4-009)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m4-module.test.ts::it::@REQ-M4-009 @REQ-M4-021 @REQ-M4-050 relances, prévision et rapport mensuel par l’API de M4",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -7577,6 +7589,12 @@
           "key": "apps/api/tests/acceptance/m4/rappels-destinataires.feature::Scénario: Liste des destinataires complète depuis les ventes importées",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m4-module.test.ts::it::@REQ-M4-014 relève de la boîte de dépôt : fichier et manifeste déposés en multipart, archivés",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -7794,6 +7812,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m4-recalls/jobs/jobs.service.test.ts::it::@REQ-M4-021 DIN suivis et calcul de la prévision",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/src/m4-recalls/shortages/forecast/forecast.test.ts::describe::prévision des pénuries (REQ-M4-021, REQ-M4-022)",
           "type": "unit",
           "executable": true,
@@ -7813,6 +7837,12 @@
         },
         {
           "key": "apps/worker/test/m4-jobs.test.ts::describe::M4 — prévision quotidienne des pénuries (REQ-M4-021)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m4-module.test.ts::it::@REQ-M4-009 @REQ-M4-021 @REQ-M4-050 relances, prévision et rapport mensuel par l’API de M4",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -8618,6 +8648,12 @@
         },
         {
           "key": "apps/worker/test/m4-jobs.test.ts::describe::M4 — rapport mensuel RSD (REQ-M4-050, REQ-M4-052)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m4-module.test.ts::it::@REQ-M4-009 @REQ-M4-021 @REQ-M4-050 relances, prévision et rapport mensuel par l’API de M4",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -13955,6 +13991,24 @@
       "reqCodes": ["REQ-M3-003"]
     },
     {
+      "key": "apps/api/src/m4-recalls/jobs/jobs.service.test.ts::it::@REQ-M4-009 relance due : compteur, tâche de M0 (aucun envoi), idempotente par rang",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m4-recalls/jobs/jobs.service.test.ts",
+      "title": "@REQ-M4-009 relance due : compteur, tâche de M0 (aucun envoi), idempotente par rang",
+      "reqCodes": ["REQ-M4-009"]
+    },
+    {
+      "key": "apps/api/src/m4-recalls/jobs/jobs.service.test.ts::it::@REQ-M4-021 DIN suivis et calcul de la prévision",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m4-recalls/jobs/jobs.service.test.ts",
+      "title": "@REQ-M4-021 DIN suivis et calcul de la prévision",
+      "reqCodes": ["REQ-M4-021"]
+    },
+    {
       "key": "apps/api/src/m4-recalls/m4-recalls.http.test.ts::it::@REQ-M4-002 D3 : lancement refusé en 409 M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY",
       "type": "unit",
       "executable": true,
@@ -18548,6 +18602,24 @@
       "filePath": "apps/worker/test/m4-jobs.test.ts",
       "title": "M4 — relances des destinataires (REQ-M4-009)",
       "reqCodes": ["REQ-M4-009"]
+    },
+    {
+      "key": "apps/worker/test/m4-module.test.ts::it::@REQ-M4-009 @REQ-M4-021 @REQ-M4-050 relances, prévision et rapport mensuel par l’API de M4",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m4-module.test.ts",
+      "title": "@REQ-M4-009 @REQ-M4-021 @REQ-M4-050 relances, prévision et rapport mensuel par l’API de M4",
+      "reqCodes": ["REQ-M4-009", "REQ-M4-021", "REQ-M4-050"]
+    },
+    {
+      "key": "apps/worker/test/m4-module.test.ts::it::@REQ-M4-014 relève de la boîte de dépôt : fichier et manifeste déposés en multipart, archivés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m4-module.test.ts",
+      "title": "@REQ-M4-014 relève de la boîte de dépôt : fichier et manifeste déposés en multipart, archivés",
+      "reqCodes": ["REQ-M4-014"]
     },
     {
       "key": "apps/worker/test/m5/connectors-suite.test.ts::it::@REQ-M5-004 @REQ-M5-028 changement de frais : proposition de référentiel extraite",

@@ -324,7 +324,9 @@ export const M6_CHANNELS_BY_AUTHORITY: Readonly<
   HC_PDD: ['CESG_AS2', 'CESG_USP', 'CESG_API', 'physical_media', 'email'],
   HC_OCS: ['email', 'portal', 'mail'],
   HC_ROEB: ['email', 'fax', 'mail'],
-  HC_SHORTAGES: ['portal'],
+  // Courriel en repli : avis au ministre C.01.014.7 et C.01.014.71 (QO-45 ; décision
+  // 2026-11-29-m4-routes-ajoutees §5).
+  HC_SHORTAGES: ['portal', 'email'],
   RAMQ: ['email', 'mail'],
   INESSS: ['portal', 'email'],
   pCPA: ['email'],
