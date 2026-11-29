@@ -41,7 +41,12 @@ export type BusinessModuleFactory = (
 export const BUSINESS_MODULES: readonly BusinessModuleFactory[] = [
   // Une ligne par module, dans l'ordre M1 → M8 (évite les conflits de fusion).
   m1Module,
+  m2Module,
+  m3Module,
+  m4Module,
+  m5Module,
   m6Module,
+  m7Module,
 ];
 
 /** Construit les enregistrements des modules métier. */
