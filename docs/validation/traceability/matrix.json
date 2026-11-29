@@ -10553,6 +10553,12 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-watch.test.ts::describe::REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -10700,6 +10706,12 @@
           "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Retour après une panne et saisie rétrospective",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-watch.test.ts::it::REQ-M7-020 la trousse hors ligne est exportée chaque jour",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -11616,6 +11628,12 @@
           "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-watch.test.ts::describe::REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -16092,6 +16110,24 @@
       "filePath": "apps/worker/test/m7-jobs.test.ts",
       "title": "REQ-M7-026 REQ-M7-027 tâches planifiées de M7",
       "reqCodes": ["REQ-M7-026", "REQ-M7-027"]
+    },
+    {
+      "key": "apps/worker/test/m7-watch.test.ts::describe::REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m7-watch.test.ts",
+      "title": "REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+      "reqCodes": ["REQ-M7-016", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/worker/test/m7-watch.test.ts::it::REQ-M7-020 la trousse hors ligne est exportée chaque jour",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m7-watch.test.ts",
+      "title": "REQ-M7-020 la trousse hors ligne est exportée chaque jour",
+      "reqCodes": ["REQ-M7-020"]
     },
     {
       "key": "apps/worker/test/worker.test.ts::it::REQ-M0-064 : manquement détecté, événement relayé, arrêt propre sur SIGTERM",

@@ -9,7 +9,7 @@
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 229 / 320 (71.6 %)** ; par un test exécutable : 229 / 320 (71.6 %).
 - Tous REQ : couverts 235, en échec 0, Gherkin seul 0, non couverts 101 (dont 91 sous dérogation transitoire).
-- Tests citant au moins un REQ : 698.
+- Tests citant au moins un REQ : 700.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -348,11 +348,11 @@
 | REQ-M7-013 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-014 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-015 | confirmé    | couvert                      | 10 (6 exéc.)  | acceptance, unit | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-016 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-016 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-017 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-018 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-019 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-020 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-020 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-021 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-022 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-023 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
@@ -374,4 +374,4 @@
 | REQ-M7-039 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-040 | confirmé    | couvert                      | 10 (6 exéc.)  | acceptance, unit | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-041 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-042 | confirmé    | couvert                      | 6 (3 exéc.)   | acceptance       | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-042 | confirmé    | couvert                      | 7 (4 exéc.)   | acceptance, unit | `M7_qualite_validation.md` (7b09d944)     |
