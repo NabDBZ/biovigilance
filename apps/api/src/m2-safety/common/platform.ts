@@ -229,3 +229,24 @@ export function startOfEasternDay(date: string): string {
   const end = Date.parse(endOfEasternDay(prev.toISOString().slice(0, 10)));
   return new Date(end + 1000).toISOString();
 }
+
+/**
+ * Échéances de M2 avec la preuve du jour 0 exigée par le moteur de M0 : à défaut d'une preuve
+ * fournie par l'appelant, la note cite la règle, l'instant du jour 0 et l'enregistrement M2 qui
+ * le porte (horodatage serveur de l'enregistrement, audité dans la même transaction).
+ */
+export function withDay0Evidence(deadlines: DeadlineService): DeadlineService {
+  return new Proxy(deadlines, {
+    get(target, prop, receiver) {
+      if (prop !== 'schedule') return Reflect.get(target, prop, receiver) as unknown;
+      const schedule: DeadlineService['schedule'] = (ctx, input) =>
+        target.schedule(ctx, {
+          ...input,
+          day0Evidence: input.day0Evidence ?? {
+            note: `${input.rule} : jour 0 = ${input.day0At ?? input.day0} (${input.entity.type} ${input.entity.id})`,
+          },
+        });
+      return schedule;
+    },
+  });
+}

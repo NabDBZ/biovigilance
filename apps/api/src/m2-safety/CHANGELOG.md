@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M2] Montage réel dans l'API
+
+- `apps/api/src/modules/m2.ts` (`M2MountModule`) : services du socle par les jetons globaux
+  (`PlatformTokensModule`, obligatoires : plus de service « manquant » à l'usage), transactions
+  du socle, M6 et M3 en processus (`SubmissionService.request`, `PeriodSummaryService.get`) sous
+  le compte de service `svc_m2_safety`, règles de signature des instantanés de M2
+  (`common/signing-rules.ts`) déclarées à `@biovigil/esign`.
+- `withDay0Evidence` : preuve du jour 0 exigée par le moteur d'échéances réel (note citant la
+  règle, l'instant et l'enregistrement M2) ; sans elle, toute planification échouait en production.
+- API agrégée de M1 non servie par M1 dans l'API : client HTTP si `M2_M1_BASE_URL`, sinon
+  compilation et détection refusées (`m2.errors.m1_not_connected`).
+- Acceptation sur la pile réelle : `pile-reelle.acceptance.test.ts`.
+
 ### [M2-14] Réunions d'innocuité
 
 - `SafetyMeetingService` : ordre du jour généré (`GET /safety-meetings/agenda` : signaux ouverts,
