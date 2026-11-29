@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M7-03] Schéma de la Loi 25 (M7)
+
+- `schema/m7_privacy.prisma` (M7 §5.3) : EFVP, communications hors Québec, registre des incidents de confidentialité (8 éléments du règlement, art. 7), avis.
+- Migration `20261129220000_m7_03_privacy` : textes libres d'un incident en `bytea` (PII chiffrées par l'application) ; conservation du registre ≥ 5 ans depuis `aware_at` (QO-75, contrôle SQL) ; EFVP approuvée = signée, responsable consulté, conclusion adéquate et régime juridique évalué hors Québec ; flux hors Québec actif seulement avec une EFVP approuvée (déclencheur `M7_ART17_EFVP_REQUIRED`) et une entente écrite (clé obligatoire) ; avis en ajout seulement ; aucune suppression physique.
+- Écarts : `approvedAt`, `approvedSignatureId`, `systemId` (barrière `M7_EFVP_BEFORE_GO_LIVE`) ; `M7CrossBorderTransfer.status` ; `M7PrivacyIncident.reportedById`.
+
 ## Non publié — [M7-02] Schéma de la qualité (M7)
 
 - `schema/m7_quality.prisma` (M7 §5.2) : 17 tables (déviations, CAPA, PNF, matrice et attributions de formation, qualifications, fournisseurs, audits et constats, inspections, observations, demandes et sessions d'inspecteur, activations et tests de continuité, saisies rétrospectives).

@@ -1,0 +1,119 @@
+// packages/db/schema/m7_privacy.prisma — propriété exclusive de M7 (lot M7-03, Loi 25).
+// Transcription de M7_qualite_validation.md §5.3. Conventions : voir m7_validation.prisma.
+//   - champs `/// PII` en Bytes, chiffrés au repos par l'application (PiiCrypto), jamais
+//     journalisés : textes libres d'un incident (renseignements visés, circonstances,
+//     évaluation du risque, mesures) ;
+//   - registre des incidents conservé ≥ 5 ans (classe M7_INCIDENT_REGISTER_RETENTION) :
+//     `retention_until` ≥ `aware_at` + 5 ans (contrôle SQL ; QO-75 : depuis la prise de
+//     connaissance), aucune suppression physique ;
+//   - communication hors Québec (art. 17) : EFVP et entente écrite obligatoires (clés NOT NULL).
+// Écarts à la spec §5.3 : createdAt/updatedAt ajoutés ; `M7PrivacyImpactAssessment.approvedAt`,
+// `approvedSignatureId` et `systemId` (barrière M7_EFVP_BEFORE_GO_LIVE) ; `M7CrossBorderTransfer.status`.
+
+model M7PrivacyImpactAssessment {
+  id                     String                  @id @default(uuid(7)) @db.Uuid
+  /// BIO-EFVP-2027-001
+  number                 String                  @unique
+  /// new_system | redesign | outside_quebec | new_supplier | new_purpose
+  trigger                String
+  /// système, fournisseur ou flux
+  subjectRef             String                  @map("subject_ref")
+  /// → m7_system_inventory_item (barrière M7_EFVP_BEFORE_GO_LIVE)
+  systemId               String?                 @map("system_id") @db.Uuid
+  dataCategories         String[]                @map("data_categories")
+  destinations           String[]
+  legalRegimeAssessment  String?                 @map("legal_regime_assessment")
+  risks                  Json
+  measures               Json
+  responsableConsultedAt DateTime?               @map("responsable_consulted_at") @db.Timestamptz(6)
+  /// adequate | adequate_with_measures | not_adequate
+  conclusion             String?
+  documentVersionId      String?                 @map("document_version_id") @db.Uuid
+  /// draft | in_review | approved | superseded
+  status                 String                  @default("draft")
+  approvedAt             DateTime?               @map("approved_at") @db.Timestamptz(6)
+  approvedSignatureId    String?                 @map("approved_signature_id") @db.Uuid
+  nextReviewAt           DateTime?               @map("next_review_at") @db.Date
+  createdAt              DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime                @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  transfers              M7CrossBorderTransfer[]
+
+  @@map("m7_privacy_impact_assessment")
+}
+
+/// art. 17
+model M7CrossBorderTransfer {
+  id                    String                    @id @default(uuid(7)) @db.Uuid
+  /// → m7_supplier
+  supplierId            String?                   @map("supplier_id") @db.Uuid
+  destination           String
+  purpose               String
+  efvpId                String                    @map("efvp_id") @db.Uuid
+  /// entente écrite (DocumentVersion)
+  agreementDocVersionId String                    @map("agreement_doc_version_id") @db.Uuid
+  activeFrom            DateTime                  @map("active_from") @db.Date
+  activeTo              DateTime?                 @map("active_to") @db.Date
+  /// draft | active | suspended | ended
+  status                String                    @default("draft")
+  createdAt             DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime                  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  efvp                  M7PrivacyImpactAssessment @relation(fields: [efvpId], references: [id], onDelete: Restrict)
+
+  @@map("m7_cross_border_transfer")
+}
+
+/// Registre des incidents de confidentialité (règlement, art. 7)
+model M7PrivacyIncident {
+  id                     String            @id @default(uuid(7)) @db.Uuid
+  /// BIO-INC-RP-2027-001
+  number                 String            @unique
+  /// PII — 1° renseignements visés (ou motif)
+  infoDescription        Bytes             @map("info_description")
+  /// PII — 2° brève description des circonstances
+  circumstances          Bytes
+  /// 3° date ou période (approx.)
+  occurredFrom           DateTime?         @map("occurred_from") @db.Timestamptz(6)
+  occurredTo             DateTime?         @map("occurred_to") @db.Timestamptz(6)
+  /// 4° prise de connaissance
+  awareAt                DateTime          @map("aware_at") @db.Timestamptz(6)
+  /// 5° nombre de personnes (approx.)
+  affectedCount          Int?              @map("affected_count")
+  affectedCountApprox    Boolean           @default(false) @map("affected_count_approx")
+  /// PII — 6° éléments menant à la conclusion
+  riskAssessment         Bytes?            @map("risk_assessment")
+  seriousHarmRisk        Boolean?          @map("serious_harm_risk")
+  /// 7° dates des avis
+  caiNoticeAt            DateTime?         @map("cai_notice_at") @db.Timestamptz(6)
+  personsNoticeAt        DateTime?         @map("persons_notice_at") @db.Timestamptz(6)
+  publicNotice           Boolean           @default(false) @map("public_notice")
+  publicNoticeReason     String?           @map("public_notice_reason")
+  /// PII — 8° mesures prises
+  measures               Bytes?
+  responsableConsultedAt DateTime?         @map("responsable_consulted_at") @db.Timestamptz(6)
+  status                 String            @default("reported")
+  /// ≥ 5 ans (REQ-M7-039)
+  retentionUntil         DateTime          @map("retention_until") @db.Date
+  /// si l'incident touche un ICSR (sans PII ici)
+  linkedPvCaseRef        String?           @map("linked_pv_case_ref")
+  reportedById           String            @map("reported_by_id") @db.Uuid
+  createdAt              DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  notices                M7PrivacyNotice[]
+
+  @@map("m7_privacy_incident")
+}
+
+model M7PrivacyNotice {
+  id                  String            @id @default(uuid(7)) @db.Uuid
+  incidentId          String            @map("incident_id") @db.Uuid
+  /// cai | person | public | other_body
+  recipient           String
+  sentAt              DateTime          @map("sent_at") @db.Timestamptz(6)
+  documentVersionId   String            @map("document_version_id") @db.Uuid
+  channelSubmissionId String?           @map("channel_submission_id") @db.Uuid
+  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  incident            M7PrivacyIncident @relation(fields: [incidentId], references: [id], onDelete: Restrict)
+
+  @@index([incidentId])
+  @@map("m7_privacy_notice")
+}
