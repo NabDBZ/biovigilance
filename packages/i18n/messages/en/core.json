@@ -275,5 +275,53 @@
       "previewEmpty": "No merge field in the document.",
       "frozen": "Values frozen at submission for review"
     }
+  },
+  "deadlines": {
+    "rules": {
+      "archive_readability_check": {
+        "title": "Archive readability check",
+        "day0": "Last check or major change"
+      },
+      "doc_periodic_review": {
+        "title": "Periodic document review",
+        "day0": "Effective date of the current version"
+      },
+      "signature_step": {
+        "title": "Pending signature step",
+        "day0": "Creation of the signature step"
+      },
+      "inspector_access_expiry": {
+        "title": "Inspector account access expiry",
+        "day0": "Access opening date"
+      },
+      "disposal_review": {
+        "title": "Review of documents eligible for disposal",
+        "day0": "Eligibility date"
+      },
+      "import_review": {
+        "title": "Review of import items to confirm",
+        "day0": "End of batch ingestion"
+      }
+    }
+  },
+  "notifications": {
+    "templates": {
+      "deadline_reminder": {
+        "subject": "Deadline reminder: {rule}",
+        "body": "The deadline “{rule}” is due on {dueAt} (Eastern Time)."
+      },
+      "deadline_escalated": {
+        "subject": "Level {level} escalation: {rule}",
+        "body": "The deadline “{rule}” due on {dueAt} (Eastern Time) is escalated to level {level}."
+      },
+      "daily_digest": {
+        "subject": "BioVigil: {count} notification(s)",
+        "body": "Daily digest: {count} pending notification(s)."
+      }
+    },
+    "email": {
+      "link": "Open the inbox:"
+    },
+    "rule_untitled": "Regulatory deadline"
   }
 }

@@ -15,13 +15,14 @@
   "scripts": {
     "generate": "prisma generate",
     "build": "prisma generate && tsc -p tsconfig.build.json",
-    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
-    "test": "prisma generate && vitest run",
-    "test:coverage": "prisma generate && vitest run --coverage",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "db:validate": "prisma validate",
     "db:migrate:deploy": "prisma migrate deploy",
-    "db:seed:synthetic": "tsx seed/synthetic/index.ts"
+    "db:seed:synthetic": "tsx seed/synthetic/index.ts",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "6.19.3"
