@@ -18,8 +18,8 @@
 | D1 | M0-23 → M0-27, M0-35 | ✅ démontré le 2026-11-28 (API réelle, navigateur) — `docs/demos/D1/` | — |
 | D2 | INT-02 (premier cas grave E2B en bac à sable) | à faire | — |
 | D3–D5 | INT-03 | à faire | — |
-| D6 | M5-28, M5-30, M5-32 | à faire | — |
-| D7 | M7-07, M7-10 | à faire | — |
+| D6 | M5-28, M5-30, M5-32 | ✅ livré (API + écrans) ; données financières Biomed absentes : moteur VAN « non validé » | — |
+| D7 | M7-07, M7-10 | ✅ atteint (matrice en CI, barrière de déploiement active) | — |
 | D8 (ajout) | Premier tableau de bord M8 sur données synthétiques | à faire | — |
 | RC / VSR | INT-04, M7-32, M7-33 | à faire | — |
 
@@ -67,7 +67,7 @@
 État inconnu pour P-01 à P-17 : à fournir par Biomed.
 
 ## Qualité de `main`
-Suite complète verte deux fois de suite (36/36 tâches) le 2026-11-29 ; concurrence des tests limitée à 4 (contention PostgreSQL/Redis au-delà) ; tests sensibles à la charge rendus déterministes (relais d'événements, URL signée, worker).
+2026-11-29 15 h 45 UTC : build 22/22, types 43/43, lint vert, `apps/api` 622 tests verts (M1 à M7 montés sauf M1/M6 en cours), registres conformes. **Couverture des REQ confirmés : 206/320** (136 avant la vague 2) ; barrière de traçabilité verte, 114 dérogations restantes (cliquet).
 
 ## Blocages et risques
 | # | Sujet | Impact | Action attendue |

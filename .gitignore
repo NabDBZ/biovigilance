@@ -1,7 +1,10 @@
 node_modules/
 dist/
 .next/
-coverage/
+/coverage/
+apps/*/coverage/
+packages/*/coverage/
+tools/*/coverage/
 .turbo/
 *.log
 .env

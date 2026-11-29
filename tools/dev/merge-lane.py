@@ -58,11 +58,15 @@ def resolve_registry(path):
         set(re.findall(r"^import \{ m\d+Module \} from '\./m\d+\.js';$", ours, re.M))
         | set(re.findall(r"^import \{ m\d+Module \} from '\./m\d+\.js';$", theirs, re.M))
     )
-    mods = sorted(
-        set(re.findall(r"\bm\d+Module\b", ours.split("BUSINESS_MODULES")[-1]))
-        | set(re.findall(r"\bm\d+Module\b", theirs.split("BUSINESS_MODULES")[-1])),
-        key=lambda m: int(re.search(r"\d+", m).group()),
-    )
+    decl = r"export const BUSINESS_MODULES: readonly BusinessModuleFactory\[\] = \[(.*?)\];"
+
+    def listed(src):
+        m = re.search(decl, src, re.S)
+        return set(re.findall(r"\bm\d+Module\b", m.group(1))) if m else set()
+
+    mods = sorted(listed(ours) | listed(theirs), key=lambda m: int(re.search(r"\d+", m).group()))
+    if not mods:
+        raise SystemExit("registre des modules vide après fusion : refus")
     base = re.sub(r"^import \{ m\d+Module \} from '\./m\d+\.js';\n", "", ours, flags=re.M)
     anchor = "import type { ApiConfig } from '../m0-core/core.module/index.js';\n"
     base = base.replace(anchor, anchor + "".join(i + "\n" for i in imports))
