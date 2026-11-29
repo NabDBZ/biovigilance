@@ -46,6 +46,13 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
   },
   {
     module: 'm0',
+    href: '/imports',
+    labelKey: 'core.nav.imports',
+    requiredPermission: 'core.import.review',
+    order: 45,
+  },
+  {
+    module: 'm0',
     href: '/referentials',
     labelKey: 'core.nav.referentials',
     requiredPermission: 'core.referential.read',

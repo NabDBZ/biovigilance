@@ -89,6 +89,13 @@ export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
     url: (id) => `/admin/retention?disposal=${id}`,
   }),
   m0('package', { retentionClass: 'CORE_RECORDS', url: () => '/documents' }),
+  // Import de la documentation antérieure (M0-36 à M0-39) : le nom d'origine peut être une PII.
+  m0('import_batch', { retentionClass: 'CORE_RECORDS', url: (id) => `/imports/${id}` }),
+  m0('import_item', {
+    piiPaths: ['originalFilename'],
+    retentionClass: 'CORE_RECORDS',
+    url: (id) => `/imports?item=${id}`,
+  }),
   // Commentaires (M0-31) : texte libre traité comme PII (chiffré dans l'audit).
   m0('document_comment', {
     piiPaths: ['body'],

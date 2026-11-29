@@ -54,7 +54,8 @@
     "adminSystem": "System",
     "inspection": "Inspector workspace",
     "adminRetention": "Retention",
-    "adminTemplates": "Templates"
+    "adminTemplates": "Templates",
+    "imports": "Legacy import"
   },
   "home": {
     "title": "Home",
@@ -1448,5 +1449,57 @@
       "witnessed": "witnessed",
       "submitted": "submitted"
     }
+  },
+  "imports": {
+    "title": "Legacy documentation import",
+    "intro": "Import batches: originals kept intact with their SHA-256, duplicates, OCR, suspected personal information, linking suggestions, human review and transfer record.",
+    "createLabel": "New batch",
+    "source": "Source (description)",
+    "create": "Create the batch",
+    "batchLine": "— {source} ({status}, {at})",
+    "batchStatus": {
+      "draft": "draft",
+      "ingesting": "ingesting",
+      "review": "in review",
+      "completed": "completed",
+      "cancelled": "cancelled"
+    },
+    "itemStatus": {
+      "received": "received",
+      "extracted": "extracted",
+      "needs_review": "needs review",
+      "confirmed": "confirmed",
+      "excluded": "excluded",
+      "failed": "failed",
+      "duplicate": "duplicate"
+    },
+    "pii": "Suspected personal information",
+    "ocr": "OCR ({confidence} %)",
+    "language": "language: {language}",
+    "duplicate": "duplicate of an already imported item",
+    "child": "child item",
+    "suggestions": "Suggestions: {list}",
+    "confirm": "Confirm and create the document",
+    "confirmSubmit": "Confirm",
+    "exclude": "Exclude",
+    "excludeReason": "Exclusion reason",
+    "form": {
+      "title": "Title",
+      "type": "Document type",
+      "classification": "Classification code",
+      "confidentiality": "Confidentiality"
+    },
+    "conf": {
+      "internal": "Internal",
+      "confidential": "Confidential",
+      "restricted_pii": "Restricted (personal information)"
+    },
+    "breadcrumb": "Breadcrumb",
+    "back": "Back to batches",
+    "upload": "Upload files (PDF, DOCX, EML, ZIP…)",
+    "uploadHint": "Each original is kept as is; a ZIP is safely extracted and an email yields its attachments as child items.",
+    "close": "Close the batch (transfer record)",
+    "closed": "Batch closed; transfer record {id} created for QA signature.",
+    "transferRecord": "Open the transfer record"
   }
 }

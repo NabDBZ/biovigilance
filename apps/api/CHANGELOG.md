@@ -1,5 +1,14 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-36 à M0-39 Import antérieur (2026-11-29)
+
+- `ImportsApiModule` (`m0-core/imports`) : `POST /imports`, `/imports/{id}/files` (avec
+  `filenames`), `/imports/{id}/close`, `GET /import-items/{id}`, `/import-items/{id}/confirm|exclude` ;
+  ajoutés `GET /imports`, `GET /imports/{id}` (demande de contrat `2026-11-29-m0-imports-ui`).
+  Adaptateurs par `ApiAppOptions.importAdapters` (doublures par défaut). Types `import_batch`,
+  `import_item` (nom d'origine en PII) au manifeste.
+- Acceptation : `tests/acceptance/m0/import.feature` (REQ-M0-036, 038, 039, 050, 060).
+
 ## Non publié — M0-31 à M0-34 Commentaires, collaboration, comparaison, gabarits (2026-11-29)
 
 - `CommentsApiModule` : `GET|POST /document-versions/{id}/comments`,

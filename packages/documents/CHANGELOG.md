@@ -2,6 +2,17 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — M0-36 à M0-39 Import de la documentation antérieure (2026-11-29)
+
+- `./import` : `PrismaImportService` (contrat `ImportService`) — lots `BIO-IMP-…`, ingestion
+  (SHA-256 vérifié, doublons liés, antivirus `VirusScanner` avec doublure EICAR, extraction
+  `TextExtractor` avec doublure, OCR `OcrEngine` avec doublure `FixedOcrEngine`, détection de la
+  langue, ZIP décompressé par `safeUnzip` (bombe, traversée, nombre d'entrées), courriels EML
+  décomposés en items enfants (`parseEml` ; MSG derrière `MsgParser`), heuristiques PII,
+  suggestions DIN/produit/DCI/partenaire), confirmation en document `imported` (PII suspectées →
+  `restricted_pii` exigé ; texte indexé après confirmation seulement), exclusion motivée, clôture
+  avec procès-verbal de transfert (comptes et hachages, signature `reviewed` par l'AQ).
+
 ## Non publié — M0-31 à M0-34 Suivi, collaboration, comparaison, gabarits (2026-11-29)
 
 - **M0-31** `editor/track-changes` et `editor/comments` (extensions maison MIT, QO-53) : marques

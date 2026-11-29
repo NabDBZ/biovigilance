@@ -54,7 +54,8 @@
     "adminSystem": "Système",
     "inspection": "Espace inspecteur",
     "adminRetention": "Conservation",
-    "adminTemplates": "Gabarits"
+    "adminTemplates": "Gabarits",
+    "imports": "Import antérieur"
   },
   "home": {
     "title": "Accueil",
@@ -1448,5 +1449,57 @@
       "witnessed": "témoin",
       "submitted": "soumis"
     }
+  },
+  "imports": {
+    "title": "Import de la documentation antérieure",
+    "intro": "Lots d’import : originaux conservés intacts avec leur SHA-256, doublons, OCR, PII suspectées, suggestions de rattachement, revue humaine et procès-verbal de transfert.",
+    "createLabel": "Nouveau lot",
+    "source": "Source (description)",
+    "create": "Créer le lot",
+    "batchLine": "— {source} ({status}, {at})",
+    "batchStatus": {
+      "draft": "brouillon",
+      "ingesting": "ingestion",
+      "review": "en revue",
+      "completed": "terminé",
+      "cancelled": "annulé"
+    },
+    "itemStatus": {
+      "received": "reçu",
+      "extracted": "extrait",
+      "needs_review": "à revoir",
+      "confirmed": "confirmé",
+      "excluded": "exclu",
+      "failed": "en échec",
+      "duplicate": "doublon"
+    },
+    "pii": "PII suspectées",
+    "ocr": "OCR ({confidence} %)",
+    "language": "langue : {language}",
+    "duplicate": "doublon d’un item déjà importé",
+    "child": "item enfant",
+    "suggestions": "Suggestions : {list}",
+    "confirm": "Confirmer et créer le document",
+    "confirmSubmit": "Confirmer",
+    "exclude": "Exclure",
+    "excludeReason": "Motif d’exclusion",
+    "form": {
+      "title": "Titre",
+      "type": "Type de document",
+      "classification": "Code du plan de classement",
+      "confidentiality": "Confidentialité"
+    },
+    "conf": {
+      "internal": "Interne",
+      "confidential": "Confidentiel",
+      "restricted_pii": "Restreint (PII)"
+    },
+    "breadcrumb": "Fil d’Ariane",
+    "back": "Retour aux lots",
+    "upload": "Déposer des fichiers (PDF, DOCX, EML, ZIP…)",
+    "uploadHint": "Chaque original est conservé tel quel ; un ZIP est décompressé de façon sûre et un courriel produit ses pièces jointes en items enfants.",
+    "close": "Clore le lot (procès-verbal de transfert)",
+    "closed": "Lot clos ; procès-verbal {id} créé pour signature par l’AQ.",
+    "transferRecord": "Ouvrir le procès-verbal de transfert"
   }
 }

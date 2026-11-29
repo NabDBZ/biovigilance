@@ -1,5 +1,13 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-39 Import antérieur (2026-11-29)
+
+- **E11** (`/imports`, `/imports/[id]`) : lots, dépôt de fichiers (`/files` puis ajout au lot),
+  items (statut, PII suspectées, OCR, langue, doublon, enfant, SHA-256, suggestions),
+  confirmation (type, titre, classement, confidentialité), exclusion motivée, clôture et lien du
+  procès-verbal. Entrée « Import antérieur ». API simulée `tests/mock-api/imports.ts` ;
+  Playwright `imports.spec.ts` (REQ-M0-039, 050 ; axe FR/EN).
+
 ## Non publié — M0-31, M0-33, M0-34 Suivi, comparaison, gabarits (2026-11-29)
 
 - **E7** : bouton « Mode suivi » (`aria-pressed`) et liste des suggestions (auteur, heure HE,

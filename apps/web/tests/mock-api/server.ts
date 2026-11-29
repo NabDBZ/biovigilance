@@ -19,6 +19,7 @@ import { createAuditHandlers } from './audit';
 import { createReferentialHandlers } from './referentials';
 import { createRetentionHandlers } from './retention';
 import { createTemplateHandlers } from './templates';
+import { createImportHandlers } from './imports';
 import { createMockState, type MockUserKey } from './seed';
 
 const PORT = Number(process.env.MOCK_API_PORT ?? 4010);
@@ -65,6 +66,7 @@ const handlers = [
   ...createAuditHandlers(biz, contextOf),
   ...createRetentionHandlers(contextOf),
   ...createTemplateHandlers(biz, contextOf),
+  ...createImportHandlers(biz, contextOf),
   ...createPlatformHandlers(biz, {
     context: contextOf,
     origin: ORIGIN,
