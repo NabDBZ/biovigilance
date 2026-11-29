@@ -16,7 +16,8 @@ import {
   type InMemoryBusiness,
 } from '@biovigil/testing/business';
 import { newId, type M7DocumentPort, type M7Platform } from '../common/platform.js';
-import { ValidationService } from '../releases/validation.service.js';
+import type { ValidationService } from '../releases/validation.service.js';
+import { createM7Services, type M7Services } from '../services.js';
 import { InMemoryM7Store } from '../store/store.js';
 
 /** Versions de documents de M0 (simulacre `biz.documents`), port {@link M7DocumentPort}. */
@@ -55,6 +56,8 @@ export interface M7TestBed {
   store: InMemoryM7Store;
   documents: InMemoryM7Documents;
   validation: ValidationService;
+  /** Tous les services de M7. */
+  svc: M7Services;
   /** Contexte d'un utilisateur synthétique ayant ces rôles. */
   as(roles: string[], id?: string): RequestContext;
   /** Compte de service (CI, pipeline) avec ces permissions. */
@@ -91,8 +94,10 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
     esign: biz.esign,
     settings: core.settings,
     documents,
+    deadlines: biz.deadlines.forModule('m7'),
   };
   const store = new InMemoryM7Store((tx, fn) => core.transactions.onRollback(tx, fn));
+  const svc = createM7Services(platform, store);
   return {
     core,
     biz,
@@ -100,7 +105,8 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
     platform,
     store,
     documents,
-    validation: new ValidationService(platform, store),
+    validation: svc.validation,
+    svc,
     as: (roles, id) => core.context({ actor: { roles, ...(id ? { id: id as UUID } : {}) } }),
     service: (permissions) =>
       core.context({ actor: { kind: 'service', roles: ['svc_ci_synth'], permissions } }),

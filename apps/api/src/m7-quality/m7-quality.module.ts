@@ -16,8 +16,11 @@ import {
 import type { M7Platform } from './common/platform.js';
 import { M7_TOKENS } from './common/tokens.js';
 import { ValidationController } from './releases/validation.controller.js';
-import { ValidationService } from './releases/validation.service.js';
+import { createM7Services, M7_SERVICE_KEYS, type M7Services } from './services.js';
 import type { M7Store } from './store/store.js';
+import { CapaController } from './capa/capa.controller.js';
+import { ChangesController } from './changes/changes.controller.js';
+import { DeviationsController } from './deviations/deviations.controller.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
 export interface M7FactoryDef<T> {
@@ -40,7 +43,18 @@ function provider<T>(token: string, def: T | M7FactoryDef<T>): Provider {
 }
 
 /** Contrôleurs de M7 (un par lot). */
-export const M7_CONTROLLERS: Type[] = [ValidationController];
+export const M7_CONTROLLERS: Type[] = [
+  ValidationController,
+  ChangesController,
+  DeviationsController,
+  CapaController,
+];
+
+/** Jeton de chaque service exposé (clé de {@link M7Services}). */
+const SERVICE_TOKENS = Object.fromEntries(M7_SERVICE_KEYS.map((k) => [k, M7_TOKENS[k]])) as Record<
+  keyof M7Services,
+  string
+>;
 
 /** Module Nest de M7. */
 @Module({})
@@ -50,10 +64,17 @@ export class M7QualityModule {
       provider(M7_TOKENS.platform, config.platform),
       provider(M7_TOKENS.store, config.store),
       {
-        provide: M7_TOKENS.validation,
+        provide: M7_TOKENS.services,
         inject: [M7_TOKENS.platform, M7_TOKENS.store],
-        useFactory: (p: M7Platform, s: M7Store) => new ValidationService(p, s),
+        useFactory: (p: M7Platform, s: M7Store) => createM7Services(p, s),
       },
+      ...Object.entries(SERVICE_TOKENS).map(
+        ([key, token]): FactoryProvider => ({
+          provide: token,
+          inject: [M7_TOKENS.services],
+          useFactory: (all: M7Services) => all[key as keyof M7Services],
+        }),
+      ),
     ];
     return {
       module: M7QualityModule,

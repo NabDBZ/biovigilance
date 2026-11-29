@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 142,
+    "covered": 145,
     "failing": 0,
-    "uncovered": 194,
+    "uncovered": 191,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 184,
-    "confirmedWithAnyTest": 136,
-    "confirmedWithExecutableTest": 136
+    "derogated": 181,
+    "confirmedWithAnyTest": 139,
+    "confirmedWithExecutableTest": 139
   },
   "byModule": {
     "m0": {
@@ -182,16 +182,16 @@
     },
     "m7": {
       "reqTotal": 42,
-      "covered": 16,
+      "covered": 19,
       "failing": 0,
-      "uncovered": 26,
+      "uncovered": 23,
       "toConfirm": 0,
       "confirmed": 42,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 26,
-      "confirmedWithAnyTest": 16,
-      "confirmedWithExecutableTest": 16
+      "derogated": 23,
+      "confirmedWithAnyTest": 19,
+      "confirmedWithExecutableTest": 19
     }
   },
   "requirements": [
@@ -1396,6 +1396,12 @@
         {
           "key": "apps/web/tests/e2e/documents.spec.ts::test::@REQ-M0-030 rejet avec motif : retour au brouillon",
           "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
+          "type": "unit",
           "executable": true,
           "result": "not_run"
         },
@@ -7982,6 +7988,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
           "type": "acceptance",
           "executable": true,
@@ -8251,6 +8269,48 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m7-quality/changes/changes.service.test.ts::describe::REQ-M7-015 changements : modules touchés et machine à états",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 Scénario: L'analyse d'impact propose les REQ touchés",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 Scénario: Un changement d'urgence exige une approbation rétrospective en 2 jours ouvrables",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: L'analyse d'impact propose les REQ touchés",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: Un changement d'urgence exige une approbation rétrospective en 2 jours ouvrables",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-008 @REQ-M7-015 Scénario: Qualification d'un connecteur M6 seulement par une signature de l'AQ",
           "type": "acceptance",
           "executable": true,
@@ -8311,9 +8371,34 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-030 @REQ-M7-032 Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-019",
@@ -8440,6 +8525,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
           "type": "acceptance",
           "executable": true,
@@ -8482,6 +8579,30 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-027 Scénario: Une déviation planifiée exige une approbation préalable",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Une déviation planifiée exige une approbation préalable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-027 : une CAPA n’est close qu’après une vérification d’efficacité concluante",
           "type": "unit",
@@ -8537,9 +8658,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-030 @REQ-M7-032 Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-031",
@@ -8567,9 +8701,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-manufacturing-practices/guidance-documents/risk-classification-pharmacovigilance-observations-0063/risk-rating.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-030 @REQ-M7-032 Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-033",
@@ -9371,6 +9518,15 @@
       "filePath": "apps/api/src/m1-icsr/validity/validity.test.ts",
       "title": "@REQ-M1-034 tout employé crée un intake ; numéro BIO-INT, audit, événement sans PII",
       "reqCodes": ["REQ-M1-034"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/changes/changes.service.test.ts::describe::REQ-M7-015 changements : modules touchés et machine à états",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/changes/changes.service.test.ts",
+      "title": "REQ-M7-015 changements : modules touchés et machine à états",
+      "reqCodes": ["REQ-M7-015"]
     },
     {
       "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-025 la barrière refuse tant que VSR, EFVP, matrice et couverture manquent",
@@ -10667,6 +10823,114 @@
       "reqCodes": ["REQ-M6-001", "REQ-M6-013", "REQ-M6-037"]
     },
     {
+      "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts",
+      "title": "@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-015", "REQ-M7-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 Scénario: L'analyse d'impact propose les REQ touchés",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts",
+      "title": "@REQ-M7-015 Scénario: L'analyse d'impact propose les REQ touchés",
+      "reqCodes": ["REQ-M7-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 Scénario: Un changement d'urgence exige une approbation rétrospective en 2 jours ouvrables",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts",
+      "title": "@REQ-M7-015 Scénario: Un changement d'urgence exige une approbation rétrospective en 2 jours ouvrables",
+      "reqCodes": ["REQ-M7-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: L'analyse d'impact propose les REQ touchés",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/changes.feature",
+      "title": "Scénario: L'analyse d'impact propose les REQ touchés",
+      "reqCodes": ["REQ-M7-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: Un changement d'urgence exige une approbation rétrospective en 2 jours ouvrables",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/changes.feature",
+      "title": "Scénario: Un changement d'urgence exige une approbation rétrospective en 2 jours ouvrables",
+      "reqCodes": ["REQ-M7-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/changes.feature",
+      "title": "Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-015", "REQ-M7-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts",
+      "title": "@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+      "reqCodes": ["REQ-M7-018", "REQ-M7-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-030 @REQ-M7-032 Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts",
+      "title": "@REQ-M7-018 @REQ-M7-030 @REQ-M7-032 Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+      "reqCodes": ["REQ-M7-018", "REQ-M7-030", "REQ-M7-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-027 Scénario: Une déviation planifiée exige une approbation préalable",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts",
+      "title": "@REQ-M7-027 Scénario: Une déviation planifiée exige une approbation préalable",
+      "reqCodes": ["REQ-M7-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/deviations-capa.feature",
+      "title": "Scénario: Cycle d'une CAPA avec vérification de l'efficacité",
+      "reqCodes": ["REQ-M7-018", "REQ-M7-030", "REQ-M7-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/deviations-capa.feature",
+      "title": "Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
+      "reqCodes": ["REQ-M7-018", "REQ-M7-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Une déviation planifiée exige une approbation préalable",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/deviations-capa.feature",
+      "title": "Scénario: Une déviation planifiée exige une approbation préalable",
+      "reqCodes": ["REQ-M7-027"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
       "type": "acceptance",
       "executable": true,
@@ -11790,6 +12054,15 @@
       "filePath": "packages/documents/test/editor/editor.test.ts",
       "title": "@REQ-M0-027 un éditeur en lecture seule (version signée) n’est pas modifiable",
       "reqCodes": ["REQ-M0-027"]
+    },
+    {
+      "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/lifecycle/service-get-version.test.ts",
+      "title": "REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
+      "reqCodes": ["REQ-M0-030"]
     },
     {
       "key": "packages/documents/test/lifecycle/state-machine.test.ts::describe::REQ-M0-027 : hachage canonique et échéance des étapes",

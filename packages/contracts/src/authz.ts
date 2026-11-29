@@ -112,6 +112,8 @@ export interface PermissionDef {
   labelKey: string;
   /** Rôles qui reçoivent la permission par défaut (politiques ABAC éventuelles en sus). */
   defaultRoles: string[];
+  /** Rôles de `defaultRoles` dont l'accès est restreint par une politique ABAC (◐). */
+  conditionalRoles?: string[];
 }
 
 /** Schéma d'une {@link PermissionDef}. */
@@ -120,6 +122,8 @@ export const permissionDefSchema = z
     code: permissionCodeSchema,
     labelKey: z.string().min(1),
     defaultRoles: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)),
+    /** Rôles de `defaultRoles` restreints par une politique ABAC (◐). */
+    conditionalRoles: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).optional(),
   })
   .strict();
 

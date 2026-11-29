@@ -3,10 +3,9 @@
  *
  * Exige les services de plateforme de M0 (audit, bus, autorisation, esign) : sans eux, le module
  * n'est pas monté (avertissement), jamais partiellement. Le dépôt est PostgreSQL
- * (`PrismaM7Store`). Lecture des versions de documents : le contrat `DocumentService` n'expose
- * pas encore `getVersion` (demande `2026-11-29-m7-vsr-version`) ; d'ici là le port répond
- * « inconnu », ce qui refuse toute signature de VSR (valeur prudente : la barrière de
- * déploiement reste fermée).
+ * (`PrismaM7Store`). Lecture des versions de documents : `DocumentService.getVersion` de M0
+ * (DECISIONS_2026-11-29b) ; sans service documentaire monté, le port répond « inconnu », ce qui
+ * refuse toute signature de VSR (valeur prudente : la barrière de déploiement reste fermée).
  *
  * @packageDocumentation
  */
@@ -15,6 +14,8 @@ import type {
   AuditService,
   AuthzService,
   Clock,
+  DeadlineService,
+  DocumentService,
   EsignService,
   EventBus,
   SettingsService,
@@ -45,6 +46,12 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
       throw new BiovigilError('INVALID_STATE', 'm7.errors.esign_unavailable');
     },
   });
+  /** Sans moteur d'échéances : toute écriture qui planifie une échéance est refusée (prudent). */
+  const noDeadlines = new Proxy({} as DeadlineService, {
+    get: () => async () => {
+      throw new BiovigilError('INVALID_STATE', 'm7.errors.deadlines_unavailable');
+    },
+  });
   return {
     manifest: M7_API_MANIFEST,
     routes: M7_ROUTES,
@@ -57,6 +64,8 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           t.authz,
           { token: t.esign, optional: true },
           { token: t.settings, optional: true },
+          { token: t.documents, optional: true },
+          { token: t.deadlines, optional: true },
         ] as unknown as string[],
         useFactory: ((
           audit: AuditService,
@@ -64,6 +73,8 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           authz: AuthzService,
           esign: EsignService | undefined,
           settings: SettingsService | undefined,
+          documents: DocumentService | undefined,
+          deadlines: DeadlineService | undefined,
         ): M7Platform => ({
           clock,
           transactions,
@@ -71,8 +82,22 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           events,
           authz,
           esign: esign ?? noEsign,
+          deadlines: deadlines
+            ? ((deadlines as { forModule?: (m: 'm7') => DeadlineService }).forModule?.('m7') ??
+              deadlines)
+            : noDeadlines,
           settings: settings ?? { flag: async () => true },
-          documents: { getVersion: async () => undefined },
+          documents: {
+            getVersion: async (rctx, id) => {
+              if (!documents) return undefined;
+              try {
+                return await documents.getVersion(rctx, id);
+              } catch (e) {
+                if (e instanceof BiovigilError && e.code === 'NOT_FOUND') return undefined;
+                throw e;
+              }
+            },
+          },
         })) as (...deps: never[]) => M7Platform,
       },
     }),

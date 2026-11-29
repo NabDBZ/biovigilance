@@ -260,6 +260,8 @@ export const versionDiffSchema = z
 export interface DocumentService {
   create(ctx: RequestContext, input: CreateDocumentInput): Promise<DocumentView>;
   get(ctx: RequestContext, id: UUID): Promise<DocumentView>;
+  /** Vue d'une version (lecture seule ; `NOT_FOUND` si inconnue, contrôle de lecture du document). */
+  getVersion(ctx: RequestContext, versionId: UUID): Promise<VersionView>;
   listForEntity(
     ctx: RequestContext,
     entity: EntityRef,

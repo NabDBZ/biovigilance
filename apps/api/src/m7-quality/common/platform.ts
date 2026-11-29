@@ -15,6 +15,7 @@ import {
   type AuditService,
   type AuthzService,
   type Clock,
+  type DeadlineService,
   type EntityRef,
   type EsignService,
   type EventBus,
@@ -49,6 +50,8 @@ export interface M7Platform {
   esign: EsignService;
   settings: Pick<SettingsService, 'flag'>;
   documents: M7DocumentPort;
+  /** Moteur d'échéances de M0 (`@biovigil/deadlines`) : M7 planifie et marque `met` ses règles. */
+  deadlines: Pick<DeadlineService, 'schedule' | 'markMet' | 'listForEntity'>;
 }
 
 /** Codes d'erreur métier de M7 (clé i18n `m7.errors.<reason>`). */
@@ -66,6 +69,29 @@ export const M7_ERROR_CODES = {
   unknown_requirement: 'VALIDATION',
   requirement_disappeared: 'INVALID_STATE',
   invalid_input: 'VALIDATION',
+  invalid_transition: 'INVALID_STATE',
+  forbidden: 'FORBIDDEN',
+  esign_required: 'VALIDATION',
+  reason_required: 'VALIDATION',
+  self_approval: 'INVALID_STATE',
+  planned_deviation_not_approved: 'INVALID_STATE',
+  root_cause_required: 'INVALID_STATE',
+  capa_open: 'INVALID_STATE',
+  effectiveness_not_verified: 'INVALID_STATE',
+  sop_version_not_signed: 'INVALID_STATE',
+  training_required: 'FORBIDDEN',
+  auditor_not_independent: 'INVALID_STATE',
+  art17_efvp_required: 'INVALID_STATE',
+  efvp_not_approved: 'INVALID_STATE',
+  notices_required: 'INVALID_STATE',
+  register_incomplete: 'INVALID_STATE',
+  retro_not_verified: 'INVALID_STATE',
+  second_person_required: 'INVALID_STATE',
+  activation_active: 'CONFLICT',
+  activation_closed: 'INVALID_STATE',
+  session_delegation_failed: 'INVALID_STATE',
+  pii_in_free_text: 'VALIDATION',
+  key_designation_missing: 'INVALID_STATE',
 } as const;
 
 /** Raison d'une erreur M7. */
