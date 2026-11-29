@@ -2,6 +2,24 @@
 
 ## Non publié
 
+### [M6-13] Transport AS2 de dev et récepteur
+
+- `as2/node-transport.ts` : `NodeDevAs2Transport` (`engine = 'node-dev'`) derrière
+  `As2Transport` — envoi signé SHA-256 puis chiffré AES-256-CBC, en-têtes de routage, MDN signé
+  synchrone ou asynchrone, MIC ; décodage des messages entrants et MDN signé en réponse ; erreurs
+  typées (`AS2_CONNECTION_FAILED`/`AS2_HTTP_5xx` reprenables, `AS2_HTTP_4xx`,
+  `AS2_ENDPOINT_REFUSED`, `AS2_UNKNOWN_PARTNER`). **Ne parle qu'au simulateur local** (boucle
+  locale) : aucune URL réelle n'est acceptée.
+- **Décision ouverte DC-M6-03 / QO-58** : moteur AS2 de production non choisi (OpenAS2
+  candidat, composant libre auto-hébergé dans la région canadienne) ; il se branchera derrière
+  `As2Transport` après essai contre le simulateur et qualification M7. Aucun serveur OpenAS2
+  n'est exécuté ici.
+- API : `InboundAs2Service` + `POST /api/v1/m6/inbound/as2` (public, signé) : MDN et accusés
+  asynchrones transmis à `AckService`, MDN signé renvoyé ; message illisible ou partenaire
+  inconnu refusé (`AS2_SIGNATURE_INVALID`, audité). Types AS2 (`application/pkcs7-mime`,
+  `multipart/signed`, `multipart/report`) lus en corps brut (`registerAs2ContentTypes`, à
+  l'initialisation du module). Aller-retour complet testé contre le simulateur.
+
 ### [M6-05] Certificats et coffre
 
 - `certs/index.ts` : analyse PEM (`node-forge`), empreinte SHA-256, contrôles REQ-M6-005

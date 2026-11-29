@@ -13,3 +13,4 @@ export * from './acks/simulated.js';
 export * from './acks/analyze.js';
 export * from './acks/receipt.js';
 export * from './certs/index.js';
+export * from './as2/node-transport.js';

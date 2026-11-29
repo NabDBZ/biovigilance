@@ -19,3 +19,5 @@ export * from './transmissions/transmission.service.js';
 export * from './services.js';
 export * from './acknowledgements/ack.service.js';
 export * from './certificates/certificate.service.js';
+export * from './inbound/inbound.service.js';
+export * from './inbound/inbound.controller.js';

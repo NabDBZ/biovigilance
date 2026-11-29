@@ -8,13 +8,27 @@
  *
  * @packageDocumentation
  */
-import { Module, type DynamicModule, type FactoryProvider, type Provider } from '@nestjs/common';
+import {
+  Inject,
+  Module,
+  Optional,
+  type DynamicModule,
+  type FactoryProvider,
+  type OnModuleInit,
+  type Provider,
+} from '@nestjs/common';
+import { HttpAdapterHost } from '@nestjs/core';
 import type { RequestContext } from '@biovigil/contracts';
 import type { As2Transport } from '@biovigil/gateway';
 import type { M6ModuleOptions } from './common/options.js';
 import type { M6Platform } from './common/platform.js';
 import { M6_TOKENS } from './common/tokens.js';
 import { CertificatesController } from './certificates/certificates.controller.js';
+import {
+  InboundAs2Controller,
+  registerAs2ContentTypes,
+  type ContentTypeParserHost,
+} from './inbound/inbound.controller.js';
 import { EnrollmentsController } from './enrollments/enrollments.controller.js';
 import { createM6Services, type M6Services } from './services.js';
 import type { M6Store } from './store/store.js';
@@ -37,6 +51,8 @@ export interface M6SubmissionsModuleConfig {
   options?: M6ModuleOptions;
   /** Contexte du système (travailleur, récepteur AS2). */
   systemContext: () => RequestContext;
+  /** Services déjà assemblés (banc d'essai) ; sinon construits depuis `platform` et `store`. */
+  services?: M6Services;
 }
 
 function provider<T>(token: string, def: T | M6FactoryDef<T>): Provider {
@@ -56,7 +72,21 @@ function service(token: string, pick: (s: M6Services) => unknown): Provider {
 
 /** Module Nest de M6. */
 @Module({})
-export class M6SubmissionsModule {
+export class M6SubmissionsModule implements OnModuleInit {
+  constructor(
+    @Optional() @Inject(HttpAdapterHost) private readonly adapterHost?: HttpAdapterHost,
+  ) {}
+
+  /** Déclare les types de contenu AS2 (corps brut) auprès de Fastify. */
+  onModuleInit(): void {
+    const instance = this.adapterHost?.httpAdapter?.getInstance?.() as
+      | Partial<ContentTypeParserHost>
+      | undefined;
+    if (instance?.addContentTypeParser && instance.hasContentTypeParser) {
+      registerAs2ContentTypes(instance as ContentTypeParserHost);
+    }
+  }
+
   static forRoot(config: M6SubmissionsModuleConfig): DynamicModule {
     const providers: Provider[] = [
       provider(M6_TOKENS.platform, config.platform),
@@ -66,6 +96,7 @@ export class M6SubmissionsModule {
         provide: SERVICES,
         inject: [M6_TOKENS.platform, M6_TOKENS.store],
         useFactory: (platform: M6Platform, store: M6Store) =>
+          config.services ??
           createM6Services({
             platform,
             store,
@@ -79,6 +110,7 @@ export class M6SubmissionsModule {
       service(M6_TOKENS.transmissions, (s) => s.transmissions),
       service(M6_TOKENS.acks, (s) => s.acks),
       service(M6_TOKENS.certificates, (s) => s.certificates),
+      service(M6_TOKENS.inbound, (s) => s.inbound),
       ...M6_EXTRA_SERVICE_TOKENS.map(([token, pick]) => service(token, pick)),
     ];
     return {
@@ -88,6 +120,7 @@ export class M6SubmissionsModule {
         EnrollmentsController,
         TransmissionsController,
         CertificatesController,
+        InboundAs2Controller,
         ...M6_EXTRA_CONTROLLERS,
       ],
       providers,
