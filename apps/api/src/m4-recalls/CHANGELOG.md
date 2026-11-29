@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### [M4-12] Prévision des pénuries
+
+- `computeCoverage` (fonction pure, §11.3) : demande = prévision importée sinon moyenne mobile de
+  13 semaines (hors échantillons) + commandes en souffrance ; solde projeté avec les réceptions
+  planifiées, confirmées ou expédiées ; rupture = première semaine sous le stock de sécurité ;
+  signal à 26 semaines ou moins. `ShortageForecastService` (données importées d'un DIN, hors
+  quarantaine et retours ; signal enregistré) ; `GET /shortage-signals`.
+- Travailleur : tâche quotidienne `shortage-forecast` (06 h 30 HE).
+
 ### [M4-13] Pénuries, cessations, absence de vente, demandes des autorités
 
 - `ShortageService` : confirmation (jour 0 = signal, QO-45 ; règle `selectShortageRule`, bascule

@@ -18,6 +18,12 @@ const idOf = (params: unknown) => m4IdParamsSchema.parse(params).id as UUID;
 export class ShortagesController {
   constructor(@Inject(M4_TOKENS.services) private readonly s: M4Services) {}
 
+  @Get('shortage-signals')
+  @RequirePermission('m4.shortage.read')
+  async signals(@Req() req: unknown) {
+    return { items: await this.s.forecast.signals(toServiceContext(req)) };
+  }
+
   @Get('shortages')
   @RequirePermission('m4.shortage.read')
   async list(@Req() req: unknown) {

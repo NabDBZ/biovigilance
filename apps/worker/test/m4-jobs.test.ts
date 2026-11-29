@@ -2,6 +2,7 @@
 // pilote sans Redis. Données synthétiques.
 import { describe, expect, it } from 'vitest';
 import { InlineM4JobRunner } from '../src/m4/jobs.js';
+import { shortageForecastJob, torontoDay } from '../src/m4/shortage-forecast/index.js';
 import {
   dueFollowUps,
   recallNoticeJob,
@@ -39,5 +40,24 @@ describe('M4 — relances des destinataires (REQ-M4-009)', () => {
     await runner.runAll(new Date('2027-03-13T00:00:00Z'));
     expect(recorded).toEqual(['c1', 'c2']);
     expect(runner.reports).toEqual([{ name: 'recall-follow-ups', report: { followUps: 2 } }]);
+  });
+});
+
+describe('M4 — prévision quotidienne des pénuries (REQ-M4-021)', () => {
+  it('recalcule chaque DIN suivi à la date HE et compte les signaux', async () => {
+    const seen: string[] = [];
+    const runner = new InlineM4JobRunner([
+      shortageForecastJob({
+        presentations: async () => ['p1', 'p2'],
+        run: async (id, today) => {
+          seen.push(`${id}@${today}`);
+          return id === 'p2';
+        },
+      }),
+    ]);
+    await runner.runAll(new Date('2027-01-05T03:00:00Z'));
+    expect(seen).toEqual(['p1@2027-01-04', 'p2@2027-01-04']);
+    expect(runner.reports[0]!.report).toEqual({ presentations: 2, signals: 1 });
+    expect(torontoDay(new Date('2027-07-01T03:59:00Z'))).toBe('2027-06-30');
   });
 });

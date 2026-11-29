@@ -17,6 +17,7 @@ import { RecallCloseoutService } from './recalls/closeout/closeout.service.js';
 import { RsdIncidentService } from './rsd/incidents/incident.service.js';
 import { M4DocumentDataService } from './documents/document-data.service.js';
 import { ShortageService } from './shortages/core/shortage.service.js';
+import { ShortageForecastService } from './shortages/forecast/forecast.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -48,6 +49,7 @@ export interface M4Services {
   rsd: RsdIncidentService;
   documents: M4DocumentDataService;
   shortages: ShortageService;
+  forecast: ShortageForecastService;
 }
 
 /** Construit les services de M4. */
@@ -85,6 +87,7 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     rsd,
     documents: new M4DocumentDataService(platform, store),
     shortages,
+    forecast: new ShortageForecastService(platform, store),
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),
