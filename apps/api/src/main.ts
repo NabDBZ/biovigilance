@@ -5,6 +5,12 @@
  * @packageDocumentation
  */
 import { Logger } from '@nestjs/common';
+import { ConfigError } from '@biovigil/config';
+import {
+  createPdfRenderer,
+  loadPdfRendererConfig,
+  type PdfRenderer,
+} from '@biovigil/documents/render/pdf';
 import { createObjectBackend, loadStorageConfig } from '@biovigil/documents/storage';
 import { syncRoleCatalog } from '@biovigil/identity/authz';
 import { localSecurityFromEnv } from '@biovigil/security';
@@ -50,11 +56,21 @@ async function bootstrap(): Promise<void> {
           });
       })();
   if (!platform) logger.warn('services de plateforme non montés (coffre de clés à livrer)');
+  // Moteur PDF/A (M0-27) : `PDF_RENDERER=libreoffice` en développement, Gotenberg
+  // (`GOTENBERG_URL`) ailleurs. Sans moteur configuré, les versions approuvées restent `approved`.
+  let renderer: PdfRenderer | undefined;
+  try {
+    renderer = createPdfRenderer(loadPdfRendererConfig());
+  } catch (error) {
+    if (!(error instanceof ConfigError)) throw error;
+    logger.warn('moteur PDF/A non configuré : aucun passage à « signed »');
+  }
   const app = await createApiApplication({
     config,
     modules,
     db,
     ...(platform ? { platform } : {}),
+    ...(renderer ? { documents: { renderer } } : {}),
   });
   await app.listen({ port: config.API_PORT, host: config.API_HOST });
   logger.log(

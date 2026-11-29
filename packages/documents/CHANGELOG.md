@@ -61,6 +61,32 @@ Versionnement sémantique ; propriété de M0.
   `packages/contracts/src/deadlines/m0.ts` (M0-45) ; escalade vers le propriétaire à ajouter par
   M0-45.
 
+### M0-27 PDF/A et page de signatures
+
+- Sous-chemin `./render/pdf` ; dépendance `pdf-lib` 1.17.1.
+- `PdfRenderer` (DOCX → PDF/A-2b, QO-29) : `GotenbergPdfRenderer` (production : route
+  `forms/libreoffice/convert`, `pdfa=PDF/A-2b`, délai 60 s, 2 essais, 4xx durable ; client HTTP
+  injectable, testé contre une doublure HTTP) et `LibreOfficePdfRenderer` (développement :
+  `soffice --headless --convert-to pdf:writer_pdf_Export:{"SelectPdfVersion":…"2"}`, profil
+  utilisateur isolé, conversions sérialisées ; testé pour de vrai) ; `loadPdfRendererConfig`
+  (`PDF_RENDERER`, `GOTENBERG_URL`, `SOFFICE_PATH` ; LibreOffice interdit en production et en
+  validation).
+- Page de signatures (`TPL-CORE-SIGPAGE`) ajoutée au contenu figé **avant** la conversion
+  (polices incorporées, aucune retouche du PDF) : nom imprimé, titre, signification et énoncé
+  FR/EN, date et heure en heure de l'Est avec le décalage UTC, identifiant de signature, hachage
+  SHA-256 de la version ; signatures invalidées exclues ; libellés `core.documents.signaturePage`.
+- `checkPdfAConformance` : XMP `pdfaid:part = 2` et `pdfaid:conformance = B`, absence de
+  chiffrement, polices incorporées (composites comprises), intention de sortie `GTS_PDFA1` ; le
+  rapport consigne `veraPdf: 'not_run'` : **validation veraPDF à faire en IQ**.
+- `PdfRenditionService.finalize` : `approved` → DOCX + PDF/A conforme → stockage WORM (verrou
+  jusqu'à `retention_until`, sinon 25 ans) → `DocumentRendition` (rapport de conformité, version
+  du générateur) audité → `DocumentLifecycle.completeSigning` ; un échec laisse la version
+  `approved`. `exportPdfA` (rendu WORM d'une version signée) et `exportDocx` audités
+  (`export`, `core.export.generated`). Document `restricted_pii` : rendus chiffrés par la clé de
+  données du document (refusés tant que le chiffrement des objets n'est pas branché).
+- `InProcessRenditionQueue` : file en processus (report tant que la transaction de signature
+  n'est pas validée, 2 essais, `onFailure`), en attendant `apps/worker`.
+
 ## 0.3.0 — Fusion des lots M0-18 et M0-26/M0-30 (2026-11-29)
 
 - Réunion des sous-chemins `./storage`, `./storage/nest`, `./render/docx`, `./merge`, `./editor`, `./editor/react` et `./editor/editor.css` dans un seul paquet.

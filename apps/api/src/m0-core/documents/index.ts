@@ -6,9 +6,17 @@
  * @packageDocumentation
  */
 import { Module, type DynamicModule } from '@nestjs/common';
-import type { AuthzService, DeadlineService, UUID } from '@biovigil/contracts';
+import type { AuthzService, DeadlineService, RequestContext, UUID } from '@biovigil/contracts';
+import { SYSTEM_ACTOR_ID } from '@biovigil/events';
+import { uuidv7 } from '@biovigil/security';
 import { DocumentLifecycle, PrismaDocumentService } from '@biovigil/documents/lifecycle';
 import type { MergeFieldRegistry } from '@biovigil/documents/merge';
+import {
+  InProcessRenditionQueue,
+  PdfRenditionService,
+  type PdfRenderer,
+  type RenditionQueueOptions,
+} from '@biovigil/documents/render/pdf';
 import {
   DocumentRepository,
   PrismaSignatureRecords,
@@ -18,10 +26,18 @@ import { PrismaDesignationResolver } from '@biovigil/identity/authz';
 import type { PrismaClient } from '@prisma/client';
 import type { PlatformServices } from '../platform/index.js';
 import { DocumentsController } from './documents.controller.js';
+import { DocumentExportsController } from './exports.controller.js';
 import { DocumentLifecycleController } from './lifecycle.controller.js';
-import { DOCUMENT_LIFECYCLE, DOCUMENT_REPOSITORY, DOCUMENT_SERVICE } from './tokens.js';
+import {
+  DOCUMENT_LIFECYCLE,
+  DOCUMENT_RENDITION_QUEUE,
+  DOCUMENT_RENDITIONS,
+  DOCUMENT_REPOSITORY,
+  DOCUMENT_SERVICE,
+} from './tokens.js';
 
 export { DocumentsController } from './documents.controller.js';
+export { DocumentExportsController } from './exports.controller.js';
 export { DocumentLifecycleController } from './lifecycle.controller.js';
 export * from './tokens.js';
 
@@ -33,8 +49,15 @@ export interface DocumentsOptions {
   merge?: MergeFieldRegistry;
   /** Signatures (`EsignService` réel de M0-25) ; par défaut, la table `signatures`. */
   signatures?: SignatureRecords;
-  /** Version approuvée : rendu PDF/A et passage à `signed` (M0-27). */
+  /** Version approuvée (notification supplémentaire, après la mise en file du rendu). */
   onApproved?: (versionId: UUID) => void;
+  /**
+   * Moteur PDF/A (M0-27) : sans moteur, une version approuvée reste `approved` (aucun rendu).
+   * Développement : LibreOffice local ; production : Gotenberg.
+   */
+  renderer?: PdfRenderer;
+  /** Options de la file de rendu en processus. */
+  renditionQueue?: RenditionQueueOptions;
 }
 
 /** Dépendances du dépôt documentaire. */
@@ -51,6 +74,19 @@ export interface DocumentsServices {
   repository: DocumentRepository;
   lifecycle: DocumentLifecycle;
   service: PrismaDocumentService;
+  /** Rendu final et exports (absent sans moteur PDF/A). */
+  renditions?: PdfRenditionService;
+  /** File de rendu en processus (absente sans moteur PDF/A). */
+  queue?: InProcessRenditionQueue;
+}
+
+/** Contexte système du rendu (travailleur ou file en processus). */
+export function renditionSystemContext(): RequestContext {
+  return {
+    actor: { kind: 'system', id: SYSTEM_ACTOR_ID, roles: [], permissions: new Set() },
+    locale: 'fr',
+    correlationId: `job:document-rendition:${uuidv7()}`,
+  };
 }
 
 /** Construit le dépôt documentaire. */
@@ -74,14 +110,28 @@ export function createDocumentsServices(deps: DocumentsDependencies): DocumentsS
     entityTypes: platform.entityTypes,
     ...(deps.now ? { now: deps.now } : {}),
   });
+  const holder: { queue?: InProcessRenditionQueue } = {};
   const lifecycle = new DocumentLifecycle({
     repository,
     designations: new PrismaDesignationResolver(deps.db),
     ...(options.deadlines ? { deadlines: options.deadlines } : {}),
     ...(options.merge ? { merge: options.merge } : {}),
-    ...(options.onApproved ? { onApproved: options.onApproved } : {}),
+    onApproved: (versionId) => {
+      holder.queue?.enqueue(versionId);
+      options.onApproved?.(versionId);
+    },
   });
-  return { repository, lifecycle, service: new PrismaDocumentService(repository, lifecycle) };
+  const service = new PrismaDocumentService(repository, lifecycle);
+  if (!options.renderer) return { repository, lifecycle, service };
+  const renditions = new PdfRenditionService({
+    repository,
+    lifecycle,
+    store: platform.store,
+    renderer: options.renderer,
+    systemContext: renditionSystemContext,
+  });
+  holder.queue = new InProcessRenditionQueue(() => renditions, options.renditionQueue);
+  return { repository, lifecycle, service, renditions, queue: holder.queue };
 }
 
 /** Module Nest des documents. */
@@ -90,13 +140,25 @@ export class ApiDocumentsModule {
   static forRoot(services: DocumentsServices): DynamicModule {
     return {
       module: ApiDocumentsModule,
-      controllers: [DocumentsController, DocumentLifecycleController],
+      controllers: [
+        DocumentsController,
+        DocumentLifecycleController,
+        ...(services.renditions ? [DocumentExportsController] : []),
+      ],
       providers: [
         { provide: DOCUMENT_REPOSITORY, useValue: services.repository },
         { provide: DOCUMENT_LIFECYCLE, useValue: services.lifecycle },
         { provide: DOCUMENT_SERVICE, useValue: services.service },
+        { provide: DOCUMENT_RENDITIONS, useValue: services.renditions ?? null },
+        { provide: DOCUMENT_RENDITION_QUEUE, useValue: services.queue ?? null },
       ],
-      exports: [DOCUMENT_REPOSITORY, DOCUMENT_LIFECYCLE, DOCUMENT_SERVICE],
+      exports: [
+        DOCUMENT_REPOSITORY,
+        DOCUMENT_LIFECYCLE,
+        DOCUMENT_SERVICE,
+        DOCUMENT_RENDITIONS,
+        DOCUMENT_RENDITION_QUEUE,
+      ],
     };
   }
 }

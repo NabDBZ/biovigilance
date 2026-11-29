@@ -64,3 +64,13 @@
   (`biovigil:api:DocumentLifecycle`, `biovigil:api:DocumentService`) pour `EsignService` (M0-25).
 - Option `documents` de `createApiApplication` : service d'échéances, champs fusionnés,
   signatures, crochet `onApproved`.
+
+### M0-27 PDF/A et page de signatures
+
+- `POST /api/v1/m0/document-versions/{id}/exports` (`docx` | `pdfa`) ; rendu final en processus
+  (`InProcessRenditionQueue`) déclenché à l'approbation : PDF/A-2b + page de signatures, WORM,
+  passage à `signed`.
+- Option `documents.renderer` ; `main.ts` : `PDF_RENDERER`/`GOTENBERG_URL` (sans moteur, les
+  versions approuvées restent `approved`).
+- Test de bout en bout (supertest) : créer → réviser → approuver (signatures simulées) → PDF/A
+  WORM conforme, page de signatures, export par l'inspecteur ; échec de rendu → `approved`.

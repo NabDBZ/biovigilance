@@ -25,6 +25,10 @@
       "types": "./dist/render/docx/index.d.ts",
       "default": "./dist/render/docx/index.js"
     },
+    "./render/pdf": {
+      "types": "./dist/render/pdf/index.d.ts",
+      "default": "./dist/render/pdf/index.js"
+    },
     "./merge": {
       "types": "./dist/merge/index.d.ts",
       "default": "./dist/merge/index.js"
@@ -68,6 +72,7 @@
     "@tiptap/react": "3.33.1",
     "@tiptap/starter-kit": "3.33.1",
     "docx": "9.15.3",
+    "pdf-lib": "1.17.1",
     "zod": "3.25.76"
   },
   "peerDependencies": {
