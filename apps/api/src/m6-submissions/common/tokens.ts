@@ -1,0 +1,20 @@
+/**
+ * Jetons d'injection Nest de M6.
+ *
+ * @packageDocumentation
+ */
+
+/** Jetons d'injection de M6. */
+export const M6_TOKENS = {
+  platform: 'biovigil:m6:Platform',
+  store: 'biovigil:m6:Store',
+  options: 'biovigil:m6:Options',
+  enrollments: 'biovigil:m6:EnrollmentService',
+  submissions: 'biovigil:m6:SubmissionService',
+  transport: 'biovigil:m6:As2Transport',
+  transmissions: 'biovigil:m6:TransmissionService',
+  packages: 'biovigil:m6:PackageService',
+  manual: 'biovigil:m6:ManualTransmissionService',
+  inbound: 'biovigil:m6:InboundAs2Service',
+  cvp: 'biovigil:m6:CvpChannel',
+} as const;

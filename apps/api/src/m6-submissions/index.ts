@@ -1,0 +1,15 @@
+/**
+ * M6 — soumissions et échanges électroniques : services de domaine, dépôts et module Nest.
+ *
+ * @packageDocumentation
+ */
+export * from './common/manifest.js';
+export * from './common/platform.js';
+export * from './common/tokens.js';
+export * from './store/model.js';
+export * from './store/store.js';
+export * from './store/prisma-store.js';
+export * from './enrollments/enrollment.service.js';
+export * from './submissions/submission.service.js';
+export * from './submissions/views.js';
+export * from './m6-submissions.module.js';

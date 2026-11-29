@@ -24,6 +24,7 @@
     "@biovigil/documents": "workspace:*",
     "@biovigil/esign": "workspace:*",
     "@biovigil/events": "workspace:*",
+    "@biovigil/gateway": "workspace:*",
     "@biovigil/identity": "workspace:*",
     "@biovigil/security": "workspace:*",
     "@biovigil/tasks": "workspace:*",

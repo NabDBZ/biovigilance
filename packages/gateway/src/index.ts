@@ -1,0 +1,6 @@
+/**
+ * `@biovigil/gateway` — passerelle de soumission de M6 (`M6_soumissions.md` §11).
+ *
+ * @packageDocumentation
+ */
+export * from './gate.js';

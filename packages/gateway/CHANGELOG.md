@@ -1,0 +1,27 @@
+# Journal des modifications — @biovigil/gateway (M6)
+
+## Non publié
+
+### [M6-04] Barrière du mode direct
+
+- `evaluateDirectModeGate` (§11.1) : démarches externes en production par canal et par
+  environnement (`M6_DIRECT_MODE_REQUIRED_ENROLLMENTS` : P-01 pour le CESG, P-03 pour Canada
+  Vigilance), certificat AS2 actif à plus de 7 jours, OQ/PQ M7, double approbation RA + QA
+  distinctes, flag global `m6.direct_mode.enabled` (absent = `false`). API NextGen : en plus,
+  flag `m6.cesg_api.hc_routing_confirmed` (QO-25).
+- `assertSandboxEndpoint` : le bac à sable n'accepte que la boucle locale (simulateur
+  `tools/m6-simulator`) et refuse explicitement les hôtes de la FDA et de Santé Canada.
+
+### [M6-01] Schéma Prisma (paquet `@biovigil/db`)
+
+- `packages/db/schema/m6-submissions.prisma` et migration `20261129100000_m6_01_init` : 17 tables
+  `m6_*` (§5) ; clés étrangères SQL vers le socle (suffixe `_xfk`) ; contrôles (numéro de dossier
+  I08, séquence eCTD, paquet signé scellé, avertissement accepté motivé, mode direct ⇒ OQ/PQ et
+  double approbation) ; index unique partiel « une transmission en vol par dossier »
+  (REQ-M6-010 ; `queued` exclu : la suivante attend son tour) ; paquet signé immuable, fichiers
+  compris ; aucune suppression physique ; demandes et preuves en ajout seulement ; accusé
+  rapproché une seule fois.
+- Écarts à la spec §5 : `M6SubmissionRequest` (idempotence `sourceModule` + `sourceRef`, la table
+  commune `submissions` n'ayant pas d'index unique) ; `M6SubmissionPackage.dossierId` nullable ;
+  `M6Transmission.dossierId` (dénormalisé pour l'index partiel), `mic`, `e2bBatchNumber` ;
+  `M6ChannelConfig.qaApprovedById/qaApprovedAt`.
