@@ -348,6 +348,16 @@ export const literatureCaseCreateBodySchema = z
     reactionsVerbatim: z.array(z.string().trim().min(1).max(1000)).min(1).max(50),
     translationAttachmentId: uuidSchema.optional(),
     articleCopyAttachmentId: uuidSchema.optional(),
+    /**
+     * Descripteurs structurés des 4 critères (décision 2026-11-29b « AM », facultatifs, sans PII),
+     * remplis par M3 depuis son descripteur structuré : déclarant (auteur), patient, produit,
+     * réaction. Absents ou incomplets : intake `literature` laissé en revue de validité
+     * (`validity_pending`, tâche de revue), jamais de validité présumée.
+     */
+    descriptors: intakeValidityDescriptorsSchema
+      .pick({ reporter: true, patient: true, suspectProduct: true, event: true })
+      .strict()
+      .optional(),
   })
   .strict();
 /** Entrée de `POST /cases/from-literature`. */
@@ -363,8 +373,8 @@ export const literatureCaseCreateResultSchema = z
     status: literatureCaseStatusSchema,
   })
   .strict()
-  .refine((r) => r.status === 'duplicate_review' || r.caseId !== undefined, {
-    message: 'caseId obligatoire sauf en revue de doublon',
+  .refine((r) => r.status === 'duplicate_review' || r.status === 'validity_pending' || r.caseId, {
+    message: 'caseId obligatoire sauf en revue de doublon ou de validité',
     path: ['caseId'],
   });
 
