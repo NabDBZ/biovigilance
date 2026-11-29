@@ -53,7 +53,7 @@ describe('M6-07 — assembleur', () => {
     expect(await t.store.listPackageFiles(failed.id)).toHaveLength(1);
   });
 
-  it('@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01)', async () => {
+  it('@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01, jeu HC_ECTD)', async () => {
     const t = createM6TestBed();
     await t.enrollments.seedDefaults(t.system());
     const d = await seedDossier(t, 'e123456', 'ectd');

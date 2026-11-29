@@ -10493,7 +10493,13 @@
       "derogation": null,
       "tests": [
         {
-          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01)",
+          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01, jeu HC_ECTD)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -10511,6 +10517,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m6-queue.test.ts::it::@REQ-M6-010 @REQ-M6-011 BullMQ : tâche idempotente par tentative, reprise différée, balayage",
           "type": "unit",
           "executable": true,
@@ -10518,6 +10530,12 @@
         },
         {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-010 : une seule transmission en vol par dossier ; les suivantes attendent en file",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -10631,6 +10649,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet non-eCTD avec XML RT",
           "type": "acceptance",
           "executable": false,
@@ -10638,6 +10662,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m6/mode-paquet.feature::Scénario: Parcours complet sans AS2",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -10656,6 +10686,18 @@
         },
         {
           "key": "packages/gateway/test/assembler.test.ts::it::@REQ-M6-013 ZIP : déterministe, entrées triées, CRC et contenu exacts",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-013 séquence conforme : aucun constat",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -11005,7 +11047,37 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-018 tous les indicateurs sont valides et prudents (false) ; QO-27, QO-52, QO-58 tracées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-018 règles à confirmer : avertissements sans flag, erreurs avec flag",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -15073,12 +15145,12 @@
       "reqCodes": ["REQ-M6-015", "REQ-M6-017"]
     },
     {
-      "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01)",
+      "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01, jeu HC_ECTD)",
       "type": "unit",
       "executable": true,
       "result": "not_run",
       "filePath": "apps/api/test/m6/m6-07-assembler.test.ts",
-      "title": "@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01)",
+      "title": "@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01, jeu HC_ECTD)",
       "reqCodes": ["REQ-M6-010"]
     },
     {
@@ -15134,6 +15206,24 @@
       "filePath": "apps/api/test/m6/m6-09-pdf.test.ts",
       "title": "@REQ-M6-017 PDF protégé : BV-PDF-ENCRYPTED en erreur, paquet validation_failed",
       "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-10-ectd.test.ts",
+      "title": "@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
+      "reqCodes": ["REQ-M6-010", "REQ-M6-018"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-10-ectd.test.ts",
+      "title": "@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-018"]
     },
     {
       "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
@@ -18291,6 +18381,24 @@
       "reqCodes": ["REQ-M6-017"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/sequence-ectd.feature",
+      "title": "Scénario: Séquence conforme",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/sequence-ectd.feature",
+      "title": "Scénario: Séquence inattendue et règles eCTD à confirmer",
+      "reqCodes": ["REQ-M6-010", "REQ-M6-018"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
       "type": "acceptance",
       "executable": false,
@@ -20962,6 +21070,33 @@
       "filePath": "packages/gateway/test/assembler.test.ts",
       "title": "@REQ-M6-017 contrôles C05 : chemin > 200, nom > 64 (non-eCTD), dossier de premier niveau",
       "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/ectd.test.ts",
+      "title": "@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
+      "reqCodes": ["REQ-M6-010", "REQ-M6-013"]
+    },
+    {
+      "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-013 séquence conforme : aucun constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/ectd.test.ts",
+      "title": "@REQ-M6-013 séquence conforme : aucun constat",
+      "reqCodes": ["REQ-M6-013"]
+    },
+    {
+      "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-018 règles à confirmer : avertissements sans flag, erreurs avec flag",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/ectd.test.ts",
+      "title": "@REQ-M6-018 règles à confirmer : avertissements sans flag, erreurs avec flag",
+      "reqCodes": ["REQ-M6-018"]
     },
     {
       "key": "packages/gateway/test/gate.test.ts::it::@REQ-M6-002 @REQ-M6-007 inscription non en production (P-01)",

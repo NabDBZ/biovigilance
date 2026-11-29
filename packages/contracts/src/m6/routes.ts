@@ -562,6 +562,21 @@ export const M6_ROUTES: readonly ApiRouteDef[] = [
     errors: [...WRITE_ERRORS, LOCK_ERROR],
     tag: 'packages',
   }),
+  route('post', '/packages/{id}/ectd-sequence', {
+    op: 'm6ImportEctdSequence',
+    summary: 'Importer et contrôler une séquence eCTD produite par un outil externe (ZIP)',
+    access: 'm6.package.prepare',
+    params: id,
+    body: s.m6ImportEctdSequenceBodySchema,
+    ok: s.m6PackageSummarySchema,
+    errors: [...WRITE_ERRORS, LOCK_ERROR],
+    events: [
+      'submission.package.assembled',
+      'submission.package.validated',
+      'submission.package.validation_failed',
+    ],
+    tag: 'packages',
+  }),
   route('get', '/packages/{id}/validation-runs', {
     op: 'm6ListValidationRuns',
     summary: 'Historique des exécutions de validation d’un paquet (constats et acceptations)',

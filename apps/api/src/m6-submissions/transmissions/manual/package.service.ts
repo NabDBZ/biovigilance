@@ -13,6 +13,7 @@
 import type { EsignProof, RequestContext, SignatureChallenge, UUID } from '@biovigil/contracts';
 import {
   m6AssemblePackageBodySchema,
+  m6ImportEctdSequenceBodySchema,
   m6DownloadPackageQuerySchema,
   m6SignPackageBodySchema,
   submissionPackageAssembled,
@@ -24,7 +25,10 @@ import {
 import {
   buildTarGz,
   buildZip,
+  digests,
+  extractZip,
   inspectPdf,
+  sequenceOf,
   planPackageTree,
   type TreeEntry,
   type TreeInput,
@@ -46,7 +50,7 @@ import {
   type M6Platform,
 } from '../../common/platform.js';
 import { buildManifest, manifestSha256 } from '../../packages/manifest.js';
-import type { PackageFileRow, PackageRow } from '../../store/model.js';
+import type { DossierRow, PackageFileRow, PackageRow, SubmissionRow } from '../../store/model.js';
 import type { M6Store } from '../../store/store.js';
 
 /**
@@ -151,6 +155,120 @@ export class PackageService {
     } catch {
       m6Fail('PACKAGE_INVALID_STATE', { packageId, reason: 'sequence_required' });
     }
+    return this.finish(
+      ctx,
+      pkg,
+      submission,
+      dossier,
+      top,
+      body.format,
+      body.sequence,
+      entries,
+      'Assemblage et validation du paquet',
+    );
+  }
+
+  /**
+   * `POST /packages/{id}/ectd-sequence` (lot M6-10) : séquence eCTD produite par un outil
+   * externe (ZIP), reprise telle quelle (chemins `<dossier>/<nnnn>/…`), chaque fichier en WORM,
+   * puis archives et validation (`HC_ECTD`, règles à confirmer sous flag).
+   */
+  async importEctdSequence(
+    ctx: RequestContext,
+    packageId: UUID,
+    raw: unknown,
+  ): Promise<PackageRow> {
+    const body = parseM6Input(m6ImportEctdSequenceBodySchema, raw);
+    await this.p.authz.assert(ctx, 'm6.package.prepare');
+    const pkg = await this.requirePackage(packageId);
+    if (pkg.lockedAt) m6Fail('PACKAGE_LOCKED', { packageId });
+    const submission = await this.store.getSubmission(pkg.submissionId);
+    if (!submission) m6Fail('SUBMISSION_NOT_FOUND', { submissionId: pkg.submissionId });
+    const dossier = pkg.dossierId ? await this.store.getDossier(pkg.dossierId) : undefined;
+    if (!dossier || dossier.format !== 'ectd')
+      m6Fail('DOSSIER_NOT_FOUND', { packageId, format: 'ectd' });
+    const stored = await this.p.storage.get(ctx, body.file.fileId as UUID);
+    const zip = await readAll(stored.stream);
+    if (sha256Hex(zip) !== body.file.sha256) {
+      m6Fail('PACKAGE_HASH_MISMATCH', { fileId: body.file.fileId }, 'm6.errors.hash_mismatch');
+    }
+    let files: { path: string; bytes: Uint8Array }[];
+    try {
+      files = extractZip(zip);
+    } catch {
+      m6Fail('PACKAGE_INVALID_STATE', { packageId, reason: 'not_a_valid_zip' });
+    }
+    const sequence = sequenceOf({
+      topLevelFolder: dossier.dossierCode,
+      files: files.map((f) => ({ path: f.path, size: f.bytes.length })),
+    });
+    const now = this.p.clock.now();
+    const entries: TreeEntry[] = [];
+    for (const f of files) {
+      const name = f.path.split('/').at(-1) ?? f.path;
+      const mime = name.endsWith('.pdf')
+        ? 'application/pdf'
+        : name.endsWith('.xml')
+          ? 'application/xml'
+          : 'application/octet-stream';
+      const put = await this.p.storage.put(ctx, {
+        bytes: f.bytes,
+        mime,
+        filename: name,
+        worm: { retainUntil: retainUntil(now) },
+      });
+      entries.push({
+        path: f.path,
+        bytes: f.bytes,
+        sourceId: `ectd:${put.fileId}`,
+        fileName: name,
+        mime,
+        ...digests(f.bytes),
+      });
+    }
+    // XML REP importés (RT, PI) à la racine de la séquence s'ils n'y sont pas déjà (REQ-M6-015).
+    for (const [kind, ref] of [
+      ['rt', pkg.repRtFileRef],
+      ['pi', pkg.repPiFileRef],
+    ] as const) {
+      if (!ref || !sequence || entries.some((e) => e.fileName.startsWith(`${kind}-`))) continue;
+      const rep = await readAll((await this.p.storage.get(ctx, ref as UUID)).stream);
+      const name = repFileName(kind, dossier.dossierCode);
+      entries.push({
+        path: `${dossier.dossierCode}/${sequence}/${name}`,
+        bytes: rep,
+        sourceId: `rep:${ref}`,
+        fileName: name,
+        mime: 'application/xml',
+        ...digests(rep),
+      });
+    }
+    entries.sort((x, y) => (x.path < y.path ? -1 : 1));
+    return this.finish(
+      ctx,
+      pkg,
+      submission,
+      dossier,
+      dossier.dossierCode,
+      'ectd',
+      sequence,
+      entries,
+      'Import de la séquence eCTD',
+    );
+  }
+
+  /** Archives, fichiers, validation et événements (assemblage ou import). */
+  private async finish(
+    ctx: RequestContext,
+    pkg: PackageRow,
+    submission: SubmissionRow,
+    dossier: DossierRow | undefined,
+    top: string,
+    format: 'ectd' | 'non_ectd',
+    sequence: string | undefined,
+    entries: TreeEntry[],
+    reason: string,
+  ): Promise<PackageRow> {
     const zip = buildZip(entries);
     const targz = buildTarGz(entries);
     const now = this.p.clock.now();
@@ -168,7 +286,7 @@ export class PackageService {
       worm,
     });
     return write(this.p, ctx, null, undefined, async (tctx) => {
-      const target = await editablePackage(this.p, this.store, tctx, pkg, 'Assemblage du paquet');
+      const target = await editablePackage(this.p, this.store, tctx, pkg, reason);
       const files: PackageFileRow[] = entries.map((e) => {
         const [source, fileRef] = e.sourceId.split(':');
         const pdf = e.mime === 'application/pdf' ? inspectPdf(e.bytes) : undefined;
@@ -190,13 +308,15 @@ export class PackageService {
                 isSearchable: pdf.isSearchable,
               }
             : {}),
-          ...(source && source !== 'rep' ? { sourceDocumentVersionId: source as UUID } : {}),
+          ...(source && source !== 'rep' && source !== 'ectd'
+            ? { sourceDocumentVersionId: source as UUID }
+            : {}),
         };
       });
       const assembled: PackageRow = {
         ...target,
-        format: body.format,
-        ...(body.sequence ? { sequence: body.sequence } : {}),
+        format,
+        ...(sequence ? { sequence } : {}),
         topLevelFolder: top,
         zipRef: zipStored.fileId,
         tarGzRef: tarStored.fileId,
@@ -211,7 +331,7 @@ export class PackageService {
         submission,
         ...(dossier ? { dossier } : {}),
         topLevelFolder: top,
-        format: body.format,
+        format,
         entries,
       });
       const runs = await persistRuns(this.p, this.store, tctx, target.id, results);
@@ -232,7 +352,7 @@ export class PackageService {
           zipSha256: zipStored.sha256,
           rulesets: runs.map((r) => `${r.run.rulesetCode}@${r.run.rulesetVersion}:${r.run.result}`),
         },
-        reason: 'Assemblage et validation du paquet',
+        reason,
         metadata: { findings: runs.flatMap((r) => r.findings.map((f) => f.ruleCode)) },
       });
       const payload = {

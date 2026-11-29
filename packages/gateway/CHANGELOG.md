@@ -2,6 +2,11 @@
 
 ## Non publié
 
+### [M6-10] Séquence eCTD
+
+- `validation/ectd` : `validateEctdSequence`, `sequenceOf`, `extractZip` (stocké et deflate,
+  chemins dangereux refusés), catalogue `ECTD_CATALOGUE` (règles confirmées et à confirmer).
+
 ### [M6-09] Contrôles PDF
 
 - `validation/pdf` : `inspectPdf` (analyseur lexical derrière `PdfInspector`, flux

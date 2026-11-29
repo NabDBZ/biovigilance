@@ -22,7 +22,7 @@ import { DossierService } from './dossiers/dossier.service.js';
 import { RepXmlService } from './packages/rep.service.js';
 import { ValidationService } from './packages/validation.service.js';
 import { biovigilRuleset } from './packages/biovigil-rules.js';
-import { nonEctdRuleset } from './packages/hc-rules.js';
+import { ectdRuleset, nonEctdRuleset } from './packages/hc-rules.js';
 import { pdfRuleset } from './packages/pdf-rules.js';
 import type { PackageRuleset } from './packages/validator.js';
 
@@ -78,6 +78,7 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const rulesets: PackageRuleset[] = [
     biovigilRuleset,
     nonEctdRuleset(deps.platform, rep, options),
+    ectdRuleset(deps.platform, rep),
     pdfRuleset,
   ];
   const packages = new PackageService(deps.platform, deps.store, rulesets);

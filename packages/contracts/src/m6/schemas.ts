@@ -388,6 +388,9 @@ export const m6RepXmlAnalysisSchema = z
   })
   .strict();
 
+/** Corps de `POST /packages/{id}/ectd-sequence` : ZIP d'une séquence produite par un outil externe. */
+export const m6ImportEctdSequenceBodySchema = z.object({ file: m6FileRefSchema }).strict();
+
 /** Corps de `POST /packages/{id}/assemble`. */
 export const m6AssemblePackageBodySchema = z
   .object({ format: m6DossierFormatSchema, sequence: m6SequenceSchema.optional() })

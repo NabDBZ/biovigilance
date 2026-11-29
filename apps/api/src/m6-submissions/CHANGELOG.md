@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### [M6-10] Séquence eCTD
+
+- `POST /packages/{id}/ectd-sequence` : ZIP d'une séquence produite par un outil externe, repris
+  tel quel (chaque fichier en WORM, XML REP ajoutés à la racine de la séquence au besoin), puis
+  archives et validation.
+- Jeu `HC_ECTD` (`bv-1-draft`) : dossier de premier niveau, chemins ≤ 200, séquence attendue
+  (`lastSequence + 1`) ; `index.xml`, `index-md5.txt` et module 1 canadien **à confirmer** :
+  avertissements tant que `m6.ectd.rules_confirmed` n'est pas approuvé (QO-27), erreurs ensuite.
+  `BIOVIGIL_PRE` ne double plus ces contrôles.
+
 ### [M6-09] Contrôles PDF
 
 - Jeu `PDF` (`bv-1`) sur chaque PDF du paquet ; version, nombre de pages, signets et texte

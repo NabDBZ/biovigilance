@@ -5,8 +5,17 @@
  *
  * @packageDocumentation
  */
-import { M6_FLAG_NONECTD_EXTENSIONS_CONFIRMED } from '@biovigil/contracts/m6';
-import { NONECTD_RULESET_VERSION, validateNonEctd, type RuleFinding } from '@biovigil/gateway';
+import {
+  M6_FLAG_ECTD_RULES_CONFIRMED,
+  M6_FLAG_NONECTD_EXTENSIONS_CONFIRMED,
+} from '@biovigil/contracts/m6';
+import {
+  ECTD_RULESET_VERSION,
+  NONECTD_RULESET_VERSION,
+  validateEctdSequence,
+  validateNonEctd,
+  type RuleFinding,
+} from '@biovigil/gateway';
 import type { M6ModuleOptions } from '../common/options.js';
 import type { M6Platform } from '../common/platform.js';
 import type { RepXmlService } from './rep.service.js';
@@ -54,6 +63,35 @@ export function nonEctdRuleset(
         ...(await repFindings(rep, input)),
       ];
       return { rulesetCode: 'HC_NONECTD', rulesetVersion: NONECTD_RULESET_VERSION, findings };
+    },
+  };
+}
+
+/**
+ * Jeu `HC_ECTD` (lot M6-10) : séquence eCTD (dossier de premier niveau, chemins, séquence
+ * attendue ; `index.xml`, `index-md5.txt`, module 1 canadien à confirmer sous
+ * `m6.ectd.rules_confirmed`, QO-27) et XML REP.
+ */
+export function ectdRuleset(p: M6Platform, rep: RepXmlService): PackageRuleset {
+  return {
+    code: 'HC_ECTD',
+    applies: (input) => input.format === 'ectd',
+    async run(input) {
+      const rulesConfirmed = await p.settings.flag(M6_FLAG_ECTD_RULES_CONFIRMED);
+      const expectedSequence = String((input.dossier?.lastSequence ?? -1) + 1).padStart(4, '0');
+      const tree = {
+        topLevelFolder: input.topLevelFolder,
+        files: input.entries.map((e) => ({ path: e.path, size: e.bytes.length, bytes: e.bytes })),
+      };
+      const findings = [
+        ...validateEctdSequence(tree, {
+          dossierCode: input.topLevelFolder,
+          expectedSequence,
+          rulesConfirmed,
+        }),
+        ...(await repFindings(rep, input)),
+      ];
+      return { rulesetCode: 'HC_ECTD', rulesetVersion: ECTD_RULESET_VERSION, findings };
     },
   };
 }
