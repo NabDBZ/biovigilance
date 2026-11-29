@@ -659,7 +659,7 @@ export class AuthorizationService {
   async clockEvent(ctx: RequestContext, id: string, body: unknown) {
     const b = parseInput(m5ClockEventBodySchema, body);
     const r = await this.require(id);
-    return write(this.p, ctx, 'm5.authorization.transition', undefined, async (tctx) => {
+    return write(this.p, ctx, 'm5.authorization.write', undefined, async (tctx) => {
       const at = new Date(b.at);
       const next = { ...r, updatedAt: this.p.clock.now() };
       if (b.kind === 'resume' || b.kind === 'response') {

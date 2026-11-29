@@ -122,7 +122,7 @@ export class ReferenceService {
   }
 
   async list(ctx: RequestContext, kind: ReferencePath, code?: string) {
-    await read(this.p, ctx, 'm5.authorization.read');
+    await read(this.p, ctx, 'm5.dashboard.read');
     const rows = await (
       this.table(kind) as { list(w?: { code?: string }): Promise<AnyRow[]> }
     ).list(code ? { code } : undefined);
