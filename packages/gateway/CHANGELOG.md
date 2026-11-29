@@ -2,6 +2,17 @@
 
 ## Non publié
 
+### [M6-13a] Codec AS2 et formats simulés (pour le simulateur)
+
+- `as2/mime.ts`, `as2/smime.ts`, `as2/message.ts` (RFC 4130) avec `node-forge` 1.4.0 : envoi
+  signé (PKCS#7 détaché, SHA-256) puis chiffré (enveloped-data AES-256-CBC ; 3DES possible),
+  vérification de signature PKCS#7 (non fournie par `node-forge` : condensé `messageDigest` +
+  signature RSA des attributs signés), déchiffrement, MIC (`base64, sha-256`), MDN
+  `multipart/report` signé et son analyse ; identités **de test** auto-signées (X.509 v3,
+  1 an).
+- `acks/simulated.ts` : format de test `BIOVIGIL-SIMULATOR/1` des accusés FDA, _ACK Receipt_ HC et
+  rapports de validation (formats réels à confirmer).
+
 ### [M6-12] Contrat de la file d'envoi
 
 - `queue.ts` : `M6TransmissionProcessor` (implémenté par l'API), `M6DispatchOutcome`,

@@ -6,3 +6,7 @@
 export * from './gate.js';
 export * from './queue.js';
 export * from './as2/transport.js';
+export * from './as2/mime.js';
+export * from './as2/smime.js';
+export * from './as2/message.js';
+export * from './acks/simulated.js';

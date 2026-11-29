@@ -1,0 +1,17 @@
+# Simulateur M6 (FDA ESG / HC / CVP) pour la CI et INT-01 — boucle locale seulement, aucune
+# transmission réelle. Construire depuis la racine du dépôt :
+#   docker compose -f tools/m6-simulator/docker-compose.yml up --build
+# (Docker n'est pas disponible dans l'environnement des agents : non exécuté ici.)
+services:
+  m6-simulator:
+    build:
+      context: ../..
+      dockerfile: tools/m6-simulator/Dockerfile
+    network_mode: host
+    environment:
+      M6_SIM_PORT: '4080'
+      M6_SIM_INBOUND_URL: 'http://127.0.0.1:3000/api/v1/m6/inbound/as2'
+      M6_SIM_PARTNER_CERT: /certs/biovigil.cert.pem
+      M6_SIM_CERT_DIR: /certs
+    volumes:
+      - ./.m6-sim:/certs
