@@ -1,5 +1,12 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M2-01] Schéma de M2 (rapports périodiques et signaux)
+
+- `schema/m2.prisma` : transcription de M2 §5 (19 modèles, 37 énumérations), sans relation Prisma vers `core.prisma` ; suppression logique sur tous les modèles.
+- Migration `20261129200000_m2_01_init` : DDL généré, 72 clés étrangères `_xfk` (substances, users, partners, documents, document_versions, deadlines, submissions, signatures, search_records, file_objects) et entre tables M2 ; contrôles (périodes ordonnées, méthode d'exposition obligatoire, hors portée motivé, rapport final signé et conclu, cycle de veille ≤ 72 h, formats des numéros) ; déclencheur anti-chevauchement des périodes d'un calendrier ; instantanés de compilation et exécutions de veille en ajout seulement ; DELETE et TRUNCATE refusés sur les 19 tables.
+- Écarts : les « → Attachment » de la spec référencent `file_objects` (aucune API d'Attachment publiée) ; l'exclusion des chevauchements est un déclencheur au lieu de `EXCLUDE USING gist` (btree_gist non déclarée par `core.prisma`).
+- `seed/m2/` : 13 autorités étrangères nommées par la spec M2 (§11), idempotent. **La liste officielle S14 (22 autorités) n'a pas pu être consultée** : les 9 autres restent à saisir par le paramétrage (M2-15). Aucun script `package.json` ajouté (fichier de M0) : `tsx seed/m2/index.ts`.
+
 ## Non publié — [M0-59c] Corrections de contrat pour la démo D2
 
 - Migration `20261129030000_m0_59c_contrats_d2` : `audit_events.metadata` (objet, seulement en `schema_version >= 2`), `audit_anchors.file_id` (FK `file_objects`, `RESTRICT`), `event_outbox.actor_kind` (`ActorType`), `document_links.deleted_at`/`deleted_by`/`delete_reason` (renseignés ensemble, motif non vide). Aucune dérive du schéma.
