@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M4-11] Gabarits documentaires
+
+- `documents/templates.ts` : les gabarits du §10 (ERS, FRM-0356 — gabarit Biomed en attendant le
+  formulaire officiel, P-14 —, stratégie, lettre de rappel, formulaire de retour, rapport final,
+  champs HPS a) à l), avis C.01.014.7 et C.01.014.71, perte ou vol, transaction douteuse, rapport
+  mensuel XLSX + PDF en unités et mg, rapport « néant », demande et déclaration de destruction avec
+  signature manuscrite numérisée, commande écrite) en FR et en EN ; rendu refusé pour une valeur
+  qui ressemble à une PII dans un gabarit sans PII (§12-6).
+- `M4DocumentDataService` : FRM-0356 prérempli (`GET /recalls/{id}/frm0356?lang=`) et déclaration
+  de perte ou de vol depuis l'incident seulement (`GET /rsd/incidents/{id}/report?lang=`).
+- Écart : gabarits en TypeScript dans `apps/api/src/m4-recalls/documents/` et non dans
+  `packages/documents/templates/m4/` (paquet de M0 sans sous-chemin d'export pour des gabarits).
+
 ### API REST, montage et intégration M6 (lots M4-05 à M4-14, M4-21)
 
 - Contrôleurs `/api/v1/m4` (plaintes, ERS, rappels, destinataires, efficacité, réconciliation,

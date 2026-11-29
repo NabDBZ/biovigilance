@@ -51,6 +51,12 @@ export class RecallsController {
     return m4RecallSchema.parse(await this.s.recalls.get(toServiceContext(req), idOf(p)));
   }
 
+  @Get(':id/frm0356')
+  @RequirePermission('m4.recall.read')
+  frm0356(@Param() p: unknown, @Query() q: { lang?: string }, @Req() req: unknown) {
+    return this.s.documents.frm0356(toServiceContext(req), idOf(p), q.lang === 'en' ? 'en' : 'fr');
+  }
+
   @Post(':id/hc-reports')
   @HttpCode(201)
   @RequirePermission('m4.recall.communicate')

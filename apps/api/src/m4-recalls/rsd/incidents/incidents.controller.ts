@@ -90,6 +90,16 @@ export class RsdIncidentsController {
     return m4RsdIncidentSchema.parse(await this.s.rsd.close(toServiceContext(req), idOf(p), body));
   }
 
+  @Get('incidents/:id/report')
+  @RequirePermission('m4.rsd_incident.read')
+  report(@Param() p: unknown, @Query() q: { lang?: string }, @Req() req: unknown) {
+    return this.s.documents.lossTheftReport(
+      toServiceContext(req),
+      idOf(p),
+      q.lang === 'en' ? 'en' : 'fr',
+    );
+  }
+
   @Get('incidents/:id/deadlines-to-waive')
   @RequirePermission('m4.rsd_incident.read')
   waivable(@Param() p: unknown) {

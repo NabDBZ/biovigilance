@@ -15,6 +15,7 @@ import { RecallService } from './recalls/core/recall.service.js';
 import { ConsigneeService } from './recalls/consignees/consignee.service.js';
 import { RecallCloseoutService } from './recalls/closeout/closeout.service.js';
 import { RsdIncidentService } from './rsd/incidents/incident.service.js';
+import { M4DocumentDataService } from './documents/document-data.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -44,6 +45,7 @@ export interface M4Services {
   consignees: ConsigneeService;
   closeout: RecallCloseoutService;
   rsd: RsdIncidentService;
+  documents: M4DocumentDataService;
 }
 
 /** Construit les services de M4. */
@@ -78,6 +80,7 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     recalls,
     consignees,
     rsd,
+    documents: new M4DocumentDataService(platform, store),
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),
