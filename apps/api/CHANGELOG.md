@@ -33,3 +33,14 @@
 - Variables : `WEB_BASE_URL`, `OIDC_REDIRECT_URI`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`,
   `ENTRA_TENANT_ID`, `ENTRA_MFA_AUTH_CONTEXT`, `AUTH_EVENT_HMAC_KEY` (les trois premières
   d'Entra ID exigées en mode `entra-id`).
+
+### M0-46 Service de tâches
+
+- `TasksModule.forRoot({ taskTypes? })` (`src/m0-core/tasks`) : `PrismaTaskService`
+  (`@biovigil/tasks`) construit avec la base, l'audit et le bus de `CoreModule` (refus de
+  démarrer sans eux) ; rôles des files lus en base (`PrismaAuthzService.effectiveAccess`).
+- `GET /api/v1/m0/tasks/my`, `/tasks/today` (« À faire aujourd'hui »), `/tasks/overdue`,
+  `/tasks/{id}` (session) ; `POST /tasks` et `/tasks/{id}/assign` (`core.task.assign`) ;
+  `POST /tasks/{id}/claim`, `/block`, `/complete`, `/cancel` (session, contrôle de la ressource
+  par le service).
+- Le module n'est pas encore monté par `main.ts` (audit et bus réels non assemblés au démarrage).
