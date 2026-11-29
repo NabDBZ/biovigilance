@@ -2,6 +2,40 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-27] Génération, envoi, ACK, rapprochement — 2026-11-29
+
+### Ajouté
+
+- `submission/e2b-mapper.ts` : version de cas → modèle canonique `@biovigil/e2b` (C, D, E, F, G,
+  H ; codes E2B ; dates partielles HL7) sans déchiffrer de PII (champs chiffrés en `MSK`, QO-07).
+- `submission/submission.service.ts` (`IcsrSubmissionService`) : génération et validation par
+  `buildHcMessage` (profil Santé Canada, `HC_CV_FORMAT` = R2 par défaut, QO-01 ; XSD pour R3),
+  XML déposé (WORM) et remis comme version de document ; message précédent `superseded` ;
+  signature `submitted` du `pv_head` sur l'instantané du message (INT-04) ; `POST
+  /api/v1/m6/submissions` par le compte de service de M1 avec l'échéance de 15 jours (INT-02,
+  idempotent sur `icsr-message:<id>`) ; abonnements `submission.transmission.sent` (cas
+  `submitted`, `icsr.case.submitted`, `M1_HC_ACK_EXPECTED_2BD`), `submission.transmission.failed`
+  (tâche critique), `submission.e2b.ack_received` (rapprochement ; AA → `markMet` avec `metAt =
+  hcOfficialReceiptAt`, INT-03, cas `acknowledged` ; AE/AR → tâche critique, `M1_HC_ACK_REJECT_
+  RESUBMIT_1BD` plafonnée, cas `submission_rejected`) ; idempotence (livraison au moins une fois).
+- `submission/message-store.ts` (port `IcsrMessageRepository`, mémoire), `ports.ts` (client M6,
+  dépôt du XML, lecture des ACK), `subscriptions.ts`, `submission.controller.ts` (routes
+  `m1GenerateMessage`, `m1GetMessage`, `m1CreateSubmitSignChallenge`, `m1SubmitMessage`, et `GET
+  /cases/{id}/messages`), `M1IcsrModuleConfig.submission`.
+- `CaseService.applySystemTransition` (transition système dans une transaction ouverte) ;
+  `M1DeadlineScheduler.markAcknowledged(…, metAt)`.
+- Banc D2 en processus (`submission/test-support/bed.ts` : M1 + M6 sur un même cœur) ;
+  acceptation `soumission-e2b.{feature,acceptance.test.ts}` de bout en bout sur le simulateur M6
+  (AS2 signé et chiffré, MDN, ACK AA/AE/AR) : REQ-M1-002, REQ-M1-019, REQ-M1-037, REQ-M1-039.
+
+### Écarts
+
+- L'ACK est stocké par M6 sous sa forme AS2 chiffrée : M1 ne peut pas relire ACK.B (numéro AER) ;
+  il retient le code et la réception officielle portés par `submission.e2b.ack_received`
+  (rapprochement par N.1.2 fait par M6). Demande `2026-11-29-m1-m6-ack-payload.md`.
+- `GET /messages/{id}/xml` non livré ; `GET /cases/{id}/messages` hors `M1_ROUTES`.
+- Destination `LICENSOR` refusée (lot M1-29).
+
 ## [M0-59c] Adaptation aux contrats 0.3.0 — 2026-11-29
 
 ### Modifié

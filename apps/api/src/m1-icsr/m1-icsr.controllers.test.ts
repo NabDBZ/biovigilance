@@ -20,6 +20,7 @@ import { InMemoryMeddraFileSource } from './meddra/meddra.service.js';
 import { InMemoryMeddraStore } from './meddra/store.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
 import { RepositoryMeddraUsageSource } from './meddra/upversion/usage.js';
+import { InMemoryIcsrMessageRepository } from './submission/message-store.js';
 import { SYNTH_BIOMED_ORG, createM1TestBed } from './test-support/setup.js';
 
 function req(ctx: RequestContext) {
@@ -56,6 +57,14 @@ describe('Contrôleurs REST de M1', () => {
             mailbox: new InMemoryMailbox(),
             attachments: new InMemoryIntakeAttachmentStore(t.platform),
             ledger: new InMemoryIntakeIngestLedger(),
+          },
+          submission: {
+            messages: new InMemoryIcsrMessageRepository(),
+            m6: {
+              create: () => Promise.reject(new Error('M6 non branché')),
+            },
+            documents: { deposit: () => Promise.reject(new Error('dépôt non branché')) },
+            ackFiles: { read: () => Promise.reject(new Error('lecture non branchée')) },
           },
         }),
       ],

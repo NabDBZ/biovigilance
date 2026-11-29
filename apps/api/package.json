@@ -22,6 +22,7 @@
     "@biovigil/db": "workspace:*",
     "@biovigil/deadlines": "workspace:*",
     "@biovigil/documents": "workspace:*",
+    "@biovigil/e2b": "workspace:*",
     "@biovigil/esign": "workspace:*",
     "@biovigil/events": "workspace:*",
     "@biovigil/gateway": "workspace:*",
@@ -43,7 +44,6 @@
   "devDependencies": {
     "@biovigil/audit": "workspace:*",
     "@biovigil/config-eslint": "workspace:*",
-    "@biovigil/e2b": "workspace:*",
     "@biovigil/events": "workspace:*",
     "@biovigil/m6-simulator": "workspace:*",
     "@biovigil/testing": "workspace:*",

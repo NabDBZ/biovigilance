@@ -27,5 +27,6 @@ export * from './meddra/index.js';
 export * from './intake/index.js';
 export * from './narrative/index.js';
 export * from './causality/index.js';
+export * from './submission/index.js';
 export * from './m1-icsr.controllers.js';
 export * from './m1-icsr.module.js';
