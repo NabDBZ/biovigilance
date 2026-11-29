@@ -2,6 +2,11 @@
 
 ## Non publié
 
+### [M6-07] Assembleur
+
+- `assembler/tree.ts` : `planPackageTree`, `transactionRoot`, `normalizeFileName` (minuscules,
+  `[a-z0-9._-]`, noms uniques), `treeManifest` (SHA-256 et MD5).
+
 ### [M6-06] XML REP
 
 - `rep/index.ts` : `analyzeRepXml` (I06, I08, I09, I11, nom `rt-*.xml`, cohérence avec le

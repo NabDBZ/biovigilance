@@ -14,10 +14,9 @@ import type { M6Store } from '../store/store.js';
 /** États dans lesquels un paquet peut être préparé (import REP, assemblage). */
 const PREPARABLE = ['draft', 'assembled', 'validated', 'validation_failed'] as const;
 
-/** Vrai si le paquet porte déjà des fichiers ou des validations (à versionner). */
-async function hasContent(store: M6Store, pkg: PackageRow): Promise<boolean> {
-  if (pkg.fileCount > 0) return true;
-  return (await store.listValidationRuns(pkg.id)).length > 0;
+/** Vrai si le paquet est déjà assemblé (à versionner). */
+async function hasContent(_store: M6Store, pkg: PackageRow): Promise<boolean> {
+  return pkg.fileCount > 0 || pkg.status !== 'draft';
 }
 
 /** Renvoie le paquet à modifier : lui-même s'il est vierge, sinon une nouvelle version. */

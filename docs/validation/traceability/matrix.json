@@ -10493,6 +10493,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
           "type": "unit",
           "executable": true,
@@ -10619,6 +10625,18 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet non-eCTD avec XML RT",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/mode-paquet.feature::Scénario: Parcours complet sans AS2",
           "type": "acceptance",
           "executable": false,
@@ -10626,6 +10644,12 @@
         },
         {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-013 / REQ-M6-017 : chemin ≤ 200 et nom ≤ 64 caractères",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-013 dossier de premier niveau ; séquence seulement en eCTD",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -10705,9 +10729,21 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet non-eCTD avec XML RT",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -10816,6 +10852,12 @@
         },
         {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-017 : numéro de dossier contrôlé (I08)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-017 noms normalisés en minuscules et uniques",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -11295,6 +11337,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet déterministe",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Intégrité et conservation de la preuve",
           "type": "acceptance",
           "executable": false,
@@ -11308,6 +11356,12 @@
         },
         {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-037 : paquet signé immuable (fichiers compris) ; seul `superseded` est permis",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-037 déterministe : même entrée = même manifeste = même archive",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -14917,6 +14971,24 @@
       "reqCodes": ["REQ-M6-015", "REQ-M6-017"]
     },
     {
+      "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-07-assembler.test.ts",
+      "title": "@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01)",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-07-assembler.test.ts",
+      "title": "@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-015"]
+    },
+    {
       "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
       "type": "unit",
       "executable": true,
@@ -17910,6 +17982,24 @@
       "reqCodes": ["REQ-M6-014"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet déterministe",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/assembleur.feature",
+      "title": "Scénario: Paquet déterministe",
+      "reqCodes": ["REQ-M6-037"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet non-eCTD avec XML RT",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/assembleur.feature",
+      "title": "Scénario: Paquet non-eCTD avec XML RT",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-015"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/canal-cvp.feature::Plan du scénario: ACK E2B rejeté",
       "type": "acceptance",
       "executable": false,
@@ -20644,6 +20734,33 @@
       "filePath": "packages/gateway/test/as2-codec.test.ts",
       "title": "@REQ-M6-006 aller : signé (SHA-256) puis chiffré, décodé et vérifié par le partenaire",
       "reqCodes": ["REQ-M6-006"]
+    },
+    {
+      "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-013 dossier de premier niveau ; séquence seulement en eCTD",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/assembler-tree.test.ts",
+      "title": "@REQ-M6-013 dossier de premier niveau ; séquence seulement en eCTD",
+      "reqCodes": ["REQ-M6-013"]
+    },
+    {
+      "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-017 noms normalisés en minuscules et uniques",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/assembler-tree.test.ts",
+      "title": "@REQ-M6-017 noms normalisés en minuscules et uniques",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-037 déterministe : même entrée = même manifeste = même archive",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/assembler-tree.test.ts",
+      "title": "@REQ-M6-037 déterministe : même entrée = même manifeste = même archive",
+      "reqCodes": ["REQ-M6-037"]
     },
     {
       "key": "packages/gateway/test/assembler.test.ts::it::@REQ-M6-013 ZIP : déterministe, entrées triées, CRC et contenu exacts",

@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import type { UUID } from '@biovigil/contracts';
 import { M6_REP_TEMPLATE_VERSIONS } from '@biovigil/gateway';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { seedDossier } from '../../src/m6-submissions/test-support/fixtures.js';
+import { seedDossier, synthRtXml } from '../../src/m6-submissions/test-support/fixtures.js';
 import { startM6TestApp, type M6TestApp } from '../../src/m6-submissions/test-support/http.js';
 import { createM6TestBed, type M6TestBed } from '../../src/m6-submissions/test-support/setup.js';
 
@@ -15,9 +15,7 @@ const M2 = JSON.stringify({
   permissions: ['m6.submission.request', 'm6.submission.read'],
 });
 
-/** XML RT synthétique (seuls `product_name`, `company_id`, `software_version` viennent de la spec). */
-export const synthRt = (code: string, version: string = M6_REP_TEMPLATE_VERSIONS.rt) =>
-  `<?xml version="1.0"?><synth_rt><software_version>${version}</software_version><company_id>123456</company_id><product_name>PRODUIT SYNTH</product_name><x>${code}</x></synth_rt>`;
+const synthRt = synthRtXml;
 
 describe('M6-06 — XML REP', () => {
   let t: M6TestBed;

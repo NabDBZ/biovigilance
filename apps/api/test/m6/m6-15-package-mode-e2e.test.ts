@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import type { UUID } from '@biovigil/contracts';
 import { buildSimulatedAck, listZip } from '@biovigil/gateway';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { seedDossier } from '../../src/m6-submissions/test-support/fixtures.js';
+import { importSynthRt, seedDossier } from '../../src/m6-submissions/test-support/fixtures.js';
 import { startM6TestApp, type M6TestApp } from '../../src/m6-submissions/test-support/http.js';
 import { createM6TestBed, type M6TestBed } from '../../src/m6-submissions/test-support/setup.js';
 
@@ -74,6 +74,8 @@ describe('M6-15 — mode paquet à télécharger (sans AS2)', () => {
     );
     expect(c.deliveryMode).toBe('package');
     const packageId = c.package.id;
+    // 1 bis. XML RT du modèle REP (REQ-M6-001 : pas de transaction REP sans RT).
+    await importSynthRt(t, packageId, 'p123456');
 
     // 2. Assemblage (archives déterministes, manifeste, contrôles BioVigil).
     const assembled = await call('POST', `/packages/${packageId}/assemble`, RA, {
@@ -82,7 +84,7 @@ describe('M6-15 — mode paquet à télécharger (sans AS2)', () => {
     expect(assembled.status).toBe(200);
     expect(await json<{ status: string; fileCount: number }>(assembled)).toMatchObject({
       status: 'validated',
-      fileCount: 1,
+      fileCount: 2,
     });
 
     // 3. Signature `submitted` du manifeste (défi + jeton OIDC frais).
@@ -109,7 +111,10 @@ describe('M6-15 — mode paquet à télécharger (sans AS2)', () => {
     expect(dl.status).toBe(200);
     expect(dl.headers.get('content-type')).toBe('application/zip');
     const zip = Buffer.from(await dl.arrayBuffer());
-    expect(listZip(zip).map((e) => e.path)).toEqual(['p123456/doc-001-v1-0.pdf']);
+    expect(listZip(zip).map((e) => e.path)).toEqual([
+      'p123456/doc-001-v1-0.pdf',
+      'p123456/rt-p123456.xml',
+    ]);
     expect(t.core.audit.all().some((a) => a.entityId === packageId && a.action === 'export')).toBe(
       true,
     );

@@ -559,7 +559,6 @@ export const M6_ROUTES: readonly ApiRouteDef[] = [
     access: 'm6.package.sign',
     params: id,
     ok: s.m6SignChallengeResponseSchema,
-    status: 201,
     errors: [...WRITE_ERRORS, LOCK_ERROR],
     tag: 'packages',
   }),

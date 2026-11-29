@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### [M6-07] Assembleur de paquet
+
+- `PackageService.assemble` : arborescence `planPackageTree` (dossier de premier niveau,
+  séquence `nnnn` en eCTD seulement, noms normalisés), XML RT et PI inclus (`rt-<dossier>.xml`),
+  archives déterministes, puis validation par jeux de règles (`PackageRuleset`, exécutions
+  enregistrées : `M6ValidationRun`/`M6ValidationFinding`). Réassemblage : nouvelle version
+  (`editablePackage`). Paquet sans dossier conservé (décision M4-23).
+- `BIOVIGIL_PRE` v1 : chemins et dossier de premier niveau (C05), paquet vide, séquence eCTD
+  attendue (`BV-SEQ-01`), XML RT exigé pour `HC_MHPD`/`HC_PDD` (`BV-REP-01`, REQ-M6-001).
+- Écart : le manifeste reste un JSON canonique scellé (le PDF/A du manifeste et du rapport
+  dépend du moteur de rendu de M0).
+
 ### [M6-06] Import et contrôle du XML REP
 
 - `RepXmlService` : `POST /packages/{id}/rep-xml` (RT ou PI déjà téléversé ; SHA-256 contrôlé ;

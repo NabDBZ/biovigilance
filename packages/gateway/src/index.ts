@@ -18,3 +18,4 @@ export * from './cvp/index.js';
 export * from './assembler/index.js';
 export * from './validation/finding.js';
 export * from './rep/index.js';
+export * from './assembler/tree.js';

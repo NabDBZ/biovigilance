@@ -21,7 +21,17 @@ import {
   submissionPackageValidationFailed,
   type M6ArchiveFormat,
 } from '@biovigil/contracts/m6';
-import { buildTarGz, buildZip, checkPaths, digests, type ArchiveEntry } from '@biovigil/gateway';
+import {
+  buildTarGz,
+  buildZip,
+  planPackageTree,
+  type TreeEntry,
+  type TreeInput,
+} from '@biovigil/gateway';
+import { biovigilRuleset } from '../../packages/biovigil-rules.js';
+import { editablePackage } from '../../packages/editable.js';
+import { repFileName } from '../../packages/rep.service.js';
+import { persistRuns, runRulesets, type PackageRuleset } from '../../packages/validator.js';
 import {
   audit,
   m6Fail,
@@ -37,14 +47,6 @@ import {
 import { buildManifest, manifestSha256 } from '../../packages/manifest.js';
 import type { PackageFileRow, PackageRow } from '../../store/model.js';
 import type { M6Store } from '../../store/store.js';
-
-/** Extension par type MIME (nom de fichier normalisé dans le paquet). */
-const EXT: Record<string, string> = {
-  'application/pdf': 'pdf',
-  'application/xml': 'xml',
-  'text/xml': 'xml',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
-};
 
 /**
  * Canaux sans dossier réglementaire (avis par courriel au ROEB, au BSC, à la RAMQ, au ministre ;
@@ -74,6 +76,8 @@ export class PackageService {
   constructor(
     private readonly p: M6Platform,
     private readonly store: M6Store,
+    /** Jeux de règles avant envoi (BioVigil par défaut ; non-eCTD, PDF, eCTD : M6-08 à M6-10). */
+    private readonly rulesets: readonly PackageRuleset[] = [biovigilRuleset],
   ) {}
 
   private async requirePackage(id: UUID): Promise<PackageRow> {
@@ -82,13 +86,16 @@ export class PackageService {
     return pkg;
   }
 
-  /** `POST /packages/{id}/assemble` : archives, manifeste, contrôles BioVigil. */
+  /**
+   * `POST /packages/{id}/assemble` : arborescence (M6-07), archives déterministes, manifeste,
+   * puis validation avant envoi par les jeux de règles applicables (BioVigil, non-eCTD v5.3,
+   * PDF, eCTD). Un paquet déjà assemblé reçoit une nouvelle version (aucune réécriture).
+   */
   async assemble(ctx: RequestContext, packageId: UUID, raw: unknown): Promise<PackageRow> {
     const body = parseM6Input(m6AssemblePackageBodySchema, raw);
     await this.p.authz.assert(ctx, 'm6.package.prepare');
     const pkg = await this.requirePackage(packageId);
     if (pkg.lockedAt) m6Fail('PACKAGE_LOCKED', { packageId });
-    if (pkg.status !== 'draft') m6Fail('PACKAGE_INVALID_STATE', { packageId, status: pkg.status });
     const submission = await this.store.getSubmission(pkg.submissionId);
     if (!submission) m6Fail('SUBMISSION_NOT_FOUND', { submissionId: pkg.submissionId });
     const dossier = pkg.dossierId ? await this.store.getDossier(pkg.dossierId) : undefined;
@@ -99,8 +106,7 @@ export class PackageService {
       m6Fail('DOSSIER_NOT_FOUND', { packageId });
     }
     const top = dossier ? dossier.dossierCode : dossierlessFolder(submission.id);
-    const base = body.format === 'ectd' && body.sequence ? `${top}/${body.sequence}` : top;
-    const entries: (ArchiveEntry & { versionId: UUID; fileId: UUID; mime: string })[] = [];
+    const inputs: TreeInput[] = [];
     let n = 0;
     for (const versionId of submission.payloadDocumentVersionIds) {
       const version = await this.p.documents.getVersion(ctx, versionId);
@@ -118,16 +124,32 @@ export class PackageService {
         );
       }
       n += 1;
-      const ext = EXT[stored.mime] ?? 'bin';
-      entries.push({
-        path: `${base}/doc-${String(n).padStart(3, '0')}-v${version.version.replace('.', '-')}.${ext}`,
-        bytes,
-        versionId,
-        fileId: rendition.fileId,
+      inputs.push({
+        sourceId: `${versionId}:${rendition.fileId}`,
+        name: `doc-${String(n).padStart(3, '0')}-v${version.version.replace('.', '-')}`,
         mime: stored.mime,
+        bytes,
       });
     }
-    const findings = checkPaths(entries, top, body.format);
+    for (const [kind, ref] of [
+      ['rt', pkg.repRtFileRef],
+      ['pi', pkg.repPiFileRef],
+    ] as const) {
+      if (!ref) continue;
+      const stored = await this.p.storage.get(ctx, ref as UUID);
+      inputs.push({
+        sourceId: `rep:${ref}`,
+        name: repFileName(kind, top),
+        mime: 'application/xml',
+        bytes: await readAll(stored.stream),
+      });
+    }
+    let entries: TreeEntry[];
+    try {
+      entries = planPackageTree(top, body.format, body.sequence, inputs);
+    } catch {
+      m6Fail('PACKAGE_INVALID_STATE', { packageId, reason: 'sequence_required' });
+    }
     const zip = buildZip(entries);
     const targz = buildTarGz(entries);
     const now = this.p.clock.now();
@@ -144,56 +166,69 @@ export class PackageService {
       filename: `${top}.tar.gz`,
       worm,
     });
-    const files: PackageFileRow[] = entries.map((e) => {
-      const d = digests(e.bytes);
-      return {
-        id: newId(this.p.clock),
-        packageId,
-        relativePath: e.path.slice(0, 200),
-        fileName: (e.path.split('/').at(-1) ?? e.path).slice(0, 64),
-        bytes: e.bytes.length,
-        sha256: d.sha256,
-        md5: d.md5,
-        mime: e.mime,
-        fileRef: e.fileId,
-        sourceDocumentVersionId: e.versionId,
-      };
-    });
-    const errors = findings.filter((f) => f.severity === 'error').length;
-    const warnings = findings.length - errors;
-    const next: PackageRow = {
-      ...pkg,
-      format: body.format,
-      ...(body.sequence ? { sequence: body.sequence } : {}),
-      topLevelFolder: top,
-      zipRef: zipStored.fileId,
-      tarGzRef: tarStored.fileId,
-      archiveSha256: tarStored.sha256,
-      totalBytes: files.reduce((s, f) => s + f.bytes, 0),
-      fileCount: files.length,
-      status: errors ? 'validation_failed' : 'validated',
-    };
     return write(this.p, ctx, null, undefined, async (tctx) => {
+      const target = await editablePackage(this.p, this.store, tctx, pkg, 'Assemblage du paquet');
+      const files: PackageFileRow[] = entries.map((e) => {
+        const [source, fileRef] = e.sourceId.split(':');
+        return {
+          id: newId(this.p.clock),
+          packageId: target.id,
+          relativePath: e.path.slice(0, 200),
+          fileName: e.fileName.slice(0, 64),
+          bytes: e.bytes.length,
+          sha256: e.sha256,
+          md5: e.md5,
+          mime: e.mime,
+          ...(fileRef ? { fileRef } : {}),
+          ...(source && source !== 'rep' ? { sourceDocumentVersionId: source as UUID } : {}),
+        };
+      });
+      const assembled: PackageRow = {
+        ...target,
+        format: body.format,
+        ...(body.sequence ? { sequence: body.sequence } : {}),
+        topLevelFolder: top,
+        zipRef: zipStored.fileId,
+        tarGzRef: tarStored.fileId,
+        archiveSha256: tarStored.sha256,
+        totalBytes: files.reduce((sum, f) => sum + f.bytes, 0),
+        fileCount: files.length,
+        status: 'assembled',
+      };
+      const results = await runRulesets(this.rulesets, {
+        ctx,
+        pkg: assembled,
+        submission,
+        ...(dossier ? { dossier } : {}),
+        topLevelFolder: top,
+        format: body.format,
+        entries,
+      });
+      const runs = await persistRuns(this.p, this.store, tctx, target.id, results);
+      const errors = runs.reduce((sum, r) => sum + r.run.errorCount, 0);
+      const warnings = runs.reduce((sum, r) => sum + r.run.warningCount, 0);
+      const next: PackageRow = { ...assembled, status: errors ? 'validation_failed' : 'validated' };
       await this.store.insertPackageFiles(tctx, files);
       await this.store.updatePackage(tctx, next);
       await this.store.updateSubmission(tctx, { ...submission, status: 'packaging' });
       await audit(this.p, tctx, {
         action: 'update',
-        entity: m6Ref('submission_package', pkg.id),
-        before: { status: pkg.status },
+        entity: m6Ref('submission_package', next.id),
+        before: { status: target.status },
         after: {
           status: next.status,
           fileCount: next.fileCount,
           archiveSha256: next.archiveSha256 ?? null,
           zipSha256: zipStored.sha256,
+          rulesets: runs.map((r) => `${r.run.rulesetCode}@${r.run.rulesetVersion}:${r.run.result}`),
         },
-        reason: 'Assemblage du paquet',
-        metadata: { findings: findings.map((f) => f.ruleCode) },
+        reason: 'Assemblage et validation du paquet',
+        metadata: { findings: runs.flatMap((r) => r.findings.map((f) => f.ruleCode)) },
       });
       const payload = {
-        packageId: pkg.id,
-        submissionId: pkg.submissionId,
-        packageVersion: pkg.packageVersion,
+        packageId: next.id,
+        submissionId: next.submissionId,
+        packageVersion: next.packageVersion,
         errorCount: errors,
         warningCount: warnings,
         ...(next.archiveSha256 ? { archiveSha256: next.archiveSha256 } : {}),

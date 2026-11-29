@@ -143,3 +143,29 @@ export class FakeAs2Transport implements As2Transport {
 
 /** Identifiant synthétique. */
 export const synthId = (): UUID => randomUUID() as UUID;
+
+/**
+ * XML RT synthétique : seuls `product_name`, `company_id` et `software_version` sont des noms
+ * d'éléments cités par la spec ; le numéro de dossier est placé dans un élément arbitraire.
+ */
+export function synthRtXml(
+  dossierCode: string,
+  version = '2025-09-10',
+  companyId = '123456',
+): string {
+  return `<?xml version="1.0"?><synth_rt><software_version>${version}</software_version><company_id>${companyId}</company_id><product_name>PRODUIT SYNTH</product_name><x>${dossierCode}</x></synth_rt>`;
+}
+
+/** Dépose un XML RT synthétique et l'importe dans le paquet (lot M6-06). */
+export async function importSynthRt(t: M6TestBed, packageId: UUID, dossierCode: string) {
+  const file = await t.core.storage.put(t.system(), {
+    bytes: new TextEncoder().encode(synthRtXml(dossierCode)),
+    mime: 'application/xml',
+    filename: `rt-${dossierCode}.xml`,
+  });
+  return t.rep.import(t.as('regulatory_affairs'), packageId, {
+    kind: 'rt',
+    file,
+    fileName: `rt-${dossierCode}.xml`,
+  });
+}
