@@ -25,6 +25,14 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 - `deadlines/m5.ts` : 21 règles `M5_*` depuis `RULE_CODE_REGISTRY` (`offset_before`, `anchor` annuelle, `business_days`), gabarit `m5HcClockRule` (`M5_HC_CLOCK_<code>`), `M5_PENDING_RULES` (`M5_RSD_IMPORT_PERMIT_EXPIRY`, demande `2026-11-28-m5-formes-echeance`), `M5_RULE_VARIANTS`.
 - `M5_MANIFEST` : 28 abonnements (6 de la colonne 3, 22 de la colonne 4) ; lint des registres vert.
 
+### M7-04 Contrats de M7 (changeset `m7-contrats`)
+
+- `m7/` (sous-chemin `./m7` à exposer par M0) : énumérations (M7 §3, §5), DTO stricts (`/api/v1/m7` ; PII : textes libres des incidents Loi 25 et noms des inspecteurs, marqués `pii()` et masqués ; tableau GVP agrégé avec `asOf`), 89 routes `M7_ROUTES` (§7 ; sessions inspecteur déléguées à M0, `/inspector/unmask` retiré), 35 permissions `m7.*` (`employee` : changement, déviation, incident, formation ; comptes de service `m7.ci.sync`, `m7.release.gate`), 3 flags `m7.*`.
+- `events/m7/` : 26 événements, un fichier par préfixe (`validation`, `quality`, `training`, `inspection`, `privacy`, `continuity`).
+- `deadlines/m7.ts` : 17 règles `M7_*` depuis `RULE_CODE_REGISTRY`, barrières `M7_BARRIERS`, classe `M7_INCIDENT_REGISTER_RETENTION` (5 ans), `M7_PENDING_RULES` (`M7_NEW_HIRE_TRAINING`, demande `2026-11-28-m7-formes-echeance`), `M7_RULE_VARIANTS`.
+- `M7_MANIFEST` : 69 abonnements (13 de la colonne 3, 56 de la colonne 4) ; lint des registres vert.
+- `tools/contracts` : `lint:registry` collecte les sous-chemins `m2`, `m3`, `m5`, `m7` et lint les manifestes réels des 7 modules métier ; le test des outils exclut les règles en attente (`M5_PENDING_RULES`, `M7_PENDING_RULES`).
+
 ## 0.2.0 — M0-59b Contrats 0.2.0 : décisions de la vague 0 (2026-11-28)
 
 Publie les changesets `m0-05-catalogue-evenements`, `m1-01-contrats`, `m4-00-contrats`, `m6-02-contrats` et `m0-59b-contrats-0-2` (décisions de `docs/contract-requests/DECISIONS_2026-11-28.md`). Version **mineure** : ajouts compatibles (voir « Compatibilité »).
