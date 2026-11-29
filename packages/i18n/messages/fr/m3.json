@@ -4,6 +4,250 @@
     "description": "Recherches et tri de la littérature"
   },
   "nav": {
-    "main": "Veille bibliographique"
+    "main": "Veille bibliographique",
+    "section": "Veille bibliographique",
+    "dashboard": "Tableau de bord",
+    "strategies": "Stratégies",
+    "runs": "Exécutions",
+    "screening": "Tri",
+    "screeningL1": "Tri de niveau 1",
+    "cases": "Cas créés",
+    "periodSummary": "Synthèse de période"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "none": "—",
+    "yes": "Oui",
+    "no": "Non",
+    "ncbiNotice": "Données bibliographiques issues de PubMed (NCBI, National Library of Medicine). Le NCBI décline toute responsabilité quant à leur utilisation ; les résumés peuvent être protégés par le droit d’auteur de leurs éditeurs (usage interne de pharmacovigilance seulement).",
+    "errors": {
+      "FORBIDDEN": "Accès refusé.",
+      "NOT_FOUND": "Élément introuvable.",
+      "VALIDATION": "Données refusées : vérifiez les champs.",
+      "CONFLICT": "Conflit : l’élément a changé.",
+      "INVALID_STATE": "Action impossible dans l’état actuel.",
+      "NETWORK": "Service indisponible.",
+      "CONTRACT": "Réponse inattendue du service.",
+      "generic": "Une erreur est survenue."
+    },
+    "countdown": {
+      "none": "Aucune échéance",
+      "upcoming": {
+        "short": "J-{days}",
+        "full": "{days, plural, one {# jour restant} other {# jours restants}}"
+      },
+      "due_today": {
+        "short": "J0",
+        "full": "Échéance aujourd’hui"
+      },
+      "overdue": {
+        "short": "En retard",
+        "full": "En retard de {days, plural, one {# jour} other {# jours}}"
+      }
+    }
+  },
+  "dossiers": {
+    "kind": "Dossier",
+    "label": "Libellé",
+    "state": "État",
+    "due": "Échéance",
+    "owner": "Responsable",
+    "nextAction": "Prochaine action"
+  },
+  "kinds": {
+    "strategy": "Stratégie",
+    "run": "Exécution",
+    "screening_l1": "Tri L1",
+    "screening_l2": "Tri L2",
+    "case": "Issue ou cas",
+    "period_summary": "Synthèse de période",
+    "local_source": "Source locale"
+  },
+  "states": {
+    "draft": "Brouillon",
+    "in_review": "En revue",
+    "approved": "Approuvée",
+    "active": "Active",
+    "retired": "Retirée",
+    "scheduled": "Planifiée",
+    "running": "En cours",
+    "completed": "Terminée",
+    "failed": "En échec",
+    "manual_pending": "Import manuel attendu",
+    "cancelled": "Annulée",
+    "to_screen_l1": "À trier (L1)",
+    "to_screen_l2": "À trier (L2)",
+    "outcomes_pending_qhp": "Attente du PSQ",
+    "confirmed": "Confirmée",
+    "pending": "Transmission en attente",
+    "sent": "Transmis à M1",
+    "linked_existing": "Lié à un cas existant",
+    "ready": "Prête",
+    "coverage_gap": "Écart de couverture",
+    "reviewed": "Revue",
+    "never_reviewed": "Jamais revue"
+  },
+  "roles": {
+    "pv_head": "Chef de la PV",
+    "pv_specialist": "Spécialiste PV",
+    "medical_reviewer": "Évaluateur médical (PSQ)",
+    "qa": "Assurance qualité"
+  },
+  "actions": {
+    "submit_strategy": "Soumettre la stratégie",
+    "approve_strategy": "Approuver la stratégie",
+    "await_effective_date": "Attendre la date d’entrée en vigueur",
+    "review_strategy": "Revoir la stratégie",
+    "import_results": "Importer les résultats",
+    "retry_run": "Relancer l’exécution",
+    "monitor_run": "Suivre l’exécution",
+    "screen_l1": "Trier (L1)",
+    "screen_l2": "Trier (L2)",
+    "confirm_outcome": "Confirmer l’issue (PSQ)",
+    "retry_handoff": "Relancer la transmission",
+    "await_m1_case": "Attendre le cas M1",
+    "fix_coverage": "Corriger la couverture",
+    "review_issue": "Revoir le numéro",
+    "none": "Aucune"
+  },
+  "dashboard": {
+    "title": "Veille bibliographique",
+    "dossiers": "Dossiers suivis",
+    "calendar": "Calendrier de couverture",
+    "substance": "Substance",
+    "source": "Source",
+    "performed": "Exécutions réalisées",
+    "gaps": "Écarts",
+    "nextExpected": "Prochaine attendue",
+    "runsCount": "{count, plural, one {# exécution} other {# exécutions}}",
+    "noGap": "Sans écart",
+    "gapCount": "{count, plural, one {# écart} other {# écarts}} (dès le {from})"
+  },
+  "strategies": {
+    "title": "Stratégies de recherche",
+    "caption": "Stratégies par molécule",
+    "substance": "Substance",
+    "version": "Version",
+    "versionLabel": "Version {version}",
+    "frequency": "Fréquence",
+    "effective": "En vigueur le",
+    "completeness": "Complétude des termes",
+    "days": "{days, plural, one {# jour} other {# jours}}",
+    "complete": "Complète",
+    "missing": "{count, plural, one {# catégorie manquante} other {# catégories manquantes}}",
+    "missingList": "Catégories obligatoires manquantes : {list}",
+    "detailTitle": "Stratégie, version {version}",
+    "terms": "Termes par catégorie",
+    "queries": "Requêtes par source",
+    "hash": "empreinte {hash}…"
+  },
+  "termCategories": {
+    "inn": "DCI",
+    "indexed_term": "Terme indexé",
+    "synonym": "Synonyme",
+    "chemical_name": "Nom chimique",
+    "metabolite": "Métabolite",
+    "brand_name": "Nom commercial",
+    "alternative_name": "Autre nom",
+    "drug_class": "Classe",
+    "special_situation": "Situation particulière"
+  },
+  "runs": {
+    "title": "Calendrier des exécutions",
+    "expected": "Exécutions attendues",
+    "performed": "Exécutions réalisées",
+    "window": "Fenêtre",
+    "counts": "Nombres",
+    "searchRecord": "Trace de recherche",
+    "countValues": "affiché {reported}, récupéré {retrieved}, nouveaux {fresh}"
+  },
+  "l1": {
+    "title": "Tri de niveau 1 (titre et résumé)",
+    "shortcuts": "Raccourcis : N non pertinent, A agrégé, C cas potentiel, F texte intégral.",
+    "empty": "Aucune notice à trier.",
+    "position": "Notice {position} sur {total}",
+    "reason": "Motif (non pertinent)",
+    "next": "Notice suivante",
+    "recorded": "Décision enregistrée : {decision}",
+    "keys": {
+      "not_relevant": "N",
+      "relevant_aggregate": "A",
+      "potential_icsr": "C",
+      "needs_full_text": "F"
+    },
+    "rationale": {
+      "not_relevant": "Non pertinent (tri L1)",
+      "relevant_aggregate": "Information agrégée (tri L1)",
+      "potential_icsr": "Cas potentiel (tri L1)",
+      "needs_full_text": "Texte intégral requis (tri L1)"
+    }
+  },
+  "l1Decisions": {
+    "not_relevant": "Non pertinent",
+    "relevant_aggregate": "Agrégé",
+    "potential_icsr": "Cas potentiel",
+    "needs_full_text": "Texte intégral"
+  },
+  "notRelevantReasons": {
+    "no_drug_mention": "Médicament non mentionné",
+    "no_safety_content": "Aucune donnée d’innocuité",
+    "animal_or_in_vitro_only": "Animal ou in vitro seulement",
+    "other_substance": "Autre substance",
+    "editorial_no_data": "Éditorial sans données",
+    "duplicate_content": "Contenu en double",
+    "other": "Autre"
+  },
+  "dedupe": {
+    "new": "Nouvelle",
+    "duplicate_in_run": "Doublon dans l’exécution",
+    "duplicate_prior": "Déjà vue",
+    "updated_prior": "Mise à jour"
+  },
+  "l2": {
+    "title": "Tri de niveau 2 (texte intégral)",
+    "criteria": "Critères minimaux par patient",
+    "patient": "Patient",
+    "patientNo": "patient {n}",
+    "outcomes": "Issues",
+    "day0": "Jour 0",
+    "copyNotice": "Copie à usage interne de pharmacovigilance : affichage filigrané, texte intégral non indexé."
+  },
+  "criteria": {
+    "reporter": "Déclarant identifiable",
+    "patient": "Patient identifiable",
+    "product": "Produit suspect",
+    "reaction": "Réaction indésirable"
+  },
+  "outcomeTypes": {
+    "valid_case": "Cas valide",
+    "invalid_case": "Cas non valide",
+    "excluded_not_own_product": "Exclu (produit d’un autre titulaire)",
+    "other_mah_product_suspected": "Produit d’un autre titulaire suspecté",
+    "secondary_data_study": "Étude sur données secondaires",
+    "signal_candidate": "Signal potentiel",
+    "asr_relevant": "Constat pour le RSA",
+    "not_applicable": "Sans objet"
+  },
+  "day0Bases": {
+    "notice_retrieval": "récupération de la notice",
+    "full_text_receipt": "réception du texte intégral",
+    "contractor_receipt": "réception par le tiers",
+    "author_followup": "réponse de l’auteur",
+    "conference_abstract": "résumé de congrès",
+    "followup_information": "information de suivi"
+  },
+  "cases": {
+    "title": "Cas de littérature créés",
+    "caption": "Cas valides et transmission à M1",
+    "case": "Cas",
+    "m1": "Cas M1",
+    "label": "Issue {id}, patient {patient}"
+  },
+  "periodSummary": {
+    "title": "Synthèse de la littérature de la période",
+    "caption": "Synthèses transmises à M2",
+    "period": "Période",
+    "coverage": "Couverture",
+    "ready": "Prête le"
   }
 }

@@ -15,6 +15,7 @@ import { PeriodSummaryController } from './period-summary/period-summary.control
 import { ImportsController } from './imports/imports.controller.js';
 import { LocalSourcesController } from './local-sources/local-sources.controller.js';
 import { QcController } from './qc/qc.controller.js';
+import { DashboardController } from './dashboard/dashboard.controller.js';
 
 /** Contrôleurs de M3. */
 export const M3_CONTROLLERS: readonly Type[] = [
@@ -27,6 +28,7 @@ export const M3_CONTROLLERS: readonly Type[] = [
   ImportsController,
   LocalSourcesController,
   QcController,
+  DashboardController,
   // lots suivants
 ];
 
@@ -44,5 +46,7 @@ export const M3_SERVICE_TOKENS: readonly (readonly [string, keyof M3Services])[]
   [M3_TOKENS.imports, 'imports'],
   [M3_TOKENS.localSources, 'localSources'],
   [M3_TOKENS.qc, 'qc'],
+  [M3_TOKENS.dashboard, 'dashboard'],
+  [M3_TOKENS.evidence, 'evidence'],
   // lots suivants
 ];

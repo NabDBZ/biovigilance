@@ -22,4 +22,5 @@ export const M3_TOKENS = {
   qc: 'biovigil:m3:QcService',
   periodSummary: 'biovigil:m3:PeriodSummaryService',
   dashboard: 'biovigil:m3:DashboardService',
+  evidence: 'biovigil:m3:EvidenceService',
 } as const;

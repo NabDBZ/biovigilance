@@ -22,6 +22,8 @@ import { PeriodSummaryService } from './period-summary/period-summary.service.js
 import { ImportService } from './imports/import.service.js';
 import { LocalSourceService } from './local-sources/local-source.service.js';
 import { QcService } from './qc/qc.service.js';
+import { DashboardService } from './dashboard/dashboard.service.js';
+import { EvidenceService } from './evidence/evidence.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -47,6 +49,8 @@ export interface M3Services {
   imports: ImportService;
   localSources: LocalSourceService;
   qc: QcService;
+  dashboard: DashboardService;
+  evidence: EvidenceService;
 }
 
 /** Construit les services de M3. */
@@ -89,5 +93,13 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
     imports: new ImportService(platform, store, runs),
     localSources,
     qc,
+    dashboard: new DashboardService(platform, store, {
+      runs,
+      coverage,
+      screening,
+      localSources,
+      qc,
+    }),
+    evidence: new EvidenceService(platform, store),
   };
 }

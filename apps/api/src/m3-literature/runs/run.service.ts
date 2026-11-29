@@ -142,7 +142,8 @@ export class RunService {
       if (open.length > 0) continue;
       const prev = (await this.completedFor(pair.strategy.substanceId, pair.source.id)).at(-1);
       const base = prev?.windowTo ?? addDays(pair.strategy.effectiveFrom ?? runDate, -1);
-      if (addDays(runDate, -1) < addDays(base, pair.strategy.frequencyDays)) continue;
+      // Exécution le jour de l'échéance du cycle (windowTo + fréquence), à 02 h HE : à temps.
+      if (runDate < addDays(base, pair.strategy.frequencyDays)) continue;
       created.push(await this.start(ctx, pair, runDate, null));
     }
     return created;

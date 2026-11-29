@@ -1,5 +1,12 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-15] Tableau de bord, indicateurs et preuves
+
+- `DashboardService` : `GET /dashboard` (route locale : dossiers — stratégies, exécutions, notices L1/L2, issues et cas, synthèses, sources locales — avec état, échéance ouverte, rôle responsable, prochaine action ; calendrier de couverture par substance × source : exécutions réalisées, écarts échus, prochaine exécution attendue) ; `GET /kpis` (13 indicateurs du §9, vérifiés sur un jeu fixe).
+- `EvidenceService` : `POST /evidence-packages` (index `TPL-M3-EVIDENCE-INDEX` et journal consolidé `TPL-M3-RUN-LOG` publiés dans le dépôt de M0 ; archive ZIP — index, journal, pièces — déposée WORM 25 ans ; audit `export`), `GET /evidence-packages/:id` ; écrivain ZIP minimal (`evidence/zip.ts`).
+- Planificateur : l'exécution a lieu le jour de l'échéance du cycle (`windowTo + fréquence`, 02 h HE) — jamais en retard sur `M3_LIT_SEARCH_CYCLE`.
+- Écrans `apps/web/app/[locale]/(literature)/m3/` : tableau de bord (calendrier de couverture, dossiers avec compte à rebours), stratégies par molécule et fiche (termes par catégorie, complétude, requêtes et empreintes), calendrier des exécutions (attendues, réalisées), tri L1 (surlignage des termes et de l'annexe REQ-M3-007, raccourcis `N`/`A`/`C`/`F`, motifs), tri L2 (grille des 4 critères, issues, jour 0 et base), cas créés (transmission à M1), synthèses de période ; mention du NCBI sur les écrans PubMed ; client typé par les contrats ; libellés `m3.*` FR/EN.
+
 ## Non publié — [M3-13] Contrôle qualité
 
 - `QcService` : échantillon mensuel déterministe des décisions L1 `not_relevant` du mois précédent (10 %, valeur prudente du manifeste ; au moins 20 ; toutes s'il y en a moins), tiré par la passe quotidienne le 1er du mois, échéance `M3_LIT_QC_SAMPLE` ; `GET /qc/samples` (aveugle : identifiants seulement) ; `POST /qc/samples` (second réviseur ≠ auteur de la décision L1, bloquant ; audit `verify_second_person`) ; désaccord sur un cas potentiel → décision L1 remplacée et paire remise en file L1 ; taux de désaccord (`stats`) ; échéance satisfaite quand l'échantillon est revu.
