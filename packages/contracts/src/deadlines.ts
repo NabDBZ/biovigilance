@@ -38,6 +38,7 @@ import {
   type DeadlineStatus,
   type HolidayCalendar,
 } from './enums.js';
+import { BiovigilError } from './errors.js';
 
 /**
  * Formes de calcul d'une échéance (M0 §6.1 ; DC-M2-02 et M4-00 : `business_days` et
@@ -220,6 +221,12 @@ export interface DeadlineRuleDef {
   evidenceKinds: DeadlineEvidenceKind[];
   /** Tâche créée automatiquement. */
   taskType?: string;
+  /**
+   * Variantes déclarées de la valeur du délai selon un attribut de l'entité (ex. fréquence d'une
+   * stratégie de M3). Même forme (`kind`) que `computation` ; choisie par `ScheduleInput.variant`,
+   * auditée à la planification et figée dans l'instantané de la règle. Aucune valeur libre.
+   */
+  variants?: { key: string; computation: DeadlineComputation }[];
 }
 
 /** Schéma d'une {@link DeadlineRuleDef} (contrôle du préfixe du code selon le module). */
@@ -240,12 +247,47 @@ export const deadlineRuleDefSchema = z
       .optional(),
     evidenceKinds: z.array(deadlineEvidenceKindSchema).min(1),
     taskType: z.string().min(1).optional(),
+    variants: z
+      .array(
+        z
+          .object({
+            key: z.string().regex(/^[a-z0-9_]{1,40}$/),
+            computation: deadlineComputationSchema,
+          })
+          .strict(),
+      )
+      .min(1)
+      .optional(),
   })
   .strict()
   .refine((r) => r.code.startsWith(ruleCodePrefixFor(r.module)), {
     message: 'le RULE_CODE doit porter le préfixe de son module',
     path: ['code'],
+  })
+  .refine((r) => (r.variants ?? []).every((v) => v.computation.kind === r.computation.kind), {
+    message: 'une variante garde la forme de calcul de la règle',
+    path: ['variants'],
+  })
+  .refine((r) => new Set((r.variants ?? []).map((v) => v.key)).size === (r.variants ?? []).length, {
+    message: 'clés de variantes en double',
+    path: ['variants'],
   });
+
+/**
+ * Règle effective d'une planification : la variante demandée remplace `computation` (règle
+ * inchangée sinon). Variante inconnue : `VALIDATION` (jamais de repli silencieux).
+ */
+export function resolveRuleVariant(rule: DeadlineRuleDef, variant?: string): DeadlineRuleDef {
+  if (variant === undefined) return rule;
+  const v = rule.variants?.find((x) => x.key === variant);
+  if (!v) {
+    throw new BiovigilError('VALIDATION', 'errors.deadlines.unknown_variant', {
+      rule: rule.code,
+      variant,
+    });
+  }
+  return { ...rule, computation: v.computation };
+}
 
 /** Aide à la déclaration d'une règle : valide la définition et la renvoie telle quelle. */
 export function defineDeadlineRule<T extends DeadlineRuleDef>(rule: T): T {
@@ -271,6 +313,8 @@ export interface ScheduleInput {
   notAfter?: IsoInstant;
   day0Evidence?: { documentId?: UUID; note?: string };
   owner?: { userId?: UUID; role?: string };
+  /** Variante déclarée de la règle (`DeadlineRuleDef.variants`). */
+  variant?: string;
 }
 
 /** Schéma d'un {@link ScheduleInput}. */
@@ -289,6 +333,10 @@ export const scheduleInputSchema = z
     owner: z
       .object({ userId: uuidSchema.optional(), role: z.string().optional() })
       .strict()
+      .optional(),
+    variant: z
+      .string()
+      .regex(/^[a-z0-9_]{1,40}$/)
       .optional(),
   })
   .strict();

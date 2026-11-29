@@ -9,7 +9,7 @@
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 256 / 320 (80.0 %)** ; par un test exécutable : 256 / 320 (80.0 %).
 - Tous REQ : couverts 263, en échec 0, Gherkin seul 0, non couverts 73 (dont 64 sous dérogation transitoire).
-- Tests citant au moins un REQ : 851.
+- Tests citant au moins un REQ : 855.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -183,7 +183,7 @@
 | REQ-M2-034 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-035 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-036 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M3-001 | confirmé    | couvert                      | 11 (9 exéc.)  | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
+| REQ-M3-001 | confirmé    | couvert                      | 13 (11 exéc.) | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-002 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-003 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-004 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
@@ -195,17 +195,17 @@
 | REQ-M3-010 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-011 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-012 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
-| REQ-M3-013 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
+| REQ-M3-013 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-014 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-015 | confirmé    | couvert                      | 8 (5 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-016 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-017 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-018 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
-| REQ-M3-019 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
-| REQ-M3-020 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
+| REQ-M3-019 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
+| REQ-M3-020 | confirmé    | couvert                      | 9 (7 exéc.)   | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-021 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-022 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
-| REQ-M3-023 | à confirmer | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
+| REQ-M3-023 | à confirmer | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M4-001 | confirmé    | couvert                      | 11 (6 exéc.)  | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-002 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-003 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |

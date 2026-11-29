@@ -320,6 +320,11 @@ export const literatureCaseCreateBodySchema = z
     presentationIds: z.array(uuidSchema).max(50),
     /** `false` = « marque non identifiée » (REQ-M1-010). */
     presumedOwnProduct: z.boolean(),
+    /**
+     * Mention « marque non identifiée » (même nom que le triage de M1) : la référence citée ne
+     * nomme pas la marque ; le produit est présumé Biomed (demande 2026-11-29-m3-montage-api §7).
+     */
+    brandUnidentified: z.boolean().optional(),
     day0: isoDateSchema,
     day0Basis: literatureDay0BasisSchema,
     literatureReference: literatureReferenceSchema,

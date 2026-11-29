@@ -74,6 +74,9 @@ export function prudentSettings(manifests: readonly BiovigilModuleManifest[]): S
     async flag(key: string) {
       return defaults.get(key) === true;
     },
+    async value(key: string) {
+      return (defaults.get(key) ?? null) as never;
+    },
     async proposeChange() {
       throw new BiovigilError('INVALID_STATE', 'errors.settings.not_configured');
     },

@@ -7,8 +7,9 @@
  * contrôle qualité. La logique vit dans l'API ; ce module ne fait qu'ordonnancer.
  * {@link InlineM3Scheduler} rejoue la même passe sans Redis (tests, démonstration).
  *
- * Aucun registre de modules n'existe encore dans le travailleur : le branchement dans
- * `worker.ts` reste à faire par la coquille (signalé au rapport du lot).
+ * Branchement : `apps/worker/src/modules/m3.ts` (registre `WORKER_MODULES`) déclare la tâche
+ * répétée ; le **consommateur** est hébergé par l'API (`apps/api/src/modules/m3.ts`, décision
+ * 2026-11-29b : le code de M3 vit dans `apps/api`).
  *
  * @packageDocumentation
  */
@@ -80,8 +81,9 @@ export class M3SchedulerQueue {
   constructor(
     private readonly connection: ConnectionOptions,
     private readonly clock: { now(): Date } = { now: () => new Date() },
+    private readonly queueName: string = M3_QUEUE,
   ) {
-    this.queue = new Queue(M3_QUEUE, { connection });
+    this.queue = new Queue(queueName, { connection });
   }
 
   /** Déclare la tâche répétée (idempotent). */
@@ -96,7 +98,7 @@ export class M3SchedulerQueue {
   /** Démarre le consommateur. */
   start(processor: M3DailyProcessor): void {
     this.worker = new Worker(
-      M3_QUEUE,
+      this.queueName,
       async (job) => {
         const data = job.data as { runDate?: string };
         return processor.daily(data.runDate ?? torontoDate(this.clock.now()));

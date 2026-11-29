@@ -87,6 +87,8 @@ export class HandoffService {
       substanceId: o.substanceId,
       presentationIds: o.presentationIds,
       presumedOwnProduct: o.presumedOwnProduct,
+      // Mention portée par le contrat de M1 (demande §7) ; la citation la garde aussi (lecture humaine).
+      ...(o.presumedOwnProduct ? { brandUnidentified: true } : {}),
       day0: o.day0 as string,
       day0Basis: M1_DAY0_BASIS[o.day0Basis ?? 'notice_retrieval'],
       literatureReference: {

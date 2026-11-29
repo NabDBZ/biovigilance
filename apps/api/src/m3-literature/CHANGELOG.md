@@ -1,5 +1,42 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## [M3-MOUNT] Montage réel dans l'API et le travailleur — 2026-11-29
+
+Demande `docs/contract-requests/2026-11-29-m3-montage-api.md` (points 2 à 8 acceptés).
+
+### Ajouté
+
+- `apps/api/src/modules/m3.ts` (`M3MountModule`) : contrôleurs `/api/v1/m3` montés sur les
+  jetons globaux du socle (horloge, audit, bus, autorisation, signatures, tâches, échéances,
+  `SearchRecordService`, stockage, PII, paramètres), dépôt `PrismaM3Store`, transactions Prisma
+  (transaction ouverte réutilisée), documents `TPL-M3-*` publiés dans le dépôt de M0 (contenu
+  généré, classement `M3_DOCUMENT_CLASSIFICATION_CODE`, défaut `PV-M3-LITERATURE`), règles de
+  signature des instantanés (`common/signing-rules.ts` : stratégie `approved`, issue `reviewed`),
+  abonnements `M3_SUBSCRIPTIONS` sur le bus, compte de service `svc_m3_literature`
+  (`M3_SERVICE_ACCOUNT_ID`) pour la passe quotidienne et les appels à M1, port M1 en processus
+  (jeton `biovigil:m1:LiteraturePort`) ou HTTP (`M3_M1_BASE_URL` + `M3_M1_SERVICE_TOKEN`), sinon
+  indisponible (file de réessai). Processeur de la passe quotidienne hébergé par l'API (file
+  BullMQ `m3-literature`, `M3_DAILY_QUEUE_NAME`, `M3_DAILY_CONSUMER=off`).
+- `apps/worker/src/modules/m3.ts` (une ligne dans `WORKER_MODULES`) : déclaration de la tâche
+  répétée `m3-daily` (02 h HE).
+- §2 : variante `days_<n>` de `M3_LIT_SEARCH_CYCLE` pour une fréquence de 1 à 14 j (le jour 0
+  n'est plus décalé ; au-delà de 14 j avec justification signée, le décalage justifié reste).
+- §5 : `PdfLibWatermarker` (`pdf-lib` 1.17.1 ajouté à `apps/api`) : diagonale et pied de page sur
+  chaque page ; PDF illisible refusé.
+- §6 : `attribution` facultatif dans chaque issue proposée (`attributeProduct` côté serveur).
+- §7 : `brandUnidentified` transmis à M1 (la citation garde la mention, lecture humaine).
+- §8 : `m3.qc.sample_rate` et `m3.search.default_frequency_days` lus par `SettingsService.value`
+  (valeur approuvée bornée, sinon valeur prudente).
+- `scheduleM3` fournit toujours une preuve du jour 0 (exigée par le moteur de M0).
+- Acceptation sur la pile réelle : `tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts`
+  (signature réelle, document publié, routes, passe quotidienne consommée par l'API).
+
+### Écarts
+
+- Le compte de service de M3 n'est pas amorcé en base (acteur `service` sans ligne `users`) ;
+  le nœud de classement `PV-M3-LITERATURE` est à créer dans le plan de classement de Biomed (le
+  test le crée).
+
 ## Non publié — [M3-16] Acceptation et E2E
 
 - Tests d'acceptation `apps/api/tests/acceptance/m3/` (`.feature` du §13 + `.acceptance.test.ts`, titres étiquetés `@REQ-M3-NNN`) : stratégies et exécutions (dont un parcours HTTP par le module Nest et la garde des permissions), dédoublonnage, jour 0 et validité, droits d'auteur, synthèse de période, paquet de preuves ; 25 scénarios, les 23 exigences REQ-M3-001 à 023 couvertes.

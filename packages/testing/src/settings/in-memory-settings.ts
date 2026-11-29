@@ -97,7 +97,12 @@ export class InMemorySettingsService implements SettingsService {
     return value;
   }
 
-  /** Valeur d'un flag de toute nature (hors contrat) : approuvée, sinon valeur prudente. */
+  /** `SettingsService.value` : paramètre de toute nature (valeur approuvée, sinon prudente). */
+  value(key: string): Promise<JsonValue> {
+    return this.flagValue(key);
+  }
+
+  /** Valeur d'un flag de toute nature : approuvée, sinon valeur prudente. */
   async flagValue(key: string): Promise<JsonValue> {
     const approved = this.flags.get(key);
     if (approved !== undefined) return structuredClone(approved);

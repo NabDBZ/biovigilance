@@ -174,7 +174,8 @@ export class OutcomeService {
         if (!(await this.articles.substancesOf(article)).includes(substanceId)) {
           m3Fail('VALIDATION', 'article_not_for_substance', { index: i });
         }
-        const attribution = opts.attribution?.[i];
+        const attribution =
+          opts.attribution?.[i] ?? (raw.attribution as M3AttributionInput | undefined);
         const fromAssistant = attribution
           ? outcomeFromAttribution(attributeProduct(attribution))
           : undefined;

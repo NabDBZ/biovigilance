@@ -5786,6 +5786,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 Scénario: la passe quotidienne est consommée par l’API (file m3-literature)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification",
           "type": "acceptance",
           "executable": true,
@@ -6500,6 +6512,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/src/m3-literature/copies/watermark.test.ts::describe::PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m3/droits-et-preuves.acceptance.test.ts::it::@REQ-M3-013 @REQ-M3-016 Scénario: Affichage avec filigrane et audit",
           "type": "acceptance",
           "executable": true,
@@ -6740,6 +6758,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification",
           "type": "acceptance",
           "executable": true,
@@ -6811,6 +6835,12 @@
         },
         {
           "key": "apps/worker/test/m3-pubmed.test.ts::describe::M3-04 heures creuses du NCBI (REQ-M3-020)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m3-worker-module.test.ts::it::@REQ-M3-020 déclare la passe quotidienne répétée à 02 h HE",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -6901,6 +6931,12 @@
       "tests": [
         {
           "key": "apps/api/src/m3-literature/copies/copy.service.test.ts::it::REQ-M3-023 : texte intégral sans voie d’obtention refusé ; accès libre sans licence refusé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m3-literature/copies/watermark.test.ts::describe::PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -13784,6 +13820,15 @@
       "reqCodes": ["REQ-M3-023"]
     },
     {
+      "key": "apps/api/src/m3-literature/copies/watermark.test.ts::describe::PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m3-literature/copies/watermark.test.ts",
+      "title": "PdfLibWatermarker (REQ-M3-013, REQ-M3-023)",
+      "reqCodes": ["REQ-M3-013", "REQ-M3-023"]
+    },
+    {
       "key": "apps/api/src/m3-literature/dashboard/dashboard.service.test.ts::it::REQ-M3-008, REQ-M3-016 : paquet de preuves ZIP (index, journal, pièces), WORM, audité",
       "type": "unit",
       "executable": true,
@@ -16109,6 +16154,24 @@
       "filePath": "apps/api/tests/acceptance/m3/droits-et-preuves.feature",
       "title": "Scénario: Texte intégral sans voie d'obtention refusé",
       "reqCodes": ["REQ-M3-023"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M3-001 @REQ-M3-019 Scénario: stratégie approuvée par signature réelle, routes de M3 montées",
+      "reqCodes": ["REQ-M3-001", "REQ-M3-019"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts::it::@REQ-M3-001 Scénario: la passe quotidienne est consommée par l’API (file m3-literature)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m3/montage-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M3-001 Scénario: la passe quotidienne est consommée par l’API (file m3-literature)",
+      "reqCodes": ["REQ-M3-001"]
     },
     {
       "key": "apps/api/tests/acceptance/m3/strategies-executions.acceptance.test.ts::it::@REQ-M3-001 @REQ-M3-019 Scénario: Fréquence de plus de 14 jours refusée sans justification",
@@ -18575,6 +18638,15 @@
       "filePath": "apps/worker/test/m3-scheduler.test.ts",
       "title": "@REQ-M3-001 une passe par jour HE, à partir de 02 h HE",
       "reqCodes": ["REQ-M3-001"]
+    },
+    {
+      "key": "apps/worker/test/m3-worker-module.test.ts::it::@REQ-M3-020 déclare la passe quotidienne répétée à 02 h HE",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m3-worker-module.test.ts",
+      "title": "@REQ-M3-020 déclare la passe quotidienne répétée à 02 h HE",
+      "reqCodes": ["REQ-M3-020"]
     },
     {
       "key": "apps/worker/test/m4-jobs.test.ts::describe::M4 — prévision quotidienne des pénuries (REQ-M4-021)",

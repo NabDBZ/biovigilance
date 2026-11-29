@@ -117,7 +117,7 @@ describe('manifeste M3 et lint des registres', () => {
     expect(piiPaths.has('m3GetArticle $.correspondingAuthorContact')).toBe(true);
     // API agrégée pour M2 : aucune PII.
     expect(collectPiiPaths(m3.m3PeriodSummarySchema)).toEqual([]);
-    expect(m3.M3_ROUTES).toHaveLength(37);
+    expect(m3.M3_ROUTES).toHaveLength(43);
     const doc = generateOpenApiDocument(m3.M3_ROUTES, {
       title: 'BioVigil — API M3',
       version: '0.2.0',

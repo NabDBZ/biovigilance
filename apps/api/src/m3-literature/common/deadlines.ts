@@ -22,14 +22,23 @@ export function scheduleM3(
   rule: string,
   entity: EntityRef,
   day0: IsoDate,
-  opts: { day0At?: IsoInstant; note?: string; ownerRole?: string; ownerUserId?: UUID } = {},
+  opts: {
+    day0At?: IsoInstant;
+    note?: string;
+    ownerRole?: string;
+    ownerUserId?: UUID;
+    /** Variante déclarée de la règle (`DeadlineRuleDef.variants`). */
+    variant?: string;
+  } = {},
 ): Promise<DeadlineView> {
   return p.deadlines.schedule(tctx, {
     rule,
     entity,
     day0,
     ...(opts.day0At ? { day0At: opts.day0At } : {}),
-    ...(opts.note ? { day0Evidence: { note: opts.note } } : {}),
+    // Preuve du jour 0 exigée par le moteur de M0 : la note par défaut nomme l'entité source.
+    day0Evidence: { note: opts.note ?? `${rule} : jour 0 ${day0} (${entity.type} ${entity.id})` },
+    ...(opts.variant ? { variant: opts.variant } : {}),
     ...(opts.ownerRole || opts.ownerUserId
       ? {
           owner: {
