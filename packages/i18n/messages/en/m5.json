@@ -5,5 +5,219 @@
   },
   "nav": {
     "main": "Registrations"
+  },
+  "common": {
+    "loading": "Loading…",
+    "errors": {
+      "FORBIDDEN": "You do not have permission to view this information.",
+      "NOT_FOUND": "Item not found.",
+      "NETWORK": "The service is unreachable. Try again later.",
+      "CONTRACT": "Unexpected response from the service.",
+      "UNKNOWN": "An error occurred."
+    }
+  },
+  "registration": {
+    "title": "Registration dashboard",
+    "intro": "Products, strengths and DINs, authorizations, milestones, service standards and fees (estimates).",
+    "subnav": "Registration screens",
+    "links": {
+      "timeline": "Timeline",
+      "reporting": "Indicators and monthly report"
+    },
+    "scenario": "Scenario",
+    "scenarioOption": "Scenario {scenario}",
+    "kpisTitle": "Key indicators",
+    "matrixCaption": "Products × authorizations matrix (status of each authorization)",
+    "product": "Product",
+    "unknownProduct": "Unreferenced product",
+    "none": "—",
+    "nextMilestones": "Next milestones (60 days) and late milestones",
+    "critical": "critical path",
+    "dossiersCaption": "Files: status, due date, owner and next action",
+    "cols": {
+      "subtype": "Authorization",
+      "strength": "Strength and DIN",
+      "status": "Status",
+      "due": "Due date",
+      "owner": "Owner",
+      "next": "Next action",
+      "fee": "Expected fee"
+    },
+    "due": {
+      "standard": "Health Canada standard: {date}",
+      "planned": "Planned filing: {date}",
+      "expiry": "Expiry: {date}"
+    },
+    "fee": "${amount}"
+  },
+  "authorization": {
+    "back": "Back to the registration dashboard",
+    "yes": "Yes",
+    "no": "No",
+    "fields": {
+      "status": "Status",
+      "owner": "Owner",
+      "next": "Next action",
+      "due": "Due date",
+      "dossier": "File number",
+      "standard": "Service standard",
+      "submitted": "Filed on",
+      "acknowledged": "Acknowledged on",
+      "clockStopped": "Clock-stop days",
+      "feeCode": "Fee code",
+      "feeExpected": "Expected fee ($)",
+      "sme": "Small business reduction",
+      "credit": "25% credit (standard missed)",
+      "issued": "Issued on",
+      "expires": "Expires on"
+    }
+  },
+  "subtypes": {
+    "admin_submission_loa": "Administrative submission (LoA)",
+    "din_application_div1": "DIN application (Division 1)",
+    "ands": "ANDS",
+    "rsd_dealer_licence": "Dealer licence (DSR)",
+    "rsd_licence_amendment": "DSR licence amendment",
+    "rsd_licence_renewal": "DSR licence renewal",
+    "rsd_personnel_change": "Personnel change (DSR)",
+    "del_amendment": "DEL amendment",
+    "del_foreign_building": "Foreign building (DEL)",
+    "del_annual_review": "DEL annual review",
+    "import_permit": "Import permit",
+    "export_permit": "Export permit",
+    "market_notification": "Market notification",
+    "right_to_sell": "Right to sell",
+    "annual_drug_notification": "Annual drug notification",
+    "sterile_activity_notice": "Sterile activity notice",
+    "ramq_manufacturer_recognition": "Manufacturer recognition (RAMQ)",
+    "pcpa_tpf": "pCPA (TPF form)",
+    "inesss_evaluation": "INESSS evaluation",
+    "ramq_listing": "RAMQ List listing",
+    "small_business_status": "Small business status"
+  },
+  "statuses": {
+    "planned": "Planned",
+    "in_preparation": "In preparation",
+    "submitted": "Submitted",
+    "screening": "Screening",
+    "in_review": "In review",
+    "clock_stopped": "Clock stopped",
+    "issued": "Issued",
+    "refused": "Refused",
+    "withdrawn": "Withdrawn",
+    "active": "Active",
+    "renewal_due": "Renewal due",
+    "suspended": "Suspended",
+    "expired": "Expired",
+    "cancelled": "Cancelled",
+    "not_required": "Not required"
+  },
+  "milestoneStatuses": {
+    "not_started": "Not started",
+    "in_progress": "In progress",
+    "at_risk": "At risk",
+    "late": "Late",
+    "done": "Done",
+    "cancelled": "Cancelled",
+    "not_applicable": "Not applicable"
+  },
+  "actions": {
+    "start": "Start preparation",
+    "submit": "Submit",
+    "acknowledge": "Record acknowledgement",
+    "accept": "Record acceptance for review",
+    "issue": "Record the decision",
+    "respond": "Respond to the request",
+    "activate": "Activate",
+    "renew": "Renew",
+    "reinstate": "Reinstate"
+  },
+  "roles": {
+    "regulatory_affairs": "Regulatory affairs",
+    "qp_rsd": "Qualified person in charge (DSR)"
+  },
+  "kpis": {
+    "AUTH_IN_REVIEW": "Pending at Health Canada",
+    "AUTH_STD_EXCEEDED": "Standards exceeded",
+    "CP_VARIANCE_DAYS": "Critical path variance (days)",
+    "ALERTS_OPEN_BY_SEVERITY": "Open alerts"
+  },
+  "timeline": {
+    "title": "Registration timeline",
+    "intro": "Baseline (grey), forecast (colour), variance in calendar days; the table presents the same data.",
+    "scenario": "Scenario",
+    "scenarioOption": "Scenario {scenario}",
+    "baseline": "Baseline: {name} (version {version}, {status})",
+    "baselineStatus": {
+      "draft": "draft",
+      "frozen": "frozen",
+      "superseded": "superseded"
+    },
+    "noBaseline": "No baseline for this scenario.",
+    "ganttTitle": "Gantt chart",
+    "legend": "Upper grey bar: baseline. Lower bar: forecast or actual (amber if late). “★”: critical path.",
+    "ganttDescription": "Each bar is described by its label; the following table gives all dates.",
+    "criticalMark": " ★",
+    "barLabel": "{code}: baseline {base}, forecast {current}, variance {variance} d",
+    "tableCaption": "Milestones: baseline, forecast, actual and variance",
+    "cols": {
+      "code": "Code",
+      "name": "Milestone",
+      "base": "Baseline",
+      "forecast": "Forecast",
+      "actual": "Actual",
+      "variance": "Variance",
+      "status": "Status"
+    },
+    "days": "{n} d",
+    "form": {
+      "title": "Enter a forecast",
+      "milestone": "Milestone",
+      "date": "New forecast date",
+      "reason": "Reason",
+      "submit": "Save forecast",
+      "saved": "Forecast saved; successors and NPV recalculated.",
+      "failed": "The forecast could not be saved."
+    }
+  },
+  "reporting": {
+    "title": "Indicators and monthly report to the CEO",
+    "intro": "Reference NPV and NPV recalculated after a milestone slip; signed monthly reports.",
+    "caveat": "Estimate; pre-tax NPV without working capital (see R2). Synthetic demonstration data until Biomed’s model is imported.",
+    "npvTitle": "Net present value (M$)",
+    "reference": "Reference NPV",
+    "current": "Recalculated NPV",
+    "delta": "Variance",
+    "musd": "${v}M",
+    "scenariosCaption": "Scenarios of the latest run ({date})",
+    "cols": {
+      "scenario": "Scenario",
+      "npv": "NPV",
+      "trough": "Trough",
+      "payback": "Payback",
+      "ebitda": "EBITDA 2033"
+    },
+    "recalc": "Recalculate NPV",
+    "recalcReason": "Recalculation requested from screen E14",
+    "recalcDone": "NPV recalculated.",
+    "failed": "The operation failed.",
+    "reportsTitle": "Monthly reports",
+    "period": "Period",
+    "generate": "Generate draft",
+    "generated": "Draft for {period} generated.",
+    "pdf": "Download the PDF for {period}"
+  },
+  "npvScenarios": {
+    "prudent": "Prudent",
+    "base": "Base",
+    "kit": "Kit",
+    "favorable": "Favourable"
+  },
+  "reportStatuses": {
+    "draft": "Draft",
+    "in_review": "In review",
+    "approved": "Approved",
+    "distributed": "Distributed",
+    "superseded": "Superseded"
   }
 }
