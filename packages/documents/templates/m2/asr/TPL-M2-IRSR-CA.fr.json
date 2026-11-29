@@ -1,0 +1,400 @@
+{
+  "code": "TPL-M2-IRSR-CA",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": false,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Rapport de synthèse sur une question précise (RSSP, C.01.019)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné. À remplacer par le formulaire ou le gabarit officiel de Santé Canada dès sa réception (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Substance : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "substance.inn"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "DIN visés : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "presentations.dins"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Numéro : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Période couverte : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.period"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Date de gel des données (DLP) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.dlp"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Version MedDRA : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "meddra.version"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Instantané de compilation (SHA-256) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.sha256"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Données de M1 lues au : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.as_of"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Demande de Santé Canada : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hc_request.reference"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "1. Mesures déjà prises"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "section.i01"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "2. Définition médicale"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "section.i02"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "3. Stratégie de recherche (copie de la demande et révisions convenues)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hc_request.search_strategy"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4. Tabulation"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.tabulations",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "5. Analyse des cas (temporalité, facteurs de risque, facteurs de confusion)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "section.i05"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6. Erreurs de médication"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.special_situations",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "7. Exposition (patients-années)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "exposure.summary"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Méthode et limites : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "exposure.method"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "8. Information de référence"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "section.i08"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "9. Conclusion et mesures"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Conclusion sur le changement important (C.01.018(3)) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.sig_change_conclusion"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

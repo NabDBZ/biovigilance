@@ -34,6 +34,8 @@
     "platform_service_missing": "Platform service unavailable.",
     "reference_date_not_found": "No reference date for this substance.",
     "report_changed": "The report changed during compilation; try again.",
+    "report_document_exists": "The report document already exists.",
+    "report_not_compiled": "The report must be compiled before the document is created.",
     "report_not_found": "Report not found.",
     "report_not_locked": "The report data are not locked.",
     "report_not_scheduled": "The report is no longer scheduled.",
@@ -43,6 +45,8 @@
     "schedule_not_found": "Schedule not found.",
     "snapshot_format_unavailable": "Format not offered for the snapshot (use the report document).",
     "snapshot_not_found": "Snapshot not found.",
-    "snapshot_pii_detected": "Snapshot refused: a field looks like personal information."
+    "snapshot_pii_detected": "Snapshot refused: a field looks like personal information.",
+    "template_not_allowed": "This template does not fit this report type.",
+    "template_unknown": "Unknown template."
   }
 }

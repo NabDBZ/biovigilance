@@ -11,6 +11,7 @@ export const M2_TOKENS = {
   scheduler: 'biovigil:m2:AsrScheduler',
   exposure: 'biovigil:m2:ExposureService',
   compilation: 'biovigil:m2:CompilationService',
+  documents: 'biovigil:m2:ReportDocumentService',
   reports: 'biovigil:m2:ReportWorkflowService',
   notices: 'biovigil:m2:SignificantChangeService',
   hcRequests: 'biovigil:m2:HcRequestService',

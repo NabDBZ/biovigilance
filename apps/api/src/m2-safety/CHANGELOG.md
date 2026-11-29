@@ -2,6 +2,24 @@
 
 ## Non publié
 
+### [M2-07] Gabarits RSA, RSSP et note au réviseur
+
+- Gabarits TipTap versionnés dans le dépôt documentaire :
+  `packages/documents/templates/m2/asr/{TPL-M2-ASR-CA, TPL-M2-ASR-CA-ADDENDUM, TPL-M2-ASR-NTR,
+  TPL-M2-IRSR-CA, TPL-M2-LINELIST}.{fr,en}.json` (sections PBRER 1 à 20 et annexe régionale
+  canadienne ; RSSP C.01.019 ; note au réviseur ; listings). Gabarits Biomed marqués « à remplacer
+  par le formulaire officiel » (P-14, Q-09).
+- `reports/merge-fields.ts` : résolution des champs fusionnés depuis le rapport, le dernier
+  instantané, l'IBD et la demande liée (tabulations, situations particulières et listing en
+  tableaux) ; section sans donnée = « Aucune donnée pour la période ; justification :
+  [À JUSTIFIER] » (REQ-M2-007).
+- `ReportDocumentService` : `POST /reports/{id}/document` crée le document dans le dépôt de M0
+  (source `generated`, plan `authored` pv_specialist → `reviewed` medical_reviewer → `approved`
+  pv_head, rattaché au rapport), `compiled` → `drafting`. Rendu DOCX et PDF/A (LibreOffice) de
+  rapports fictifs FR et EN testé.
+- Limites : champs résolus à la génération par M2 (aucun `MergeFieldProvider` de M2 enregistré
+  auprès du registre de M0) ; classement `PV-M2-REPORTS` à créer dans le plan de classement.
+
 ### [M2-06] Adaptateur M1 et compilation
 
 - `HttpM1AggregateClient` (`GET /api/v1/m1/aggregate/cases`, DC-M2-03) : requête et pages

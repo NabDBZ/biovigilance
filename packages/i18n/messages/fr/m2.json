@@ -34,6 +34,8 @@
     "platform_service_missing": "Service de plateforme non disponible.",
     "reference_date_not_found": "Aucune date de référence pour cette substance.",
     "report_changed": "Le rapport a changé pendant la compilation ; recommencez.",
+    "report_document_exists": "Le document du rapport existe déjà.",
+    "report_not_compiled": "Le rapport doit être compilé avant la création du document.",
     "report_not_found": "Rapport introuvable.",
     "report_not_locked": "Les données du rapport ne sont pas gelées.",
     "report_not_scheduled": "Le rapport n'est plus à l'état planifié.",
@@ -43,6 +45,8 @@
     "schedule_not_found": "Calendrier introuvable.",
     "snapshot_format_unavailable": "Format non offert pour l'instantané (utilisez le document du rapport).",
     "snapshot_not_found": "Instantané introuvable.",
-    "snapshot_pii_detected": "Instantané refusé : un champ ressemble à un renseignement personnel."
+    "snapshot_pii_detected": "Instantané refusé : un champ ressemble à un renseignement personnel.",
+    "template_not_allowed": "Ce gabarit ne convient pas à ce type de rapport.",
+    "template_unknown": "Gabarit inconnu."
   }
 }

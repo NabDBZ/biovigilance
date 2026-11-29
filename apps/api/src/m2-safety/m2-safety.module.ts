@@ -52,6 +52,7 @@ const SERVICE_TOKENS: [string, (s: M2Services) => unknown][] = [
   [M2_TOKENS.scheduler, (s) => s.scheduler],
   [M2_TOKENS.exposure, (s) => s.exposure],
   [M2_TOKENS.compilation, (s) => s.compilation],
+  [M2_TOKENS.documents, (s) => s.documents],
 ];
 
 /** Module Nest de M2. */
