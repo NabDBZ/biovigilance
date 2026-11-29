@@ -1,0 +1,78 @@
+/**
+ * Assemblage des services de domaine de M6 (utilisé par le module Nest et par le banc d'essai).
+ *
+ * @packageDocumentation
+ */
+import type { RequestContext } from '@biovigil/contracts';
+import type { As2Transport } from '@biovigil/gateway';
+import { AckService } from './acknowledgements/ack.service.js';
+import { CertificateService } from './certificates/certificate.service.js';
+import { InboundAs2Service } from './inbound/inbound.service.js';
+import { CvpChannelService } from './cvp/cvp.service.js';
+import { ManualTransmissionService } from './transmissions/manual/manual.service.js';
+import { PackageService } from './transmissions/manual/package.service.js';
+import { validateM6Options, type M6ModuleOptions } from './common/options.js';
+import type { M6Platform } from './common/platform.js';
+import { EnrollmentService } from './enrollments/enrollment.service.js';
+import type { M6Store } from './store/store.js';
+import { SubmissionService } from './submissions/submission.service.js';
+import { TransmissionService } from './transmissions/transmission.service.js';
+
+/** Dépendances de l'assemblage. */
+export interface M6ServiceDeps {
+  platform: M6Platform;
+  store: M6Store;
+  options?: M6ModuleOptions;
+  /** Transport AS2 (absent : aucun envoi direct, tout passe en mode paquet). */
+  transport?: As2Transport;
+  /** Contexte du système (travailleur, récepteur AS2). */
+  systemContext: () => RequestContext;
+}
+
+/** Services de M6. */
+export interface M6Services {
+  enrollments: EnrollmentService;
+  submissions: SubmissionService;
+  transmissions: TransmissionService;
+  acks: AckService;
+  certificates: CertificateService;
+  inbound: InboundAs2Service;
+  cvp: CvpChannelService;
+  packages: PackageService;
+  manual: ManualTransmissionService;
+}
+
+/** Construit les services de M6. */
+export function createM6Services(deps: M6ServiceDeps): M6Services {
+  const options = validateM6Options(deps.options ?? {});
+  const enrollments = new EnrollmentService(deps.platform, deps.store);
+  const submissions = new SubmissionService(deps.platform, deps.store, enrollments);
+  const transmissions = new TransmissionService(
+    deps.platform,
+    deps.store,
+    enrollments,
+    deps.transport,
+    options,
+    deps.systemContext,
+  );
+  const acks = new AckService(deps.platform, deps.store);
+  transmissions.onSyncMdn(async (ctx, _t, result) => {
+    if (result.syncMdn) await acks.ingestMdn(ctx, result.syncMdn.mdn, result.syncMdn.raw);
+  });
+  const certificates = new CertificateService(deps.platform, deps.store, deps.systemContext);
+  const inbound = new InboundAs2Service(deps.platform, acks, deps.transport, deps.systemContext);
+  const cvp = new CvpChannelService(deps.platform, deps.store, transmissions);
+  const packages = new PackageService(deps.platform, deps.store);
+  const manual = new ManualTransmissionService(deps.platform, deps.store, acks);
+  return {
+    enrollments,
+    submissions,
+    transmissions,
+    acks,
+    certificates,
+    inbound,
+    cvp,
+    packages,
+    manual,
+  };
+}

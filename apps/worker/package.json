@@ -21,6 +21,7 @@
     "@biovigil/deadlines": "workspace:*",
     "@biovigil/documents": "workspace:*",
     "@biovigil/events": "workspace:*",
+    "@biovigil/gateway": "workspace:*",
     "@biovigil/notifications": "workspace:*",
     "@biovigil/security": "workspace:*",
     "@prisma/client": "6.19.3",

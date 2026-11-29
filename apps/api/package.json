@@ -24,6 +24,7 @@
     "@biovigil/documents": "workspace:*",
     "@biovigil/esign": "workspace:*",
     "@biovigil/events": "workspace:*",
+    "@biovigil/gateway": "workspace:*",
     "@biovigil/identity": "workspace:*",
     "@biovigil/notifications": "workspace:*",
     "@biovigil/security": "workspace:*",
@@ -41,7 +42,9 @@
   },
   "devDependencies": {
     "@biovigil/audit": "workspace:*",
+    "@biovigil/e2b": "workspace:*",
     "@biovigil/events": "workspace:*",
+    "@biovigil/m6-simulator": "workspace:*",
     "@biovigil/testing": "workspace:*",
     "@nestjs/testing": "11.2.12",
     "@types/node": "^22.10.0",

@@ -1,0 +1,37 @@
+{
+  "name": "@biovigil/m6-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simulateur local de la passerelle de la FDA (ESG, centre HC), de Santé Canada et de Canada Vigilance (lot M6-13a) : AS2 signé et chiffré, MDN, accusés FDA, ACK Receipt HC, ACK E2B (AA, AE, AR) et scénarios d'erreur. Tests et INT-01 seulement : aucune transmission réelle.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "biovigil-m6-simulator": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@biovigil/e2b": "workspace:*",
+    "@biovigil/gateway": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

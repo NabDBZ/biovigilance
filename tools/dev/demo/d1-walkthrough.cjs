@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports, no-console -- script CLI de démonstration (CommonJS, sortie console voulue) */
 // Vérification manuelle de la démo D1 contre la pile `pnpm dev:all` (données synthétiques).
 // Parcours : pv_specialist crée et édite une SOP, la soumet ; qa signe « reviewed » ;
 // pv_head signe « approved » ; la version devient « signed » avec un PDF/A.
