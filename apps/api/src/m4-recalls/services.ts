@@ -16,6 +16,7 @@ import { ConsigneeService } from './recalls/consignees/consignee.service.js';
 import { RecallCloseoutService } from './recalls/closeout/closeout.service.js';
 import { RsdIncidentService } from './rsd/incidents/incident.service.js';
 import { M4DocumentDataService } from './documents/document-data.service.js';
+import { ShortageService } from './shortages/core/shortage.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -46,6 +47,7 @@ export interface M4Services {
   closeout: RecallCloseoutService;
   rsd: RsdIncidentService;
   documents: M4DocumentDataService;
+  shortages: ShortageService;
 }
 
 /** Construit les services de M4. */
@@ -60,6 +62,7 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
   if (deps.systemContext) consignees.systemContext = deps.systemContext;
   const closeout = new RecallCloseoutService(platform, store, recalls);
   const rsd = new RsdIncidentService(platform, store, numbers);
+  const shortages = new ShortageService(platform, store, numbers);
   // Plainte « substance désignée » au triage : incident RSD lié, même jour 0 (§3.1 A-2).
   complaints.rsdHook = async (tctx, c) =>
     (
@@ -81,9 +84,11 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     consignees,
     rsd,
     documents: new M4DocumentDataService(platform, store),
+    shortages,
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),
+      (tctx, id, at) => shortages.onSubmissionSent(tctx, id, at),
     ],
   };
   if (deps.subscribe !== false) registerM4Subscriptions(platform, store, services);

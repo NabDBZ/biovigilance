@@ -1,5 +1,14 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-13] Pénuries et cessations de M4
+
+- `schema/m4_shortages.prisma` : signaux, pénuries, mises à jour, cessations, surveillance de
+  l'absence de vente, demandes des autorités (M4 §5). Ajouts : `day0_at` (jour 0 retenu, QO-45),
+  `dismiss_signature_id`, `decision_signature_id`, `alert_at` (dernière vente + 10 mois),
+  `created_at`. Migration `20261129201450_m4_13_shortages` : clés étrangères `*_xfk` (dont
+  `m4_recall.shortage_id`), rejet signé, affichage HPS prouvé, échéance postérieure à la
+  réception, aucune suppression.
+
 ## Non publié — [M4-14] Incidents RSD de M4
 
 - `schema/m4_rsd.prisma` (premier lot du fichier partagé) : `M4RsdIncident`, `M4RsdIncidentLine`,

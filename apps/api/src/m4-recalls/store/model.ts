@@ -392,6 +392,95 @@ export interface ExplainedLossThresholdRow {
   approvedAt: Iso | null;
 }
 
+// ───────────────────────────── Pénuries et cessations (M4-12, M4-13) ─────────────────────────────
+
+export interface ShortageSignalRow {
+  id: UUID;
+  productPresentationId: UUID;
+  computedAt: Iso;
+  source: string;
+  weeksOfCover: Dec;
+  projectedStockoutDate: Day | null;
+  inputsHash: string;
+}
+
+export interface ShortageRow {
+  id: UUID;
+  number: string;
+  productPresentationId: UUID;
+  signalId: UUID | null;
+  signalAt: Iso | null;
+  determinedAt: Iso | null;
+  identifiedAt: Iso | null;
+  /** Jour 0 retenu (signal par défaut, QO-45). */
+  day0At: Iso;
+  rule: string | null;
+  anticipatedStartDate: Day | null;
+  actualStartDate: Day | null;
+  estimatedEndDate: Day | null;
+  actualEndDate: Day | null;
+  reasonCode: string | null;
+  reasonFr: string | null;
+  reasonEn: string | null;
+  tier3: boolean;
+  hpsReportId: string | null;
+  postedAt: Iso | null;
+  postingEvidenceId: UUID | null;
+  recallId: UUID | null;
+  dismissJustification: string | null;
+  dismissSignatureId: UUID | null;
+  status: string;
+  createdAt: Iso;
+}
+
+export interface ShortageUpdateRow {
+  id: UUID;
+  shortageId: UUID;
+  changeType: string;
+  changeIdentifiedAt: Iso;
+  postedAt: Iso | null;
+  payload: JsonValue;
+  postingEvidenceId: UUID | null;
+}
+
+export interface DiscontinuationRow {
+  id: UUID;
+  number: string;
+  productPresentationId: UUID;
+  decisionAt: Iso;
+  decisionSignatureId: UUID;
+  discontinuationDate: Day;
+  reasonFr: string;
+  reasonEn: string;
+  hpsReportId: string | null;
+  postedAt: Iso | null;
+  latestExpiryDate: Day | null;
+  latestExpiryLot: string | null;
+  ministerNoticeSubmissionId: UUID | null;
+  status: string;
+}
+
+export interface NoSaleWatchRow {
+  id: UUID;
+  productPresentationId: UUID;
+  lastSaleAt: Day | null;
+  periodEndAt: Day | null;
+  alertAt: Day | null;
+  noticeSubmissionId: UUID | null;
+  resumedSaleAt: Day | null;
+}
+
+export interface AuthorityRequestRow {
+  id: UUID;
+  authority: string;
+  basis: string;
+  receivedAt: Iso;
+  dueAt: Iso;
+  entityRef: string | null;
+  responseDocVersionId: UUID | null;
+  submissionId: UUID | null;
+}
+
 /** Tables de M4 (nom du délégué Prisma → ligne). */
 export interface M4Tables {
   m4ImportBatch: ImportBatchRow;
@@ -416,6 +505,12 @@ export interface M4Tables {
   m4RsdIncident: RsdIncidentRow;
   m4RsdIncidentLine: RsdIncidentLineRow;
   m4ExplainedLossThreshold: ExplainedLossThresholdRow;
+  m4ShortageSignal: ShortageSignalRow;
+  m4Shortage: ShortageRow;
+  m4ShortageUpdate: ShortageUpdateRow;
+  m4Discontinuation: DiscontinuationRow;
+  m4NoSaleWatch: NoSaleWatchRow;
+  m4AuthorityRequest: AuthorityRequestRow;
 }
 
 /** Nom d'une table de M4. */

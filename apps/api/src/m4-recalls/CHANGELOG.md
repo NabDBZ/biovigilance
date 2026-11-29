@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### [M4-13] Pénuries, cessations, absence de vente, demandes des autorités
+
+- `ShortageService` : confirmation (jour 0 = signal, QO-45 ; règle `selectShortageRule`, bascule
+  tardive), rejet signé `reviewed`, affichage HPS manuel avec preuve (n° + capture) et raisons FR/EN
+  exigées, champs a) à l) prêts à copier, mises à jour (2 j) et fin (2 j, jour 0 = fin réelle) ;
+  cessation signée `authored` (12 mois ou 5 jours), affichage, avis au ministre (30 j) par M6
+  (adresse prudente QO-45) ; surveillance de l'absence de vente (alerte à 10 mois, échéance 30 j
+  après 12 mois) ; demandes RAMQ (24 h) et du ministre (échéance fixée). Contrôleur `/shortages`,
+  `/discontinuations`, `/no-sale-watch`, `/authority-requests`.
+- À faire : avis aux grossistes, au CAG et à la RAMQ (REQ-M4-035, gabarit livré) ; vérification de
+  l'affichage par `regwatch.shortage.detected` (M5) ; DIN `cancelled` (M5).
+
 ### [M4-11] Gabarits documentaires
 
 - `documents/templates.ts` : les gabarits du §10 (ERS, FRM-0356 — gabarit Biomed en attendant le
