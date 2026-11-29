@@ -8,4 +8,6 @@
 `GET /detection-runs` (`m2DetectionRunListQuerySchema`). ; réunions d'innocuité
 `GET /safety-meetings/agenda`, `POST /safety-meetings/{id}/minutes`, `minutesSigned` facultatif. ; veille étrangère
 `POST /foreign-watch/inbox/{id}/dismiss` (`m2ForeignWatchItemDismissBodySchema`), `lastRunAt`,
-`lastRunStatus`, `nextDueAt` facultatifs dans la vue `ForeignAuthority`.
+`lastRunStatus`, `nextDueAt` facultatifs dans la vue `ForeignAuthority`. ; PGR `GET /rmps/{id}`,
+`POST /rmps/{id}/documents` (`m2RmpDocumentBodySchema`, `M2_RMP_DOCUMENT_KINDS`),
+`POST /rmps/{id}/sign-challenge`.

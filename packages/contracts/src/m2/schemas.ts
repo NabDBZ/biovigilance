@@ -1066,6 +1066,20 @@ export const m2RmpSchema = z
   })
   .strict();
 
+/** Documents d'un PGR (§3.6 étape 2 ; gabarits `TPL-M2-RMP-*` et `TPL-M2-CSO-TRMP`). */
+export const M2_RMP_DOCUMENT_KINDS = [
+  'body',
+  'csa',
+  'summary_fr',
+  'summary_en',
+  'note_to_reviewer',
+] as const;
+
+/** Corps de `POST /rmps/:id/documents`. */
+export const m2RmpDocumentBodySchema = z
+  .object({ kind: z.enum(M2_RMP_DOCUMENT_KINDS), language: localeSchema.default('fr') })
+  .strict();
+
 /** Corps de `POST /rmps/:id/transition` (vers `approved_internal` : e-sign `approved`). */
 export const m2RmpTransitionBodySchema = m2TransitionBodySchema(e.m2RmpStatusSchema);
 

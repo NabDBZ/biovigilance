@@ -25,6 +25,8 @@ import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
 import { M2JobsService } from './jobs/jobs.service.js';
 import { DetectionService } from './detection/detection.service.js';
 import { SafetyMeetingService } from './meetings/meeting.service.js';
+import { RmpService } from './rmp/rmp.service.js';
+import { CommitmentService } from './rmp/commitments/commitment.service.js';
 import {
   ForeignWatchService,
   type ForeignWatchDeps,
@@ -70,6 +72,10 @@ export interface M2Services {
   meetings: SafetyMeetingService;
   /** Veille des autorités étrangères (M2-15). */
   foreignWatch: ForeignWatchService;
+  /** PGR (M2-18). */
+  rmps: RmpService;
+  /** Engagements de PGR et CSO-tRMP (M2-19). */
+  commitments: CommitmentService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -121,6 +127,11 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     ...deps.foreignWatch,
   });
   jobs.register('foreign_watch_due', (ctx) => foreignWatch.runDue(ctx));
+  const rmps = new RmpService(platform, store, deps.m6 ? { m6: deps.m6 } : {});
+  const commitments = new CommitmentService(platform, store, rmps);
+  jobs.register('commitments_overdue', async (ctx) => ({
+    ...(await commitments.markOverdue(ctx)),
+  }));
   return {
     reference,
     scheduler,
@@ -136,6 +147,8 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     detection,
     meetings: new SafetyMeetingService(platform, store),
     foreignWatch,
+    rmps,
+    commitments,
     state,
   };
 }

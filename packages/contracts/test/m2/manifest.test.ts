@@ -122,7 +122,7 @@ describe('manifeste M2 et lint des registres', () => {
         ).toBe(true);
       }
     }
-    expect(m2.M2_ROUTES).toHaveLength(83);
+    expect(m2.M2_ROUTES).toHaveLength(86);
     const doc = generateOpenApiDocument(m2.M2_ROUTES, {
       title: 'BioVigil — API M2',
       version: '0.2.0',

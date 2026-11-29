@@ -2,6 +2,34 @@
 
 ## Non publié
 
+### [M2-18] PGR : registre et documents
+
+- `RmpService` : registre `BIO-RMP-AAAA-NNNN`, versions (`previousVersionId` ; l'ancienne passe à
+  `superseded` à l'acceptation de la nouvelle ; préoccupations reprises : présentation
+  administrative, REQ-M2-027), préoccupations ICH E2E liées aux signaux, documents générés
+  (`POST /rmps/{id}/documents` : ACS `TPL-M2-RMP-CSA`, résumés FR et EN `TPL-M2-RMP-SUMMARY`,
+  note au réviseur `TPL-M2-RMP-NTR`, corps `TPL-M2-CSO-TRMP`), machine à états §3.8
+  (approbation interne signée `approved` du pv_head sur l'instantané, soumission via M6
+  `HC_MHPD` avec les versions signées, clarification `M2_HC_RMP_CLARIFICATION` à 15 j, mise à jour
+  `M2_HC_RMP_UPDATE_ON_CHANGE`), `safety.rmp.submitted` / `accepted` ; « PGR existant » si accepté
+  avant le 2027-04-01 (C.01.701, texte à confirmer).
+- Endpoints `GET/POST /rmps`, `GET /rmps/{id}`, `POST /rmps/{id}/documents`,
+  `POST /rmps/{id}/sign-challenge`, `POST /rmps/{id}/transition`, `GET/POST /rmps/{id}/concerns`.
+- Gabarits `packages/documents/templates/m2/rmp/` et `cso-trmp/` (FR, EN ; gabarits officiels à
+  importer).
+
+### [M2-19] Engagements PGR et CSO-tRMP
+
+- `CommitmentService` : engagements avec règle d'échéance (jour 0 : lettre de conditions pour
+  `M2_HC_CSO_*`, acceptation sinon), engagements d'études créés d'office pour un CSO-tRMP
+  (24, 30, 48 mois, multisurveillance annuelle), `M2_HC_CSO_TRMP_90D` et
+  `M2_HC_CSO_PROPOSED_TC_90D`, révision annuelle `M2_HC_CSO_TRMP_ANNUAL` à l'acceptation, plan
+  conjoint (collaborateurs obligatoires, partenaire délégué), preuve exigée pour « terminé »,
+  `safety.rmp_commitment.completed` ; tâche de fond `commitments_overdue`
+  (`safety.rmp_commitment.overdue`) ; refus de l'ACS pour un CSO-tRMP (données canadiennes).
+- Endpoints `GET/POST /rmps/{id}/commitments`, `PATCH /commitments/{id}`.
+- Preuve des échéances : nature déclarée par la règle (`evidenceKind`).
+
 ### [M2-15] Veille des autorités étrangères
 
 - `ForeignWatchService` : paramétrage (`GET/PUT /foreign-authorities[/:code]` ; cycle ≤ 72 h ;

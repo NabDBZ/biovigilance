@@ -1,0 +1,190 @@
+{
+  "code": "TPL-M2-CSO-TRMP",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "PGR ciblé propre aux opioïdes (CSO-tRMP)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné (données synthétiques en test). À remplacer par le gabarit ou formulaire officiel de Santé Canada dès sa réception, le cas échéant (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "PGR : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.number"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — version "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.version"
+            }
+          },
+          {
+            "type": "text",
+            "text": " ; lettre de conditions : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.tc_letter_date"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "1. Spécification de sécurité (données canadiennes)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.concerns",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "2. Plan de pharmacovigilance (la surveillance passive seule est insuffisante)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.commitments",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "3. Plan d’atténuation des risques (matériel éducatif, préautorisation de la publicité)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.mitigation"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4. Évaluation de l’efficacité des mesures d’atténuation"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.effectiveness"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Collaborateurs (plan conjoint)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.collaborators",
+              "block": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

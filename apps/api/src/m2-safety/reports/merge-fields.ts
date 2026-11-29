@@ -45,6 +45,10 @@ export const M2_TEMPLATE_FOLDERS: Readonly<Record<string, string>> = {
   'TPL-M2-FOREIGN': 'foreign',
   'TPL-M2-FOREIGN-FU': 'foreign',
   'TPL-M2-MINUTES': 'minutes',
+  'TPL-M2-RMP-CSA': 'rmp',
+  'TPL-M2-RMP-SUMMARY': 'rmp',
+  'TPL-M2-RMP-NTR': 'rmp',
+  'TPL-M2-CSO-TRMP': 'cso-trmp',
 };
 
 /** Marqueur d'une justification à fournir par l'auteur. */

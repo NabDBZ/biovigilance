@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 231,
+    "covered": 235,
     "failing": 0,
-    "uncovered": 105,
+    "uncovered": 101,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 96,
-    "confirmedWithAnyTest": 224,
-    "confirmedWithExecutableTest": 224
+    "derogated": 92,
+    "confirmedWithAnyTest": 228,
+    "confirmedWithExecutableTest": 228
   },
   "byModule": {
     "m0": {
@@ -117,16 +117,16 @@
     },
     "m2": {
       "reqTotal": 36,
-      "covered": 28,
+      "covered": 32,
       "failing": 0,
-      "uncovered": 8,
+      "uncovered": 4,
       "toConfirm": 0,
       "confirmed": 36,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 8,
-      "confirmedWithAnyTest": 28,
-      "confirmedWithExecutableTest": 28
+      "derogated": 4,
+      "confirmedWithAnyTest": 32,
+      "confirmedWithExecutableTest": 32
     },
     "m3": {
       "reqTotal": 23,
@@ -5299,9 +5299,16 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/guidance-submission-risk-management-plans-policy-overview.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-028",
@@ -5314,9 +5321,16 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/guidance-submission-risk-management-plans-policy-overview/preparing-submitting.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-028 engagements : preuve obligatoire, échéance satisfaite, alerte de retard",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-029",
@@ -5344,9 +5358,16 @@
       "sourceUrl": "https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.,_ch._870/section-C.01.014.21.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-031",
@@ -5478,9 +5499,16 @@
       "sourceUrl": "https://database.ich.org/sites/default/files/E2E_Guideline.pdf",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M3-001",
@@ -12451,6 +12479,33 @@
       "filePath": "apps/api/src/m2-safety/reports/workflow/report-workflow.test.ts",
       "title": "REQ-M2-020 : signataire non PSQ refusé ; séparation des tâches bloquante",
       "reqCodes": ["REQ-M2-020"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/rmp/rmp.test.ts",
+      "title": "@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
+      "reqCodes": ["REQ-M2-027", "REQ-M2-036"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-028 engagements : preuve obligatoire, échéance satisfaite, alerte de retard",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/rmp/rmp.test.ts",
+      "title": "@REQ-M2-028 engagements : preuve obligatoire, échéance satisfaite, alerte de retard",
+      "reqCodes": ["REQ-M2-028"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/rmp/rmp.test.ts",
+      "title": "@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+      "reqCodes": ["REQ-M2-030"]
     },
     {
       "key": "apps/api/src/m2-safety/significant-change/notice.test.ts::it::REQ-M2-004 : avis signé déposé via M6 sans le RSA, échéance satisfaite à l’accusé",
