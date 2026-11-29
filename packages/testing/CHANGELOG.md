@@ -2,6 +2,49 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+## 0.1.0 (non publié) — jalon C1 : M0-08 Simulacres B : métier
+
+- `createInMemoryBusiness({ core, rules, holidays, taskTypes, notificationTemplates, … })` :
+  simulacres métier adossés au cœur de M0-07 (`createInMemoryCore`). Chaque écriture s'exécute
+  dans une transaction simulée du cœur (jointe si `ctx.tx` est ouverte), y est auditée (chaîne
+  vérifiable) et y publie ses événements `core.*` ; l'annulation retire audit, événements **et**
+  état du simulacre. Types d'entités métier de M0 enregistrés (`BUSINESS_ENTITY_TYPES`).
+- Documents : machine d'états des versions (M0 §3.2), concurrence optimiste, gel et hachage JCS à
+  la revue, plan de signature (rôle ou personne assignés), séparation des tâches selon les flags
+  `sod.author_cannot_review` / `sod.author_cannot_approve`, `approved` → `signed` avec rendu
+  PDF/A factice en stockage WORM et `lockedAt`, version précédente `superseded`, `markSubmitted`
+  par compte de service, retrait motivé, signatures à usage unique, gels juridiques, comparaison.
+- Esign : défi à usage unique (hachage figé, URL `prompt=login`), faux IdP OIDC
+  (`FakeOidcProvider`, `auth_time` contrôlable) ; refus si `auth_time` > 120 s (paramètre
+  `esign.max_auth_age_seconds`), sans MFA, nonce ou identité différents, émetteur ou jeton
+  expiré, défi expiré ; refus des comptes de service, des actions « pour le compte de » et des
+  administrateurs (`sod.admin_cannot_sign`) ; une seule signature `submitted` valide par cible
+  (INT-04) ; vérification avec la chaîne d'audit.
+- Export : DOCX et PDF/A factices + SHA-256 (stockage du cœur), paquet ZIP factice avec manifeste
+  et `SHA256SUMS`, chemins contrôlés, `TransferGuard` du cœur pour une destination.
+- Import : fichiers du stockage, doublons (`duplicate`), confirmation (document créé), exclusion
+  motivée, procès-verbal de transfert, `completeBatch` après signature du procès-verbal.
+- Échéances : même calcul pur que `@biovigil/deadlines`, flags `deadlines.business_days.*` et
+  `deadlines.holiday_extension.*` lus dans les paramètres ; planification idempotente, `markMet`,
+  `restart` et planification par le seul module propriétaire (`forModule`, INT-03) ; dérogation
+  avec signature `approved` vérifiée ; travailleur `tick()` (rappels idempotents, `missed`,
+  escalade, tâche de justification de retard).
+- Tâches : files par rôle, résultat obligatoire, double vérification (REQ-M0-035) auditée.
+- Recherche : filtre plein texte simple (`websearch` : guillemets, `OR`, exclusion ; accents
+  ignorés), ACL par permission et confidentialité, facettes, tri, recherches sauvegardées.
+- Notifications : `SafeParam` seulement et types du gabarit (aucune PII), courriel désactivé par
+  défaut (`notifications.email_enabled`), destinataires résolus par l'annuaire du cœur.
+- MSW : `createBusinessHandlers(biz)` sert les routes `documents`, `templates`, `esign`,
+  `imports`, `search`, `deadlines`, `tasks`, `notifications`, `files` et les gels juridiques de
+  `packages/contracts/src/api/m0` (entrées et sorties validées par les schémas du catalogue).
+- `@biovigil/testing/contract-tests/business` : une suite par service
+  (`documentServiceContract`, `esignServiceContract`, `exportServiceContract`,
+  `importServiceContract`, `deadlineServiceContract`, `taskServiceContract`,
+  `searchServiceContract`, `notificationServiceContract`) et `describeBusinessContract`, verte sur
+  les simulacres (59 tests).
+- Dépendances : `@biovigil/deadlines`, `msw` 2.12.14 ; sous-chemins `./business` et
+  `./contract-tests/business`.
+
 ## 0.1.0 (non publié) — M0-07 Simulacres A : plateforme
 
 - `createInMemoryCore(options)` : services de plateforme en mémoire (`audit`, `events`, `authz`,
@@ -36,5 +79,3 @@ Données synthétiques seulement (aucune donnée réelle de patient, de personne
 - `@biovigil/testing/nest` : `CoreTestingModule.forRoot()` (jetons `CORE_SERVICE_TOKENS`).
 - `@biovigil/testing/contract-tests/platform` : suite de contrat réutilisable
   (`describePlatformContract(nom, fabrique)`), verte sur les simulacres (74 tests).
-- Les simulacres métier (lot M0-08) seront réexportés depuis `src/business.ts` à la
-  réconciliation.

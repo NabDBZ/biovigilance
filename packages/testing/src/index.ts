@@ -25,6 +25,4 @@ export * from './settings/defaults.js';
 export * from './settings/in-memory-settings.js';
 export * from './referentials/synthetic-seed.js';
 export * from './referentials/in-memory-referentials.js';
-
-// Simulacres métier (lot M0-08) : `export * from './business.js';` sera ajouté à la
-// réconciliation des branches M0-07 et M0-08 (le fichier n'existe pas sur cette branche).
+export * from './business.js';
