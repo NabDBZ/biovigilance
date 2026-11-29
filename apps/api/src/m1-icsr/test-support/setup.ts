@@ -17,6 +17,9 @@ import { InMemoryNumberAllocator } from '../numbering/numbering.js';
 import { InMemoryIcsrRepository } from '../store/repository.js';
 import { IntakeService } from '../validity/intake.service.js';
 import { CaseService } from '../cases/case.service.js';
+import { RsiService } from '../rsi/rsi.service.js';
+import { TriageService } from '../triage/triage.service.js';
+import { M1DeadlineScheduler } from '../deadlines/m1-deadlines.service.js';
 
 /** Organisation Biomed synthétique. */
 export const SYNTH_BIOMED_ORG = '019acb00-0000-7000-9000-0000000b1001' as UUID;
@@ -38,6 +41,9 @@ export interface M1TestBed {
   flags: M1Flags;
   intakes: IntakeService;
   cases: CaseService;
+  rsi: RsiService;
+  triage: TriageService;
+  scheduler: M1DeadlineScheduler;
   /** Contexte d'un acteur synthétique ayant ces rôles. */
   as(...roles: string[]): RequestContext;
 }
@@ -73,6 +79,9 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
     biomedOrganizationId: SYNTH_BIOMED_ORG,
   });
   const cases = new CaseService(platform, repo, numbers, codec, intakes);
+  const rsi = new RsiService(platform, repo, flags);
+  const scheduler = new M1DeadlineScheduler(platform, repo);
+  const triage = new TriageService(platform, repo, cases, rsi, flags, scheduler);
   const users = new Map<string, RequestContext>();
   return {
     core,
@@ -86,6 +95,9 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
     flags,
     intakes,
     cases,
+    rsi,
+    triage,
+    scheduler,
     as: (...roles: string[]) => {
       const key = roles.sort().join(',');
       let ctx = users.get(key);

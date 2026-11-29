@@ -9,6 +9,7 @@ import type { RequestContext, UUID } from '@biovigil/contracts';
 import type { CaseVersionState } from '../cases/case.service.js';
 import type { CriterionInput, CriterionName, StructuredDescriptors } from '../validity/criteria.js';
 import type { IntakeSubmitInput } from '../validity/intake.service.js';
+import type { TriageInput } from '../triage/triage.service.js';
 import type { M1TestBed } from './setup.js';
 
 /** Version MedDRA synthétique active. */
@@ -204,4 +205,79 @@ export async function toMedicalReview(t: M1TestBed, caseId: UUID, required = tru
   await t.cases.transition(t.as('pv_specialist'), caseId, 1, 'triage');
   await recordDecision(t, caseId, required);
   await t.cases.transition(t.as('medical_reviewer'), caseId, 1, 'medical_review');
+}
+
+/**
+ * Confirme le triage d'une version en reprenant la gravité saisie et les propositions de la RSI
+ * (le cas doit être à l'état `triage`).
+ */
+export async function confirmTriage(
+  t: M1TestBed,
+  caseId: UUID,
+  over: Partial<TriageInput> = {},
+  versionNo?: number,
+) {
+  const st = await t.cases.state(caseId, versionNo);
+  const proposals = await t.rsi.propose(st.sections, t.clock.now().toISOString());
+  const input: TriageInput = {
+    reactionSeriousness: st.sections.reactions.map((r) => ({
+      reactionSeq: r.seq,
+      seriousDeath: r.seriousDeath,
+      seriousLifeThreat: r.seriousLifeThreat,
+      seriousHospital: r.seriousHospital,
+      seriousDisability: r.seriousDisability,
+      seriousCongenital: r.seriousCongenital,
+      seriousOtherMedical: r.seriousOtherMedical,
+      seriousnessSource: r.seriousnessSource,
+    })),
+    expectedness: proposals
+      .filter((p) => p.rsiId)
+      .map((p) => ({
+        productSeq: p.productSeq,
+        reactionSeq: p.reactionSeq,
+        rsiId: p.rsiId as UUID,
+        systemProposal: p.systemProposal,
+        expected: p.systemProposal,
+      })),
+    ...(st.case.occurrenceCountry ? { occurrenceCountry: st.case.occurrenceCountry } : {}),
+    isDomestic: st.case.occurrenceCountry ? st.case.occurrenceCountry === 'CA' : true,
+    sourceNature: st.case.sourceNature,
+    specialSituations: st.sections.flags.map((f) => f.situation),
+    ...over,
+  };
+  return t.triage.confirm(t.as('medical_reviewer'), caseId, st.version.versionNo, input);
+}
+
+/** Mène un cas jusqu'au triage (saisie et codage). */
+export async function toTriage(t: M1TestBed, caseId: UUID, versionNo = 1): Promise<void> {
+  await t.cases.transition(t.as('pv_specialist'), caseId, versionNo, 'coding');
+  await t.cases.transition(t.as('pv_specialist'), caseId, versionNo, 'triage');
+}
+
+/** Monographie synthétique (version de document fictive). */
+export const SYNTH_MONOGRAPH_VERSION = '019acb00-0000-7000-9000-0000000e0001' as UUID;
+
+/** Crée et active une RSI (signature `approved` par pv_head). */
+export async function activeRsi(
+  t: M1TestBed,
+  input: {
+    productId?: UUID;
+    effectiveFrom?: string;
+    terms: { ptCode: number; fatalListed?: boolean; qualifier?: string }[];
+  },
+) {
+  const ctx = t.as('pv_head');
+  const draft = await t.rsi.create(ctx, {
+    productId: input.productId ?? SYNTH_PRODUCT_ID,
+    documentVersionId: SYNTH_MONOGRAPH_VERSION,
+    effectiveFrom: input.effectiveFrom ?? '2026-01-01T05:00:00Z',
+    meddraVersion: SYNTH_MEDDRA,
+    terms: input.terms,
+  });
+  const challenge = await t.rsi.activationChallenge(ctx, draft.id);
+  const idToken = t.biz.oidc.issueIdToken({
+    sub: ctx.actor.id,
+    nonce: t.biz.esign.nonceOf(challenge.challengeId) ?? '',
+  });
+  return t.rsi.activate(ctx, draft.id, { challengeId: challenge.challengeId, idToken });
 }
