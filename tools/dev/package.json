@@ -1,0 +1,32 @@
+{
+  "name": "@biovigil/tools-dev",
+  "version": "0.1.0",
+  "description": "Démarrage local de bout en bout (pnpm dev:all) : base, migrations, données synthétiques, émetteur OIDC de développement, API, travailleur et web.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:all": "tsx src/dev-all.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@biovigil/esign": "workspace:*",
+    "@biovigil/identity": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "pg": "8.16.3",
+    "tsx": "4.20.6"
+  },
+  "devDependencies": {
+    "@biovigil/db": "workspace:*",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.10.0",
+    "@types/pg": "8.15.6",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

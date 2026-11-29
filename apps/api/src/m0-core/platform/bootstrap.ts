@@ -28,7 +28,7 @@ import {
   type ReauthIdentityProvider,
 } from '@biovigil/esign';
 import { syncRoleCatalog } from '@biovigil/identity/authz';
-import type { IdentityProvider } from '@biovigil/identity/oidc';
+import { OidcIdentityProvider, type IdentityProvider } from '@biovigil/identity/oidc';
 import { localSecurityFromEnv } from '@biovigil/security';
 import { PrismaClient } from '@prisma/client';
 import { Redis } from 'ioredis';
@@ -67,6 +67,21 @@ export function esignReauthRedirectUri(config: ApiConfig): string {
     config.ESIGN_REAUTH_REDIRECT_URI ??
     `${config.WEB_BASE_URL.replace(/\/$/, '')}/fr/documents/sign/callback`
   );
+}
+
+/**
+ * Fournisseur de l'émetteur OIDC de développement (`DEV_OIDC_ISSUER_URL`, hors production et
+ * validation : la configuration le refuse), ou `undefined`.
+ */
+export function devIdentityProvider(config: ApiConfig): OidcIdentityProvider | undefined {
+  if (!config.DEV_OIDC_ISSUER_URL || !config.OIDC_CLIENT_ID) return undefined;
+  if (config.NODE_ENV === 'production' || config.NODE_ENV === 'validation') return undefined;
+  return new OidcIdentityProvider({
+    name: 'dev-oidc',
+    issuer: config.DEV_OIDC_ISSUER_URL,
+    clientId: config.OIDC_CLIENT_ID,
+    ...(config.OIDC_CLIENT_SECRET ? { clientSecret: config.OIDC_CLIENT_SECRET } : {}),
+  });
 }
 
 /** Vrai si le fournisseur sait vérifier un jeton d'identité frais (`OidcIdentityProvider`). */
@@ -159,7 +174,8 @@ export async function assembleApi(
       if (!(error instanceof ConfigError)) throw error;
       logger.warn('moteur PDF/A non configuré : aucun passage à « signed »');
     }
-    const provider = options.identityProvider ?? identityProviderFromConfig(config);
+    const provider =
+      options.identityProvider ?? devIdentityProvider(config) ?? identityProviderFromConfig(config);
     const esign = platform ? esignOptions(config, provider, redis) : undefined;
     if (platform && !esign) logger.warn('signatures électroniques non montées (OIDC à configurer)');
     const app = await createApiApplication({

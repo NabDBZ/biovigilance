@@ -46,12 +46,27 @@ export const apiEnvSchema = baseEnvSchema
      * développement et en test ; aucune ailleurs (même origine derrière le mandataire inverse).
      */
     API_CORS_ORIGINS: z.string().optional(),
+    /**
+     * Émetteur OIDC de développement (`DevOidcIssuer`, `pnpm dev:all`) : connexion par session
+     * avec des comptes synthétiques et MFA simulée. Refusé en production et en validation.
+     */
+    DEV_OIDC_ISSUER_URL: z.string().url().optional(),
     /** Émetteur des jetons `client_credentials` des comptes de service (lot M0-15). */
     SERVICE_ACCOUNT_ISSUER: z.string().url().optional(),
     /** Audience attendue de ces jetons (identifiant de l'API BioVigil chez l'IdP). */
     SERVICE_ACCOUNT_AUDIENCE: z.string().min(1).optional(),
   })
   .superRefine((env, ctx) => {
+    if (
+      env.DEV_OIDC_ISSUER_URL &&
+      (env.NODE_ENV === 'production' || env.NODE_ENV === 'validation')
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['DEV_OIDC_ISSUER_URL'],
+        message: 'interdit',
+      });
+    }
     if (env.OIDC_MODE !== 'entra-id') return;
     for (const key of ['ENTRA_TENANT_ID', 'OIDC_CLIENT_ID', 'OIDC_REDIRECT_URI'] as const) {
       if (!env[key]) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: 'requis' });

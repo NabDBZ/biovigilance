@@ -42,6 +42,10 @@
   échéances `CORE_SIGNATURE_STEP` avec ce service.
 - **`CORE_SIGNATURE_STEP`** : règle du contrat (`M0_DEADLINE_RULES`), avec la preuve
   `entity_state` ajoutée provisoirement (demande `2026-11-29-m0-signature-step-preuve`).
+- **Démarrage local** : `DEV_OIDC_ISSUER_URL` (émetteur OIDC de développement, refusé en
+  production et en validation) ; test de fumée `test/smoke.test.ts` (API réelle par
+  `assembleApi`, base jetable, HTTP : santé, endpoint protégé, connexion OIDC, OpenAPI des
+  modules D1).
 - `assembleApi(env)` (`m0-core/platform/bootstrap.ts`) : assemblage de l'API à partir de
   l'environnement, partagé par `main.ts`, le démarrage local et le test de fumée.
 
