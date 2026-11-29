@@ -50,6 +50,20 @@ export interface M7Directory {
   usersWithRole(role: string): Promise<UUID[]>;
 }
 
+/**
+ * Sessions d'inspection tenues par M0 (`POST /api/v1/m0/inspection-sessions`, INT-08) : M0 tient
+ * la session, la garde de périmètre, le masquage et le journal des consultations.
+ */
+export interface M7InspectionSessionPort {
+  open(
+    ctx: RequestContext,
+    input: { authority: string; inspectorUserIds: UUID[]; startsAt: string; endsAt: string },
+  ): Promise<{ id: UUID }>;
+  close(ctx: RequestContext, sessionId: UUID): Promise<void>;
+  /** Élément remis à l'inspecteur (journal de M0). */
+  addItem(ctx: RequestContext, sessionId: UUID, documentVersionId: UUID): Promise<void>;
+}
+
 /** Services de plateforme de M7. */
 export interface M7Platform {
   clock: Clock;
@@ -61,10 +75,11 @@ export interface M7Platform {
   settings: Pick<SettingsService, 'flag'>;
   documents: M7DocumentPort;
   /** Moteur d'échéances de M0 (`@biovigil/deadlines`) : M7 planifie et marque `met` ses règles. */
-  deadlines: Pick<DeadlineService, 'schedule' | 'markMet' | 'listForEntity'>;
+  deadlines: Pick<DeadlineService, 'schedule' | 'markMet' | 'listForEntity' | 'query'>;
   directory: M7Directory;
   /** Chiffrement des champs PII (registre Loi 25, inspecteurs). */
   pii: Pick<PiiCrypto, 'encrypt' | 'decrypt'>;
+  inspectionSessions: M7InspectionSessionPort;
 }
 
 /** Codes d'erreur métier de M7 (clé i18n `m7.errors.<reason>`). */

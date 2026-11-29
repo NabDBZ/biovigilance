@@ -16,6 +16,14 @@ import {
 import type { M7Platform } from './common/platform.js';
 import { M7_TOKENS } from './common/tokens.js';
 import { ValidationController } from './releases/validation.controller.js';
+import { GvpDashboardController } from './dashboards/gvp-dashboard.controller.js';
+import { InspectorController } from './inspector/inspector.controller.js';
+import {
+  InspectionsController,
+  InspectorRequestsController,
+  ObservationsController,
+  ProvideRequestController,
+} from './inspections/inspections.controller.js';
 import { IncidentsController } from './privacy/incidents/incidents.controller.js';
 import {
   EfvpApproveController,
@@ -72,6 +80,12 @@ export const M7_CONTROLLERS: Type[] = [
   EfvpCrudController,
   TransfersController,
   IncidentsController,
+  InspectionsController,
+  InspectorRequestsController,
+  ObservationsController,
+  ProvideRequestController,
+  InspectorController,
+  GvpDashboardController,
 ];
 
 /** Jeton de chaque service exposé (clé de {@link M7Services}). */

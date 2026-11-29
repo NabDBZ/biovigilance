@@ -56,6 +56,8 @@ export interface M7TestBed {
   store: InMemoryM7Store;
   documents: InMemoryM7Documents;
   validation: ValidationService;
+  /** Sessions d'inspection simulées de M0. */
+  m0Sessions: Map<UUID, { input: unknown; closed: boolean; items: UUID[] }>;
   /** Annuaire synthétique (rôle → utilisateurs). */
   directory: Map<string, UUID[]>;
   /** Tous les services de M7. */
@@ -88,6 +90,7 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
   });
   const documents = new InMemoryM7Documents(biz);
   const directory = new Map<string, UUID[]>();
+  const sessions = new Map<UUID, { input: unknown; closed: boolean; items: UUID[] }>();
   const platform: M7Platform = {
     clock,
     transactions: core.transactions,
@@ -99,6 +102,20 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
     documents,
     deadlines: biz.deadlines.forModule('m7'),
     pii: core.pii,
+    inspectionSessions: {
+      open: async (_ctx, input) => {
+        const id = newId(clock);
+        sessions.set(id, { input, closed: false, items: [] });
+        return { id };
+      },
+      close: async (_ctx, id) => {
+        const s = sessions.get(id);
+        if (s) s.closed = true;
+      },
+      addItem: async (_ctx, id, versionId) => {
+        sessions.get(id)?.items.push(versionId);
+      },
+    },
     directory: { usersWithRole: async (role) => [...(directory.get(role) ?? [])] },
   };
   const store = new InMemoryM7Store((tx, fn) => core.transactions.onRollback(tx, fn));
@@ -112,6 +129,7 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
     documents,
     validation: svc.validation,
     directory,
+    m0Sessions: sessions,
     svc,
     as: (roles, id) => core.context({ actor: { roles, ...(id ? { id: id as UUID } : {}) } }),
     service: (permissions) =>

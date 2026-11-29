@@ -767,6 +767,11 @@ export const m7InspectorRequestSchema = m7InspectorRequestBodySchema
   })
   .strict();
 
+/** Corps de `POST /inspector-requests/:id/provide` (documents ou exports remis). */
+export const m7InspectorRequestProvideBodySchema = z
+  .object({ providedRefs: z.array(z.string().trim().min(1).max(300)).min(1) })
+  .strict();
+
 /** Corps d'une observation d'inspection. */
 export const m7ObservationBodySchema = z
   .object({
@@ -817,6 +822,31 @@ export const m7InspectorSessionSchema = z
   })
   .strict();
 
+/** Corps de `POST /sessions/:id/copies` : copie conforme remise à l'inspecteur. */
+export const m7InspectorCopyBodySchema = z.object({ documentVersionId: uuidSchema }).strict();
+
+/** Copie conforme avec filigrane (REQ-M7-013, REQ-M7-023). */
+export const m7InspectorCopySchema = z
+  .object({
+    sessionId: uuidSchema,
+    documentVersionId: uuidSchema,
+    watermark: z.string(),
+    metadata: z
+      .object({
+        version: z.string(),
+        status: z.string(),
+        hashSha256: z.string().nullable(),
+        signatures: z.array(
+          z.object({ id: uuidSchema, meaning: z.string(), signedAt: z.string() }).strict(),
+        ),
+      })
+      .strict(),
+    history: z.array(
+      z.object({ at: z.string(), action: z.string(), actorId: z.string() }).strict(),
+    ),
+  })
+  .strict();
+
 /** Chaîne de requête de `GET /dashboards/gvp` (`asOf` reproductible). */
 export const m7GvpDashboardQuerySchema = z
   .object({ from: isoDateSchema, to: isoDateSchema, asOf: isoInstantSchema.optional() })
@@ -836,9 +866,15 @@ export const m7GvpDashboardSchema = z
           numerator: count,
           denominator: count,
           rate: z.number().min(0).max(1).nullable(),
+          /** Seuil d'alerte atteint (§9). */
+          alert: z.boolean(),
+          /** Risque potentiel indicatif si l'écart persiste (ne prédit pas la cote de Santé Canada). */
+          potentialRisk: z.union([z.literal(1), z.literal(2), z.literal(3)]),
         })
         .strict(),
     ),
+    /** Clé i18n de la mention « indicatif ». */
+    disclaimerKey: z.string(),
   })
   .strict();
 

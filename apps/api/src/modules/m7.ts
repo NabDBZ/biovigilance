@@ -58,6 +58,11 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
       throw new BiovigilError('INVALID_STATE', 'm7.errors.pii_unavailable');
     },
   });
+  const noSessions = new Proxy({} as M7Platform['inspectionSessions'], {
+    get: () => async () => {
+      throw new BiovigilError('INVALID_STATE', 'm7.errors.session_delegation_failed');
+    },
+  });
   return {
     manifest: M7_API_MANIFEST,
     routes: M7_ROUTES,
@@ -97,6 +102,12 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           settings: settings ?? { flag: async () => true },
           /** Sans chiffrement de M0 : aucun champ PII n'est écrit (incidents refusés). */
           pii: pii ?? noPii,
+          /**
+           * Sessions d'inspection de M0 (INT-08) : aucun service n'est encore exposé par M0 aux
+           * modules ; l'ouverture est refusée (prudent) jusqu'à la demande
+           * `2026-11-29-m7-sessions-inspection`.
+           */
+          inspectionSessions: noSessions,
           directory: {
             /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
             usersWithRole: async (role) => {
