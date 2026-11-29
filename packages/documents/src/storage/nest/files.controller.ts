@@ -11,6 +11,9 @@
  *
  * Le chemin est relatif : `apps/api` monte ce module sous `/api/v1/m0`.
  *
+ * Le contrôleur fonctionne sous Express (Multer, `@nestjs/platform-express`) comme sous Fastify
+ * (`@fastify/multipart`, enregistré par `apps/api`) : voir {@link MultipartFileInterceptor}.
+ *
  * @packageDocumentation
  */
 import {
@@ -22,11 +25,9 @@ import {
   Post,
   Req,
   Res,
-  UploadedFile,
   UseFilters,
   UseInterceptors,
 } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
 import {
   BiovigilError,
   m0Api,
@@ -38,25 +39,18 @@ import { sha256Hex } from '../bytes.js';
 import { LocalFsObjectBackend } from '../local-backend.js';
 import type { PrismaObjectStore, SignedDownload } from '../object-store.js';
 import { BiovigilErrorFilter } from './error.filter.js';
+import { MultipartFileInterceptor, uploadedFileOf, type UploadedBuffer } from './multipart.js';
 import {
   FILES_CONTEXT_RESOLVER,
   FILES_OBJECT_STORE,
   type RequestContextResolver,
 } from './tokens.js';
 
-/** Fichier reçu par Multer (stockage en mémoire). */
-interface UploadedBuffer {
-  buffer: Buffer;
-  mimetype: string;
-  originalname: string;
-  size: number;
-}
-
-/** Réponse HTTP minimale (Express). */
+/** Réponse HTTP minimale, commune à Express (`Response`) et à Fastify (`FastifyReply`). */
 interface RawResponse {
   status(code: number): RawResponse;
-  setHeader(name: string, value: string): void;
-  end(body: Buffer): void;
+  header(name: string, value: string): unknown;
+  send(body: Buffer): unknown;
 }
 
 /** Permission de lecture d'un fichier par URL signée (catalogue `m0Api`). */
@@ -73,14 +67,10 @@ export class FilesController {
 
   @Post()
   @HttpCode(201)
-  @UseInterceptors(
-    FileInterceptor('file', { limits: { fileSize: m0Api.MAX_UPLOAD_BYTES, files: 1 } }),
-  )
-  async upload(
-    @Req() req: unknown,
-    @UploadedFile() file: UploadedBuffer | undefined,
-  ): Promise<StoredFile> {
+  @UseInterceptors(MultipartFileInterceptor)
+  async upload(@Req() req: unknown): Promise<StoredFile> {
     const ctx = await this.resolveContext(req);
+    const file: UploadedBuffer | undefined = uploadedFileOf(req);
     if (!file) throw new BiovigilError('VALIDATION', 'errors.storage.file_missing');
     return this.store.put(ctx, {
       bytes: new Uint8Array(file.buffer.buffer, file.buffer.byteOffset, file.buffer.byteLength),
@@ -102,10 +92,10 @@ export class FilesController {
     if (sha256Hex(bytes) !== row.sha256) {
       throw new BiovigilError('HASH_MISMATCH', 'errors.storage.hash_mismatch', { fileId: row.id });
     }
-    res.setHeader('Content-Type', row.mime);
-    res.setHeader('Content-Disposition', `attachment; filename="${row.id}"`);
-    res.setHeader('X-Content-SHA256', row.sha256);
-    res.status(200).end(Buffer.from(bytes));
+    res.header('Content-Type', row.mime);
+    res.header('Content-Disposition', `attachment; filename="${row.id}"`);
+    res.header('X-Content-SHA256', row.sha256);
+    res.status(200).send(Buffer.from(bytes));
   }
 
   @Get(':id/download-url')

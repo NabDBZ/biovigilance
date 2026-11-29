@@ -87,3 +87,44 @@
   `POST /api/v1/m0/esign/reauth/complete`, `GET /api/v1/m0/esign/declaration`,
   `POST /api/v1/m0/esign/declaration/reauth` (demande de contrat
   `2026-11-28-m0-esign-reauth`). Le module exige l'audit et le bus de `CoreModule`.
+
+### Intégration de l'audit et des fichiers (flux C)
+
+- `createPlatformServices` (`m0-core/platform`) : piste d'audit PostgreSQL chaînée
+  (`PostgresAuditService`, chiffrement des PII en enveloppe), bus à outbox (`PrismaEventBus`),
+  stockage objet WORM (`PrismaObjectStore`) ; types d'entités de M0 (`M0_CORE_ENTITY_TYPES`).
+- `createApiApplication({ platform })` : l'audit et le bus réels sont fournis à l'API, ce qui
+  active les écritures de rôles et le provisionnement au premier login ; montage de
+  `AuditApiModule` (`/api/v1/m0/audit-events`, `audit-chain/verify`, `auth-events`, accès
+  `session` puis permission contrôlée par le service) et de `FilesModule`
+  (`/api/v1/m0/files`, téléchargement local public par URL signée HMAC).
+- `@fastify/multipart` 9.4.0 enregistré pour les téléversements.
+- `main.ts` : KEK locales (`PII_LOCAL_KEKS`, `PII_LOCAL_KEK_CURRENT`, `PII_BLIND_INDEX_KEY`) et
+  stockage (`STORAGE_DRIVER=local` + `STORAGE_LOCAL_*` en développement) ; en production, les
+  services ne sont pas montés tant que le coffre de clés n'est pas livré (valeur prudente).
+
+### M0-23 Dépôt documentaire
+
+- `ApiDocumentsModule` (`m0-core/documents`) monté avec les services de plateforme :
+  `POST/GET /api/v1/m0/documents`, `GET /documents/{id}`, `PUT /document-versions/{id}/content`,
+  `POST /documents/{id}/versions`, `POST`/`DELETE /documents/{id}/links`.
+- Types d'entités : documents, versions, étapes de signature, signatures, rendus ; référentiels de
+  M0 (cibles des rattachements, en attendant M0-42).
+
+### M0-24 Cycle de vie et plans de signatures
+
+- `POST /api/v1/m0/document-versions/{id}/submit-for-review`, `/reject`, `/retire` et
+  `/mark-submitted` (compte de service) ; `DocumentLifecycle` et `PrismaDocumentService` injectés
+  (`biovigil:api:DocumentLifecycle`, `biovigil:api:DocumentService`) pour `EsignService` (M0-25).
+- Option `documents` de `createApiApplication` : service d'échéances, champs fusionnés,
+  signatures, crochet `onApproved`.
+
+### M0-27 PDF/A et page de signatures
+
+- `POST /api/v1/m0/document-versions/{id}/exports` (`docx` | `pdfa`) ; rendu final en processus
+  (`InProcessRenditionQueue`) déclenché à l'approbation : PDF/A-2b + page de signatures, WORM,
+  passage à `signed`.
+- Option `documents.renderer` ; `main.ts` : `PDF_RENDERER`/`GOTENBERG_URL` (sans moteur, les
+  versions approuvées restent `approved`).
+- Test de bout en bout (supertest) : créer → réviser → approuver (signatures simulées) → PDF/A
+  WORM conforme, page de signatures, export par l'inspecteur ; échec de rendu → `approved`.

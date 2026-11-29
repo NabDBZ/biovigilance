@@ -1,5 +1,18 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M0-24] Immuabilité des versions signées
+
+- Migration `20261129020000_m0_24_signed_version_immutable` (SQL brut, aucune dérive du schéma) :
+  - `document_versions` : aucune suppression ni troncature ; identité figée ; une version
+    `in_review`/`approved` garde son contenu figé, son instantané et son hachage (seul le retour à
+    `draft` les efface) ; une version `signed`/`submitted`/`superseded`/`obsolete` est immuable hormis
+    les transitions permises (§3.2) et `superseded_by_id` ; `signed` exige `locked_at` et
+    `hash_sha256` ;
+  - `signature_steps` : aucune suppression ; aucune modification après la signature de la version ;
+  - `document_renditions` : ajout seulement ;
+  - `REVOKE` correspondants pour `biovigil_app`.
+- Test de schéma : les migrations suivant `0001_core` suivent `<horodatage>_m<n>_<lot>_<slug>`.
+
 ## 0.1.0 — 2026-11-28 — [M0-04] Schéma core.prisma v0 (jalon C0)
 
 ### Ajouté

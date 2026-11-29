@@ -22,6 +22,7 @@ import type {
   SettingsService,
 } from '@biovigil/contracts';
 import type { PrismaClient } from '@prisma/client';
+import type { PrismaAuthzService } from '@biovigil/identity/authz';
 import { PermissionGuard } from '@biovigil/identity/guard';
 import { createAuthenticator } from '../context/authenticator.js';
 import { RequestContextMiddleware } from '../context/request-context.middleware.js';
@@ -52,6 +53,11 @@ export interface CoreModuleOptions {
   authz?: AuthzService;
   /** Client Prisma (`@biovigil/db`) : rôles et attributions en base. */
   db?: PrismaClient;
+  /**
+   * Autorisation sur la base déjà construite (partagée avec les services transverses, ex. la
+   * lecture de l'audit) ; par défaut, construite à partir de `db`.
+   */
+  databaseAuthz?: PrismaAuthzService;
   /** Services transverses fournis à l'application (audit, bus, paramètres). */
   services?: { audit?: AuditService; events?: EventBus; settings?: SettingsService };
   /** Horloge (tests). */
@@ -73,7 +79,9 @@ export class CoreModule implements NestModule {
           ...(options.now ? { now: options.now } : {}),
         }
       : undefined;
-    const dbAuthz = deps ? createDatabaseAuthz(deps, registry) : undefined;
+    const dbAuthz = deps
+      ? (options.databaseAuthz ?? createDatabaseAuthz(deps, registry))
+      : undefined;
     const roles =
       deps && dbAuthz ? rolesComponents(deps, dbAuthz) : { controllers: [], providers: [] };
     const services = options.services ?? {};

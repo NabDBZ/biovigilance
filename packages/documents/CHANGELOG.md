@@ -2,6 +2,91 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié
+
+### Intégration dans `apps/api` (flux C)
+
+- `./storage/nest` fonctionne aussi sous **Fastify** : `MultipartFileInterceptor` lit le fichier
+  par `@fastify/multipart` (Fastify) ou délègue à Multer (Express, chargé à la demande) ; filtre
+  d'erreurs et téléchargement local compatibles avec `FastifyReply` (`header`, `send`).
+
+### M0-23 Dépôt documentaire
+
+- Sous-chemin `./repository` : `DocumentRepository` (`create` depuis un gabarit signé, un document
+  vide, un fichier déposé ou un contenu généré ; `get`, `list`, `listForEntity` ; `updateContent`
+  avec révision optimiste, `LOCKED` hors brouillon ; `newVersion` mineure ou majeure depuis la
+  version en vigueur, motif obligatoire ; `link`/`unlink` avec motif ; `search` plein texte).
+- Numérotation métier par motif de politique (`BIO-SOP-{area}-{seq:3}`, défaut
+  `BIO-DOC-{year}-{seq:6}`) sur `biovigil_number` (transactionnel, sans trou) ; un motif sans
+  année utilise un compteur perpétuel (année sentinelle 2000).
+- Plan de classement (nœud actif obligatoire) ; confidentialité héritée du nœud, jamais
+  inférieure ; classe de conservation du nœud (sinon de la politique), `retention_until` calculé
+  pour le déclencheur `created` (permanent si la durée est nulle).
+- Plans de signatures (`required_steps` : signification, rôle, désignation, `minSigners`) ou
+  remplacement explicite ; étapes créées avec la version, recopiées dans une nouvelle version.
+- Audit de chaque écriture dans sa transaction (`create`, `update` avec motif
+  `draft_checkpoint`, `link`, `unlink`, `status_change`) ; empreinte du contenu seulement, jamais
+  le contenu ; événements `core.document.created`, `core.document.linked`,
+  `core.document_version.created`, `core.document_version.status_changed` par l'outbox.
+- Index `search_entries` (titre, texte de la version courante sauf `restricted_pii`, produits,
+  DIN des présentations rattachées, type, statut, confidentialité).
+- `PrismaSignatureRecords` : lecture et invalidation des enregistrements `Signature` (en attendant
+  `EsignService` de M0-25) ; types d'entités `DOCUMENT_ENTITY_TYPES`.
+- Écart : retrait physique audité d'un rattachement (demande de contrat
+  `2026-11-29-m0-document-links-suppression-logique`).
+
+### M0-24 Cycle de vie et plans de signatures
+
+- Sous-chemin `./lifecycle` : machine à états (`VERSION_TRANSITIONS`, `assertTransition` ;
+  transitions interdites = `INVALID_STATE`) et `DocumentLifecycle` :
+  - `submitForReview` : aucune suggestion (`insertion`/`deletion`) restante, champs fusionnés
+    résolus et figés (`merge_snapshot`, registre M0-30), contenu figé, hachage SHA-256 canonique
+    (JCS, `biovigil.version.v1` : contenu + instantané + métadonnées), plan complet (au moins une
+    étape `approved`, chaque étape assignée) ; une échéance `CORE_SIGNATURE_STEP` par étape
+    (interface `DeadlineService`) ;
+  - `assertCanSign` (pour `EsignService.createChallenge`) : version `in_review`, permission selon
+    la signification, étapes de rang inférieur signées, assignation (utilisateur, rôle approuvé
+    en base, désignation réglementaire), signataires distincts, séparation des tâches ;
+  - `onSignatureApplied` (dans la transaction de `EsignService.sign`) : signataire et hachage
+    vérifiés (`HASH_MISMATCH`), étape signée, échéance respectée ; dernière étape → `approved` et
+    crochet `onApproved` (rendu M0-27) ;
+  - `reject` (signataire assigné : étape `declined` ; auteur : retrait pour modification) et
+    `renderFailed` : retour à `draft`, signatures invalidées avec motif (REQ-M0-030) ;
+  - `completeSigning` (système) : `signed`, `locked_at`, version en vigueur, précédente
+    `superseded` ; `markSubmitted` (compte de service + signature `submitted`) ; `retire`
+    (`obsolete`, signature `approved` récente d'un membre de l'AQ, motif).
+- `PrismaDocumentService` : `DocumentService` complet ; gels juridiques (M0-29) et comparaison
+  (M0-33) non implémentés (`INVALID_STATE`).
+- `CORE_SIGNATURE_STEP_RULE` (3 jours civils, rappels J-1 et J0) en attendant
+  `packages/contracts/src/deadlines/m0.ts` (M0-45) ; escalade vers le propriétaire à ajouter par
+  M0-45.
+
+### M0-27 PDF/A et page de signatures
+
+- Sous-chemin `./render/pdf` ; dépendance `pdf-lib` 1.17.1.
+- `PdfRenderer` (DOCX → PDF/A-2b, QO-29) : `GotenbergPdfRenderer` (production : route
+  `forms/libreoffice/convert`, `pdfa=PDF/A-2b`, délai 60 s, 2 essais, 4xx durable ; client HTTP
+  injectable, testé contre une doublure HTTP) et `LibreOfficePdfRenderer` (développement :
+  `soffice --headless --convert-to pdf:writer_pdf_Export:{"SelectPdfVersion":…"2"}`, profil
+  utilisateur isolé, conversions sérialisées ; testé pour de vrai) ; `loadPdfRendererConfig`
+  (`PDF_RENDERER`, `GOTENBERG_URL`, `SOFFICE_PATH` ; LibreOffice interdit en production et en
+  validation).
+- Page de signatures (`TPL-CORE-SIGPAGE`) ajoutée au contenu figé **avant** la conversion
+  (polices incorporées, aucune retouche du PDF) : nom imprimé, titre, signification et énoncé
+  FR/EN, date et heure en heure de l'Est avec le décalage UTC, identifiant de signature, hachage
+  SHA-256 de la version ; signatures invalidées exclues ; libellés `core.documents.signaturePage`.
+- `checkPdfAConformance` : XMP `pdfaid:part = 2` et `pdfaid:conformance = B`, absence de
+  chiffrement, polices incorporées (composites comprises), intention de sortie `GTS_PDFA1` ; le
+  rapport consigne `veraPdf: 'not_run'` : **validation veraPDF à faire en IQ**.
+- `PdfRenditionService.finalize` : `approved` → DOCX + PDF/A conforme → stockage WORM (verrou
+  jusqu'à `retention_until`, sinon 25 ans) → `DocumentRendition` (rapport de conformité, version
+  du générateur) audité → `DocumentLifecycle.completeSigning` ; un échec laisse la version
+  `approved`. `exportPdfA` (rendu WORM d'une version signée) et `exportDocx` audités
+  (`export`, `core.export.generated`). Document `restricted_pii` : rendus chiffrés par la clé de
+  données du document (refusés tant que le chiffrement des objets n'est pas branché).
+- `InProcessRenditionQueue` : file en processus (report tant que la transaction de signature
+  n'est pas validée, 2 essais, `onFailure`), en attendant `apps/worker`.
+
 ## 0.3.0 — Fusion des lots M0-18 et M0-26/M0-30 (2026-11-29)
 
 - Réunion des sous-chemins `./storage`, `./storage/nest`, `./render/docx`, `./merge`, `./editor`, `./editor/react` et `./editor/editor.css` dans un seul paquet.

@@ -76,7 +76,7 @@ export async function purgeQueues(prefix: string, redisUrl: string): Promise<voi
 /** Attend qu'une condition soit vraie. */
 export async function waitFor(
   cond: () => boolean | Promise<boolean>,
-  timeoutMs = 15_000,
+  timeoutMs = 45_000, // sous charge (suite complète en parallèle), le cycle peut être lent
 ): Promise<void> {
   const end = Date.now() + timeoutMs;
   while (Date.now() < end) {

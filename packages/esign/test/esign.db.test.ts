@@ -259,10 +259,17 @@ describe.skipIf(!hasDatabase)('@biovigil/esign — signatures (PostgreSQL + OIDC
       target: docTarget(v),
       meaning: 'reviewed',
     });
-    await env.prisma.documentVersion.update({
-      where: { id: v },
-      data: { hashSha256: 'f'.repeat(64) },
-    });
+    // Altération directe en base, déclencheurs contournés (superutilisateur) : depuis M0-24, une
+    // modification ordinaire du contenu figé est refusée par la base ; on simule donc une
+    // altération malveillante, que le contrôle du hachage à la signature doit détecter.
+    await env.prisma.$transaction([
+      env.prisma.$executeRawUnsafe(`SET LOCAL session_replication_role = replica`),
+      env.prisma.$executeRawUnsafe(
+        `UPDATE document_versions SET hash_sha256 = $1 WHERE id = $2::uuid`,
+        'f'.repeat(64),
+        v,
+      ),
+    ]);
     await expectCode(signWith(env, reviewer, c), 'HASH_MISMATCH');
     expect(await env.prisma.signature.count({ where: { documentVersionId: v } })).toBe(0);
   });
