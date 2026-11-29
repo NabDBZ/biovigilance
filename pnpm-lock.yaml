@@ -105,6 +105,12 @@ importers:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
+      '@biovigil/e2b':
+        specifier: workspace:*
+        version: link:../../packages/e2b
+      '@biovigil/m6-simulator':
+        specifier: workspace:*
+        version: link:../../tools/m6-simulator
       '@biovigil/testing':
         specifier: workspace:*
         version: link:../../packages/testing

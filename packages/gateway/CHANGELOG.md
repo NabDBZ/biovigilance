@@ -2,6 +2,21 @@
 
 ## Non publié
 
+### [M6-14] Analyseur d'accusés
+
+- `acks/analyze.ts` : MDN (disposition, signature, MIC), accusé FDA (Message ID + Core ID),
+  _ACK Receipt_ HC (heure officielle), rapport d'échec HC, ACK E2B R3/R2 (`AA`/`AE`/`AR`, lot
+  N.1.2, horodatage, via `@biovigil/e2b`), courriel `.eml` ; champs extraits sans PII.
+- `acks/receipt.ts` : jour réputé (avant 17 h 00 min 00 s HE un jour ouvrable `CA_FED` + `ON`,
+  sinon jour ouvrable suivant ; REQ-M6-009) et `receiptMetAt` (INT-03) ; testés aux limites
+  (16:59:59 / 17:00:00, heure avancée, vendredi, fériés approuvés seulement).
+- API (`apps/api/src/m6-submissions/acknowledgements`) : `AckService` — brut conservé en WORM
+  25 ans, rapprochement automatique (Message-ID, Core ID, lot E2B) ou manuel (audité),
+  transitions §3.3, `submission.ack.received`, `submission.receipt.confirmed` (avec
+  `hcOfficialReceiptAt` et `deemedReceiptDate`), `submission.hc.validation_rejected` (+ paquet
+  v+1 `draft`, REQ-M6-014), `submission.e2b.ack_received` (vers M1) ; MDN en erreur : échec sans
+  reprise.
+
 ### [M6-13a] Codec AS2 et formats simulés (pour le simulateur)
 
 - `as2/mime.ts`, `as2/smime.ts`, `as2/message.ts` (RFC 4130) avec `node-forge` 1.4.0 : envoi

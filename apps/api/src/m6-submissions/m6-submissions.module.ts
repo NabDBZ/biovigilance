@@ -76,6 +76,7 @@ export class M6SubmissionsModule {
       service(M6_TOKENS.enrollments, (s) => s.enrollments),
       service(M6_TOKENS.submissions, (s) => s.submissions),
       service(M6_TOKENS.transmissions, (s) => s.transmissions),
+      service(M6_TOKENS.acks, (s) => s.acks),
       ...M6_EXTRA_SERVICE_TOKENS.map(([token, pick]) => service(token, pick)),
     ];
     return {

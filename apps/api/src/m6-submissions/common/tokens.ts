@@ -13,6 +13,7 @@ export const M6_TOKENS = {
   submissions: 'biovigil:m6:SubmissionService',
   transport: 'biovigil:m6:As2Transport',
   transmissions: 'biovigil:m6:TransmissionService',
+  acks: 'biovigil:m6:AckService',
   packages: 'biovigil:m6:PackageService',
   manual: 'biovigil:m6:ManualTransmissionService',
   inbound: 'biovigil:m6:InboundAs2Service',

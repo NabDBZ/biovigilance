@@ -10,3 +10,5 @@ export * from './as2/mime.js';
 export * from './as2/smime.js';
 export * from './as2/message.js';
 export * from './acks/simulated.js';
+export * from './acks/analyze.js';
+export * from './acks/receipt.js';

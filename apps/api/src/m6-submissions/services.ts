@@ -5,6 +5,7 @@
  */
 import type { RequestContext } from '@biovigil/contracts';
 import type { As2Transport } from '@biovigil/gateway';
+import { AckService } from './acknowledgements/ack.service.js';
 import { validateM6Options, type M6ModuleOptions } from './common/options.js';
 import type { M6Platform } from './common/platform.js';
 import { EnrollmentService } from './enrollments/enrollment.service.js';
@@ -28,6 +29,7 @@ export interface M6Services {
   enrollments: EnrollmentService;
   submissions: SubmissionService;
   transmissions: TransmissionService;
+  acks: AckService;
 }
 
 /** Construit les services de M6. */
@@ -43,5 +45,9 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
     options,
     deps.systemContext,
   );
-  return { enrollments, submissions, transmissions };
+  const acks = new AckService(deps.platform, deps.store);
+  transmissions.onSyncMdn(async (ctx, _t, result) => {
+    if (result.syncMdn) await acks.ingestMdn(ctx, result.syncMdn.mdn, result.syncMdn.raw);
+  });
+  return { enrollments, submissions, transmissions, acks };
 }

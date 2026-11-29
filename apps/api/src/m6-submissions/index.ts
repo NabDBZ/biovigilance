@@ -17,3 +17,4 @@ export * from './common/options.js';
 export * from './packages/manifest.js';
 export * from './transmissions/transmission.service.js';
 export * from './services.js';
+export * from './acknowledgements/ack.service.js';
