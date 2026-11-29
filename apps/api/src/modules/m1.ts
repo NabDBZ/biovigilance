@@ -27,6 +27,7 @@ import {
   type IsoInstant,
   type ObjectStore,
   type PiiCrypto,
+  type ReferentialService,
   type RequestContext,
   type TaskService,
   type TxRequestContext,
@@ -88,6 +89,7 @@ export function m1ServiceContext(accountId: string, correlation = 'm1'): Request
 
 /** Services du socle et de M6 résolus à l'initialisation du module (jetons globaux). */
 interface LateServices {
+  referentials?: ReferentialService;
   storage?: ObjectStore;
   documents?: DocumentService;
   m6Submissions?: SubmissionService;
@@ -126,6 +128,7 @@ class M1MountInit implements OnModuleInit {
       }
     };
     this.late.storage = get<ObjectStore>(CORE_SERVICE_TOKENS.storage);
+    this.late.referentials = get<ReferentialService>(CORE_SERVICE_TOKENS.referentials);
     this.late.documents = get<DocumentService>(CORE_SERVICE_TOKENS.documents);
     this.late.m6Submissions = get<SubmissionService>(M6_TOKENS.submissions);
     this.late.cvp = get<CvpChannelService>(M6_TOKENS.cvp);
@@ -313,6 +316,13 @@ export class M1MountModule {
         ledger: new InMemoryIntakeIngestLedger() as IntakeIngestLedger,
       },
       submission: submissionDeps(db, late, input.env, input.serviceAccountId),
+      // API agrégée (M1-32) : substances d'un produit lues dans le référentiel de M0.
+      aggregate: {
+        substancesOf: async (productId) => {
+          if (!late.referentials) throw new Error('m1: référentiels non montés');
+          return (await late.referentials.getProduct(productId)).substanceIds as UUID[];
+        },
+      },
     });
     return {
       module: M1MountModule,

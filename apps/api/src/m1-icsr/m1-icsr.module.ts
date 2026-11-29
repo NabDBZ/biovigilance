@@ -21,6 +21,8 @@ import { M1_TOKENS, type M1ModuleOptions } from './common/tokens.js';
 import { meddraProviders, type M1MeddraConfig } from './meddra/meddra.providers.js';
 import { intakeProviders, type M1IntakeConfig } from './intake/intake.providers.js';
 import { narrativeProviders } from './narrative/narrative.providers.js';
+import { aggregateProviders } from './aggregate/aggregate.controller.js';
+import type { ProductSubstanceResolver } from './aggregate/aggregate.service.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 import { submissionProviders } from './submission/submission.providers.js';
 import type { M1SubmissionDeps } from './submission/submission.service.js';
@@ -44,6 +46,8 @@ export interface M1IcsrModuleConfig {
   intake?: M1IntakeConfig;
   /** Soumission E2B (lot M1-27) : messages, client de M6, dépôt du XML, lecture des ACK. */
   submission?: M1SubmissionDeps;
+  /** Lecture agrégée (lot M1-32) : substances d'un produit (référentiel de M0). */
+  aggregate?: { substancesOf?: ProductSubstanceResolver };
 }
 
 function provider<T>(token: string, def: T | M1FactoryDef<T>): Provider {
@@ -93,6 +97,7 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...aggregateProviders(config.aggregate?.substancesOf),
       ...(config.submission ? submissionProviders(config.submission) : []),
     ];
     return {

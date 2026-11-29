@@ -2,6 +2,24 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-32] API agrégée et métriques — 2026-11-29
+
+### Ajouté
+
+- `aggregate/aggregate.service.ts`, `aggregate/aggregate.controller.ts` : `GET /aggregate/cases`
+  (DC-M2-03, M2 et M8 : dernière version **verrouillée** à `asOf`, cas créés avant `asOf`,
+  période de réception HE, filtre par substance par le référentiel de M0, curseur sur `caseId`,
+  sans PII), `GET /metrics/annual-summary` (comptes par produit, présentation, gravité, caractère
+  prévu, source, pays, SOC, PT, situation spéciale ; cas annulés exclus), `GET /cases/search`
+  (DC-M3-02 : DOI exact, PMID).
+- Acceptation `api-agregee.{feature,acceptance.test.ts}` (REQ-M1-010, REQ-M1-029, REQ-M1-032).
+
+### Écarts
+
+- Lecture par balayage des cas (pas de vue SQL matérialisée : lot M1-31) ; `submittedToHcAt` non
+  renseigné ; le PMID n'est pas stocké en colonne (recherché dans la citation, lot M1-38).
+- Filtre `substanceId` refusé (`INVALID_STATE`) sans résolveur de substances (valeur prudente).
+
 ## [M1-20] Poste de travail : API des écrans — 2026-11-29
 
 ### Ajouté

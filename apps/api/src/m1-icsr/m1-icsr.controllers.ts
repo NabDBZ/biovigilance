@@ -6,6 +6,7 @@
  *
  * @packageDocumentation
  */
+import { AggregateController } from './aggregate/aggregate.controller.js';
 import { CasesController } from './cases/cases.controller.js';
 import { CausalityController } from './causality/causality.controller.js';
 import { IntakeReceptionController } from './intake/intake.controller.js';
@@ -14,8 +15,9 @@ import { MeddraUpversionController } from './meddra/upversion/upversion.controll
 import { NarrativeController } from './narrative/narrative.controller.js';
 import { SubmissionController } from './submission/submission.controller.js';
 
-/** Contrôleurs de M1 (ordre sans importance). */
+/** Contrôleurs de M1 (`AggregateController` d'abord : `cases/search` avant `cases/:id`). */
 export const M1_CONTROLLERS = [
+  AggregateController,
   CasesController,
   IntakeReceptionController,
   MeddraController,
