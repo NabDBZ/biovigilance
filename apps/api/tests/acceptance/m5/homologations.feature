@@ -1,8 +1,8 @@
 # language: fr
 # Spec M5 §13 — scénarios du jalon D6 (homologations, jalons, VAN, rapport mensuel).
-# Données synthétiques. Les valeurs de contrôle de Biomed (model_d.json) sont à importer : le
-# scénario « Reproduction des valeurs de contrôle » est en attente (moteur testé sur valeurs
-# synthétiques calculées à la main, voir npv.test.ts).
+# Données synthétiques. « Reproduction des valeurs de contrôle » : paramètres et revenus de
+# référence publiés au §3.6 de la spec ; les autres valeurs de model_d.json (oxycodone,
+# sémaglutide, leviers) restent à importer avec le fichier de Biomed.
 Fonctionnalité: Homologations, jalons, VAN et rapport mensuel du module M5
 
   @REQ-M5-027

@@ -100,3 +100,9 @@ prévus, les données réelles sont absentes.
   déjà au référentiel de M0, benchmarks ; DIN « 00000000 » refusé), pièces de la trousse et
   `agent2_etapes.md` déposées comme documents hérités. Idempotence par (fichier, SHA-256, mappage).
   Lecteurs de `R2_finances_calendrier.md` et `model_d.json` : `reader_pending` (forme inconnue).
+- [M5-40] Acceptation : scénarios « Disparition d'une entrée de la GSUR », « Changement de frais
+  détecté » et « Reproduction des valeurs de contrôle du modèle » (paramètres et revenus publiés au
+  §3.6 : VAN de base 22,9, creux −7,25, récupération 2030, BAIIA 2033 6,89, prudent −1,2, trousse
+  30,8, favorable 55,7, lancements + 6 mois 19,4 ; oxycodone, sémaglutide et leviers restent à
+  contrôler avec `model_d.json`). Tests des valeurs du référentiel et des règles (REQ-M5-006, -010,
+  -011, -012, -014, -016, -017, -019, -021) ; plus aucune dérogation de traçabilité pour M5.

@@ -38,3 +38,17 @@ Fonctionnalité: Veille concurrentielle et réglementaire du module M5
     Quand le connecteur S11 le détecte
     Alors l'élément reçoit un score de 2 + 2 + 1 = 5 si sa portée vaut 2, et l'impact « high »
     Et une échéance « M5_REGCHANGE_COMMENT » est créée 7 jours avant la date limite
+
+  @REQ-M5-027
+  Scénario: Disparition d'une entrée de la GSUR
+    Soit une entrée « Semaglutide — SYNTH Pharmacare Canada Inc. — 2026-09 » chargée depuis la liste au 2026-09-30
+    Quand la liste suivante ne contient plus cette entrée
+    Alors l'entrée reçoit une date « removedFromListAsOf »
+    Et une alerte « gsur_removed » est créée
+
+  @REQ-M5-004 @REQ-M5-028
+  Scénario: Changement de frais détecté
+    Soit la page des frais d'examen modifiée avec un nouveau montant pour la présentation administrative
+    Quand le connecteur S14 la détecte
+    Alors une version « proposed » du frais HC_FEE_ADMIN_SUB est créée
+    Et elle n'est pas utilisée dans les calculs tant qu'une 2e personne ne l'a pas vérifiée

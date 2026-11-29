@@ -5,6 +5,7 @@ import { M5_DEADLINE_RULES } from '@biovigil/contracts/m5';
 import { SEED_IDS } from '@biovigil/testing';
 import { describe, expect, it } from 'vitest';
 import { torontoDay } from '../../../src/m5-regwatch/common/dates.js';
+import { ModelDEngine, roundHalfEven } from '../../../src/m5-regwatch/npv/engine.js';
 import { OGL_ATTRIBUTION_FR } from '../../../src/m5-regwatch/report/report.service.js';
 import {
   authorizationAt,
@@ -164,10 +165,53 @@ describe('Fonctionnalité: Homologations, jalons, VAN et rapport mensuel du modu
     expect((await t.store.alerts.list({ type: 'npv_delta' })).length).toBeGreaterThan(0);
   });
 
-  it.todo(
-    '@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle — valeurs de contrôle de Biomed (model_d.json) à importer',
-  );
-
+  it('@REQ-M5-027 Scénario: Reproduction des valeurs de contrôle du modèle', () => {
+    // Paramètres et revenus de référence publiés au §3.6 de la spec (défauts de `run` de
+    // model_d.py) ; le fichier model_d.json de Biomed reste à importer pour les autres contrôles.
+    const core = (
+      [
+        ['methylphenidate_er', 9.1, 18],
+        ['lisdexamfetamine', 8.0, 18],
+        ['amphetamine_xr', 2.4, 18],
+        ['buprenorphine_naloxone', 1.6, 21],
+        ['methadone', 1.3, 21],
+        ['testosterone_inj', 0.4, 21],
+        ['tapentadol', 2.0, 24],
+        ['hydromorphone_inj', 1.0, 24],
+      ] as const
+    ).map(([key, revMaturity, launchMonth]) => ({ key, revMaturity, launchMonth }));
+    const params = (share_f: number, supply: number, selling: number) => ({
+      share_f,
+      supply,
+      selling,
+      fixed: 2.5,
+      upfront: 1.5,
+      platform: { 2027: 2.0, 2028: 2.1 },
+      dev: {},
+      erosion: 0.035,
+      price_f: 1.0,
+      disc: 0.1,
+      fixed_start: 2028,
+    });
+    const engine = new ModelDEngine();
+    const base = engine.run(core, params(1, 0.4, 0.23));
+    expect(Math.abs(base.npv - 22.9)).toBeLessThanOrEqual(0.05);
+    expect(base.paybackYear).toBe(2030);
+    expect(Math.abs(base.trough - -7.25)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs((base.ebitdaByYear[2033] ?? 0) - 6.89)).toBeLessThanOrEqual(0.05);
+    const prudent = engine.run(core, params(0.625, 0.5, 0.25));
+    expect(Math.abs(prudent.npv - -1.2)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(engine.run(core, params(1, 0.33, 0.23)).npv - 30.8)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(engine.run(core, params(1.5, 0.33, 0.23)).npv - 55.7)).toBeLessThanOrEqual(
+      0.05,
+    );
+    const delayed = engine.run(
+      core.map((c) => ({ ...c, launchMonth: c.launchMonth + 6 })),
+      params(1, 0.4, 0.23),
+    );
+    expect(Math.abs(delayed.npv - 19.4)).toBeLessThanOrEqual(0.05);
+    expect(roundHalfEven(base.npv)).toBe(22.9);
+  });
   it('@REQ-M5-027 Scénario: Import initial idempotent', async () => {
     const t = createM5TestBed();
     const ra = t.as('regulatory_affairs');
