@@ -430,7 +430,8 @@
           "legal_hold": "Legal hold",
           "login": "Login",
           "reauth": "Re-authentication",
-          "verify_second_person": "Second-person verification"
+          "verify_second_person": "Second-person verification",
+          "verify_chain": "Audit chain verification"
         }
       }
     },

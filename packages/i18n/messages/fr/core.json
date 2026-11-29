@@ -430,7 +430,8 @@
           "legal_hold": "Gel juridique",
           "login": "Connexion",
           "reauth": "Réauthentification",
-          "verify_second_person": "Vérification par une deuxième personne"
+          "verify_second_person": "Vérification par une deuxième personne",
+          "verify_chain": "Vérification de la chaîne d’audit"
         }
       }
     },
