@@ -39,13 +39,15 @@
 | M0-59b Contrats 0.2.0 | `feat/m0-59b-contrats-0-2` | ✅ fusionné | registre 04 corrigé |
 | M1-01 / M4-00 / M6-02 Contrats de modules | `feat/m1-01-…`, `feat/m4-00-…`, `feat/m6-02-…` | ✅ fusionné | |
 | M1-05 à 12 `packages/e2b` | `feat/m1-05-e2b` | ✅ fusionné | ⚠️ XSD ICH non officielles (B-01) |
-| M2-02, M3-02, M5-02, M7-04 Contrats | `feat/contrats-m2-m3-m5-m7` | 🔄 en cours | |
-| M0-45, 47 + `apps/worker` Échéances, notifications | `feat/m0-45-echeances-notifications` | 🔄 en cours | courriel désactivé (QO-52) |
-| M1-02 → M1-26 Domaine M1 (chaîne D2) | `feat/m1-02-domaine` | 🔄 en cours | |
-| M0-23, 24, 27 Documents → PDF/A (D1) | `feat/m0-23-documents` | 🔄 en cours | veraPDF absent : contrôle minimal |
-| M0-25, 12, 15 Signatures, sessions, comptes de service (D1) | `feat/m0-25-signatures` | 🔄 en cours | |
-| M0-42, 46 Référentiels, tâches | `feat/m0-42-referentiels-taches` | 🔄 en cours | |
-| M0-35 UI bibliothèque et signature (D1) | — | ⏳ après M0-24/25 | |
+| M2-02, M3-02, M5-02, M7-04 Contrats | `feat/contrats-m2-m3-m5-m7` | ✅ fusionné | 230/230 événements déclarés ; 2 règles en attente (formes) |
+| M0-45, 47 + `apps/worker` Échéances, notifications | `feat/m0-45-echeances-notifications` | ✅ fusionné | courriel désactivé (QO-52) |
+| M1-02, 03, 04, 17, 19 Domaine M1 | `feat/m1-02-domaine` | ✅ fusionné | 3 migrations M1 |
+| M1-22 → M1-21 → M1-26 (chaîne D2) | `feat/m1-02-domaine` | 🔄 reprise après limite d'utilisation | |
+| M0-23, 24, 27 Documents → PDF/A (D1) | `feat/m0-23-documents` | ✅ fusionné | veraPDF absent : contrôle minimal |
+| M0-25, 12, 15 Signatures, sessions, comptes de service (D1) | `feat/m0-25-signatures` | ✅ fusionné | |
+| M0-42, 46 Référentiels, tâches | `feat/m0-42-referentiels-taches` | ✅ fusionné | |
+| M0-35 UI bibliothèque et signature (D1) | `feat/m0-35-ui-documents` | 🔄 en cours | |
+| INT-D1 Intégration API, worker, démarrage local | `int/d1-integration` | 🔄 en cours | |
 
 ## Demandes de contrat ouvertes
 - `2026-11-28-m8-prefixe-stats.md` (en attente de l'approbation M8)
@@ -54,9 +56,13 @@
 ## Prérequis externes (03 §9)
 État inconnu pour P-01 à P-17 : à fournir par Biomed.
 
+## Qualité de `main`
+Suite complète verte deux fois de suite (36/36 tâches) le 2026-11-29 ; concurrence des tests limitée à 4 (contention PostgreSQL/Redis au-delà) ; tests sensibles à la charge rendus déterministes (relais d'événements, URL signée, worker).
+
 ## Blocages et risques
 | # | Sujet | Impact | Action attendue |
 |---|---|---|---|
 | B-01 | Paquet officiel ICH E2B(R3) (XSD, listes de codes, instances de référence) non téléchargeable depuis ce conteneur | La structure XML E2B n'est pas encore vérifiée contre la norme ; D2 en production impossible tant que ce n'est pas fait | Déposer le ZIP ICH dans `packages/e2b/ich-package/` puis lancer `scripts/fetch-ich-package.ts` |
 | B-02 | Pas de démon Docker dans le conteneur de construction | MinIO, Gotenberg, Tika non disponibles localement ; adaptateurs testés avec des doublures (LibreOffice local pour le PDF/A) | Rien à faire en dev ; à valider en environnement de validation (IQ) |
+| B-04 | Limite d'utilisation atteinte par un agent (2026-11-29) | Lots M1-22/21/26 interrompus, repris | Aucune |
 | B-03 | Pas de dépôt GitHub distant | Le travail n'existe que dans ce conteneur éphémère ; la CI GitHub Actions n'a jamais tourné | Créer le dépôt et me le donner |
