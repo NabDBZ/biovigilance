@@ -38,7 +38,6 @@ export function useM3T(namespace: 'm3' | `m3.${string}` = 'm3') {
     (t as unknown as (k: string, v?: Record<string, string | number>) => string)(key, values);
 }
 
-
 /** État d'un chargement. */
 export function useApi<T>(load: () => Promise<T>, deps: DependencyList) {
   const [data, setData] = useState<T>();
