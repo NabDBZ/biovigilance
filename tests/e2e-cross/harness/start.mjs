@@ -24,6 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const DATA = path.join(ROOT, 'tests/e2e-cross/harness/.data');
 const args = new Set(process.argv.slice(2));
 const PORTS = { api: 4000, web: 3000, sim: 4080 };
+const DEV_DATABASE_URL = 'postgresql://biovigil:biovigil@localhost:5432/biovigil_dev';
 const log = (m) => process.stdout.write(`[e2e-harness] ${m}\n`);
 
 if (process.env.NODE_ENV === 'production') {
@@ -106,6 +107,23 @@ try {
     M6_SIM_INBOUND_URL: `http://127.0.0.1:${PORTS.api}/api/v1/m6/inbound/as2`,
   });
   if (!args.has('--sim-only')) {
+    // Base, migrations et jeu synthétique de `dev:all`, puis jeu commun inter-modules (INT-01) :
+    // acteur système, compte de service de M1, classement des messages E2B.
+    const prep = spawnSync('pnpm', ['dev:all', '--', '--prepare-only', '--skip-build'], {
+      cwd: ROOT,
+      stdio: 'inherit',
+    });
+    if (prep.status !== 0) throw new Error('préparation de la base impossible');
+    const cross = spawnSync(
+      'pnpm',
+      ['--filter', '@biovigil/db', 'exec', 'tsx', 'seed/synthetic-cross/index.ts'],
+      {
+        cwd: ROOT,
+        stdio: 'inherit',
+        env: { ...process.env, DATABASE_URL: process.env.DATABASE_URL ?? DEV_DATABASE_URL },
+      },
+    );
+    if (cross.status !== 0) throw new Error('jeu synthétique commun impossible');
     const devArgs = ['dev:all'];
     if (args.has('--skip-build')) devArgs.push('--', '--skip-build');
     if (args.has('--no-web')) devArgs.push(...(devArgs.includes('--') ? [] : ['--']), '--no-web');
@@ -114,6 +132,12 @@ try {
       M6_SANDBOX_CVP_URL: `http://127.0.0.1:${PORTS.sim}/cvp/as2`,
       M6_SANDBOX_AS2_CERT: cert,
       M6_SANDBOX_AS2_KEY: path.join(DATA, 'biovigil.key.pem'),
+      M6_SANDBOX_PARTNER_CERT: path.join(DATA, 'simulator.cert.pem'),
+      M6_DISPATCH_EVERY_MS: '1000',
+      // Profil Santé Canada du bac à sable : identifiants synthétiques, R3 validé par la XSD de test.
+      HC_CV_FORMAT: 'R3',
+      HC_CV_SENDER_ID: 'BIOMED-SYNTH',
+      HC_CV_RECEIVER_ID: 'HC-CVP-SIM',
     });
     await waitFor(`http://127.0.0.1:${PORTS.api}/api/v1/health`, 'API');
     if (!args.has('--no-web')) await waitFor(`http://127.0.0.1:${PORTS.web}/fr`, 'web');

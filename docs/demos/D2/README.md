@@ -31,6 +31,25 @@ AR (tâche critique `pv_head`, échéance de nouvel envoi plafonnée, message re
 invalide (identifiants BGRPC absents : `validation_failed`, aucune signature possible), profil R2 par
 défaut (QO-01).
 
+## Sur la pile réelle (2026-11-29, décision 2026-11-29b)
+
+`apps/api/tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts` rejoue les 12 étapes contre
+l'API assemblée par `assembleApi` (même chemin que `main.ts`) : base PostgreSQL jetable migrée,
+jeux `seed/synthetic` et `seed/synthetic-cross`, piste d'audit chaînée, bus à outbox avec relais
+unique et file `m1` consommée par l'API, stockage WORM local, **signatures réelles**
+(`PrismaEsignService`, réauthentification chez l'émetteur OIDC de développement, MFA simulée),
+dépôts PostgreSQL de M1 et M6, processeur des transmissions de M6, simulateur M6 (AS2). Résultat :
+message `ack_accepted`, cas `acknowledged`, échéance `M1_HC_SERIOUS_DOMESTIC_ADR_15D` `met` avec
+`metAt` = `Submission.hcOfficialReceiptAt`.
+
+```bash
+bash tools/dev/services.sh && pnpm install && pnpm build
+TEST_DATABASE_URL=postgresql://biovigil:biovigil@localhost:5432/biovigil REDIS_URL=redis://localhost:6379 \
+  pnpm --filter @biovigil/api exec vitest run tests/acceptance/m1/d2-pile-reelle.acceptance.test.ts
+# pile locale complète (API, travailleur, web, simulateur) :
+node tests/e2e-cross/harness/start.mjs
+```
+
 ## Rejouer
 
 ```bash
@@ -44,7 +63,7 @@ D2_TRACE_DIR=$PWD/docs/demos/D2 pnpm --filter @biovigil/api exec vitest run \
 
 ## Limites (à lever avant une D2 sur la pile complète)
 
-1. **M1 et M6 ne sont pas montés dans l'API réelle** (`apps/api/src/modules/`) : les services de
+1. ~~M1 et M6 ne sont pas montés dans l'API réelle~~ (levé : `modules/m1.ts`, `modules/m6.ts`) (`apps/api/src/modules/`) : les services de
    plateforme dont ils dépendent (signatures, échéances, tâches, PII, exécuteur de transactions) ne
    sont pas exposés aux modules métier, et les abonnements de M1/M6 (handlers dans l'API) ne sont
    pas répartis par le travailleur. Demande `docs/contract-requests/2026-11-29-int-api-montage-m1-m6.md`.
