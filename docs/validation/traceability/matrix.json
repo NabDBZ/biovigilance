@@ -10839,6 +10839,36 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : NONECTD-A03b et NONECTD-C05 en erreur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 avertissement accepté avec raison ; une erreur ne peut pas l’être ; relance",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 paquet en erreur : validation_failed, exécution HC_NONECTD enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Rejet avant envoi d'un PDF trop volumineux et d'un nom trop long",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
           "type": "acceptance",
           "executable": false,
@@ -10864,6 +10894,36 @@
         },
         {
           "key": "packages/gateway/test/assembler.test.ts::it::@REQ-M6-017 contrôles C05 : chemin > 200, nom > 64 (non-eCTD), dossier de premier niveau",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A01 dossier vide ; A08 majuscules, extension à confirmer puis refusée ; I10 deux RT",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A03 : 150 à 200 Mo en avertissement, 200 Mo exactement toléré",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 C05 : dossier de séquence interdit, chemin > 200",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : A03b et C05 en erreur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 paquet de référence valide : aucun constat",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -14989,6 +15049,33 @@
       "reqCodes": ["REQ-M6-013", "REQ-M6-015"]
     },
     {
+      "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : NONECTD-A03b et NONECTD-C05 en erreur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-08-nonectd.test.ts",
+      "title": "@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : NONECTD-A03b et NONECTD-C05 en erreur",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 avertissement accepté avec raison ; une erreur ne peut pas l’être ; relance",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-08-nonectd.test.ts",
+      "title": "@REQ-M6-017 avertissement accepté avec raison ; une erreur ne peut pas l’être ; relance",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 paquet en erreur : validation_failed, exécution HC_NONECTD enregistrée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-08-nonectd.test.ts",
+      "title": "@REQ-M6-017 paquet en erreur : validation_failed, exécution HC_NONECTD enregistrée",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
       "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
       "type": "unit",
       "executable": true,
@@ -18108,6 +18195,24 @@
       "reqCodes": ["REQ-M6-015"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-non-ectd.feature",
+      "title": "Scénario: Avertissement accepté avec justification",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Rejet avant envoi d'un PDF trop volumineux et d'un nom trop long",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-non-ectd.feature",
+      "title": "Scénario: Rejet avant envoi d'un PDF trop volumineux et d'un nom trop long",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
       "type": "acceptance",
       "executable": false,
@@ -20815,6 +20920,51 @@
       "filePath": "packages/gateway/test/gate.test.ts",
       "title": "@REQ-M6-022 Canada Vigilance exige la démarche TPMO (P-03)",
       "reqCodes": ["REQ-M6-022"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A01 dossier vide ; A08 majuscules, extension à confirmer puis refusée ; I10 deux RT",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 A01 dossier vide ; A08 majuscules, extension à confirmer puis refusée ; I10 deux RT",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A03 : 150 à 200 Mo en avertissement, 200 Mo exactement toléré",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 A03 : 150 à 200 Mo en avertissement, 200 Mo exactement toléré",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 C05 : dossier de séquence interdit, chemin > 200",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 C05 : dossier de séquence interdit, chemin > 200",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : A03b et C05 en erreur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : A03b et C05 en erreur",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 paquet de référence valide : aucun constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 paquet de référence valide : aucun constat",
+      "reqCodes": ["REQ-M6-017"]
     },
     {
       "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-015 XML conforme : champs lus, seule l’absence de XSD est signalée (avertissement)",

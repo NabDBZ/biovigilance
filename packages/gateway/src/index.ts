@@ -19,3 +19,5 @@ export * from './assembler/index.js';
 export * from './validation/finding.js';
 export * from './rep/index.js';
 export * from './assembler/tree.js';
+export * from './validation/tree.js';
+export * from './validation/nonectd/index.js';

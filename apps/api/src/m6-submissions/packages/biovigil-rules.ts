@@ -20,9 +20,11 @@ export const biovigilRuleset: PackageRuleset = {
   applies: () => true,
   async run(input: ValidationInput) {
     const top = input.topLevelFolder;
-    const findings: RuleFinding[] = checkPaths(input.entries, top, input.format).map((f) => ({
-      ...f,
-    }));
+    // Les longueurs C05 du non-eCTD relèvent du jeu `HC_NONECTD` ; en eCTD, le chemin ≤ 200
+    // (FAQ CESG, REQ-M6-013) est une règle BioVigil (`BV-PATH-01`).
+    const findings: RuleFinding[] = checkPaths(input.entries, top, input.format)
+      .filter((f) => input.format === 'ectd' || !f.ruleCode.startsWith('NONECTD-'))
+      .map((f) => (f.ruleCode === 'NONECTD-C05' ? { ...f, ruleCode: 'BV-PATH-01' } : f));
     if (input.entries.length === 0) {
       findings.push({
         ruleCode: 'BV-EMPTY-01',

@@ -22,4 +22,5 @@ export const M6_TOKENS = {
   profile: 'biovigil:m6:ProfileService',
   dossiers: 'biovigil:m6:DossierService',
   rep: 'biovigil:m6:RepXmlService',
+  validation: 'biovigil:m6:ValidationService',
 } as const;

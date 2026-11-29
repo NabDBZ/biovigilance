@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### [M6-08] Règles non-eCTD v5.3
+
+- `validation/nonectd` : `validateNonEctd` (A01, A03, A08, C05, I10) et catalogue versionné
+  `NONECTD_V5_3_CATALOGUE` (source citée par règle). Seules les règles décrites par la spec
+  sont implantées ; Mo = 10^6 octets (prudent) ; extensions hors `pdf`/`xml` : avertissement
+  tant que la liste A08 n'est pas confirmée (`m6.nonectd.extensions_confirmed`, QO-27).
+- `validation/tree.ts` : abstraction de l'arborescence (dossiers vides).
+
 ### [M6-07] Assembleur
 
 - `assembler/tree.ts` : `planPackageTree`, `transactionRoot`, `normalizeFileName` (minuscules,

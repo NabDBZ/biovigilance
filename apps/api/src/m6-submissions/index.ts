@@ -29,3 +29,7 @@ export * from './dossiers/dossier.service.js';
 export * from './packages/rep.service.js';
 export * from './packages/views.js';
 export * from './packages/editable.js';
+export * from './packages/validation.service.js';
+export * from './packages/validator.js';
+export * from './packages/hc-rules.js';
+export * from './packages/biovigil-rules.js';

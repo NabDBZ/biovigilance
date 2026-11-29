@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### [M6-08] Moteur de règles non-eCTD v5.3
+
+- Jeu `HC_NONECTD` 5.3 (`packages/hc-rules.ts`) : A01, A03 (`A03a`/`A03b`), A08, C05, I10 sur
+  l'arborescence assemblée, puis I06, I08, I09, I11 rejouées sur les XML RT et PI.
+- `ValidationService` : `POST /packages/{id}/validate` (relecture WORM des fichiers, SHA-256
+  contrôlé), `POST /packages/{id}/findings/{fid}/accept` (avertissement seulement, raison,
+  `qp_rsd` pour le BSC), `GET /packages/{id}`, `GET /packages/{id}/validation-runs`.
+- `newId` : UUID v7 monotone dans une même milliseconde (ordre de création conservé).
+
 ### [M6-07] Assembleur de paquet
 
 - `PackageService.assemble` : arborescence `planPackageTree` (dossier de premier niveau,

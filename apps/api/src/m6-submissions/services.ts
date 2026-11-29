@@ -20,6 +20,10 @@ import { TransmissionService } from './transmissions/transmission.service.js';
 import { ProfileService } from './profile/profile.service.js';
 import { DossierService } from './dossiers/dossier.service.js';
 import { RepXmlService } from './packages/rep.service.js';
+import { ValidationService } from './packages/validation.service.js';
+import { biovigilRuleset } from './packages/biovigil-rules.js';
+import { nonEctdRuleset } from './packages/hc-rules.js';
+import type { PackageRuleset } from './packages/validator.js';
 
 /** Dépendances de l'assemblage. */
 export interface M6ServiceDeps {
@@ -46,6 +50,7 @@ export interface M6Services {
   profile: ProfileService;
   dossiers: DossierService;
   rep: RepXmlService;
+  validation: ValidationService;
 }
 
 /** Construit les services de M6. */
@@ -68,13 +73,16 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const certificates = new CertificateService(deps.platform, deps.store, deps.systemContext);
   const inbound = new InboundAs2Service(deps.platform, acks, deps.transport, deps.systemContext);
   const cvp = new CvpChannelService(deps.platform, deps.store, transmissions);
-  const packages = new PackageService(deps.platform, deps.store);
+  const rep = new RepXmlService(deps.platform, deps.store, options);
+  const rulesets: PackageRuleset[] = [biovigilRuleset, nonEctdRuleset(deps.platform, rep, options)];
+  const packages = new PackageService(deps.platform, deps.store, rulesets);
+  const validation = new ValidationService(deps.platform, deps.store, rulesets);
   const manual = new ManualTransmissionService(deps.platform, deps.store, acks);
   const profile = new ProfileService(deps.platform, deps.store, options);
   const dossiers = new DossierService(deps.platform, deps.store);
-  const rep = new RepXmlService(deps.platform, deps.store, options);
   return {
     rep,
+    validation,
     profile,
     dossiers,
     enrollments,
