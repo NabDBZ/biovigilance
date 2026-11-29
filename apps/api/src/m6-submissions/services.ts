@@ -1,0 +1,47 @@
+/**
+ * Assemblage des services de domaine de M6 (utilisé par le module Nest et par le banc d'essai).
+ *
+ * @packageDocumentation
+ */
+import type { RequestContext } from '@biovigil/contracts';
+import type { As2Transport } from '@biovigil/gateway';
+import { validateM6Options, type M6ModuleOptions } from './common/options.js';
+import type { M6Platform } from './common/platform.js';
+import { EnrollmentService } from './enrollments/enrollment.service.js';
+import type { M6Store } from './store/store.js';
+import { SubmissionService } from './submissions/submission.service.js';
+import { TransmissionService } from './transmissions/transmission.service.js';
+
+/** Dépendances de l'assemblage. */
+export interface M6ServiceDeps {
+  platform: M6Platform;
+  store: M6Store;
+  options?: M6ModuleOptions;
+  /** Transport AS2 (absent : aucun envoi direct, tout passe en mode paquet). */
+  transport?: As2Transport;
+  /** Contexte du système (travailleur, récepteur AS2). */
+  systemContext: () => RequestContext;
+}
+
+/** Services de M6. */
+export interface M6Services {
+  enrollments: EnrollmentService;
+  submissions: SubmissionService;
+  transmissions: TransmissionService;
+}
+
+/** Construit les services de M6. */
+export function createM6Services(deps: M6ServiceDeps): M6Services {
+  const options = validateM6Options(deps.options ?? {});
+  const enrollments = new EnrollmentService(deps.platform, deps.store);
+  const submissions = new SubmissionService(deps.platform, deps.store, enrollments);
+  const transmissions = new TransmissionService(
+    deps.platform,
+    deps.store,
+    enrollments,
+    deps.transport,
+    options,
+    deps.systemContext,
+  );
+  return { enrollments, submissions, transmissions };
+}

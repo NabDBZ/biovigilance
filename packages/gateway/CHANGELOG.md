@@ -2,6 +2,14 @@
 
 ## Non publié
 
+### [M6-12] Contrat de la file d'envoi
+
+- `queue.ts` : `M6TransmissionProcessor` (implémenté par l'API), `M6DispatchOutcome`,
+  `retryDelayMs` (3 reprises au plus, délai exponentiel), `transmissionJobId` ; interface
+  `As2Transport` (`as2/transport.ts`, DC-M6-03).
+- `apps/worker/src/m6/queue` : `M6TransmissionQueue` (BullMQ, concurrence 1, tâche idempotente
+  par tentative, reprises différées, balayage chaque minute) et `InlineM6Dispatcher` (sans Redis).
+
 ### [M6-04] Barrière du mode direct
 
 - `evaluateDirectModeGate` (§11.1) : démarches externes en production par canal et par

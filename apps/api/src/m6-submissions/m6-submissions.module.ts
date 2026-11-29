@@ -1,25 +1,25 @@
 /**
  * Module Nest de M6 (soumissions). Autonome : il reçoit ses dépendances de plateforme
- * ({@link M6Platform}) et son dépôt ({@link M6Store}) par `forRoot` (valeur ou fabrique sur les
- * jetons de M0), puis expose ses services sous {@link M6_TOKENS} et ses contrôleurs sous
- * `/api/v1/m6`. Il n'est pas monté dans `main.ts` : la coquille l'enregistre (voir le rapport
- * d'intégration et `docs` du lot).
+ * ({@link M6Platform}), son dépôt ({@link M6Store}), son transport AS2 et ses options par
+ * `forRoot` (valeur ou fabrique sur les jetons de M0), puis expose ses services sous
+ * {@link M6_TOKENS} et ses contrôleurs sous `/api/v1/m6`. Il n'est **pas** monté dans
+ * `main.ts` : la coquille l'enregistre (`ApiModuleRegistration` : `manifest: M6_MANIFEST`,
+ * `nestModule: M6SubmissionsModule.forRoot(...)`, `routes: M6_ROUTES`).
  *
  * @packageDocumentation
  */
 import { Module, type DynamicModule, type FactoryProvider, type Provider } from '@nestjs/common';
+import type { RequestContext } from '@biovigil/contracts';
+import type { As2Transport } from '@biovigil/gateway';
+import type { M6ModuleOptions } from './common/options.js';
 import type { M6Platform } from './common/platform.js';
 import { M6_TOKENS } from './common/tokens.js';
-import { EnrollmentService } from './enrollments/enrollment.service.js';
 import { EnrollmentsController } from './enrollments/enrollments.controller.js';
+import { createM6Services, type M6Services } from './services.js';
 import type { M6Store } from './store/store.js';
-import { SubmissionService } from './submissions/submission.service.js';
 import { SubmissionsController } from './submissions/submissions.controller.js';
-import {
-  M6_EXTRA_CONTROLLERS,
-  m6ExtraProviders,
-  type M6ExtraConfig,
-} from './m6-submissions.providers.js';
+import { TransmissionsController } from './transmissions/transmissions.controller.js';
+import { M6_EXTRA_CONTROLLERS } from './m6-submissions.providers.js';
 
 /** Fabrique d'un fournisseur (jetons injectés → valeur). */
 export interface M6FactoryDef<T> {
@@ -28,9 +28,14 @@ export interface M6FactoryDef<T> {
 }
 
 /** Paramètres de `M6SubmissionsModule.forRoot`. */
-export interface M6SubmissionsModuleConfig extends M6ExtraConfig {
+export interface M6SubmissionsModuleConfig {
   platform: M6Platform | M6FactoryDef<M6Platform>;
   store: M6Store | M6FactoryDef<M6Store>;
+  /** Transport AS2 (absent : tout part en mode paquet). */
+  transport?: As2Transport;
+  options?: M6ModuleOptions;
+  /** Contexte du système (travailleur, récepteur AS2). */
+  systemContext: () => RequestContext;
 }
 
 function provider<T>(token: string, def: T | M6FactoryDef<T>): Provider {
@@ -41,6 +46,13 @@ function provider<T>(token: string, def: T | M6FactoryDef<T>): Provider {
   return { provide: token, useValue: def };
 }
 
+const SERVICES = 'biovigil:m6:Services';
+
+/** Expose un service de l'assemblage sous son jeton. */
+function service(token: string, pick: (s: M6Services) => unknown): Provider {
+  return { provide: token, inject: [SERVICES], useFactory: pick };
+}
+
 /** Module Nest de M6. */
 @Module({})
 export class M6SubmissionsModule {
@@ -48,24 +60,37 @@ export class M6SubmissionsModule {
     const providers: Provider[] = [
       provider(M6_TOKENS.platform, config.platform),
       provider(M6_TOKENS.store, config.store),
+      { provide: M6_TOKENS.options, useValue: config.options ?? {} },
       {
-        provide: M6_TOKENS.enrollments,
+        provide: SERVICES,
         inject: [M6_TOKENS.platform, M6_TOKENS.store],
-        useFactory: (p: M6Platform, s: M6Store) => new EnrollmentService(p, s),
+        useFactory: (platform: M6Platform, store: M6Store) =>
+          createM6Services({
+            platform,
+            store,
+            ...(config.options ? { options: config.options } : {}),
+            ...(config.transport ? { transport: config.transport } : {}),
+            systemContext: config.systemContext,
+          }),
       },
-      {
-        provide: M6_TOKENS.submissions,
-        inject: [M6_TOKENS.platform, M6_TOKENS.store, M6_TOKENS.enrollments],
-        useFactory: (p: M6Platform, s: M6Store, e: EnrollmentService) =>
-          new SubmissionService(p, s, e),
-      },
-      ...m6ExtraProviders(config),
+      service(M6_TOKENS.enrollments, (s) => s.enrollments),
+      service(M6_TOKENS.submissions, (s) => s.submissions),
+      service(M6_TOKENS.transmissions, (s) => s.transmissions),
+      ...M6_EXTRA_SERVICE_TOKENS.map(([token, pick]) => service(token, pick)),
     ];
     return {
       module: M6SubmissionsModule,
-      controllers: [SubmissionsController, EnrollmentsController, ...M6_EXTRA_CONTROLLERS],
+      controllers: [
+        SubmissionsController,
+        EnrollmentsController,
+        TransmissionsController,
+        ...M6_EXTRA_CONTROLLERS,
+      ],
       providers,
       exports: providers.map((p) => (p as { provide: string }).provide),
     };
   }
 }
+
+/** Services des lots suivants exposés sous leur jeton. */
+const M6_EXTRA_SERVICE_TOKENS: [string, (s: M6Services) => unknown][] = [];

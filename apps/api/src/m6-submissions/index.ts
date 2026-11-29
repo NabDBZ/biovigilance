@@ -13,3 +13,7 @@ export * from './enrollments/enrollment.service.js';
 export * from './submissions/submission.service.js';
 export * from './submissions/views.js';
 export * from './m6-submissions.module.js';
+export * from './common/options.js';
+export * from './packages/manifest.js';
+export * from './transmissions/transmission.service.js';
+export * from './services.js';

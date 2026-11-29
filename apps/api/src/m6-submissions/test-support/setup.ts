@@ -20,9 +20,10 @@ import {
   type M6Platform,
   type M6QualificationPort,
 } from '../common/platform.js';
-import { EnrollmentService } from '../enrollments/enrollment.service.js';
+import type { As2Transport } from '@biovigil/gateway';
+import type { M6ModuleOptions } from '../common/options.js';
 import { InMemoryM6Store } from '../store/store.js';
-import { SubmissionService } from '../submissions/submission.service.js';
+import { createM6Services, type M6Services } from '../services.js';
 
 /** Versions de documents synthétiques (port {@link M6DocumentPort}). */
 export class InMemoryDocumentVersions implements M6DocumentPort {
@@ -77,7 +78,7 @@ export class InMemoryQualifications implements M6QualificationPort {
 }
 
 /** Banc d'essai de M6. */
-export interface M6TestBed {
+export interface M6TestBed extends M6Services {
   core: InMemoryCore;
   biz: InMemoryBusiness;
   clock: FakeClock;
@@ -85,8 +86,6 @@ export interface M6TestBed {
   store: InMemoryM6Store;
   documents: InMemoryDocumentVersions;
   qualifications: InMemoryQualifications;
-  enrollments: EnrollmentService;
-  submissions: SubmissionService;
   /** Contexte d'un utilisateur synthétique ayant ces rôles. */
   as(...roles: string[]): RequestContext;
   /** Contexte du compte de service d'un module amont (`svc_<module>_synth`, M0-15). */
@@ -96,7 +95,10 @@ export interface M6TestBed {
 }
 
 /** Crée le banc d'essai (horloge fixée à `now`). */
-export function createM6TestBed(now = '2026-12-04T15:00:00Z'): M6TestBed {
+export function createM6TestBed(
+  now = '2026-12-04T15:00:00Z',
+  opts: { options?: M6ModuleOptions; transport?: As2Transport } = {},
+): M6TestBed {
   const clock = new FakeClock(new Date(now));
   const core = createInMemoryCore({
     clock,
@@ -127,9 +129,16 @@ export function createM6TestBed(now = '2026-12-04T15:00:00Z'): M6TestBed {
     qualifications: qualifications ?? NO_QUALIFIED_CONNECTORS,
   };
   const store = new InMemoryM6Store((tx, fn) => core.transactions.onRollback(tx, fn));
-  const enrollments = new EnrollmentService(platform, store);
-  const submissions = new SubmissionService(platform, store, enrollments);
+  const system = () => core.context({ actor: { kind: 'system', roles: [], permissions: [] } });
+  const services = createM6Services({
+    platform,
+    store,
+    ...(opts.options ? { options: opts.options } : {}),
+    ...(opts.transport ? { transport: opts.transport } : {}),
+    systemContext: system,
+  });
   return {
+    ...services,
     core,
     biz,
     clock,
@@ -137,13 +146,11 @@ export function createM6TestBed(now = '2026-12-04T15:00:00Z'): M6TestBed {
     store,
     documents,
     qualifications,
-    enrollments,
-    submissions,
     as: (...roles) => core.context({ actor: { roles } }),
     service: (module, permissions = ['m6.submission.request', 'm6.submission.read']) =>
       core.context({
         actor: { kind: 'service', roles: [`svc_${module}_synth`], permissions },
       }),
-    system: () => core.context({ actor: { kind: 'system', roles: [], permissions: [] } }),
+    system,
   };
 }

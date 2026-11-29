@@ -4,3 +4,5 @@
  * @packageDocumentation
  */
 export * from './gate.js';
+export * from './queue.js';
+export * from './as2/transport.js';

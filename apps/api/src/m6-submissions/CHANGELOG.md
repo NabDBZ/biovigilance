@@ -2,6 +2,23 @@
 
 ## Non publié
 
+### [M6-12] File d'envoi
+
+- `TransmissionService` (§3.3) : mise en file d'un paquet `signed` (`POST /packages/{id}/transmit`)
+  idempotente (clé `submissionId:packageVersion:channel`), contrôle d'intégrité avant la mise en
+  file et avant chaque envoi (manifeste scellé + SHA-256 de la charge utile ; refus audité,
+  `m6.errors.hash_mismatch`, REQ-M6-037), refus CESG au-delà de 10 Go avec proposition
+  `physical_media` (REQ-M6-012) ; une seule transmission **en vol** par dossier, la suivante
+  reste `queued` (REQ-M6-010) ; reprises limitées au transport avant réception (3 au plus :
+  1, 4, 16 min ; même clé, même paquet), jamais après le MDN ; `checkOverdue` : tâches
+  « ESG Help Desk » (MDN) et « écrire au CESG » (ACK HC), **aucun renvoi** (REQ-M6-011) ;
+  barrière levée ou bac à sable local seulement, sinon bascule en mode paquet
+  (`manual_pending` + tâche) ; annulation motivée.
+- `TransmissionsController` : `POST /packages/{id}/transmit`, `GET /transmissions/{id}`,
+  `POST /transmissions/{id}/cancel`. Le bac à sable n'est pas exposé par l'API.
+- Options du module (`validateM6Options`) : bac à sable désactivé par défaut, boucle locale
+  seulement, refusé si `NODE_ENV=production`.
+
 ### [M6-04] Démarches externes, barrière du mode direct, demande de soumission
 
 - `EnrollmentService` : registre des démarches externes (`PUT /enrollments/{kind}`, preuves

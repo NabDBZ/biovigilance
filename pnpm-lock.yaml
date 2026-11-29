@@ -275,6 +275,9 @@ importers:
       '@biovigil/events':
         specifier: workspace:*
         version: link:../../packages/events
+      '@biovigil/gateway':
+        specifier: workspace:*
+        version: link:../../packages/gateway
       '@biovigil/notifications':
         specifier: workspace:*
         version: link:../../packages/notifications

@@ -19,6 +19,7 @@
     "@biovigil/db": "workspace:*",
     "@biovigil/deadlines": "workspace:*",
     "@biovigil/events": "workspace:*",
+    "@biovigil/gateway": "workspace:*",
     "@biovigil/notifications": "workspace:*",
     "@prisma/client": "6.19.3",
     "bullmq": "5.81.5",
