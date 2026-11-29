@@ -44,3 +44,9 @@
   résoudraient la même route).
 - La coquille est rendue dans `app/[locale]/layout.tsx` ; les écrans sans coquille (connexion E1)
   demanderont un groupe de routes dédié (lot M0-11).
+
+### M0-12 Session expirée
+
+- Page `/[locale]/session-expired` (REQ-M0-014) : session fermée après inactivité ou connexion
+  verrouillée (`?reason=locked`), lien de reconnexion complète (Entra ID + MFA) ; clés
+  `core.session.expired.*` (FR/EN).

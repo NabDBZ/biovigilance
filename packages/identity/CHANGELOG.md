@@ -51,3 +51,21 @@
     (REQ-M0-013, REQ-M0-015) ;
   - préparation de M0-25 : `auth_time`, `amr`, `acrs` conservés ; `assertFreshMfa` (MFA + même
     utilisateur + `auth_time` ≤ 120 s, QO-51) ; demande `prompt=login&max_age=0` pour `reauth`.
+
+### M0-12 Inactivité, MFA, verrouillage
+
+- `@biovigil/identity/session` (nouvel export) :
+  - `RedisSessionStore` (même contrat que `InMemorySessionStore`) : clé = empreinte du jeton
+    (jamais le jeton), index par utilisateur, connexions en cours à usage unique (`GETDEL`,
+    10 min) ; plusieurs instances de l'API ;
+  - inactivité paramétrable `session.idle_timeout_minutes` (**15 min par défaut**, bornée à
+    [1, 60] min, valeur prudente sinon ; QO-61), relue à chaque requête (`idleTimeoutFromSettings`) ;
+  - verrouillage après **5 échecs en 15 min**, verrou de 15 min (`InMemoryLoginLockout`,
+    `RedisLoginLockout`, fenêtre glissante) ; remise à zéro à la connexion réussie ;
+  - `sessionPolicyOptions({ settings, lockout })` : MFA obligatoire (non désactivable),
+    inactivité, verrouillage pour `OidcLoginService`.
+- `OidcLoginService` (ajouts compatibles) : options `idleTimeout` et `lockout`
+  (`LoginLockoutHook`), motif `account_locked` ; chaque échec d'un compte connu (ou de l'empreinte
+  d'un identifiant inconnu) est compté ; `auth_events.detail` porte `failures` et `lockedUntil`.
+- Tests : jeton sans MFA refusé (`mfa_missing`), verrouillage puis reprise, inactivité de 15 min
+  et de 5 min (paramètre) avec `session_timeout`, sessions et verrouillage dans Redis.

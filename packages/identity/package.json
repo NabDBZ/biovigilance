@@ -16,6 +16,10 @@
     "./oidc": {
       "types": "./dist/oidc/index.d.ts",
       "default": "./dist/oidc/index.js"
+    },
+    "./session": {
+      "types": "./dist/session/index.d.ts",
+      "default": "./dist/session/index.js"
     }
   },
   "files": [
@@ -46,6 +50,7 @@
     "@types/node": "^22.10.0",
     "@vitest/coverage-v8": "3.2.7",
     "eslint": "9.39.5",
+    "ioredis": "5.11.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "typescript": "5.9.3",

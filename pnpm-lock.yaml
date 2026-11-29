@@ -607,6 +607,9 @@ importers:
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
+      ioredis:
+        specifier: 5.11.1
+        version: 5.11.1
       pg:
         specifier: 8.16.3
         version: 8.16.3
