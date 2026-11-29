@@ -1,0 +1,69 @@
+// packages/db/schema/m4_returns.prisma — propriété de M4 (lot M4-10 ; « m4_returns » de la spec,
+// attribué à M4-14 dans le §5 et à M4-10 dans le §14 : le §14 fait foi pour la propriété).
+// Conventions : voir m4_imports.prisma.
+
+enum M4ReturnStatus {
+  requested
+  authorized
+  in_transit
+  received
+  quarantined
+  qa_decided
+  restocked
+  pending_destruction
+  returned_to_licensor
+  closed
+}
+
+model M4WrittenOrder {
+  id                String   @id @default(uuid(7)) @db.Uuid
+  number            String   @unique
+  counterpartyId    String   @map("counterparty_id") @db.Uuid
+  basis             String
+  forDestruction    Boolean  @map("for_destruction")
+  orderDate         DateTime @map("order_date") @db.Date
+  signedByPersonId  String   @map("signed_by_person_id") @db.Uuid
+  signatureId       String   @map("signature_id") @db.Uuid
+  documentVersionId String?  @map("document_version_id") @db.Uuid
+  lines             Json
+  retentionUntil    DateTime @map("retention_until") @db.Date
+
+  @@map("m4_written_order")
+}
+
+model M4Return {
+  id                String         @id @default(uuid(7)) @db.Uuid
+  number            String         @unique
+  type              String
+  customerId        String         @map("customer_id") @db.Uuid
+  recallId          String?        @map("recall_id") @db.Uuid
+  controlled        Boolean
+  writtenOrderId    String?        @map("written_order_id") @db.Uuid
+  authorizationNo   String?        @map("authorization_no")
+  receivedAt        DateTime?      @map("received_at") @db.Timestamptz(6)
+  receivedById      String?        @map("received_by_id") @db.Uuid
+  qpPresentPersonId String?        @map("qp_present_person_id") @db.Uuid
+  tamperEvident     Boolean?       @map("tamper_evident")
+  qaEvaluation      String?        @map("qa_evaluation")
+  qaDecisionById    String?        @map("qa_decision_by_id") @db.Uuid
+  qaDecisionAt      DateTime?      @map("qa_decision_at") @db.Timestamptz(6)
+  disposition       String?
+  incidentId        String?        @map("incident_id") @db.Uuid
+  status            M4ReturnStatus @default(requested)
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  lines             M4ReturnLine[]
+
+  @@map("m4_return")
+}
+
+model M4ReturnLine {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  returnId    String   @map("return_id") @db.Uuid
+  ret         M4Return @relation(fields: [returnId], references: [id])
+  lotId       String   @map("lot_id") @db.Uuid
+  qtyDeclared Int      @map("qty_declared")
+  qtyReceived Int?     @map("qty_received")
+  discrepancy Int?
+
+  @@map("m4_return_line")
+}

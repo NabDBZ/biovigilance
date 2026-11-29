@@ -21,6 +21,9 @@ import { ShortageForecastService } from './shortages/forecast/forecast.service.j
 import { DestructionService } from './rsd/destruction/destruction.service.js';
 import { RsdRegisterService } from './rsd/registers/registers.service.js';
 import { RsdMonthlyService } from './rsd/monthly/monthly.service.js';
+import { ReturnService } from './returns/return.service.js';
+import { ImportService } from './imports/import.service.js';
+import { M4DashboardService } from './dashboard/dashboard.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -56,6 +59,9 @@ export interface M4Services {
   destructions: DestructionService;
   registers: RsdRegisterService;
   monthly: RsdMonthlyService;
+  returns: ReturnService;
+  imports: ImportService;
+  dashboard: M4DashboardService;
 }
 
 /** Construit les services de M4. */
@@ -73,8 +79,9 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
   const shortages = new ShortageService(platform, store, numbers);
   const destructions = new DestructionService(platform, store, numbers);
   const monthly = new RsdMonthlyService(platform, store);
+  const returns = new ReturnService(platform, store, numbers, rsd);
   closeout.recovery = {
-    returnedByLot: async () => new Map(),
+    returnedByLot: (id, tctx) => returns.returnedByLot(id, tctx),
     destroyedByLot: (id, tctx) => destructions.destroyedByLot(id, tctx),
   };
   // Plainte « substance désignée » au triage : incident RSD lié, même jour 0 (§3.1 A-2).
@@ -103,6 +110,9 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     destructions,
     registers: new RsdRegisterService(platform, store),
     monthly,
+    returns,
+    imports: new ImportService(platform, store, shortages),
+    dashboard: new M4DashboardService(platform, store),
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),

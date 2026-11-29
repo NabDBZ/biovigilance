@@ -1278,3 +1278,36 @@ export const m4DashboardSchema = z
     openDeadlines: z.array(deadlineViewSchema),
   })
   .strict();
+
+// ───────────────────────────── File de travail (lot M4-20, route ajoutée) ─────────────────────────────
+
+/** Nature d'un dossier de M4 dans la file de travail. */
+export const m4WorkItemKindSchema = z.enum(['recall', 'shortage', 'complaint', 'rsd_incident']);
+
+/**
+ * Dossier de la file de travail (`GET /work-items`) : état, prochaine échéance (compte à rebours à
+ * la minute pour les règles en heures), responsable (rôle) et prochaine action.
+ */
+export const m4WorkItemSchema = z
+  .object({
+    kind: m4WorkItemKindSchema,
+    id: uuidSchema,
+    number: m4NumberSchema,
+    status: z.string(),
+    nextAction: z.string().regex(/^[a-z][a-z0-9_]*$/),
+    ownerRole: z.string(),
+    deadline: z
+      .object({
+        rule: z.string(),
+        dueAt: isoInstantSchema,
+        status: z.string(),
+        /** Règle en heures : compte à rebours affiché à la minute. */
+        hourly: z.boolean(),
+      })
+      .strict()
+      .nullable(),
+  })
+  .strict();
+
+/** Réponse de `GET /work-items`. */
+export const m4WorkItemListSchema = z.object({ items: z.array(m4WorkItemSchema) }).strict();
