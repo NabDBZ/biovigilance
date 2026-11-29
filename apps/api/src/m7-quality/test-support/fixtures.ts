@@ -120,3 +120,14 @@ export async function vsrProof(
   await t.biz.esign.sign(reviewer, r);
   return { vsrVersionId, esign: await t.esign(qa, { documentVersionId: vsrVersionId }) };
 }
+
+/** Version de document signée (revue `pv_head`, approbation `qa`) : PNF, rapport, avis. */
+export async function signedVersion(t: M7TestBed, title = 'SYNTH document'): Promise<UUID> {
+  const author = t.as(['regulatory_affairs'], '01900000-0000-7000-8000-0000000000a1');
+  const id = await t.documents.vsr(author, title);
+  const reviewer = t.as(['pv_head'], '01900000-0000-7000-8000-0000000000a2');
+  await t.biz.esign.sign(reviewer, await t.esign(reviewer, { documentVersionId: id }, 'reviewed'));
+  const qa = t.as(['qa'], '01900000-0000-7000-8000-0000000000a3');
+  await t.biz.esign.sign(qa, await t.esign(qa, { documentVersionId: id }, 'approved'));
+  return id;
+}

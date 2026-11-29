@@ -1,5 +1,12 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-16] Bibliothèque de PNF ; [M7-17] Formation
+
+- `SopsService` et `SopsController` (`/api/v1/m7/sops`) : fiche PNF par famille (◐ : `pv_head` PV, `qp_rsd` RSD, `regulatory_affairs` RA, `privacy_officer` RP ; `qa` toutes), `POST /sops/catalogue` (chargement idempotent et audité des 49 PNF du §10.2, `M7_SOP_CATALOGUE` des contrats, statut `planned`), `POST /sops/:id/effective` (version signée dans M0 seulement, `nextReviewAt` = date d'effet + intervalle, `quality.sop.effective`, attributions de formation dans la même transaction).
+- `TrainingService` et `TrainingController` (`/api/v1/m7/training`) : matrice rôle × PNF (`training.matrix.updated` ; une ligne retirée est désactivée, aucune suppression physique), attribution automatique à chaque utilisateur d'un rôle exigé, due avant la date d'effet (`M7_TRAINING_BEFORE_EFFECTIVE`, `training.assignment.created`), attestation par la personne formée seulement, signature `acknowledged` (DC-M7-02), quiz réussi à 80 % (interne), échéance marquée `met`, `markOverdue` (`training.assignment.overdue`), blocage optionnel `assertTrained` (flag `m7.training.block_function`).
+- Plateforme : port `directory` (utilisateurs actifs par rôle ; production : attributions de rôle en vigueur de M0, demande `2026-11-29-m7-annuaire-roles`).
+- Écarts : la spec prévoit un amorçage `packages/db/seeds/m7_sops.ts` ; remplacé par la route auditée `POST /sops/catalogue` (aucune écriture hors audit). Les titres anglais des PNF reprennent le titre français en attendant Biomed. Le blocage des fonctions dans M1 exige que M1 (ou la garde ABAC de M0) appelle `assertTrained` (demande `2026-11-29-m7-blocage-formation`).
+
 ## Non publié — [M7-14] Déviations ; [M7-15] CAPA
 
 - `DeviationsService` et `DeviationsController` (`/api/v1/m7/deviations`) : ouverture (`BIO-DEV-AAAA-NNN`, `quality.deviation.opened`, échéance `M7_DEVIATION_INVESTIGATION` de 30 j depuis `detectedAt`), enquête et transitions §3.3 par `PATCH` (cause fondamentale et défaut systémique exigés, conclusion signée `approved` qui marque l'échéance `met`, `closed_no_capa` motivé par l'AQ, `closed` refusé tant qu'une CAPA liée est ouverte), déviation planifiée : `POST /deviations/:id/approve` (AQ, signature, avant application) et `/apply` (refus `planned_deviation_not_approved`). `openFromSystem` pour les incidents système (consommateurs d'événements).

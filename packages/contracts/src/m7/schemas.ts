@@ -524,6 +524,11 @@ export const m7SopSchema = m7SopBodySchema
   })
   .strict();
 
+/** Résultat de `POST /sops/catalogue` : entrées créées (idempotent) et total. */
+export const m7SopCatalogueLoadSchema = z
+  .object({ created: z.array(sopCodeSchema), total: z.number().int().nonnegative() })
+  .strict();
+
 /** Corps de `POST /sops/:id/effective` (version signée et date d'effet). */
 export const m7SopEffectiveBodySchema = z
   .object({ versionId: uuidSchema, effectiveDate: isoDateSchema })

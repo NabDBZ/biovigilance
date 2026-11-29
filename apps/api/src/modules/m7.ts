@@ -9,7 +9,7 @@
  *
  * @packageDocumentation
  */
-import { BiovigilError, CORE_SERVICE_TOKENS, type TxClient } from '@biovigil/contracts';
+import { BiovigilError, CORE_SERVICE_TOKENS, type TxClient, type UUID } from '@biovigil/contracts';
 import type {
   AuditService,
   AuthzService,
@@ -87,6 +87,23 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
               deadlines)
             : noDeadlines,
           settings: settings ?? { flag: async () => true },
+          directory: {
+            /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
+            usersWithRole: async (role) => {
+              const now = new Date();
+              const rows = await db.userRoleAssignment.findMany({
+                where: {
+                  roleCode: role,
+                  revokedAt: null,
+                  validFrom: { lte: now },
+                  OR: [{ validTo: null }, { validTo: { gt: now } }],
+                  user: { status: 'active' },
+                },
+                select: { userId: true },
+              });
+              return [...new Set(rows.map((r) => r.userId as UUID))];
+            },
+          },
           documents: {
             getVersion: async (rctx, id) => {
               if (!documents) return undefined;

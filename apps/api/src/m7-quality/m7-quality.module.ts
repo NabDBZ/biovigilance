@@ -16,6 +16,8 @@ import {
 import type { M7Platform } from './common/platform.js';
 import { M7_TOKENS } from './common/tokens.js';
 import { ValidationController } from './releases/validation.controller.js';
+import { TrainingController } from './training/training.controller.js';
+import { SopsController } from './sops/sops.controller.js';
 import { createM7Services, M7_SERVICE_KEYS, type M7Services } from './services.js';
 import type { M7Store } from './store/store.js';
 import { CapaController } from './capa/capa.controller.js';
@@ -48,6 +50,8 @@ export const M7_CONTROLLERS: Type[] = [
   ChangesController,
   DeviationsController,
   CapaController,
+  SopsController,
+  TrainingController,
 ];
 
 /** Jeton de chaque service exposé (clé de {@link M7Services}). */

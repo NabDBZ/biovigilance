@@ -322,6 +322,13 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
       patch: s.m7SopBodySchema.partial().strict(),
     },
   ),
+  route('post', '/sops/catalogue', {
+    op: 'm7LoadSopCatalogue',
+    summary: 'Charger la bibliothèque des 49 PNF du §10.2 (idempotent, audité)',
+    access: 'm7.sop.manage',
+    ok: s.m7SopCatalogueLoadSchema,
+    tag: 'sops',
+  }),
   route('post', '/sops/{id}/effective', {
     op: 'm7MakeSopEffective',
     summary: 'Mettre une version de PNF en vigueur (attributions de formation)',

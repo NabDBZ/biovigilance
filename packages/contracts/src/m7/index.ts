@@ -13,3 +13,4 @@ export * from './routes.js';
 export * from './manifest.js';
 export * from '../events/m7/index.js';
 export * from '../deadlines/m7.js';
+export * from './sop-catalogue.js';

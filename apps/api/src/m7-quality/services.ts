@@ -7,6 +7,8 @@
 import { CapaService } from './capa/capa.service.js';
 import { ChangesService } from './changes/changes.service.js';
 import type { M7Platform } from './common/platform.js';
+import { TrainingService } from './training/training.service.js';
+import { SopsService } from './sops/sops.service.js';
 import { DeviationsService } from './deviations/deviations.service.js';
 import { ValidationService } from './releases/validation.service.js';
 import type { M7Store } from './store/store.js';
@@ -17,6 +19,8 @@ export interface M7Services {
   changes: ChangesService;
   deviations: DeviationsService;
   capas: CapaService;
+  sops: SopsService;
+  training: TrainingService;
 }
 
 /** Clés des services (une par jeton de {@link M7_TOKENS}). */
@@ -25,6 +29,8 @@ export const M7_SERVICE_KEYS = [
   'changes',
   'deviations',
   'capas',
+  'sops',
+  'training',
 ] as const satisfies readonly (keyof M7Services)[];
 
 /** Construit les services de M7. */
@@ -33,5 +39,7 @@ export function createM7Services(p: M7Platform, store: M7Store): M7Services {
   const changes = new ChangesService(p, store);
   const deviations = new DeviationsService(p, store);
   const capas = new CapaService(p, store);
-  return { validation, changes, deviations, capas };
+  const sops = new SopsService(p, store);
+  const training = new TrainingService(p, store, sops);
+  return { validation, changes, deviations, capas, sops, training };
 }
