@@ -2,6 +2,32 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-03] Prisma : entités cliniques + PII — 2026-11-29
+
+### Ajouté
+
+- `m1-icsr.prisma` (section clinique) : `IcsrReporter`, `IcsrPatient`, `IcsrMedicalHistory`,
+  `IcsrPastDrug`, `IcsrDeathCause`, `IcsrProduct`, `IcsrDosage`, `IcsrIndication`, `IcsrReaction`,
+  `IcsrTest`, `IcsrCausality`, `IcsrNarrative`, `IcsrLiteratureRef`, `IcsrStudy`,
+  `IcsrAttachmentLink`, `IcsrCaseFlag` et leurs énumérations.
+- Migration `20261129001737_m1_03_clinical` : clés `_xfk` vers `product_presentations`, `products`,
+  `users`, `document_versions`, `attachments` ; contrôles (E.i.3.2, G.k.10.r ∈ 1..11, dates partielles,
+  codes MedDRA, sources de causalité, H.1 non vide) ; C.2.r.5 au plus une fois par version (déclencheur,
+  REQ-M1-037) ; déclencheur `icsr_version_child_guard` sur les 16 tables (INSERT, UPDATE, DELETE refusés
+  sous une version verrouillée, petits-enfants compris) ; TRUNCATE interdit.
+- `apps/api/src/m1-icsr/crypto/**` : champs PII et masques, index aveugles normalisés (initiales, date
+  de naissance, nom du déclarant), codec `IcsrPiiCodec` sur l'interface `PiiCrypto` des contrats
+  (portée de chiffrement = le cas, pour la copie à l'écriture et l'effacement cryptographique).
+- Tests : aller-retour de chiffrement, canari PII (colonnes stockées, audit), immuabilité en base.
+- Paquet de test local `apps/api-m1-harness` (compile, contrôle et teste `apps/api/src/m1-icsr` et
+  `apps/api/tests/acceptance/m1` tant que `apps/api` n'est pas sur `main`).
+
+### Écarts avec la spec
+
+- `IcsrPatient.parent` est en `Bytes` (PII chiffrée, `piiPaths` du manifeste) au lieu de `Json` ;
+  ajout de `IcsrPatient.hasRecordNumber` (présence d'un numéro D.1.1.x, descripteur structuré non PII).
+- `IcsrExpectedness` relève du lot M1-04 (référence à la RSI).
+
 ## [M1-02] Prisma : intake, cas, version — 2026-11-29
 
 ### Ajouté
