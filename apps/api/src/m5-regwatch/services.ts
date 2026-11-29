@@ -16,6 +16,8 @@ import { StaticNpvConfigProvider, type NpvConfigProvider } from './npv/config.js
 import { NpvService } from './npv/npv.service.js';
 import { TextPdfRenderer, type ReportRenderer } from './report/renderer.js';
 import { MonthlyReportService } from './report/report.service.js';
+import { IngestionService } from './sources/ingestion.service.js';
+import { WatchService } from './watch/watch.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import type { M5Store } from './store/store.js';
 
@@ -43,6 +45,8 @@ export interface M5Services {
   baselineImport: BaselineImportService;
   kpis: KpiService;
   reports: MonthlyReportService;
+  ingestion: IngestionService;
+  watch: WatchService;
 }
 
 /** Construit les services de M5. */
@@ -71,5 +75,18 @@ export function createM5Services(deps: M5ServicesDeps): M5Services {
     npv,
     deps.renderer ?? new TextPdfRenderer(),
   );
-  return { flags, reference, authorizations, milestones, npv, baselineImport, kpis, reports };
+  const ingestion = new IngestionService(platform, store);
+  const watch = new WatchService(platform, store);
+  return {
+    flags,
+    reference,
+    authorizations,
+    milestones,
+    npv,
+    baselineImport,
+    kpis,
+    reports,
+    ingestion,
+    watch,
+  };
 }
