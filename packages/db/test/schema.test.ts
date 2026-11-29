@@ -17,8 +17,12 @@ import {
 const schemaSource = readFileSync(path.join(PKG_DIR, 'schema', 'core.prisma'), 'utf8');
 
 describe('core.prisma (statique)', () => {
-  it('ne contient que core.prisma dans le dossier du schéma (v0)', () => {
-    expect(readdirSync(path.join(PKG_DIR, 'schema')).sort()).toEqual(['core.prisma']);
+  it('contient core.prisma et seulement des fichiers de modules préfixés m<n> (03 §8.1)', () => {
+    const files = readdirSync(path.join(PKG_DIR, 'schema')).sort();
+    expect(files).toContain('core.prisma');
+    for (const f of files.filter((n) => n !== 'core.prisma')) {
+      expect(f, f).toMatch(/^m\d[\w-]*\.prisma$/);
+    }
   });
 
   it('déclare 54 modèles et 42 énumérations (M0 §5.2 + NumberSequence)', () => {
@@ -49,11 +53,13 @@ describe('core.prisma (statique)', () => {
     expect(schemaSource).toMatch(/enum SubmissionStatus \{/);
   });
 
-  it('a une seule migration, nommée 0001_core', () => {
+  it('commence par 0001_core ; les migrations de modules suivent la convention 03 §8.2', () => {
     const dirs = readdirSync(path.join(PKG_DIR, 'migrations'), { withFileTypes: true })
       .filter((d) => d.isDirectory())
-      .map((d) => d.name);
-    expect(dirs).toEqual(['0001_core']);
+      .map((d) => d.name)
+      .sort();
+    expect(dirs[0]).toBe('0001_core');
+    for (const d of dirs.slice(1)) expect(d, d).toMatch(/^\d{14}_m\d_\d{2}_[a-z0-9_]+$/);
   });
 });
 
@@ -75,7 +81,7 @@ describe.skipIf(!hasDatabase)('core.prisma (PostgreSQL)', () => {
 
   it('prisma validate est vert', async () => {
     const { stdout } = await prisma(['validate'], db.url);
-    expect(stdout).toContain('is valid');
+    expect(stdout).toMatch(/(is|are) valid/);
   });
 
   it('migrate deploy applique 0001_core sur une base vierge', async () => {
@@ -86,7 +92,16 @@ describe.skipIf(!hasDatabase)('core.prisma (PostgreSQL)', () => {
       `SELECT count(*)::text AS n FROM information_schema.tables
         WHERE table_schema = current_schema() AND table_type = 'BASE TABLE' AND table_name <> '_prisma_migrations'`,
     );
-    expect(Number(rows[0]!.n)).toBe(54);
+    // Tables de core.prisma seulement (les modules ajoutent les leurs par leurs migrations).
+    const coreTables = [...schemaSource.matchAll(/@@map\("(\w+)"\)/g)].map((m) => m[1]!);
+    expect(coreTables).toHaveLength(54);
+    const present = await client.query<{ table_name: string }>(
+      `SELECT table_name FROM information_schema.tables
+        WHERE table_schema = current_schema() AND table_type = 'BASE TABLE'`,
+    );
+    const names = new Set(present.rows.map((r) => r.table_name));
+    expect(coreTables.filter((t) => !names.has(t))).toEqual([]);
+    expect(Number(rows[0]!.n)).toBeGreaterThanOrEqual(54);
     const ext = await client.query<{ extname: string }>(
       `SELECT extname FROM pg_extension ORDER BY extname`,
     );
@@ -110,11 +125,18 @@ describe.skipIf(!hasDatabase)('core.prisma (PostgreSQL)', () => {
         'schema',
         '--shadow-database-url',
         shadow.url,
-        '--exit-code',
+        '--script',
       ],
       db.url,
     );
-    expect(stdout).toContain('No difference detected');
+    // Seules différences tolérées : les clés étrangères inter-modules « *_xfk » déclarées en SQL
+    // par les migrations des modules (aucune relation Prisma vers core.prisma, 03 §8.1).
+    const drift = stdout
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l !== '' && !l.startsWith('--'))
+      .filter((l) => !/^ALTER TABLE "\w+" DROP CONSTRAINT "\w+_xfk";$/.test(l));
+    expect(drift).toEqual([]);
   });
 
   it('crée le rôle applicatif biovigil_app sans droit sur _prisma_migrations', async () => {
