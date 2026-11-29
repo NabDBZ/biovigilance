@@ -43,9 +43,15 @@ describe('Fonctionnalité: Changement important', () => {
     });
     expect(dl?.rule).toBe('M2_HC_SIG_CHANGE_NOTIFY');
     expect(Date.parse(dl!.dueAt)).toBe(Date.parse('2027-07-05T14:00:00-04:00'));
-    // Et l'avis ne porte aucune pièce jointe de type RSA (aucun document ni rapport joint ; le
-    // rapport n'est référencé que comme origine).
-    expect(notice?.documentId).toBeNull();
+    // Et la soumission de l'avis refuse toute pièce jointe de type RSA (corps strict : aucune
+    // pièce jointe ; seule la version signée de l'avis est transmise, lot M2-17).
+    const r = await t.store.get('report', id);
+    const refused = await t.notices
+      .submit(t.as('pv_head'), out.noticeId as UUID, {
+        documentVersionIds: [r?.finalVersionId ?? SYNTH.evidence],
+      })
+      .catch((e: unknown) => e);
+    expect(isBiovigilError(refused) && refused.code).toBe('VALIDATION');
     expect(notice?.submissionId).toBeNull();
     expect(t.core.events.published('safety.significant_change.concluded')).toHaveLength(1);
   });

@@ -600,6 +600,23 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     events: ['safety.significant_change.concluded'],
     tag: 'significant-change',
   }),
+  route('get', '/significant-change-notices/{id}', {
+    op: 'm2GetNotice',
+    summary: 'Avis de changement important',
+    access: 'm2.report.read',
+    params: id,
+    ok: s.m2NoticeSchema,
+    tag: 'significant-change',
+  }),
+  route('post', '/significant-change-notices/{id}/document', {
+    op: 'm2CreateNoticeDocument',
+    summary: 'Contenu de l’avis (`TPL-M2-SIGCHANGE`), à signer `approved` par le pv_head',
+    access: 'm2.notice.edit',
+    params: id,
+    ok: s.m2DocumentCreatedSchema,
+    status: 201,
+    tag: 'significant-change',
+  }),
   route('post', '/significant-change-notices/{id}/submit', {
     op: 'm2SubmitNotice',
     summary: 'Transmettre l’avis par M6',

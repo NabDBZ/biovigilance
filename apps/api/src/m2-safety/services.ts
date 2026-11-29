@@ -76,7 +76,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     meddraVersion: () => state.meddraVersion,
   });
   const documents = new ReportDocumentService(platform, store, compilation);
-  const notices = new SignificantChangeService(platform, store);
+  const notices = new SignificantChangeService(platform, store, deps.m6 ? { m6: deps.m6 } : {});
   const reports = new ReportWorkflowService(platform, store, notices, {
     ...(deps.m6 ? { m6: deps.m6 } : {}),
     documents,

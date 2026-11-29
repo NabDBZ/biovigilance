@@ -16,7 +16,7 @@ Fonctionnalité: Changement important
     Étant donné un RSA en rédaction
     Quand le PSQ conclut "significant_change" le "2027-07-02T14:00:00-04:00"
     Alors un avis "BIO-SCN" est créé avec une échéance "M2_HC_SIG_CHANGE_NOTIFY" au "2027-07-05T14:00:00-04:00"
-    Et l'avis ne porte aucune pièce jointe de type RSA
+    Et la soumission de l'avis refuse toute pièce jointe de type RSA
 
 Fonctionnalité: Parcours du RSA (jalon D5)
 

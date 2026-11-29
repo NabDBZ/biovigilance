@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### [M2-17] Avis de changement important
+
+- `SignificantChangeService` : création par l'API (`POST /significant-change-notices`, origine
+  signal, mesure étrangère, RSA ou autre ; mesures prévues), contenu `TPL-M2-SIGCHANGE` (gabarit
+  Biomed versionné `packages/documents/templates/m2/sigchange/`, « à remplacer par le formulaire
+  officiel ») à signer `approved` par le pv_head, dépôt via M6 **sans le RSA** (corps strict :
+  aucune pièce jointe ; seule la version signée de l'avis), `safety.significant_change.notified` ;
+  avis combiné : la mesure étrangère liée (`combinedWithSigChange`) reçoit la même soumission ;
+  accusé : `acknowledged`, échéance de 72 h satisfaite (M2-10).
+- Gabarits `TPL-M2-FOREIGN` et `TPL-M2-FOREIGN-FU` déposés (`templates/m2/foreign/`, lot M2-16).
+- Endpoints `GET /significant-change-notices/{id}`, `POST /significant-change-notices/{id}/document`.
+
 ### [M2-11] Registre et cycle des signaux
 
 - `SignalService` (§3.3, §3.8) : création `BIO-SIG-AAAA-NNNN` et `M2_SIGNAL_VALIDATION` (30 j ;

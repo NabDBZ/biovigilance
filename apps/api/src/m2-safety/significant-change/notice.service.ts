@@ -9,8 +9,22 @@
  *
  * @packageDocumentation
  */
-import type { JsonValue, RequestContext, TxRequestContext, UUID } from '@biovigil/contracts';
-import { m2NoticeListQuerySchema, safetySignificantChangeConcluded } from '@biovigil/contracts/m2';
+import type {
+  JsonValue,
+  Locale,
+  RequestContext,
+  TxRequestContext,
+  UUID,
+} from '@biovigil/contracts';
+import {
+  m2NoticeCreateBodySchema,
+  m2NoticeListQuerySchema,
+  m2NoticeSubmitBodySchema,
+  safetySignificantChangeConcluded,
+  safetySignificantChangeNotified,
+} from '@biovigil/contracts/m2';
+import type { M6SubmissionPort } from '../adapters/m6/m6-client.js';
+import { fillTemplate, loadTemplate } from '../reports/merge-fields.js';
 import {
   audit,
   easternDate,
@@ -22,6 +36,7 @@ import {
   paginate,
   parseInput,
   publish,
+  write,
   type M2Platform,
 } from '../common/platform.js';
 import type { NoticeRecord } from '../store/model.js';
@@ -66,12 +81,176 @@ export function noticeView(n: NoticeRecord) {
   };
 }
 
+/** Plan de signature de l'avis (`approved`, pv_head PSQ). */
+export const NOTICE_SIGNATURE_PLAN = [
+  { order: 1, meaning: 'approved' as const, assigneeRole: 'pv_head' },
+];
+
+/** Champs fusionnés d'un avis (`TPL-M2-SIGCHANGE`). */
+export function noticeMergeValues(n: NoticeRecord, extra: { foreignActionNumber?: string } = {}) {
+  const actions = (n.plannedActions ?? []) as { action: string; dueDate?: string }[];
+  return {
+    'notice.number': n.number,
+    'substance.inn': n.substanceId,
+    'presentations.dins': n.presentationIds.join(', ') || null,
+    'notice.conclusion_at': n.conclusionAt,
+    'notice.description': n.description,
+    'notice.basis': n.basis,
+    'notice.clinical_impact': n.clinicalImpact,
+    'notice.canadian_assessments': null,
+    'notice.planned_actions': actions.length
+      ? actions.map((a) => (a.dueDate ? `${a.action} (${a.dueDate})` : a.action)).join(' ; ')
+      : null,
+    'foreign_action.reference': extra.foreignActionNumber ?? null,
+  };
+}
+
 /** Service des avis de changement important. */
 export class SignificantChangeService {
   constructor(
     private readonly p: M2Platform,
     private readonly store: M2Store,
+    private readonly deps: { m6?: M6SubmissionPort } = {},
   ) {}
+
+  private async require(id: string): Promise<NoticeRecord> {
+    const n = await this.store.get('notice', id);
+    if (!n || n.deletedAt) fail('NOT_FOUND', 'notice_not_found', { id });
+    return n;
+  }
+
+  /** `POST /significant-change-notices` (conclusion d'un signal, d'une mesure étrangère, autre). */
+  async createFromApi(ctx: RequestContext, body: unknown) {
+    const input = parseInput(m2NoticeCreateBodySchema, body);
+    return write(this.p, ctx, 'm2.notice.edit', undefined, async (tctx) => {
+      const n = await this.create(tctx, {
+        substanceId: input.substanceId,
+        presentationIds: input.presentationIds,
+        origin: input.origin,
+        ...(input.refs.reportId ? { reportId: input.refs.reportId } : {}),
+        ...(input.refs.signalId ? { signalId: input.refs.signalId } : {}),
+        ...(input.refs.foreignActionId ? { foreignActionId: input.refs.foreignActionId } : {}),
+        conclusionAt: input.conclusionAt,
+        description: input.description,
+        basis: input.basis,
+        ...(input.clinicalImpact ? { clinicalImpact: input.clinicalImpact } : {}),
+      });
+      if (input.plannedActions.length) {
+        const withActions = { ...n, plannedActions: input.plannedActions as unknown as JsonValue };
+        await this.store.update(tctx, 'notice', withActions);
+        return noticeView(withActions);
+      }
+      return noticeView(n);
+    });
+  }
+
+  /** Contenu de l'avis (`TPL-M2-SIGCHANGE`) : document à signer `approved` par le pv_head. */
+  async createDocument(ctx: RequestContext, id: UUID, language: Locale = 'fr') {
+    const entity = m2Ref('m2_significant_change_notice', id);
+    const n = await this.require(id);
+    if (n.documentId) fail('INVALID_STATE', 'notice_document_exists', { id });
+    const fa = n.foreignActionId
+      ? await this.store.get('foreignAction', n.foreignActionId)
+      : undefined;
+    const { content } = fillTemplate(
+      loadTemplate('TPL-M2-SIGCHANGE', language),
+      noticeMergeValues(n, fa ? { foreignActionNumber: fa.number } : {}),
+    );
+    return write(this.p, ctx, 'm2.notice.edit', { entity }, async (tctx) => {
+      const doc = await this.p.documents.create(tctx, {
+        type: 'correspondence',
+        title: `${n.number} — TPL-M2-SIGCHANGE`,
+        module: 'm2',
+        language,
+        classificationCode: 'PV-M2-NOTICES',
+        links: [{ entity, role: 'subject' }],
+        source: { kind: 'generated', tiptapJson: content as unknown as JsonValue },
+        signaturePlanOverride: NOTICE_SIGNATURE_PLAN,
+      });
+      const next: NoticeRecord = {
+        ...n,
+        documentId: doc.id,
+        status: 'in_review',
+        updatedAt: nowIso(this.p.clock),
+      };
+      await this.store.update(tctx, 'notice', next);
+      await audit(this.p, tctx, {
+        action: 'update',
+        entity,
+        before: { documentId: null, status: n.status },
+        after: { documentId: doc.id, status: next.status },
+        reason: 'notice_document_created',
+      });
+      return { documentId: doc.id };
+    });
+  }
+
+  /**
+   * `POST /significant-change-notices/:id/submit` : dépôt via M6 (ESG/REP) **sans le RSA**
+   * (REQ-M2-004) : seule la version signée de l'avis est transmise ; le corps n'accepte aucune pièce
+   * jointe (schéma strict).
+   */
+  async submit(ctx: RequestContext, id: UUID, body: unknown) {
+    parseInput(m2NoticeSubmitBodySchema, body);
+    const entity = m2Ref('m2_significant_change_notice', id);
+    await this.p.authz.assert(ctx, 'm2.submission.transmit', { entity });
+    const n = await this.require(id);
+    if (n.status === 'submitted' || n.status === 'acknowledged') {
+      return { submissionId: n.submissionId as UUID };
+    }
+    if (!n.documentId) fail('INVALID_STATE', 'notice_not_signed', { id });
+    const v = (await this.p.documents.get(ctx, n.documentId as UUID)).currentVersion;
+    if (v.status !== 'signed') fail('INVALID_STATE', 'notice_not_signed', { id });
+    if (n.reportId) {
+      const r = await this.store.get('report', n.reportId);
+      if (r?.finalVersionId === v.id || r?.documentId === n.documentId) {
+        fail('VALIDATION', 'notice_without_asr', { id });
+      }
+    }
+    if (!this.deps.m6) fail('INVALID_STATE', 'm6_not_connected', { id });
+    const out = await this.deps.m6.request({
+      sourceModule: 'm2',
+      sourceRef: `m2:notice:${n.id}`,
+      sourceEntity: entity,
+      authority: 'HC_MHPD',
+      documentVersionIds: [v.id],
+      ...(n.deadlineId ? { deadlineId: n.deadlineId as UUID } : {}),
+    });
+    return write(this.p, ctx, 'm2.submission.transmit', { entity }, async (tctx) => {
+      const now = nowIso(this.p.clock);
+      const current = await this.require(id);
+      await this.store.update(tctx, 'notice', {
+        ...current,
+        submissionId: out.submissionId,
+        status: 'submitted',
+        updatedAt: now,
+      });
+      await audit(this.p, tctx, {
+        action: 'submit',
+        entity,
+        after: { submissionId: out.submissionId, documentVersionIds: [v.id] },
+      });
+      await publish(this.p, tctx, safetySignificantChangeNotified, {
+        noticeId: id,
+        submissionId: out.submissionId,
+        submittedAt: now,
+      });
+      // Avis combiné : la mesure étrangère liée est satisfaite par la même soumission.
+      if (current.foreignActionId) {
+        const fa = await this.store.get('foreignAction', current.foreignActionId);
+        if (fa && fa.combinedWithSigChange && !fa.submissionId) {
+          await this.store.update(tctx, 'foreignAction', {
+            ...fa,
+            submissionId: out.submissionId,
+            submittedAt: now,
+            status: fa.followUpDecisionPending ? 'follow_up_pending' : 'submitted',
+            updatedAt: now,
+          });
+        }
+      }
+      return { submissionId: out.submissionId };
+    });
+  }
 
   /** Crée l'avis et son échéance de 72 h (dans la transaction de la conclusion). */
   async create(tctx: TxRequestContext, input: NoticeInput): Promise<NoticeRecord> {

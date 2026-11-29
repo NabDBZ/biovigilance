@@ -38,6 +38,14 @@ export const M2_REPORT_TEMPLATES = [
 /** Code d'un gabarit de rapport. */
 export type M2ReportTemplateCode = (typeof M2_REPORT_TEMPLATES)[number];
 
+/** Dossier de chaque gabarit de M2 (`packages/documents/templates/m2/<dossier>`). */
+export const M2_TEMPLATE_FOLDERS: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(M2_REPORT_TEMPLATES.map((c) => [c, 'asr'])),
+  'TPL-M2-SIGCHANGE': 'sigchange',
+  'TPL-M2-FOREIGN': 'foreign',
+  'TPL-M2-FOREIGN-FU': 'foreign',
+};
+
 /** Marqueur d'une justification à fournir par l'auteur. */
 export const JUSTIFY_MARKER = { fr: '[À JUSTIFIER]', en: '[TO BE JUSTIFIED]' } as const;
 
@@ -52,7 +60,7 @@ export interface TiptapNode {
 
 /** Gabarit chargé. */
 export interface M2Template {
-  code: M2ReportTemplateCode;
+  code: string;
   version: string;
   language: Locale;
   officialFormPending: boolean;
@@ -60,13 +68,13 @@ export interface M2Template {
 }
 
 /** Dossier des gabarits de M2 dans le dépôt documentaire (`@biovigil/documents`). */
-export function templatesDir(): string {
+export function templatesDir(folder = 'asr'): string {
   const require = createRequire(import.meta.url);
   // `…/packages/documents/dist/merge/index.js` → `…/packages/documents/templates/m2/asr`.
   const entry = require.resolve('@biovigil/documents/merge');
   let dir = path.dirname(entry);
   for (let i = 0; i < 5; i++) {
-    const candidate = path.join(dir, 'templates', 'm2', 'asr');
+    const candidate = path.join(dir, 'templates', 'm2', folder);
     if (existsSync(candidate)) return candidate;
     dir = path.dirname(dir);
   }
@@ -77,13 +85,14 @@ const cache = new Map<string, M2Template>();
 
 /** Charge un gabarit (code et langue). */
 export function loadTemplate(code: string, language: Locale): M2Template {
-  if (!(M2_REPORT_TEMPLATES as readonly string[]).includes(code)) {
-    fail('VALIDATION', 'template_unknown', { templateCode: code });
-  }
+  const folder = M2_TEMPLATE_FOLDERS[code];
+  if (!folder) fail('VALIDATION', 'template_unknown', { templateCode: code });
   const key = `${code}.${language}`;
   let t = cache.get(key);
   if (!t) {
-    t = JSON.parse(readFileSync(path.join(templatesDir(), `${key}.json`), 'utf8')) as M2Template;
+    t = JSON.parse(
+      readFileSync(path.join(templatesDir(folder), `${key}.json`), 'utf8'),
+    ) as M2Template;
     cache.set(key, t);
   }
   return structuredClone(t);
