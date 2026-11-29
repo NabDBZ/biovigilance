@@ -210,5 +210,10 @@
     "final_30d": "Rapport final",
     "ordered_start": "Début du rappel ordonné",
     "ordered_end": "Fin du rappel ordonné"
+  },
+  "retention": {
+    "supply_no_purge": {
+      "title": "Approvisionnement et substances désignées : au moins DLU + 1 an et 2 ans, sans purge automatique"
+    }
   }
 }

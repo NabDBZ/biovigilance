@@ -46,6 +46,22 @@ const EXT: Record<string, string> = {
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
 };
 
+/**
+ * Canaux sans dossier réglementaire (avis par courriel au ROEB, au BSC, à la RAMQ, au ministre ;
+ * décision 2026-11-29-m4-routes-ajoutees §5) : le paquet est assemblé sans `Dossier`.
+ */
+export const M6_DOSSIERLESS_CHANNELS: ReadonlySet<string> = new Set([
+  'email',
+  'fax',
+  'mail',
+  'portal',
+]);
+
+/** Dossier de tête d'un paquet sans dossier (stable : dérivé de la soumission, sans PII). */
+export function dossierlessFolder(submissionId: string): string {
+  return `sub-${submissionId.replace(/-/g, '')}`;
+}
+
 /** Conservation WORM des archives signées (25 ans, REQ-M6-036). */
 function retainUntil(now: Date): string {
   return new Date(
@@ -76,8 +92,13 @@ export class PackageService {
     const submission = await this.store.getSubmission(pkg.submissionId);
     if (!submission) m6Fail('SUBMISSION_NOT_FOUND', { submissionId: pkg.submissionId });
     const dossier = pkg.dossierId ? await this.store.getDossier(pkg.dossierId) : undefined;
-    if (!dossier) m6Fail('DOSSIER_NOT_FOUND', { packageId });
-    const top = dossier.dossierCode;
+    // Paquet sans dossier pour les canaux qui n'en ont pas (courriel, télécopie, courrier,
+    // portail ; décision 2026-11-29-m4-routes-ajoutees §5) : dossier de tête dérivé de la
+    // soumission. Un canal eCTD ou CESG exige toujours un dossier.
+    if (!dossier && (!M6_DOSSIERLESS_CHANNELS.has(submission.channel) || body.format === 'ectd')) {
+      m6Fail('DOSSIER_NOT_FOUND', { packageId });
+    }
+    const top = dossier ? dossier.dossierCode : dossierlessFolder(submission.id);
     const base = body.format === 'ectd' && body.sequence ? `${top}/${body.sequence}` : top;
     const entries: (ArchiveEntry & { versionId: UUID; fileId: UUID; mime: string })[] = [];
     let n = 0;

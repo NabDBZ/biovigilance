@@ -23,6 +23,7 @@ import type {
 } from '../deadlines.js';
 import { defineDeadlineRule } from '../deadlines.js';
 import type { HolidayCalendar } from '../enums.js';
+import type { RetentionClassDef } from '../manifest.js';
 import { findRegisteredRule } from '../registry/index.js';
 
 /** Clés de paramètre M0 des listes d'astreinte de M4 (M4 §6 ; M4-00 (b)). */
@@ -262,6 +263,25 @@ export const M4_DEADLINE_RULES: readonly DeadlineRuleDef[] = [
   ...M4_COMPLAINT_RULES,
   ...M4_SHORTAGE_RULES_DEFS,
   ...M4_RSD_RULES,
+];
+
+/**
+ * Classes de conservation de M4 (INT-10 ; registre 04 §2, ligne 167 ; REQ-M4-071) : au moins le
+ * plus long de « DLU + 1 an » (BPF) et de « 2 ans » (RSD art. 87). Aucune purge automatique dans
+ * M4 : durée indéterminée et revue par la procédure de M7 (valeur prudente).
+ */
+export const M4_RETENTION_CLASSES: readonly RetentionClassDef[] = [
+  {
+    code: 'M4_SUPPLY_RETENTION_NO_PURGE',
+    version: 1,
+    titleKey: 'm4.retention.supply_no_purge.title',
+    legalBasis:
+      findRegisteredRule('M4_SUPPLY_RETENTION_NO_PURGE')?.legalBasis ??
+      'RAD C.02.021 à C.02.023 ; RSD art. 87',
+    trigger: 'created',
+    durationYears: null,
+    endAction: 'review',
+  },
 ];
 
 /** Règle de M4 par code (lève une erreur si le code n'est pas déclaré). */

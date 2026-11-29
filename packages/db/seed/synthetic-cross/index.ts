@@ -1,7 +1,8 @@
 /**
  * INT-01 — jeu synthétique commun aux démonstrations inter-modules (D2…), après
  * `seed/synthetic` : acteur système des tâches et du bus, compte de service de M1
- * (`svc_m1_icsr` : demande de soumission à M6, INT-02), nœud de classement des messages E2B et
+ * (`svc_m1_icsr`) et de M4 (`svc_m4_supply`) : demandes de soumission à M6 (INT-02), nœud de
+ * classement des messages E2B et
  * MedDRA de démonstration (aucun code réel : plage 19999xxx chargée par l'API). Idempotent ;
  * refusé en production. Aucune donnée réelle.
  *
@@ -19,6 +20,36 @@ export const SYSTEM_USER_ID = '00000000-0000-7000-8000-000000000001';
 export const M1_SERVICE_ACCOUNT_ID = '019acb00-0000-7000-9000-00000000a1c1';
 export const M1_SERVICE_ROLE = 'svc_m1_icsr';
 export const M1_SERVICE_PERMISSIONS = ['m6.submission.read', 'm6.submission.request'] as const;
+/**
+ * Compte de service de M4 (rappels, pénuries, RSD → M6 en mode paquet, INT-02). M6 lit
+ * l'échéance amont avec le contexte de l'appelant : `core.deadline.read` (décision
+ * 2026-11-29-m4-routes-ajoutees §5).
+ */
+export const M4_SERVICE_ACCOUNT_ID = '019acb00-0000-7000-9000-00000000a4c4';
+export const M4_SERVICE_ROLE = 'svc_m4_supply';
+export const M4_SERVICE_PERMISSIONS = [
+  'm6.submission.read',
+  'm6.submission.request',
+  'core.deadline.read',
+] as const;
+
+/** Comptes de service du jeu commun. */
+const SERVICE_ACCOUNTS = [
+  {
+    id: M1_SERVICE_ACCOUNT_ID,
+    role: M1_SERVICE_ROLE,
+    key: 'm1_icsr',
+    email: 'm1-icsr',
+    permissions: M1_SERVICE_PERMISSIONS,
+  },
+  {
+    id: M4_SERVICE_ACCOUNT_ID,
+    role: M4_SERVICE_ROLE,
+    key: 'm4_supply',
+    email: 'm4-supply',
+    permissions: M4_SERVICE_PERMISSIONS,
+  },
+] as const;
 /** Nœud de classement des messages E2B déposés par M1. */
 export const E2B_CLASSIFICATION_CODE = 'PV-04-E2B';
 const ISSUER = 'urn:biovigil:internal';
@@ -41,41 +72,43 @@ export async function seedSyntheticCross(prisma: PrismaClient): Promise<void> {
         isServiceAccount: true,
       },
     });
-    await tx.role.upsert({
-      where: { code: M1_SERVICE_ROLE },
-      update: { permissions: [...M1_SERVICE_PERMISSIONS] },
-      create: {
-        code: M1_SERVICE_ROLE,
-        labelKey: 'core.serviceAccounts.m1_icsr',
-        privileged: false,
-        permissions: [...M1_SERVICE_PERMISSIONS],
-      },
-    });
-    await tx.user.upsert({
-      where: { id: M1_SERVICE_ACCOUNT_ID },
-      update: {},
-      create: {
-        id: M1_SERVICE_ACCOUNT_ID,
-        oidcIssuer: ISSUER,
-        oidcSubject: 'svc_m1_icsr',
-        email: 'm1-icsr@service-accounts.biovigil.invalid',
-        displayName: 'Compte de service m1_icsr',
-        status: 'active',
-        isServiceAccount: true,
-      },
-    });
-    const assigned = await tx.userRoleAssignment.findFirst({
-      where: { userId: M1_SERVICE_ACCOUNT_ID, roleCode: M1_SERVICE_ROLE, revokedAt: null },
-    });
-    if (!assigned) {
-      await tx.userRoleAssignment.create({
-        data: {
-          userId: M1_SERVICE_ACCOUNT_ID,
-          roleCode: M1_SERVICE_ROLE,
-          requestedBy: SYSTEM_USER_ID,
-          validFrom: new Date('2026-01-01T00:00:00Z'),
+    for (const sa of SERVICE_ACCOUNTS) {
+      await tx.role.upsert({
+        where: { code: sa.role },
+        update: { permissions: [...sa.permissions] },
+        create: {
+          code: sa.role,
+          labelKey: `core.serviceAccounts.${sa.key}`,
+          privileged: false,
+          permissions: [...sa.permissions],
         },
       });
+      await tx.user.upsert({
+        where: { id: sa.id },
+        update: {},
+        create: {
+          id: sa.id,
+          oidcIssuer: ISSUER,
+          oidcSubject: sa.role,
+          email: `${sa.email}@service-accounts.biovigil.invalid`,
+          displayName: `Compte de service ${sa.key}`,
+          status: 'active',
+          isServiceAccount: true,
+        },
+      });
+      const assigned = await tx.userRoleAssignment.findFirst({
+        where: { userId: sa.id, roleCode: sa.role, revokedAt: null },
+      });
+      if (!assigned) {
+        await tx.userRoleAssignment.create({
+          data: {
+            userId: sa.id,
+            roleCode: sa.role,
+            requestedBy: SYSTEM_USER_ID,
+            validFrom: new Date('2026-01-01T00:00:00Z'),
+          },
+        });
+      }
     }
     await tx.retentionClass.upsert({
       where: { code: 'PV_RECORDS_25Y' },

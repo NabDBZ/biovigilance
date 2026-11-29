@@ -186,6 +186,9 @@ export const M4_DESTINATIONS: readonly M4Destination[] = [
   {
     key: 'shortage_minister',
     authority: 'HC_SHORTAGES',
+    // Courriel en repli admis par M6 pour HC_SHORTAGES (QO-45 ; décision
+    // 2026-11-29-m4-routes-ajoutees §5).
+    channel: 'email',
     addresses: ['drug.shortages-penurie.de.medicament@hc-sc.gc.ca'],
     openQuestion: 'QO-45',
     enabled: true,

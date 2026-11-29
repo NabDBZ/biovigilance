@@ -4,13 +4,13 @@
  * côtés).
  *
  * Les types d'entités (`entityTypes`, avec chemins PII et classes de conservation) sont déclarés
- * par les lots de domaine (M4-05 et suivants) : aucune classe de conservation M4 n'est inscrite
- * au registre 04 §2 à ce jour.
+ * par les lots de domaine (M4-05 et suivants). Classe de conservation : `M4_SUPPLY_RETENTION_NO_PURGE`
+ * (registre 04 §2, ligne 167 ; INT-10).
  *
  * @packageDocumentation
  */
 import { defineManifest, type EventSubscriptionDef } from '../manifest.js';
-import { M4_DEADLINE_RULES } from '../deadlines/m4.js';
+import { M4_DEADLINE_RULES, M4_RETENTION_CLASSES } from '../deadlines/m4.js';
 import { SUPPLY_EVENTS } from '../events/m4/index.js';
 import { M4_FEATURE_FLAGS } from './flags.js';
 import { M4_PERMISSIONS } from './permissions.js';
@@ -74,6 +74,7 @@ export const m4Manifest = defineManifest({
   permissions: [...M4_PERMISSIONS],
   entityTypes: [],
   deadlineRules: [...M4_DEADLINE_RULES],
+  retentionClasses: [...M4_RETENTION_CLASSES],
   events: [...SUPPLY_EVENTS],
   subscriptions: [...M4_SUBSCRIPTIONS],
   featureFlags: [...M4_FEATURE_FLAGS],

@@ -4,7 +4,7 @@
  *
  * Classe de conservation : `M4_SUPPLY_RETENTION_NO_PURGE` (REQ-M4-071 : au moins le plus long
  * de « DLU + 1 an » et « 2 ans » ; aucune purge automatique dans M4, la purge relève de M7) —
- * absente du registre 04 §2 : demande de contrat `2026-11-29-m4-conservation.md`.
+ * inscrite au registre 04 §2 (ligne 167, INT-10 ; décision 2026-11-29-m4-routes-ajoutees).
  *
  * @packageDocumentation
  */

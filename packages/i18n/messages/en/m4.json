@@ -210,5 +210,10 @@
     "final_30d": "Final report",
     "ordered_start": "Ordered recall start",
     "ordered_end": "Ordered recall end"
+  },
+  "retention": {
+    "supply_no_purge": {
+      "title": "Supply and controlled substances: at least expiry + 1 year and 2 years, no automatic purge"
+    }
   }
 }

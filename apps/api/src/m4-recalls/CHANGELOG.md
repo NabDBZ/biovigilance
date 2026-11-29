@@ -2,6 +2,17 @@
 
 ## Non publié
 
+### [M4-23] Décision sur les routes ajoutées (contrat, conservation, M6)
+
+- Contrat : `M4_ADDED_ROUTES` (35 routes) servies avec `M4_ROUTES` par la fabrique
+  `modules/m4.ts` (OpenAPI) ; champs `operationQtyUnits`, `signerPersonId`, `wetInkAttachmentId`
+  dans les schémas stricts. Refus métier : 400 `VALIDATION` + `details.reason` (pas de 422).
+- Conservation : `M4_SUPPLY_RETENTION_NO_PURGE` inscrite au registre 04 §2 (ligne 167, INT-10)
+  et déclarée au manifeste (`M4_RETENTION_CLASSES`).
+- M6 : paquet sans dossier pour le courriel (le test D3 de bout en bout ne rattache plus de
+  dossier synthétique) ; `svc_m4_supply` (jeu `synthetic-cross`) détient `core.deadline.read` ;
+  avis au ministre (`shortage_minister`) envoyé avec l'indice `email` (`HC_SHORTAGES`, QO-45).
+
 ### [M4-22] Tests d'acceptation et traçabilité
 
 - 17 fichiers Gherkin (`apps/api/tests/acceptance/m4/*.feature`) et leurs tests exécutables

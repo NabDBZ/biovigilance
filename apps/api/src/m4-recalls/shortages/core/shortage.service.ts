@@ -517,6 +517,7 @@ export class ShortageService {
       sourceRef: `m4:discontinuation:${id}:minister_notice`,
       sourceEntity: dref(id),
       authority: dest.authority,
+      ...(dest.channel ? { channelHint: dest.channel } : {}),
       documentVersionIds: [b.documentVersionId as UUID],
       ...(deadline ? { deadlineId: deadline.id } : {}),
     });
