@@ -1,5 +1,12 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-20] Revues techniques
+
+- `ReviewsService` et `ReviewsController` (`/periodic-reviews`, `/audit-trail-reviews`, `/access-reviews`, `/restore-tests`) : revue périodique d'un système (intrants agrégés de la période : changements, déviations, incidents système, CAPA ouvertes, incidents de confidentialité, restaurations ; conclusion ; inventaire mis à jour), revue de la piste d'audit avec **vérification serveur** de la chaîne de hachage (`AuditService.verifyChain`) : une rupture ouvre une déviation `system_incident` avec CAPA requise d'office ; revue des accès ; test de restauration (intégrité en échec → déviation). Chaque revue marque `met` l'échéance de son programme (`M7_PERIODIC_REVIEW`, `M7_AUDIT_TRAIL_REVIEW`, `M7_ACCESS_REVIEW`, `M7_RESTORE_TEST`) et replanifie la suivante ; `validation.periodic_review.completed`.
+- `restoreStatus` (dernier test réussi, retard au-delà de 90 j) pour le tableau GUI-0063.
+- Travailleur : `apps/worker/src/m7/jobs.ts` (file BullMQ `m7-jobs`, `InlineM7Jobs`) et `apps/worker/src/m7/reviews` (formations échues, CAPA à échéance prochaine). **À brancher dans `worker.ts`** par l'orchestrateur : le travailleur n'a pas de registre des modules.
+- Écart : les revues périodiques utilisent le délai de 365 j pour toutes les classes de risque (la règle porte la valeur la plus courte, prudent).
+
 ## Non publié — [M7-18] Personnel et qualifications ; [M7-19] Fournisseurs, ententes, audits
 
 - `PersonnelService` (`/api/v1/m7/qualifications`) : dossier du personnel (description de tâches, CV, désignation) ; une seule personne responsable de la PV, un seul suppléant et une seule personne qualifiée du RSD en vigueur à une date ; le suppléant n'est pas la personne responsable ; `keyDesignations` (désignations manquantes pour le tableau GUI-0063).
