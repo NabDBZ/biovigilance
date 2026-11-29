@@ -10,6 +10,7 @@
 - Client typé `_lib/api-client.ts` (contrats `@biovigil/contracts/m2`), libellés
   `packages/i18n/messages/{fr,en}/m2.json`.
 - Playwright `tests/e2e/m2/m2-safety.spec.ts` : axe-core sans violation en FR et en EN.
+
 ## Non publié — M1-20, M1-36 Poste de travail PV (2026-11-29)
 
 - Écrans `app/[locale]/(pv)/pv/` : réception (`/pv/intake` : formulaire « Déclarer un effet
