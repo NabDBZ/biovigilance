@@ -20,6 +20,8 @@ BioVigil : plateforme de pharmacovigilance et d'affaires réglementaires de Biom
 - `packages/e2b` (M1-05 à 12), `packages/i18n`, `packages/ui`, `apps/web` (Next 15.5, coquille FR/EN).
 
 ## Environnement
+- **Au début de ta mission, et si une connexion échoue (`ECONNREFUSED`)** : `bash tools/dev/services.sh` (le conteneur peut redémarrer et arrêter PostgreSQL et Redis). Puis `pnpm install` (génère le client Prisma).
+- Supprime toujours tes bases jetables à la fin de tes tests.
 - PostgreSQL 16 local : `postgresql://biovigil:biovigil@localhost:5432/biovigil` (superutilisateur). Crée tes propres bases jetables (`biovigil_<lot>_<x>`) pour les tests et supprime-les ensuite.
 - Redis local : `redis://localhost:6379`.
 - **Pas de Docker** : MinIO, Gotenberg et Tika ne tournent pas. LibreOffice (`soffice`) est installé : utilisable comme moteur PDF/A de dev derrière une interface. Tout adaptateur externe a une interface et une doublure de test.
@@ -27,6 +29,10 @@ BioVigil : plateforme de pharmacovigilance et d'affaires réglementaires de Biom
 - Versions épinglées : TypeScript 5.9.3, zod 3.25.76, vitest 3.2.7, Prisma 6.19.3, Next 15.5.x, NestJS 11, React 19.1.
 
 ## Règles de travail
+- **Brancher un module métier dans l'API** : crée `apps/api/src/modules/m<n>.ts` qui exporte une `BusinessModuleFactory` (voir `apps/api/src/modules/index.ts`) et ajoute **une seule ligne** à `BUSINESS_MODULES`. Ne modifie jamais `main.ts`, `app.module.ts` ni `m0-core/platform/**`. Le code du module vit dans `apps/api/src/m<n>-<nom>/**` ; ses tests unitaires sous `src/**/*.test.ts`, ses tests d'acceptation sous `apps/api/tests/acceptance/m<n>/**` (fichiers `.feature` + `.acceptance.test.ts`) : tout est exécuté par `pnpm --filter @biovigil/api test`.
+- **Travailleur** : même principe sous `apps/worker/src/m<n>/**`, branché par une ligne dans le registre du travailleur s'il existe (sinon, signale-le).
+- **Écrans** : `apps/web/app/[locale]/(<groupe du module>)/**`, entrées de navigation par le registre de la coquille, libellés dans `packages/i18n/messages/{fr,en}/m<n>.json`, Playwright + axe-core sans violation en FR et en EN, client API typé par les contrats (modèle : `apps/web/app/[locale]/(core)/documents/_lib/api-client.ts`).
+- **Contrats** : `@biovigil/contracts` est en 0.3.x ; les manifestes déclarent `contractsVersion: '^0.3.0'`.
 - Ne modifie **que** les fichiers possédés par ton lot (colonne « Fichiers possédés » du §14 de la spec) et `pnpm-lock.yaml`. Fichier racine ou contrat socle : demande de contrat `docs/contract-requests/2026-11-28-<module>-<sujet>.md`, que l'orchestrateur tranche.
 - Si tu ajoutes un sous-chemin d'export à `packages/contracts`, ne touche pas à `package.json` ni à `src/index.ts` : indique-le dans ton rapport.
 - Un commit par lot, message `[M<n>-NN] Titre`, puis une ligne vide, puis :

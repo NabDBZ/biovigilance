@@ -42,6 +42,7 @@ import { loadApiConfig, type ApiConfig } from '../core.module/index.js';
 import { ManifestRegistry } from '../manifest-loader/index.js';
 import { createPlatformServices } from './index.js';
 import { M0_MANIFEST } from './m0-manifest.js';
+import { businessModules } from '../../modules/index.js';
 
 /** API assemblée. */
 export interface ApiRuntime {
@@ -58,6 +59,8 @@ export interface AssembleApiOptions {
   identityProvider?: IdentityProvider;
   /** Modules BioVigil (M1 … M7) enregistrés par leur manifeste. */
   modules?: ApiModuleRegistration[];
+  /** `false` : ne monte pas les modules métier du registre (tests de la coquille). */
+  businessModules?: boolean;
   logger?: Pick<Logger, 'log' | 'warn'>;
 }
 
@@ -131,8 +134,21 @@ export async function assembleApi(
   };
   try {
     // Manifeste de M0 d'abord (types d'entités, règles `CORE_*`, événements `core.*`).
+    const production0 = config.NODE_ENV === 'production';
     const modules: ApiModuleRegistration[] = [
       { manifest: M0_MANIFEST },
+      // Modules métier (M1 à M8) : registre `apps/api/src/modules`. Désactivable pour les tests
+      // de la coquille (`options.businessModules === false`).
+      ...(options.businessModules === false
+        ? []
+        : businessModules({
+            config,
+            env,
+            db,
+            ...(redis ? { redis } : {}),
+            platformMounted: !production0,
+            warn: (m) => logger.warn(m),
+          })),
       ...(options.modules ?? []),
     ];
     // Catalogue des rôles : aligné automatiquement hors production. En production, un écart est
