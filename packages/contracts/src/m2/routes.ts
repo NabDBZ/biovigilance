@@ -471,6 +471,23 @@ export const M2_ROUTES: readonly ApiRouteDef[] = [
     ok: pageSchema(s.m2SafetyMeetingSchema),
     tag: 'meetings',
   }),
+  route('get', '/safety-meetings/agenda', {
+    op: 'm2GetSafetyMeetingAgenda',
+    summary: 'Ordre du jour généré (signaux à revoir)',
+    access: 'm2.meeting.read',
+    ok: s.m2SafetyMeetingAgendaSchema,
+    tag: 'meetings',
+  }),
+  route('post', '/safety-meetings/{id}/minutes', {
+    op: 'm2CreateSafetyMeetingMinutes',
+    summary: 'Procès-verbal `TPL-M2-MINUTES` à signer `approved` (pv_head), lié aux signaux',
+    access: 'm2.meeting.manage',
+    params: id,
+    body: s.m2SafetyMeetingMinutesBodySchema,
+    ok: s.m2DocumentCreatedSchema,
+    status: 201,
+    tag: 'meetings',
+  }),
   route('post', '/safety-meetings', {
     op: 'm2CreateSafetyMeeting',
     summary: 'Enregistrer une réunion d’innocuité',

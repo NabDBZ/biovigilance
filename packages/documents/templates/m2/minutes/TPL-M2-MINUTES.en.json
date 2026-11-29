@@ -1,0 +1,135 @@
+{
+  "code": "TPL-M2-MINUTES",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Safety meeting minutes"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template (synthetic data in tests). Replace with the official Health Canada template or form upon receipt, where applicable (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Date and time (ET): "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "meeting.held_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Attendees: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "meeting.attendees"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Signals reviewed"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "meeting.signals",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Decisions and follow-up"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "meeting.decisions"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Communication to stakeholders"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Recipients: pv_head, regulatory affairs, QA, QP-RSD for designated substances, licensor where applicable."
+          }
+        ]
+      }
+    ]
+  }
+}

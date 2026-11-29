@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### [M2-14] Réunions d'innocuité
+
+- `SafetyMeetingService` : ordre du jour généré (`GET /safety-meetings/agenda` : signaux ouverts,
+  en retard, décidés ou clos depuis la dernière réunion), réunion (`POST /safety-meetings`,
+  signaux revus tracés à l'audit de chaque signal), cycle `M2_SAFETY_MEETING_CYCLE` (30 j)
+  satisfait par la réunion suivante puis replanifié ; procès-verbal `TPL-M2-MINUTES`
+  (`POST /safety-meetings/{id}/minutes`, signature `approved` du pv_head, lié à la réunion et aux
+  signaux ; `minutesSigned` dans la vue).
+- Gabarit `packages/documents/templates/m2/minutes/` (FR, EN).
+
 ### [M2-12] Moteur de détection
 
 - `detection/methods.ts` (pur) : seuil de cas, variation de taux par exposition (patients-années

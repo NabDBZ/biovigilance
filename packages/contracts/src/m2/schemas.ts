@@ -693,8 +693,37 @@ export const m2SafetyMeetingSchema = z
     attendeeIds: z.array(uuidSchema),
     signalIds: z.array(uuidSchema),
     minutesDocumentId: uuidSchema.nullable(),
+    /** Procès-verbal signé (version `signed` ou `approved`), si connu. */
+    minutesSigned: z.boolean().optional(),
     ...audit,
   })
+  .strict();
+
+/** Ordre du jour généré d'une réunion d'innocuité (signaux à revoir, §3.3 étape 7). */
+export const m2SafetyMeetingAgendaSchema = z
+  .object({
+    asOf: isoInstantSchema,
+    lastMeetingAt: isoInstantSchema.nullable(),
+    nextMeetingDueAt: isoInstantSchema.nullable(),
+    items: z.array(
+      z
+        .object({
+          signalId: uuidSchema,
+          number: m2NumberSchema,
+          title: z.string(),
+          status: e.m2SignalStatusSchema,
+          priority: e.m2PrioritySchema.nullable(),
+          /** Motif d'inscription : signal ouvert, décision ou clôture depuis la dernière réunion. */
+          reason: z.enum(['open', 'decided_since_last', 'closed_since_last', 'overdue']),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+/** Corps de `POST /safety-meetings/:id/minutes` (procès-verbal `TPL-M2-MINUTES`). */
+export const m2SafetyMeetingMinutesBodySchema = z
+  .object({ language: localeSchema.default('fr'), decisions: text })
   .strict();
 
 // ───────────────────────────── Autorités et veille étrangères ─────────────────────────────

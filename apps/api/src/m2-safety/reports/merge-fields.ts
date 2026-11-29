@@ -44,6 +44,7 @@ export const M2_TEMPLATE_FOLDERS: Readonly<Record<string, string>> = {
   'TPL-M2-SIGCHANGE': 'sigchange',
   'TPL-M2-FOREIGN': 'foreign',
   'TPL-M2-FOREIGN-FU': 'foreign',
+  'TPL-M2-MINUTES': 'minutes',
 };
 
 /** Marqueur d'une justification à fournir par l'auteur. */

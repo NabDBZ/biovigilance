@@ -24,6 +24,7 @@ import { SignalService, type LicensingPort } from './signals/signal.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
 import { M2JobsService } from './jobs/jobs.service.js';
 import { DetectionService } from './detection/detection.service.js';
+import { SafetyMeetingService } from './meetings/meeting.service.js';
 import type { M2Store } from './store/store.js';
 
 /** Dépendances de l'assemblage. */
@@ -56,6 +57,8 @@ export interface M2Services {
   jobs: M2JobsService;
   /** Moteur de détection (M2-12). */
   detection: DetectionService;
+  /** Réunions d'innocuité (M2-14). */
+  meetings: SafetyMeetingService;
   /** État tenu par les abonnements (version MedDRA active, synthèses M3 annoncées). */
   state: M2RuntimeState;
 }
@@ -115,6 +118,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     foreignActions,
     jobs,
     detection,
+    meetings: new SafetyMeetingService(platform, store),
     state,
   };
 }

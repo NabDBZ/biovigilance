@@ -16,6 +16,7 @@ import { ReferenceController } from './reference/reference.controller.js';
 import { ReportLockController } from './reports/scheduler/scheduler.controller.js';
 import { M2JobsController } from './jobs/jobs.controller.js';
 import { DetectionController } from './detection/detection.controller.js';
+import { SafetyMeetingsController } from './meetings/meetings.controller.js';
 
 /** Contrôleurs de M2. */
 export const M2_CONTROLLERS: readonly Type[] = [
@@ -31,4 +32,5 @@ export const M2_CONTROLLERS: readonly Type[] = [
   ForeignActionsController,
   M2JobsController,
   DetectionController,
+  SafetyMeetingsController,
 ];
