@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M7-01] Schéma de la validation (M7)
+
+- `schema/m7_validation.prisma` (M7 §5.1) : 14 tables `m7_*` (inventaire, évaluations des risques, registre des REQ, URS, cas et exécutions de tests, versions, instantanés de matrice, qualification des connecteurs M6, changements, revues périodiques, revues de piste d'audit et d'accès, tests de restauration) et 5 énumérations.
+- Migration `20261129200000_m7_01_validation` : clés `_xfk` vers le socle, contrôles (format des REQ, VSR obligatoire pour `validated`/`released`, exécutant ≠ réviseur), exécutions en ajout seulement (seules la revue et la déviation sont consignées), instantanés, qualifications et revues techniques immuables, aucune suppression physique.
+- Écarts à la spec : `createdAt`/`updatedAt` ajoutés ; `M7Release.vsrSignatureId`/`vsrApprovedAt` (preuve de la barrière) ; table `m7_connector_qualification` (qualification d'un canal M6 par l'AQ, jamais automatique).
+
 ## Non publié — [M0-59c] Corrections de contrat pour la démo D2
 
 - Migration `20261129030000_m0_59c_contrats_d2` : `audit_events.metadata` (objet, seulement en `schema_version >= 2`), `audit_anchors.file_id` (FK `file_objects`, `RESTRICT`), `event_outbox.actor_kind` (`ActorType`), `document_links.deleted_at`/`deleted_by`/`delete_reason` (renseignés ensemble, motif non vide). Aucune dérive du schéma.
