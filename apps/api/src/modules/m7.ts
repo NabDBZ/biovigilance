@@ -9,7 +9,7 @@
  *
  * @packageDocumentation
  */
-import { BiovigilError, CORE_SERVICE_TOKENS, type TxClient } from '@biovigil/contracts';
+import { BiovigilError, CORE_SERVICE_TOKENS, type TxClient, type UUID } from '@biovigil/contracts';
 import type {
   AuditService,
   AuthzService,
@@ -17,6 +17,7 @@ import type {
   DeadlineService,
   DocumentService,
   EsignService,
+  PiiCrypto,
   EventBus,
   SettingsService,
 } from '@biovigil/contracts';
@@ -52,6 +53,16 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
       throw new BiovigilError('INVALID_STATE', 'm7.errors.deadlines_unavailable');
     },
   });
+  const noPii = new Proxy({} as PiiCrypto, {
+    get: () => async () => {
+      throw new BiovigilError('INVALID_STATE', 'm7.errors.pii_unavailable');
+    },
+  });
+  const noSessions = new Proxy({} as M7Platform['inspectionSessions'], {
+    get: () => async () => {
+      throw new BiovigilError('INVALID_STATE', 'm7.errors.session_delegation_failed');
+    },
+  });
   return {
     manifest: M7_API_MANIFEST,
     routes: M7_ROUTES,
@@ -66,6 +77,7 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           { token: t.settings, optional: true },
           { token: t.documents, optional: true },
           { token: t.deadlines, optional: true },
+          { token: t.pii, optional: true },
         ] as unknown as string[],
         useFactory: ((
           audit: AuditService,
@@ -75,6 +87,7 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
           settings: SettingsService | undefined,
           documents: DocumentService | undefined,
           deadlines: DeadlineService | undefined,
+          pii: PiiCrypto | undefined,
         ): M7Platform => ({
           clock,
           transactions,
@@ -87,6 +100,31 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
               deadlines)
             : noDeadlines,
           settings: settings ?? { flag: async () => true },
+          /** Sans chiffrement de M0 : aucun champ PII n'est écrit (incidents refusés). */
+          pii: pii ?? noPii,
+          /**
+           * Sessions d'inspection de M0 (INT-08) : aucun service n'est encore exposé par M0 aux
+           * modules ; l'ouverture est refusée (prudent) jusqu'à la demande
+           * `2026-11-29-m7-sessions-inspection`.
+           */
+          inspectionSessions: noSessions,
+          directory: {
+            /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
+            usersWithRole: async (role) => {
+              const now = new Date();
+              const rows = await db.userRoleAssignment.findMany({
+                where: {
+                  roleCode: role,
+                  revokedAt: null,
+                  validFrom: { lte: now },
+                  OR: [{ validTo: null }, { validTo: { gt: now } }],
+                  user: { status: 'active' },
+                },
+                select: { userId: true },
+              });
+              return [...new Set(rows.map((r) => r.userId as UUID))];
+            },
+          },
           documents: {
             getVersion: async (rctx, id) => {
               if (!documents) return undefined;

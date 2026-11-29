@@ -16,6 +16,31 @@ import {
 import type { M7Platform } from './common/platform.js';
 import { M7_TOKENS } from './common/tokens.js';
 import { ValidationController } from './releases/validation.controller.js';
+import { DossiersController } from './dashboards/dossiers.controller.js';
+import { ManualTestsController } from './manual-tests/manual-tests.controller.js';
+import { RiskAssessmentsController, SystemsController } from './systems/systems.controller.js';
+import { ContinuityController } from './continuity/continuity.controller.js';
+import { GvpDashboardController } from './dashboards/gvp-dashboard.controller.js';
+import { InspectorController } from './inspector/inspector.controller.js';
+import {
+  InspectionsController,
+  InspectorRequestsController,
+  ObservationsController,
+  ProvideRequestController,
+} from './inspections/inspections.controller.js';
+import { IncidentsController } from './privacy/incidents/incidents.controller.js';
+import {
+  EfvpApproveController,
+  EfvpCrudController,
+  M7_TRANSFERS_TOKEN,
+  TransfersController,
+} from './privacy/efvp/efvp.controller.js';
+import { ReviewsController } from './reviews/reviews.controller.js';
+import { AuditFindingsController, AuditsController } from './audits/audits.controller.js';
+import { SuppliersController } from './suppliers/suppliers.controller.js';
+import { PersonnelController } from './personnel/personnel.controller.js';
+import { TrainingController } from './training/training.controller.js';
+import { SopsController } from './sops/sops.controller.js';
 import { createM7Services, M7_SERVICE_KEYS, type M7Services } from './services.js';
 import type { M7Store } from './store/store.js';
 import { CapaController } from './capa/capa.controller.js';
@@ -48,6 +73,28 @@ export const M7_CONTROLLERS: Type[] = [
   ChangesController,
   DeviationsController,
   CapaController,
+  SopsController,
+  TrainingController,
+  PersonnelController,
+  SuppliersController,
+  AuditsController,
+  AuditFindingsController,
+  ReviewsController,
+  EfvpApproveController,
+  EfvpCrudController,
+  TransfersController,
+  IncidentsController,
+  InspectionsController,
+  InspectorRequestsController,
+  ObservationsController,
+  ProvideRequestController,
+  InspectorController,
+  GvpDashboardController,
+  ContinuityController,
+  SystemsController,
+  RiskAssessmentsController,
+  ManualTestsController,
+  DossiersController,
 ];
 
 /** Jeton de chaque service exposé (clé de {@link M7Services}). */
@@ -75,6 +122,11 @@ export class M7QualityModule {
           useFactory: (all: M7Services) => all[key as keyof M7Services],
         }),
       ),
+      {
+        provide: M7_TRANSFERS_TOKEN,
+        inject: [M7_TOKENS.services],
+        useFactory: (all: M7Services) => all.efvp.transfers,
+      },
     ];
     return {
       module: M7QualityModule,

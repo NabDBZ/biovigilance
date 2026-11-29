@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 231,
+    "covered": 254,
     "failing": 0,
-    "uncovered": 105,
+    "uncovered": 82,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 96,
-    "confirmedWithAnyTest": 224,
-    "confirmedWithExecutableTest": 224
+    "derogated": 73,
+    "confirmedWithAnyTest": 247,
+    "confirmedWithExecutableTest": 247
   },
   "byModule": {
     "m0": {
@@ -182,16 +182,16 @@
     },
     "m7": {
       "reqTotal": 42,
-      "covered": 19,
+      "covered": 42,
       "failing": 0,
-      "uncovered": 23,
+      "uncovered": 0,
       "toConfirm": 0,
       "confirmed": 42,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 23,
-      "confirmedWithAnyTest": 19,
-      "confirmedWithExecutableTest": 19
+      "derogated": 0,
+      "confirmedWithAnyTest": 42,
+      "confirmedWithExecutableTest": 42
     }
   },
   "requirements": [
@@ -10712,6 +10712,12 @@
           "result": "not_run"
         },
         {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "tools/traceability/test/matrix.test.ts::it::@REQ-M7-001 refuse en cas de doute (statut HTTP, réponse invalide, réseau)",
           "type": "unit",
           "executable": true,
@@ -10730,9 +10736,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-003",
@@ -10745,9 +10764,34 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-004",
@@ -10768,6 +10812,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -10786,6 +10842,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m7-quality/contract-conformance.test.ts::describe::REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-005 synchronisation : REQ inconnu refusé, disparition sans retrait refusée, retrait explicite publié",
           "type": "unit",
           "executable": true,
@@ -10798,6 +10860,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
           "type": "acceptance",
           "executable": true,
@@ -10805,6 +10873,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m7/changes.feature::Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -10858,9 +10938,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-007",
@@ -10975,6 +11068,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "tools/traceability/test/test-collector.test.ts::it::@REQ-M7-009 JUnit : résultats et rapprochement exact (le pire résultat l’emporte)",
           "type": "unit",
           "executable": true,
@@ -10993,9 +11098,28 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-manufacturing-practices/guidance-documents/pharmacovigilance-guidelines-0102/pharmacovigilance-system.html",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-011",
@@ -11030,9 +11154,40 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 @REQ-M7-012 Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-012 @REQ-M7-021 Scénario: Test de restauration trimestriel manqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Test de restauration trimestriel manqué",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-013",
@@ -11045,9 +11200,28 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-014",
@@ -11060,9 +11234,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-014 Scénario: Rupture de la chaîne de hachage de la piste d'audit",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Rupture de la chaîne de hachage de la piste d'audit",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-015",
@@ -11151,9 +11338,28 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-016 @REQ-M7-017 Scénario: Revue périodique d'un système et revue des accès",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Revue périodique d'un système et revue des accès",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-watch.test.ts::describe::REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-017",
@@ -11166,9 +11372,34 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-016 @REQ-M7-017 Scénario: Revue périodique d'un système et revue des accès",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Revue périodique d'un système et revue des accès",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-018",
@@ -11221,9 +11452,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 @REQ-M7-019 Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.feature::Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-020",
@@ -11236,9 +11480,46 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-watch.test.ts::it::REQ-M7-020 la trousse hors ligne est exportée chaque jour",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-021",
@@ -11251,9 +11532,28 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-012 @REQ-M7-021 Scénario: Test de restauration trimestriel manqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Test de restauration trimestriel manqué",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+          "type": "iq",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-022",
@@ -11269,6 +11569,24 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/contract-conformance.test.ts::describe::REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m7/m7-01-validation.test.ts::it::REQ-M7-022 : aucune suppression physique",
           "type": "unit",
@@ -11288,9 +11606,28 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le mode inspecteur est limité et tracé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-024",
@@ -11306,6 +11643,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Retour après une panne et saisie rétrospective",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m7/m7-02-quality.test.ts::it::REQ-M7-024 : la saisie rétrospective est vérifiée par une seconde personne",
           "type": "unit",
@@ -11371,9 +11720,52 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 @REQ-M7-019 Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 Scénario: Formation exigée avant la date d'effet d'une PNF",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 Scénario: La bibliothèque des 49 PNF du §10.2 est chargée une seule fois",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.feature::Scénario: Formation exigée avant la date d'effet d'une PNF",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.feature::Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/sops-training.feature::Scénario: La bibliothèque des 49 PNF du §10.2 est chargée une seule fois",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-jobs.test.ts::describe::REQ-M7-026 REQ-M7-027 tâches planifiées de M7",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-027",
@@ -11389,6 +11781,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts::describe::REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
           "type": "acceptance",
@@ -11411,6 +11809,24 @@
           "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Une déviation planifiée exige une approbation préalable",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-jobs.test.ts::describe::REQ-M7-026 REQ-M7-027 tâches planifiées de M7",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11438,9 +11854,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-029",
@@ -11453,9 +11882,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-030",
@@ -11482,6 +11924,18 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-030 Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -11496,9 +11950,22 @@
       "sourceUrl": "https://picscheme.org/docview/4234",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-032",
@@ -11525,6 +11992,42 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 @REQ-M7-012 Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 @REQ-M7-033 Scénario: Demande d'un inspecteur suivie sur 72 heures",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 Scénario: Chaque observation reçoit une CAPA et l'inspection ne se clôt qu'une fois les CAPA closes",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Chaque observation reçoit une CAPA et l'inspection ne se clôt qu'une fois les CAPA closes",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Demande d'un inspecteur suivie sur 72 heures",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -11542,6 +12045,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 @REQ-M7-033 Scénario: Demande d'un inspecteur suivie sur 72 heures",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Demande d'un inspecteur suivie sur 72 heures",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/contracts/test/m7/manifest.test.ts::it::REQ-M7-033 règles : 17 règles datées, barrières, classe de conservation, règle en attente",
           "type": "unit",
@@ -11573,9 +12088,22 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-037 @REQ-M7-039 @REQ-M7-038 @REQ-M7-034 Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-035",
@@ -11588,9 +12116,22 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 @REQ-M7-035 @REQ-M7-041 Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-036",
@@ -11616,6 +12157,30 @@
           "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-036 @REQ-M7-040 M7_EFVP_BEFORE_GO_LIVE : système à PII sans EFVP approuvée → refus",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 @REQ-M7-035 @REQ-M7-041 Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-040 @REQ-M7-036 Scénario: Communication hors Québec sans EFVP",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Communication hors Québec sans EFVP",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -11649,9 +12214,52 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-2.1,%20r.%203.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts::describe::REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m7-quality/templates/templates.test.ts::it::REQ-M7-037 avis Loi 25 en anglais",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-037 @REQ-M7-039 @REQ-M7-038 @REQ-M7-034 Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-039 @REQ-M7-037 Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-038",
@@ -11664,9 +12272,22 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-2.1,%20r.%203.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-037 @REQ-M7-039 @REQ-M7-038 @REQ-M7-034 Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-039",
@@ -11682,6 +12303,30 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-037 @REQ-M7-039 @REQ-M7-038 @REQ-M7-034 Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-039 @REQ-M7-037 Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Incident de confidentialité à risque sérieux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m7/m7-03-privacy.test.ts::it::REQ-M7-039 : le registre est conservé au moins 5 ans après la prise de connaissance",
           "type": "unit",
@@ -11708,6 +12353,42 @@
           "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-036 @REQ-M7-040 M7_EFVP_BEFORE_GO_LIVE : système à PII sans EFVP approuvée → refus",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 @REQ-M7-035 @REQ-M7-041 Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-040 @REQ-M7-036 Scénario: Communication hors Québec sans EFVP",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Communication hors Québec sans EFVP",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -11741,9 +12422,22 @@
       "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-2.1,%20r.%203.1",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 @REQ-M7-035 @REQ-M7-041 Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M7-042",
@@ -11756,9 +12450,52 @@
       "sourceUrl": "https://ispe.org/pharmaceutical-engineering/january-february-2023/what-you-need-know-about-gampr-5-guide-2nd-edition",
       "specPath": "docs/specs/modules/M7_qualite_validation.md",
       "specGitBlob": "7b09d9447073a7031654d7feb2d0ec9fb19305f3",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M7 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m7-watch.test.ts::describe::REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-001",
@@ -12771,6 +13508,24 @@
       "reqCodes": ["REQ-M7-015"]
     },
     {
+      "key": "apps/api/src/m7-quality/contract-conformance.test.ts::describe::REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/contract-conformance.test.ts",
+      "title": "REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-022"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts::describe::REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts",
+      "title": "REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+      "reqCodes": ["REQ-M7-027", "REQ-M7-037"]
+    },
+    {
       "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-025 la barrière refuse tant que VSR, EFVP, matrice et couverture manquent",
       "type": "unit",
       "executable": true,
@@ -12841,6 +13596,24 @@
       "filePath": "apps/api/src/m7-quality/store/prisma-store.db.test.ts",
       "title": "@REQ-M7-005 deuxième synchronisation : aucun changement, tests stables",
       "reqCodes": ["REQ-M7-005"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/templates/templates.test.ts::describe::REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/templates/templates.test.ts",
+      "title": "REQ-M7-005 REQ-M7-013 REQ-M7-023 gabarits de M7 (§10.1)",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-013", "REQ-M7-023"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/templates/templates.test.ts::it::REQ-M7-037 avis Loi 25 en anglais",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/templates/templates.test.ts",
+      "title": "REQ-M7-037 avis Loi 25 en anglais",
+      "reqCodes": ["REQ-M7-037"]
     },
     {
       "key": "apps/api/test/access-report.test.ts::it::REQ-M0-012 : rapport CSV daté des personnes autorisées, export audité ; PDF refusé",
@@ -16151,6 +16924,42 @@
       "reqCodes": ["REQ-M7-005", "REQ-M7-015", "REQ-M7-025"]
     },
     {
+      "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts",
+      "title": "@REQ-M7-020 @REQ-M7-024 Scénario: Retour après une panne et saisie rétrospective",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts::it::@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.acceptance.test.ts",
+      "title": "@REQ-M7-031 @REQ-M7-020 Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-031"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.feature",
+      "title": "Scénario: Le plan est activé une seule fois, la trousse hors ligne est datée et le test annuel est suivi",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-031"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/continuity.feature::Scénario: Retour après une panne et saisie rétrospective",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/continuity.feature",
+      "title": "Scénario: Retour après une panne et saisie rétrospective",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-024"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
       "type": "acceptance",
       "executable": true,
@@ -16203,6 +17012,366 @@
       "filePath": "apps/api/tests/acceptance/m7/deviations-capa.feature",
       "title": "Scénario: Une déviation planifiée exige une approbation préalable",
       "reqCodes": ["REQ-M7-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts",
+      "title": "@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
+      "reqCodes": ["REQ-M7-013", "REQ-M7-017", "REQ-M7-022", "REQ-M7-023"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 @REQ-M7-012 Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts",
+      "title": "@REQ-M7-032 @REQ-M7-012 Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+      "reqCodes": ["REQ-M7-012", "REQ-M7-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 @REQ-M7-033 Scénario: Demande d'un inspecteur suivie sur 72 heures",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts",
+      "title": "@REQ-M7-032 @REQ-M7-033 Scénario: Demande d'un inspecteur suivie sur 72 heures",
+      "reqCodes": ["REQ-M7-032", "REQ-M7-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-032 Scénario: Chaque observation reçoit une CAPA et l'inspection ne se clôt qu'une fois les CAPA closes",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts",
+      "title": "@REQ-M7-032 Scénario: Chaque observation reçoit une CAPA et l'inspection ne se clôt qu'une fois les CAPA closes",
+      "reqCodes": ["REQ-M7-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Chaque observation reçoit une CAPA et l'inspection ne se clôt qu'une fois les CAPA closes",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.feature",
+      "title": "Scénario: Chaque observation reçoit une CAPA et l'inspection ne se clôt qu'une fois les CAPA closes",
+      "reqCodes": ["REQ-M7-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Demande d'un inspecteur suivie sur 72 heures",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.feature",
+      "title": "Scénario: Demande d'un inspecteur suivie sur 72 heures",
+      "reqCodes": ["REQ-M7-032", "REQ-M7-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le mode inspecteur est limité et tracé",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.feature",
+      "title": "Scénario: Le mode inspecteur est limité et tracé",
+      "reqCodes": ["REQ-M7-013", "REQ-M7-017", "REQ-M7-022", "REQ-M7-023"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/inspections.feature::Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/inspections.feature",
+      "title": "Scénario: Le tableau GUI-0063 signale les écarts avec un risque indicatif",
+      "reqCodes": ["REQ-M7-012", "REQ-M7-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts",
+      "title": "@REQ-M7-004 @REQ-M7-029 @REQ-M7-040 Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "reqCodes": ["REQ-M7-004", "REQ-M7-029", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts",
+      "title": "@REQ-M7-028 @REQ-M7-003 Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts::it::@REQ-M7-030 Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.acceptance.test.ts",
+      "title": "@REQ-M7-030 Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "reqCodes": ["REQ-M7-030"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature",
+      "title": "Scénario: Le dossier du personnel désigne la personne responsable de la PV, son suppléant et les QHCP",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature",
+      "title": "Scénario: Un audit interne de la PV est fait par une personne indépendante et chaque constat majeur a une CAPA",
+      "reqCodes": ["REQ-M7-030"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature::Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/personnel-suppliers-audits.feature",
+      "title": "Scénario: Un fournisseur n'est qualifié qu'avec une entente écrite et, hors Québec, une EFVP approuvée",
+      "reqCodes": ["REQ-M7-004", "REQ-M7-029", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-036 @REQ-M7-040 @REQ-M7-035 @REQ-M7-041 Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts",
+      "title": "@REQ-M7-036 @REQ-M7-040 @REQ-M7-035 @REQ-M7-041 Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+      "reqCodes": ["REQ-M7-035", "REQ-M7-036", "REQ-M7-040", "REQ-M7-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-037 @REQ-M7-039 @REQ-M7-038 @REQ-M7-034 Scénario: Incident de confidentialité à risque sérieux",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts",
+      "title": "@REQ-M7-037 @REQ-M7-039 @REQ-M7-038 @REQ-M7-034 Scénario: Incident de confidentialité à risque sérieux",
+      "reqCodes": ["REQ-M7-034", "REQ-M7-037", "REQ-M7-038", "REQ-M7-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-039 @REQ-M7-037 Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts",
+      "title": "@REQ-M7-039 @REQ-M7-037 Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+      "reqCodes": ["REQ-M7-037", "REQ-M7-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts::it::@REQ-M7-040 @REQ-M7-036 Scénario: Communication hors Québec sans EFVP",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.acceptance.test.ts",
+      "title": "@REQ-M7-040 @REQ-M7-036 Scénario: Communication hors Québec sans EFVP",
+      "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Communication hors Québec sans EFVP",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.feature",
+      "title": "Scénario: Communication hors Québec sans EFVP",
+      "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Incident de confidentialité à risque sérieux",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.feature",
+      "title": "Scénario: Incident de confidentialité à risque sérieux",
+      "reqCodes": ["REQ-M7-034", "REQ-M7-037", "REQ-M7-038", "REQ-M7-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.feature",
+      "title": "Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
+      "reqCodes": ["REQ-M7-037", "REQ-M7-039"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/privacy.feature",
+      "title": "Scénario: Une EFVP hors Québec approuvée par le responsable permet le flux",
+      "reqCodes": ["REQ-M7-035", "REQ-M7-036", "REQ-M7-040", "REQ-M7-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-012 @REQ-M7-021 Scénario: Test de restauration trimestriel manqué",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts",
+      "title": "@REQ-M7-012 @REQ-M7-021 Scénario: Test de restauration trimestriel manqué",
+      "reqCodes": ["REQ-M7-012", "REQ-M7-021"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-014 Scénario: Rupture de la chaîne de hachage de la piste d'audit",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts",
+      "title": "@REQ-M7-014 Scénario: Rupture de la chaîne de hachage de la piste d'audit",
+      "reqCodes": ["REQ-M7-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts::it::@REQ-M7-016 @REQ-M7-017 Scénario: Revue périodique d'un système et revue des accès",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/reviews.acceptance.test.ts",
+      "title": "@REQ-M7-016 @REQ-M7-017 Scénario: Revue périodique d'un système et revue des accès",
+      "reqCodes": ["REQ-M7-016", "REQ-M7-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Revue périodique d'un système et revue des accès",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/reviews.feature",
+      "title": "Scénario: Revue périodique d'un système et revue des accès",
+      "reqCodes": ["REQ-M7-016", "REQ-M7-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Rupture de la chaîne de hachage de la piste d'audit",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/reviews.feature",
+      "title": "Scénario: Rupture de la chaîne de hachage de la piste d'audit",
+      "reqCodes": ["REQ-M7-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/reviews.feature::Scénario: Test de restauration trimestriel manqué",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/reviews.feature",
+      "title": "Scénario: Test de restauration trimestriel manqué",
+      "reqCodes": ["REQ-M7-012", "REQ-M7-021"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 @REQ-M7-019 Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts",
+      "title": "@REQ-M7-026 @REQ-M7-019 Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+      "reqCodes": ["REQ-M7-019", "REQ-M7-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 Scénario: Formation exigée avant la date d'effet d'une PNF",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts",
+      "title": "@REQ-M7-026 Scénario: Formation exigée avant la date d'effet d'une PNF",
+      "reqCodes": ["REQ-M7-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts::it::@REQ-M7-026 Scénario: La bibliothèque des 49 PNF du §10.2 est chargée une seule fois",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/sops-training.acceptance.test.ts",
+      "title": "@REQ-M7-026 Scénario: La bibliothèque des 49 PNF du §10.2 est chargée une seule fois",
+      "reqCodes": ["REQ-M7-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/sops-training.feature::Scénario: Formation exigée avant la date d'effet d'une PNF",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/sops-training.feature",
+      "title": "Scénario: Formation exigée avant la date d'effet d'une PNF",
+      "reqCodes": ["REQ-M7-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/sops-training.feature::Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/sops-training.feature",
+      "title": "Scénario: L'attestation de formation est une signature \"acknowledged\" de la personne formée",
+      "reqCodes": ["REQ-M7-019", "REQ-M7-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/sops-training.feature::Scénario: La bibliothèque des 49 PNF du §10.2 est chargée une seule fois",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/sops-training.feature",
+      "title": "Scénario: La bibliothèque des 49 PNF du §10.2 est chargée une seule fois",
+      "reqCodes": ["REQ-M7-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts",
+      "title": "@REQ-M7-002 @REQ-M7-042 Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "reqCodes": ["REQ-M7-002", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts",
+      "title": "@REQ-M7-005 @REQ-M7-009 @REQ-M7-010 @REQ-M7-042 Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-009", "REQ-M7-010", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts::it::@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.acceptance.test.ts",
+      "title": "@REQ-M7-006 @REQ-M7-003 @REQ-M7-042 Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-006", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.feature",
+      "title": "Scénario: L'inventaire décrit chaque système et ses détenteurs",
+      "reqCodes": ["REQ-M7-003", "REQ-M7-006", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.feature",
+      "title": "Scénario: La classe de risque déclarée ne peut pas sous-estimer le risque calculé",
+      "reqCodes": ["REQ-M7-002", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m7/systems-manual-tests.feature::Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m7/systems-manual-tests.feature",
+      "title": "Scénario: Un OQ manuel en échec ouvre une déviation et l'exécutant ne revoit pas son test",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-009", "REQ-M7-010", "REQ-M7-042"]
     },
     {
       "key": "apps/api/tests/acceptance/m7/validation.acceptance.test.ts::it::@REQ-M7-001 @REQ-M7-025 Scénario: Déploiement refusé sans rapport de validation approuvé",
@@ -16367,6 +17536,24 @@
       "reqCodes": ["REQ-M3-009", "REQ-M3-010"]
     },
     {
+      "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m7-quality.spec.ts",
+      "title": "REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-027"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m7-quality.spec.ts",
+      "title": "REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "reqCodes": ["REQ-M7-027", "REQ-M7-037"]
+    },
+    {
       "key": "apps/web/tests/e2e/users.spec.ts::test::@REQ-M0-012 liste des comptes, courriels masqués, rapport d’accès CSV",
       "type": "e2e",
       "executable": true,
@@ -16527,6 +17714,33 @@
       "filePath": "apps/worker/test/m6-queue.test.ts",
       "title": "@REQ-M6-011 pilote sans Redis : une passe ne traite que les reprises dues",
       "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/worker/test/m7-jobs.test.ts::describe::REQ-M7-026 REQ-M7-027 tâches planifiées de M7",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m7-jobs.test.ts",
+      "title": "REQ-M7-026 REQ-M7-027 tâches planifiées de M7",
+      "reqCodes": ["REQ-M7-026", "REQ-M7-027"]
+    },
+    {
+      "key": "apps/worker/test/m7-watch.test.ts::describe::REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m7-watch.test.ts",
+      "title": "REQ-M7-016 REQ-M7-042 veille des lignes directrices (M7-30)",
+      "reqCodes": ["REQ-M7-016", "REQ-M7-042"]
+    },
+    {
+      "key": "apps/worker/test/m7-watch.test.ts::it::REQ-M7-020 la trousse hors ligne est exportée chaque jour",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m7-watch.test.ts",
+      "title": "REQ-M7-020 la trousse hors ligne est exportée chaque jour",
+      "reqCodes": ["REQ-M7-020"]
     },
     {
       "key": "apps/worker/test/worker.test.ts::it::REQ-M0-064 : manquement détecté, événement relayé, arrêt propre sur SIGTERM",
@@ -18415,6 +19629,15 @@
       "filePath": "tools/dev/e2e/documents-real-api.spec.ts",
       "title": "REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",
       "reqCodes": ["REQ-M0-013", "REQ-M0-025"]
+    },
+    {
+      "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+      "type": "iq",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/iq/test/iq.test.ts",
+      "title": "REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
+      "reqCodes": ["REQ-M7-001", "REQ-M7-010", "REQ-M7-012", "REQ-M7-021"]
     },
     {
       "key": "tools/m6-simulator/test/simulator.test.ts::it::@REQ-M6-008 FDA : MDN signé (MIC), accusé FDA (Core ID) puis ACK Receipt HC horodaté",

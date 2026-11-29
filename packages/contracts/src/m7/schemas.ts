@@ -517,11 +517,19 @@ export const m7SopBodySchema = z
 export const m7SopSchema = m7SopBodySchema
   .extend({
     id: uuidSchema,
+    /** Entrée du catalogue (§10.2) pas encore rédigée : aucun document ni responsable. */
+    documentId: uuidSchema.nullable(),
+    ownerId: uuidSchema.nullable(),
     currentVersionId: uuidSchema.nullable(),
     effectiveDate: isoDateSchema.nullable(),
     nextReviewAt: isoDateSchema.nullable(),
     status: e.m7SopStatusSchema,
   })
+  .strict();
+
+/** Résultat de `POST /sops/catalogue` : entrées créées (idempotent) et total. */
+export const m7SopCatalogueLoadSchema = z
+  .object({ created: z.array(sopCodeSchema), total: z.number().int().nonnegative() })
   .strict();
 
 /** Corps de `POST /sops/:id/effective` (version signée et date d'effet). */
@@ -762,6 +770,11 @@ export const m7InspectorRequestSchema = m7InspectorRequestBodySchema
   })
   .strict();
 
+/** Corps de `POST /inspector-requests/:id/provide` (documents ou exports remis). */
+export const m7InspectorRequestProvideBodySchema = z
+  .object({ providedRefs: z.array(z.string().trim().min(1).max(300)).min(1) })
+  .strict();
+
 /** Corps d'une observation d'inspection. */
 export const m7ObservationBodySchema = z
   .object({
@@ -812,6 +825,31 @@ export const m7InspectorSessionSchema = z
   })
   .strict();
 
+/** Corps de `POST /sessions/:id/copies` : copie conforme remise à l'inspecteur. */
+export const m7InspectorCopyBodySchema = z.object({ documentVersionId: uuidSchema }).strict();
+
+/** Copie conforme avec filigrane (REQ-M7-013, REQ-M7-023). */
+export const m7InspectorCopySchema = z
+  .object({
+    sessionId: uuidSchema,
+    documentVersionId: uuidSchema,
+    watermark: z.string(),
+    metadata: z
+      .object({
+        version: z.string(),
+        status: z.string(),
+        hashSha256: z.string().nullable(),
+        signatures: z.array(
+          z.object({ id: uuidSchema, meaning: z.string(), signedAt: z.string() }).strict(),
+        ),
+      })
+      .strict(),
+    history: z.array(
+      z.object({ at: z.string(), action: z.string(), actorId: z.string() }).strict(),
+    ),
+  })
+  .strict();
+
 /** Chaîne de requête de `GET /dashboards/gvp` (`asOf` reproductible). */
 export const m7GvpDashboardQuerySchema = z
   .object({ from: isoDateSchema, to: isoDateSchema, asOf: isoInstantSchema.optional() })
@@ -831,9 +869,15 @@ export const m7GvpDashboardSchema = z
           numerator: count,
           denominator: count,
           rate: z.number().min(0).max(1).nullable(),
+          /** Seuil d'alerte atteint (§9). */
+          alert: z.boolean(),
+          /** Risque potentiel indicatif si l'écart persiste (ne prédit pas la cote de Santé Canada). */
+          potentialRisk: z.union([z.literal(1), z.literal(2), z.literal(3)]),
         })
         .strict(),
     ),
+    /** Clé i18n de la mention « indicatif ». */
+    disclaimerKey: z.string(),
   })
   .strict();
 
@@ -980,5 +1024,90 @@ export const m7ContinuityActivationSchema = z
     backlogCount: count.nullable(),
     reconciliationVersionId: uuidSchema.nullable(),
     deviationId: uuidSchema.nullable(),
+  })
+  .strict();
+
+/** Corps de `POST /continuity/activations/:id/retro-entries` (saisie rétrospective, §3.6). */
+export const m7RetroEntryBodySchema = z
+  .object({
+    entityRef: z.string().regex(/^[a-z][a-z0-9_]*:[0-9a-f-]{36}$/),
+    originalScanVersionId: uuidSchema.optional(),
+  })
+  .strict();
+
+/** Vue d'une saisie rétrospective (`retro_entry`). */
+export const m7RetroEntrySchema = z
+  .object({
+    id: uuidSchema,
+    activationId: uuidSchema,
+    entityRef: z.string(),
+    enteredById: uuidSchema,
+    enteredAt: isoInstantSchema,
+    originalScanVersionId: uuidSchema.nullable(),
+    verifiedById: uuidSchema.nullable(),
+    verifiedAt: isoInstantSchema.nullable(),
+  })
+  .strict();
+
+/** Corps de `POST /continuity/activations/:id/reconciliation` (rapport signé). */
+export const m7ReconciliationBodySchema = z
+  .object({ reconciliationVersionId: uuidSchema, esign: esignProofSchema })
+  .strict();
+
+/** Corps de `POST /continuity/tests` (test annuel du plan). */
+export const m7ContinuityTestBodySchema = z
+  .object({
+    type: e.m7ContinuityTestTypeSchema,
+    result: z.enum(['pass', 'pass_with_findings', 'fail']),
+    reportVersionId: uuidSchema.optional(),
+  })
+  .strict();
+
+/** Trousse hors ligne (manifeste ; le rendu PDF/A chiffré est produit par M0). */
+export const m7OfflineKitSchema = z
+  .object({
+    version: z.string(),
+    generatedAt: isoInstantSchema,
+    sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    forms: z.array(z.string()),
+    fallbackChannels: z.array(z.string()),
+    worklist: z.object({ openDeadlines: z.number().int().nonnegative() }).strict(),
+    sopCodes: z.array(z.string()),
+  })
+  .strict();
+
+/** Types de dossiers du tableau de suivi de M7 (écrans M7-27 à M7-29). */
+export const M7_DOSSIER_KINDS = [
+  'system',
+  'change',
+  'deviation',
+  'capa',
+  'sop',
+  'training',
+  'supplier',
+  'audit',
+  'inspection',
+  'inspector_request',
+  'privacy_incident',
+  'efvp',
+  'continuity',
+] as const;
+
+/** Chaîne de requête de `GET /dossiers`. */
+export const m7DossierQuerySchema = z
+  .object({ kind: z.enum(M7_DOSSIER_KINDS).optional() })
+  .strict();
+
+/** Dossier de suivi : état, échéance, responsable, prochaine action (sans PII). */
+export const m7DossierSchema = z
+  .object({
+    kind: z.enum(M7_DOSSIER_KINDS),
+    id: uuidSchema,
+    number: z.string(),
+    title: z.string(),
+    status: z.string(),
+    dueAt: isoInstantSchema.nullable(),
+    owner: z.object({ userId: uuidSchema.optional(), role: z.string().optional() }).strict(),
+    nextAction: z.string().nullable(),
   })
   .strict();

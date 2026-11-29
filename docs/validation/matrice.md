@@ -7,9 +7,9 @@
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7 — **336 REQ** (320 confirmés, 16 à confirmer, 0 retirés).
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
-- **REQ confirmés couverts par au moins un test : 224 / 320 (70.0 %)** ; par un test exécutable : 224 / 320 (70.0 %).
-- Tous REQ : couverts 231, en échec 0, Gherkin seul 0, non couverts 105 (dont 96 sous dérogation transitoire).
-- Tests citant au moins un REQ : 730.
+- **REQ confirmés couverts par au moins un test : 247 / 320 (77.2 %)** ; par un test exécutable : 247 / 320 (77.2 %).
+- Tous REQ : couverts 254, en échec 0, Gherkin seul 0, non couverts 82 (dont 73 sous dérogation transitoire).
+- Tests citant au moins un REQ : 784.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -23,7 +23,7 @@
 | M4     | 61  | 59        | 2           | 56       | 0            | 5            | 4           | 93.2 %              |
 | M5     | 28  | 26        | 2           | 13       | 0            | 15           | 13          | 50.0 %              |
 | M6     | 37  | 32        | 5           | 20       | 0            | 17           | 13          | 59.4 %              |
-| M7     | 42  | 42        | 0           | 19       | 0            | 23           | 23          | 45.2 %              |
+| M7     | 42  | 42        | 0           | 42       | 0            | 0            | 0           | 100.0 %             |
 
 ## REQ confirmés sans test
 
@@ -33,7 +33,6 @@
 - **M4** (4) : REQ-M4-026, REQ-M4-034, REQ-M4-053, REQ-M4-071
 - **M5** (13) : REQ-M5-006, REQ-M5-010, REQ-M5-011, REQ-M5-012, REQ-M5-014, REQ-M5-016, REQ-M5-017, REQ-M5-019, REQ-M5-020, REQ-M5-021, REQ-M5-022, REQ-M5-023, REQ-M5-025
 - **M6** (13) : REQ-M6-004, REQ-M6-015, REQ-M6-020, REQ-M6-021, REQ-M6-026, REQ-M6-027, REQ-M6-028, REQ-M6-029, REQ-M6-031, REQ-M6-032, REQ-M6-033, REQ-M6-034, REQ-M6-035
-- **M7** (23) : REQ-M7-002, REQ-M7-003, REQ-M7-006, REQ-M7-010, REQ-M7-012, REQ-M7-013, REQ-M7-014, REQ-M7-016, REQ-M7-017, REQ-M7-019, REQ-M7-020, REQ-M7-021, REQ-M7-023, REQ-M7-026, REQ-M7-028, REQ-M7-029, REQ-M7-031, REQ-M7-034, REQ-M7-035, REQ-M7-037, REQ-M7-038, REQ-M7-041, REQ-M7-042
 
 ## Matrice
 
@@ -333,45 +332,45 @@
 | REQ-M6-035 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-036 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-037 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M7-001 | confirmé    | couvert                      | 7 (6 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-002 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-003 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-004 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-005 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-006 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-001 | confirmé    | couvert                      | 8 (7 exéc.)   | acceptance, iq, unit  | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-002 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-003 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-004 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-005 | confirmé    | couvert                      | 14 (11 exéc.) | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-006 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-007 | confirmé    | couvert                      | 8 (7 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-008 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-009 | confirmé    | couvert                      | 2 (2 exéc.)   | unit                  | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-010 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-009 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-010 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, iq        | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-011 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-012 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-013 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-014 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-012 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, iq        | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-013 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-014 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-015 | confirmé    | couvert                      | 10 (6 exéc.)  | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-016 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-017 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-016 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-017 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-018 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-019 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-020 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-021 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-022 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-023 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-024 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-019 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-020 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, e2e, unit | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-021 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, iq        | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-022 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-023 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-024 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-025 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-026 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-027 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-028 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-029 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-030 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-031 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-032 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-033 | confirmé    | couvert                      | 3 (3 exéc.)   | unit                  | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-034 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-035 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-036 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-037 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-038 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-039 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-040 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-041 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
-| REQ-M7-042 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-026 | confirmé    | couvert                      | 7 (4 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-027 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, e2e, unit | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-028 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-029 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-030 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-031 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-032 | confirmé    | couvert                      | 8 (4 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-033 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-034 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-035 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-036 | confirmé    | couvert                      | 9 (6 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-037 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, e2e, unit | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-038 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-039 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-040 | confirmé    | couvert                      | 10 (6 exéc.)  | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-041 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M7-042 | confirmé    | couvert                      | 7 (4 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |

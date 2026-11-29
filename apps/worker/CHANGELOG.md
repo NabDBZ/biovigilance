@@ -1,5 +1,13 @@
 # Changelog — @biovigil/worker
 
+## Non publié — M7 (M7-20, M7-26, M7-30)
+
+- `src/m7/jobs.ts` : file BullMQ `m7-jobs` (une tâche répétée par travail) et `InlineM7Jobs` ;
+  travaux `m7.reviews.daily` (formations échues, CAPA à échéance prochaine),
+  `m7.offline_kit.daily` (trousse hors ligne) et `m7.guidance_watch.monthly` (veille des
+  lignes directrices : texte normalisé, empreinte, alerte sur changement, tâche manuelle sur
+  échec). **À brancher dans `worker.ts`** (aucun registre des modules du travailleur).
+
 ## Non publié — INT-D2 (2026-11-29)
 
 - Relais unique de l'outbox routé par module consommateur ; le travailleur ne consomme que la file
