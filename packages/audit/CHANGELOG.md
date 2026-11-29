@@ -25,3 +25,31 @@ Données synthétiques seulement (aucune donnée réelle de patient ou de person
   et valide (`AUDIT_CONCURRENCY_WRITES` pour réduire en local), annulation sans trou, motif,
   canari PII absent de `audit_events`, altération directe détectée au premier `seq` rompu,
   `UPDATE` refusé pour `biovigil_app`.
+
+### M0-19 Audit : lecture, vérification, ancrage
+
+- `PostgresAuditService` : implémentation complète de `AuditService` (passe la suite de contrat
+  `AuditService` de `@biovigil/testing` contre PostgreSQL).
+- Consultation (`AuditReader`) : pagination par curseur `seq`, filtres `AuditQuery` (entité,
+  module, acteur, actions, période), total, historique d'une entité (REQ-M0-021) ; vues sans PII
+  (`«masqué»` sous un chemin PII ou sur une enveloppe chiffrée), métadonnées retirées des vues ;
+  journal des connexions `auth_events` sans adresse IP ni agent utilisateur (REQ-M0-015).
+- Vérification (`AuditChainVerifier.verify(fromSeq, toSeq)`) : `seq` contigu (un événement
+  supprimé est signalé au numéro manquant), `prev_hash`, recalcul JCS + SHA-256, confrontation de
+  chaque ancrage à la chaîne et au document WORM (réécriture cohérente et troncature détectées) ;
+  `verifyAndReport` publie `core.audit.chain_verified` ou `core.audit.chain_verification_failed`.
+- Ancrage (`AuditAnchorer`, `anchorHead`) : document JSON de la tête écrit en WORM (25 ans, valeur
+  prudente) via le contrat `ObjectStore`, ligne `audit_anchors` ; une chaîne rompue n'est pas
+  ancrée. Tâches `audit-chain-anchor` (toutes les heures) et `audit-chain-verify` (02:00 HE) pour
+  le travailleur (`AUDIT_JOBS`).
+- Export d'inspection CSV et JSON Lines (cellules protégées contre l'injection de formules), déposé
+  dans le stockage objet, audité `export` et annoncé par `core.export.generated` ; PDF refusé
+  (`INVALID_STATE`) en attendant M0-22 et M0-27.
+- Endpoints REST `/api/v1/m0` (`AuditHttpHandlers`, schémas `m0Api`) et module Nest autonome
+  `AuditApiModule` (`@biovigil/audit/nest`) : `GET /audit-events`,
+  `GET /audit-events/entity/{module}/{type}/{id}`, `POST /audit-events/exports`,
+  `POST /audit-chain/verify`, `GET /auth-events`. À brancher dans `apps/api/src/m0-core/audit/`.
+- Tests contre PostgreSQL (simulacres de `@biovigil/testing` pour l'autorisation, le bus et le
+  stockage WORM) : 1 000 événements et altération directe détectée au premier `seq` rompu avec
+  publication de l'échec, suppression, troncature, réécriture cohérente détectée par l'ancrage,
+  effacement cryptographique sans rupture de chaîne, pagination et filtres, export, API.

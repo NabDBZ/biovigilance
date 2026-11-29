@@ -10,6 +10,10 @@
     ".": {
       "types": "./dist/src/index.d.ts",
       "default": "./dist/src/index.js"
+    },
+    "./nest": {
+      "types": "./dist/src/api/nest.d.ts",
+      "default": "./dist/src/api/nest.js"
     }
   },
   "files": [
@@ -29,8 +33,19 @@
     "@biovigil/security": "workspace:*",
     "zod": "3.25.76"
   },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@biovigil/testing": "workspace:*",
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/testing": "11.2.12",
     "@prisma/client": "6.19.3",
     "@types/node": "^22.10.0",
     "@types/pg": "8.15.6",
@@ -38,6 +53,8 @@
     "eslint": "9.39.5",
     "pg": "8.16.3",
     "prisma": "6.19.3",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
   }
