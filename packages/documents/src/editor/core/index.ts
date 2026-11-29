@@ -30,3 +30,15 @@ export {
 } from './merge-field.js';
 export { PageBreak } from './page-break.js';
 export { isEditableStatus, usesFrozenMergeValues } from './read-only.js';
+export {
+  Deletion,
+  Insertion,
+  TrackChanges,
+  listSuggestions,
+  resolveAll,
+  resolveSuggestion,
+  type SuggestionAttrs,
+  type SuggestionView,
+  type TrackChangesOptions,
+} from '../track-changes/index.js';
+export { CommentAnchor, commentAnchors } from '../comments/index.js';

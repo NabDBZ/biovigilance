@@ -264,6 +264,15 @@ export class DocumentLifecycle {
     const { version, document } = await this.repo.requireVersion(versionId);
     await this.repo.assertEdit(ctx, document);
     assertTransition(version.status, 'submitForReview');
+    // Commentaires non résolus (M0-31) : la revue attend que chaque fil soit clos.
+    const openComments = await this.repo.prisma.documentComment.count({
+      where: { documentVersionId: versionId, resolvedAt: null, deletedAt: null },
+    });
+    if (openComments > 0) {
+      throw new BiovigilError('VALIDATION', 'core.documents.errors.unresolvedComments', {
+        count: openComments,
+      });
+    }
     let content: JsonValue | null = null;
     let snapshot: MergeSnapshot = {};
     let sourceFileSha256: string | null = null;

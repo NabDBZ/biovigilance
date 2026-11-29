@@ -9,7 +9,8 @@ import { useRef, useState } from 'react';
 import { Link, useRouter } from '../../../../../i18n/navigation';
 import { ApiError, documentsApi, type DocumentView, type VersionContent } from '../_lib/api-client';
 import { isEditable, isLocked } from '../_lib/progress';
-import { ErrorAlert, Loading, useApi } from './common';
+import { useSession } from '../../_shell/session';
+import { ErrorAlert, Loading, useApi, useDateTime } from './common';
 import { LockedNotice, PlanTable } from './document-detail';
 
 /** Valeur d'un message par chemin pointé (`core.mergeFields.labels.product.brand_name`). */
@@ -86,6 +87,13 @@ function EditorView({
   const [error, setError] = useState<unknown>();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [trackMode, setTrackMode] = useState(false);
+  const { state: session } = useSession();
+  const formatAt = useDateTime();
+  const me =
+    session.status === 'ready'
+      ? { id: session.me.id, name: session.me.displayName }
+      : { id: 'unknown', name: '' };
 
   const tRoles = useTranslations('core.roles');
   const core = messages.core;
@@ -182,6 +190,14 @@ function EditorView({
                   : t('edit.upToDate')}
           </p>
           <div className="flex flex-wrap gap-2">
+            <Button
+              variant="secondary"
+              aria-pressed={trackMode}
+              data-testid="track-changes-toggle"
+              onClick={() => setTrackMode((v) => !v)}
+            >
+              {trackMode ? tEditor('suggestions.modeOn') : tEditor('suggestions.modeOff')}
+            </Button>
             <Button variant="secondary" disabled={saving || !dirty} onClick={() => void save()}>
               {t('edit.save')}
             </Button>
@@ -198,6 +214,20 @@ function EditorView({
         fields={editorFields}
         values={{}}
         labels={labels}
+        suggestions={{
+          author: me,
+          enabled: trackMode,
+          formatAt,
+          labels: {
+            title: tEditor('suggestions.title'),
+            empty: tEditor('suggestions.empty'),
+            insertion: tEditor('suggestions.insertion'),
+            deletion: tEditor('suggestions.deletion'),
+            accept: tEditor('suggestions.accept'),
+            reject: tEditor('suggestions.reject'),
+            meta: tEditor('suggestions.meta'),
+          },
+        }}
         onChange={(json) => {
           latest.current = json as JsonValue;
           setDirty(true);

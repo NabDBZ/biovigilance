@@ -20,7 +20,10 @@ import {
   type VersionStatus,
   type VersionView,
 } from '@biovigil/contracts';
+import { compareContents } from '../diff/index.js';
+import { parseTiptapContent } from '../repository/content.js';
 import type { DocumentRepository } from '../repository/repository.js';
+import type { MergeSnapshot } from '../render/docx/merge-values.js';
 import type { DocumentLifecycle } from './lifecycle.js';
 
 function notImplemented(lot: string): never {
@@ -120,7 +123,24 @@ export class PrismaDocumentService implements DocumentService {
     return Promise.resolve().then(() => notImplemented('M0-29'));
   }
 
-  compare(): Promise<VersionDiff> {
-    return Promise.resolve().then(() => notImplemented('M0-33'));
+  /** Comparaison de deux versions d'un même document (M0-33), lecture contrôlée. */
+  async compare(ctx: RequestContext, fromVersionId: UUID, toVersionId: UUID): Promise<VersionDiff> {
+    const from = await this.repository.requireVersion(fromVersionId);
+    const to = await this.repository.requireVersion(toVersionId);
+    if (from.document.id !== to.document.id) {
+      throw new BiovigilError('VALIDATION', 'core.documents.errors.compareDifferentDocuments');
+    }
+    await this.repository.assertRead(ctx, to.document);
+    if (
+      from.version.contentFormat !== 'tiptap_json' ||
+      to.version.contentFormat !== 'tiptap_json'
+    ) {
+      throw new BiovigilError('VALIDATION', 'core.documents.errors.binaryContent');
+    }
+    const side = (v: typeof from.version) => ({
+      doc: parseTiptapContent(v.frozenContent ?? v.contentRef),
+      ...(v.mergeSnapshot ? { snapshot: v.mergeSnapshot as unknown as MergeSnapshot } : {}),
+    });
+    return compareContents(side(from.version), side(to.version));
   }
 }

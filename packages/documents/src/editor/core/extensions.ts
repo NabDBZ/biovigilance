@@ -14,6 +14,13 @@ import type { Schema } from '@tiptap/pm/model';
 import StarterKit from '@tiptap/starter-kit';
 import { MergeField, type MergeFieldOptions } from './merge-field.js';
 import { PageBreak } from './page-break.js';
+import { CommentAnchor } from '../comments/index.js';
+import {
+  Deletion,
+  Insertion,
+  TrackChanges,
+  type TrackChangesOptions,
+} from '../track-changes/index.js';
 
 /** Schémas d'URL acceptés pour un lien (identiques au rendu DOCX). */
 export const ALLOWED_LINK_PROTOCOLS = ['http', 'https', 'mailto'] as const;
@@ -26,6 +33,8 @@ export function isAllowedLink(url: string): boolean {
 /** Options du jeu d'extensions. */
 export interface EditorExtensionOptions {
   mergeField?: Partial<MergeFieldOptions>;
+  /** Mode suivi des modifications (M0-31) ; désactivé par défaut. */
+  trackChanges?: Partial<TrackChangesOptions>;
 }
 
 /** Jeu d'extensions de l'éditeur. */
@@ -47,6 +56,11 @@ export function createEditorExtensions(options: EditorExtensionOptions = {}): An
     TableCell,
     PageBreak,
     MergeField.configure(options.mergeField ?? {}),
+    // Suivi des modifications et ancres de commentaires (M0-31, extensions maison MIT).
+    Insertion,
+    Deletion,
+    CommentAnchor,
+    TrackChanges.configure(options.trackChanges ?? {}),
   ];
 }
 

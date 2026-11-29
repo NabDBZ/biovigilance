@@ -24,6 +24,7 @@ import { ApiFilesModule } from './m0-core/files/index.js';
 import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
 import type { PlatformServices } from './m0-core/platform/index.js';
 import {
+  TEMPLATE_CATALOGUE_ROUTES,
   ApiDocumentsModule,
   createDocumentsServices,
   type DocumentsOptions,
@@ -44,6 +45,7 @@ import { AccessReportModule } from './m0-core/access-report/index.js';
 import { SearchApiModule } from './m0-core/search/index.js';
 import { INSPECTION_EXTRA_ROUTES, InspectionApiModule } from './m0-core/inspection/index.js';
 import { RETENTION_EXTRA_ROUTES, RetentionApiModule } from './m0-core/retention/index.js';
+import { CommentsApiModule } from './m0-core/comments/index.js';
 import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
 import { PrismaSearchRecordService } from './m0-core/search-records/index.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
@@ -252,6 +254,7 @@ export class AppModule {
             ...(documents ? m0Api.M0_VERSION_CONTENT_ROUTES : []),
             ...(platform && options.db ? INSPECTION_EXTRA_ROUTES : []),
             ...(documents ? RETENTION_EXTRA_ROUTES : []),
+            ...(documents ? TEMPLATE_CATALOGUE_ROUTES : []),
             ...modules.flatMap((m) => m.routes ?? []),
           ],
           ...(options.authz ? { authz: options.authz } : {}),
@@ -267,6 +270,12 @@ export class AppModule {
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
         ...(documents && platform && options.db
           ? [
+              CommentsApiModule.forRoot({
+                db: options.db,
+                audit: platform.audit,
+                repository: documents.repository,
+                ...(options.now ? { now: options.now } : {}),
+              }),
               RetentionApiModule.forRoot({
                 db: options.db,
                 platform,

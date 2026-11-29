@@ -1,0 +1,128 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Rapport de revue de la piste d’audit"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Numéro : "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "doc.number",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Version : "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "doc.version",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Organisation : "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "org.legal_name",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Période et échantillon"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Filtres ciblés"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Constats"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Actions"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    }
+  ]
+}

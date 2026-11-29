@@ -1,5 +1,19 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-31 à M0-34 Commentaires, collaboration, comparaison, gabarits (2026-11-29)
+
+- `CommentsApiModule` : `GET|POST /document-versions/{id}/comments`,
+  `PATCH /document-versions/{id}/comments/{commentId}` (réponse dans un fil, modification par
+  l'auteur, résolution du fil ; audit `document_comment`, texte en PII).
+- `GET /document-versions/compare` (`DocumentCompareController`).
+- `createCollabServer` (`m0-core/collab`) : Hocuspocus 4.8 auto-hébergé, authentification par
+  l'authentificateur de l'API, lecture seule sans droit de modification, persistance
+  `yjs_state` + instantané JSON (anti-rebond 30 s) auditée. Non monté par défaut (demande de
+  contrat `2026-11-29-m0-templates-catalogue`).
+- `GET /templates/catalogue`, `POST /templates/catalogue/{code}` (`TEMPLATE_CATALOGUE_ROUTES`).
+- Tests : `test/collab.test.ts` (deux clients convergent, reconnexion sans perte),
+  `tests/acceptance/m0/redaction.feature` (REQ-M0-017, 025, 033).
+
 ## Non publié — INT-D2 socle, compléments (2026-11-29)
 
 - `SearchRecordService` (DC-M3-03, demandes `m3-montage-api` §1 et `m5-api-d6`) :
@@ -11,6 +25,7 @@
 - Validation des manifestes : `conditionalRoles` admis dans les permissions des modules.
 - Montage de M1 et M6 (`modules/m1.ts`, `modules/m6.ts`), processeur des transmissions de M6 dans
   l'API ; démo D2 sur la pile réelle (`tests/acceptance/m1/d2-pile-reelle`).
+
 ## Non publié — M0-28/29 Paquets, garde de transfert, conservation et destruction (2026-11-29)
 
 - `RetentionApiModule` (`m0-core/retention`, monté avec les documents) : `POST /packages`,

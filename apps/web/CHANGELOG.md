@@ -1,5 +1,15 @@
 # Changelog — @biovigil/web
 
+## Non publié — M0-31, M0-33, M0-34 Suivi, comparaison, gabarits (2026-11-29)
+
+- **E7** : bouton « Mode suivi » (`aria-pressed`) et liste des suggestions (auteur, heure HE,
+  Accepter/Refuser).
+- **E8** (`/documents/[id]/compare?from=&to=`) : blocs côte à côte ou unifiés (mots ajoutés et
+  supprimés), champs fusionnés modifiés.
+- **E10** (`/admin/templates`) : catalogue des 10 gabarits de M0, plans de signature, création
+  en brouillon dans la langue choisie, gabarits existants ; entrée de navigation « Gabarits ».
+- Playwright : `suggestions.spec.ts` (REQ-M0-017), `templates.spec.ts` (REQ-M0-033, axe FR/EN).
+
 ## Non publié — M0-29 Conservation (2026-11-29)
 
 - **E17** (`/admin/retention`) : règles de conservation en vigueur (version, approbation, export

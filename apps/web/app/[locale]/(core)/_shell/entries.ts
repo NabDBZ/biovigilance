@@ -108,6 +108,14 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
   },
   {
     module: 'm0',
+    href: '/admin/templates',
+    labelKey: 'core.nav.adminTemplates',
+    requiredPermission: 'core.template.manage',
+    section: 'admin',
+    order: 33,
+  },
+  {
+    module: 'm0',
     href: '/admin/retention',
     labelKey: 'core.nav.adminRetention',
     requiredPermission: ['core.disposal.request', 'core.legal_hold.manage'],

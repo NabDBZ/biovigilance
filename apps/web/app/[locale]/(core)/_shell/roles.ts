@@ -56,6 +56,7 @@ export const PERMISSION_ROLES: Readonly<Record<string, readonly Role[]>> = {
   'core.inspection.manage': ['pv_head', 'qp_rsd', 'qa'],
   'core.disposal.request': ['pv_head', 'qp_rsd', 'qa', 'regulatory_affairs'],
   'core.legal_hold.manage': ['pv_head', 'qp_rsd', 'qa'],
+  'core.template.manage': ['pv_head', 'qp_rsd', 'qa', 'regulatory_affairs'],
   'core.user.manage': ['admin_system'],
   'core.settings.propose': ['admin_system'],
   'core.settings.approve': ['pv_head', 'qp_rsd', 'qa'],

@@ -53,7 +53,8 @@
     "adminConfig": "Settings and flags",
     "adminSystem": "System",
     "inspection": "Inspector workspace",
-    "adminRetention": "Retention"
+    "adminRetention": "Retention",
+    "adminTemplates": "Templates"
   },
   "home": {
     "title": "Home",
@@ -204,7 +205,9 @@
       "versionNotFound": "Version not found.",
       "renditionMissing": "No PDF/A rendition for this version.",
       "pdfaNonConformant": "The PDF/A rendition is not conformant.",
-      "renderFailed": "PDF/A rendering failed."
+      "renderFailed": "PDF/A rendering failed.",
+      "unresolvedComments": "Some comment threads are not resolved.",
+      "compareDifferentDocuments": "Both versions must belong to the same document."
     },
     "signaturePage": {
       "title": "Signature page",
@@ -530,6 +533,25 @@
         "hash": "Signed hash: {hash}",
         "failed": "The signature was not applied."
       }
+    },
+    "compare": {
+      "title": "Version comparison: {title}",
+      "breadcrumb": "Breadcrumb",
+      "back": "Back to the document record",
+      "modeLabel": "Display mode",
+      "side": "Side by side",
+      "unified": "Unified",
+      "noPair": "No pair of versions to compare.",
+      "blocks": "Blocks",
+      "fields": "Merge fields",
+      "noFieldChanges": "No merge field changed.",
+      "fieldChange": "{key}: {before} → {after}",
+      "ops": {
+        "equal": "Unchanged",
+        "insert": "Added",
+        "delete": "Deleted",
+        "modify": "Modified"
+      }
     }
   },
   "mergeFields": {
@@ -688,6 +710,17 @@
       "preview": "Value preview",
       "previewEmpty": "No merge field in the document.",
       "frozen": "Values frozen at submission for review"
+    },
+    "suggestions": {
+      "title": "Suggestions (track changes)",
+      "empty": "No pending suggestions.",
+      "insertion": "Insertion",
+      "deletion": "Deletion",
+      "accept": "Accept",
+      "reject": "Reject",
+      "meta": "by {author}, {at}",
+      "modeOn": "Track changes: on",
+      "modeOff": "Track changes: off"
     }
   },
   "deadlines": {
@@ -1383,6 +1416,37 @@
         "executed": "executed",
         "rejected": "rejected"
       }
+    }
+  },
+  "templates": {
+    "title": "Templates",
+    "intro": "Templates provided by M0 (French and English) and their signature plans. A created template is a draft to be signed before use.",
+    "language": "Template language",
+    "languages": {
+      "fr": "French",
+      "en": "English"
+    },
+    "classification": "Classification code",
+    "caption": "M0 template catalogue",
+    "code": "Code",
+    "name": "Template",
+    "plan": "Signature plan",
+    "action": "Action",
+    "generated": "Generated (no signature)",
+    "stepWithRole": "{meaning} ({role})",
+    "create": "Create",
+    "createFor": "Create template {code}",
+    "created": "Template {number} created as a draft (audited).",
+    "existing": "Existing templates",
+    "none": "No templates.",
+    "templateLine": "— {title} ({status})",
+    "meanings": {
+      "authored": "authored",
+      "reviewed": "reviewed",
+      "approved": "approved",
+      "acknowledged": "acknowledged",
+      "witnessed": "witnessed",
+      "submitted": "submitted"
     }
   }
 }
