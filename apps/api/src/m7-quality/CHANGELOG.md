@@ -1,5 +1,13 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [M7-27/28/29] Écrans de qualité
+
+- `DossiersService` (`GET /api/v1/m7/dossiers?kind=`) : chaque dossier (système, changement, déviation, CAPA, PNF, formation, fournisseur, audit, inspection, demande d'inspecteur, incident Loi 25, EFVP, activation de continuité) avec état, échéance (échéance ouverte la plus proche du moteur de M0, sinon la date propre), responsable (personne ou rôle) et prochaine action ; incidents réservés aux rôles du registre, sans texte libre.
+- Écrans `apps/web/app/[locale]/(quality)/quality` (`/quality`, `/quality/<section>` : validation, changes, deviations, capa, sops, training, suppliers, audits, inspections, privacy, continuity) : tableau des dossiers avec compte à rebours (en retard, aujourd'hui, jours restants), client typé validé par les contrats ; libellés FR et EN (`m7.quality.*`, `m7.errors.*`) ; Playwright + axe-core sans violation en FR et en EN (`tests/e2e/m7-quality.spec.ts`).
+- Correctif : les listes renvoyaient `nextCursor: null`, refusé par `pageSchema` (le champ est omis) ; test de conformité des réponses aux schémas des contrats (`contract-conformance.test.ts`).
+- Contrats M7 : `M7_DOSSIER_KINDS`, `m7DossierQuerySchema`, `m7DossierSchema`, route `GET /dossiers` ; `documentId` et `ownerId` nullables dans `m7SopSchema` (entrée du catalogue non rédigée).
+- Écart : les écrans sont des tableaux de suivi (lecture) ; les formulaires d'action (signer, approuver, consigner) et le mode inspecteur (`apps/web/app/[locale]/inspector/**`) restent à livrer.
+
 ## Non publié — [M7-08] Gabarits de validation
 
 - `templates/validation-templates.ts` : les 18 gabarits du §10.1 (plan de validation, risques, URS, protocoles, rapport IQ, matrice, VSR, changement, déviation, CAPA, revue périodique, formation, dossier et réponse d'inspection, EFVP, registre des incidents, trousse de continuité, rapprochement) avec sections, champs fusionnés `m7.*`, sortie et plan de signature ; `toTiptap` (FR et EN, mêmes nœuds que les gabarits de M0 ; filigrane « Copie pour inspection » pour le dossier d'inspection).

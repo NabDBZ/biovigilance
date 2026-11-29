@@ -78,7 +78,6 @@ export class PersonnelService {
             (!q.designation || r.pvDesignation === q.designation),
         )
         .map(view),
-      nextCursor: null,
     };
   }
 

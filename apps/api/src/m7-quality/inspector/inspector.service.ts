@@ -253,7 +253,6 @@ export class InspectorService {
     await this.p.authz.assert(ctx, 'm7.inspection.manage');
     return {
       items: (await this.store.list<SessionRow>('m7InspectorSession', { inspectionId })).map(view),
-      nextCursor: null,
     };
   }
 }

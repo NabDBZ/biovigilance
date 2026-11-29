@@ -499,6 +499,14 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     events: ['inspection.session.revoked'],
     tag: 'inspections',
   }),
+  route('get', '/dossiers', {
+    op: 'm7ListDossiers',
+    summary: 'Dossiers de M7 : état, échéance, responsable, prochaine action',
+    access: read,
+    query: s.m7DossierQuerySchema,
+    ok: pageSchema(s.m7DossierSchema),
+    tag: 'dashboards',
+  }),
   route('get', '/dashboards/gvp', {
     op: 'm7GetGvpDashboard',
     summary: 'Indicateurs GUI-0063 (agrégés, sans PII, `asOf`)',

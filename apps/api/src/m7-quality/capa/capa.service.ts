@@ -123,7 +123,6 @@ export class CapaService {
         )
         .sort((a, b) => a.number.localeCompare(b.number))
         .map(view),
-      nextCursor: null,
     };
   }
 

@@ -154,7 +154,6 @@ export class EfvpService {
         .filter((r) => !q.status || r.status === q.status)
         .sort((a, b) => a.number.localeCompare(b.number))
         .map(view),
-      nextCursor: null,
     };
   }
 
@@ -291,7 +290,6 @@ export class EfvpService {
     const rows = await this.store.list<TransferRow>('m7CrossBorderTransfer');
     return {
       items: rows.filter((r) => !q.supplierId || r.supplierId === q.supplierId).map(transferView),
-      nextCursor: null,
     };
   }
 

@@ -82,7 +82,6 @@ export class SuppliersService {
     const rows = await this.store.list<SupplierRow>('m7Supplier');
     return {
       items: rows.filter((r) => !q.status || r.qualificationStatus === q.status).map(view),
-      nextCursor: null,
     };
   }
 

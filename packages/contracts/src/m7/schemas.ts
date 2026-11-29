@@ -517,6 +517,9 @@ export const m7SopBodySchema = z
 export const m7SopSchema = m7SopBodySchema
   .extend({
     id: uuidSchema,
+    /** Entrée du catalogue (§10.2) pas encore rédigée : aucun document ni responsable. */
+    documentId: uuidSchema.nullable(),
+    ownerId: uuidSchema.nullable(),
     currentVersionId: uuidSchema.nullable(),
     effectiveDate: isoDateSchema.nullable(),
     nextReviewAt: isoDateSchema.nullable(),
@@ -1070,5 +1073,41 @@ export const m7OfflineKitSchema = z
     fallbackChannels: z.array(z.string()),
     worklist: z.object({ openDeadlines: z.number().int().nonnegative() }).strict(),
     sopCodes: z.array(z.string()),
+  })
+  .strict();
+
+/** Types de dossiers du tableau de suivi de M7 (écrans M7-27 à M7-29). */
+export const M7_DOSSIER_KINDS = [
+  'system',
+  'change',
+  'deviation',
+  'capa',
+  'sop',
+  'training',
+  'supplier',
+  'audit',
+  'inspection',
+  'inspector_request',
+  'privacy_incident',
+  'efvp',
+  'continuity',
+] as const;
+
+/** Chaîne de requête de `GET /dossiers`. */
+export const m7DossierQuerySchema = z
+  .object({ kind: z.enum(M7_DOSSIER_KINDS).optional() })
+  .strict();
+
+/** Dossier de suivi : état, échéance, responsable, prochaine action (sans PII). */
+export const m7DossierSchema = z
+  .object({
+    kind: z.enum(M7_DOSSIER_KINDS),
+    id: uuidSchema,
+    number: z.string(),
+    title: z.string(),
+    status: z.string(),
+    dueAt: isoInstantSchema.nullable(),
+    owner: z.object({ userId: uuidSchema.optional(), role: z.string().optional() }).strict(),
+    nextAction: z.string().nullable(),
   })
   .strict();

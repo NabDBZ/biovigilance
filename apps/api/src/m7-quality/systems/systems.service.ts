@@ -125,7 +125,6 @@ export class SystemsService {
         .filter((r) => !q.gxp || String(r.gxpImpact) === q.gxp)
         .sort((a, b) => a.name.localeCompare(b.name))
         .map(view),
-      nextCursor: null,
     };
   }
 
@@ -217,7 +216,6 @@ export class SystemsService {
         createdAt: undefined,
         updatedAt: undefined,
       })),
-      nextCursor: null,
     };
   }
 

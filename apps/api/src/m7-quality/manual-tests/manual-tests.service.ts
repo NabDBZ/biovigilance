@@ -77,7 +77,6 @@ export class ManualTestsService {
       items: rows
         .filter((r) => manual.has(r.testCaseId) && (!q.releaseId || r.releaseId === q.releaseId))
         .map(view),
-      nextCursor: null,
     };
   }
 

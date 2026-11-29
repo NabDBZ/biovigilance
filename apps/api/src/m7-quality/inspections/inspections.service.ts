@@ -171,7 +171,7 @@ export class InspectionsService {
   async list(ctx: RequestContext) {
     await this.p.authz.assert(ctx, 'm7.inspection.manage');
     const rows = await this.store.list<InspectionRow>('m7InspectionEvent');
-    return { items: rows.map((r) => this.v(r)), nextCursor: null };
+    return { items: rows.map((r) => this.v(r)) };
   }
 
   async get(ctx: RequestContext, id: string) {
@@ -281,7 +281,6 @@ export class InspectionsService {
       items: rows
         .sort((a, b) => a.requestedAt.getTime() - b.requestedAt.getTime())
         .map(requestView),
-      nextCursor: null,
     };
   }
 
@@ -358,7 +357,6 @@ export class InspectionsService {
       items: (
         await this.store.list<ObservationRow>('m7InspectionObservation', { inspectionId })
       ).map(observationView),
-      nextCursor: null,
     };
   }
 

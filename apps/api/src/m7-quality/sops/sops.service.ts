@@ -136,7 +136,6 @@ export class SopsService {
         )
         .sort((a, b) => a.code.localeCompare(b.code))
         .map(view),
-      nextCursor: null,
     };
   }
 

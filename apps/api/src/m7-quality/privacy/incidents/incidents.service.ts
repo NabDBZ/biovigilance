@@ -153,7 +153,6 @@ export class IncidentsService {
     const rows = await this.store.list<IncidentRow>('m7PrivacyIncident');
     return {
       items: rows.sort((a, b) => a.number.localeCompare(b.number)).map(view),
-      nextCursor: null,
     };
   }
 

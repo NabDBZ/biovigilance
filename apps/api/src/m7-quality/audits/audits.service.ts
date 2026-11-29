@@ -108,7 +108,7 @@ export class AuditsService {
   async list(ctx: RequestContext, q: Record<string, string | undefined> = {}) {
     await this.p.authz.assert(ctx, 'm7.validation.read');
     const rows = await this.store.list<AuditRow>('m7Audit');
-    return { items: rows.filter((r) => !q.type || r.type === q.type).map(view), nextCursor: null };
+    return { items: rows.filter((r) => !q.type || r.type === q.type).map(view) };
   }
 
   async get(ctx: RequestContext, id: string) {
@@ -179,7 +179,6 @@ export class AuditsService {
     await this.require(auditId);
     return {
       items: (await this.store.list<FindingRow>('m7AuditFinding', { auditId })).map(findingView),
-      nextCursor: null,
     };
   }
 

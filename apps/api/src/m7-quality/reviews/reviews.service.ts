@@ -116,7 +116,7 @@ export class ReviewsService {
   async list(ctx: RequestContext, kind: M7ReviewKind) {
     await this.p.authz.assert(ctx, 'm7.review.manage');
     const rows = await this.store.list<Row>(M7_REVIEW_KINDS[kind].table);
-    return { items: rows.map((r) => view(kind, r)), nextCursor: null };
+    return { items: rows.map((r) => view(kind, r)) };
   }
 
   /** `POST /<revues>` : consigne une revue, marque `met` son échéance et replanifie. */

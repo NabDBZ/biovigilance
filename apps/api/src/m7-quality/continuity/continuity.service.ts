@@ -126,7 +126,6 @@ export class ContinuityService {
     const rows = await this.store.list<ActivationRow>('m7ContinuityActivation');
     return {
       items: rows.sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime()).map(view),
-      nextCursor: null,
     };
   }
 
@@ -260,7 +259,6 @@ export class ContinuityService {
     await this.p.authz.assert(ctx, 'm7.validation.read');
     return {
       items: (await this.store.list<RetroRow>('m7RetroEntry', { activationId })).map(retroView),
-      nextCursor: null,
     };
   }
 

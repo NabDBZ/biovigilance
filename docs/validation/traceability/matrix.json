@@ -10079,6 +10079,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m7-quality/contract-conformance.test.ts::describe::REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-005 synchronisation : REQ inconnu refusé, disparition sans retrait refusée, retrait explicite publié",
           "type": "unit",
           "executable": true,
@@ -10739,6 +10745,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m7-watch.test.ts::it::REQ-M7-020 la trousse hors ligne est exportée chaque jour",
           "type": "unit",
           "executable": true,
@@ -10794,6 +10806,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m7-quality/contract-conformance.test.ts::describe::REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m7/inspections.acceptance.test.ts::it::@REQ-M7-017 @REQ-M7-022 @REQ-M7-013 @REQ-M7-023 Scénario: Le mode inspecteur est limité et tracé",
           "type": "acceptance",
@@ -11001,6 +11019,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts::describe::REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m7/deviations-capa.acceptance.test.ts::it::@REQ-M7-018 @REQ-M7-027 Scénario: Un incident critique est enquêté, sa cause fondamentale alimente une CAPA",
           "type": "acceptance",
           "executable": true,
@@ -11022,6 +11046,18 @@
           "key": "apps/api/tests/acceptance/m7/deviations-capa.feature::Scénario: Une déviation planifiée exige une approbation préalable",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11419,6 +11455,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts::describe::REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/src/m7-quality/templates/templates.test.ts::it::REQ-M7-037 avis Loi 25 en anglais",
           "type": "unit",
           "executable": true,
@@ -11446,6 +11488,12 @@
           "key": "apps/api/tests/acceptance/m7/privacy.feature::Scénario: Le registre exporté est complet et les textes restent masqués dans les vues",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -12668,6 +12716,24 @@
       "filePath": "apps/api/src/m7-quality/changes/changes.service.test.ts",
       "title": "REQ-M7-015 changements : modules touchés et machine à états",
       "reqCodes": ["REQ-M7-015"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/contract-conformance.test.ts::describe::REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/contract-conformance.test.ts",
+      "title": "REQ-M7-005 REQ-M7-022 réponses conformes aux contrats M7",
+      "reqCodes": ["REQ-M7-005", "REQ-M7-022"]
+    },
+    {
+      "key": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts::describe::REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m7-quality/dashboards/dossiers.service.test.ts",
+      "title": "REQ-M7-027 REQ-M7-037 dossiers de suivi (écrans M7-27 à M7-29)",
+      "reqCodes": ["REQ-M7-027", "REQ-M7-037"]
     },
     {
       "key": "apps/api/src/m7-quality/releases/validation.service.test.ts::it::@REQ-M7-001 @REQ-M7-025 la barrière refuse tant que VSR, EFVP, matrice et couverture manquent",
@@ -16005,6 +16071,24 @@
       "filePath": "apps/web/tests/e2e/editor.spec.ts",
       "title": "@REQ-M0-034 insertion d’un champ fusionné et verrouillage",
       "reqCodes": ["REQ-M0-034"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m7-quality.spec.ts",
+      "title": "REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
+      "reqCodes": ["REQ-M7-020", "REQ-M7-027"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m7-quality.spec.ts",
+      "title": "REQ-M7-027 REQ-M7-037 tableau des dossiers : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "reqCodes": ["REQ-M7-027", "REQ-M7-037"]
     },
     {
       "key": "apps/web/tests/e2e/users.spec.ts::test::@REQ-M0-012 liste des comptes, courriels masqués, rapport d’accès CSV",

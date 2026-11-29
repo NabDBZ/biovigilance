@@ -250,7 +250,6 @@ export class TrainingService {
     });
     return {
       items: rows.sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime()).map(view),
-      nextCursor: null,
     };
   }
 
