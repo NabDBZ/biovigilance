@@ -65,8 +65,12 @@ export class FakeSignals extends EventEmitter implements SignalSource {
 }
 
 /** Purge les files de test d'un préfixe (tâches répétées comprises). */
-export async function purgeQueues(prefix: string, redisUrl: string): Promise<void> {
-  for (const suffix of ['deadlines', 'events', 'events-dlq', 'notifications']) {
+export async function purgeQueues(
+  prefix: string,
+  redisUrl: string,
+  extra: readonly string[] = [],
+): Promise<void> {
+  for (const suffix of ['deadlines', 'events', 'events-dlq', 'notifications', ...extra]) {
     const q = new Queue(`${prefix}-${suffix}`, { connection: connectionFromUrl(redisUrl) });
     await q.obliterate({ force: true });
     await q.close();

@@ -1,5 +1,17 @@
 # Changelog — @biovigil/worker
 
+## Non publié — INT-D1
+
+- Audit réel : `runWorker` construit `PostgresAuditService` (`m0-core/audit`, `createWorkerAudit`)
+  à partir de l'environnement (KEK locales `PII_LOCAL_KEKS`, stockage `STORAGE_DRIVER`) sur le bus
+  du travailleur, à la place d'`UnavailableAuditService` (gardé en production, en attendant le
+  coffre de clés, et quand la configuration manque). Types audités : `m0:deadline`
+  (`DEADLINE_ENTITY_TYPES`) et `m0:stored_file` (ancrages WORM).
+- `AuditJobsRunner` : tâches `AUDIT_JOBS` de `@biovigil/audit` (`audit-chain-anchor` chaque heure,
+  `audit-chain-verify` à 02:00 HE) dans la file `biovigil-audit` (cron `America/Toronto`).
+- La file des rendus PDF/A reste dans l'API (`InProcessRenditionQueue`) : la déplacer exige le
+  dépôt documentaire et le moteur dans le travailleur et une file partagée.
+
 ## 0.2.0 — M0-47 Notifications (2026-11-29)
 
 - `src/m0-core/notifications` : service de notifications, pont des rappels et escalades d'échéances (notifications internes créées dans la transaction du rappel), envoi des courriels en file (chaque minute) et résumé quotidien (08:00 HE) ; adaptateur courriel désactivé par défaut (QO-52). Gabarits de M0 déclarés dans le manifeste M0 du travailleur. Variable facultative `WEB_BASE_URL` (lien des courriels).

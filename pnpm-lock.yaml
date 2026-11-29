@@ -266,6 +266,9 @@ importers:
 
   apps/worker:
     dependencies:
+      '@biovigil/audit':
+        specifier: workspace:*
+        version: link:../../packages/audit
       '@biovigil/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -278,12 +281,18 @@ importers:
       '@biovigil/deadlines':
         specifier: workspace:*
         version: link:../../packages/deadlines
+      '@biovigil/documents':
+        specifier: workspace:*
+        version: link:../../packages/documents
       '@biovigil/events':
         specifier: workspace:*
         version: link:../../packages/events
       '@biovigil/notifications':
         specifier: workspace:*
         version: link:../../packages/notifications
+      '@biovigil/security':
+        specifier: workspace:*
+        version: link:../../packages/security
       '@prisma/client':
         specifier: 6.19.3
         version: 6.19.3(prisma@6.19.3(magicast@0.3.5)(typescript@5.9.3))(typescript@5.9.3)
