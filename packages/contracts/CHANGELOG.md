@@ -2,6 +2,15 @@
 
 Versionnement sémantique ; voir `.changeset/README.md`. Les changements non publiés sont dans `.changeset/*.md`.
 
+## Non publié
+
+### M2-02 Contrats de M2 (changeset `m2-contrats`)
+
+- `m2/` (sous-chemin `./m2` à exposer par M0) : 37 énumérations du modèle M2 §5, DTO stricts de l'API (`/api/v1/m2`, aucune PII : M2 §5), 67 routes `M2_ROUTES` (§7), 43 permissions `m2.*` (§4), 9 flags `m2.*` (INT-15, valeurs prudentes), API consommées (`m2/consumed.ts` : référence au contrat M1 `GET /api/v1/m1/aggregate/cases`, DC-M2-03).
+- `events/m2.ts` : les 29 événements `safety.*` du registre 04 §3.3.
+- `deadlines/m2.ts` : 28 règles `M2_*` construites depuis `RULE_CODE_REGISTRY`, classe de conservation `M2_RETENTION_25Y` (INT-10), calculs `computePeriods`, `findPeriodGaps`, `validateNoGap`, `addHoursUtc`, `dueCalendarDays`, `addMonthsToDate`, `asrFinalizeDays` ; variantes non représentables dans `M2_RULE_VARIANTS` (demande `2026-11-28-m2-variantes-echeance`).
+- `M2_MANIFEST` : 28 abonnements (13 de la colonne 3, 15 de la colonne 4) ; lint des registres vert.
+
 ## 0.2.0 — M0-59b Contrats 0.2.0 : décisions de la vague 0 (2026-11-28)
 
 Publie les changesets `m0-05-catalogue-evenements`, `m1-01-contrats`, `m4-00-contrats`, `m6-02-contrats` et `m0-59b-contrats-0-2` (décisions de `docs/contract-requests/DECISIONS_2026-11-28.md`). Version **mineure** : ajouts compatibles (voir « Compatibilité »).
