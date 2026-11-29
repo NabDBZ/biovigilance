@@ -166,7 +166,7 @@ ALTER TABLE "m4_authority_request" ADD CONSTRAINT "m4_authority_request_submissi
 -- Contrôles : rejet justifié et signé ; affichage HPS prouvé (n° + capture) ; échéance d'une
 -- demande d'autorité postérieure à sa réception.
 ALTER TABLE "m4_shortage" ADD CONSTRAINT "m4_shortage_dismiss_chk"
-    CHECK ("status" <> 'dismissed' OR (length(trim("dismiss_justification")) > 0 AND "dismiss_signature_id" IS NOT NULL));
+    CHECK ("status" <> 'dismissed' OR (length(trim(coalesce("dismiss_justification", ''))) > 0 AND "dismiss_signature_id" IS NOT NULL));
 ALTER TABLE "m4_shortage" ADD CONSTRAINT "m4_shortage_posted_chk"
     CHECK ("posted_at" IS NULL OR ("hps_report_id" IS NOT NULL AND "posting_evidence_id" IS NOT NULL));
 ALTER TABLE "m4_authority_request" ADD CONSTRAINT "m4_authority_request_due_chk"

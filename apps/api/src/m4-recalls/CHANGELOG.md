@@ -2,6 +2,17 @@
 
 ## Non publié
 
+### [M4-15] Inventaire physique et rapport mensuel RSD
+
+- `RsdMonthlyService` : inventaire physique signé (deux personnes distinctes), génération par
+  présentation en **unités et en mg** (QO-35 ; conversion exacte `m4QtyBaseMg`), ouverture =
+  inventaire physique du mois précédent sinon théorique, rapport « néant », échéance du 15 (23 h 59
+  HE), rattachement des écarts aux incidents, signature `authored` refusée avec un écart non
+  rattaché, transmission par M6 (adresse de la SSN), révision versionnée (5 j, QO-35).
+- Travailleur : tâche `rsd-monthly` (inventaire le dernier jour du mois, brouillon le 3).
+- À faire : double calcul indépendant SQL/TS sur le jeu de référence de 12 mois (§12-2), rapport
+  final 85(2) déclenché par `homologation.authorization.status_changed`, export XLSX (M0).
+
 ### [M4-16] Destructions et registres RSD
 
 - `DestructionService` : planification, demande signée `authored` par une personne désignée RQ

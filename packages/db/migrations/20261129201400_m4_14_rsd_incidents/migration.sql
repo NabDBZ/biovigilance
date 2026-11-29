@@ -137,7 +137,7 @@ ALTER TABLE "m4_rsd_incident" ADD CONSTRAINT "m4_rsd_incident_police_chk"
     CHECK ("police_reported_at" IS NULL OR ("police_file_number" IS NOT NULL AND "police_service" IS NOT NULL));
 ALTER TABLE "m4_rsd_incident" ADD CONSTRAINT "m4_rsd_incident_not_applicable_chk"
     CHECK ("status" <> 'not_applicable'
-           OR (length(trim("not_applicable_reason")) > 0 AND "decision_signature_id" IS NOT NULL));
+           OR (length(trim(coalesce("not_applicable_reason", ''))) > 0 AND "decision_signature_id" IS NOT NULL));
 ALTER TABLE "m4_rsd_incident_line" ADD CONSTRAINT "m4_rsd_incident_line_qty_chk"
     CHECK ("qty_units" > 0 AND "qty_base" >= 0);
 ALTER TABLE "m4_explained_loss_threshold" ADD CONSTRAINT "m4_explained_loss_threshold_pct_chk"

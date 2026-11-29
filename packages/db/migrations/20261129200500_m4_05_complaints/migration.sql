@@ -69,7 +69,7 @@ ALTER TABLE "m4_complaint" ADD CONSTRAINT "m4_complaint_closure_doc_version_id_x
 ALTER TABLE "m4_complaint" ADD CONSTRAINT "m4_complaint_closed_chk"
     CHECK ("status" <> 'closed' OR "closed_at" IS NOT NULL);
 ALTER TABLE "m4_complaint" ADD CONSTRAINT "m4_complaint_deleted_reason_chk"
-    CHECK ("deleted_at" IS NULL OR length(trim("deleted_reason")) > 0);
+    CHECK ("deleted_at" IS NULL OR length(trim(coalesce("deleted_reason", ''))) > 0);
 ALTER TABLE "m4_complaint" ADD CONSTRAINT "m4_complaint_number_chk"
     CHECK ("number" ~ '^BIO-PQ-[0-9]{4}-[0-9]{6}$');
 

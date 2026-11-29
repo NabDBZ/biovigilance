@@ -74,6 +74,15 @@ export interface M4Platform {
    * son API) : `rp`, `qp`, `aqp`… Absent : aucune désignation (refus prudent).
    */
   persons?: { activeRegulatoryRoles(personId: UUID, at: string): Promise<string[]> };
+  /**
+   * Substance désignée et teneur d'une présentation (référentiel de M0 : `units_per_pack`,
+   * `substance_amount_per_unit_mg`), lue par son API. Absent : aucune conversion en mg.
+   */
+  products?: {
+    designatedSubstanceOf(
+      productPresentationId: UUID,
+    ): Promise<{ substanceId: UUID; mgPerUnit: string } | undefined>;
+  };
 }
 
 /** UUID v7 (horodatage ms + aléa), généré côté application (QO-69). */

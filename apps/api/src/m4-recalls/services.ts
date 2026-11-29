@@ -20,6 +20,7 @@ import { ShortageService } from './shortages/core/shortage.service.js';
 import { ShortageForecastService } from './shortages/forecast/forecast.service.js';
 import { DestructionService } from './rsd/destruction/destruction.service.js';
 import { RsdRegisterService } from './rsd/registers/registers.service.js';
+import { RsdMonthlyService } from './rsd/monthly/monthly.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M4ServiceDeps {
@@ -54,6 +55,7 @@ export interface M4Services {
   forecast: ShortageForecastService;
   destructions: DestructionService;
   registers: RsdRegisterService;
+  monthly: RsdMonthlyService;
 }
 
 /** Construit les services de M4. */
@@ -70,6 +72,7 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
   const rsd = new RsdIncidentService(platform, store, numbers);
   const shortages = new ShortageService(platform, store, numbers);
   const destructions = new DestructionService(platform, store, numbers);
+  const monthly = new RsdMonthlyService(platform, store);
   closeout.recovery = {
     returnedByLot: async () => new Map(),
     destroyedByLot: (id, tctx) => destructions.destroyedByLot(id, tctx),
@@ -99,10 +102,12 @@ export function createM4Services(deps: M4ServiceDeps): M4Services {
     forecast: new ShortageForecastService(platform, store),
     destructions,
     registers: new RsdRegisterService(platform, store),
+    monthly,
     submissionHandlers: () => [
       (tctx, id, at) => recalls.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => rsd.onSubmissionSent(tctx, id, at),
       (tctx, id, at) => shortages.onSubmissionSent(tctx, id, at),
+      (tctx, id, at) => monthly.onSubmissionSent(tctx, id, at),
     ],
   };
   if (deps.subscribe !== false) registerM4Subscriptions(platform, store, services);

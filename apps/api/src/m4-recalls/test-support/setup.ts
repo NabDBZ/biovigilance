@@ -85,6 +85,10 @@ export function createM4TestBed(
     submissions,
     options: { defaultFacilityLicenceId: SYNTH_FACILITY_LICENCE },
     persons: { activeRegulatoryRoles: async (id) => designations.get(id) ?? [] },
+    products: {
+      designatedSubstanceOf: async (id) =>
+        id === SYNTH_PRESENTATION ? { substanceId: SYNTH_SUBSTANCE, mgPerUnit: '10' } : undefined,
+    },
   };
   const store = new InMemoryM4Store((tx, fn) => core.transactions.onRollback(tx, fn));
   const numbers = new InMemoryM4NumberAllocator((tctx, fn) =>

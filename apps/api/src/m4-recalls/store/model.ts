@@ -518,6 +518,50 @@ export interface DestructionLineRow {
   recallId: UUID | null;
 }
 
+export interface MonthlyReportRow {
+  id: UUID;
+  number: string;
+  facilityLicenceId: UUID;
+  period: string;
+  isFinal: boolean;
+  isNil: boolean;
+  version: number;
+  revisionOfId: UUID | null;
+  revisionReason: string | null;
+  sourceBatchIds: UUID[];
+  physicalCountId: UUID | null;
+  templateVersion: string;
+  documentVersionId: UUID | null;
+  authoredSignatureId: UUID | null;
+  deadlineId: UUID | null;
+  submissionId: UUID | null;
+  submittedAt: Iso | null;
+  status: string;
+  createdAt: Iso;
+}
+
+export interface MonthlyReportLineRow {
+  id: UUID;
+  reportId: UUID;
+  substanceId: UUID;
+  productPresentationId: UUID | null;
+  unit: string;
+  opening: Dec;
+  received: Dec;
+  produced: Dec;
+  sold: Dec;
+  imported: Dec;
+  exported: Dec;
+  destroyed: Dec;
+  used: Dec;
+  explainedLosses: Dec;
+  unexplainedOrTheft: Dec;
+  closingTheoretical: Dec;
+  physicalCount: Dec;
+  variance: Dec;
+  varianceIncidentIds: UUID[];
+}
+
 /** Tables de M4 (nom du délégué Prisma → ligne). */
 export interface M4Tables {
   m4ImportBatch: ImportBatchRow;
@@ -550,6 +594,8 @@ export interface M4Tables {
   m4AuthorityRequest: AuthorityRequestRow;
   m4Destruction: DestructionRow;
   m4DestructionLine: DestructionLineRow;
+  m4RsdMonthlyReport: MonthlyReportRow;
+  m4RsdMonthlyReportLine: MonthlyReportLineRow;
 }
 
 /** Nom d'une table de M4. */

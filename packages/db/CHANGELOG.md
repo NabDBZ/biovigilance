@@ -1,5 +1,15 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-15] Rapport mensuel RSD de M4
+
+- `schema/m4_rsd.prisma` (ajouté après M4-16) : `M4RsdMonthlyReport`, `M4RsdMonthlyReportLine`.
+  Ajouts : `revision_reason`, `authored_signature_id`, `created_at`. Migration
+  `20261129201700_m4_15_rsd_monthly` : période, unité (`units`/`mg`), égalité du rapprochement
+  (théorique = ouverture + mouvements ; écart = physique − théorique), **aucun passage à la
+  signature avec un écart non rattaché** (`M4_MONTHLY_UNRECONCILED_VARIANCE`), aucune suppression.
+- Correctif des migrations M4-05, M4-07, M4-13, M4-14 (non fusionnées) : les contrôles « motif
+  non vide » utilisent `coalesce` (un motif NULL passait le CHECK). Test `test/m4/m4-verrous`.
+
 ## Non publié — [M4-16] Destructions RSD de M4
 
 - `schema/m4_rsd.prisma` (ajouté après M4-14) : `M4Destruction`, `M4DestructionLine`. Ajouts :

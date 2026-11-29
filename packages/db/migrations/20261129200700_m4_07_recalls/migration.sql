@@ -206,13 +206,13 @@ ALTER TABLE "m4_mock_recall" ADD CONSTRAINT "m4_mock_recall_document_version_id_
 -- lancement après la décision ; langue FR/EN ; un rappel lancé a une liste de destinataires gelée.
 ALTER TABLE "m4_recall" ADD CONSTRAINT "m4_recall_retail_justification_chk"
     CHECK ('retail_pharmacy' = ANY("levels") OR 'hospital' = ANY("levels") OR 'clinic' = ANY("levels")
-           OR length(trim("retail_exclusion_justification")) > 0);
+           OR length(trim(coalesce("retail_exclusion_justification", ''))) > 0);
 ALTER TABLE "m4_recall" ADD CONSTRAINT "m4_recall_ordered_chk"
     CHECK (NOT "ordered_by_minister" OR "order_received_at" IS NOT NULL);
 ALTER TABLE "m4_recall" ADD CONSTRAINT "m4_recall_started_chk"
     CHECK ("started_at" IS NULL OR ("started_at" >= "decision_at" AND "consignees_frozen_at" IS NOT NULL));
 ALTER TABLE "m4_recall" ADD CONSTRAINT "m4_recall_cancel_chk"
-    CHECK ("status" <> 'cancelled' OR length(trim("cancel_reason")) > 0);
+    CHECK ("status" <> 'cancelled' OR length(trim(coalesce("cancel_reason", ''))) > 0);
 ALTER TABLE "m4_recall_communication" ADD CONSTRAINT "m4_recall_communication_language_chk"
     CHECK ("language" IN ('fr', 'en'));
 ALTER TABLE "m4_effectiveness_check" ADD CONSTRAINT "m4_effectiveness_check_counts_chk"
