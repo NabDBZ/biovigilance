@@ -16,6 +16,7 @@ import { IcsrPiiCodec } from '../crypto/pii-codec.js';
 import { InMemoryNumberAllocator } from '../numbering/numbering.js';
 import { InMemoryIcsrRepository } from '../store/repository.js';
 import { IntakeService } from '../validity/intake.service.js';
+import { CaseService } from '../cases/case.service.js';
 
 /** Organisation Biomed synthétique. */
 export const SYNTH_BIOMED_ORG = '019acb00-0000-7000-9000-0000000b1001' as UUID;
@@ -36,6 +37,7 @@ export interface M1TestBed {
   flagSource: InMemoryM1FlagSource;
   flags: M1Flags;
   intakes: IntakeService;
+  cases: CaseService;
   /** Contexte d'un acteur synthétique ayant ces rôles. */
   as(...roles: string[]): RequestContext;
 }
@@ -70,6 +72,7 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
   const intakes = new IntakeService(platform, repo, numbers, codec, flags, {
     biomedOrganizationId: SYNTH_BIOMED_ORG,
   });
+  const cases = new CaseService(platform, repo, numbers, codec, intakes);
   const users = new Map<string, RequestContext>();
   return {
     core,
@@ -82,6 +85,7 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
     flagSource,
     flags,
     intakes,
+    cases,
     as: (...roles: string[]) => {
       const key = roles.sort().join(',');
       let ctx = users.get(key);

@@ -81,6 +81,27 @@ export function fail(
   throw new BiovigilError(code, `m1.errors.${key}`, details);
 }
 
+/**
+ * Valide une entrée par son schéma Zod ; en cas d'échec, lève `VALIDATION` avec les seuls chemins
+ * et codes (jamais la valeur refusée, qui peut être une PII).
+ */
+export function parseInput<T>(
+  schema: {
+    safeParse(
+      v: unknown,
+    ):
+      | { success: true; data: T }
+      | { success: false; error: { issues: { path: (string | number)[]; code: string }[] } };
+  },
+  value: unknown,
+): T {
+  const r = schema.safeParse(value);
+  if (r.success) return r.data;
+  return fail('VALIDATION', 'invalid_input', {
+    issues: r.error.issues.map((i) => `${i.path.join('.')}:${i.code}`),
+  });
+}
+
 /** Contexte d'écriture : vérifie la permission puis exécute dans une transaction. */
 export async function write<T>(
   p: M1Platform,

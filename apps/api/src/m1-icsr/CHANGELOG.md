@@ -2,6 +2,33 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1-19] Service des cas versionné — 2026-11-29
+
+### Ajouté
+
+- `cases/state-machine.ts` : table des 18 transitions du §3.3 (mode manuel, signature, version,
+  système ; permission ; contrôles), testée sur les 13 × 13 paires d'états.
+- `cases/case.service.ts` : création depuis un intake valide (numéro, C.1.1, C.1.8.1 hérité ou non,
+  version 1 `initial`, indicateurs de l'intake), correctif des sections d'une version brouillon (PII
+  chiffrées, index aveugles, refus de déclasser la gravité du déclarant, REQ-M1-007), nouvelles
+  versions par copie à l'écriture (`followup` avec nouveau jour 0 si renseignement important,
+  `amendment` sans jour 0, réouverture d'un cas clos), transitions avec contrôles (champs E2B
+  obligatoires, codage MedDRA complet, déclarabilité enregistrée, H.1 et causalité d'un cas
+  sollicité, REQ-M1-008, motifs), signatures `reviewed` et `approved` par `EsignService` (défi sur
+  l'instantané canonique calculé par M1, jeton OIDC frais avec MFA, contrôle que la signature couvre
+  la version actuelle), verrouillage (instantané sans PII haché), transitions système (M6, ACK),
+  suivi rattaché depuis un intake.
+- `cases/snapshot.ts` : instantané canonique (JCS) sans PII (référence `{"$pii": sha256}`).
+- Tests d'acceptation `apps/api/tests/acceptance/m1/cas-et-validite.{feature,acceptance.test.ts}`.
+
+### Écarts avec la spec
+
+- `submission_pending` après approbation : le contrôle « message généré et valide » relève du lot
+  M1-27 (génération E2B) ; l'échéance provisoire à la création d'un cas « qui semble grave » relève
+  du triage (M1-21) et de M1-26.
+- C.1.9.1.r et C.1.10.r (autres identifiants, rapports liés) ne sont pas encore modifiables par le
+  correctif de sections (lots M1-18, M1-25) : refus explicite `section_not_available`.
+
 ## [M1-17] Validité, jour 0, numérotation — 2026-11-29
 
 ### Ajouté
