@@ -19,6 +19,8 @@ export interface M6SandboxEndpoint {
 
 /** Options du module M6. */
 export interface M6ModuleOptions {
+  /** Organisation de Biomed (profil de l'entreprise, `M6_ORGANIZATION_ID`). */
+  organizationId?: string;
   /** Bac à sable : désactivé par défaut. */
   sandbox?: {
     enabled: boolean;

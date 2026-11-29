@@ -125,7 +125,12 @@ export function createM6TestBed(
     settings: core.settings,
     holidays: new InMemoryHolidayProvider([]),
     documents,
-    deadlines: { get: (ctx, id) => biz.deadlines.get(ctx, id).catch(() => undefined) },
+    deadlines: {
+      get: (ctx, id) => biz.deadlines.get(ctx, id).catch(() => undefined),
+      schedule: (ctx, input) => biz.deadlines.forModule('m6').schedule(ctx, input),
+      markMet: (ctx, id, evidence) => biz.deadlines.forModule('m6').markMet(ctx, id, evidence),
+      listForEntity: (entity) => biz.deadlines.listForEntity(entity),
+    },
     qualifications: qualifications ?? NO_QUALIFIED_CONNECTORS,
   };
   const store = new InMemoryM6Store((tx, fn) => core.transactions.onRollback(tx, fn));

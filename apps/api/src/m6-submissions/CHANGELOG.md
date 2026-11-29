@@ -2,6 +2,22 @@
 
 ## Non publié
 
+### [M6-03] Profil, contacts, dossiers
+
+- `ProfileService` : `GET|PUT /company-profile` (numéro de compagnie REP, dernier XML CO ; profil
+  créé pour `M6_ORGANIZATION_ID`), contacts `POST|PATCH|DELETE /company-profile/contacts`
+  (suppression logique motivée) ; coordonnées masquées pour les lecteurs hors RA, PV et RQ
+  (`read_only_auditor`) ; audit des contacts par condensés des champs PII seulement ;
+  `submission.company_profile.updated`, `submission.contact.changed` (REQ-M6-015).
+- `DossierService` : `GET|POST /dossiers`, `GET /dossiers/{id}` (transaction en vol,
+  REQ-M6-010), conversion non-eCTD → eCTD seulement ; `POST /dossier-id-requests` refusée à plus
+  de 8 semaines du dépôt (`DOSSIER_ID_REQUEST_TOO_EARLY`, REQ-M6-016), tâche et échéance
+  `M6_DOSSIER_ID_WINDOW` ; `GET /dossier-id-requests`, `POST /dossier-id-requests/{id}/assign`
+  (échéance marquée respectée).
+- Dépôt : méthodes de la suite (profil, contacts, dossiers, demandes, validations, pannes,
+  rapprochements, accusés non rapprochés) en mémoire et PostgreSQL ; champs REP du paquet.
+- Plateforme : `deadlines.schedule|markMet|listForEntity` (règles `M6_*` seulement).
+
 ### Décision 2026-11-29-m4-routes-ajoutees §5 (lot M4-23)
 
 - Assembleur : paquet **sans dossier** pour les canaux qui n'en ont pas (`email`, `fax`, `mail`,

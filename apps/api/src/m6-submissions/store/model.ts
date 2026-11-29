@@ -17,7 +17,13 @@ import type {
 import type {
   M6AckMatchMethod,
   M6AckType,
+  M6ContactRole,
   M6DeliveryMode,
+  M6DossierIdRequestStatus,
+  M6OutageSource,
+  M6ReconciliationAnomalyCode,
+  M6RulesetCode,
+  M6Severity,
   M6DossierFormat,
   M6DossierKind,
   M6DossierStatus,
@@ -72,6 +78,8 @@ export interface DossierRow {
   kind: M6DossierKind;
   productId?: UUID;
   lastSequence?: number;
+  nextSequence?: number;
+  convertedFromId?: UUID;
   status: M6DossierStatus;
   createdAt: Date;
 }
@@ -85,6 +93,11 @@ export interface PackageRow {
   format?: M6DossierFormat;
   sequence?: string;
   topLevelFolder?: string;
+  regulatoryActivityType?: string;
+  transactionDescription?: string;
+  repRtFileRef?: string;
+  repPiFileRef?: string;
+  repTemplateVersion?: string;
   zipRef?: string;
   tarGzRef?: string;
   archiveSha256?: string;
@@ -220,4 +233,97 @@ export interface CertificateRow {
   keyVaultRef?: string;
   publicCertRef: string;
   status: string;
+}
+
+/** Profil de l'entreprise (`m6_company_profile`). */
+export interface CompanyProfileRow {
+  id: UUID;
+  organizationId: UUID;
+  hcCompanyId?: string;
+  repCoDocumentVersionId?: UUID;
+  repCoLastSentAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** Contact réglementaire (`m6_regulatory_contact` ; coordonnées : PII professionnelles). */
+export interface ContactRow {
+  id: UUID;
+  companyProfileId: UUID;
+  personId?: UUID;
+  role: M6ContactRole;
+  authority?: SubmissionAuthority;
+  fullName: string;
+  email: string;
+  phone?: string;
+  fax?: string;
+  validFrom: Date;
+  validTo?: Date;
+  deletedAt?: Date;
+  deletedReason?: string;
+}
+
+/** Demande de numéro de dossier (`m6_dossier_id_request`). */
+export interface DossierIdRequestRow {
+  id: UUID;
+  productId?: UUID;
+  plannedFilingDate: string;
+  requestDocVersionId?: UUID;
+  sentSubmissionId?: UUID;
+  assignedDossierId?: UUID;
+  status: M6DossierIdRequestStatus;
+  createdAt: Date;
+}
+
+/** Exécution d'un jeu de règles (`m6_validation_run`). */
+export interface ValidationRunRow {
+  id: UUID;
+  packageId: UUID;
+  rulesetCode: M6RulesetCode;
+  rulesetVersion: string;
+  startedAt: Date;
+  finishedAt?: Date;
+  errorCount: number;
+  warningCount: number;
+  result: 'pass' | 'fail';
+  reportDocumentVersionId?: UUID;
+}
+
+/** Constat de validation (`m6_validation_finding`). */
+export interface ValidationFindingRow {
+  id: UUID;
+  runId: UUID;
+  ruleCode: string;
+  severity: M6Severity;
+  filePath?: string;
+  messageKey: string;
+  messageParams?: Record<string, string | number>;
+  acceptedById?: UUID;
+  acceptedReason?: string;
+}
+
+/** Panne de canal (`m6_channel_outage`). */
+export interface OutageRow {
+  id: UUID;
+  channel: SubmissionChannel;
+  authority?: SubmissionAuthority;
+  startedAt: Date;
+  endedAt?: Date;
+  source: M6OutageSource;
+  declaredById: UUID;
+  description: string;
+  externalRef?: string;
+}
+
+/** Rapprochement (`m6_reconciliation`). */
+export interface ReconciliationRow {
+  id: UUID;
+  runAt: Date;
+  periodFrom: Date;
+  periodTo: Date;
+  checkedCount: number;
+  anomalies: { transmissionId: UUID; code: M6ReconciliationAnomalyCode }[];
+  reviewedById?: UUID;
+  reviewedAt?: Date;
+  reviewSignatureId?: UUID;
 }

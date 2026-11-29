@@ -7,7 +7,8 @@
  *
  * Variables (aucune obligatoire) : `M6_SANDBOX_CVP_URL` (boucle locale seulement),
  * `M6_SANDBOX_AS2_CERT`, `M6_SANDBOX_AS2_KEY` (identité AS2 de bac à sable de BioVigil),
- * `M6_SANDBOX_PARTNER_CERT` (certificat du simulateur), `M6_DISPATCH_EVERY_MS` (défaut 2000 ;
+ * `M6_SANDBOX_PARTNER_CERT` (certificat du simulateur), `M6_ORGANIZATION_ID` (organisation de
+ * Biomed pour le profil), `M6_DISPATCH_EVERY_MS` (défaut 2000 ;
  * `0` : processeur arrêté).
  *
  * @packageDocumentation
@@ -120,9 +121,11 @@ export function m6OptionsFromEnv(env: Record<string, string | undefined>): {
   options: M6ModuleOptions;
   transport?: As2Transport;
 } {
+  const org = env.M6_ORGANIZATION_ID ? { organizationId: env.M6_ORGANIZATION_ID } : {};
   const url = env.M6_SANDBOX_CVP_URL;
-  if (!url || env.NODE_ENV === 'production') return { options: {} };
+  if (!url || env.NODE_ENV === 'production') return { options: { ...org } };
   const options: M6ModuleOptions = {
+    ...org,
     sandbox: {
       enabled: true,
       endpoints: { CVP_AS2: { url, as2From: 'BIOMED-SYNTH', as2To: 'HC-CVP-SIM' } },
@@ -190,7 +193,13 @@ export class M6MountModule {
           settings,
           holidays,
           documents: m0DocumentPort(documents),
-          deadlines: { get: (_ctx, id) => deadlineById(deadlines, id) },
+          deadlines: {
+            get: (_ctx, id) => deadlineById(deadlines, id),
+            schedule: (ctx, input) => deadlines.schedule('m6' as ModuleCode, ctx, input),
+            markMet: (ctx, id, evidence) =>
+              deadlines.markMet('m6' as ModuleCode, ctx, id, evidence),
+            listForEntity: (entity) => deadlines.listForEntity(entity),
+          },
           qualifications: NO_QUALIFIED_CONNECTORS,
         })) as never,
       },

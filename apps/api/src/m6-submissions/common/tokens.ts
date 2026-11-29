@@ -19,4 +19,6 @@ export const M6_TOKENS = {
   manual: 'biovigil:m6:ManualTransmissionService',
   inbound: 'biovigil:m6:InboundAs2Service',
   cvp: 'biovigil:m6:CvpChannel',
+  profile: 'biovigil:m6:ProfileService',
+  dossiers: 'biovigil:m6:DossierService',
 } as const;

@@ -17,6 +17,8 @@ import { EnrollmentService } from './enrollments/enrollment.service.js';
 import type { M6Store } from './store/store.js';
 import { SubmissionService } from './submissions/submission.service.js';
 import { TransmissionService } from './transmissions/transmission.service.js';
+import { ProfileService } from './profile/profile.service.js';
+import { DossierService } from './dossiers/dossier.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M6ServiceDeps {
@@ -40,6 +42,8 @@ export interface M6Services {
   cvp: CvpChannelService;
   packages: PackageService;
   manual: ManualTransmissionService;
+  profile: ProfileService;
+  dossiers: DossierService;
 }
 
 /** Construit les services de M6. */
@@ -64,7 +68,11 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const cvp = new CvpChannelService(deps.platform, deps.store, transmissions);
   const packages = new PackageService(deps.platform, deps.store);
   const manual = new ManualTransmissionService(deps.platform, deps.store, acks);
+  const profile = new ProfileService(deps.platform, deps.store, options);
+  const dossiers = new DossierService(deps.platform, deps.store);
   return {
+    profile,
+    dossiers,
     enrollments,
     submissions,
     transmissions,

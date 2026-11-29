@@ -135,4 +135,7 @@ export class M6SubmissionsModule implements OnModuleInit {
 }
 
 /** Services des lots suivants exposés sous leur jeton. */
-const M6_EXTRA_SERVICE_TOKENS: [string, (s: M6Services) => unknown][] = [];
+const M6_EXTRA_SERVICE_TOKENS: [string, (s: M6Services) => unknown][] = [
+  [M6_TOKENS.profile, (s) => s.profile],
+  [M6_TOKENS.dossiers, (s) => s.dossiers],
+];

@@ -16,7 +16,9 @@ import {
   type AuthzResource,
   type AuthzService,
   type Clock,
+  type DeadlineMetEvidence,
   type DeadlineView,
+  type ScheduleInput,
   type EntityRef,
   type EsignService,
   type EventBus,
@@ -52,6 +54,15 @@ export interface M6DocumentPort {
 /** Lecture d'une échéance amont (contrôle `DEADLINE_NOT_OWNED` / `DEADLINE_CLOSED`). */
 export interface M6DeadlineLookup {
   get(ctx: RequestContext, deadlineId: UUID): Promise<DeadlineView | undefined>;
+  /**
+   * Planification des règles techniques de M6 (`M6_*`, lot M6-22) par le moteur de M0.
+   * Absente : aucune échéance M6 n'est planifiée (les tâches restent créées).
+   */
+  schedule?(ctx: TxRequestContext, input: ScheduleInput): Promise<DeadlineView>;
+  /** Marque une échéance **de M6** respectée (INT-03 : seulement les règles `M6_*`). */
+  markMet?(ctx: TxRequestContext, id: UUID, evidence: DeadlineMetEvidence): Promise<DeadlineView>;
+  /** Échéances d'une entité de M6. */
+  listForEntity?(entity: EntityRef): Promise<DeadlineView[]>;
 }
 
 /**

@@ -26,6 +26,13 @@ import type {
   AcknowledgementRow,
   CertificateRow,
   ChannelConfigRow,
+  CompanyProfileRow,
+  ContactRow,
+  DossierIdRequestRow,
+  OutageRow,
+  ReconciliationRow,
+  ValidationFindingRow,
+  ValidationRunRow,
   DeliveryProofRow,
   DossierRow,
   EnrollmentRow,
@@ -110,6 +117,49 @@ export interface M6Store {
   listCertificates(): Promise<CertificateRow[]>;
   insertCertificate(tctx: TxRequestContext, row: CertificateRow): Promise<void>;
   updateCertificate(tctx: TxRequestContext, row: CertificateRow): Promise<void>;
+  // ───── Suite M6 (lots M6-03 à M6-26) ─────
+  listSubmissions(): Promise<SubmissionRow[]>;
+  listDossiers(): Promise<DossierRow[]>;
+  findDossierByCode(code: string): Promise<DossierRow | undefined>;
+  updateDossier(tctx: TxRequestContext, row: DossierRow): Promise<void>;
+
+  getCompanyProfile(): Promise<CompanyProfileRow | undefined>;
+  saveCompanyProfile(tctx: TxRequestContext, row: CompanyProfileRow): Promise<void>;
+  /** Contacts non supprimés (ou tous avec `includeDeleted`). */
+  listContacts(profileId: UUID, includeDeleted?: boolean): Promise<ContactRow[]>;
+  getContact(id: UUID): Promise<ContactRow | undefined>;
+  saveContact(tctx: TxRequestContext, row: ContactRow): Promise<void>;
+
+  listDossierIdRequests(): Promise<DossierIdRequestRow[]>;
+  getDossierIdRequest(id: UUID): Promise<DossierIdRequestRow | undefined>;
+  saveDossierIdRequest(tctx: TxRequestContext, row: DossierIdRequestRow): Promise<void>;
+
+  insertValidationRun(
+    tctx: TxRequestContext,
+    run: ValidationRunRow,
+    findings: ValidationFindingRow[],
+  ): Promise<void>;
+  listValidationRuns(
+    packageId: UUID,
+  ): Promise<{ run: ValidationRunRow; findings: ValidationFindingRow[] }[]>;
+  getFinding(id: UUID): Promise<ValidationFindingRow | undefined>;
+  /** Accepte un avertissement (seule modification permise d'un constat). */
+  acceptFinding(
+    tctx: TxRequestContext,
+    id: UUID,
+    accepted: { acceptedById: UUID; acceptedReason: string },
+  ): Promise<void>;
+
+  listOutages(): Promise<OutageRow[]>;
+  getOutage(id: UUID): Promise<OutageRow | undefined>;
+  saveOutage(tctx: TxRequestContext, row: OutageRow): Promise<void>;
+
+  listReconciliations(): Promise<ReconciliationRow[]>;
+  getReconciliation(id: UUID): Promise<ReconciliationRow | undefined>;
+  saveReconciliation(tctx: TxRequestContext, row: ReconciliationRow): Promise<void>;
+
+  /** Accusés non rapprochés. */
+  listUnmatchedAcknowledgements(): Promise<AcknowledgementRow[]>;
 }
 
 const clone = <T>(v: T): T => structuredClone(v);
@@ -126,6 +176,13 @@ type Tables = {
   enrollments: Map<UUID, EnrollmentRow>;
   channels: Map<UUID, ChannelConfigRow>;
   certificates: Map<UUID, CertificateRow>;
+  profiles: Map<UUID, CompanyProfileRow>;
+  contacts: Map<UUID, ContactRow>;
+  dossierIdRequests: Map<UUID, DossierIdRequestRow>;
+  runs: Map<UUID, ValidationRunRow>;
+  findings: Map<UUID, ValidationFindingRow>;
+  outages: Map<UUID, OutageRow>;
+  reconciliations: Map<UUID, ReconciliationRow>;
 };
 
 /** Implémentation en mémoire (tests, banc d'essai, démonstration sans base). */
@@ -142,6 +199,13 @@ export class InMemoryM6Store implements M6Store {
     enrollments: new Map(),
     channels: new Map(),
     certificates: new Map(),
+    profiles: new Map(),
+    contacts: new Map(),
+    dossierIdRequests: new Map(),
+    runs: new Map(),
+    findings: new Map(),
+    outages: new Map(),
+    reconciliations: new Map(),
   };
 
   constructor(private readonly onRollback?: (tx: TxClient, fn: () => void) => void) {}
@@ -374,5 +438,104 @@ export class InMemoryM6Store implements M6Store {
   }
   async updateCertificate(tctx: TxRequestContext, row: CertificateRow) {
     this.put(tctx, 'certificates', row.id, row);
+  }
+
+  // ───── Suite M6 ─────
+  async listSubmissions() {
+    return this.values('submissions').sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  }
+  async listDossiers() {
+    return this.values('dossiers').sort((a, b) => (a.dossierCode < b.dossierCode ? -1 : 1));
+  }
+  async findDossierByCode(code: string) {
+    return this.values('dossiers').find((d) => d.dossierCode === code);
+  }
+  async updateDossier(tctx: TxRequestContext, row: DossierRow) {
+    if (this.values('dossiers').some((d) => d.id !== row.id && d.dossierCode === row.dossierCode)) {
+      m6Fail('DOSSIER_CODE_TAKEN');
+    }
+    this.put(tctx, 'dossiers', row.id, row);
+  }
+
+  async getCompanyProfile() {
+    return this.values('profiles')[0];
+  }
+  async saveCompanyProfile(tctx: TxRequestContext, row: CompanyProfileRow) {
+    this.put(tctx, 'profiles', row.id, row);
+  }
+  async listContacts(profileId: UUID, includeDeleted = false) {
+    return this.values('contacts')
+      .filter((c) => c.companyProfileId === profileId && (includeDeleted || !c.deletedAt))
+      .sort((a, b) => (a.role < b.role ? -1 : a.role > b.role ? 1 : a.id < b.id ? -1 : 1));
+  }
+  async getContact(id: UUID) {
+    return this.one('contacts', id);
+  }
+  async saveContact(tctx: TxRequestContext, row: ContactRow) {
+    this.put(tctx, 'contacts', row.id, row);
+  }
+
+  async listDossierIdRequests() {
+    return this.values('dossierIdRequests').sort(
+      (a, b) => a.createdAt.getTime() - b.createdAt.getTime(),
+    );
+  }
+  async getDossierIdRequest(id: UUID) {
+    return this.one('dossierIdRequests', id);
+  }
+  async saveDossierIdRequest(tctx: TxRequestContext, row: DossierIdRequestRow) {
+    this.put(tctx, 'dossierIdRequests', row.id, row);
+  }
+
+  async insertValidationRun(
+    tctx: TxRequestContext,
+    run: ValidationRunRow,
+    findings: ValidationFindingRow[],
+  ) {
+    this.put(tctx, 'runs', run.id, run);
+    for (const f of findings) this.put(tctx, 'findings', f.id, f);
+  }
+  async listValidationRuns(packageId: UUID) {
+    const findings = this.values('findings');
+    return this.values('runs')
+      .filter((r) => r.packageId === packageId)
+      .sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime() || (a.id < b.id ? -1 : 1))
+      .map((run) => ({ run, findings: findings.filter((f) => f.runId === run.id) }));
+  }
+  async getFinding(id: UUID) {
+    return this.one('findings', id);
+  }
+  async acceptFinding(
+    tctx: TxRequestContext,
+    id: UUID,
+    accepted: { acceptedById: UUID; acceptedReason: string },
+  ) {
+    const f = this.one('findings', id);
+    if (!f) m6Fail('FINDING_NOT_FOUND', { findingId: id });
+    this.put(tctx, 'findings', id, { ...f, ...accepted });
+  }
+
+  async listOutages() {
+    return this.values('outages').sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime());
+  }
+  async getOutage(id: UUID) {
+    return this.one('outages', id);
+  }
+  async saveOutage(tctx: TxRequestContext, row: OutageRow) {
+    this.put(tctx, 'outages', row.id, row);
+  }
+
+  async listReconciliations() {
+    return this.values('reconciliations').sort((a, b) => b.runAt.getTime() - a.runAt.getTime());
+  }
+  async getReconciliation(id: UUID) {
+    return this.one('reconciliations', id);
+  }
+  async saveReconciliation(tctx: TxRequestContext, row: ReconciliationRow) {
+    this.put(tctx, 'reconciliations', row.id, row);
+  }
+
+  async listUnmatchedAcknowledgements() {
+    return this.values('acks').filter((a) => !a.transmissionId);
   }
 }

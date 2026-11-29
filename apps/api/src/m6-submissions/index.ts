@@ -24,3 +24,5 @@ export * from './inbound/inbound.controller.js';
 export * from './cvp/cvp.service.js';
 export * from './transmissions/manual/package.service.js';
 export * from './transmissions/manual/manual.service.js';
+export * from './profile/profile.service.js';
+export * from './dossiers/dossier.service.js';

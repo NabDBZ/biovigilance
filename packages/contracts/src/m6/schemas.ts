@@ -246,6 +246,9 @@ export const m6DossierIdRequestViewSchema = z
   })
   .strict();
 
+/** Vue d'une demande de numéro de dossier. */
+export type M6DossierIdRequestView = z.infer<typeof m6DossierIdRequestViewSchema>;
+
 /** Corps de `POST /dossier-id-requests` (≤ 8 semaines avant le dépôt, REQ-M6-016). */
 export const m6CreateDossierIdRequestBodySchema = z
   .object({ productId: uuidSchema.optional(), plannedFilingDate: isoDateSchema })

@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 264,
+    "covered": 265,
     "failing": 0,
-    "uncovered": 72,
+    "uncovered": 71,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 64,
-    "confirmedWithAnyTest": 256,
-    "confirmedWithExecutableTest": 256
+    "derogated": 63,
+    "confirmedWithAnyTest": 257,
+    "confirmedWithExecutableTest": 257
   },
   "byModule": {
     "m0": {
@@ -169,16 +169,16 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 21,
+      "covered": 22,
       "failing": 0,
-      "uncovered": 16,
+      "uncovered": 15,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 13,
-      "confirmedWithAnyTest": 19,
-      "confirmedWithExecutableTest": 19
+      "derogated": 12,
+      "confirmedWithAnyTest": 20,
+      "confirmedWithExecutableTest": 20
     },
     "m7": {
       "reqTotal": 42,
@@ -10683,9 +10683,28 @@
       "sourceUrl": "https://health-products.canada.ca/rep-pir/index.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-015 profil : numéro de compagnie REP et contacts ; masqués pour l’auditeur ; audit sans coordonnées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Profil et contacts réglementaires",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-016",
@@ -10701,6 +10720,24 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-016 demande de numéro : refusée à plus de 8 semaines ; tâche et échéance M6_DOSSIER_ID_WINDOW ; attribution",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-016 dossiers et demandes de numéro",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/deadlines/test/compute/contracts-0-2.test.ts::it::@REQ-M6-016 M6_DOSSIER_ID_WINDOW : jour 0 = plannedFilingDate, échéance J-10, ouverture J-56",
           "type": "unit",
@@ -10723,6 +10760,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-017 dossier : format I08 contrôlé, doublon refusé, conversion non-eCTD → eCTD",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-013 / REQ-M6-017 : chemin ≤ 200 et nom ≤ 64 caractères",
           "type": "unit",
@@ -14715,6 +14758,33 @@
       "reqCodes": ["REQ-M0-033"]
     },
     {
+      "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-015 profil : numéro de compagnie REP et contacts ; masqués pour l’auditeur ; audit sans coordonnées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-03-profile-dossiers.test.ts",
+      "title": "@REQ-M6-015 profil : numéro de compagnie REP et contacts ; masqués pour l’auditeur ; audit sans coordonnées",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-016 demande de numéro : refusée à plus de 8 semaines ; tâche et échéance M6_DOSSIER_ID_WINDOW ; attribution",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-03-profile-dossiers.test.ts",
+      "title": "@REQ-M6-016 demande de numéro : refusée à plus de 8 semaines ; tâche et échéance M6_DOSSIER_ID_WINDOW ; attribution",
+      "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-017 dossier : format I08 contrôlé, doublon refusé, conversion non-eCTD → eCTD",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-03-profile-dossiers.test.ts",
+      "title": "@REQ-M6-017 dossier : format I08 contrôlé, doublon refusé, conversion non-eCTD → eCTD",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
       "key": "apps/api/test/m6/m6-04-submissions-gate.test.ts::it::@REQ-M6-002 @REQ-M6-007 Scénario: Mode direct interdit sans inscription en production",
       "type": "unit",
       "executable": true,
@@ -14902,6 +14972,24 @@
       "filePath": "apps/api/test/m6/m6-16-cvp-e2e.test.ts",
       "title": "@REQ-M6-022 ACK ${code} : rejected, submission.e2b.ack_received (M1 émet icsr.message.rejected), pas de receipt.confirmed",
       "reqCodes": ["REQ-M6-022"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-suite-prisma-store.test.ts",
+      "title": "@REQ-M6-015 profil et contacts (suppression logique)",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-016 dossiers et demandes de numéro",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-suite-prisma-store.test.ts",
+      "title": "@REQ-M6-016 dossiers et demandes de numéro",
+      "reqCodes": ["REQ-M6-016"]
     },
     {
       "key": "apps/api/test/platform-tokens.test.ts::it::@REQ-M0-003 trace des recherches : création auditée dans la transaction, lecture paginée",
@@ -17832,6 +17920,24 @@
       "filePath": "apps/api/tests/acceptance/m6/mode-paquet.feature",
       "title": "Scénario: Parcours complet sans AS2",
       "reqCodes": ["REQ-M6-001", "REQ-M6-013", "REQ-M6-037"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/profil-dossiers.feature",
+      "title": "Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
+      "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Profil et contacts réglementaires",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/profil-dossiers.feature",
+      "title": "Scénario: Profil et contacts réglementaires",
+      "reqCodes": ["REQ-M6-015"]
     },
     {
       "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",

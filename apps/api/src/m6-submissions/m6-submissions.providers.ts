@@ -6,6 +6,7 @@
  */
 import type { Type } from '@nestjs/common';
 import { AckContentController } from './acknowledgements/ack-content.controller.js';
+import { ProfileController } from './profile/profile.controller.js';
 
 /** Contrôleurs des lots suivants. */
-export const M6_EXTRA_CONTROLLERS: Type[] = [AckContentController];
+export const M6_EXTRA_CONTROLLERS: Type[] = [AckContentController, ProfileController];
