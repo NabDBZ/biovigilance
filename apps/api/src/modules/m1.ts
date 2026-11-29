@@ -15,7 +15,7 @@
  */
 import { Inject, Module, type DynamicModule, type OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import type { Prisma} from '@prisma/client';
+import type { Prisma } from '@prisma/client';
 import { type PrismaClient } from '@prisma/client';
 import {
   CORE_SERVICE_TOKENS,
@@ -36,6 +36,8 @@ import { M1_MANIFEST, M1_ROUTES } from '@biovigil/contracts/m1';
 import type { PrismaDeadlineService } from '@biovigil/deadlines';
 import { loadHcProfileConfig, testOnlyXsdProvider, ichXsdProvider } from '@biovigil/e2b';
 import type { PrismaEventBus } from '@biovigil/events';
+import type { SigningRuleRegistry } from '@biovigil/esign';
+import { M1_SIGNING_RULES } from '../m1-icsr/common/signing-rules.js';
 import type { M1Platform } from '../m1-icsr/common/platform.js';
 import type { IntakeIngestLedger, MailboxReader } from '../m1-icsr/intake/mailbox.js';
 import { InMemoryIntakeIngestLedger } from '../m1-icsr/intake/mailbox.js';
@@ -128,6 +130,16 @@ class M1MountInit implements OnModuleInit {
     this.late.m6Submissions = get<SubmissionService>(M6_TOKENS.submissions);
     this.late.cvp = get<CvpChannelService>(M6_TOKENS.cvp);
     this.late.acks = get<AckService>(M6_TOKENS.acks);
+    // Règles de signature des instantanés de M1 (déclarées par le module propriétaire).
+    const esign = get<{ rules?: SigningRuleRegistry }>(CORE_SERVICE_TOKENS.esign);
+    for (const rule of M1_SIGNING_RULES) {
+      if (
+        esign?.rules &&
+        !esign.rules.snapshotRule(rule.entityModule, rule.entityType, rule.meaning)
+      ) {
+        esign.rules.registerSnapshotRule(rule);
+      }
+    }
     registerM1SubmissionSubscriptions(this.events.forModule('m1'), this.submission, () =>
       m1ServiceContext(this.accountId, 'events'),
     );
@@ -255,8 +267,9 @@ export class M1MountModule {
       repository,
       numbers: new SqlNumberAllocator((tctx: TxRequestContext) => ({
         query: async <R>(sql: string, params: unknown[]) => ({
+          // Prisma transmet les entiers en `bigint` : l'année est typée pour `biovigil_number`.
           rows: await (tctx.tx as unknown as Prisma.TransactionClient).$queryRawUnsafe<R[]>(
-            sql,
+            sql.replace('biovigil_number($1, $2)', 'biovigil_number($1, $2::integer)'),
             ...params,
           ),
         }),

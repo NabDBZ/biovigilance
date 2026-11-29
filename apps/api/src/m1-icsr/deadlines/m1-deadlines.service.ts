@@ -151,6 +151,8 @@ export class M1DeadlineScheduler implements ReportabilityScheduler {
       entity: this.caseRef(caseId),
       day0: torontoIsoDate(day0At),
       day0At: iso(day0At),
+      // Preuve du jour 0 (sans PII) : la règle et le cas (REQ-M1-005).
+      day0Evidence: { note: `icsr_case:${caseId}:${rule}` },
       ...(opts.notAfter ? { notAfter: opts.notAfter } : {}),
       ...(opts.owner ? { owner: opts.owner } : {}),
     });
