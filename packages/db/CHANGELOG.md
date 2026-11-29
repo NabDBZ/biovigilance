@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-25] Jeu commun pour D3 et D4
+
+- `seed/synthetic-cross` : licence de distributeur autorisé RSD fictive de Biomed
+  (`M4_FACILITY_LICENCE_ID`, `SYNTH-RSD-0001`), nœud de classement `QA-M4-SUPPLY` et classe de
+  conservation `M4_SUPPLY_RETENTION_NO_PURGE` ; `m4.job.run` pour `svc_m4_supply`.
+
 ## Non publié — [M4-23] Compte de service de M4 dans le jeu commun
 
 - `seed/synthetic-cross` : compte de service `svc_m4_supply` (`M4_SERVICE_ACCOUNT_ID`) avec

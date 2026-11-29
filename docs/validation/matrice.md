@@ -9,7 +9,7 @@
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
 - **REQ confirmés couverts par au moins un test : 256 / 320 (80.0 %)** ; par un test exécutable : 256 / 320 (80.0 %).
 - Tous REQ : couverts 263, en échec 0, Gherkin seul 0, non couverts 73 (dont 64 sous dérogation transitoire).
-- Tests citant au moins un REQ : 855.
+- Tests citant au moins un REQ : 860.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -206,12 +206,12 @@
 | REQ-M3-021 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-022 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-023 | à confirmer | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
-| REQ-M4-001 | confirmé    | couvert                      | 11 (6 exéc.)  | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-002 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-003 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-001 | confirmé    | couvert                      | 13 (7 exéc.)  | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-002 | confirmé    | couvert                      | 9 (6 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-003 | confirmé    | couvert                      | 7 (4 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-004 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-005 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-006 | confirmé    | couvert                      | 9 (5 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-006 | confirmé    | couvert                      | 11 (6 exéc.)  | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-007 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-008 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-009 | confirmé    | couvert                      | 9 (7 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
@@ -219,7 +219,7 @@
 | REQ-M4-011 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-012 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-013 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-014 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-014 | confirmé    | couvert                      | 8 (5 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-015 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-016 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-017 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
@@ -241,15 +241,15 @@
 | REQ-M4-033 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-034 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-035 | à confirmer | **non couvert**              | 0             | —                     | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-040 | confirmé    | couvert                      | 13 (8 exéc.)  | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-041 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-040 | confirmé    | couvert                      | 15 (9 exéc.)  | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-041 | confirmé    | couvert                      | 6 (3 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-042 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-043 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-044 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-045 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-046 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-047 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-048 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-048 | confirmé    | couvert                      | 6 (3 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-049 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-050 | confirmé    | couvert                      | 9 (6 exéc.)   | acceptance, unit      | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-051 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |

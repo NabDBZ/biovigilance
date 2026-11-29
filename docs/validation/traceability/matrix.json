@@ -6976,6 +6976,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
           "type": "acceptance",
           "executable": true,
@@ -7040,6 +7046,12 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -7060,6 +7072,12 @@
         {
           "key": "apps/api/src/m4-recalls/m4-recalls.http.test.ts::it::@REQ-M4-002 D3 : lancement refusé en 409 M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY",
           "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
           "executable": true,
           "result": "not_run"
         },
@@ -7098,6 +7116,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -7115,6 +7139,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
           "type": "acceptance",
@@ -7141,6 +7171,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rappels.feature::Scénario: Rapports à Santé Canada par M6 en mode paquet ; échéances respectées à l'instant prouvé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -7242,6 +7278,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
           "type": "acceptance",
           "executable": true,
@@ -7291,6 +7333,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rappels.feature::Scénario: Échéance de 24 h à la décision de rappel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -7604,6 +7652,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
           "type": "acceptance",
           "executable": true,
@@ -7637,6 +7691,12 @@
           "key": "packages/contracts/test/m4/import-parser.test.ts::it::@REQ-M4-014 accepte un fichier valide (cellule entre guillemets avec virgule)",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -8277,6 +8337,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: Jalon D4 — vol de stupéfiant signalé dans un cas M1 : incident RSD, police 24 h, ministre 72 h (INT-05)",
           "type": "acceptance",
           "executable": true,
@@ -8347,6 +8413,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -8364,6 +8436,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: Jalon D4 — vol de stupéfiant signalé dans un cas M1 : incident RSD, police 24 h, ministre 72 h (INT-05)",
           "type": "acceptance",
@@ -8384,6 +8462,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.feature::Scénario: Vol déclaré à la police en 24 h et au ministre en 72 h",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -8579,6 +8663,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/gabarits.acceptance.test.ts::it::@REQ-M4-070 @REQ-M4-048 Scénario: Aucun PII dans la déclaration de perte ou de vol",
           "type": "acceptance",
           "executable": true,
@@ -8598,6 +8688,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.feature::Scénario: Jalon D4 — vol de stupéfiant signalé dans un cas M1 : incident RSD, police 24 h, ministre 72 h (INT-05)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -16606,6 +16702,24 @@
       "reqCodes": ["REQ-M4-015"]
     },
     {
+      "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+      "reqCodes": ["REQ-M4-001", "REQ-M4-002", "REQ-M4-003", "REQ-M4-006", "REQ-M4-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+      "reqCodes": ["REQ-M4-040", "REQ-M4-041", "REQ-M4-048"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
       "type": "acceptance",
       "executable": true,
@@ -20787,6 +20901,33 @@
         "REQ-M6-008",
         "REQ-M6-025"
       ]
+    },
+    {
+      "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/d3-d5/d3.feature",
+      "title": "Scénario: D3 — rappel de type I sur la pile réelle",
+      "reqCodes": ["REQ-M4-001", "REQ-M4-002", "REQ-M4-003", "REQ-M4-006", "REQ-M4-014"]
+    },
+    {
+      "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/d3-d5/d4.feature",
+      "title": "Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
+      "reqCodes": ["REQ-M4-040", "REQ-M4-041", "REQ-M4-048"]
+    },
+    {
+      "key": "tests/e2e-cross/d3-d5/d5.feature::Scénario: D5 — RSA compilé et signé par le PSQ",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/d3-d5/d5.feature",
+      "title": "Scénario: D5 — RSA compilé et signé par le PSQ",
+      "reqCodes": []
     },
     {
       "key": "tools/dev/e2e/documents-real-api.spec.ts::test::REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",
