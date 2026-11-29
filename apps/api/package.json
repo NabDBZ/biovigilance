@@ -28,7 +28,9 @@
     "zod": "3.25.76",
     "@biovigil/db": "workspace:*",
     "@prisma/client": "6.19.3",
-    "@biovigil/tasks": "workspace:*"
+    "@biovigil/tasks": "workspace:*",
+    "@biovigil/deadlines": "workspace:*",
+    "@biovigil/security": "workspace:*"
   },
   "devDependencies": {
     "@biovigil/testing": "workspace:*",
@@ -42,7 +44,6 @@
     "pg": "8.16.3",
     "@types/pg": "8.15.6",
     "@biovigil/audit": "workspace:*",
-    "@biovigil/events": "workspace:*",
-    "@biovigil/security": "workspace:*"
+    "@biovigil/events": "workspace:*"
   }
 }

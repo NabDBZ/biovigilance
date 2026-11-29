@@ -36,3 +36,36 @@ l'OpenAPI.
 ### Modules impactés
 
 M0 (UI E2/E3, lot M0-48/M0-49), tous les modules qui créent des tâches.
+
+## 2. Référentiels (M0-42)
+
+### Besoin
+
+Les exigences de M0-42 (suppression logique, changement de statut du DIN à la demande de M5 ou M4,
+désignations datées, ententes des partenaires, approbation des jours fériés, fin d'une
+autorisation de communication hors Québec) n'ont pas d'endpoint au catalogue M0 §7.2.
+
+### Proposition
+
+M0-42 a publié, dans son périmètre (`packages/contracts/src/api/m0/referentials/**`, exposé par
+`m0Api.referentials` grâce à une ligne ajoutée à `src/api/m0/index.ts`), les schémas et
+`M0_REFERENTIAL_ROUTES` (10 endpoints, changeset `m0-42-referentiels-api`). Reste à décider par
+M0 :
+
+1. concaténer `M0_REFERENTIAL_ROUTES` (et les routes de tâches du §1) à `M0_ROUTES` pour
+   l'OpenAPI et les gestionnaires MSW de `@biovigil/testing` ;
+2. ajouter les endpoints au tableau de M0 §7.2 ;
+3. `ReferentialService` : compléter le contrat avec `get`, `list`, `softDelete`,
+   `changeDinStatus`, `addDesignation`, `endDesignation`, `addAgreement` (implémentés par
+   `PrismaReferentialService`) pour que M4 et M5 les appellent dans le même processus.
+
+### Câblage
+
+`apps/api/src/main.ts` (hors lot) : monter `ReferentialsModule.forRoot()` et passer
+`REFERENTIAL_ROUTES` dans `ApiModuleRegistration.routes` ; déclarer
+`REFERENTIAL_ENTITY_TYPES` et `TASK_ENTITY_TYPES` dans le manifeste de M0.
+
+### Modules impactés
+
+M4, M5 (statut du DIN, désignations RSD), M1, M2, M3 (lecture), M0-43 (UI E13), M0-28
+(`TransferGuard`), M0-45 et M0-50 (jours fériés, demandes de changement).

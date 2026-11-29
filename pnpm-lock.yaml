@@ -50,9 +50,15 @@ importers:
       '@biovigil/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@biovigil/deadlines':
+        specifier: workspace:*
+        version: link:../../packages/deadlines
       '@biovigil/identity':
         specifier: workspace:*
         version: link:../../packages/identity
+      '@biovigil/security':
+        specifier: workspace:*
+        version: link:../../packages/security
       '@biovigil/tasks':
         specifier: workspace:*
         version: link:../../packages/tasks
@@ -87,9 +93,6 @@ importers:
       '@biovigil/events':
         specifier: workspace:*
         version: link:../../packages/events
-      '@biovigil/security':
-        specifier: workspace:*
-        version: link:../../packages/security
       '@biovigil/testing':
         specifier: workspace:*
         version: link:../../packages/testing
