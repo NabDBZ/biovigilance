@@ -7,9 +7,9 @@
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7 — **336 REQ** (320 confirmés, 16 à confirmer, 0 retirés).
 - Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
-- **REQ confirmés couverts par au moins un test : 256 / 320 (80.0 %)** ; par un test exécutable : 256 / 320 (80.0 %).
-- Tous REQ : couverts 263, en échec 0, Gherkin seul 0, non couverts 73 (dont 64 sous dérogation transitoire).
-- Tests citant au moins un REQ : 855.
+- **REQ confirmés couverts par au moins un test : 259 / 320 (80.9 %)** ; par un test exécutable : 259 / 320 (80.9 %).
+- Tous REQ : couverts 266, en échec 0, Gherkin seul 0, non couverts 70 (dont 61 sous dérogation transitoire).
+- Tests citant au moins un REQ : 871.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -18,7 +18,7 @@
 | ------ | --- | --------- | ----------- | -------- | ------------ | ------------ | ----------- | ------------------- |
 | M0     | 66  | 62        | 4           | 45       | 0            | 21           | 20          | 67.7 %              |
 | M1     | 43  | 41        | 2           | 29       | 0            | 14           | 13          | 68.3 %              |
-| M2     | 36  | 36        | 0           | 33       | 0            | 3            | 3           | 91.7 %              |
+| M2     | 36  | 36        | 0           | 36       | 0            | 0            | 0           | 100.0 %             |
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
 | M4     | 61  | 59        | 2           | 56       | 0            | 5            | 4           | 93.2 %              |
 | M5     | 28  | 26        | 2           | 15       | 0            | 13           | 11          | 57.7 %              |
@@ -29,7 +29,6 @@
 
 - **M0** (20) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-036, REQ-M0-038, REQ-M0-039, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-050, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
 - **M1** (13) : REQ-M1-001, REQ-M1-009, REQ-M1-010, REQ-M1-012, REQ-M1-018, REQ-M1-027, REQ-M1-028, REQ-M1-029, REQ-M1-030, REQ-M1-035, REQ-M1-036, REQ-M1-040, REQ-M1-042
-- **M2** (3) : REQ-M2-029, REQ-M2-033, REQ-M2-035
 - **M4** (4) : REQ-M4-026, REQ-M4-034, REQ-M4-053, REQ-M4-071
 - **M5** (11) : REQ-M5-006, REQ-M5-010, REQ-M5-011, REQ-M5-012, REQ-M5-014, REQ-M5-016, REQ-M5-017, REQ-M5-019, REQ-M5-020, REQ-M5-021, REQ-M5-023
 - **M6** (13) : REQ-M6-004, REQ-M6-015, REQ-M6-020, REQ-M6-021, REQ-M6-026, REQ-M6-027, REQ-M6-028, REQ-M6-029, REQ-M6-031, REQ-M6-032, REQ-M6-033, REQ-M6-034, REQ-M6-035
@@ -168,21 +167,21 @@
 | REQ-M2-019 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-020 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-021 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-022 | confirmé    | couvert                      | 4 (4 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-022 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-023 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-024 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-025 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-026 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-027 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-028 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-029 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-030 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-027 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-028 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-029 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-030 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-031 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-032 | confirmé    | couvert                      | 2 (2 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-033 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-032 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-033 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-034 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-035 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-036 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-035 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-036 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M3-001 | confirmé    | couvert                      | 13 (11 exéc.) | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-002 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-003 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |

@@ -2,6 +2,15 @@
 
 ## Non publié
 
+### [M2-22] Acceptation (suite)
+
+- `pgr-communications.feature` et son test : REQ-M2-022, 027, 028, 029, 030, 032, 033, 035, 036
+  (CSO-tRMP 90 j et 24/30/48 mois, CRPS à 14 j et refus du gabarit, PGR de présentation
+  administrative et ICH E2E, engagements en retard, « PGR existant » avant le 2027-04-01,
+  sous-traitance et responsabilité des délais, preuve de chaque cycle de veille, mise à jour de
+  l'étiquette suivie jusqu'à la clôture du signal) ; `pile-reelle.acceptance.test.ts` (montage réel).
+- `docs/validation/m2-trace.csv` : les 36 REQ-M2 sont couverts ; plus aucune dérogation M2.
+
 ### [M2-21] Tableau de bord, indicateurs et paquet d'inspection (API)
 
 - `DashboardService` : `GET /dashboard` (compteurs, échéances à 30 j, **dossiers ouverts** avec

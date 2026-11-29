@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 263,
+    "covered": 266,
     "failing": 0,
-    "uncovered": 73,
+    "uncovered": 70,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 64,
-    "confirmedWithAnyTest": 256,
-    "confirmedWithExecutableTest": 256
+    "derogated": 61,
+    "confirmedWithAnyTest": 259,
+    "confirmedWithExecutableTest": 259
   },
   "byModule": {
     "m0": {
@@ -117,16 +117,16 @@
     },
     "m2": {
       "reqTotal": 36,
-      "covered": 33,
+      "covered": 36,
       "failing": 0,
-      "uncovered": 3,
+      "uncovered": 0,
       "toConfirm": 0,
       "confirmed": 36,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 3,
-      "confirmedWithAnyTest": 33,
-      "confirmedWithExecutableTest": 33
+      "derogated": 0,
+      "confirmedWithAnyTest": 36,
+      "confirmedWithExecutableTest": 36
     },
     "m3": {
       "reqTotal": 23,
@@ -5399,6 +5399,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-022 Scénario: Chaque cycle de veille laisse une preuve, même vide",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Chaque cycle de veille laisse une preuve, même vide",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m2/events.test.ts::it::REQ-M2-022 cycle de veille ≤ 72 h ; signal validé avec priorité",
           "type": "unit",
           "executable": true,
@@ -5543,6 +5555,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -5565,6 +5589,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-028 Scénario: Mesures d'un PGR accepté suivies selon leur échéancier",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Mesures d'un PGR accepté suivies selon leur échéancier",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -5579,9 +5615,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/new-agile-regulatory-provisions-updated-guidance-document-submitting-risk-management-plans-notice.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-029 Scénario: PGR accepté avant le 1er avril 2027 marqué « PGR existant »",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: PGR accepté avant le 1er avril 2027 marqué « PGR existant »",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-030",
@@ -5601,6 +5650,18 @@
           "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Échéance de 90 jours du CSO-tRMP",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -5652,6 +5713,18 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Rapport de diffusion de la CRPS à 14 jours",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -5666,9 +5739,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/lignes-directrices-pharmacovigilance-0102/reglement.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-033 Scénario: Mise à jour de l'étiquette suivie jusqu'à sa mise en œuvre",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Mise à jour de l'étiquette suivie jusqu'à sa mise en œuvre",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-034",
@@ -5733,9 +5819,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/submitting-annual-summary-reports.html",
       "specPath": "docs/specs/modules/M2_rapports_signaux.md",
       "specGitBlob": "844de5cfbf60334fdca041eda7db19fb23cd5c6f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M2 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-035 Scénario: Sous-traitance : Biomed reste responsable des délais",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Sous-traitance : Biomed reste responsable des délais",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M2-036",
@@ -5755,6 +5854,18 @@
           "key": "apps/api/src/m2-safety/rmp/rmp.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: Cycle complet d’un PGR fictif puis nouvelle version",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -15911,6 +16022,150 @@
       "filePath": "apps/api/tests/acceptance/m2/mesures-etrangeres.feature",
       "title": "Scénario: Hors portée seulement avec motif et contre-signature",
       "reqCodes": ["REQ-M2-020", "REQ-M2-023"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-022 Scénario: Chaque cycle de veille laisse une preuve, même vide",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-022 Scénario: Chaque cycle de veille laisse une preuve, même vide",
+      "reqCodes": ["REQ-M2-022"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-027 @REQ-M2-036 Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-027 @REQ-M2-036 Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+      "reqCodes": ["REQ-M2-027", "REQ-M2-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-028 Scénario: Mesures d'un PGR accepté suivies selon leur échéancier",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-028 Scénario: Mesures d'un PGR accepté suivies selon leur échéancier",
+      "reqCodes": ["REQ-M2-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-029 Scénario: PGR accepté avant le 1er avril 2027 marqué « PGR existant »",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-029 Scénario: PGR accepté avant le 1er avril 2027 marqué « PGR existant »",
+      "reqCodes": ["REQ-M2-029"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP",
+      "reqCodes": ["REQ-M2-030"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "reqCodes": ["REQ-M2-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-033 Scénario: Mise à jour de l'étiquette suivie jusqu'à sa mise en œuvre",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-033 Scénario: Mise à jour de l'étiquette suivie jusqu'à sa mise en œuvre",
+      "reqCodes": ["REQ-M2-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts::it::@REQ-M2-035 Scénario: Sous-traitance : Biomed reste responsable des délais",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts",
+      "title": "@REQ-M2-035 Scénario: Sous-traitance : Biomed reste responsable des délais",
+      "reqCodes": ["REQ-M2-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Chaque cycle de veille laisse une preuve, même vide",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: Chaque cycle de veille laisse une preuve, même vide",
+      "reqCodes": ["REQ-M2-022"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Mesures d'un PGR accepté suivies selon leur échéancier",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: Mesures d'un PGR accepté suivies selon leur échéancier",
+      "reqCodes": ["REQ-M2-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Mise à jour de l'étiquette suivie jusqu'à sa mise en œuvre",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: Mise à jour de l'étiquette suivie jusqu'à sa mise en œuvre",
+      "reqCodes": ["REQ-M2-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: PGR accepté avant le 1er avril 2027 marqué « PGR existant »",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: PGR accepté avant le 1er avril 2027 marqué « PGR existant »",
+      "reqCodes": ["REQ-M2-029"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6",
+      "reqCodes": ["REQ-M2-027", "REQ-M2-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: Rapport de diffusion de la CRPS à 14 jours",
+      "reqCodes": ["REQ-M2-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Sous-traitance : Biomed reste responsable des délais",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: Sous-traitance : Biomed reste responsable des délais",
+      "reqCodes": ["REQ-M2-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m2/pgr-communications.feature::Scénario: Échéance de 90 jours du CSO-tRMP",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m2/pgr-communications.feature",
+      "title": "Scénario: Échéance de 90 jours du CSO-tRMP",
+      "reqCodes": ["REQ-M2-030"]
     },
     {
       "key": "apps/api/tests/acceptance/m2/pile-reelle.acceptance.test.ts::it::@REQ-M2-015 @REQ-M2-016 Scénario: Signal validé par un PSQ avec une signature réelle, réunion et ordre du jour",
