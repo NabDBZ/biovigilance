@@ -1,0 +1,187 @@
+{
+  "code": "TPL-M2-SIGCHANGE",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Significant change notice (FDR C.01.018(4))"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template. The official Health Canada form is obtained by email: to be replaced by the official form upon receipt (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Number: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Substance: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "substance.inn"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "DINs covered: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "presentations.dins"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Conclusion date and time: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.conclusion_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Emerging safety issue: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.description"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Basis of the conclusion: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.basis"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Clinical impact: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.clinical_impact"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Canadian assessments: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.canadian_assessments"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Actions and timelines: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "notice.planned_actions"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Related foreign action (combined notice): "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.reference"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

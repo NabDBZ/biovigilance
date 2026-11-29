@@ -141,6 +141,9 @@ export const m2ScheduleSchema = z
     contractedPartnerId: uuidSchema.nullable(),
     justification: z.string().nullable(),
     approvedDocumentVersionId: uuidSchema.nullable(),
+    /** Approbation signée (`approved`, pv_head) de l'instantané du calendrier (M2-03). */
+    approvedAt: isoInstantSchema.nullable().optional(),
+    approvedSignatureId: uuidSchema.nullable().optional(),
     active: z.boolean(),
     ...audit,
   })
@@ -172,6 +175,14 @@ export const m2PeriodsResponseSchema = z
   })
   .strict();
 
+/**
+ * Corps de `POST …/sign-challenge` (DC-M0-ESIGN : le défi est créé par M2, qui calcule
+ * l'instantané ou désigne la version de document côté serveur).
+ */
+export const m2SignChallengeBodySchema = z
+  .object({ meaning: z.enum(['authored', 'reviewed', 'approved']) })
+  .strict();
+
 /** Corps d'un endpoint qui signe : preuve e-sign seule. */
 export const m2EsignBodySchema = z.object({ esign: esignProofSchema }).strict();
 
@@ -192,6 +203,19 @@ export const m2ExposureDatasetCreateBodySchema = z
     method: e.m2ExposureMethodSchema,
     /** Méthode et limites (REQ-M2-034). */
     assumptions: text,
+    /**
+     * Méthode `patient_years_from_ddd` (M2-05) : DDD de l'OMS et teneur d'une unité, dans la même
+     * unité (`dddUnit`, ex. `mg`). Absentes : exposition « non disponible » (QO-65).
+     */
+    dddValue: z
+      .string()
+      .regex(/^\d+(?:\.\d+)?$/)
+      .optional(),
+    dddUnit: z.string().trim().min(1).max(16).optional(),
+    strengthPerUnit: z
+      .string()
+      .regex(/^\d+(?:\.\d+)?$/)
+      .optional(),
   })
   .strict()
   .refine((d) => d.periodEnd >= d.periodStart, {

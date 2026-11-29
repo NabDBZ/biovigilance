@@ -1,0 +1,82 @@
+{
+  "code": "TPL-M2-FOREIGN-FU",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Follow-up of a foreign action"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Versioned Biomed template. The official Health Canada form is obtained by email: to be replaced by the official form upon receipt (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Initial notice: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Actions decided: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.canadian_actions"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Timelines: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.follow_up_schedule"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

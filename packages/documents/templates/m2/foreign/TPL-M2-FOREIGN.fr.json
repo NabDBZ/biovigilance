@@ -1,0 +1,202 @@
+{
+  "code": "TPL-M2-FOREIGN",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Avis de mesure prise à l’étranger (RAD C.01.050)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné. Le formulaire officiel de Santé Canada s’obtient par courriel : à remplacer par le formulaire officiel dès sa réception (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Numéro : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Titulaire (DAMM) et importateur : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "company.mah"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Marques et DIN canadiens touchés : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "presentations.dins"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Substance : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "substance.inn"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Autorité étrangère et pays : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.authority"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Détenteur étranger : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.holder"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Marque étrangère : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.foreign_product"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mesure et date : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.measure"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Date et heure de connaissance (heure 0) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.awareness_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mesures canadiennes et suivi prévu (ou justification scientifique) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.canadian_actions"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Preuves et documents : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.source_url"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

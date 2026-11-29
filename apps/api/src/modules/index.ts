@@ -13,6 +13,7 @@ import type { PrismaClient } from '@prisma/client';
 import type { Redis } from 'ioredis';
 import type { ApiModuleRegistration } from '../app.module.js';
 import type { ApiConfig } from '../m0-core/core.module/index.js';
+import { m2Module } from './m2.js';
 import { m5Module } from './m5.js';
 import { m7Module } from './m7.js';
 
@@ -35,8 +36,6 @@ export type BusinessModuleFactory = (
 /** Modules métier montés, dans l'ordre. Une ligne par module. */
 export const BUSINESS_MODULES: readonly BusinessModuleFactory[] = [
   // Une ligne par module, dans l'ordre M1 → M8 (évite les conflits de fusion).
-  m5Module,
-  m7Module,
 ];
 
 /** Construit les enregistrements des modules métier. */
