@@ -2,6 +2,20 @@
 
 ## Non publié
 
+### [M2-13] Consommateurs d'événements
+
+- `consumers/consumers.ts` : `literature.signal_candidate.raised` → signal `literature` ;
+  `supply.complaint.adverse_event_detected` → signal `quality_complaint` (substance déduite des
+  calendriers de M2 couvrant la présentation) ; `icsr.case.nullified` → trace sur les rapports
+  compilés (instantanés intacts) ; `core.deadline.missed` (règle `M2_*`) → tâche
+  `m2.deadline.late_justification`. Idempotence : bus `(consommateur, eventId)` et refus d'un
+  second candidat pour la même source.
+- Déjà branchés par les lots précédents : `core.presentation.din_status_changed` (M2-04),
+  `icsr.meddra_version.activated` et `literature.period_summary.ready` (M2-06), accusés de M6
+  (M2-10).
+- Non traités : `icsr.case.created` / `version_locked` (candidats de détection : M2-12 non livré),
+  `regwatch.cv_extract.loaded` (`m2.cvdb.enabled = false`).
+
 ### [M2-16] Mesures étrangères (72 h)
 
 - `ForeignActionService` (§3.5, §3.8) : fiche `BIO-FA-AAAA-NNNN`, heure 0 = `awarenessAt`,
