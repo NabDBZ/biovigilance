@@ -11,6 +11,13 @@ Versionnement sémantique ; voir `.changeset/README.md`. Les changements non pub
 - `deadlines/m2.ts` : 28 règles `M2_*` construites depuis `RULE_CODE_REGISTRY`, classe de conservation `M2_RETENTION_25Y` (INT-10), calculs `computePeriods`, `findPeriodGaps`, `validateNoGap`, `addHoursUtc`, `dueCalendarDays`, `addMonthsToDate`, `asrFinalizeDays` ; variantes non représentables dans `M2_RULE_VARIANTS` (demande `2026-11-28-m2-variantes-echeance`).
 - `M2_MANIFEST` : 28 abonnements (13 de la colonne 3, 15 de la colonne 4) ; lint des registres vert.
 
+### M3-02 Contrats de M3 (changeset `m3-contrats`)
+
+- `m3/` (sous-chemin `./m3` à exposer par M0) : 19 énumérations (M3 §5), DTO stricts (`/api/v1/m3` ; seule PII : `correspondingAuthorContact`, marquée `pii()` et masquée en sortie), 37 routes `M3_ROUTES` (§7) dont `GET /period-summary` sans PII avec `asOf`, 26 permissions `m3.*`, 7 flags `m3.*` ; règles codées `computeLiteratureDay0` (§3.2), `attributeProduct` (§3.4), `dedupeKey`, `normalizeDoi`, `fingerprintSource` (§3.3) ; API consommées (DC-M3-01, DC-M3-02, DC-M3-03) par référence aux contrats M1 et M0.
+- `events/m3.ts` : les 9 événements `literature.*`.
+- `deadlines/m3.ts` : 10 règles `M3_*` depuis `RULE_CODE_REGISTRY`, classe `M3_LIT_RETENTION_25Y`, `nextWindow`, `coverageGaps`, `splitWindowIfOver`.
+- `M3_MANIFEST` : 9 abonnements (6 de la colonne 3, 3 de la colonne 4) ; lint des registres vert.
+
 ## 0.2.0 — M0-59b Contrats 0.2.0 : décisions de la vague 0 (2026-11-28)
 
 Publie les changesets `m0-05-catalogue-evenements`, `m1-01-contrats`, `m4-00-contrats`, `m6-02-contrats` et `m0-59b-contrats-0-2` (décisions de `docs/contract-requests/DECISIONS_2026-11-28.md`). Version **mineure** : ajouts compatibles (voir « Compatibilité »).

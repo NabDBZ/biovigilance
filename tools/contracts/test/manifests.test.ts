@@ -1,6 +1,6 @@
 /**
  * Critère de fin de M0-59 : « lint vert sur les manifestes des 8 modules ». Depuis M0-59b, les
- * manifestes **réels** de M1, M2 (M2-02), M4 et M6 remplacent leurs simulacres ; les autres modules gardent
+ * manifestes **réels** de M1, M2 (M2-02), M3 (M3-02), M4 et M6 remplacent leurs simulacres ; les autres modules gardent
  * un manifeste simulé construit à partir des registres (valeurs numériques des formes de calcul
  * fictives : simulation de structure, pas de valeur réglementaire).
  */
@@ -22,10 +22,12 @@ import { CORE_EVENTS } from '../../../packages/contracts/src/events/index.js';
 import * as contracts from '../../../packages/contracts/src/index.js';
 import { M1_MANIFEST } from '../../../packages/contracts/src/m1/index.js';
 import { M2_MANIFEST } from '../../../packages/contracts/src/m2/index.js';
+import { M3_MANIFEST } from '../../../packages/contracts/src/m3/index.js';
 import { m4Manifest } from '../../../packages/contracts/src/m4/index.js';
 import { M6_CONTRACT_MANIFEST } from '../../../packages/contracts/src/m6/index.js';
 import * as m1Contracts from '../../../packages/contracts/src/m1/index.js';
 import * as m2Contracts from '../../../packages/contracts/src/m2/index.js';
+import * as m3Contracts from '../../../packages/contracts/src/m3/index.js';
 import * as m4Contracts from '../../../packages/contracts/src/m4/index.js';
 import * as m6Contracts from '../../../packages/contracts/src/m6/index.js';
 import { collectEventDefs, lintEventDefs, lintManifest, lintManifests } from '../src/lint.js';
@@ -34,6 +36,7 @@ import { collectEventDefs, lintEventDefs, lintManifest, lintManifests } from '..
 const REAL_MANIFESTS: Partial<Record<ModuleCode, BiovigilModuleManifest>> = {
   m1: M1_MANIFEST,
   m2: M2_MANIFEST,
+  m3: M3_MANIFEST,
   m4: m4Manifest,
   m6: M6_CONTRACT_MANIFEST,
 };
@@ -100,7 +103,7 @@ function simulatedManifest(module: ModuleCode): BiovigilModuleManifest {
   };
 }
 
-describe('manifestes des 8 modules (réels pour M1, M2, M4 et M6)', () => {
+describe('manifestes des 8 modules (réels pour M1, M2, M3, M4 et M6)', () => {
   const manifests = MODULES.map((m) => REAL_MANIFESTS[m] ?? simulatedManifest(m));
 
   it('le lint est vert', () => {
@@ -121,11 +124,11 @@ describe('manifestes des 8 modules (réels pour M1, M2, M4 et M6)', () => {
     expect(M1_MANIFEST.featureFlags).toHaveLength(13);
   });
 
-  it('les événements des sous-chemins m1, m2, m4 et m6 sont conformes', () => {
-    const defs = [m1Contracts, m2Contracts, m4Contracts, m6Contracts].flatMap((ns) =>
+  it('les événements des sous-chemins m1, m2, m3, m4 et m6 sont conformes', () => {
+    const defs = [m1Contracts, m2Contracts, m3Contracts, m4Contracts, m6Contracts].flatMap((ns) =>
       collectEventDefs(ns as unknown as Record<string, unknown>),
     );
-    expect(new Set(defs.map((d) => d.name)).size).toBe(28 + 29 + 40 + 25);
+    expect(new Set(defs.map((d) => d.name)).size).toBe(28 + 29 + 9 + 40 + 25);
     expect(lintEventDefs(defs)).toEqual([]);
   });
 
