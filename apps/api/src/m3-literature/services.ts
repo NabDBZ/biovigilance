@@ -17,6 +17,7 @@ import { ScreeningService } from './screening/l1/screening.service.js';
 import { CopyService } from './copies/copy.service.js';
 import { RefusingWatermarker } from './copies/watermark.js';
 import { OutcomeService } from './outcomes/outcome.service.js';
+import { HandoffService } from './handoff/handoff.service.js';
 
 /** Dépendances de l'assemblage. */
 export interface M3ServicesDeps {
@@ -37,6 +38,7 @@ export interface M3Services {
   screening: ScreeningService;
   copies: CopyService;
   outcomes: OutcomeService;
+  handoff: HandoffService;
 }
 
 /** Construit les services de M3. */
@@ -56,5 +58,19 @@ export function createM3Services(deps: M3ServicesDeps): M3Services {
     platform.watermarker ?? new RefusingWatermarker(),
   );
   const outcomes = new OutcomeService(platform, store, articles, dedupe);
-  return { strategies, runs, coverage, daily, dedupe, articles, screening, copies, outcomes };
+  const handoff = new HandoffService(platform, store);
+  outcomes.onCaseConfirmed = (ctx, o) => handoff.afterConfirm(ctx, o);
+  daily.dailyHooks.push((ctx) => handoff.retryFailed(ctx).then(() => undefined));
+  return {
+    strategies,
+    runs,
+    coverage,
+    daily,
+    dedupe,
+    articles,
+    screening,
+    copies,
+    outcomes,
+    handoff,
+  };
 }

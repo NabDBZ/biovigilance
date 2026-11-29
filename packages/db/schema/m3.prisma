@@ -339,6 +339,11 @@ model M3ArticleOutcome {
   handoffStatus      M3HandoffStatus?      @map("handoff_status")
   m1CaseId           String?               @map("m1_case_id") @db.Uuid
   m2SignalId         String?               @map("m2_signal_id") @db.Uuid
+  /// Lot M3-10 : intake M1 créé (DC-M3-01), tentatives et dernière erreur de transmission.
+  m1IntakeId         String?               @map("m1_intake_id") @db.Uuid
+  handoffAttempts    Int                   @default(0) @map("handoff_attempts")
+  handoffError       String?               @map("handoff_error") @db.VarChar(100)
+  handedOffAt        DateTime?             @map("handed_off_at") @db.Timestamptz(6)
   createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
   deletedAt          DateTime?             @map("deleted_at") @db.Timestamptz(6)

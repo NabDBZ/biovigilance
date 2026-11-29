@@ -1,5 +1,12 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## Non publié — [M3-10] Transmission à M1 et M2
+
+- `HandoffService` : `POST /api/v1/m1/cases/from-literature` (DC-M3-01, idempotent sur `m3OutcomeId`, seul chemin INT-06) après la confirmation du PSQ ; jour 0 et base (correspondance vers `LITERATURE_DAY0_BASES` de M1), mention « marque non identifiée » dans la citation (demande §7), auteur principal et contact déchiffré (PII, finalité `export`), copie et traduction jointes ; `handoffStatus` `sent`/`failed`/`linked_existing`, `m1IntakeId`, `m1CaseId`, `literature.case.handed_off`, `M3_LIT_CASE_HANDOFF` satisfaite ; file de réessai (passe quotidienne, `POST /outcomes/:id/handoff`) sans doublon ; `icsr.case.created` (`sourceRef`) lie le cas après une revue de doublon ; `icsr.case.nullified` annote l'issue (audit).
+- Signal et constats vers M2 : événements émis à la confirmation (lot M3-09).
+- Adaptateur HTTP `HttpM3M1Port` (contrats M1 validés, 5xx/429/réseau → M1 indisponible) ; abonnements `registerM3Subscriptions` (`icsr.case.created`, `icsr.case.nullified`, `safety.signal.validated`, `core.deadline.missed`).
+- Migration `m3_10_handoff` : `m1_intake_id` (unique), `handoff_attempts`, `handoff_error`, `handed_off_at` ; contrôles (envoi ⇒ intake ; transmission ⇒ cas valide).
+
 ## Non publié — [M3-09] Tri de niveau 2 et issues
 
 - Tri L2 (`POST /screening`, `level: L2`) : exige une décision L1 `potential_icsr` ou `needs_full_text` et la grille des 4 critères par patient.

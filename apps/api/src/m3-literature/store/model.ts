@@ -201,6 +201,11 @@ export interface OutcomeRow {
   handoffStatus: M3HandoffStatus | null;
   m1CaseId: UUID | null;
   m2SignalId: UUID | null;
+  /** Lot M3-10 : intake M1 (DC-M3-01). */
+  m1IntakeId: UUID | null;
+  handoffAttempts: number;
+  handoffError: string | null;
+  handedOffAt: IsoInstant | null;
   createdAt: IsoInstant;
   updatedAt: IsoInstant;
   deletedAt: IsoInstant | null;
@@ -293,7 +298,7 @@ export const M3_TABLE_DEFS: Record<
   outcomes: {
     model: 'm3ArticleOutcome',
     dates: ['day0'],
-    instants: ['confirmedAt', 'createdAt', 'updatedAt', 'deletedAt'],
+    instants: ['confirmedAt', 'createdAt', 'updatedAt', 'deletedAt', 'handedOffAt'],
   },
   copies: {
     model: 'm3ArticleCopy',

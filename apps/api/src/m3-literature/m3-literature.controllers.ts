@@ -31,5 +31,6 @@ export const M3_SERVICE_TOKENS: readonly (readonly [string, keyof M3Services])[]
   [M3_TOKENS.screening, 'screening'],
   [M3_TOKENS.copies, 'copies'],
   [M3_TOKENS.outcomes, 'outcomes'],
+  [M3_TOKENS.handoff, 'handoff'],
   // lots suivants
 ];

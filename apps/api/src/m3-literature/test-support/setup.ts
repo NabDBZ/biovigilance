@@ -16,6 +16,7 @@ import { newId, type M3Platform } from '../common/platform.js';
 import { FakePubmedConnector } from '../connectors/pubmed/fake.js';
 import { FakeWatermarker } from '../copies/watermark.js';
 import { createM3Services, type M3Services } from '../services.js';
+import { registerM3Subscriptions } from '../events/subscriptions.js';
 import type { SourceRow } from '../store/model.js';
 import { InMemoryM3Store } from '../store/store.js';
 import { FakeM1, InMemoryDocumentPort, InMemorySearchRecords } from './fakes.js';
@@ -135,6 +136,7 @@ export async function createM3TestBed(now = '2027-01-15T12:00:00Z'): Promise<M3T
   const system = () =>
     core.context({ actor: { kind: 'system', roles: [], permissions: M3_PERMISSION_CODES } });
   const services = createM3Services({ platform, store, systemContext: system });
+  registerM3Subscriptions(core.events.forModule('m3'), services, platform);
   // Sources amorcées (même jeu que la base).
   await core.transactions.run(core.ctx, async (tctx) => {
     for (const s of SEED_SOURCES) {

@@ -8,6 +8,7 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, Req } from '@nestjs/common';
 import type { UUID } from '@biovigil/contracts';
 import {
+  m3HandoffResultSchema,
   m3IdParamsSchema,
   m3OutcomeSchema,
   m3OutcomeTypeSchema,
@@ -20,6 +21,7 @@ import { parseM3Input } from '../common/platform.js';
 import { M3_TOKENS } from '../common/tokens.js';
 import type { OutcomeRow } from '../store/model.js';
 import type { OutcomeService } from './outcome.service.js';
+import type { HandoffService } from '../handoff/handoff.service.js';
 
 /** Vue `ArticleOutcome`. */
 export const outcomeView = (o: OutcomeRow) => m3OutcomeSchema.parse(outcomeViewRow(o));
@@ -44,7 +46,10 @@ const id = (params: unknown) => parseM3Input(m3IdParamsSchema, params).id as UUI
 /** Issues. */
 @Controller('api/v1/m3')
 export class OutcomesController {
-  constructor(@Inject(M3_TOKENS.outcomes) private readonly outcomes: OutcomeService) {}
+  constructor(
+    @Inject(M3_TOKENS.outcomes) private readonly outcomes: OutcomeService,
+    @Inject(M3_TOKENS.handoff) private readonly handoffs: HandoffService,
+  ) {}
 
   @Post('articles/:id/outcomes')
   @RequirePermission('m3.outcome.propose')
@@ -78,6 +83,15 @@ export class OutcomesController {
   @RequirePermission('m3.outcome.confirm')
   async challenge(@Param() params: unknown, @Req() req: unknown) {
     return this.outcomes.signChallenge(toServiceContext(req), id(params));
+  }
+
+  @Post('outcomes/:id/handoff')
+  @HttpCode(200)
+  @RequirePermission('m3.handoff.retry')
+  async handoff(@Param() params: unknown, @Req() req: unknown) {
+    return m3HandoffResultSchema.parse(
+      await this.handoffs.handoffRoute(toServiceContext(req), id(params)),
+    );
   }
 
   @Post('outcomes/:id/confirm')

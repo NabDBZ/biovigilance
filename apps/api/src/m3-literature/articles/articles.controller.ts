@@ -57,7 +57,18 @@ export function screeningView(s: ScreeningRow) {
 
 /** Vue `ArticleOutcome`. */
 export function outcomeViewRow(o: OutcomeRow) {
-  const { createdAt: _c, updatedAt: _u, deletedAt: _d, deletedReason: _r, ...view } = o;
+  const {
+    createdAt: _c,
+    updatedAt: _u,
+    deletedAt: _d,
+    deletedReason: _r,
+    m1IntakeId: _i,
+    handoffAttempts: _a,
+    handoffError: _e,
+    handedOffAt: _h,
+    ...view
+  } = o;
+  void [_i, _a, _e, _h];
   void _c;
   void _u;
   void _d;

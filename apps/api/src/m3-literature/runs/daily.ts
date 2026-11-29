@@ -27,6 +27,8 @@ export interface M3DailyOutcome {
 export class M3DailyProcessorService {
   /** Crochet de début de mois (contrôle qualité). */
   monthStart?: (ctx: RequestContext, runDate: IsoDate) => Promise<boolean>;
+  /** Traitements quotidiens des autres lots (file de réessai vers M1…). */
+  readonly dailyHooks: ((ctx: RequestContext, runDate: IsoDate) => Promise<void>)[] = [];
 
   constructor(
     private readonly strategies: StrategyService,
@@ -45,6 +47,7 @@ export class M3DailyProcessorService {
       retried += 1;
     }
     const runs = (await this.runs.planDue(ctx, runDate)).length;
+    for (const hook of this.dailyHooks) await hook(ctx, runDate);
     const qcSampled =
       runDate.endsWith('-01') && this.monthStart ? await this.monthStart(ctx, runDate) : false;
     return { runDate, activated, runs, retried, qcSampled };
