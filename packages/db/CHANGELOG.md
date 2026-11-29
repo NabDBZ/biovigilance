@@ -1,5 +1,12 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M4-05] Plaintes qualité de M4
+
+- `schema/m4_complaints.prisma` : modèle `M4Complaint` (M4 §5) ; ajout `ae_handoff_at`
+  (transfert à M1 publié, REQ-M4-019) et `created_at`. Migration `20261129200500_m4_05_complaints` :
+  clés étrangères `*_xfk`, contrôles (numéro `BIO-PQ-AAAA-NNNNNN`, clôture datée, motif de
+  suppression logique), aucune suppression physique (`m4_refuse_delete`).
+
 ## Non publié — [M4-01] Schéma des imports de M4
 
 - `schema/m4_imports.prisma` (M4 §5, §11.3) : lots d'import et erreurs, clients, lots de fabrication,
