@@ -11,6 +11,7 @@
 - Validation des manifestes : `conditionalRoles` admis dans les permissions des modules.
 - Montage de M1 et M6 (`modules/m1.ts`, `modules/m6.ts`), processeur des transmissions de M6 dans
   l'API ; démo D2 sur la pile réelle (`tests/acceptance/m1/d2-pile-reelle`).
+
 ## Non publié — M0-28/29 Paquets, garde de transfert, conservation et destruction (2026-11-29)
 
 - `RetentionApiModule` (`m0-core/retention`, monté avec les documents) : `POST /packages`,
