@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 279,
+    "covered": 282,
     "failing": 0,
-    "uncovered": 57,
+    "uncovered": 54,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 48,
-    "confirmedWithAnyTest": 272,
-    "confirmedWithExecutableTest": 272
+    "derogated": 46,
+    "confirmedWithAnyTest": 274,
+    "confirmedWithExecutableTest": 274
   },
   "byModule": {
     "m0": {
@@ -169,16 +169,16 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 20,
+      "covered": 23,
       "failing": 0,
-      "uncovered": 17,
+      "uncovered": 14,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 13,
-      "confirmedWithAnyTest": 19,
-      "confirmedWithExecutableTest": 19
+      "derogated": 11,
+      "confirmedWithAnyTest": 21,
+      "confirmedWithExecutableTest": 21
     },
     "m7": {
       "reqTotal": 42,
@@ -10845,6 +10845,18 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01, jeu HC_ECTD)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
           "type": "unit",
           "executable": true,
@@ -10857,6 +10869,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m6-queue.test.ts::it::@REQ-M6-010 @REQ-M6-011 BullMQ : tâche idempotente par tentative, reprise différée, balayage",
           "type": "unit",
           "executable": true,
@@ -10864,6 +10882,12 @@
         },
         {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-010 : une seule transmission en vol par dossier ; les suivantes attendent en file",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -10971,7 +10995,31 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet non-eCTD avec XML RT",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/mode-paquet.feature::Scénario: Parcours complet sans AS2",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -10983,7 +11031,25 @@
           "result": "not_run"
         },
         {
+          "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-013 dossier de premier niveau ; séquence seulement en eCTD",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/gateway/test/assembler.test.ts::it::@REQ-M6-013 ZIP : déterministe, entrées triées, CRC et contenu exacts",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-013 séquence conforme : aucun constat",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -11035,9 +11101,70 @@
       "sourceUrl": "https://health-products.canada.ca/rep-pir/index.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-015 profil : numéro de compagnie REP et contacts ; masqués pour l’auditeur ; audit sans coordonnées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-06-rep-xml.test.ts::it::@REQ-M6-015 XML conforme rattaché au paquet ; version lue (I11) ; XML mal formé refusé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-06-rep-xml.test.ts::it::@REQ-M6-017 @REQ-M6-015 cohérence du XML REP et du dossier : NONECTD-I06 en erreur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet non-eCTD avec XML RT",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Profil et contacts réglementaires",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Version du modèle REP non acceptée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-015 XML conforme : champs lus, seule l’absence de XSD est signalée (avertissement)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-016",
@@ -11053,6 +11180,24 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-016 demande de numéro : refusée à plus de 8 semaines ; tâche et échéance M6_DOSSIER_ID_WINDOW ; attribution",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-016 dossiers et demandes de numéro",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/deadlines/test/compute/contracts-0-2.test.ts::it::@REQ-M6-016 M6_DOSSIER_ID_WINDOW : jour 0 = plannedFilingDate, échéance J-10, ouverture J-56",
           "type": "unit",
@@ -11076,6 +11221,96 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-017 dossier : format I08 contrôlé, doublon refusé, conversion non-eCTD → eCTD",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-06-rep-xml.test.ts::it::@REQ-M6-017 @REQ-M6-015 cohérence du XML REP et du dossier : NONECTD-I06 en erreur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : NONECTD-A03b et NONECTD-C05 en erreur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 avertissement accepté avec raison ; une erreur ne peut pas l’être ; relance",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 paquet en erreur : validation_failed, exécution HC_NONECTD enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF conforme : version, pages et signets consignés par fichier",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF protégé : BV-PDF-ENCRYPTED en erreur, paquet validation_failed",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 avertissement non accepté : WARNINGS_NOT_ACCEPTED ; accepté : signature permise",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 erreurs en attente : signature refusée (VALIDATION_ERRORS_PENDING ou état)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF de plus de 10 pages sans signets",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF protégé par mot de passe",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Rejet avant envoi d'un PDF trop volumineux et d'un nom trop long",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Avertissement non justifié",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-013 / REQ-M6-017 : chemin ≤ 200 et nom ≤ 64 caractères",
           "type": "unit",
           "executable": true,
@@ -11088,7 +11323,79 @@
           "result": "not_run"
         },
         {
+          "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-017 noms normalisés en minuscules et uniques",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/gateway/test/assembler.test.ts::it::@REQ-M6-017 contrôles C05 : chemin > 200, nom > 64 (non-eCTD), dossier de premier niveau",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A01 dossier vide ; A08 majuscules, extension à confirmer puis refusée ; I10 deux RT",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A03 : 150 à 200 Mo en avertissement, 200 Mo exactement toléré",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 C05 : dossier de séquence interdit, chemin > 200",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : A03b et C05 en erreur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 paquet de référence valide : aucun constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 PDF conforme : version et pages lues, aucun constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 protection, JavaScript (même compressé), pièce jointe : erreurs",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-017 I06 : numéro du XML différent du dossier",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-017 I06 : numéros multiples ; I08 : aucun numéro conforme",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-017 I09 et I11 : champs vides, version non acceptée",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -11106,9 +11413,46 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/ectd/notice-validation-rules-regulatory-transactions-submitted-health-canada-electronic-common-technical-document-format-2016-12-1.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-018 tous les indicateurs sont valides et prudents (false) ; QO-27, QO-52, QO-58 tracées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-018 règles à confirmer : avertissements sans flag, erreurs avec flag",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-019",
@@ -11267,9 +11611,27 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-024 courriel refusé pour Canada Vigilance",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel refusé pour Canada Vigilance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-024 assistance sans destinataire configuré par défaut",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -11361,9 +11723,58 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/applications-controlled-drugs-substances-dealers-licences.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 destinataires validés ; envoi par la doublure seulement avec le flag ; réponse automatique rapprochée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 par défaut : .eml préparé en WORM, Message-ID, tâche et preuve attendue ; aucun envoi",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 sans réponse automatique après 1 h : une alerte, une seule fois",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-028 canal : destinataires et portail ; transmission : pièce générée (M6-17)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel préparé sans envoi réel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Réponse automatique rapprochée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 .eml déterministe avec Message-ID, objet et pièce jointe",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 réponse automatique rapprochée par In-Reply-To",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-029",
@@ -11501,6 +11912,18 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-036 conservation WORM de 25 ans",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -11519,6 +11942,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-037 paquet signé immuable : import REP, réassemblage et acceptation refusés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-036 @REQ-M6-037 Scénario: Intégrité et conservation de la preuve",
           "type": "unit",
           "executable": true,
@@ -11528,6 +11957,12 @@
           "key": "apps/api/test/m6/m6-15-package-mode-e2e.test.ts::it::@REQ-M6-001 @REQ-M6-037 parcours complet : paquet, signature, ZIP, consignation, ACK Receipt",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet déterministe",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -11543,7 +11978,31 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-037 : paquet signé immuable (fichiers compris) ; seul `superseded` est permis",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-037 déterministe : même entrée = même manifeste = même archive",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 sceau stable (ordre des clés indifférent) et vérification des fichiers",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 signabilité : erreurs, avertissements non acceptés, non validé",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -15126,6 +15585,33 @@
       "reqCodes": ["REQ-M0-033"]
     },
     {
+      "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-015 profil : numéro de compagnie REP et contacts ; masqués pour l’auditeur ; audit sans coordonnées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-03-profile-dossiers.test.ts",
+      "title": "@REQ-M6-015 profil : numéro de compagnie REP et contacts ; masqués pour l’auditeur ; audit sans coordonnées",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-016 demande de numéro : refusée à plus de 8 semaines ; tâche et échéance M6_DOSSIER_ID_WINDOW ; attribution",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-03-profile-dossiers.test.ts",
+      "title": "@REQ-M6-016 demande de numéro : refusée à plus de 8 semaines ; tâche et échéance M6_DOSSIER_ID_WINDOW ; attribution",
+      "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-03-profile-dossiers.test.ts::it::@REQ-M6-017 dossier : format I08 contrôlé, doublon refusé, conversion non-eCTD → eCTD",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-03-profile-dossiers.test.ts",
+      "title": "@REQ-M6-017 dossier : format I08 contrôlé, doublon refusé, conversion non-eCTD → eCTD",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
       "key": "apps/api/test/m6/m6-04-submissions-gate.test.ts::it::@REQ-M6-002 @REQ-M6-007 Scénario: Mode direct interdit sans inscription en production",
       "type": "unit",
       "executable": true,
@@ -15178,6 +15664,132 @@
       "filePath": "apps/api/test/m6/m6-05-certificates.test.ts",
       "title": "@REQ-M6-005 contrôles : X.509 v3, DN complets, validité de 1 à 3 ans",
       "reqCodes": ["REQ-M6-005"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-06-rep-xml.test.ts::it::@REQ-M6-015 XML conforme rattaché au paquet ; version lue (I11) ; XML mal formé refusé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-06-rep-xml.test.ts",
+      "title": "@REQ-M6-015 XML conforme rattaché au paquet ; version lue (I11) ; XML mal formé refusé",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-06-rep-xml.test.ts::it::@REQ-M6-017 @REQ-M6-015 cohérence du XML REP et du dossier : NONECTD-I06 en erreur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-06-rep-xml.test.ts",
+      "title": "@REQ-M6-017 @REQ-M6-015 cohérence du XML REP et du dossier : NONECTD-I06 en erreur",
+      "reqCodes": ["REQ-M6-015", "REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01, jeu HC_ECTD)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-07-assembler.test.ts",
+      "title": "@REQ-M6-010 eCTD : la séquence doit suivre la dernière reçue (BV-SEQ-01, jeu HC_ECTD)",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-07-assembler.test.ts::it::@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-07-assembler.test.ts",
+      "title": "@REQ-M6-013 @REQ-M6-015 arborescence avec XML RT ; exécution BIOVIGIL_PRE enregistrée",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : NONECTD-A03b et NONECTD-C05 en erreur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-08-nonectd.test.ts",
+      "title": "@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : NONECTD-A03b et NONECTD-C05 en erreur",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 avertissement accepté avec raison ; une erreur ne peut pas l’être ; relance",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-08-nonectd.test.ts",
+      "title": "@REQ-M6-017 avertissement accepté avec raison ; une erreur ne peut pas l’être ; relance",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-08-nonectd.test.ts::it::@REQ-M6-017 paquet en erreur : validation_failed, exécution HC_NONECTD enregistrée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-08-nonectd.test.ts",
+      "title": "@REQ-M6-017 paquet en erreur : validation_failed, exécution HC_NONECTD enregistrée",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF conforme : version, pages et signets consignés par fichier",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-09-pdf.test.ts",
+      "title": "@REQ-M6-017 PDF conforme : version, pages et signets consignés par fichier",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-09-pdf.test.ts::it::@REQ-M6-017 PDF protégé : BV-PDF-ENCRYPTED en erreur, paquet validation_failed",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-09-pdf.test.ts",
+      "title": "@REQ-M6-017 PDF protégé : BV-PDF-ENCRYPTED en erreur, paquet validation_failed",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-10-ectd.test.ts",
+      "title": "@REQ-M6-010 @REQ-M6-018 séquence inattendue (erreur) ; index absent : avertissement sans flag",
+      "reqCodes": ["REQ-M6-010", "REQ-M6-018"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-10-ectd.test.ts::it::@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-10-ectd.test.ts",
+      "title": "@REQ-M6-013 @REQ-M6-018 séquence conforme : reprise telle quelle, règles à confirmer sans constat",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-018"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 avertissement non accepté : WARNINGS_NOT_ACCEPTED ; accepté : signature permise",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-11-sign-lock.test.ts",
+      "title": "@REQ-M6-017 avertissement non accepté : WARNINGS_NOT_ACCEPTED ; accepté : signature permise",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-017 erreurs en attente : signature refusée (VALIDATION_ERRORS_PENDING ou état)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-11-sign-lock.test.ts",
+      "title": "@REQ-M6-017 erreurs en attente : signature refusée (VALIDATION_ERRORS_PENDING ou état)",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-11-sign-lock.test.ts::it::@REQ-M6-037 paquet signé immuable : import REP, réassemblage et acceptation refusés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-11-sign-lock.test.ts",
+      "title": "@REQ-M6-037 paquet signé immuable : import REP, réassemblage et acceptation refusés",
+      "reqCodes": ["REQ-M6-037"]
     },
     {
       "key": "apps/api/test/m6/m6-12-queue.test.ts::it::@REQ-M6-010 Scénario: Une seule transaction en vol par dossier",
@@ -15313,6 +15925,69 @@
       "filePath": "apps/api/test/m6/m6-16-cvp-e2e.test.ts",
       "title": "@REQ-M6-022 ACK ${code} : rejected, submission.e2b.ack_received (M1 émet icsr.message.rejected), pas de receipt.confirmed",
       "reqCodes": ["REQ-M6-022"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-024 courriel refusé pour Canada Vigilance",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-024 courriel refusé pour Canada Vigilance",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 destinataires validés ; envoi par la doublure seulement avec le flag ; réponse automatique rapprochée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-028 destinataires validés ; envoi par la doublure seulement avec le flag ; réponse automatique rapprochée",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 par défaut : .eml préparé en WORM, Message-ID, tâche et preuve attendue ; aucun envoi",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-028 par défaut : .eml préparé en WORM, Message-ID, tâche et preuve attendue ; aucun envoi",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-17-email.test.ts::it::@REQ-M6-028 sans réponse automatique après 1 h : une alerte, une seule fois",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-17-email.test.ts",
+      "title": "@REQ-M6-028 sans réponse automatique après 1 h : une alerte, une seule fois",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-suite-prisma-store.test.ts",
+      "title": "@REQ-M6-015 profil et contacts (suppression logique)",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-016 dossiers et demandes de numéro",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-suite-prisma-store.test.ts",
+      "title": "@REQ-M6-016 dossiers et demandes de numéro",
+      "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-028 canal : destinataires et portail ; transmission : pièce générée (M6-17)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-suite-prisma-store.test.ts",
+      "title": "@REQ-M6-028 canal : destinataires et portail ; transmission : pièce générée (M6-17)",
+      "reqCodes": ["REQ-M6-028"]
     },
     {
       "key": "apps/api/test/platform-tokens.test.ts::it::@REQ-M0-003 trace des recherches : création auditée dans la transaction, lecture paginée",
@@ -18461,6 +19136,51 @@
       "reqCodes": ["REQ-M6-014"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet déterministe",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/assembleur.feature",
+      "title": "Scénario: Paquet déterministe",
+      "reqCodes": ["REQ-M6-037"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/assembleur.feature::Scénario: Paquet non-eCTD avec XML RT",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/assembleur.feature",
+      "title": "Scénario: Paquet non-eCTD avec XML RT",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel préparé sans envoi réel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-courriel.feature",
+      "title": "Scénario: Courriel préparé sans envoi réel",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel refusé pour Canada Vigilance",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-courriel.feature",
+      "title": "Scénario: Courriel refusé pour Canada Vigilance",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Réponse automatique rapprochée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-courriel.feature",
+      "title": "Scénario: Réponse automatique rapprochée",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/canal-cvp.feature::Plan du scénario: ACK E2B rejeté",
       "type": "acceptance",
       "executable": false,
@@ -18486,6 +19206,24 @@
       "filePath": "apps/api/tests/acceptance/m6/certificats.feature",
       "title": "Scénario: Certificat près d'expirer",
       "reqCodes": ["REQ-M6-005"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF de plus de 10 pages sans signets",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/controles-pdf.feature",
+      "title": "Scénario: PDF de plus de 10 pages sans signets",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/controles-pdf.feature::Scénario: PDF protégé par mot de passe",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/controles-pdf.feature",
+      "title": "Scénario: PDF protégé par mot de passe",
+      "reqCodes": ["REQ-M6-017"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Mode direct interdit sans inscription en production",
@@ -18549,6 +19287,96 @@
       "filePath": "apps/api/tests/acceptance/m6/mode-paquet.feature",
       "title": "Scénario: Parcours complet sans AS2",
       "reqCodes": ["REQ-M6-001", "REQ-M6-013", "REQ-M6-037"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/profil-dossiers.feature",
+      "title": "Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
+      "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Profil et contacts réglementaires",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/profil-dossiers.feature",
+      "title": "Scénario: Profil et contacts réglementaires",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-non-ectd.feature",
+      "title": "Scénario: Avertissement accepté avec justification",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Rejet avant envoi d'un PDF trop volumineux et d'un nom trop long",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-non-ectd.feature",
+      "title": "Scénario: Rejet avant envoi d'un PDF trop volumineux et d'un nom trop long",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/sequence-ectd.feature",
+      "title": "Scénario: Séquence conforme",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/sequence-ectd.feature",
+      "title": "Scénario: Séquence inattendue et règles eCTD à confirmer",
+      "reqCodes": ["REQ-M6-010", "REQ-M6-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Avertissement non justifié",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/signature-verrouillage.feature",
+      "title": "Scénario: Avertissement non justifié",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/signature-verrouillage.feature",
+      "title": "Scénario: Paquet signé immuable",
+      "reqCodes": ["REQ-M6-036", "REQ-M6-037"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/xml-rep.feature",
+      "title": "Scénario: Cohérence du XML REP et du dossier",
+      "reqCodes": ["REQ-M6-015", "REQ-M6-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Version du modèle REP non acceptée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/xml-rep.feature",
+      "title": "Scénario: Version du modèle REP non acceptée",
+      "reqCodes": ["REQ-M6-015"]
     },
     {
       "key": "apps/api/tests/acceptance/m7/changes.acceptance.test.ts::it::@REQ-M7-015 @REQ-M7-025 @REQ-M7-005 Scénario: Un changement qui touche la PV exige l'approbation de pv_head puis de l'AQ",
@@ -20072,6 +20900,24 @@
       "reqCodes": ["REQ-M5-028"]
     },
     {
+      "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-018 tous les indicateurs sont valides et prudents (false) ; QO-27, QO-52, QO-58 tracées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m6/flags.test.ts",
+      "title": "REQ-M6-018 tous les indicateurs sont valides et prudents (false) ; QO-27, QO-52, QO-58 tracées",
+      "reqCodes": ["REQ-M6-018"]
+    },
+    {
+      "key": "packages/contracts/test/m6/flags.test.ts::it::REQ-M6-024 assistance sans destinataire configuré par défaut",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m6/flags.test.ts",
+      "title": "REQ-M6-024 assistance sans destinataire configuré par défaut",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
       "key": "packages/contracts/test/m7/manifest.test.ts::it::REQ-M7-033 règles : 17 règles datées, barrières, classe de conservation, règle en attente",
       "type": "unit",
       "executable": true,
@@ -21224,6 +22070,33 @@
       "reqCodes": ["REQ-M6-006"]
     },
     {
+      "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-013 dossier de premier niveau ; séquence seulement en eCTD",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/assembler-tree.test.ts",
+      "title": "@REQ-M6-013 dossier de premier niveau ; séquence seulement en eCTD",
+      "reqCodes": ["REQ-M6-013"]
+    },
+    {
+      "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-017 noms normalisés en minuscules et uniques",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/assembler-tree.test.ts",
+      "title": "@REQ-M6-017 noms normalisés en minuscules et uniques",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/assembler-tree.test.ts::it::@REQ-M6-037 déterministe : même entrée = même manifeste = même archive",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/assembler-tree.test.ts",
+      "title": "@REQ-M6-037 déterministe : même entrée = même manifeste = même archive",
+      "reqCodes": ["REQ-M6-037"]
+    },
+    {
       "key": "packages/gateway/test/assembler.test.ts::it::@REQ-M6-013 ZIP : déterministe, entrées triées, CRC et contenu exacts",
       "type": "unit",
       "executable": true,
@@ -21240,6 +22113,51 @@
       "filePath": "packages/gateway/test/assembler.test.ts",
       "title": "@REQ-M6-017 contrôles C05 : chemin > 200, nom > 64 (non-eCTD), dossier de premier niveau",
       "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/ectd.test.ts",
+      "title": "@REQ-M6-010 séquence inattendue ; @REQ-M6-013 hors dossier de premier niveau",
+      "reqCodes": ["REQ-M6-010", "REQ-M6-013"]
+    },
+    {
+      "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-013 séquence conforme : aucun constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/ectd.test.ts",
+      "title": "@REQ-M6-013 séquence conforme : aucun constat",
+      "reqCodes": ["REQ-M6-013"]
+    },
+    {
+      "key": "packages/gateway/test/ectd.test.ts::it::@REQ-M6-018 règles à confirmer : avertissements sans flag, erreurs avec flag",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/ectd.test.ts",
+      "title": "@REQ-M6-018 règles à confirmer : avertissements sans flag, erreurs avec flag",
+      "reqCodes": ["REQ-M6-018"]
+    },
+    {
+      "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 .eml déterministe avec Message-ID, objet et pièce jointe",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/email.test.ts",
+      "title": "@REQ-M6-028 .eml déterministe avec Message-ID, objet et pièce jointe",
+      "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "packages/gateway/test/email.test.ts::it::@REQ-M6-028 réponse automatique rapprochée par In-Reply-To",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/email.test.ts",
+      "title": "@REQ-M6-028 réponse automatique rapprochée par In-Reply-To",
+      "reqCodes": ["REQ-M6-028"]
     },
     {
       "key": "packages/gateway/test/gate.test.ts::it::@REQ-M6-002 @REQ-M6-007 inscription non en production (P-01)",
@@ -21276,6 +22194,141 @@
       "filePath": "packages/gateway/test/gate.test.ts",
       "title": "@REQ-M6-022 Canada Vigilance exige la démarche TPMO (P-03)",
       "reqCodes": ["REQ-M6-022"]
+    },
+    {
+      "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-036 conservation WORM de 25 ans",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/lock.test.ts",
+      "title": "@REQ-M6-036 conservation WORM de 25 ans",
+      "reqCodes": ["REQ-M6-036"]
+    },
+    {
+      "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 sceau stable (ordre des clés indifférent) et vérification des fichiers",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/lock.test.ts",
+      "title": "@REQ-M6-037 sceau stable (ordre des clés indifférent) et vérification des fichiers",
+      "reqCodes": ["REQ-M6-037"]
+    },
+    {
+      "key": "packages/gateway/test/lock.test.ts::it::@REQ-M6-037 signabilité : erreurs, avertissements non acceptés, non validé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/lock.test.ts",
+      "title": "@REQ-M6-037 signabilité : erreurs, avertissements non acceptés, non validé",
+      "reqCodes": ["REQ-M6-037"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A01 dossier vide ; A08 majuscules, extension à confirmer puis refusée ; I10 deux RT",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 A01 dossier vide ; A08 majuscules, extension à confirmer puis refusée ; I10 deux RT",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 A03 : 150 à 200 Mo en avertissement, 200 Mo exactement toléré",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 A03 : 150 à 200 Mo en avertissement, 200 Mo exactement toléré",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 C05 : dossier de séquence interdit, chemin > 200",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 C05 : dossier de séquence interdit, chemin > 200",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : A03b et C05 en erreur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 PDF de 210 Mo et nom de 70 caractères : A03b et C05 en erreur",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/nonectd.test.ts::it::@REQ-M6-017 paquet de référence valide : aucun constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/nonectd.test.ts",
+      "title": "@REQ-M6-017 paquet de référence valide : aucun constat",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 PDF conforme : version et pages lues, aucun constat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/pdf.test.ts",
+      "title": "@REQ-M6-017 PDF conforme : version et pages lues, aucun constat",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 protection, JavaScript (même compressé), pièce jointe : erreurs",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/pdf.test.ts",
+      "title": "@REQ-M6-017 protection, JavaScript (même compressé), pièce jointe : erreurs",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/pdf.test.ts::it::@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/pdf.test.ts",
+      "title": "@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-015 XML conforme : champs lus, seule l’absence de XSD est signalée (avertissement)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/rep.test.ts",
+      "title": "@REQ-M6-015 XML conforme : champs lus, seule l’absence de XSD est signalée (avertissement)",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-017 I06 : numéro du XML différent du dossier",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/rep.test.ts",
+      "title": "@REQ-M6-017 I06 : numéro du XML différent du dossier",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-017 I06 : numéros multiples ; I08 : aucun numéro conforme",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/rep.test.ts",
+      "title": "@REQ-M6-017 I06 : numéros multiples ; I08 : aucun numéro conforme",
+      "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-017 I09 et I11 : champs vides, version non acceptée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/rep.test.ts",
+      "title": "@REQ-M6-017 I09 et I11 : champs vides, version non acceptée",
+      "reqCodes": ["REQ-M6-017"]
     },
     {
       "key": "packages/identity/src/authz/authz.test.ts::it::REQ-M0-012 : liste des utilisateurs autorisés à une date",

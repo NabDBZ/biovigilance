@@ -16,6 +16,11 @@ import type {
   UUID,
 } from '@biovigil/contracts';
 import type {
+  M6ContactRole,
+  M6DossierIdRequestStatus,
+  M6OutageSource,
+  M6ReconciliationAnomalyCode,
+  M6RulesetCode,
   M6AckMatchMethod,
   M6E2bAckCode,
   M6EnrollmentKind,
@@ -28,6 +33,13 @@ import type {
   AcknowledgementRow,
   CertificateRow,
   ChannelConfigRow,
+  CompanyProfileRow,
+  ContactRow,
+  DossierIdRequestRow,
+  OutageRow,
+  ReconciliationRow,
+  ValidationFindingRow,
+  ValidationRunRow,
   DeliveryProofRow,
   DossierRow,
   EnrollmentRow,
@@ -224,6 +236,8 @@ export class PrismaM6Store implements M6Store {
       kind: r.kind,
       ...(r.productId ? { productId: r.productId as UUID } : {}),
       ...(r.lastSequence !== null ? { lastSequence: r.lastSequence } : {}),
+      ...(r.nextSequence !== null ? { nextSequence: r.nextSequence } : {}),
+      ...(r.convertedFromId ? { convertedFromId: r.convertedFromId as UUID } : {}),
       status: r.status as DossierRow['status'],
       createdAt: r.createdAt,
     } satisfies DossierRow;
@@ -238,6 +252,8 @@ export class PrismaM6Store implements M6Store {
           kind: row.kind,
           productId: row.productId ?? null,
           lastSequence: row.lastSequence ?? null,
+          nextSequence: row.nextSequence ?? null,
+          convertedFromId: row.convertedFromId ?? null,
           status: row.status,
           createdAt: row.createdAt,
         },
@@ -256,6 +272,11 @@ export class PrismaM6Store implements M6Store {
       ...(r.format ? { format: r.format } : {}),
       ...(r.sequence ? { sequence: r.sequence } : {}),
       ...(r.topLevelFolder ? { topLevelFolder: r.topLevelFolder } : {}),
+      ...(r.regulatoryActivityType ? { regulatoryActivityType: r.regulatoryActivityType } : {}),
+      ...(r.transactionDescription ? { transactionDescription: r.transactionDescription } : {}),
+      ...(r.repRtFileRef ? { repRtFileRef: r.repRtFileRef } : {}),
+      ...(r.repPiFileRef ? { repPiFileRef: r.repPiFileRef } : {}),
+      ...(r.repTemplateVersion ? { repTemplateVersion: r.repTemplateVersion } : {}),
       ...(r.zipRef ? { zipRef: r.zipRef } : {}),
       ...(r.tarGzRef ? { tarGzRef: r.tarGzRef } : {}),
       ...(r.archiveSha256 ? { archiveSha256: r.archiveSha256 } : {}),
@@ -280,6 +301,11 @@ export class PrismaM6Store implements M6Store {
       format: row.format ?? null,
       sequence: row.sequence ?? null,
       topLevelFolder: row.topLevelFolder ?? null,
+      regulatoryActivityType: row.regulatoryActivityType ?? null,
+      transactionDescription: row.transactionDescription ?? null,
+      repRtFileRef: row.repRtFileRef ?? null,
+      repPiFileRef: row.repPiFileRef ?? null,
+      repTemplateVersion: row.repTemplateVersion ?? null,
       zipRef: row.zipRef ?? null,
       tarGzRef: row.tarGzRef ?? null,
       archiveSha256: row.archiveSha256 ?? null,
@@ -340,6 +366,10 @@ export class PrismaM6Store implements M6Store {
         ...(r.sourceDocumentVersionId
           ? { sourceDocumentVersionId: r.sourceDocumentVersionId as UUID }
           : {}),
+        ...(r.pdfVersion ? { pdfVersion: r.pdfVersion } : {}),
+        ...(r.pageCount !== null ? { pageCount: r.pageCount } : {}),
+        ...(r.hasBookmarks !== null ? { hasBookmarks: r.hasBookmarks } : {}),
+        ...(r.isSearchable !== null ? { isSearchable: r.isSearchable } : {}),
       }),
     );
   }
@@ -357,6 +387,10 @@ export class PrismaM6Store implements M6Store {
           mime: r.mime,
           fileRef: r.fileRef ?? null,
           sourceDocumentVersionId: r.sourceDocumentVersionId ?? null,
+          pdfVersion: r.pdfVersion ?? null,
+          pageCount: r.pageCount ?? null,
+          hasBookmarks: r.hasBookmarks ?? null,
+          isSearchable: r.isSearchable ?? null,
         })),
       }),
     );
@@ -389,6 +423,8 @@ export class PrismaM6Store implements M6Store {
       initiatedById: r.initiatedById as UUID,
       ...(r.fallbackOfId ? { fallbackOfId: r.fallbackOfId as UUID } : {}),
       ...(r.outageId ? { outageId: r.outageId as UUID } : {}),
+      ...(r.artifactRef ? { artifactRef: r.artifactRef } : {}),
+      ...(r.artifactSha256 ? { artifactSha256: r.artifactSha256 } : {}),
     };
   }
   private transmissionData(row: TransmissionRow) {
@@ -415,6 +451,8 @@ export class PrismaM6Store implements M6Store {
       initiatedById: row.initiatedById,
       fallbackOfId: row.fallbackOfId ?? null,
       outageId: row.outageId ?? null,
+      artifactRef: row.artifactRef ?? null,
+      artifactSha256: row.artifactSha256 ?? null,
     };
   }
   async getTransmission(id: UUID) {
@@ -620,6 +658,10 @@ export class PrismaM6Store implements M6Store {
       ...(r.certificateId ? { certificateId: r.certificateId as UUID } : {}),
       ...(r.partnerCertificateId ? { partnerCertificateId: r.partnerCertificateId as UUID } : {}),
       ...(r.validationRecordId ? { validationRecordId: r.validationRecordId } : {}),
+      ...(r.recipients && typeof r.recipients === 'object'
+        ? { recipients: r.recipients as { emails?: string[]; faxNumbers?: string[] } }
+        : {}),
+      ...(r.portalUrl ? { portalUrl: r.portalUrl } : {}),
       ...(r.approvedById ? { approvedById: r.approvedById as UUID } : {}),
       ...(r.approvedAt ? { approvedAt: r.approvedAt } : {}),
       ...(r.qaApprovedById ? { qaApprovedById: r.qaApprovedById as UUID } : {}),
@@ -660,6 +702,8 @@ export class PrismaM6Store implements M6Store {
       certificateId: row.certificateId ?? null,
       partnerCertificateId: row.partnerCertificateId ?? null,
       validationRecordId: row.validationRecordId ?? null,
+      recipients: row.recipients ?? Prisma.DbNull,
+      portalUrl: row.portalUrl ?? null,
       approvedById: row.approvedById ?? null,
       approvedAt: row.approvedAt ?? null,
       qaApprovedById: row.qaApprovedById ?? null,
@@ -708,5 +752,350 @@ export class PrismaM6Store implements M6Store {
       where: { id: row.id },
       data: { ...row, keyVaultRef: row.keyVaultRef ?? null },
     });
+  }
+
+  // ───────────── Suite M6 (lots M6-03 à M6-26) ─────────────
+
+  async listSubmissions() {
+    const rows = await this.db.submission.findMany({ orderBy: { createdAt: 'asc' } });
+    return rows.map((r) => this.submission(r));
+  }
+  private dossierRow(r: Prisma.M6DossierGetPayload<object>): DossierRow {
+    return {
+      id: r.id as UUID,
+      dossierCode: r.dossierCode,
+      format: r.format,
+      kind: r.kind,
+      ...(r.productId ? { productId: r.productId as UUID } : {}),
+      ...(r.lastSequence !== null ? { lastSequence: r.lastSequence } : {}),
+      ...(r.nextSequence !== null ? { nextSequence: r.nextSequence } : {}),
+      ...(r.convertedFromId ? { convertedFromId: r.convertedFromId as UUID } : {}),
+      status: r.status as DossierRow['status'],
+      createdAt: r.createdAt,
+    };
+  }
+  async listDossiers() {
+    const rows = await this.db.m6Dossier.findMany({ orderBy: { dossierCode: 'asc' } });
+    return rows.map((r) => this.dossierRow(r));
+  }
+  async findDossierByCode(code: string) {
+    const r = await this.db.m6Dossier.findUnique({ where: { dossierCode: code } });
+    return r ? this.dossierRow(r) : undefined;
+  }
+  async updateDossier(tctx: TxRequestContext, row: DossierRow) {
+    await this.guarded(() =>
+      this.tx(tctx).m6Dossier.update({
+        where: { id: row.id },
+        data: {
+          dossierCode: row.dossierCode,
+          format: row.format,
+          kind: row.kind,
+          productId: row.productId ?? null,
+          lastSequence: row.lastSequence ?? null,
+          nextSequence: row.nextSequence ?? null,
+          convertedFromId: row.convertedFromId ?? null,
+          status: row.status,
+        },
+      }),
+    );
+  }
+
+  async getCompanyProfile() {
+    const r = await this.db.m6CompanyProfile.findFirst({ orderBy: { createdAt: 'asc' } });
+    if (!r) return undefined;
+    return {
+      id: r.id as UUID,
+      organizationId: r.organizationId as UUID,
+      ...(r.hcCompanyId ? { hcCompanyId: r.hcCompanyId } : {}),
+      ...(r.repCoDocumentVersionId
+        ? { repCoDocumentVersionId: r.repCoDocumentVersionId as UUID }
+        : {}),
+      ...(r.repCoLastSentAt ? { repCoLastSentAt: r.repCoLastSentAt } : {}),
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+    } satisfies CompanyProfileRow;
+  }
+  async saveCompanyProfile(tctx: TxRequestContext, row: CompanyProfileRow) {
+    const data = {
+      organizationId: row.organizationId,
+      hcCompanyId: row.hcCompanyId ?? null,
+      repCoDocumentVersionId: row.repCoDocumentVersionId ?? null,
+      repCoLastSentAt: row.repCoLastSentAt ?? null,
+    };
+    await this.guarded(() =>
+      this.tx(tctx).m6CompanyProfile.upsert({
+        where: { id: row.id },
+        create: { id: row.id, createdAt: row.createdAt, ...data },
+        update: data,
+      }),
+    );
+  }
+  private contact(r: Prisma.M6RegulatoryContactGetPayload<object>): ContactRow {
+    return {
+      id: r.id as UUID,
+      companyProfileId: r.companyProfileId as UUID,
+      ...(r.personId ? { personId: r.personId as UUID } : {}),
+      role: r.role as M6ContactRole,
+      ...(r.authority ? { authority: r.authority as SubmissionAuthority } : {}),
+      fullName: r.fullName,
+      email: r.email,
+      ...(r.phone ? { phone: r.phone } : {}),
+      ...(r.fax ? { fax: r.fax } : {}),
+      validFrom: r.validFrom,
+      ...(r.validTo ? { validTo: r.validTo } : {}),
+      ...(r.deletedAt ? { deletedAt: r.deletedAt } : {}),
+      ...(r.deletedReason ? { deletedReason: r.deletedReason } : {}),
+    };
+  }
+  async listContacts(profileId: UUID, includeDeleted = false) {
+    const rows = await this.db.m6RegulatoryContact.findMany({
+      where: { companyProfileId: profileId, ...(includeDeleted ? {} : { deletedAt: null }) },
+      orderBy: [{ role: 'asc' }, { id: 'asc' }],
+    });
+    return rows.map((r) => this.contact(r));
+  }
+  async getContact(id: UUID) {
+    const r = await this.db.m6RegulatoryContact.findUnique({ where: { id } });
+    return r ? this.contact(r) : undefined;
+  }
+  async saveContact(tctx: TxRequestContext, row: ContactRow) {
+    const data = {
+      companyProfileId: row.companyProfileId,
+      personId: row.personId ?? null,
+      role: row.role,
+      authority: row.authority ?? null,
+      fullName: row.fullName,
+      email: row.email,
+      phone: row.phone ?? null,
+      fax: row.fax ?? null,
+      validFrom: row.validFrom,
+      validTo: row.validTo ?? null,
+      deletedAt: row.deletedAt ?? null,
+      deletedReason: row.deletedReason ?? null,
+    };
+    await this.guarded(() =>
+      this.tx(tctx).m6RegulatoryContact.upsert({
+        where: { id: row.id },
+        create: { id: row.id, ...data },
+        update: data,
+      }),
+    );
+  }
+
+  private dossierIdRequest(r: Prisma.M6DossierIdRequestGetPayload<object>): DossierIdRequestRow {
+    return {
+      id: r.id as UUID,
+      ...(r.productId ? { productId: r.productId as UUID } : {}),
+      plannedFilingDate: fromDate(r.plannedFilingDate),
+      ...(r.requestDocVersionId ? { requestDocVersionId: r.requestDocVersionId as UUID } : {}),
+      ...(r.sentSubmissionId ? { sentSubmissionId: r.sentSubmissionId as UUID } : {}),
+      ...(r.assignedDossierId ? { assignedDossierId: r.assignedDossierId as UUID } : {}),
+      status: r.status as M6DossierIdRequestStatus,
+      createdAt: r.createdAt,
+    };
+  }
+  async listDossierIdRequests() {
+    const rows = await this.db.m6DossierIdRequest.findMany({ orderBy: { createdAt: 'asc' } });
+    return rows.map((r) => this.dossierIdRequest(r));
+  }
+  async getDossierIdRequest(id: UUID) {
+    const r = await this.db.m6DossierIdRequest.findUnique({ where: { id } });
+    return r ? this.dossierIdRequest(r) : undefined;
+  }
+  async saveDossierIdRequest(tctx: TxRequestContext, row: DossierIdRequestRow) {
+    const data = {
+      productId: row.productId ?? null,
+      plannedFilingDate: toDate(row.plannedFilingDate) as Date,
+      requestDocVersionId: row.requestDocVersionId ?? null,
+      sentSubmissionId: row.sentSubmissionId ?? null,
+      assignedDossierId: row.assignedDossierId ?? null,
+      status: row.status,
+    };
+    await this.guarded(() =>
+      this.tx(tctx).m6DossierIdRequest.upsert({
+        where: { id: row.id },
+        create: { id: row.id, createdAt: row.createdAt, ...data },
+        update: data,
+      }),
+    );
+  }
+
+  async insertValidationRun(
+    tctx: TxRequestContext,
+    run: ValidationRunRow,
+    findings: ValidationFindingRow[],
+  ) {
+    const tx = this.tx(tctx);
+    await this.guarded(async () => {
+      await tx.m6ValidationRun.create({
+        data: {
+          id: run.id,
+          packageId: run.packageId,
+          rulesetCode: run.rulesetCode,
+          rulesetVersion: run.rulesetVersion,
+          startedAt: run.startedAt,
+          finishedAt: run.finishedAt ?? null,
+          errorCount: run.errorCount,
+          warningCount: run.warningCount,
+          result: run.result,
+          reportDocumentVersionId: run.reportDocumentVersionId ?? null,
+        },
+      });
+      if (findings.length) {
+        await tx.m6ValidationFinding.createMany({
+          data: findings.map((f) => ({
+            id: f.id,
+            runId: f.runId,
+            ruleCode: f.ruleCode,
+            severity: f.severity,
+            filePath: f.filePath ?? null,
+            messageKey: f.messageKey,
+            messageParams: f.messageParams ?? Prisma.JsonNull,
+          })),
+        });
+      }
+    });
+  }
+  private finding(r: Prisma.M6ValidationFindingGetPayload<object>): ValidationFindingRow {
+    return {
+      id: r.id as UUID,
+      runId: r.runId as UUID,
+      ruleCode: r.ruleCode,
+      severity: r.severity,
+      ...(r.filePath ? { filePath: r.filePath } : {}),
+      messageKey: r.messageKey,
+      ...(r.messageParams && typeof r.messageParams === 'object'
+        ? { messageParams: r.messageParams as Record<string, string | number> }
+        : {}),
+      ...(r.acceptedById ? { acceptedById: r.acceptedById as UUID } : {}),
+      ...(r.acceptedReason ? { acceptedReason: r.acceptedReason } : {}),
+    };
+  }
+  async listValidationRuns(packageId: UUID) {
+    const rows = await this.db.m6ValidationRun.findMany({
+      where: { packageId },
+      include: { findings: { orderBy: { id: 'asc' } } },
+      orderBy: [{ startedAt: 'asc' }, { id: 'asc' }],
+    });
+    return rows.map(({ findings, ...r }) => ({
+      run: {
+        id: r.id as UUID,
+        packageId: r.packageId as UUID,
+        rulesetCode: r.rulesetCode as M6RulesetCode,
+        rulesetVersion: r.rulesetVersion,
+        startedAt: r.startedAt,
+        ...(r.finishedAt ? { finishedAt: r.finishedAt } : {}),
+        errorCount: r.errorCount,
+        warningCount: r.warningCount,
+        result: r.result as 'pass' | 'fail',
+        ...(r.reportDocumentVersionId
+          ? { reportDocumentVersionId: r.reportDocumentVersionId as UUID }
+          : {}),
+      } satisfies ValidationRunRow,
+      findings: findings.map((f) => this.finding(f)),
+    }));
+  }
+  async getFinding(id: UUID) {
+    const r = await this.db.m6ValidationFinding.findUnique({ where: { id } });
+    return r ? this.finding(r) : undefined;
+  }
+  async acceptFinding(
+    tctx: TxRequestContext,
+    id: UUID,
+    accepted: { acceptedById: UUID; acceptedReason: string },
+  ) {
+    await this.guarded(() =>
+      this.tx(tctx).m6ValidationFinding.update({ where: { id }, data: accepted }),
+    );
+  }
+
+  private outage(r: Prisma.M6ChannelOutageGetPayload<object>): OutageRow {
+    return {
+      id: r.id as UUID,
+      channel: fromDbChannel(r.channel),
+      ...(r.authority ? { authority: r.authority as SubmissionAuthority } : {}),
+      startedAt: r.startedAt,
+      ...(r.endedAt ? { endedAt: r.endedAt } : {}),
+      source: r.source as M6OutageSource,
+      declaredById: r.declaredById as UUID,
+      description: r.description,
+      ...(r.externalRef ? { externalRef: r.externalRef } : {}),
+    };
+  }
+  async listOutages() {
+    const rows = await this.db.m6ChannelOutage.findMany({ orderBy: { startedAt: 'desc' } });
+    return rows.map((r) => this.outage(r));
+  }
+  async getOutage(id: UUID) {
+    const r = await this.db.m6ChannelOutage.findUnique({ where: { id } });
+    return r ? this.outage(r) : undefined;
+  }
+  async saveOutage(tctx: TxRequestContext, row: OutageRow) {
+    const data = {
+      channel: toDbChannel(row.channel),
+      authority: row.authority ?? null,
+      startedAt: row.startedAt,
+      endedAt: row.endedAt ?? null,
+      source: row.source,
+      declaredById: row.declaredById,
+      description: row.description,
+      externalRef: row.externalRef ?? null,
+    };
+    await this.guarded(() =>
+      this.tx(tctx).m6ChannelOutage.upsert({
+        where: { id: row.id },
+        create: { id: row.id, ...data },
+        update: data,
+      }),
+    );
+  }
+
+  private reconciliation(r: Prisma.M6ReconciliationGetPayload<object>): ReconciliationRow {
+    const rec = r as typeof r & { reviewSignatureId?: string | null };
+    return {
+      id: r.id as UUID,
+      runAt: r.runAt,
+      periodFrom: r.periodFrom,
+      periodTo: r.periodTo,
+      checkedCount: r.checkedCount,
+      anomalies: r.anomalies as { transmissionId: UUID; code: M6ReconciliationAnomalyCode }[],
+      ...(r.reviewedById ? { reviewedById: r.reviewedById as UUID } : {}),
+      ...(r.reviewedAt ? { reviewedAt: r.reviewedAt } : {}),
+      ...(rec.reviewSignatureId ? { reviewSignatureId: rec.reviewSignatureId as UUID } : {}),
+    };
+  }
+  async listReconciliations() {
+    const rows = await this.db.m6Reconciliation.findMany({ orderBy: { runAt: 'desc' } });
+    return rows.map((r) => this.reconciliation(r));
+  }
+  async getReconciliation(id: UUID) {
+    const r = await this.db.m6Reconciliation.findUnique({ where: { id } });
+    return r ? this.reconciliation(r) : undefined;
+  }
+  async saveReconciliation(tctx: TxRequestContext, row: ReconciliationRow) {
+    const data = {
+      runAt: row.runAt,
+      periodFrom: row.periodFrom,
+      periodTo: row.periodTo,
+      checkedCount: row.checkedCount,
+      anomalies: row.anomalies as unknown as Prisma.InputJsonValue,
+      reviewedById: row.reviewedById ?? null,
+      reviewedAt: row.reviewedAt ?? null,
+    };
+    await this.guarded(() =>
+      this.tx(tctx).m6Reconciliation.upsert({
+        where: { id: row.id },
+        create: { id: row.id, ...data },
+        update: data,
+      }),
+    );
+  }
+
+  async listUnmatchedAcknowledgements() {
+    const rows = await this.db.m6Acknowledgement.findMany({
+      where: { transmissionId: null },
+      orderBy: { receivedAt: 'asc' },
+    });
+    return rows.map((r) => this.ack(r));
   }
 }

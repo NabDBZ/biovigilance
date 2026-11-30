@@ -15,7 +15,12 @@
  *
  * @packageDocumentation
  */
-import type { RequestContext, SubmissionChannel, UUID } from '@biovigil/contracts';
+import type {
+  RequestContext,
+  SubmissionChannel,
+  TxRequestContext,
+  UUID,
+} from '@biovigil/contracts';
 import {
   M6_MAX_TRANSPORT_RETRIES,
   isChannelAllowedForAuthority,
@@ -70,8 +75,16 @@ export type SyncMdnHandler = (
 ) => Promise<void>;
 
 /** Transmissions et file d'envoi. */
+/** Préparation d'un envoi manuel hors CESG (pièce, tâche, échéance de preuve). */
+export interface ManualPrepareHandler {
+  prepare(tctx: TxRequestContext, t: TransmissionRow): Promise<TransmissionRow | undefined>;
+  /** Après la transaction (ex. envoi courriel automatique si permis). */
+  after?(ctx: RequestContext, transmissionId: UUID): Promise<unknown>;
+}
+
 export class TransmissionService implements M6TransmissionProcessor {
   private syncMdnHandler?: SyncMdnHandler;
+  private manualHandler?: ManualPrepareHandler;
 
   constructor(
     private readonly p: M6Platform,
@@ -86,6 +99,11 @@ export class TransmissionService implements M6TransmissionProcessor {
   /** Branche le traitement des MDN synchrones (service des accusés). */
   onSyncMdn(handler: SyncMdnHandler): void {
     this.syncMdnHandler = handler;
+  }
+
+  /** Préparation propre aux canaux hors CESG à l'entrée en `manual_pending` (M6-17 à M6-19). */
+  onManual(handler: ManualPrepareHandler): void {
+    this.manualHandler = handler;
   }
 
   /**
@@ -352,18 +370,22 @@ export class TransmissionService implements M6TransmissionProcessor {
     errorCode?: string,
   ): Promise<M6DispatchOutcome> {
     await this.p.transactions.run(ctx, async (tctx) => {
-      const row: TransmissionRow = {
+      let row: TransmissionRow = {
         ...t,
         mode: 'package',
         status: 'manual_pending',
         ...(errorCode ? { lastErrorCode: errorCode } : {}),
       };
+      const prepared = this.manualHandler ? await this.manualHandler.prepare(tctx, row) : undefined;
+      if (prepared) row = prepared;
       await this.store.updateTransmission(tctx, row);
-      await this.p.tasks.create(tctx, {
-        type: 'm6.manual.upload_package',
-        entity: m6Ref('transmission', t.id),
-        assigneeRole: 'regulatory_affairs',
-      });
+      if (!prepared) {
+        await this.p.tasks.create(tctx, {
+          type: 'm6.manual.upload_package',
+          entity: m6Ref('transmission', t.id),
+          assigneeRole: 'regulatory_affairs',
+        });
+      }
       await audit(this.p, tctx, {
         action: 'status_change',
         entity: m6Ref('transmission', t.id),
@@ -372,6 +394,7 @@ export class TransmissionService implements M6TransmissionProcessor {
         ...(errorCode ? { metadata: { errorCode } } : {}),
       });
     });
+    if (this.manualHandler?.after) await this.manualHandler.after(ctx, t.id);
     return { kind: 'manual', transmissionId: t.id };
   }
 

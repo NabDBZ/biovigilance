@@ -763,6 +763,9 @@ importers:
       '@biovigil/e2b':
         specifier: workspace:*
         version: link:../e2b
+      '@xmldom/xmldom':
+        specifier: 0.9.12
+        version: 0.9.12
       node-forge:
         specifier: 1.4.0
         version: 1.4.0

@@ -2,6 +2,50 @@
 
 ## Non publié
 
+### [M6-17] Courriel
+
+- `email/index.ts` : `composeEml` (RFC 5322 déterministe), `emailBody` (sans PII),
+  `validateRecipients`, `EmailTransport` avec `DisabledEmailTransport` (défaut) et la doublure
+  `RecordingEmailTransport`. Aucun envoi SMTP ni Graph.
+
+### [M6-11] Verrouillage
+
+- `lock/index.ts` : `sealManifest`, `canonicalize`, `verifyAgainstManifest`, `signBlock`,
+  `wormRetainUntil` (25 ans, REQ-M6-036).
+
+### [M6-10] Séquence eCTD
+
+- `validation/ectd` : `validateEctdSequence`, `sequenceOf`, `extractZip` (stocké et deflate,
+  chemins dangereux refusés), catalogue `ECTD_CATALOGUE` (règles confirmées et à confirmer).
+
+### [M6-09] Contrôles PDF
+
+- `validation/pdf` : `inspectPdf` (analyseur lexical derrière `PdfInspector`, flux
+  `FlateDecode` décompressés), `validatePdf` : protection, JavaScript, pièces jointes (erreurs),
+  signets au-delà de 10 pages et texte non interrogeable (avertissements). Codes `BV-PDF-*`
+  rattachés à la famille B01-B49 (correspondance à confirmer, QO-27). Corpus synthétique
+  `synthPdf`.
+
+### [M6-08] Règles non-eCTD v5.3
+
+- `validation/nonectd` : `validateNonEctd` (A01, A03, A08, C05, I10) et catalogue versionné
+  `NONECTD_V5_3_CATALOGUE` (source citée par règle). Seules les règles décrites par la spec
+  sont implantées ; Mo = 10^6 octets (prudent) ; extensions hors `pdf`/`xml` : avertissement
+  tant que la liste A08 n'est pas confirmée (`m6.nonectd.extensions_confirmed`, QO-27).
+- `validation/tree.ts` : abstraction de l'arborescence (dossiers vides).
+
+### [M6-07] Assembleur
+
+- `assembler/tree.ts` : `planPackageTree`, `transactionRoot`, `normalizeFileName` (minuscules,
+  `[a-z0-9._-]`, noms uniques), `treeManifest` (SHA-256 et MD5).
+
+### [M6-06] XML REP
+
+- `rep/index.ts` : `analyzeRepXml` (I06, I08, I09, I11, nom `rt-*.xml`, cohérence avec le
+  profil). Numéro de dossier cherché dans tout le texte (aucun nom d'élément supposé) ; XSD
+  seulement si fournie (sinon avertissement `REP-XSD` à justifier) ; `validation/finding.ts`
+  (constat commun des jeux de règles).
+
 ### [M6-15] Mode paquet à télécharger
 
 - `assembler/index.ts` (sous-ensemble du lot M6-07) : `.zip` et `.tar.gz` **déterministes**

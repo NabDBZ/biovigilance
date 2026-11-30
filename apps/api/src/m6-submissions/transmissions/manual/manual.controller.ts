@@ -64,6 +64,15 @@ export class ManualPackageController {
     return m6PackageSummarySchema.parse(packageSummary(pkg));
   }
 
+  @Post('packages/:id/ectd-sequence')
+  @HttpCode(200)
+  @RequirePermission('m6.package.prepare')
+  async importEctd(@Param() params: unknown, @Body() body: unknown, @Req() req: unknown) {
+    const { id } = m6IdParamsSchema.parse(params);
+    const pkg = await this.packages.importEctdSequence(toServiceContext(req), id as UUID, body);
+    return m6PackageSummarySchema.parse(packageSummary(pkg));
+  }
+
   @Post('packages/:id/sign-challenge')
   @HttpCode(200)
   @RequirePermission('m6.package.sign')

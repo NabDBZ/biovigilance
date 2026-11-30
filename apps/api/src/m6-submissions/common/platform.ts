@@ -16,7 +16,9 @@ import {
   type AuthzResource,
   type AuthzService,
   type Clock,
+  type DeadlineMetEvidence,
   type DeadlineView,
+  type ScheduleInput,
   type EntityRef,
   type EsignService,
   type EventBus,
@@ -52,6 +54,15 @@ export interface M6DocumentPort {
 /** Lecture d'une échéance amont (contrôle `DEADLINE_NOT_OWNED` / `DEADLINE_CLOSED`). */
 export interface M6DeadlineLookup {
   get(ctx: RequestContext, deadlineId: UUID): Promise<DeadlineView | undefined>;
+  /**
+   * Planification des règles techniques de M6 (`M6_*`, lot M6-22) par le moteur de M0.
+   * Absente : aucune échéance M6 n'est planifiée (les tâches restent créées).
+   */
+  schedule?(ctx: TxRequestContext, input: ScheduleInput): Promise<DeadlineView>;
+  /** Marque une échéance **de M6** respectée (INT-03 : seulement les règles `M6_*`). */
+  markMet?(ctx: TxRequestContext, id: UUID, evidence: DeadlineMetEvidence): Promise<DeadlineView>;
+  /** Échéances d'une entité de M6. */
+  listForEntity?(entity: EntityRef): Promise<DeadlineView[]>;
 }
 
 /**
@@ -84,12 +95,26 @@ export interface M6Platform {
   qualifications: M6QualificationPort;
 }
 
-/** UUID v7 (horodatage ms + aléa), généré côté application (QO-69). */
+let lastMs = -1;
+let seq = 0;
+
+/**
+ * UUID v7 (horodatage ms + aléa), généré côté application (QO-69). Monotone dans une même
+ * milliseconde (compteur de 12 bits dans `rand_a`, RFC 9562 §6.2) : l'ordre des identifiants
+ * suit l'ordre de création (historique des validations, horloge figée des tests).
+ */
 export function newId(clock: Clock): UUID {
-  const ms = BigInt(clock.now().getTime());
+  const now = clock.now().getTime();
+  const ms = BigInt(now);
   const b = randomBytes(16);
   for (let i = 0; i < 6; i++) b[i] = Number((ms >> BigInt(8 * (5 - i))) & 0xffn);
-  b.writeUInt8((b.readUInt8(6) & 0x0f) | 0x70, 6);
+  if (now === lastMs && seq < 0xfff) seq += 1;
+  else {
+    lastMs = now;
+    seq = b.readUInt16BE(6) & 0x3ff;
+  }
+  b.writeUInt8(0x70 | ((seq >> 8) & 0x0f), 6);
+  b.writeUInt8(seq & 0xff, 7);
   b.writeUInt8((b.readUInt8(8) & 0x3f) | 0x80, 8);
   const h = b.toString('hex');
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}` as UUID;

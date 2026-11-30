@@ -19,6 +19,15 @@ export interface M6SandboxEndpoint {
 
 /** Options du module M6. */
 export interface M6ModuleOptions {
+  /** Organisation de Biomed (profil de l'entreprise, `M6_ORGANIZATION_ID`). */
+  organizationId?: string;
+  /** XML REP : `software_version` acceptées (I11) et éléments supplémentaires à lire. */
+  /** Non-eCTD : liste paramétrée des extensions permises (A08, vide par défaut). */
+  nonEctd?: { allowedExtensions?: readonly string[] };
+  rep?: {
+    acceptedVersions?: readonly string[];
+    fieldMap?: { regulatoryActivityType?: string; transactionDescription?: string };
+  };
   /** Bac à sable : désactivé par défaut. */
   sandbox?: {
     enabled: boolean;

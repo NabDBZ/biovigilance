@@ -81,6 +81,24 @@ export const M6_ERROR_REASONS = {
   SIGNER_NOT_AUTHORIZED: 'FORBIDDEN',
   /** Message AS2 entrant non signé ou signature invalide. */
   AS2_SIGNATURE_INVALID: 'VALIDATION',
+  /** Profil de l'entreprise absent (données de départ non chargées). */
+  COMPANY_PROFILE_NOT_FOUND: 'NOT_FOUND',
+  /** Contact inconnu ou supprimé. */
+  CONTACT_NOT_FOUND: 'NOT_FOUND',
+  /** Demande de numéro de dossier inconnue. */
+  DOSSIER_ID_REQUEST_NOT_FOUND: 'NOT_FOUND',
+  /** Demande de numéro de dossier plus de 8 semaines avant le dépôt prévu (REQ-M6-016). */
+  DOSSIER_ID_REQUEST_TOO_EARLY: 'VALIDATION',
+  /** Constat de validation inconnu. */
+  FINDING_NOT_FOUND: 'NOT_FOUND',
+  /** Destinataires du canal non configurés (vides par défaut ; aucune adresse réelle préréglée). */
+  RECIPIENTS_NOT_CONFIGURED: 'INVALID_STATE',
+  /** Rapprochement inconnu. */
+  RECONCILIATION_NOT_FOUND: 'NOT_FOUND',
+  /** Rapprochement déjà revu. */
+  RECONCILIATION_ALREADY_REVIEWED: 'CONFLICT',
+  /** Panne inconnue. */
+  OUTAGE_NOT_FOUND: 'NOT_FOUND',
 } as const satisfies Record<string, BiovigilErrorCode>;
 
 /** Motif d'erreur de l'API M6. */

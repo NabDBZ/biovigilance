@@ -501,6 +501,10 @@ export class AckService {
         ...(pkg.format ? { format: pkg.format } : {}),
         ...(pkg.sequence ? { sequence: pkg.sequence } : {}),
         ...(pkg.topLevelFolder ? { topLevelFolder: pkg.topLevelFolder } : {}),
+        // XML REP repris (une nouvelle importation reste possible, lot M6-06).
+        ...(pkg.repRtFileRef ? { repRtFileRef: pkg.repRtFileRef } : {}),
+        ...(pkg.repPiFileRef ? { repPiFileRef: pkg.repPiFileRef } : {}),
+        ...(pkg.repTemplateVersion ? { repTemplateVersion: pkg.repTemplateVersion } : {}),
         totalBytes: 0,
         fileCount: 0,
         status: 'draft',

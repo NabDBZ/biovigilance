@@ -10,6 +10,7 @@ import { defineManifest, type BiovigilModuleManifest } from '../manifest.js';
 import type { TaskTypeDef } from '../tasks.js';
 import { M6_DEADLINE_RULES } from '../deadlines/m6.js';
 import { SUBMISSION_EVENTS } from '../events/submission.js';
+import { M6_FEATURE_FLAGS } from './flags.js';
 import { M6_PERMISSIONS } from './permissions.js';
 import { M6_SUBSCRIPTIONS } from './subscriptions.js';
 
@@ -37,6 +38,8 @@ export const M6_TASK_TYPES: readonly TaskTypeDef[] = [
   task('reconciliation.review', 'qa'),
   task('reconciliation.anomaly', 'regulatory_affairs'),
   task('validation_rules.review', 'regulatory_affairs'),
+  task('email.send_manual', 'regulatory_affairs'),
+  task('fax.send_manual', 'regulatory_affairs'),
 ];
 
 /** Manifeste contractuel de M6. */
@@ -49,4 +52,5 @@ export const M6_CONTRACT_MANIFEST = defineManifest({
   events: [...SUBMISSION_EVENTS],
   subscriptions: M6_SUBSCRIPTIONS.map(({ consumer, event }) => ({ consumer, event })),
   taskTypes: [...M6_TASK_TYPES],
+  featureFlags: [...M6_FEATURE_FLAGS],
 } satisfies BiovigilModuleManifest);
