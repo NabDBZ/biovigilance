@@ -42,6 +42,10 @@
     "./m7": {
       "types": "./dist/m7/index.d.ts",
       "default": "./dist/m7/index.js"
+    },
+    "./m8": {
+      "types": "./dist/m8/index.d.ts",
+      "default": "./dist/m8/index.js"
     }
   },
   "files": [

@@ -134,13 +134,13 @@ export interface EventSubscriptionDef {
 /** Schéma d'un {@link EventSubscriptionDef}. */
 export const eventSubscriptionDefSchema = z
   .object({
-    consumer: z.string().regex(/^m[0-7]\.[a-z][a-z0-9_]*$/, 'consommateur `<module>.<usage>`'),
+    consumer: z.string().regex(/^m[0-8]\.[a-z][a-z0-9_]*$/, 'consommateur `<module>.<usage>`'),
     event: z.string().regex(/^[a-z]+\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/),
   })
   .strict();
 
 /** Format d'une clé de flag de module : `<module>.<flag>` (ex. `m1.hc_cv_format`). */
-export const FEATURE_FLAG_KEY_PATTERN = /^m[0-7]\.[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*$/;
+export const FEATURE_FLAG_KEY_PATTERN = /^m[0-8]\.[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*$/;
 
 /** Format d'une référence de question ouverte (ex. `QO-86`, `QO-SC-12`, `Q-01`). */
 export const OPEN_QUESTION_REF_PATTERN = /^QO?-[A-Z0-9]+(?:-[A-Z0-9]+)*$/;

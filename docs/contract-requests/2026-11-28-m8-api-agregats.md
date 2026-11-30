@@ -12,4 +12,4 @@
   - M7 : `/m7/aggregate/{sops,training,deviations,capa,validation,gui0063}`
 - **Effort** : ≈ 0,5 j-a par module, lot ajouté au module source (propriétaire de l'endpoint).
 - **Modules impactés** : M0, M2 à M7.
-- **Décision M0** : _à trancher après approbation._
+- **Décision M0** : **AM** (orchestrateur, 2026-11-29 ; DC-M8-02) — acceptée avec une permission technique **par module source** (`core.aggregate.read`, `m2.aggregate.read` … `m7.aggregate.read`, sur le modèle de `m1.aggregate.read`) au lieu de `stats.aggregate.read` ; contrat commun `aggregateQuerySchema` / `aggregateResponseSchema` dans `@biovigil/contracts/m8` ; endpoints ajoutés en lecture seule par les lots induits (M0, M2 à M7), sans changer la logique des modules.

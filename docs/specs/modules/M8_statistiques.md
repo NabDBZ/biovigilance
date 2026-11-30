@@ -1,10 +1,10 @@
 # M8 — Statistiques et tableaux de bord consolidés
 
-> Version 0.1 (projet soumis pour approbation) — 28 novembre 2026. Rédigée par l'orchestrateur à la demande de Biomed (ajout au guide, `docs/PROMPT_demarrage.md` §3). **Aucun code M8 avant l'approbation de cette spec.** Gabarit : `annexes/GABARIT_SPEC_MODULE.md`.
+> Version 0.2 — **en vigueur** (construite sur la v0.1 proposée ; validation de Biomed attendue) — 29 novembre 2026. La v0.1 (28 novembre 2026) a été rédigée par l'orchestrateur à la demande de Biomed (`docs/PROMPT_demarrage.md` §3) ; Biomed demande un produit fini : l'orchestrateur autorise la construction sur la v0.1 avec ses valeurs prudentes (seuil de petits nombres 5 appliqué aux exports externes et à `executive_reader` ; études post-commercialisation et de bioéquivalence « non disponible » ; deux rapports mensuels distincts). Registres activés (04 §2 ligne 168, §3.1, §3.3, §7 ; décisions DC-M8-01 et DC-M8-02). Écarts de la construction : voir §17. Gabarit : `annexes/GABARIT_SPEC_MODULE.md`.
 
 | Élément | Valeur |
 |---|---|
-| Préfixe d'événements | `stats` (nouveau ; demande `docs/contract-requests/2026-11-28-m8-prefixe-stats.md`) |
+| Préfixe d'événements | `stats` (en vigueur ; DC-M8-01, `docs/contract-requests/2026-11-28-m8-prefixe-stats.md`) |
 | Dossiers | `apps/api/src/m8-stats/**`, `apps/worker/src/m8/**`, `apps/web/app/[locale]/(stats)/**`, `packages/contracts/src/m8/**`, `packages/contracts/src/events/m8.ts`, `packages/contracts/src/deadlines/m8.ts`, `packages/db/schema/m8_stats.prisma`, `packages/documents/templates/m8/**`, `packages/i18n/messages/*/m8.json` |
 | Dépend de | M0 (contrats, RBAC, documents, esign, deadlines, export) ; **lecture seule** de M1 à M7 (événements + API d'agrégats) |
 | Ne fait jamais | écrire dans une table d'un autre module ; recevoir ou stocker une PII ; recalculer une échéance ; marquer une échéance `met` ; soumettre à une autorité |
@@ -258,13 +258,22 @@ Scénario: Rapport mensuel généré et approuvé
 **Total M8 : 27 jours-agent, 15 lots.** Lots induits chez les autres modules (API d'agrégats, ≈ 0,5 j-a chacun, propriété du module source) : M0, M2, M3, M4, M5, M6, M7 → ≈ 3,5 j-a. **Jalon D8** : premier tableau de bord M8 sur données synthétiques = M8-03, M8-04, M8-07, M8-11, M8-12 (sur simulacres d'agrégats).
 
 ## 15. Questions ouvertes
-| ID | Question | Destinataire | Valeur prudente appliquée |
+| ID | Question | Destinataire | Valeur prudente appliquée (v0.2 : appliquée par flag) |
 |---|---|---|---|
-| QO-M8-01 | Valeur du seuil de petits nombres et périmètre (exports externes seulement, ou aussi la direction et les comités) | `privacy_officer`, `qa` | 5 ; appliqué aux exports externes et à `executive_reader` |
-| QO-M8-02 | Études post-commercialisation et études de bioéquivalence d'un façonnier : aucun module ne les enregistre. Créer un registre (lot M2 ou M5) ? | `pv_head`, `regulatory_affairs` | Section affichée « non disponible » ; aucune donnée inventée |
-| QO-M8-03 | Rapport mensuel à la direction : M5 a déjà `M5_MONTHLY_REPORT` (homologations). Un seul rapport consolidé (M8 inclut M5) ou deux rapports ? | Direction, `regulatory_affairs` | Deux rapports ; M8 renvoie à celui de M5 sans le dupliquer |
+| QO-M8-01 | Valeur du seuil de petits nombres et périmètre (exports externes seulement, ou aussi la direction et les comités) | `privacy_officer`, `qa` | 5 ; appliqué aux exports externes et à `executive_reader` (flags `m8.small_cell.threshold`, `m8.small_cell.apply_to_executive`, `m8.small_cell.apply_to_internal = false`) |
+| QO-M8-02 | Études post-commercialisation et études de bioéquivalence d'un façonnier : aucun module ne les enregistre. Créer un registre (lot M2 ou M5) ? | `pv_head`, `regulatory_affairs` | Section affichée « non disponible » ; aucune donnée inventée (flag `m8.post_market_studies.enabled = false`) |
+| QO-M8-03 | Rapport mensuel à la direction : M5 a déjà `M5_MONTHLY_REPORT` (homologations). Un seul rapport consolidé (M8 inclut M5) ou deux rapports ? | Direction, `regulatory_affairs` | Deux rapports ; M8 renvoie à celui de M5 sans le dupliquer (flag `m8.exec_report.consolidate_m5 = false`) |
 | QO-M8-04 | Taux par patients-années : quelle DDD et quelle source de ventes (ERP, 3PL) ? (rejoint QO-65) | `pv_head` | « Non disponible » tant que M2-05 n'a pas de jeu validé |
 | QO-M8-05 | Quels comités reçoivent des instantanés signés et à quelle fréquence ? | `qa` | Sur demande ; aucun calendrier imposé |
 
 ## 16. Sources
 M8 ne cite pas de nouvelle source : ses exigences héritées renvoient aux sources du §16 des modules M0, M2, M3 et M7 (consultées le 2026-11-28 par leurs auteurs). Documents internes : `docs/PROMPT_demarrage.md` §3 (demande de Biomed, 2026-11-28) ; `04_registres_transverses.md` §2, §3 et §5.
+
+## 17. Écarts de la construction (v0.2, 2026-11-29)
+- **Permissions d'agrégats** : une permission technique **par module source** (`core.aggregate.read`, `m1.aggregate.read` … `m7.aggregate.read`, comme DC-M2-03) au lieu de `stats.aggregate.read` (DC-M8-02, AM). Les codes de permission de M8 sont `m8.*` (motif des permissions `m<n>.*`).
+- **Faits** : `m8_fact_daily.fact_kind` (type de fait : `m1.cases`, `m0.deadlines`, `ev.<événement>`) remplace `metric_code` (un fait alimente plusieurs indicateurs) ; `pull_id` relie un fait lu à sa lecture d'agrégats (reproductibilité). Les états (`m8_entity_state`) sont convertis en faits `state.<type>` pour le moteur.
+- **Projections** : les consommateurs d'événements de M8 sont hébergés par le processus API (décision 2026-11-29b : « le processus API héberge les consommateurs des modules métier ») ; le code vit sous `apps/api/src/m8-stats/projections/**` au lieu de `apps/worker/src/m8/projections/**`. Le travailleur porte la lecture planifiée des agrégats (`apps/worker/src/m8/pull/**`) et la commande du rapport mensuel (`apps/worker/src/m8/exec-report/**`).
+- **KPI-M8-042** : le rattachement des déviations et CAPA à une PNF n'existe pas dans M7 ; l'indicateur compte les déviations détectées et les CAPA mises en œuvre (exclusion écrite).
+- **KPI-M8-052** : la cause saisie en texte libre n'est pas reprise (risque de renseignement personnel, REQ-M8-001).
+- **KPI-M8-034** : part du segment générique « non disponible » (aucune source de marché).
+- **KPI-M8-007** : taux calculé seulement pour un intervalle entièrement couvert par un jeu d'exposition validé, au prorata des jours (méthode affichée) ; sinon « non disponible ».

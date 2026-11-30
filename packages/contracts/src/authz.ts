@@ -98,7 +98,7 @@ export function permissionPrefixFor(module: ModuleCode): string {
 }
 
 /** Format d'un code de permission : `<core|m1…m7>.<ressource>.<action>`, en `snake_case`. */
-export const PERMISSION_CODE_PATTERN = /^(core|m[1-7])\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/;
+export const PERMISSION_CODE_PATTERN = /^(core|m[1-8])\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/;
 
 /** Schéma d'un code de permission. */
 export const permissionCodeSchema = z

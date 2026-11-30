@@ -10,7 +10,7 @@ import type { EventPrefixEntry, EventRegistryEntry, RetiredEventEntry } from './
 
 /** Empreinte SHA-256 du §3 au moment de la génération. */
 export const EVENT_REGISTRY_SOURCE_SHA256 =
-  '910a25e852af1e21986d572700f1251447a3d092bbfb0e2a887e91940687da81';
+  '12142a4e23674ea6bc20807828f01454f1f5fda4262c74b008c5698482d41056';
 
 /** Préfixes d'événements : un préfixe = un seul module émetteur (§3.1). */
 export const EVENT_PREFIXES: readonly EventPrefixEntry[] = [
@@ -28,6 +28,7 @@ export const EVENT_PREFIXES: readonly EventPrefixEntry[] = [
   { prefix: 'inspection', module: 'm7', schemas: 'm7/*' },
   { prefix: 'privacy', module: 'm7', schemas: 'm7/*' },
   { prefix: 'continuity', module: 'm7', schemas: 'm7/*' },
+  { prefix: 'stats', module: 'm8', schemas: 'm8.ts' },
 ];
 
 /** Registre des événements : émetteur unique et consommateurs (§3.3). */
@@ -84,14 +85,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'core.deadline.met',
     emitter: 'm0',
-    declaredConsumers: ['m7'],
+    declaredConsumers: ['m7', 'm8'],
     announcedConsumers: [],
     payloadSummary: '`{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}`',
   },
   {
     name: 'core.deadline.missed',
     emitter: 'm0',
-    declaredConsumers: ['m1', 'm2', 'm3', 'm4', 'm5', 'm7'],
+    declaredConsumers: ['m1', 'm2', 'm3', 'm4', 'm5', 'm7', 'm8'],
     announcedConsumers: [],
     payloadSummary: '`{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}`',
   },
@@ -105,21 +106,21 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'core.deadline.scheduled',
     emitter: 'm0',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{deadlineId, rule, entity, dueAt}`',
   },
   {
     name: 'core.deadline.superseded',
     emitter: 'm0',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}`',
   },
   {
     name: 'core.deadline.waived',
     emitter: 'm0',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}`',
   },
@@ -154,7 +155,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'core.document_version.status_changed',
     emitter: 'm0',
-    declaredConsumers: ['m7'],
+    declaredConsumers: ['m7', 'm8'],
     announcedConsumers: ['m1', 'm2', 'm4', 'm6'],
     payloadSummary: '`{documentId, versionId, documentType, module, from, to, hashSha256?}`',
   },
@@ -204,7 +205,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'core.presentation.din_status_changed',
     emitter: 'm0',
-    declaredConsumers: ['m2', 'm3', 'm4'],
+    declaredConsumers: ['m2', 'm3', 'm4', 'm8'],
     announcedConsumers: ['m5'],
     payloadSummary: '`{presentationId, din, from, to}`',
   },
@@ -233,7 +234,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'core.signature.applied',
     emitter: 'm0',
-    declaredConsumers: ['m2', 'm5'],
+    declaredConsumers: ['m2', 'm5', 'm8'],
     announcedConsumers: ['m1', 'm4', 'm6'],
     payloadSummary:
       '`{signatureId, target: {kind, id}, meaning, signerUserId, signedAt, signedHash}`',
@@ -346,7 +347,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'homologation.authorization.status_changed',
     emitter: 'm5',
-    declaredConsumers: ['m4'],
+    declaredConsumers: ['m4', 'm8'],
     announcedConsumers: ['m6', 'm7'],
     payloadSummary: '`authorizationId, from, to, at, dossierNumber?`',
   },
@@ -389,14 +390,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'homologation.milestone.completed',
     emitter: 'm5',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`milestoneId, actualEndDate`',
   },
   {
     name: 'homologation.milestone.slipped',
     emitter: 'm5',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary:
       '`milestoneId, planCode, baselineDate, oldForecast, newForecast, varianceDays, critical, wave`',
@@ -425,7 +426,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'homologation.report.approved',
     emitter: 'm5',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`reportId, period, documentVersionId`',
   },
@@ -453,14 +454,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'homologation.standard_clock.exceeded',
     emitter: 'm5',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`authorizationId, standardCode, dueAt, daysOver`',
   },
   {
     name: 'icsr.case.created',
     emitter: 'm1',
-    declaredConsumers: ['m2', 'm3', 'm4'],
+    declaredConsumers: ['m2', 'm3', 'm4', 'm8'],
     announcedConsumers: [],
     payloadSummary:
       '`{caseId, caseNumber, productIds[], day0At, isControlledSubstance, sourceRef?: EntityRef}` (`sourceRef` = issue M3 ou plainte M4)',
@@ -489,7 +490,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'icsr.case.nullified',
     emitter: 'm1',
-    declaredConsumers: ['m2', 'm3'],
+    declaredConsumers: ['m2', 'm3', 'm8'],
     announcedConsumers: [],
     payloadSummary: '`{caseId, masterCaseId?, reasonCode}`',
   },
@@ -504,7 +505,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'icsr.case.special_situation_flagged',
     emitter: 'm1',
-    declaredConsumers: ['m4'],
+    declaredConsumers: ['m4', 'm8'],
     announcedConsumers: ['m2'],
     payloadSummary:
       '`{caseId?, intakeId, intakeReceivedAt, awarenessPartyOrgId, situations[], substanceIds[], rsdSchedules[], batchLots[]}` (`caseId` absent pour une inf…',
@@ -519,14 +520,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'icsr.case.submitted',
     emitter: 'm1',
-    declaredConsumers: ['m7'],
+    declaredConsumers: ['m7', 'm8'],
     announcedConsumers: ['m2'],
     payloadSummary: '`{caseId, versionNo, messageId, submissionId, sentAt, ruleCode, dueAt}`',
   },
   {
     name: 'icsr.case.triaged',
     emitter: 'm1',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m2'],
     payloadSummary: '`{caseId, versionNo, isSerious, isUnexpected, isDomestic, ruleCodes[]}`',
   },
@@ -596,7 +597,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'icsr.message.acknowledged',
     emitter: 'm1',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m2'],
     payloadSummary: '`{messageId, batchCode, messageCode, receiverLocalNo?}`',
   },
@@ -610,7 +611,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'icsr.message.rejected',
     emitter: 'm1',
-    declaredConsumers: ['m7'],
+    declaredConsumers: ['m7', 'm8'],
     announcedConsumers: [],
     payloadSummary: '`{messageId, batchCode, messageCode, errorCount}`',
   },
@@ -680,7 +681,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'literature.article.screened',
     emitter: 'm3',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{articleId, substanceId, level, decision}`',
   },
@@ -695,7 +696,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'literature.case.handed_off',
     emitter: 'm3',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{outcomeId, m1CaseId}`',
   },
@@ -716,7 +717,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'literature.run.completed',
     emitter: 'm3',
-    declaredConsumers: ['m7'],
+    declaredConsumers: ['m7', 'm8'],
     announcedConsumers: ['m2'],
     payloadSummary:
       '`{runId, strategyId, sourceCode, windowFrom, windowTo, reportedCount, retrievedCount, newCount, searchRecordId}`',
@@ -724,7 +725,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'literature.run.failed',
     emitter: 'm3',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{runId, strategyId, sourceCode, attempts, error}` (sans donnée personnelle)',
   },
@@ -738,7 +739,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'literature.strategy.approved',
     emitter: 'm3',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{strategyId, substanceId, version, effectiveFrom, frequencyDays}`',
   },
@@ -773,7 +774,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'quality.capa.closed',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: "voir l'API du module (§7) ; identifiants seulement",
   },
@@ -794,14 +795,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'quality.deviation.opened',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '{deviationId, source}',
   },
   {
     name: 'quality.sop.effective',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '{sopId, versionId, effectiveDate}',
   },
@@ -920,7 +921,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.foreign_action.detected',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{foreignActionId, authorityCode, substanceId, awarenessAt, dueAt}`',
   },
@@ -934,7 +935,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.foreign_action.notified',
     emitter: 'm2',
-    declaredConsumers: ['m7'],
+    declaredConsumers: ['m7', 'm8'],
     announcedConsumers: [],
     payloadSummary: '`{foreignActionId, submissionId, submittedAt, withinDeadline}`',
   },
@@ -990,7 +991,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.report.finalized',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{reportId, documentVersionId, sigChangeConclusion}`',
   },
@@ -1011,7 +1012,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.risk_communication.disseminated',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m4', 'm5'],
     payloadSummary: '`{riskCommId, disseminatedAt, distributionDueAt}`',
   },
@@ -1039,14 +1040,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.rmp_commitment.completed',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{commitmentId, rmpId, kind, dueAt}`',
   },
   {
     name: 'safety.rmp_commitment.overdue',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{commitmentId, rmpId, kind, dueAt}`',
   },
@@ -1060,7 +1061,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.signal.closed',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{signalId, conclusion?, reason?}`',
   },
@@ -1074,7 +1075,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.signal.detected',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{signalId, substanceId, sourceType, sourceRefs}`',
   },
@@ -1088,14 +1089,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'safety.signal.reopened',
     emitter: 'm2',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{signalId, conclusion?, reason?}`',
   },
   {
     name: 'safety.signal.validated',
     emitter: 'm2',
-    declaredConsumers: ['m3'],
+    declaredConsumers: ['m3', 'm8'],
     announcedConsumers: ['m5'],
     payloadSummary: '`{signalId, priority?, rationale}`',
   },
@@ -1114,9 +1115,58 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
     payloadSummary: '`{noticeId, submissionId, submittedAt}`',
   },
   {
+    name: 'stats.exec_report.approved',
+    emitter: 'm8',
+    declaredConsumers: ['m7'],
+    announcedConsumers: [],
+    payloadSummary: '`{reportId, periodMonth, snapshotId}`',
+  },
+  {
+    name: 'stats.exec_report.distributed',
+    emitter: 'm8',
+    declaredConsumers: ['m7'],
+    announcedConsumers: [],
+    payloadSummary: '`{reportId, periodMonth}`',
+  },
+  {
+    name: 'stats.export.generated',
+    emitter: 'm8',
+    declaredConsumers: ['m7'],
+    announcedConsumers: [],
+    payloadSummary: '`{exportId, format, audience, smallCellApplied, fileSha256}`',
+  },
+  {
+    name: 'stats.metric_definition.approved',
+    emitter: 'm8',
+    declaredConsumers: ['m7'],
+    announcedConsumers: [],
+    payloadSummary: '`{code, version, hashSha256}`',
+  },
+  {
+    name: 'stats.snapshot.frozen',
+    emitter: 'm8',
+    declaredConsumers: ['m7'],
+    announcedConsumers: [],
+    payloadSummary: '`{snapshotId, number, asOf, hashSha256}`',
+  },
+  {
+    name: 'stats.snapshot.signed',
+    emitter: 'm8',
+    declaredConsumers: ['m7'],
+    announcedConsumers: [],
+    payloadSummary: '`{snapshotId, number, signatureId}`',
+  },
+  {
+    name: 'stats.snapshot.superseded',
+    emitter: 'm8',
+    declaredConsumers: ['m7'],
+    announcedConsumers: [],
+    payloadSummary: '`{snapshotId, supersededById}`',
+  },
+  {
     name: 'submission.ack.received',
     emitter: 'm6',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{ackId, type, transmissionId?, messageId?, coreId?, officialTimestamp?}`',
   },
@@ -1201,7 +1251,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'submission.hc.validation_rejected',
     emitter: 'm6',
-    declaredConsumers: ['m2'],
+    declaredConsumers: ['m2', 'm8'],
     announcedConsumers: [],
     payloadSummary: '`{submissionId, transmissionId, reportAckId}`',
   },
@@ -1240,7 +1290,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'submission.receipt.confirmed',
     emitter: 'm6',
-    declaredConsumers: ['m0', 'm1', 'm2', 'm4', 'm5', 'm7'],
+    declaredConsumers: ['m0', 'm1', 'm2', 'm4', 'm5', 'm7', 'm8'],
     announcedConsumers: [],
     payloadSummary:
       '`{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** …',
@@ -1294,7 +1344,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'submission.transmission.sent',
     emitter: 'm6',
-    declaredConsumers: ['m0', 'm1', 'm2', 'm4', 'm5'],
+    declaredConsumers: ['m0', 'm1', 'm2', 'm4', 'm5', 'm8'],
     announcedConsumers: [],
     payloadSummary:
       '`{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}`',
@@ -1317,7 +1367,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.complaint.closed',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{complaintId, capaRef?}`',
   },
@@ -1331,7 +1381,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.complaint.received',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{complaintId, number, receivedAt, productPresentationId, lotId?}`',
   },
@@ -1366,7 +1416,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.discontinuation.decided',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m5'],
     payloadSummary: '`{discontinuationId, productPresentationId, discontinuationDate}`',
   },
@@ -1394,7 +1444,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.import.batch_accepted',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '`{batchId, kind, periodStart, periodEnd, periodClosed, facilityLicenceId?}`',
   },
@@ -1408,7 +1458,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.recall.closed',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m5', 'm7'],
     payloadSummary: '`{recallId, at}`',
   },
@@ -1422,7 +1472,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.recall.decided',
     emitter: 'm4',
-    declaredConsumers: ['m5'],
+    declaredConsumers: ['m5', 'm8'],
     announcedConsumers: ['m2'],
     payloadSummary:
       '`{recallId, number, recallClass, decisionAt, lotIds[], productPresentationIds[], causesShortage}`',
@@ -1486,14 +1536,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.rsd_incident.closed',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{incidentId, type, facilityLicenceId, knowledgeAt}`',
   },
   {
     name: 'supply.rsd_incident.detected',
     emitter: 'm4',
-    declaredConsumers: ['m1'],
+    declaredConsumers: ['m1', 'm8'],
     announcedConsumers: ['m7'],
     payloadSummary: '`{incidentId, type, facilityLicenceId, knowledgeAt}`',
   },
@@ -1528,14 +1578,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.rsd_monthly_report.submitted',
     emitter: 'm4',
-    declaredConsumers: ['m7'],
+    declaredConsumers: ['m7', 'm8'],
     announcedConsumers: [],
     payloadSummary: '`{reportId, period, version, isNil, isFinal}`',
   },
   {
     name: 'supply.shortage.confirmed',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m5'],
     payloadSummary: '`{shortageId, productPresentationId, rule, status, at}`',
   },
@@ -1556,7 +1606,7 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'supply.shortage.resolved',
     emitter: 'm4',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: ['m5'],
     payloadSummary: '`{shortageId, productPresentationId, rule, status, at}`',
   },
@@ -1584,21 +1634,21 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'training.assignment.completed',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '{userId, sopVersionId}',
   },
   {
     name: 'training.assignment.created',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '{userId, sopVersionId}',
   },
   {
     name: 'training.assignment.overdue',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '{userId, sopVersionId}',
   },
@@ -1654,14 +1704,14 @@ export const EVENT_REGISTRY: readonly EventRegistryEntry[] = [
   {
     name: 'validation.tests.ingested',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '{commitSha, count, failed}',
   },
   {
     name: 'validation.traceability.generated',
     emitter: 'm7',
-    declaredConsumers: [],
+    declaredConsumers: ['m8'],
     announcedConsumers: [],
     payloadSummary: '{releaseId, stats}',
   },

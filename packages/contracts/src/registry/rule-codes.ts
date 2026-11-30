@@ -10,7 +10,7 @@ import type { RuleRegistryEntry } from './types.js';
 
 /** Empreinte SHA-256 du §2 au moment de la génération. */
 export const RULE_REGISTRY_SOURCE_SHA256 =
-  '27e4e2a52fd4e64bb44762bb0c5f935bcbc9082d06541876028b780fcbe4b830';
+  '714153fabb3ce702d610e55552668878f3d1b9cefa0529b6b10860e58d740aec';
 
 /** Registre des RULE_CODE (une entrée par code ; lignes groupées développées). */
 export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
@@ -2218,5 +2218,18 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     legalBasis: 'RAD C.02.021 à C.02.023 ; RSD art. 87 (décision 2026-11-29-m4-routes-ajoutees)',
     reqs: ['REQ-M4-071'],
     status: 'retention_class',
+  },
+  {
+    row: 168,
+    code: 'M8_EXEC_MONTHLY_REPORT',
+    module: 'm8',
+    isPattern: false,
+    day0: '1er du mois (rapport du mois précédent)',
+    delay: '7 jours civils (paramètre ; aligné sur `M5_MONTHLY_REPORT`)',
+    shape: 'calendar_days',
+    computation: 'calendar_days',
+    legalBasis: 'interne (spec M8 v0.2 §6)',
+    reqs: ['REQ-M8-009'],
+    status: 'active',
   },
 ];

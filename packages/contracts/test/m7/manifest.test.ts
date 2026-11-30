@@ -64,8 +64,8 @@ describe('manifeste M7 et lint des registres', () => {
       .map((e) => e.name)
       .sort();
     expect(m7.M7_SUBSCRIPTIONS.map((s) => s.event).sort()).toEqual(expected);
-    expect(m7.M7_SUBSCRIPTIONS).toHaveLength(69);
-    expect(new Set(m7.M7_SUBSCRIPTIONS.map((s) => s.consumer)).size).toBe(69);
+    expect(m7.M7_SUBSCRIPTIONS).toHaveLength(76);
+    expect(new Set(m7.M7_SUBSCRIPTIONS.map((s) => s.consumer)).size).toBe(76);
   });
 
   it('REQ-M7-033 règles : 17 règles datées, barrières, classe de conservation, règle en attente', () => {

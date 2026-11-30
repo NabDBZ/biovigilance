@@ -396,7 +396,7 @@ export const coreSystemIncidentDetected = defineEvent({
 const taskPayload = z
   .object({
     taskId: uuidSchema,
-    type: z.string().regex(/^(core|m[1-7])\.[a-z0-9_.]+$/),
+    type: z.string().regex(/^(core|m[1-8])\.[a-z0-9_.]+$/),
     entity: entityRefSchema,
     assigneeUserId: uuidSchema.optional(),
     assigneeRole: z

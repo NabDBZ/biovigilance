@@ -39,6 +39,8 @@ Légende : **A** = acceptée ; **AM** = acceptée avec modification ; **R** = re
 | DC-M7-04 | M7 | `Partner.partner_type` + `it_vendor` | **A** | Fournisseurs TI (hébergeur, Microsoft, télécopie) suivis comme partenaires (ententes, REQ-M0-007) | M0 §5.2 ; `02` |
 | DC-M7-05 | M7 | `Submission.authority` + `CAI` | **A** | Avis d'incident de confidentialité à la Commission d'accès à l'information transmis et prouvés par M6 | M0 §5.2 ; `02` ; M7 §11 |
 | DC-M7-06 | M7 | Événement `audit.chain.verification_failed` | **A** (déjà existant) | M0 publie `core.audit.chain_verification_failed` ; nom aligné | M7 §8 |
+| DC-M8-01 (`2026-11-28-m8-prefixe-stats`) | M8 | Préfixe `stats`, règle `M8_EXEC_MONTHLY_REPORT`, 7 événements `stats.*`, permissions `m8.*`, navigation | **A** (2026-11-29) | Spec M8 construite sur la v0.1 proposée (produit fini demandé par Biomed) ; validation de Biomed attendue ; code de module `m8` ajouté (`MODULE_CODES`, énumération `ModuleCode`) | §2 (ligne 168), §3.1, §3.3 ; M8 §6, §8 |
+| DC-M8-02 (`2026-11-28-m8-api-agregats`) | M8 → M0, M2 à M7 | API d'agrégats sans PII, `asOf` reproductible | **AM** (2026-11-29) | Permission technique **par module source** (`core.aggregate.read`, `m2.aggregate.read` … `m7.aggregate.read`, comme `m1.aggregate.read`) au lieu de `stats.aggregate.read` ; contrat commun `aggregateResponseSchema` (`@biovigil/contracts/m8`) | M8 §7 ; routes `/api/v1/m<n>/aggregate/*` |
 
 ### 1.2 Demandes adressées à un autre module
 
@@ -76,7 +78,7 @@ Légende : **A** = acceptée ; **AM** = acceptée avec modification ; **R** = re
 
 **Règles du registre** : (1) le code commence par `CORE_` (M0) ou `M<n>_` (module propriétaire) et il est unique ; (2) une règle est déclarée par un seul module, dans `packages/contracts/src/deadlines/<m>.ts`, et planifiée par lui seul ; (3) les « jours ouvrables » sont comptés en **jours civils** tant que le flag `deadlines.business_days.<RULE_CODE>` n'est pas approuvé (prudence) ; (4) aucun report de fin de semaine ou de jour férié sans flag `deadlines.holiday_extension.<RULE_CODE>` approuvé ; (5) le module propriétaire marque la règle `met` (INT-03). Le détail (rappels, escalade, preuve) reste au §6 de la spec du module. Les lignes ~~barrées~~ sont retirées ; les « classes de conservation » ne sont pas planifiées par le moteur (INT-10) ; les « barrières » bloquent un déploiement sans date d'échéance ; une « action (pas de calcul) » agit sur une autre échéance (ex. fermeture `waived`) et n'est pas planifiée.
 
-Synthèse (vérifiée par `lint:registry`) : **166 lignes** (169 codes : la ligne 77 de M4 regroupe les 3 rapports préliminaires, la ligne 125 de M5 les 2 statistiques RAMQ) — 160 lignes en vigueur, dont 6 classes de conservation, 2 barrières et 1 action (pas de calcul), soit **151 règles datées** ; 6 lignes retirées (doublons, INT-16 et C-03). Par module (lignes / en vigueur / datées) : M0 10 / 6 / 6 ; M1 18 / 18 / 16 ; M2 29 / 29 / 28 ; M3 11 / 11 / 10 (+ 1 renvoi aux règles M1, non compté) ; M4 42 / 41 / 40 ; M5 22 / 22 / 22 ; M6 11 / 11 / 11 ; M7 23 / 22 / 18.
+Synthèse (vérifiée par `lint:registry`) : **167 lignes** (170 codes : la ligne 77 de M4 regroupe les 3 rapports préliminaires, la ligne 125 de M5 les 2 statistiques RAMQ) — 161 lignes en vigueur, dont 6 classes de conservation, 2 barrières et 1 action (pas de calcul), soit **152 règles datées** ; 6 lignes retirées (doublons, INT-16 et C-03). Par module (lignes / en vigueur / datées) : M0 10 / 6 / 6 ; M1 18 / 18 / 16 ; M2 29 / 29 / 28 ; M3 11 / 11 / 10 (+ 1 renvoi aux règles M1, non compté) ; M4 42 / 41 / 40 ; M5 22 / 22 / 22 ; M6 11 / 11 / 11 ; M7 23 / 22 / 18 ; M8 1 / 1 / 1.
 
 **Base légale** : texte abrégé de la colonne « Base » de la REQ citée (spec du module, §2). « interne » = cible fixée par Biomed (SOP), paramétrable, sans base réglementaire.
 
@@ -248,6 +250,7 @@ Synthèse (vérifiée par `lint:registry`) : **166 lignes** (169 codes : la lign
 | 165 | `M7_EFVP_REVIEW` | M7 | Approbation de l'EFVP | 24 mois ou à chaque refonte (interne) | months | interne | — |
 | 166 | `M7_QUALITY_RECORDS_INDEFINITE` | M7 | création de l'enregistrement | Conservation indéterminée avec revue (prudent, QO-64) en attendant la SOP de Biomed | classe de conservation (INT-10) | interne (DECISIONS_2026-11-29b) | — |
 | 167 | `M4_SUPPLY_RETENTION_NO_PURGE` | M4 | création de l'enregistrement | Au moins le plus long de « DLU + 1 an » et « 2 ans » ; aucune purge automatique dans M4 (revue par M7) | classe de conservation (INT-10) | RAD C.02.021 à C.02.023 ; RSD art. 87 (décision 2026-11-29-m4-routes-ajoutees) | M4-071 |
+| 168 | `M8_EXEC_MONTHLY_REPORT` | M8 | 1er du mois (rapport du mois précédent) | 7 jours civils (paramètre ; aligné sur `M5_MONTHLY_REPORT`) | calendar_days | interne (spec M8 v0.2 §6) | M8-009 |
 
 ---
 
@@ -265,6 +268,7 @@ Synthèse (vérifiée par `lint:registry`) : **166 lignes** (169 codes : la lign
 | `homologation`, `regwatch` (ex-`veille.*`) | M5 | `m5/*` |
 | `submission` | M6 | `submission.*` |
 | `validation`, `quality`, `training`, `inspection`, `privacy`, `continuity` | M7 | `m7/*` |
+| `stats` | M8 | `m8.ts` |
 
 ### 3.2 Règles
 1. Nom : `préfixe.entité.verbe_passé`, en anglais, `snake_case`. Un module ne publie que sous ses préfixes (lint M0-59).
@@ -277,7 +281,7 @@ Synthèse (vérifiée par `lint:registry`) : **166 lignes** (169 codes : la lign
 
 ### 3.3 Événements
 
-Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 1 ligne ~~barrée~~, retirée) ; 121 ont au moins un consommateur, 109 sont de traçabilité ; 95 lignes portent des abonnements à ajouter (colonne 4).
+Synthèse (vérifiée par `lint:registry`) : **237 événements** en vigueur (+ 1 ligne ~~barrée~~, retirée) ; 148 ont au moins un consommateur, 89 sont de traçabilité ; 95 lignes portent des abonnements à ajouter (colonne 4).
 
 | Événement | Émetteur | Consommateurs déclarés (§8 du consommateur) | Consommateurs annoncés par l'émetteur seulement : abonnement à ajouter au manifeste du consommateur | Charge utile (sans PII) |
 |---|---|---|---|---|
@@ -288,28 +292,28 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `core.config.changed` | M0 | — | M7 | `{changeRequestId, targetKind, targetKey}` |
 | `core.contracts.released` | M0 | — | — | `{version, changelogUrl, breaking: boolean}` |
 | `core.deadline.escalated` | M0 | M6 | M7 | `{deadlineId, level}` |
-| `core.deadline.met` | M0 | M7 | — | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
-| `core.deadline.missed` | M0 | M1, M2, M3, M4, M5, M7 | — | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
+| `core.deadline.met` | M0 | M7, M8 | — | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
+| `core.deadline.missed` | M0 | M1, M2, M3, M4, M5, M7, M8 | — | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
 | `core.deadline.reminder_sent` | M0 | M1, M6 | — | `{deadlineId, offsetLabel}` |
-| `core.deadline.scheduled` | M0 | — | — | `{deadlineId, rule, entity, dueAt}` |
-| `core.deadline.superseded` | M0 | — | M7 | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
-| `core.deadline.waived` | M0 | — | M7 | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
+| `core.deadline.scheduled` | M0 | M8 | — | `{deadlineId, rule, entity, dueAt}` |
+| `core.deadline.superseded` | M0 | M8 | M7 | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
+| `core.deadline.waived` | M0 | M8 | M7 | `{deadlineId, rule, entity, dueAt, metAt?, lateByMinutes?}` |
 | `core.document.created` | M0 | — | — | `{documentId, number, type, module, links: EntityRef[]}` |
 | `core.document.legal_hold_changed` | M0 | — | M7 | `{holdId, documentIds, placed: boolean}` |
 | `core.document.linked` | M0 | — | — | `{documentId, entity, role}` |
 | `core.document_version.created` | M0 | — | — | `{documentId, versionId, version}` |
-| `core.document_version.status_changed` | M0 | M7 | M1, M2, M4, M6 | `{documentId, versionId, documentType, module, from, to, hashSha256?}` |
+| `core.document_version.status_changed` | M0 | M7, M8 | M1, M2, M4, M6 | `{documentId, versionId, documentType, module, from, to, hashSha256?}` |
 | `core.export.generated` | M0 | — | M7 | `{exportId, kind: 'docx'\|'pdfa'\|'zip'\|'audit'\|'access_report', fileSha256, destinationOrganizationId?}` |
 | `core.import.batch_completed` | M0 | — | M7 | `{batchId, counts, transferRecordDocumentId}` |
 | `core.import.item_confirmed` | M0 | — | M3, M5 | `{itemId, documentId, links}` |
 | `core.inspection.closed` | M0 | — | M7 | `{sessionId, authority}` |
 | `core.inspection.opened` | M0 | — | M7 | `{sessionId, authority}` |
 | `core.person.regulatory_role_changed` | M0 | — | M4, M5 | `{personId, role, change: 'designated'\|'ended', effectiveDate}` |
-| `core.presentation.din_status_changed` | M0 | M2, M3, M4 | M5 | `{presentationId, din, from, to}` |
+| `core.presentation.din_status_changed` | M0 | M2, M3, M4, M8 | M5 | `{presentationId, din, from, to}` |
 | `core.referential.updated` | M0 | M1 | M4, M5 | `{kind, id, changedPaths}` |
 | `core.retention.disposal_executed` | M0 | — | M7 | `{disposalId, documentIds, certificateDocumentId}` |
 | `core.security.privacy_incident_suspected` | M0 | — | M7 | `{signal: 'mass_unmask'\|'mass_export'\|'failed_logins'\|'off_hours_access', userId?, count, windowMinutes}` |
-| `core.signature.applied` | M0 | M2, M5 | M1, M4, M6 | `{signatureId, target: {kind, id}, meaning, signerUserId, signedAt, signedHash}` |
+| `core.signature.applied` | M0 | M2, M5, M8 | M1, M4, M6 | `{signatureId, target: {kind, id}, meaning, signerUserId, signedAt, signedHash}` |
 | `core.signature.invalidated` | M0 | — | — | `{documentVersionId, count, reason}` |
 | `core.system.incident_detected` | M0 | — | M7 | `{component, severity, correlationId}` |
 | `core.task.assigned` | M0 | — | — | `{taskId, type, entity, assigneeUserId?, assigneeRole?}` |
@@ -325,32 +329,32 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `homologation.authorization.created` | M5 | — | — | `authorizationId, subtype, productIds[], presentationIds[], scenario` |
 | `homologation.authorization.issued` | M5 | — | M1, M4 | `authorizationId, subtype, number (DIN ou licence), issuedAt, expiresAt?` |
 | `homologation.authorization.refused` | M5 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `homologation.authorization.status_changed` | M5 | M4 | M6, M7 | `authorizationId, from, to, at, dossierNumber?` |
+| `homologation.authorization.status_changed` | M5 | M4, M8 | M6, M7 | `authorizationId, from, to, at, dossierNumber?` |
 | `homologation.authorization.updated` | M5 | — | — | `authorizationId, subtype, productIds[], presentationIds[], scenario` |
 | `homologation.baseline.created` | M5 | — | M7 | `baselineId, scenario, version` |
 | `homologation.baseline.frozen` | M5 | — | M7 | `baselineId, scenario, version` |
 | `homologation.labelling.updated` | M5 | M1 | M2 | `productId, presentationIds[], documentVersionId, effectiveFrom, trigger (licensor_update\|safety_action)` : monographie ou étiquette Biomed approuvée… |
 | `homologation.licensor_deal.stage_changed` | M5 | — | — | `dealId, productId, from, to` (sans conditions financières) |
-| `homologation.milestone.completed` | M5 | — | — | `milestoneId, actualEndDate` |
-| `homologation.milestone.slipped` | M5 | — | — | `milestoneId, planCode, baselineDate, oldForecast, newForecast, varianceDays, critical, wave` |
+| `homologation.milestone.completed` | M5 | M8 | — | `milestoneId, actualEndDate` |
+| `homologation.milestone.slipped` | M5 | M8 | — | `milestoneId, planCode, baselineDate, oldForecast, newForecast, varianceDays, critical, wave` |
 | `homologation.npv.recalculated` | M5 | — | — | `runId, baseNpv, deltaVsReference, trigger` |
 | `homologation.reference.activated` | M5 | — | — | `kind (fee |
 | `homologation.reference.proposed` | M5 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `homologation.report.approved` | M5 | — | M7 | `reportId, period, documentVersionId` |
+| `homologation.report.approved` | M5 | M8 | M7 | `reportId, period, documentVersionId` |
 | `homologation.report.distributed` | M5 | — | M7 | `reportId, period, documentVersionId` |
 | `homologation.report.drafted` | M5 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `homologation.standard_clock.changed` | M5 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `homologation.standard_clock.exceeded` | M5 | — | M7 | `authorizationId, standardCode, dueAt, daysOver` |
-| `icsr.case.created` | M1 | M2, M3, M4 | — | `{caseId, caseNumber, productIds[], day0At, isControlledSubstance, sourceRef?: EntityRef}` (`sourceRef` = issue M3 ou plainte M4) |
+| `homologation.standard_clock.exceeded` | M5 | M8 | M7 | `authorizationId, standardCode, dueAt, daysOver` |
+| `icsr.case.created` | M1 | M2, M3, M4, M8 | — | `{caseId, caseNumber, productIds[], day0At, isControlledSubstance, sourceRef?: EntityRef}` (`sourceRef` = issue M3 ou plainte M4) |
 | `icsr.case.duplicate_confirmed` | M1 | — | M2 | `{masterCaseId, duplicateCaseId}` |
 | `icsr.case.followup_received` | M1 | — | — | `{caseId, versionNo, significantNewInfo, day0At?}` |
 | `icsr.case.nullification_requested` | M1 | — | M2 | `{caseId, masterCaseId?, reasonCode}` |
-| `icsr.case.nullified` | M1 | M2, M3 | — | `{caseId, masterCaseId?, reasonCode}` |
+| `icsr.case.nullified` | M1 | M2, M3, M8 | — | `{caseId, masterCaseId?, reasonCode}` |
 | `icsr.case.quality_issue_flagged` | M1 | M4 | — | `{caseId, productPresentationId, batchLot, situation: counterfeit\|quality_defect\|expired_product}` |
-| `icsr.case.special_situation_flagged` | M1 | M4 | M2 | `{caseId?, intakeId, intakeReceivedAt, awarenessPartyOrgId, situations[], substanceIds[], rsdSchedules[], batchLots[]}` (`caseId` absent pour une inf… |
+| `icsr.case.special_situation_flagged` | M1 | M4, M8 | M2 | `{caseId?, intakeId, intakeReceivedAt, awarenessPartyOrgId, situations[], substanceIds[], rsdSchedules[], batchLots[]}` (`caseId` absent pour une inf… |
 | `icsr.case.status_changed` | M1 | — | M7 | `{caseId, versionNo, from?, to?, changedSections?}` |
-| `icsr.case.submitted` | M1 | M7 | M2 | `{caseId, versionNo, messageId, submissionId, sentAt, ruleCode, dueAt}` |
-| `icsr.case.triaged` | M1 | — | M2 | `{caseId, versionNo, isSerious, isUnexpected, isDomestic, ruleCodes[]}` |
+| `icsr.case.submitted` | M1 | M7, M8 | M2 | `{caseId, versionNo, messageId, submissionId, sentAt, ruleCode, dueAt}` |
+| `icsr.case.triaged` | M1 | M8 | M2 | `{caseId, versionNo, isSerious, isUnexpected, isDomestic, ruleCodes[]}` |
 | `icsr.case.updated` | M1 | — | M7 | `{caseId, versionNo, from?, to?, changedSections?}` |
 | `icsr.case.version_created` | M1 | — | M7 | `{caseId, versionNo, from?, to?, changedSections?}` |
 | `icsr.case.version_locked` | M1 | M2 | M7 | `{caseId, versionNo, snapshotSha256, meddraVersion, productIds[], ptCodes[]}` |
@@ -361,9 +365,9 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `icsr.intake.received` | M1 | — | — | `{intakeId, channel, receivedAt, awarenessPartyOrgId}` |
 | `icsr.intake.validated` | M1 | — | — | `{intakeId, day0At}` |
 | `icsr.meddra_version.activated` | M1 | — | M2, M3 | `{version, previousVersion}` |
-| `icsr.message.acknowledged` | M1 | — | M2 | `{messageId, batchCode, messageCode, receiverLocalNo?}` |
+| `icsr.message.acknowledged` | M1 | M8 | M2 | `{messageId, batchCode, messageCode, receiverLocalNo?}` |
 | `icsr.message.generated` | M1 | — | M7 | `{messageId, caseId, format, profile, errorCount}` |
-| `icsr.message.rejected` | M1 | M7 | — | `{messageId, batchCode, messageCode, errorCount}` |
+| `icsr.message.rejected` | M1 | M7, M8 | — | `{messageId, batchCode, messageCode, errorCount}` |
 | `icsr.message.submission_requested` | M1 | — | M7 | `{messageId, caseId, destination, attachmentId, sha256, submissionId}` |
 | `icsr.message.validated` | M1 | — | M7 | `{messageId, caseId, format, profile, errorCount}` |
 | `icsr.message.validation_failed` | M1 | — | M7 | `{messageId, caseId, format, profile, errorCount}` |
@@ -373,24 +377,24 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `inspection.observation.recorded` | M7 | — | — | {inspectionId, riskLevel, category} |
 | `inspection.session.revoked` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `inspection.session.started` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `literature.article.screened` | M3 | — | — | `{articleId, substanceId, level, decision}` |
+| `literature.article.screened` | M3 | M8 | — | `{articleId, substanceId, level, decision}` |
 | `literature.asr_finding.recorded` | M3 | M2 | — | `{outcomeId, articleId, substanceId, type, summary, citation, publicationDate}` |
-| `literature.case.handed_off` | M3 | — | M7 | `{outcomeId, m1CaseId}` |
+| `literature.case.handed_off` | M3 | M8 | M7 | `{outcomeId, m1CaseId}` |
 | `literature.case.identified` | M3 | — | — | `{outcomeId, articleId, substanceId, day0, day0Basis, presumedOwnProduct}` |
 | `literature.period_summary.ready` | M3 | — | M2 | `{substanceId, from, to, coverageOk, documentVersionId}` |
-| `literature.run.completed` | M3 | M7 | M2 | `{runId, strategyId, sourceCode, windowFrom, windowTo, reportedCount, retrievedCount, newCount, searchRecordId}` |
-| `literature.run.failed` | M3 | — | — | `{runId, strategyId, sourceCode, attempts, error}` (sans donnée personnelle) |
+| `literature.run.completed` | M3 | M7, M8 | M2 | `{runId, strategyId, sourceCode, windowFrom, windowTo, reportedCount, retrievedCount, newCount, searchRecordId}` |
+| `literature.run.failed` | M3 | M8 | — | `{runId, strategyId, sourceCode, attempts, error}` (sans donnée personnelle) |
 | `literature.signal_candidate.raised` | M3 | M2 | — | `{outcomeId, articleId, substanceId, meddraPtCode?, summary, citation}` |
-| `literature.strategy.approved` | M3 | — | M7 | `{strategyId, substanceId, version, effectiveFrom, frequencyDays}` |
+| `literature.strategy.approved` | M3 | M8 | M7 | `{strategyId, substanceId, version, effectiveFrom, frequencyDays}` |
 | `privacy.efvp.approved` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `privacy.incident.reported` | M7 | — | — | {incidentId} |
 | `privacy.incident.serious_harm_assessed` | M7 | — | — | {incidentId} |
 | `quality.audit.finding_created` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `quality.capa.closed` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
+| `quality.capa.closed` | M7 | M8 | — | voir l'API du module (§7) ; identifiants seulement |
 | `quality.capa.due_soon` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `quality.change.status_changed` | M7 | — | — | {changeId, from, to} |
-| `quality.deviation.opened` | M7 | — | — | {deviationId, source} |
-| `quality.sop.effective` | M7 | — | — | {sopId, versionId, effectiveDate} |
+| `quality.deviation.opened` | M7 | M8 | — | {deviationId, source} |
+| `quality.sop.effective` | M7 | M8 | — | {sopId, versionId, effectiveDate} |
 | `regwatch.alert.raised` | M5 | — | — | `alertId, type, severity, entityRef, decision?` |
 | `regwatch.alert.triaged` | M5 | — | — | `alertId, type, severity, entityRef, decision?` |
 | `regwatch.cv_extract.loaded` | M5 | M1, M2 | — | `runId, coverageTo, objectKey` |
@@ -407,9 +411,9 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `regwatch.search.recorded` | M5 | — | M7 | `searchRecordId, sourceDetail, performedBy` |
 | `regwatch.shortage.detected` | M5 | M4 | — | `reportId, kind, din, status, matchedRole` |
 | `safety.detection.completed` | M2 | — | — | `{runId, ruleId, substanceId, candidates}` |
-| `safety.foreign_action.detected` | M2 | — | — | `{foreignActionId, authorityCode, substanceId, awarenessAt, dueAt}` |
+| `safety.foreign_action.detected` | M2 | M8 | — | `{foreignActionId, authorityCode, substanceId, awarenessAt, dueAt}` |
 | `safety.foreign_action.follow_up_sent` | M2 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `safety.foreign_action.notified` | M2 | M7 | — | `{foreignActionId, submissionId, submittedAt, withinDeadline}` |
+| `safety.foreign_action.notified` | M2 | M7, M8 | — | `{foreignActionId, submissionId, submittedAt, withinDeadline}` |
 | `safety.foreign_action.triaged` | M2 | M4 | — | `{foreignActionId, applicability, gmpOrQuality}` |
 | `safety.foreign_watch.completed` | M2 | — | M7 | `{runId, authorityCode, status, itemsMatched}` |
 | `safety.hc_request.received` | M2 | — | M5 | `{hcRequestId, type, legalBasis, dueAt, dueIsProvisional}` |
@@ -417,25 +421,32 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `safety.report.compiled` | M2 | — | M7 | `{reportId, snapshotId, intervalCaseCount, sha256}` |
 | `safety.report.data_locked` | M2 | M3 | — | `{reportId, substanceId, periodStart, periodEnd, lockedAt}` |
 | `safety.report.final` | M2 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `safety.report.finalized` | M2 | — | M7 | `{reportId, documentVersionId, sigChangeConclusion}` |
+| `safety.report.finalized` | M2 | M8 | M7 | `{reportId, documentVersionId, sigChangeConclusion}` |
 | `safety.report.scheduled` | M2 | — | — | `{reportId, substanceId, periodStart, periodEnd, dlp}` |
 | `safety.report.submission_requested` | M2 | — | M7 | `{reportId, hcRequestId, documentVersionIds[], submissionId}` |
-| `safety.risk_communication.disseminated` | M2 | — | M4, M5 | `{riskCommId, disseminatedAt, distributionDueAt}` |
+| `safety.risk_communication.disseminated` | M2 | M8 | M4, M5 | `{riskCommId, disseminatedAt, distributionDueAt}` |
 | `safety.risk_communication.distribution_reported` | M2 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `safety.rmp.accepted` | M2 | — | M5 | `{rmpId, versionLabel, submissionId?}` |
 | `safety.rmp.submitted` | M2 | — | M5 | `{rmpId, versionLabel, submissionId?}` |
-| `safety.rmp_commitment.completed` | M2 | — | — | `{commitmentId, rmpId, kind, dueAt}` |
-| `safety.rmp_commitment.overdue` | M2 | — | — | `{commitmentId, rmpId, kind, dueAt}` |
+| `safety.rmp_commitment.completed` | M2 | M8 | — | `{commitmentId, rmpId, kind, dueAt}` |
+| `safety.rmp_commitment.overdue` | M2 | M8 | — | `{commitmentId, rmpId, kind, dueAt}` |
 | `safety.signal.assessed` | M2 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `safety.signal.closed` | M2 | — | M7 | `{signalId, conclusion?, reason?}` |
+| `safety.signal.closed` | M2 | M8 | M7 | `{signalId, conclusion?, reason?}` |
 | `safety.signal.decided` | M2 | — | M4, M5 | `{signalId, conclusion, actions[{type, dueAt}]}` |
-| `safety.signal.detected` | M2 | — | — | `{signalId, substanceId, sourceType, sourceRefs}` |
+| `safety.signal.detected` | M2 | M8 | — | `{signalId, substanceId, sourceType, sourceRefs}` |
 | `safety.signal.not_validated` | M2 | — | M3, M5 | `{signalId, priority?, rationale}` |
-| `safety.signal.reopened` | M2 | — | M7 | `{signalId, conclusion?, reason?}` |
-| `safety.signal.validated` | M2 | M3 | M5 | `{signalId, priority?, rationale}` |
+| `safety.signal.reopened` | M2 | M8 | M7 | `{signalId, conclusion?, reason?}` |
+| `safety.signal.validated` | M2 | M3, M8 | M5 | `{signalId, priority?, rationale}` |
 | `safety.significant_change.concluded` | M2 | — | M5 | `{noticeId, substanceId, origin, conclusionAt, dueAt}` |
 | `safety.significant_change.notified` | M2 | — | M7 | `{noticeId, submissionId, submittedAt}` |
-| `submission.ack.received` | M6 | — | — | `{ackId, type, transmissionId?, messageId?, coreId?, officialTimestamp?}` |
+| `stats.exec_report.approved` | M8 | M7 | — | `{reportId, periodMonth, snapshotId}` |
+| `stats.exec_report.distributed` | M8 | M7 | — | `{reportId, periodMonth}` |
+| `stats.export.generated` | M8 | M7 | — | `{exportId, format, audience, smallCellApplied, fileSha256}` |
+| `stats.metric_definition.approved` | M8 | M7 | — | `{code, version, hashSha256}` |
+| `stats.snapshot.frozen` | M8 | M7 | — | `{snapshotId, number, asOf, hashSha256}` |
+| `stats.snapshot.signed` | M8 | M7 | — | `{snapshotId, number, signatureId}` |
+| `stats.snapshot.superseded` | M8 | M7 | — | `{snapshotId, supersededById}` |
+| `submission.ack.received` | M6 | M8 | — | `{ackId, type, transmissionId?, messageId?, coreId?, officialTimestamp?}` |
 | `submission.certificate.expiring` | M6 | — | — | `{certificateId, notAfter, daysLeft}` |
 | `submission.certificate.registered` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.channel.mode_changed` | M6 | — | — | `{channel, authority?, outageId?, mode?}` |
@@ -447,37 +458,37 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `submission.dossier_id.requested` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.e2b.ack_received` | M6 | M1 | — | `{submissionId, icsrMessageId, ackCode, ackFileId, ackId?, hcOfficialReceiptAt?}` (pas de PII) : consommé par M1 ; contenu par `GET /api/v1/m6/acks/{ackId}/content` (décision 2026-11-29b) |
 | `submission.enrollment.status_changed` | M6 | — | — | `{kind, environment, status}` |
-| `submission.hc.validation_rejected` | M6 | M2 | — | `{submissionId, transmissionId, reportAckId}` |
+| `submission.hc.validation_rejected` | M6 | M2, M8 | — | `{submissionId, transmissionId, reportAckId}` |
 | `submission.package.assembled` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.signed` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.validated` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
 | `submission.package.validation_failed` | M6 | — | — | `{packageId, submissionId, packageVersion, errorCount?, warningCount?, archiveSha256?}` |
-| `submission.receipt.confirmed` | M6 | M0, M1, M2, M4, M5, M7 | — | `{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** … |
+| `submission.receipt.confirmed` | M6 | M0, M1, M2, M4, M5, M7, M8 | — | `{submissionId, transmissionId, sourceModule, sourceRef, deadlineId?, hcOfficialReceiptAt, deemedReceiptDate, channel}` : le **module propriétaire** … |
 | `submission.reconciliation.reviewed` | M6 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `submission.request.received` | M6 | — | — | `{submissionId, authority, sourceModule, sourceRef, deadlineId?}` |
 | `submission.transmission.cancelled` | M6 | — | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |
 | `submission.transmission.failed` | M6 | M1, M4 | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |
 | `submission.transmission.fallback_started` | M6 | — | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |
 | `submission.transmission.queued` | M6 | — | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |
-| `submission.transmission.sent` | M6 | M0, M1, M2, M4, M5 | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |
+| `submission.transmission.sent` | M6 | M0, M1, M2, M4, M5, M8 | — | `{transmissionId, submissionId, channel, mode, environment, attempt, sentAt?, errorCode?}` |
 | `supply.authority_request.received` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.complaint.adverse_event_detected` | M4 | M1, M2 | — | `{complaintId, number, receivedAt (jour 0 M1), productPresentationId, lotId?}` |
-| `supply.complaint.closed` | M4 | — | M7 | `{complaintId, capaRef?}` |
+| `supply.complaint.closed` | M4 | M8 | M7 | `{complaintId, capaRef?}` |
 | `supply.complaint.licensor_notified` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.complaint.received` | M4 | — | — | `{complaintId, number, receivedAt, productPresentationId, lotId?}` |
+| `supply.complaint.received` | M4 | M8 | — | `{complaintId, number, receivedAt, productPresentationId, lotId?}` |
 | `supply.complaint.triaged` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.destruction.authorized` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.destruction.recorded` | M4 | — | — | `{destructionId, lines:[{lotId, qtyUnits}]}` |
 | `supply.destruction.requested` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.discontinuation.decided` | M4 | — | M5 | `{discontinuationId, productPresentationId, discontinuationDate}` |
+| `supply.discontinuation.decided` | M4 | M8 | M5 | `{discontinuationId, productPresentationId, discontinuationDate}` |
 | `supply.discontinuation.minister_notified` | M4 | — | M5 | `{discontinuationId, productPresentationId, discontinuationDate}` |
 | `supply.discontinuation.posted` | M4 | — | M5 | `{discontinuationId, productPresentationId, discontinuationDate}` |
 | `supply.hha.decided` | M4 | — | M2 | `{hhaId, decision, proposedClass?, decidedAt}` |
-| `supply.import.batch_accepted` | M4 | — | — | `{batchId, kind, periodStart, periodEnd, periodClosed, facilityLicenceId?}` |
+| `supply.import.batch_accepted` | M4 | M8 | — | `{batchId, kind, periodStart, periodEnd, periodClosed, facilityLicenceId?}` |
 | `supply.import.batch_received` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.recall.closed` | M4 | — | M5, M7 | `{recallId, at}` |
+| `supply.recall.closed` | M4 | M8 | M5, M7 | `{recallId, at}` |
 | `supply.recall.consignee_updated` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.recall.decided` | M4 | M5 | M2 | `{recallId, number, recallClass, decisionAt, lotIds[], productPresentationIds[], causesShortage}` |
+| `supply.recall.decided` | M4 | M5, M8 | M2 | `{recallId, number, recallClass, decisionAt, lotIds[], productPresentationIds[], causesShortage}` |
 | `supply.recall.ended` | M4 | — | M5, M7 | `{recallId, at}` |
 | `supply.recall.hc_report_prepared` | M4 | — | M7 | `{recallId, reportType, documentVersionId, deadlineId, submissionId}` |
 | `supply.recall.launched` | M4 | — | M5, M7 | `{recallId, at}` |
@@ -486,23 +497,23 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `supply.return.disposed` | M4 | — | — | `{returnId, disposition}` |
 | `supply.return.received` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.rsd_count.signed` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.rsd_incident.closed` | M4 | — | M7 | `{incidentId, type, facilityLicenceId, knowledgeAt}` |
-| `supply.rsd_incident.detected` | M4 | M1 | M7 | `{incidentId, type, facilityLicenceId, knowledgeAt}` |
+| `supply.rsd_incident.closed` | M4 | M8 | M7 | `{incidentId, type, facilityLicenceId, knowledgeAt}` |
+| `supply.rsd_incident.detected` | M4 | M1, M8 | M7 | `{incidentId, type, facilityLicenceId, knowledgeAt}` |
 | `supply.rsd_incident.police_reported` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.rsd_incident.qualified` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.rsd_incident.reported` | M4 | — | M7 | `{incidentId, type, facilityLicenceId, knowledgeAt}` |
 | `supply.rsd_monthly_report.generated` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `supply.rsd_monthly_report.submitted` | M4 | M7 | — | `{reportId, period, version, isNil, isFinal}` |
-| `supply.shortage.confirmed` | M4 | — | M5 | `{shortageId, productPresentationId, rule, status, at}` |
+| `supply.rsd_monthly_report.submitted` | M4 | M7, M8 | — | `{reportId, period, version, isNil, isFinal}` |
+| `supply.shortage.confirmed` | M4 | M8 | M5 | `{shortageId, productPresentationId, rule, status, at}` |
 | `supply.shortage.dismissed` | M4 | — | M5 | `{shortageId, productPresentationId, rule, status, at}` |
 | `supply.shortage.posted` | M4 | M5 | — | `{shortageId, productPresentationId, rule, status, at}` |
-| `supply.shortage.resolved` | M4 | — | M5 | `{shortageId, productPresentationId, rule, status, at}` |
+| `supply.shortage.resolved` | M4 | M8 | M5 | `{shortageId, productPresentationId, rule, status, at}` |
 | `supply.shortage.update_required` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `supply.shortage.updated` | M4 | — | M5 | `{shortageId, productPresentationId, rule, status, at}` |
 | `supply.written_order.signed` | M4 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `training.assignment.completed` | M7 | — | — | {userId, sopVersionId} |
-| `training.assignment.created` | M7 | — | — | {userId, sopVersionId} |
-| `training.assignment.overdue` | M7 | — | — | {userId, sopVersionId} |
+| `training.assignment.completed` | M7 | M8 | — | {userId, sopVersionId} |
+| `training.assignment.created` | M7 | M8 | — | {userId, sopVersionId} |
+| `training.assignment.overdue` | M7 | M8 | — | {userId, sopVersionId} |
 | `training.matrix.updated` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `validation.connector.qualified` | M7 | M6 | — | {channel, authority, environment, validationRecordId} |
 | `validation.periodic_review.completed` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
@@ -510,8 +521,8 @@ Synthèse (vérifiée par `lint:registry`) : **230 événements** en vigueur (+ 
 | `validation.release.created` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
 | `validation.requirement.changed` | M7 | — | — | {code, change: added\|changed\|withdrawn, specGitBlob} |
 | `validation.system.updated` | M7 | — | — | voir l'API du module (§7) ; identifiants seulement |
-| `validation.tests.ingested` | M7 | — | — | {commitSha, count, failed} |
-| `validation.traceability.generated` | M7 | — | — | {releaseId, stats} |
+| `validation.tests.ingested` | M7 | M8 | — | {commitSha, count, failed} |
+| `validation.traceability.generated` | M7 | M8 | — | {releaseId, stats} |
 
 ---
 
@@ -529,7 +540,8 @@ Format `REQ-M<n>-NNN`, défini une seule fois dans le §2 de la spec du module ;
 | M5 Homologations | 28 | REQ-M5-001 à 028 | — | 18 | 7 | 3 |
 | M6 Soumissions | 37 | REQ-M6-001 à 037 | — | 28 | 4 | 5 |
 | M7 Qualité et validation | 42 | REQ-M7-001 à 042 | — | 42 | 0 | 0 |
-| **Total** | **336** | | | **286** | **33** | **17** |
+| M8 Statistiques | 12 | REQ-M8-001 à 012 | — | 0 | 0 | 12 (9 héritées, 3 internes) |
+| **Total** | **348** | | | **286** | **33** | **29** |
 
 Règles : un REQ n'est jamais renuméroté ; un REQ retiré est marqué `retiré` (la matrice M7 le garde) ; tout test d'acceptation porte au moins une étiquette `@REQ-…` ; la barrière CI de M7 (M7-07) échoue si un REQ `confirmé` n'a aucun test.
 
@@ -607,33 +619,6 @@ Toutes les corrections sont ciblées (pas de réécriture de module). Les script
 
 ---
 
-## 7. Ajouts proposés pour M8 — Statistiques (en attente d'approbation de Biomed)
+## 7. Activation de M8 — Statistiques (2026-11-29)
 
-> Ajout du 2026-11-28 (`modules/M8_statistiques.md`, v0.1). **Non actif** tant que la spec M8 n'est pas approuvée : le lint des registres (M0-59) ne lit pas encore cette section. À l'approbation, ces lignes sont déplacées aux §2, §3.1 et §3.3 et transcrites par le lot M8-01.
-
-### 7.1 Préfixe
-| Préfixe | Module | Schémas |
-|---|---|---|
-| `stats` | M8 | `m8.ts` |
-
-### 7.2 Règle d'échéance
-| RULE_CODE | Module | Jour 0 | Délai | Forme de calcul | Base légale | REQ |
-|---|---|---|---|---|---|---|
-| `M8_EXEC_MONTHLY_REPORT` | M8 | 1er du mois | 7 jours civils (paramètre) | calendar_days | interne | M8-009 |
-
-### 7.3 Événements publiés (traçabilité ; consommateur annoncé : M7)
-| Événement | Émetteur | Consommateurs déclarés | Consommateurs annoncés | Charge utile (sans PII) |
-|---|---|---|---|---|
-| `stats.export.generated` | M8 | — | M7 | `{exportId, format, audience, smallCellApplied, fileSha256}` |
-| `stats.snapshot.frozen` | M8 | — | M7 | `{snapshotId, number, asOf, hashSha256}` |
-| `stats.snapshot.signed` | M8 | — | M7 | `{snapshotId, number, signatureId}` |
-| `stats.snapshot.superseded` | M8 | — | M7 | `{snapshotId, supersededById}` |
-| `stats.exec_report.approved` | M8 | — | M7 | `{reportId, periodMonth, snapshotId}` |
-| `stats.exec_report.distributed` | M8 | — | M7 | `{reportId, periodMonth}` |
-| `stats.metric_definition.approved` | M8 | — | M7 | `{code, version, hashSha256}` |
-
-### 7.4 Événements consommés par M8
-Liste au §8 de `M8_statistiques.md` (61 événements existants de M0 à M7). À l'approbation, M8 est ajouté à la colonne « Consommateurs déclarés » de chaque ligne du §3.3.
-
-### 7.5 REQ et rôles
-REQ-M8-001 à 012 (12 ; 0 confirmé, 9 hérités, 3 internes). Matrice : `executive_reader` = L (tableaux M8, petits nombres masqués) ; détail au §4 de la spec M8.
+> Les ajouts proposés le 2026-11-28 pour M8 (`modules/M8_statistiques.md`, v0.1) sont **en vigueur** depuis le 2026-11-29 (spec M8 v0.2, construite sur la v0.1 proposée ; validation de Biomed attendue ; décisions DC-M8-01 et DC-M8-02 au §1.1). Ils ont été déplacés : préfixe `stats` au §3.1, règle `M8_EXEC_MONTHLY_REPORT` au §2 (ligne 168), 7 événements `stats.*` au §3.3 (traçabilité ; abonnement déclaré par M7), M8 ajouté à la colonne « Consommateurs déclarés » des 58 événements de M8 §8 ; REQ-M8-001 à 012 au §4. Matrice : `executive_reader` = L (tableaux M8, petits nombres masqués) ; détail au §4 de la spec M8.

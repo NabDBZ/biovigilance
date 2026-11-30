@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/tools-traceability
 
+## Non publié
+
+### [M8-01] M8 dans le périmètre
+
+- `DEFAULT_SCOPE` couvre M0 à M8 (spec M8 v0.2 en vigueur, 2026-11-29) ; `DEFAULT_EXCLUDED` est vide.
+
 ## 0.1.0 — 2026-11-29
 
 ### [M7-05] Analyseur de REQ

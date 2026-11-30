@@ -166,6 +166,17 @@ export const M7_SUBSCRIPTIONS: readonly EventSubscriptionDef[] = [
   { consumer: 'm7.supply_rsd_incident_closed', event: 'supply.rsd_incident.closed' },
   { consumer: 'm7.supply_rsd_incident_detected', event: 'supply.rsd_incident.detected' },
   { consumer: 'm7.supply_rsd_incident_reported', event: 'supply.rsd_incident.reported' },
+  // Traçabilité de M8 (annoncés par M8, DC-M8-01, 2026-11-29) : 7
+  { consumer: 'm7.stats_export_generated', event: 'stats.export.generated' },
+  { consumer: 'm7.stats_snapshot_frozen', event: 'stats.snapshot.frozen' },
+  { consumer: 'm7.stats_snapshot_signed', event: 'stats.snapshot.signed' },
+  { consumer: 'm7.stats_snapshot_superseded', event: 'stats.snapshot.superseded' },
+  { consumer: 'm7.stats_exec_report_approved', event: 'stats.exec_report.approved' },
+  { consumer: 'm7.stats_exec_report_distributed', event: 'stats.exec_report.distributed' },
+  {
+    consumer: 'm7.stats_metric_definition_approved',
+    event: 'stats.metric_definition.approved',
+  },
 ];
 
 function task(code: string, defaultRole: string): TaskTypeDef {

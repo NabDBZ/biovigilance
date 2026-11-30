@@ -85,7 +85,7 @@ export function tableRows(text: string, headerStart: string): string[][] {
 }
 
 function toModule(cell: string, context: string): ModuleCode {
-  const m = /^M([0-7])\b/.exec(cell.trim());
+  const m = /^M([0-8])\b/.exec(cell.trim());
   if (!m) throw new RegistryParseError(`module illisible « ${cell} » (${context})`);
   return `m${m[1]}` as ModuleCode;
 }

@@ -91,7 +91,7 @@ export class InMemoryNotificationService implements NotificationService {
 
   /** Déclare un gabarit. */
   registerTemplate(t: NotificationTemplateDef): void {
-    if (!/^(core|m[1-7])\.[a-z0-9_.]+$/.test(t.code)) {
+    if (!/^(core|m[1-8])\.[a-z0-9_.]+$/.test(t.code)) {
       fail('VALIDATION', 'notifications.errors.template_code', { template: t.code });
     }
     this.templates.set(t.code, structuredClone(t));
