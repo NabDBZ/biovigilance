@@ -2,6 +2,35 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — M0-36 à M0-39 Import de la documentation antérieure (2026-11-29)
+
+- `./import` : `PrismaImportService` (contrat `ImportService`) — lots `BIO-IMP-…`, ingestion
+  (SHA-256 vérifié, doublons liés, antivirus `VirusScanner` avec doublure EICAR, extraction
+  `TextExtractor` avec doublure, OCR `OcrEngine` avec doublure `FixedOcrEngine`, détection de la
+  langue, ZIP décompressé par `safeUnzip` (bombe, traversée, nombre d'entrées), courriels EML
+  décomposés en items enfants (`parseEml` ; MSG derrière `MsgParser`), heuristiques PII,
+  suggestions DIN/produit/DCI/partenaire), confirmation en document `imported` (PII suspectées →
+  `restricted_pii` exigé ; texte indexé après confirmation seulement), exclusion motivée, clôture
+  avec procès-verbal de transfert (comptes et hachages, signature `reviewed` par l'AQ).
+
+## Non publié — M0-31 à M0-34 Suivi, collaboration, comparaison, gabarits (2026-11-29)
+
+- **M0-31** `editor/track-changes` et `editor/comments` (extensions maison MIT, QO-53) : marques
+  `insertion`/`deletion` (auteur, nom, horodatage UTC), mode suivi (`TrackChanges`, saisie
+  marquée, Retour arrière/Suppr marquent la suppression), `listSuggestions`,
+  `resolveSuggestion`, `resolveAll` ; marque `commentAnchor` et `commentAnchors`. Ajoutées au
+  jeu d'extensions (validation serveur). `DocumentEditor` : prop `suggestions` (mode suivi, liste
+  attribuée, Accepter/Refuser). `submitForReview` refuse aussi un fil de commentaires ouvert
+  (`core.documents.errors.unresolvedComments`).
+- **M0-32** `./editor/collab` : conversion `yjs_state` ↔ JSON TipTap (`yStateFromJson`,
+  `jsonFromYDoc`, fragment `default`). Dépendances `yjs`, `y-prosemirror`, `y-protocols` (MIT).
+- **M0-33** `./diff` : `compareContents` (blocs alignés, modifications appariées, champs
+  fusionnés) ; `./diff/words` : `wordDiff`, `lcs` (sans dépendance, navigateur) ;
+  `PrismaDocumentService.compare`.
+- **M0-34** `templates/core/` : 10 gabarits du §10.1 en FR et EN (JSON TipTap) et
+  `catalogue.json` (plans de signature) ; `./templates` : `coreTemplateCatalogue`,
+  `coreTemplateContent`, `seedCoreTemplates`.
+
 ## Non publié — M0-28 Paquets et garde de transfert ; M0-29 Conservation et destruction (2026-11-29)
 
 - `./package` : `PrismaTransferGuard` (contrat `TransferGuard` ; PII vers une organisation hors

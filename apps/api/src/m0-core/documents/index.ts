@@ -25,6 +25,8 @@ import {
 import { PrismaDesignationResolver } from '@biovigil/identity/authz';
 import type { PrismaClient } from '@prisma/client';
 import type { PlatformServices } from '../platform/index.js';
+import { DocumentCompareController } from './compare.controller.js';
+import { TemplateCatalogueController } from './template-catalogue.controller.js';
 import { DocumentsController } from './documents.controller.js';
 import { DocumentExportsController } from './exports.controller.js';
 import { DocumentLifecycleController } from './lifecycle.controller.js';
@@ -43,6 +45,7 @@ export { DocumentsController } from './documents.controller.js';
 export { DocumentExportsController } from './exports.controller.js';
 export { DocumentLifecycleController } from './lifecycle.controller.js';
 export { TemplatesController } from './templates.controller.js';
+export { TEMPLATE_CATALOGUE_ROUTES } from './template-catalogue.controller.js';
 export * from './merge-sources.js';
 export * from './tokens.js';
 
@@ -165,6 +168,9 @@ export class ApiDocumentsModule {
       // Global : le cycle de vie est injecté par le module des signatures (`DOCUMENT_LIFECYCLE`).
       global: true,
       controllers: [
+        // Avant `DocumentsController` : `document-versions/compare` est un chemin statique.
+        DocumentCompareController,
+        TemplateCatalogueController,
         DocumentsController,
         DocumentLifecycleController,
         TemplatesController,

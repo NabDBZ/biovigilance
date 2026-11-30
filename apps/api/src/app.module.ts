@@ -24,6 +24,7 @@ import { ApiFilesModule } from './m0-core/files/index.js';
 import { ManifestRegistry } from './m0-core/manifest-loader/index.js';
 import type { PlatformServices } from './m0-core/platform/index.js';
 import {
+  TEMPLATE_CATALOGUE_ROUTES,
   ApiDocumentsModule,
   createDocumentsServices,
   type DocumentsOptions,
@@ -42,8 +43,15 @@ import { createDeadlinesServices, deadlinesModules } from './m0-core/deadlines/i
 import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.js';
 import { AccessReportModule } from './m0-core/access-report/index.js';
 import { SearchApiModule } from './m0-core/search/index.js';
+import { apiLogger } from './m0-core/health/index.js';
 import { INSPECTION_EXTRA_ROUTES, InspectionApiModule } from './m0-core/inspection/index.js';
 import { RETENTION_EXTRA_ROUTES, RetentionApiModule } from './m0-core/retention/index.js';
+import { CommentsApiModule } from './m0-core/comments/index.js';
+import {
+  IMPORT_EXTRA_ROUTES,
+  ImportsApiModule,
+  type ImportAdapters,
+} from './m0-core/imports/index.js';
 import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
 import { PrismaSearchRecordService } from './m0-core/search-records/index.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
@@ -113,6 +121,8 @@ export interface ApiAppOptions {
    * `false` pour ne pas la monter.
    */
   search?: boolean;
+  /** Adaptateurs de l'import (antivirus, extraction, OCR, MSG) ; doublures par défaut. */
+  importAdapters?: ImportAdapters;
 }
 
 /** Module racine. */
@@ -252,6 +262,8 @@ export class AppModule {
             ...(documents ? m0Api.M0_VERSION_CONTENT_ROUTES : []),
             ...(platform && options.db ? INSPECTION_EXTRA_ROUTES : []),
             ...(documents ? RETENTION_EXTRA_ROUTES : []),
+            ...(documents ? TEMPLATE_CATALOGUE_ROUTES : []),
+            ...(documents ? IMPORT_EXTRA_ROUTES : []),
             ...modules.flatMap((m) => m.routes ?? []),
           ],
           ...(options.authz ? { authz: options.authz } : {}),
@@ -267,6 +279,19 @@ export class AppModule {
         ...(documents ? [ApiDocumentsModule.forRoot(documents)] : []),
         ...(documents && platform && options.db
           ? [
+              ImportsApiModule.forRoot({
+                db: options.db,
+                platform,
+                repository: documents.repository,
+                ...(options.importAdapters ? { adapters: options.importAdapters } : {}),
+                ...(options.now ? { now: options.now } : {}),
+              }),
+              CommentsApiModule.forRoot({
+                db: options.db,
+                audit: platform.audit,
+                repository: documents.repository,
+                ...(options.now ? { now: options.now } : {}),
+              }),
               RetentionApiModule.forRoot({
                 db: options.db,
                 platform,
@@ -316,7 +341,7 @@ export async function createApiApplication(
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule.forRoot(options),
     new FastifyAdapter({ trustProxy: false, bodyLimit: 10 * 1024 * 1024 }),
-    { logger: logLevels(options.config), abortOnError: false },
+    { logger: apiLogger(logLevels(options.config)), abortOnError: false },
   );
   app.enableShutdownHooks();
   // CORS avec témoins pour les seules origines admises (application web sur une autre origine).

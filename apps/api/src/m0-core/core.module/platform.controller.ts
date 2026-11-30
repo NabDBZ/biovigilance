@@ -12,6 +12,7 @@ import type { z } from 'zod';
 import { API_VERSION, CONTRACTS_VERSION, componentVersions } from '../context/app-info.js';
 import { configHash, isDevelopmentLike, type ApiConfig } from './config.js';
 import { CORE_MODULE_OPTIONS } from './tokens.js';
+import { databaseProbe, readiness } from '../health/index.js';
 
 /** Options de `CoreModule` vues par le contrôleur. */
 export interface PlatformControllerOptions {
@@ -44,8 +45,9 @@ export class PlatformController {
 
   @Get('m0/health/ready')
   @RequireAccess('internal')
-  ready(): Health {
-    return { status: 'ok', checks: { api: 'ok' } };
+  async ready(): Promise<Health> {
+    // M0-21 : base vérifiée (`SELECT 1`) quand elle est fournie.
+    return readiness(this.options.db ? { database: databaseProbe(this.options.db) } : {});
   }
 
   /** Migrations appliquées (`_prisma_migrations`), dans l'ordre ; vide sans base. */

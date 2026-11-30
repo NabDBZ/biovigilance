@@ -46,6 +46,13 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
   },
   {
     module: 'm0',
+    href: '/imports',
+    labelKey: 'core.nav.imports',
+    requiredPermission: 'core.import.review',
+    order: 45,
+  },
+  {
+    module: 'm0',
     href: '/referentials',
     labelKey: 'core.nav.referentials',
     requiredPermission: 'core.referential.read',
@@ -105,6 +112,14 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
     ],
     section: 'admin',
     order: 30,
+  },
+  {
+    module: 'm0',
+    href: '/admin/templates',
+    labelKey: 'core.nav.adminTemplates',
+    requiredPermission: 'core.template.manage',
+    section: 'admin',
+    order: 33,
   },
   {
     module: 'm0',

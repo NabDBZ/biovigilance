@@ -32,6 +32,23 @@
   responsable, prochaine action) ; liens depuis le tableau de bord ; client typé `m4Forms`.
 - Playwright + axe-core sans violation en FR et en EN : `tests/e2e/m4-screens.spec.ts`
   (réponses synthétiques validées par les contrats, `tests/e2e/helpers/m4-fixtures.ts`).
+## Non publié — M0-39 Import antérieur (2026-11-29)
+
+- **E11** (`/imports`, `/imports/[id]`) : lots, dépôt de fichiers (`/files` puis ajout au lot),
+  items (statut, PII suspectées, OCR, langue, doublon, enfant, SHA-256, suggestions),
+  confirmation (type, titre, classement, confidentialité), exclusion motivée, clôture et lien du
+  procès-verbal. Entrée « Import antérieur ». API simulée `tests/mock-api/imports.ts` ;
+  Playwright `imports.spec.ts` (REQ-M0-039, 050 ; axe FR/EN).
+
+## Non publié — M0-31, M0-33, M0-34 Suivi, comparaison, gabarits (2026-11-29)
+
+- **E7** : bouton « Mode suivi » (`aria-pressed`) et liste des suggestions (auteur, heure HE,
+  Accepter/Refuser).
+- **E8** (`/documents/[id]/compare?from=&to=`) : blocs côte à côte ou unifiés (mots ajoutés et
+  supprimés), champs fusionnés modifiés.
+- **E10** (`/admin/templates`) : catalogue des 10 gabarits de M0, plans de signature, création
+  en brouillon dans la langue choisie, gabarits existants ; entrée de navigation « Gabarits ».
+- Playwright : `suggestions.spec.ts` (REQ-M0-017), `templates.spec.ts` (REQ-M0-033, axe FR/EN).
 
 ## Non publié — M0-29 Conservation (2026-11-29)
 

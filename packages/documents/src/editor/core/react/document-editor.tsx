@@ -5,6 +5,11 @@ import type { JSONContent } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createEditorExtensions } from '../extensions.js';
+import {
+  TRACK_CHANGES_SKIP_META,
+  listSuggestions,
+  resolveSuggestion,
+} from '../../track-changes/index.js';
 import { isEditableStatus, usesFrozenMergeValues } from '../read-only.js';
 import { fillLabel, type EditorLabels } from './labels.js';
 import { MergeFieldPicker, type EditorMergeField } from './merge-field-picker.js';
@@ -26,6 +31,25 @@ export interface DocumentEditorProps {
   labels: EditorLabels;
   /** Appelé à chaque modification (brouillon seulement). */
   onChange?: (content: JSONContent) => void;
+  /**
+   * Suivi des modifications (M0-31) : mode suivi activable, liste des suggestions (auteur,
+   * horodatage) avec « Accepter » et « Refuser ».
+   */
+  suggestions?: {
+    author: { id: string; name: string };
+    enabled: boolean;
+    labels: {
+      title: string;
+      empty: string;
+      insertion: string;
+      deletion: string;
+      accept: string;
+      reject: string;
+      /** Gabarit `{author}` et `{at}`. */
+      meta: string;
+    };
+    formatAt: (iso: string) => string;
+  };
 }
 
 function keysInDoc(doc: JSONContent | undefined, acc = new Set<string>()): Set<string> {
@@ -48,6 +72,7 @@ export function DocumentEditor({
   values,
   labels,
   onChange,
+  suggestions,
 }: DocumentEditorProps) {
   const id = useId();
   const editable = isEditableStatus(status);
@@ -65,6 +90,10 @@ export function DocumentEditor({
   const extensions = useMemo(
     () =>
       createEditorExtensions({
+        trackChanges: {
+          enabled: suggestions?.enabled ?? false,
+          author: suggestions?.author ?? { id: 'unknown', name: '' },
+        },
         mergeField: {
           preview: (key) => ({
             label: fieldsRef.current.find((f) => f.key === key)?.label ?? key,
@@ -116,6 +145,24 @@ export function DocumentEditor({
     editor?.setEditable(editable);
   }, [editor, editable]);
 
+  // Mode suivi : option lue par l'extension à chaque frappe.
+  useEffect(() => {
+    const storage = (
+      editor?.storage as unknown as Record<string, { enabled: boolean } | undefined>
+    )?.['trackChanges'];
+    if (storage) storage.enabled = Boolean(suggestions?.enabled);
+  }, [editor, suggestions?.enabled]);
+
+  const pending = editor && suggestions ? listSuggestions(editor.getJSON()) : [];
+  const resolve = (sid: string, decision: 'accept' | 'reject') => {
+    if (!editor) return;
+    const next = editor.schema.nodeFromJSON(resolveSuggestion(editor.getJSON(), sid, decision));
+    const tr = editor.state.tr
+      .replaceWith(0, editor.state.doc.content.size, next.content)
+      .setMeta(TRACK_CHANGES_SKIP_META, true);
+    editor.view.dispatch(tr);
+  };
+
   // Rafraîchit les aperçus (le nœud relit les valeurs à chaque transaction).
   useEffect(() => {
     if (editor && !editor.isDestroyed)
@@ -149,6 +196,54 @@ export function DocumentEditor({
         </p>
       )}
       <EditorContent editor={editor} />
+      {suggestions ? (
+        <section aria-labelledby={`${id}-suggestions`} className="bv-suggestions">
+          <h2 id={`${id}-suggestions`} className="bv-merge-preview-title">
+            {suggestions.labels.title}
+          </h2>
+          {pending.length === 0 ? (
+            <p>{suggestions.labels.empty}</p>
+          ) : (
+            <ul className="bv-suggestion-list" data-testid="suggestions">
+              {pending.map((sg) => (
+                <li key={sg.id} data-suggestion-kind={sg.kind}>
+                  <span>
+                    {sg.kind === 'insertion'
+                      ? suggestions.labels.insertion
+                      : suggestions.labels.deletion}
+                    {' : '}
+                    <q>{sg.text}</q>
+                  </span>{' '}
+                  <span className="bv-suggestion-meta">
+                    {fillLabel(suggestions.labels.meta, {
+                      author: sg.authorName || sg.author,
+                      at: sg.at ? suggestions.formatAt(sg.at) : '',
+                    })}
+                  </span>{' '}
+                  {editable ? (
+                    <>
+                      <button
+                        type="button"
+                        className="bv-button"
+                        onClick={() => resolve(sg.id, 'accept')}
+                      >
+                        {suggestions.labels.accept}
+                      </button>{' '}
+                      <button
+                        type="button"
+                        className="bv-button"
+                        onClick={() => resolve(sg.id, 'reject')}
+                      >
+                        {suggestions.labels.reject}
+                      </button>
+                    </>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
       <section aria-labelledby={`${id}-preview`} className="bv-merge-preview">
         <h2 id={`${id}-preview`} className="bv-merge-preview-title">
           {labels.mergeField.preview}

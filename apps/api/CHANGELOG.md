@@ -1,5 +1,33 @@
 # Changelog — @biovigil/api
 
+## Non publié — M0-21 Santé et journaux (2026-11-29)
+
+- `m0-core/health` : `readiness` et `databaseProbe` (`GET /m0/health/ready` vérifie la base) ;
+  journal Nest `PinoNestLogger` sur `@biovigil/config/telemetry` (aucune PII dans les journaux).
+
+## Non publié — M0-36 à M0-39 Import antérieur (2026-11-29)
+
+- `ImportsApiModule` (`m0-core/imports`) : `POST /imports`, `/imports/{id}/files` (avec
+  `filenames`), `/imports/{id}/close`, `GET /import-items/{id}`, `/import-items/{id}/confirm|exclude` ;
+  ajoutés `GET /imports`, `GET /imports/{id}` (demande de contrat `2026-11-29-m0-imports-ui`).
+  Adaptateurs par `ApiAppOptions.importAdapters` (doublures par défaut). Types `import_batch`,
+  `import_item` (nom d'origine en PII) au manifeste.
+- Acceptation : `tests/acceptance/m0/import.feature` (REQ-M0-036, 038, 039, 050, 060).
+
+## Non publié — M0-31 à M0-34 Commentaires, collaboration, comparaison, gabarits (2026-11-29)
+
+- `CommentsApiModule` : `GET|POST /document-versions/{id}/comments`,
+  `PATCH /document-versions/{id}/comments/{commentId}` (réponse dans un fil, modification par
+  l'auteur, résolution du fil ; audit `document_comment`, texte en PII).
+- `GET /document-versions/compare` (`DocumentCompareController`).
+- `createCollabServer` (`m0-core/collab`) : Hocuspocus 4.8 auto-hébergé, authentification par
+  l'authentificateur de l'API, lecture seule sans droit de modification, persistance
+  `yjs_state` + instantané JSON (anti-rebond 30 s) auditée. Non monté par défaut (demande de
+  contrat `2026-11-29-m0-templates-catalogue`).
+- `GET /templates/catalogue`, `POST /templates/catalogue/{code}` (`TEMPLATE_CATALOGUE_ROUTES`).
+- Tests : `test/collab.test.ts` (deux clients convergent, reconnexion sans perte),
+  `tests/acceptance/m0/redaction.feature` (REQ-M0-017, 025, 033).
+
 ## Non publié — INT-D2 socle, compléments (2026-11-29)
 
 - `SearchRecordService` (DC-M3-03, demandes `m3-montage-api` §1 et `m5-api-d6`) :

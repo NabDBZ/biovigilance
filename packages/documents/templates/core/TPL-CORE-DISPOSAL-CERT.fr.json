@@ -1,0 +1,128 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Certificat de destruction"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Numéro : "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "doc.number",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Version : "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "doc.version",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Organisation : "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "org.legal_name",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Documents détruits"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Classes et bases légales"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Approbations"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Méthode (suppression et effacement cryptographique)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    }
+  ]
+}

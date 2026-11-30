@@ -53,7 +53,9 @@
     "adminConfig": "Paramètres et indicateurs",
     "adminSystem": "Système",
     "inspection": "Espace inspecteur",
-    "adminRetention": "Conservation"
+    "adminRetention": "Conservation",
+    "adminTemplates": "Gabarits",
+    "imports": "Import antérieur"
   },
   "home": {
     "title": "Accueil",
@@ -204,7 +206,9 @@
       "versionNotFound": "Version introuvable.",
       "renditionMissing": "Aucun rendu PDF/A pour cette version.",
       "pdfaNonConformant": "Le rendu PDF/A n’est pas conforme.",
-      "renderFailed": "Le rendu PDF/A a échoué."
+      "renderFailed": "Le rendu PDF/A a échoué.",
+      "unresolvedComments": "Des fils de commentaires ne sont pas résolus.",
+      "compareDifferentDocuments": "Les deux versions doivent appartenir au même document."
     },
     "signaturePage": {
       "title": "Page de signatures",
@@ -530,6 +534,25 @@
         "hash": "Hachage signé : {hash}",
         "failed": "La signature n’a pas été appliquée."
       }
+    },
+    "compare": {
+      "title": "Comparaison des versions : {title}",
+      "breadcrumb": "Fil d’Ariane",
+      "back": "Retour à la fiche du document",
+      "modeLabel": "Mode d’affichage",
+      "side": "Côte à côte",
+      "unified": "Unifié",
+      "noPair": "Aucune paire de versions à comparer.",
+      "blocks": "Blocs",
+      "fields": "Champs fusionnés",
+      "noFieldChanges": "Aucun champ fusionné modifié.",
+      "fieldChange": "{key} : {before} → {after}",
+      "ops": {
+        "equal": "Inchangé",
+        "insert": "Ajouté",
+        "delete": "Supprimé",
+        "modify": "Modifié"
+      }
     }
   },
   "mergeFields": {
@@ -688,6 +711,17 @@
       "preview": "Aperçu des valeurs",
       "previewEmpty": "Aucun champ fusionné dans le document.",
       "frozen": "Valeurs figées à la soumission en revue"
+    },
+    "suggestions": {
+      "title": "Suggestions (suivi des modifications)",
+      "empty": "Aucune suggestion en attente.",
+      "insertion": "Ajout",
+      "deletion": "Suppression",
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "meta": "par {author}, {at}",
+      "modeOn": "Mode suivi : activé",
+      "modeOff": "Mode suivi : désactivé"
     }
   },
   "deadlines": {
@@ -1384,5 +1418,88 @@
         "rejected": "rejetée"
       }
     }
+  },
+  "templates": {
+    "title": "Gabarits",
+    "intro": "Gabarits fournis par M0 (FR et EN) et leurs plans de signature. Un gabarit créé est un brouillon à faire signer avant usage.",
+    "language": "Langue du gabarit",
+    "languages": {
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "classification": "Code du plan de classement",
+    "caption": "Catalogue des gabarits de M0",
+    "code": "Code",
+    "name": "Gabarit",
+    "plan": "Plan de signatures",
+    "action": "Action",
+    "generated": "Généré (aucune signature)",
+    "stepWithRole": "{meaning} ({role})",
+    "create": "Créer",
+    "createFor": "Créer le gabarit {code}",
+    "created": "Gabarit {number} créé en brouillon (audité).",
+    "existing": "Gabarits existants",
+    "none": "Aucun gabarit.",
+    "templateLine": "— {title} ({status})",
+    "meanings": {
+      "authored": "rédigé",
+      "reviewed": "revu",
+      "approved": "approuvé",
+      "acknowledged": "pris connaissance",
+      "witnessed": "témoin",
+      "submitted": "soumis"
+    }
+  },
+  "imports": {
+    "title": "Import de la documentation antérieure",
+    "intro": "Lots d’import : originaux conservés intacts avec leur SHA-256, doublons, OCR, PII suspectées, suggestions de rattachement, revue humaine et procès-verbal de transfert.",
+    "createLabel": "Nouveau lot",
+    "source": "Source (description)",
+    "create": "Créer le lot",
+    "batchLine": "— {source} ({status}, {at})",
+    "batchStatus": {
+      "draft": "brouillon",
+      "ingesting": "ingestion",
+      "review": "en revue",
+      "completed": "terminé",
+      "cancelled": "annulé"
+    },
+    "itemStatus": {
+      "received": "reçu",
+      "extracted": "extrait",
+      "needs_review": "à revoir",
+      "confirmed": "confirmé",
+      "excluded": "exclu",
+      "failed": "en échec",
+      "duplicate": "doublon"
+    },
+    "pii": "PII suspectées",
+    "ocr": "OCR ({confidence} %)",
+    "language": "langue : {language}",
+    "duplicate": "doublon d’un item déjà importé",
+    "child": "item enfant",
+    "suggestions": "Suggestions : {list}",
+    "confirm": "Confirmer et créer le document",
+    "confirmSubmit": "Confirmer",
+    "exclude": "Exclure",
+    "excludeReason": "Motif d’exclusion",
+    "form": {
+      "title": "Titre",
+      "type": "Type de document",
+      "classification": "Code du plan de classement",
+      "confidentiality": "Confidentialité"
+    },
+    "conf": {
+      "internal": "Interne",
+      "confidential": "Confidentiel",
+      "restricted_pii": "Restreint (PII)"
+    },
+    "breadcrumb": "Fil d’Ariane",
+    "back": "Retour aux lots",
+    "upload": "Déposer des fichiers (PDF, DOCX, EML, ZIP…)",
+    "uploadHint": "Chaque original est conservé tel quel ; un ZIP est décompressé de façon sûre et un courriel produit ses pièces jointes en items enfants.",
+    "close": "Clore le lot (procès-verbal de transfert)",
+    "closed": "Lot clos ; procès-verbal {id} créé pour signature par l’AQ.",
+    "transferRecord": "Ouvrir le procès-verbal de transfert"
   }
 }

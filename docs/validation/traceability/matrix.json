@@ -77,30 +77,30 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 286,
+    "covered": 290,
     "failing": 0,
-    "uncovered": 50,
+    "uncovered": 46,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 43,
-    "confirmedWithAnyTest": 277,
-    "confirmedWithExecutableTest": 277
+    "derogated": 39,
+    "confirmedWithAnyTest": 281,
+    "confirmedWithExecutableTest": 281
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 45,
+      "covered": 49,
       "failing": 0,
-      "uncovered": 21,
+      "uncovered": 17,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 20,
-      "confirmedWithAnyTest": 42,
-      "confirmedWithExecutableTest": 42
+      "derogated": 16,
+      "confirmedWithAnyTest": 46,
+      "confirmedWithExecutableTest": 46
     },
     "m1": {
       "reqTotal": 43,
@@ -819,6 +819,30 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts::it::@REQ-M0-017 @REQ-M0-025 Scénario: Suivi des modifications attribuable",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/redaction.feature::Scénario: Suivi des modifications attribuable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/suggestions.spec.ts::test::@REQ-M0-017 mode suivi : la saisie devient une suggestion attribuée, acceptable",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/track-changes.test.ts::it::REQ-M0-017 : deux rédacteurs, chaque suggestion indique son auteur et son horodatage",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -1258,6 +1282,30 @@
           "key": "apps/api/test/integration-d1.test.ts::it::REQ-M0-025 REQ-M0-033 : écran documentaire (M0-35) — contenu d’une version, étapes identifiées, échéances filtrées, CORS",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts::it::@REQ-M0-017 @REQ-M0-025 Scénario: Suivi des modifications attribuable",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts::it::@REQ-M0-025 Scénario: Un commentaire non résolu bloque la revue",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/redaction.feature::Scénario: Suivi des modifications attribuable",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/redaction.feature::Scénario: Un commentaire non résolu bloque la revue",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -1755,6 +1803,24 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts::it::@REQ-M0-033 Scénario: Comparaison de deux versions",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/redaction.feature::Scénario: Comparaison de deux versions",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/templates.spec.ts::test::@REQ-M0-033 catalogue des 10 gabarits et création d’un gabarit SOP en brouillon",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/lifecycle/state-machine.test.ts::describe::REQ-M0-030 REQ-M0-033 : machine à états des versions (M0 §3.2)",
           "type": "unit",
           "executable": true,
@@ -1762,6 +1828,12 @@
         },
         {
           "key": "packages/documents/test/repository/policies.test.ts::describe::plans de signatures (REQ-M0-033)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/templates/core-templates.test.ts::it::REQ-M0-033 : 10 gabarits FR et EN, valides, rendus en DOCX ; la SOP porte l’historique des révisions",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -1859,9 +1931,28 @@
       "sourceUrl": "[A11] ; [PICS]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-036 Scénario: Doublon détecté à l'import",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: Doublon détecté à l'import",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-036 : ZIP sûr — traversée de chemin et bombe refusées, entrées valides extraites",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-037",
@@ -1908,9 +1999,40 @@
       "sourceUrl": "[BPV-R] ; [PICS]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-038 @REQ-M0-039 @REQ-M0-050 Scénario: Import d'un lot avec procès-verbal de transfert",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-038 Scénario: PDF numérisé rendu consultable par OCR",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: Import d'un lot avec procès-verbal de transfert",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: PDF numérisé rendu consultable par OCR",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-038 : OCR d’un PDF numérisé (doublure), langue détectée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-039",
@@ -1923,9 +2045,28 @@
       "sourceUrl": "[TI]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-038 @REQ-M0-039 @REQ-M0-050 Scénario: Import d'un lot avec procès-verbal de transfert",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: Import d'un lot avec procès-verbal de transfert",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/imports.spec.ts::test::@REQ-M0-039 @REQ-M0-050 lot : dépôt, revue (confirmer, exclure), clôture et procès-verbal",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-040",
@@ -2310,9 +2451,28 @@
       "sourceUrl": "[BPV-S]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-038 @REQ-M0-039 @REQ-M0-050 Scénario: Import d'un lot avec procès-verbal de transfert",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: Import d'un lot avec procès-verbal de transfert",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/imports.spec.ts::test::@REQ-M0-039 @REQ-M0-050 lot : dépôt, revue (confirmer, exclure), clôture et procès-verbal",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-051",
@@ -2501,9 +2661,27 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/health.test.ts::it::REQ-M0-060 : le journal de l’API ne contient aucune valeur canari",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/test/referentials.test.ts::it::REQ-M0-060 : désignations datées, listPersonsByRole, conditions ◐, aucune PII en clair dans l’audit",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-060 Scénario: PII suspectées dans un document antérieur",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: PII suspectées dans un document antérieur",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -2514,6 +2692,18 @@
         },
         {
           "key": "packages/audit/test/record.db.test.ts::it::REQ-M0-060 : PII chiffrées en enveloppe avant le hachage ; métadonnées sans PII",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/config/test/telemetry.test.ts::it::REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-060 : PII suspectées (date de naissance, mention patient) ; suggestions DIN et produit",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -15769,6 +15959,15 @@
       "reqCodes": ["REQ-M0-032"]
     },
     {
+      "key": "apps/api/test/health.test.ts::it::REQ-M0-060 : le journal de l’API ne contient aucune valeur canari",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/health.test.ts",
+      "title": "REQ-M0-060 : le journal de l’API ne contient aucune valeur canari",
+      "reqCodes": ["REQ-M0-060"]
+    },
+    {
       "key": "apps/api/test/integration-d1.test.ts::it::REQ-M0-018 : création d’un référentiel auditée ; file du jour ; routes ajoutées à l’OpenAPI",
       "type": "unit",
       "executable": true,
@@ -16507,6 +16706,78 @@
       "reqCodes": ["REQ-M0-048"]
     },
     {
+      "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-036 Scénario: Doublon détecté à l'import",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.acceptance.test.ts",
+      "title": "@REQ-M0-036 Scénario: Doublon détecté à l'import",
+      "reqCodes": ["REQ-M0-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-038 @REQ-M0-039 @REQ-M0-050 Scénario: Import d'un lot avec procès-verbal de transfert",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.acceptance.test.ts",
+      "title": "@REQ-M0-038 @REQ-M0-039 @REQ-M0-050 Scénario: Import d'un lot avec procès-verbal de transfert",
+      "reqCodes": ["REQ-M0-038", "REQ-M0-039", "REQ-M0-050"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-038 Scénario: PDF numérisé rendu consultable par OCR",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.acceptance.test.ts",
+      "title": "@REQ-M0-038 Scénario: PDF numérisé rendu consultable par OCR",
+      "reqCodes": ["REQ-M0-038"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-060 Scénario: PII suspectées dans un document antérieur",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.acceptance.test.ts",
+      "title": "@REQ-M0-060 Scénario: PII suspectées dans un document antérieur",
+      "reqCodes": ["REQ-M0-060"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: Doublon détecté à l'import",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.feature",
+      "title": "Scénario: Doublon détecté à l'import",
+      "reqCodes": ["REQ-M0-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: Import d'un lot avec procès-verbal de transfert",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.feature",
+      "title": "Scénario: Import d'un lot avec procès-verbal de transfert",
+      "reqCodes": ["REQ-M0-038", "REQ-M0-039", "REQ-M0-050"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: PDF numérisé rendu consultable par OCR",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.feature",
+      "title": "Scénario: PDF numérisé rendu consultable par OCR",
+      "reqCodes": ["REQ-M0-038"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/import.feature::Scénario: PII suspectées dans un document antérieur",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/import.feature",
+      "title": "Scénario: PII suspectées dans un document antérieur",
+      "reqCodes": ["REQ-M0-060"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m0/recherche.acceptance.test.ts::it::@REQ-M0-043 Scénario: Recherche plein texte en français avec filtres",
       "type": "acceptance",
       "executable": true,
@@ -16541,6 +16812,60 @@
       "filePath": "apps/api/tests/acceptance/m0/recherche.feature",
       "title": "Scénario: Recherche sauvegardée partagée",
       "reqCodes": ["REQ-M0-043"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts::it::@REQ-M0-017 @REQ-M0-025 Scénario: Suivi des modifications attribuable",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts",
+      "title": "@REQ-M0-017 @REQ-M0-025 Scénario: Suivi des modifications attribuable",
+      "reqCodes": ["REQ-M0-017", "REQ-M0-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts::it::@REQ-M0-025 Scénario: Un commentaire non résolu bloque la revue",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts",
+      "title": "@REQ-M0-025 Scénario: Un commentaire non résolu bloque la revue",
+      "reqCodes": ["REQ-M0-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts::it::@REQ-M0-033 Scénario: Comparaison de deux versions",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/redaction.acceptance.test.ts",
+      "title": "@REQ-M0-033 Scénario: Comparaison de deux versions",
+      "reqCodes": ["REQ-M0-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/redaction.feature::Scénario: Comparaison de deux versions",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/redaction.feature",
+      "title": "Scénario: Comparaison de deux versions",
+      "reqCodes": ["REQ-M0-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/redaction.feature::Scénario: Suivi des modifications attribuable",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/redaction.feature",
+      "title": "Scénario: Suivi des modifications attribuable",
+      "reqCodes": ["REQ-M0-017", "REQ-M0-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/redaction.feature::Scénario: Un commentaire non résolu bloque la revue",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/redaction.feature",
+      "title": "Scénario: Un commentaire non résolu bloque la revue",
+      "reqCodes": ["REQ-M0-025"]
     },
     {
       "key": "apps/api/tests/acceptance/m1/api-agregee.acceptance.test.ts::it::@REQ-M1-010 Scénario: La recherche de cas de littérature par DOI ne renvoie aucune PII",
@@ -20382,6 +20707,15 @@
       "reqCodes": ["REQ-M0-034"]
     },
     {
+      "key": "apps/web/tests/e2e/imports.spec.ts::test::@REQ-M0-039 @REQ-M0-050 lot : dépôt, revue (confirmer, exclure), clôture et procès-verbal",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/imports.spec.ts",
+      "title": "@REQ-M0-039 @REQ-M0-050 lot : dépôt, revue (confirmer, exclure), clôture et procès-verbal",
+      "reqCodes": ["REQ-M0-039", "REQ-M0-050"]
+    },
+    {
       "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-002 fiche du cas : état, échéance à la minute, responsable, prochaine action",
       "type": "e2e",
       "executable": true,
@@ -20524,6 +20858,24 @@
       "filePath": "apps/web/tests/e2e/search.spec.ts",
       "title": "@REQ-M0-043 recherche FR/EN avec extraits surlignés, sans résultat inaccessible",
       "reqCodes": ["REQ-M0-043"]
+    },
+    {
+      "key": "apps/web/tests/e2e/suggestions.spec.ts::test::@REQ-M0-017 mode suivi : la saisie devient une suggestion attribuée, acceptable",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/suggestions.spec.ts",
+      "title": "@REQ-M0-017 mode suivi : la saisie devient une suggestion attribuée, acceptable",
+      "reqCodes": ["REQ-M0-017"]
+    },
+    {
+      "key": "apps/web/tests/e2e/templates.spec.ts::test::@REQ-M0-033 catalogue des 10 gabarits et création d’un gabarit SOP en brouillon",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/templates.spec.ts",
+      "title": "@REQ-M0-033 catalogue des 10 gabarits et création d’un gabarit SOP en brouillon",
+      "reqCodes": ["REQ-M0-033"]
     },
     {
       "key": "apps/web/tests/e2e/users.spec.ts::test::@REQ-M0-012 liste des comptes, courriels masqués, rapport d’accès CSV",
@@ -21028,6 +21380,15 @@
       "filePath": "packages/audit/test/verify-anchor.db.test.ts",
       "title": "REQ-M0-061 : après effacement cryptographique, la chaîne reste vérifiable et les PII illisibles",
       "reqCodes": ["REQ-M0-061"]
+    },
+    {
+      "key": "packages/config/test/telemetry.test.ts::it::REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/config/test/telemetry.test.ts",
+      "title": "REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
+      "reqCodes": ["REQ-M0-060"]
     },
     {
       "key": "packages/contracts/test/m1/manifest.test.ts::it::descripteurs de validité et entrées du triage (REQ-M1-006, REQ-M1-011, REQ-M1-025)",
@@ -21912,6 +22273,42 @@
       "reqCodes": ["REQ-M0-027"]
     },
     {
+      "key": "packages/documents/test/editor/track-changes.test.ts::it::REQ-M0-017 : deux rédacteurs, chaque suggestion indique son auteur et son horodatage",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/track-changes.test.ts",
+      "title": "REQ-M0-017 : deux rédacteurs, chaque suggestion indique son auteur et son horodatage",
+      "reqCodes": ["REQ-M0-017"]
+    },
+    {
+      "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-036 : ZIP sûr — traversée de chemin et bombe refusées, entrées valides extraites",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/import/import.test.ts",
+      "title": "REQ-M0-036 : ZIP sûr — traversée de chemin et bombe refusées, entrées valides extraites",
+      "reqCodes": ["REQ-M0-036"]
+    },
+    {
+      "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-038 : OCR d’un PDF numérisé (doublure), langue détectée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/import/import.test.ts",
+      "title": "REQ-M0-038 : OCR d’un PDF numérisé (doublure), langue détectée",
+      "reqCodes": ["REQ-M0-038"]
+    },
+    {
+      "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-060 : PII suspectées (date de naissance, mention patient) ; suggestions DIN et produit",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/import/import.test.ts",
+      "title": "REQ-M0-060 : PII suspectées (date de naissance, mention patient) ; suggestions DIN et produit",
+      "reqCodes": ["REQ-M0-060"]
+    },
+    {
       "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
       "type": "unit",
       "executable": true,
@@ -22026,6 +22423,15 @@
       "result": "not_run",
       "filePath": "packages/documents/test/repository/policies.test.ts",
       "title": "plans de signatures (REQ-M0-033)",
+      "reqCodes": ["REQ-M0-033"]
+    },
+    {
+      "key": "packages/documents/test/templates/core-templates.test.ts::it::REQ-M0-033 : 10 gabarits FR et EN, valides, rendus en DOCX ; la SOP porte l’historique des révisions",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/templates/core-templates.test.ts",
+      "title": "REQ-M0-033 : 10 gabarits FR et EN, valides, rendus en DOCX ; la SOP porte l’historique des révisions",
       "reqCodes": ["REQ-M0-033"]
     },
     {

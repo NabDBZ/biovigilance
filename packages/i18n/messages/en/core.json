@@ -53,7 +53,9 @@
     "adminConfig": "Settings and flags",
     "adminSystem": "System",
     "inspection": "Inspector workspace",
-    "adminRetention": "Retention"
+    "adminRetention": "Retention",
+    "adminTemplates": "Templates",
+    "imports": "Legacy import"
   },
   "home": {
     "title": "Home",
@@ -204,7 +206,9 @@
       "versionNotFound": "Version not found.",
       "renditionMissing": "No PDF/A rendition for this version.",
       "pdfaNonConformant": "The PDF/A rendition is not conformant.",
-      "renderFailed": "PDF/A rendering failed."
+      "renderFailed": "PDF/A rendering failed.",
+      "unresolvedComments": "Some comment threads are not resolved.",
+      "compareDifferentDocuments": "Both versions must belong to the same document."
     },
     "signaturePage": {
       "title": "Signature page",
@@ -530,6 +534,25 @@
         "hash": "Signed hash: {hash}",
         "failed": "The signature was not applied."
       }
+    },
+    "compare": {
+      "title": "Version comparison: {title}",
+      "breadcrumb": "Breadcrumb",
+      "back": "Back to the document record",
+      "modeLabel": "Display mode",
+      "side": "Side by side",
+      "unified": "Unified",
+      "noPair": "No pair of versions to compare.",
+      "blocks": "Blocks",
+      "fields": "Merge fields",
+      "noFieldChanges": "No merge field changed.",
+      "fieldChange": "{key}: {before} → {after}",
+      "ops": {
+        "equal": "Unchanged",
+        "insert": "Added",
+        "delete": "Deleted",
+        "modify": "Modified"
+      }
     }
   },
   "mergeFields": {
@@ -688,6 +711,17 @@
       "preview": "Value preview",
       "previewEmpty": "No merge field in the document.",
       "frozen": "Values frozen at submission for review"
+    },
+    "suggestions": {
+      "title": "Suggestions (track changes)",
+      "empty": "No pending suggestions.",
+      "insertion": "Insertion",
+      "deletion": "Deletion",
+      "accept": "Accept",
+      "reject": "Reject",
+      "meta": "by {author}, {at}",
+      "modeOn": "Track changes: on",
+      "modeOff": "Track changes: off"
     }
   },
   "deadlines": {
@@ -1384,5 +1418,88 @@
         "rejected": "rejected"
       }
     }
+  },
+  "templates": {
+    "title": "Templates",
+    "intro": "Templates provided by M0 (French and English) and their signature plans. A created template is a draft to be signed before use.",
+    "language": "Template language",
+    "languages": {
+      "fr": "French",
+      "en": "English"
+    },
+    "classification": "Classification code",
+    "caption": "M0 template catalogue",
+    "code": "Code",
+    "name": "Template",
+    "plan": "Signature plan",
+    "action": "Action",
+    "generated": "Generated (no signature)",
+    "stepWithRole": "{meaning} ({role})",
+    "create": "Create",
+    "createFor": "Create template {code}",
+    "created": "Template {number} created as a draft (audited).",
+    "existing": "Existing templates",
+    "none": "No templates.",
+    "templateLine": "— {title} ({status})",
+    "meanings": {
+      "authored": "authored",
+      "reviewed": "reviewed",
+      "approved": "approved",
+      "acknowledged": "acknowledged",
+      "witnessed": "witnessed",
+      "submitted": "submitted"
+    }
+  },
+  "imports": {
+    "title": "Legacy documentation import",
+    "intro": "Import batches: originals kept intact with their SHA-256, duplicates, OCR, suspected personal information, linking suggestions, human review and transfer record.",
+    "createLabel": "New batch",
+    "source": "Source (description)",
+    "create": "Create the batch",
+    "batchLine": "— {source} ({status}, {at})",
+    "batchStatus": {
+      "draft": "draft",
+      "ingesting": "ingesting",
+      "review": "in review",
+      "completed": "completed",
+      "cancelled": "cancelled"
+    },
+    "itemStatus": {
+      "received": "received",
+      "extracted": "extracted",
+      "needs_review": "needs review",
+      "confirmed": "confirmed",
+      "excluded": "excluded",
+      "failed": "failed",
+      "duplicate": "duplicate"
+    },
+    "pii": "Suspected personal information",
+    "ocr": "OCR ({confidence} %)",
+    "language": "language: {language}",
+    "duplicate": "duplicate of an already imported item",
+    "child": "child item",
+    "suggestions": "Suggestions: {list}",
+    "confirm": "Confirm and create the document",
+    "confirmSubmit": "Confirm",
+    "exclude": "Exclude",
+    "excludeReason": "Exclusion reason",
+    "form": {
+      "title": "Title",
+      "type": "Document type",
+      "classification": "Classification code",
+      "confidentiality": "Confidentiality"
+    },
+    "conf": {
+      "internal": "Internal",
+      "confidential": "Confidential",
+      "restricted_pii": "Restricted (personal information)"
+    },
+    "breadcrumb": "Breadcrumb",
+    "back": "Back to batches",
+    "upload": "Upload files (PDF, DOCX, EML, ZIP…)",
+    "uploadHint": "Each original is kept as is; a ZIP is safely extracted and an email yields its attachments as child items.",
+    "close": "Close the batch (transfer record)",
+    "closed": "Batch closed; transfer record {id} created for QA signature.",
+    "transferRecord": "Open the transfer record"
   }
 }
