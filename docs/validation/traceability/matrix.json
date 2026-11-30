@@ -11333,9 +11333,39 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 aucun repli après le MDN (pas de renvoi)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 panne : tâche de repli immédiate si l’échéance amont est dans moins de 24 h",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Pas de renvoi automatique sans accusé",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Aucun renvoi après le MDN",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Échéance amont menacée par une panne",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m6-fallback.test.ts::it::REQ-M6-011 : exécute la passe et signale une erreur sans propager",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -12041,6 +12071,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-024 repli : nouvelle transmission liée à l’ancienne et à la panne",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel refusé pour Canada Vigilance",
           "type": "acceptance",
           "executable": false,
@@ -12060,6 +12096,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Repli lié à la transmission d'origine",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -16539,6 +16581,33 @@
       "reqCodes": ["REQ-M6-024"]
     },
     {
+      "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 aucun repli après le MDN (pas de renvoi)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-20-outages.test.ts",
+      "title": "@REQ-M6-011 aucun repli après le MDN (pas de renvoi)",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 panne : tâche de repli immédiate si l’échéance amont est dans moins de 24 h",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-20-outages.test.ts",
+      "title": "@REQ-M6-011 panne : tâche de repli immédiate si l’échéance amont est dans moins de 24 h",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-024 repli : nouvelle transmission liée à l’ancienne et à la panne",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-20-outages.test.ts",
+      "title": "@REQ-M6-024 repli : nouvelle transmission liée à l’ancienne et à la panne",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -20171,6 +20240,33 @@
       "reqCodes": ["REQ-M6-001", "REQ-M6-013", "REQ-M6-037"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Aucun renvoi après le MDN",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/pannes-repli.feature",
+      "title": "Scénario: Aucun renvoi après le MDN",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Repli lié à la transmission d'origine",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/pannes-repli.feature",
+      "title": "Scénario: Repli lié à la transmission d'origine",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Échéance amont menacée par une panne",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/pannes-repli.feature",
+      "title": "Scénario: Échéance amont menacée par une panne",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
       "type": "acceptance",
       "executable": false,
@@ -21384,6 +21480,15 @@
       "filePath": "apps/worker/test/m5/ingestion.test.ts",
       "title": "@REQ-M5-027 téléversement (mode dégradé) : statut « manual », utilisateur et curseur",
       "reqCodes": ["REQ-M5-027"]
+    },
+    {
+      "key": "apps/worker/test/m6-fallback.test.ts::it::REQ-M6-011 : exécute la passe et signale une erreur sans propager",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m6-fallback.test.ts",
+      "title": "REQ-M6-011 : exécute la passe et signale une erreur sans propager",
+      "reqCodes": ["REQ-M6-011"]
     },
     {
       "key": "apps/worker/test/m6-queue.test.ts::it::@REQ-M6-010 @REQ-M6-011 BullMQ : tâche idempotente par tentative, reprise différée, balayage",

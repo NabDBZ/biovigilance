@@ -8,6 +8,7 @@
  */
 import { createHash } from 'node:crypto';
 import type { ModuleCode, RequestContext, UUID, VersionView } from '@biovigil/contracts';
+import { m4Manifest } from '@biovigil/contracts/m4';
 import { M6_DEADLINE_RULES, M6_TASK_TYPES } from '@biovigil/contracts/m6';
 import { InMemoryHolidayProvider } from '@biovigil/deadlines';
 import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
@@ -112,7 +113,8 @@ export function createM6TestBed(
   });
   const biz = createInMemoryBusiness({
     core,
-    rules: M6_DEADLINE_RULES,
+    // Règles de M4 : échéances amont synthétiques (essais des règles techniques de M6).
+    rules: [...M6_DEADLINE_RULES, ...m4Manifest.deadlineRules],
     taskTypes: M6_TASK_TYPES,
     holidays: new InMemoryHolidayProvider([]),
   });
@@ -159,7 +161,10 @@ export function createM6TestBed(
     documents,
     qualifications,
     as: (...roles) => core.context({ actor: { roles } }),
-    service: (module, permissions = ['m6.submission.request', 'm6.submission.read']) =>
+    service: (
+      module,
+      permissions = ['m6.submission.request', 'm6.submission.read', 'core.deadline.read'],
+    ) =>
       core.context({
         actor: { kind: 'service', roles: [`svc_${module}_synth`], permissions },
       }),

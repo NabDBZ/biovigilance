@@ -142,4 +142,5 @@ const M6_EXTRA_SERVICE_TOKENS: [string, (s: M6Services) => unknown][] = [
   [M6_TOKENS.validation, (s) => s.validation],
   [M6_TOKENS.offCesg, (s) => s.offCesg],
   [M6_TOKENS.channelConfig, (s) => s.channelConfig],
+  [M6_TOKENS.outages, (s) => s.outages],
 ];

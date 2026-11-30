@@ -2,6 +2,17 @@
 
 ## Non publié
 
+### [M6-20] Pannes et repli
+
+- `OutageService` + `OutagesController` : `GET|POST /outages`, `PATCH /outages/{id}/close`,
+  `POST /transmissions/{id}/fallback`. Déclaration : événement, puis tâche `m6.fallback.switch`
+  créée immédiatement (une par soumission) quand l'échéance amont tombe dans moins de 24 h
+  (règle `M6_FALLBACK_SWITCH` planifiée). Repli : transmission liée (`fallbackOfId`, `outageId`),
+  ancienne annulée avec raison, refusé après le MDN (`RESEND_NOT_ALLOWED`, REQ-M6-011).
+- `apps/worker/src/m6` : ordonnanceur léger et passe de repli toutes les 5 min (port vers l'API ;
+  non branché dans `WORKER_MODULES` : voir le rapport).
+- Banc d'essai : règles M4 chargées (échéances amont synthétiques).
+
 ### [M6-19] Télécopieur
 
 - `packages/gateway/src/fax` : interface `FaxTransport` (`DisabledFaxTransport` par défaut,

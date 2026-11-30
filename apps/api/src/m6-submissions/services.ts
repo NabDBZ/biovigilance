@@ -24,6 +24,7 @@ import { ValidationService } from './packages/validation.service.js';
 import { biovigilRuleset } from './packages/biovigil-rules.js';
 import { ectdRuleset, nonEctdRuleset } from './packages/hc-rules.js';
 import { pdfRuleset } from './packages/pdf-rules.js';
+import { OutageService } from './outages/outage.service.js';
 import { OffCesgChannelService } from './channels/off-cesg.service.js';
 import { ChannelConfigService } from './channels/channel-config.service.js';
 import type { PackageRuleset } from './packages/validator.js';
@@ -59,6 +60,7 @@ export interface M6Services {
   validation: ValidationService;
   offCesg: OffCesgChannelService;
   channelConfig: ChannelConfigService;
+  outages: OutageService;
 }
 
 /** Construit les services de M6. */
@@ -104,7 +106,9 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
     after: async (ctx, id) => (await offCesg.trySendEmail(ctx, id)) || offCesg.trySendFax(ctx, id),
   });
   const channelConfig = new ChannelConfigService(deps.platform, deps.store);
+  const outages = new OutageService(deps.platform, deps.store, transmissions);
   return {
+    outages,
     channelConfig,
     offCesg,
     rep,
