@@ -18,6 +18,7 @@
  *
  * @packageDocumentation
  */
+import type { M6DeadlineHooks } from '../deadlines/deadlines.service.js';
 import type { RequestContext, TxRequestContext, UUID } from '@biovigil/contracts';
 import {
   M6_SUBMISSION_SOURCE_MODULES,
@@ -72,6 +73,13 @@ export class AckService {
     private readonly p: M6Platform,
     private readonly store: M6Store,
   ) {}
+
+  private deadlineHooks?: M6DeadlineHooks;
+
+  /** Crochets d'échéance (M6-22). */
+  setDeadlineHooks(h: M6DeadlineHooks): void {
+    this.deadlineHooks = h;
+  }
 
   private retainUntil(): string {
     const d = this.p.clock.now();
@@ -463,6 +471,7 @@ export class AckService {
         deemedReceiptDate: deemed,
       });
     }
+    if (s) await this.deadlineHooks?.onReceipt(tctx, s, deemed);
     if (s && isSourceModule(s.sourceModule)) {
       await publish(this.p, tctx, submissionReceiptConfirmed, {
         submissionId: s.id,

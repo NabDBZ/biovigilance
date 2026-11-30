@@ -48,11 +48,12 @@ describe('M6-20 — pannes et repli', () => {
     });
     expect(outage.threatenedSubmissionIds).toEqual([near.submissionId]);
     expect(outage.threatenedSubmissionIds).not.toContain(far.submissionId);
-    const [d] = await t.biz.deadlines.listForEntity({
+    const ds = await t.biz.deadlines.listForEntity({
       module: 'm6',
       type: 'submission',
       id: near.submissionId,
     });
+    const d = ds.find((x) => x.rule === 'M6_FALLBACK_SWITCH');
     expect(d?.rule).toBe('M6_FALLBACK_SWITCH');
     // Une seule tâche par soumission : une seconde passe n'en crée pas.
     expect(await t.outages.checkThreatened(t.system())).toEqual([]);

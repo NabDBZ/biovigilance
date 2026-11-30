@@ -11,6 +11,7 @@
  *
  * @packageDocumentation
  */
+import type { M6DeadlineHooks } from '../deadlines/deadlines.service.js';
 import type {
   RequestContext,
   SubmissionChannel,
@@ -98,6 +99,13 @@ export class OffCesgChannelService {
     this.register(this.emailHandler());
     this.register(this.portalHandler());
     this.register(this.faxHandler());
+  }
+
+  private deadlineHooks?: M6DeadlineHooks;
+
+  /** Crochets d'échéance (M6-22). */
+  setDeadlineHooks(h: M6DeadlineHooks): void {
+    this.deadlineHooks = h;
   }
 
   /** Branche le gestionnaire d'un canal. */
@@ -243,6 +251,8 @@ export class OffCesgChannelService {
         capturedAt: this.p.clock.now(),
         capturedById: ctx.actor.id,
       });
+      await this.deadlineHooks?.onProofRecorded(tctx, t.id, t.artifactRef as string);
+      await this.deadlineHooks?.onProofRecorded(tctx, t.id, t.artifactRef as string);
       const s = await this.store.getSubmission(t.submissionId);
       if (s) await this.store.updateSubmission(tctx, { ...s, status: 'sent', sentAt });
       await audit(this.p, tctx, {
@@ -384,6 +394,7 @@ export class OffCesgChannelService {
         capturedAt: this.p.clock.now(),
         capturedById: ctx.actor.id,
       });
+      await this.deadlineHooks?.onProofRecorded(tctx, t.id, t.artifactRef as string);
       const s = await this.store.getSubmission(t.submissionId);
       if (s)
         await this.store.updateSubmission(tctx, {

@@ -26,6 +26,8 @@ import { ectdRuleset, nonEctdRuleset } from './packages/hc-rules.js';
 import { pdfRuleset } from './packages/pdf-rules.js';
 import { JournalService, type JournalRenderer } from './journal/journal.service.js';
 import { ReconciliationService } from './reconciliation/reconciliation.service.js';
+import { M6DeadlineService } from './deadlines/deadlines.service.js';
+import { registerM6Subscriptions } from './deadlines/subscriptions.js';
 import { OutageService } from './outages/outage.service.js';
 import { OffCesgChannelService } from './channels/off-cesg.service.js';
 import { ChannelConfigService } from './channels/channel-config.service.js';
@@ -42,6 +44,8 @@ export interface M6ServiceDeps {
   emailTransport?: EmailTransport;
   faxTransport?: FaxTransport;
   journalRenderer?: JournalRenderer;
+  /** Faux : aucun abonnement au bus (essais). */
+  subscribe?: boolean;
   /** Contexte du système (travailleur, récepteur AS2). */
   systemContext: () => RequestContext;
 }
@@ -64,6 +68,7 @@ export interface M6Services {
   offCesg: OffCesgChannelService;
   channelConfig: ChannelConfigService;
   outages: OutageService;
+  deadlineService: M6DeadlineService;
   reconciliation: ReconciliationService;
   journal: JournalService;
 }
@@ -112,9 +117,13 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   });
   const channelConfig = new ChannelConfigService(deps.platform, deps.store);
   const outages = new OutageService(deps.platform, deps.store, transmissions);
+  const deadlineService = new M6DeadlineService(deps.platform, deps.store);
+  for (const s of [submissions, acks, manual, offCesg]) s.setDeadlineHooks(deadlineService);
+  if (deps.subscribe !== false) registerM6Subscriptions(deps.platform, deadlineService);
   const reconciliation = new ReconciliationService(deps.platform, deps.store);
   const journal = new JournalService(deps.platform, deps.store, deps.journalRenderer);
   return {
+    deadlineService,
     reconciliation,
     journal,
     outages,

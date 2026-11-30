@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### [M6-22] Règles d'échéance
+
+- `deadlines/deadlines.service.ts` (`M6DeadlineService`, crochets appelés par la demande, les accusés,
+  la consignation manuelle et les envois automatiques) : `M6_CUTOFF_RISK` planifiée à la demande
+  (jour 0 = date HE de l'échéance amont, minuit HE, échéance 16 h HE), respectée quand le jour
+  réputé de réception est au plus ce jour (lecture du jour 0 de la règle M6 : aucune lecture de
+  l'échéance d'un autre module à la clôture) ; `M6_PORTAL_PROOF` respectée au dépôt de la preuve ;
+  `M6_SHORTAGES_PASSWORD` replanifiée à chaque réinitialisation consignée.
+- Abonnements `m6.cutoff_risk_on_escalation` et `m6.cutoff_risk_on_reminder` : tâche d'alerte
+  `m6.fallback.switch` si la soumission n'est pas en file (une par niveau).
+- Tests aux limites : 16 h 59 / 17 h 00 HE, fin de semaine, jours fériés `CA_FED` + `ON`.
+
 ### [M6-21] Rapprochement et journal
 
 - `ReconciliationService` : passe J-1 (minuit à minuit, heure de l'Est), idempotente par période ;

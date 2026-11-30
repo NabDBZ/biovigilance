@@ -8,6 +8,7 @@
  *
  * @packageDocumentation
  */
+import type { M6DeadlineHooks } from '../../deadlines/deadlines.service.js';
 import type { RequestContext, UUID } from '@biovigil/contracts';
 import { m6ManualRecordBodySchema, submissionTransmissionSent } from '@biovigil/contracts/m6';
 import { PORTAL_PROOF_KINDS_WITH_NUMBER, validateConfirmationNumber } from '@biovigil/gateway';
@@ -34,6 +35,13 @@ export class ManualTransmissionService {
     private readonly store: M6Store,
     private readonly acks: AckService,
   ) {}
+
+  private deadlineHooks?: M6DeadlineHooks;
+
+  /** Crochets d'échéance (M6-22). */
+  setDeadlineHooks(h: M6DeadlineHooks): void {
+    this.deadlineHooks = h;
+  }
 
   private async verifyFile(ctx: RequestContext, file: { fileId: string; sha256: string }) {
     const stored = await this.p.storage.get(ctx, file.fileId as UUID);
@@ -102,6 +110,8 @@ export class ManualTransmissionService {
       const submission = await this.store.getSubmission(t.submissionId);
       if (submission)
         await this.store.updateSubmission(tctx, { ...submission, status: 'sent', sentAt });
+      if (body.proofs[0])
+        await this.deadlineHooks?.onProofRecorded(tctx, t.id, body.proofs[0].file.fileId);
       await audit(this.p, tctx, {
         action: 'status_change',
         entity: m6Ref('transmission', t.id),

@@ -17,6 +17,7 @@
  *
  * @packageDocumentation
  */
+import type { M6DeadlineHooks } from '../deadlines/deadlines.service.js';
 import type {
   Actor,
   ModuleCode,
@@ -82,6 +83,13 @@ export class SubmissionService {
     private readonly store: M6Store,
     private readonly enrollments: EnrollmentService,
   ) {}
+
+  private deadlineHooks?: M6DeadlineHooks;
+
+  /** Crochets d'échéance (M6-22). */
+  setDeadlineHooks(h: M6DeadlineHooks): void {
+    this.deadlineHooks = h;
+  }
 
   /** Canal effectif : indice du module amont, sinon canal par défaut de l'autorité. */
   private async chooseChannel(
@@ -253,6 +261,7 @@ export class SubmissionService {
       await this.store.insertSubmission(tctx, submission);
       await this.store.insertRequest(tctx, request);
       await this.store.insertPackage(tctx, pkg);
+      await this.deadlineHooks?.scheduleCutoffRisk(tctx, submission);
       await audit(this.p, tctx, {
         action: 'create',
         entity: m6Ref('submission', submission.id),

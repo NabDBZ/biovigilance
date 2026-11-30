@@ -11241,7 +11241,37 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 M6_CUTOFF_RISK planifiée à la demande ; respectée si reçue avant l’échéance amont",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 jour réputé de réception : limite de 17 h, fin de semaine, jour férié",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 rappel ou escalade amont : tâche d’alerte si pas en file, une par niveau",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/accuses.feature::Scénario: L'ACK Receipt de Santé Canada fixe la date officielle de réception",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Jour réputé de réception aux limites",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Risque d'heure limite",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -12311,7 +12341,19 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-029 M6_PORTAL_PROOF respectée au dépôt de la preuve",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Déclaration au BSC par le portail",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Preuve d'un envoi manuel",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -12375,7 +12417,19 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-032 mot de passe des pénuries : 90 jours depuis la réinitialisation consignée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Pénuries",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Mot de passe des pénuries",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -16677,6 +16731,51 @@
       "reqCodes": ["REQ-M6-036"]
     },
     {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 M6_CUTOFF_RISK planifiée à la demande ; respectée si reçue avant l’échéance amont",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-009 M6_CUTOFF_RISK planifiée à la demande ; respectée si reçue avant l’échéance amont",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 jour réputé de réception : limite de 17 h, fin de semaine, jour férié",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-009 jour réputé de réception : limite de 17 h, fin de semaine, jour férié",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 rappel ou escalade amont : tâche d’alerte si pas en file, une par niveau",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-009 rappel ou escalade amont : tâche d’alerte si pas en file, une par niveau",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-029 M6_PORTAL_PROOF respectée au dépôt de la preuve",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-029 M6_PORTAL_PROOF respectée au dépôt de la preuve",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-032 mot de passe des pénuries : 90 jours depuis la réinitialisation consignée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-032 mot de passe des pénuries : 90 jours depuis la réinitialisation consignée",
+      "reqCodes": ["REQ-M6-032"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -20379,6 +20478,42 @@
       "filePath": "apps/api/tests/acceptance/m6/rapprochement-journal.feature",
       "title": "Scénario: Revue QA signée",
       "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Jour réputé de réception aux limites",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Jour réputé de réception aux limites",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Mot de passe des pénuries",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Mot de passe des pénuries",
+      "reqCodes": ["REQ-M6-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Preuve d'un envoi manuel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Preuve d'un envoi manuel",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Risque d'heure limite",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Risque d'heure limite",
+      "reqCodes": ["REQ-M6-009"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
