@@ -114,7 +114,12 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
       const key = roles.sort().join(',');
       let ctx = users.get(key);
       if (!ctx) {
-        ctx = core.context({ actor: { roles } });
+        ctx = core.context({
+          actor: {
+            roles,
+            id: `0190a000-0000-7000-8000-${(0xb000 + users.size).toString(16).padStart(12, '0')}` as UUID,
+          },
+        });
         core.authz.registerUser({
           userId: ctx.actor.id,
           displayName: `SYNTH ${key}`,

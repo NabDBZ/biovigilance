@@ -72,9 +72,9 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 294,
+    "covered": 295,
     "failing": 0,
-    "uncovered": 54,
+    "uncovered": 53,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
@@ -99,9 +99,9 @@
     },
     "m1": {
       "reqTotal": 43,
-      "covered": 32,
+      "covered": 33,
       "failing": 0,
-      "uncovered": 11,
+      "uncovered": 10,
       "toConfirm": 2,
       "confirmed": 41,
       "declaredOnly": 0,
@@ -3722,9 +3722,34 @@
       "sourceUrl": "LD-EI",
       "specPath": "docs/specs/modules/M1_cas_individuels.md",
       "specGitBlob": "bbb93a5dbb93278d6386a9228e81b844cabf5d3b",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-013 Scénario: le numéro AER d’une réception désigne le cas déjà soumis",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 @REQ-M1-013 Scénario: même patient saisi deux fois — candidat avec score et règles, sans PII",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: Le numéro AER d'une réception désigne le cas déjà soumis",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: Un cas saisi deux fois pour le même patient est proposé en doublon",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M1-014",
@@ -3893,7 +3918,55 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 @REQ-M1-013 Scénario: même patient saisi deux fois — candidat avec score et règles, sans PII",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 Scénario: la fusion exige deux personnes distinctes dont un médecin évaluateur",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 Scénario: précision et rappel sur 200 paires synthétiques",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 Scénario: « pas un doublon » se décide seul ; doublon déclaré → proposition d’annulation",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: La fusion exige deux personnes distinctes dont un médecin évaluateur",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: Précision et rappel mesurés sur 200 paires synthétiques",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: Un cas saisi deux fois pour le même patient est proposé en doublon",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-016 doublons (${locale}) : score, règles, décision",
           "type": "e2e",
           "executable": true,
           "result": "not_run"
@@ -17368,6 +17441,87 @@
       ]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-013 Scénario: le numéro AER d’une réception désigne le cas déjà soumis",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts",
+      "title": "@REQ-M1-013 Scénario: le numéro AER d’une réception désigne le cas déjà soumis",
+      "reqCodes": ["REQ-M1-013"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 @REQ-M1-013 Scénario: même patient saisi deux fois — candidat avec score et règles, sans PII",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts",
+      "title": "@REQ-M1-016 @REQ-M1-013 Scénario: même patient saisi deux fois — candidat avec score et règles, sans PII",
+      "reqCodes": ["REQ-M1-013", "REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 Scénario: la fusion exige deux personnes distinctes dont un médecin évaluateur",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts",
+      "title": "@REQ-M1-016 Scénario: la fusion exige deux personnes distinctes dont un médecin évaluateur",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 Scénario: précision et rappel sur 200 paires synthétiques",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts",
+      "title": "@REQ-M1-016 Scénario: précision et rappel sur 200 paires synthétiques",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-016 Scénario: « pas un doublon » se décide seul ; doublon déclaré → proposition d’annulation",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts",
+      "title": "@REQ-M1-016 Scénario: « pas un doublon » se décide seul ; doublon déclaré → proposition d’annulation",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: La fusion exige deux personnes distinctes dont un médecin évaluateur",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.feature",
+      "title": "Scénario: La fusion exige deux personnes distinctes dont un médecin évaluateur",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: Le numéro AER d'une réception désigne le cas déjà soumis",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.feature",
+      "title": "Scénario: Le numéro AER d'une réception désigne le cas déjà soumis",
+      "reqCodes": ["REQ-M1-013"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: Précision et rappel mesurés sur 200 paires synthétiques",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.feature",
+      "title": "Scénario: Précision et rappel mesurés sur 200 paires synthétiques",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/doublons.feature::Scénario: Un cas saisi deux fois pour le même patient est proposé en doublon",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/doublons.feature",
+      "title": "Scénario: Un cas saisi deux fois pour le même patient est proposé en doublon",
+      "reqCodes": ["REQ-M1-013", "REQ-M1-016"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/echeances.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 Scénario: Cas grave canadien reçu par le concédant avant Biomed",
       "type": "acceptance",
       "executable": true,
@@ -21083,6 +21237,15 @@
       "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
       "title": "@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",
       "reqCodes": ["REQ-M1-016", "REQ-M1-040"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-016 doublons (${locale}) : score, règles, décision",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
+      "title": "@REQ-M1-016 doublons (${locale}) : score, règles, décision",
+      "reqCodes": ["REQ-M1-016"]
     },
     {
       "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-041 @REQ-M1-024 situations spéciales (${locale}) : alerte à M4",

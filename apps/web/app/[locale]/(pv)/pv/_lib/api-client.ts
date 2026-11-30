@@ -10,6 +10,8 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  duplicateCandidateViewSchema,
+  duplicateDecisionBodySchema,
   caseNullifyBodySchema,
   caseNullifyResultSchema,
   nullifySignChallengeBodySchema,
@@ -35,6 +37,7 @@ import { z } from 'zod';
 
 export type CaseWorkspace = z.infer<typeof caseWorkspaceSchema>;
 export type CaseListItem = z.infer<typeof caseListResultSchema>['items'][number];
+export type DuplicateView = z.infer<typeof duplicateCandidateViewSchema>;
 export type IntakeView = z.infer<typeof intakeViewSchema>;
 export type MessageView = z.infer<typeof messageViewSchema>;
 export type MeddraHit = z.infer<typeof meddraSearchHitSchema>;
@@ -203,6 +206,16 @@ export const m1Api = {
   /** `POST /cases/{id}/flags` (hors catalogue `M1_ROUTES`, lot M1-33). */
   addFlag: (id: string, situation: string) =>
     request('POST', `/cases/${id}/flags`, flagResultSchema, { body: { situation } }),
+  duplicates: () =>
+    request(
+      'GET',
+      '/duplicates',
+      z.object({ items: z.array(duplicateCandidateViewSchema), total: z.number().optional() }),
+    ),
+  decideDuplicate: async (id: string, body: z.input<typeof duplicateDecisionBodySchema>) =>
+    request('POST', `/duplicates/${id}/decision`, duplicateCandidateViewSchema, {
+      body: input(duplicateDecisionBodySchema, body),
+    }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
       base: '/api/v1/m0',

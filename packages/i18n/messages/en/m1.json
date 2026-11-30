@@ -10,7 +10,8 @@
     "cases": "Cases",
     "acks": "Acknowledgements",
     "dashboard": "Dashboard",
-    "literature": "Literature"
+    "literature": "Literature",
+    "duplicates": "Duplicates"
   },
   "common": {
     "loading": "Loading…",
@@ -442,6 +443,45 @@
     "m4_safety_alert": {
       "subject": "Pharmacovigilance alert for M4",
       "body": "A special situation involving a controlled substance was reported to M4."
+    }
+  },
+  "duplicates": {
+    "title": "Duplicates",
+    "intro": "Candidates detected by score (identifiers, blind patient indexes, product, reaction, dates). No personal information is shown. A merge needs two distinct people, one of them a medical reviewer.",
+    "caption": "Duplicate candidates",
+    "empty": "No duplicate candidate.",
+    "score": "Score",
+    "rules": "Rules triggered",
+    "state": "Decision",
+    "compare": "Compare and decide",
+    "none": "—",
+    "newCase": "Screened case",
+    "existingCase": "Existing case",
+    "intake": "Intake",
+    "decide": "Decide",
+    "decision": "Decision",
+    "master": "Master case",
+    "rationale": "Justification",
+    "submit": "Record my decision",
+    "decisions": {
+      "pending": "Pending",
+      "duplicate": "Confirmed duplicate",
+      "followup_of": "Follow-up of the existing case",
+      "not_duplicate": "Not a duplicate"
+    },
+    "ruleNames": {
+      "id_aer": "Same AER number",
+      "id_worldwide": "Same worldwide identifier",
+      "id_partner": "Same partner case number",
+      "id_doi": "Same DOI",
+      "patient_initials": "Same initials",
+      "patient_birthdate": "Same birth date",
+      "reporter": "Same reporter",
+      "sex": "Same sex",
+      "age": "Compatible age",
+      "product": "Same product",
+      "pt": "Same reaction (PT)",
+      "onset": "Same onset date"
     }
   }
 }

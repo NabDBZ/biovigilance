@@ -72,4 +72,32 @@ for (const locale of ['fr', 'en'] as const) {
     await expect(page.getByTestId('flag-notice')).toHaveText(t.flags.notified);
     expect(calls.some((c) => c.includes('/flags') && c.includes('diversion'))).toBe(true);
   });
+
+  test(`@REQ-M1-016 doublons (${locale}) : score, règles, décision`, async ({ page }) => {
+    const candidate = {
+      id: FIN_IDS.duplicate,
+      caseAId: FIN_IDS.case2,
+      caseBId: FIN_IDS.case,
+      score: 80,
+      ruleHits: ['patient_initials', 'product', 'pt'],
+      decision: 'pending',
+    };
+    const calls = await mockFin(page, [
+      ['GET', '/api/v1/m1/duplicates', { items: [candidate], total: 1 }],
+      ['POST', `/duplicates/${FIN_IDS.duplicate}/decision`, { ...candidate, decision: 'pending' }],
+    ]);
+    await page.goto(`/${locale}/pv/duplicates`);
+    await expect(page.getByRole('heading', { level: 1, name: t.duplicates.title })).toBeVisible();
+    await expect(page.getByTestId('duplicate-row')).toHaveCount(1);
+    await expect(
+      page.getByText(t.duplicates.ruleNames.patient_initials, { exact: false }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: t.duplicates.decide }).click();
+    await page.getByLabel(t.duplicates.rationale).fill('SYNTH même patient');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: t.duplicates.submit }).click();
+    await expect
+      .poll(() => calls.some((c) => c.includes('/decision') && c.includes('duplicate')))
+      .toBe(true);
+  });
 }
