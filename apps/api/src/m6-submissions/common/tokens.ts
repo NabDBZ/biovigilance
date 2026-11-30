@@ -30,4 +30,5 @@ export const M6_TOKENS = {
   journal: 'biovigil:m6:JournalService',
   board: 'biovigil:m6:BoardService',
   dashboard: 'biovigil:m6:DashboardService',
+  repWatch: 'biovigil:m6:RepWatchService',
 } as const;

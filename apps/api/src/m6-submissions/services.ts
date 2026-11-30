@@ -25,6 +25,7 @@ import { biovigilRuleset } from './packages/biovigil-rules.js';
 import { ectdRuleset, nonEctdRuleset } from './packages/hc-rules.js';
 import { pdfRuleset } from './packages/pdf-rules.js';
 import { BoardService } from './dashboard/board.service.js';
+import { RepWatchService } from './watch/rep-watch.service.js';
 import { DashboardService } from './dashboard/dashboard.service.js';
 import { JournalService, type JournalRenderer } from './journal/journal.service.js';
 import { ReconciliationService } from './reconciliation/reconciliation.service.js';
@@ -75,6 +76,7 @@ export interface M6Services {
   journal: JournalService;
   board: BoardService;
   dashboard: DashboardService;
+  repWatch: RepWatchService;
 }
 
 /** Construit les services de M6. */
@@ -130,6 +132,7 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
     deadlineService,
     board: new BoardService(deps.platform, deps.store),
     dashboard: new DashboardService(deps.platform, deps.store),
+    repWatch: new RepWatchService(deps.platform, deps.store),
     reconciliation,
     journal,
     outages,

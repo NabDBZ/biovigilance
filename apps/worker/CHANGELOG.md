@@ -1,5 +1,15 @@
 # Changelog — @biovigil/worker
 
+## Non publié — M6 (M6-20, M6-21, M6-27)
+
+- `src/m6/scheduler.ts` : ordonnanceur léger des tâches périodiques de M6 (ports étroits vers
+  l'API, sans Redis) ; `fallback/` (passe de repli, 5 min), `reconcile/` (rapprochement dès 06 h HE,
+  idempotent par période) et `watch/` (veille REP chaque lundi HE : aucune lecture sans flag
+  `m6.rep_watch.fetch_enabled` ni adresse configurée, alerte sur changement, tâche manuelle sur
+  échec ; `parseRepVersions` à confirmer, QO M6).
+- Non branché dans `WORKER_MODULES` : l'accès à l'API de M6 (compte de service) reste à fournir
+  par l'orchestrateur ; voir le rapport de la mission M6 fin.
+
 ## Non publié — M7 (M7-20, M7-26, M7-30)
 
 - `src/m7/jobs.ts` : file BullMQ `m7-jobs` (une tâche répétée par travail) et `InlineM7Jobs` ;

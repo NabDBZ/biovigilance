@@ -8,6 +8,7 @@ import type { Type } from '@nestjs/common';
 import { AckContentController } from './acknowledgements/ack-content.controller.js';
 import { ProfileController } from './profile/profile.controller.js';
 import { PackagesController } from './packages/packages.controller.js';
+import { RepWatchController } from './watch/rep-watch.controller.js';
 import { DashboardController } from './dashboard/dashboard.controller.js';
 import { ReconciliationController } from './reconciliation/reconciliation.controller.js';
 import { OutagesController } from './outages/outages.controller.js';
@@ -22,4 +23,5 @@ export const M6_EXTRA_CONTROLLERS: Type[] = [
   OutagesController,
   ReconciliationController,
   DashboardController,
+  RepWatchController,
 ];

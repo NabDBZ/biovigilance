@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 284 / 320 (88.8 %)** ; par un test exécutable : 284 / 320 (88.8 %).
 - Tous REQ : couverts 296, en échec 0, Gherkin seul 0, non couverts 52 (dont 36 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1072.
+- Tests citant au moins un REQ : 1078.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -307,7 +307,7 @@
 | REQ-M6-012 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-013 | confirmé    | couvert                      | 11 (8 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-014 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-015 | confirmé    | couvert                      | 11 (7 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-015 | confirmé    | couvert                      | 17 (11 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-016 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-017 | confirmé    | couvert                      | 31 (25 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-018 | à confirmer | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |

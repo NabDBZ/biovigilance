@@ -565,8 +565,29 @@ model M6Reconciliation {
   /// → users
   reviewedById String?   @map("reviewed_by_id") @db.Uuid
   reviewedAt   DateTime? @map("reviewed_at") @db.Timestamptz(6)
+  /// → signatures (signification « reviewed », complément M6-27)
+  reviewSignatureId String? @map("review_signature_id") @db.Uuid
 
   @@map("m6_reconciliation")
+}
+
+/// Versions des modèles REP observées (lot M6-27 ; veille `M6_REP_VERSION_WATCH`). Ajout seulement :
+/// une ligne à la première observation et à chaque changement.
+model M6RepVersionObservation {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  /// co | rt | pi
+  template     String
+  version      String
+  observedAt   DateTime @map("observed_at") @db.Timestamptz(6)
+  /// seed | watch | manual
+  source       String
+  sourceSha256 String?  @map("source_sha256") @db.Char(64)
+  changed      Boolean
+  /// → tasks (tâche de revue créée au changement)
+  taskId       String?  @map("task_id") @db.Uuid
+
+  @@index([template, observedAt])
+  @@map("m6_rep_version_observation")
 }
 
 // M6BusinessDay : RETIRÉ (INT-09). Jours ouvrables de Santé Canada : HolidayProvider de M0

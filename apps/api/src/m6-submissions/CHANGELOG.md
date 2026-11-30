@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### [M6-27] Veille des versions REP
+
+- `RepWatchService` + `RepWatchController` : `GET|POST /rep-versions`, `observe` (veille : base à la
+  première observation, alerte et tâche `m6.rep.review_versions` sur changement, rien si inchangé),
+  tâche de vérification manuelle. Jamais d'acceptation automatique d'une version.
+- Migration `m6_27_rep_versions` (table d'observations en ajout seulement) ; la revue signée du
+  rapprochement conserve `review_signature_id` (complément de M6-21).
+- Écart : la planification de `M6_REP_VERSION_WATCH` par le moteur de M0 n'est pas branchée (cadence
+  assurée par le travailleur : chaque lundi HE).
+
 ### [M6-26] Tableau de bord
 
 - `DashboardService` : `GET /dashboard` (§9) ; valeurs vérifiées sur des données synthétiques
