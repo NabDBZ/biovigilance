@@ -48,4 +48,28 @@ for (const locale of ['fr', 'en'] as const) {
     await expect(page.getByTestId('sign-done')).toContainText(t.sign.doneNullify);
     expect(calls.some((c) => c.includes('/nullify ') && c.includes('SYNTH doublon'))).toBe(true);
   });
+
+  test(`@REQ-M1-041 @REQ-M1-024 situations spéciales (${locale}) : alerte à M4`, async ({
+    page,
+    baseURL,
+  }) => {
+    await mockM1Api(page, baseURL ?? '');
+    const calls = await mockFin(page, [
+      [
+        'POST',
+        `/cases/${M1_IDS.case}/flags`,
+        { caseId: M1_IDS.case, versionNo: 1, notified: ['diversion'], alreadyNotified: [] },
+        201,
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/cases/${M1_IDS.case}`);
+    await page.getByRole('link', { name: t.caseActions.flags }).click();
+    await expect(page.getByRole('heading', { level: 1, name: t.flags.title })).toBeVisible();
+    await expect(page.getByText(t.flags.none)).toBeVisible();
+    await expectNoAxeViolations(page);
+    await page.getByLabel(t.flags.situation).selectOption('diversion');
+    await page.getByRole('button', { name: t.flags.add }).click();
+    await expect(page.getByTestId('flag-notice')).toHaveText(t.flags.notified);
+    expect(calls.some((c) => c.includes('/flags') && c.includes('diversion'))).toBe(true);
+  });
 }

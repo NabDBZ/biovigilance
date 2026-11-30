@@ -388,7 +388,8 @@
   },
   "caseActions": {
     "label": "Case actions",
-    "nullify": "Nullify the case"
+    "nullify": "Nullify the case",
+    "flags": "Special situations"
   },
   "nullify": {
     "title": "Nullify a case",
@@ -405,5 +406,42 @@
     "reason": "Justification",
     "sign": "Sign the nullification",
     "cancel": "Back to the case"
+  },
+  "situations": {
+    "overdose": "Overdose",
+    "medication_error": "Medication error",
+    "misuse": "Misuse",
+    "abuse": "Abuse",
+    "dependence": "Drug dependence",
+    "withdrawal": "Withdrawal",
+    "diversion": "Theft, loss or diversion",
+    "off_label": "Off-label use",
+    "occupational_exposure": "Occupational exposure",
+    "counterfeit": "Counterfeit",
+    "lack_of_efficacy": "Lack of efficacy",
+    "pregnancy_exposure": "Exposure during pregnancy",
+    "breastfeeding_exposure": "Exposure during breastfeeding",
+    "paternal_exposure": "Paternal exposure",
+    "expired_product": "Expired product",
+    "quality_defect": "Quality defect",
+    "accidental_exposure": "Accidental exposure"
+  },
+  "flags": {
+    "title": "Special situations and alerts to M4",
+    "intro": "A theft, loss, diversion or counterfeit is reported to M4 without delay (no personal information is sent); the RSD quality person is notified.",
+    "none": "No flag on this case.",
+    "situation": "Situation to add",
+    "add": "Add the flag",
+    "back": "Back to the case",
+    "m4At": "M4 alerted on",
+    "m4Not": "no alert to M4 required",
+    "notified": "M4 was alerted and the RSD officer notified.",
+    "alreadyNotified": "Situation already reported to M4: no new alert."
+  },
+  "notifications": {
+    "m4_safety_alert": {
+      "subject": "Pharmacovigilance alert for M4",
+      "body": "A special situation involving a controlled substance was reported to M4."
+    }
   }
 }

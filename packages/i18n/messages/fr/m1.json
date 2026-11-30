@@ -388,7 +388,8 @@
   },
   "caseActions": {
     "label": "Actions du cas",
-    "nullify": "Annuler le cas"
+    "nullify": "Annuler le cas",
+    "flags": "Situations spéciales"
   },
   "nullify": {
     "title": "Annuler un cas",
@@ -405,5 +406,42 @@
     "reason": "Justification",
     "sign": "Signer l'annulation",
     "cancel": "Retour au cas"
+  },
+  "situations": {
+    "overdose": "Surdose",
+    "medication_error": "Erreur de médication",
+    "misuse": "Mésusage",
+    "abuse": "Abus",
+    "dependence": "Pharmacodépendance",
+    "withdrawal": "Sevrage",
+    "diversion": "Vol, perte ou détournement",
+    "off_label": "Utilisation hors indication",
+    "occupational_exposure": "Exposition professionnelle",
+    "counterfeit": "Contrefaçon",
+    "lack_of_efficacy": "Manque d'efficacité",
+    "pregnancy_exposure": "Exposition pendant la grossesse",
+    "breastfeeding_exposure": "Exposition pendant l'allaitement",
+    "paternal_exposure": "Exposition paternelle",
+    "expired_product": "Produit périmé",
+    "quality_defect": "Défaut de qualité",
+    "accidental_exposure": "Exposition accidentelle"
+  },
+  "flags": {
+    "title": "Situations spéciales et alertes à M4",
+    "intro": "Un vol, une perte, un détournement ou une contrefaçon est signalé à M4 sans délai (aucun renseignement personnel n'est transmis) ; le responsable de la qualité RSD est notifié.",
+    "none": "Aucun indicateur sur ce cas.",
+    "situation": "Situation à ajouter",
+    "add": "Ajouter l'indicateur",
+    "back": "Retour au cas",
+    "m4At": "M4 alerté le",
+    "m4Not": "pas d'alerte à M4 requise",
+    "notified": "M4 a été alerté et le responsable RSD notifié.",
+    "alreadyNotified": "Situation déjà signalée à M4 : aucune nouvelle alerte."
+  },
+  "notifications": {
+    "m4_safety_alert": {
+      "subject": "Alerte de pharmacovigilance pour M4",
+      "body": "Une situation spéciale touchant une substance désignée a été signalée à M4."
+    }
   }
 }

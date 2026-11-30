@@ -11,9 +11,8 @@ import { useM1T } from './common';
 /** Liens d'action d'un cas selon son état. */
 export function CaseActions({ caseId, status }: { caseId: string; status: string }) {
   const t = useM1T('m1.caseActions');
-  const items: [string, string][] = [];
+  const items: [string, string][] = [[`/pv/cases/${caseId}/flags`, 'flags']];
   if (status === 'acknowledged') items.push([`/pv/cases/${caseId}/nullify`, 'nullify']);
-  if (items.length === 0) return null;
   return (
     <nav aria-label={t('label')} className="mb-4 flex flex-wrap gap-2">
       {items.map(([href, key]) => (

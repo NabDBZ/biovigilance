@@ -4200,6 +4200,24 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 @REQ-M1-024 Scénario: détournement dans un cas d’opioïde — événement sans PII, lot, m4NotifiedAt, notification",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.feature::Scénario: Mention de détournement dans un cas d'opioïde",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-041 @REQ-M1-024 situations spéciales (${locale}) : alerte à M4",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/e2b/test/codelists.test.ts::it::REQ-M1-024 : G.k.10.r contient les codes cités par la spec",
           "type": "unit",
           "executable": true,
@@ -4949,6 +4967,54 @@
         {
           "key": "apps/api/src/m1-icsr/deadlines/deadlines.test.ts::it::@REQ-M1-014 @REQ-M1-026 tentatives de suivi, issue de grossesse, @REQ-M1-041 alerte RSD en 4 h",
           "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 @REQ-M1-024 Scénario: détournement dans un cas d’opioïde — événement sans PII, lot, m4NotifiedAt, notification",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 Scénario: information sans EI — événement sans identifiant de cas",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 Scénario: problème de qualité — événement par produit et lot, sans doublon",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 Scénario: repli par tâche critique si la notification est indisponible",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.feature::Scénario: Information sans effet indésirable signalée à M4",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.feature::Scénario: Mention de détournement dans un cas d'opioïde",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/liens-m4.feature::Scénario: Problème de qualité et notification de repli",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-041 @REQ-M1-024 situations spéciales (${locale}) : alerte à M4",
+          "type": "e2e",
           "executable": true,
           "result": "not_run"
         }
@@ -17338,6 +17404,69 @@
       "reqCodes": ["REQ-M1-017"]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 @REQ-M1-024 Scénario: détournement dans un cas d’opioïde — événement sans PII, lot, m4NotifiedAt, notification",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts",
+      "title": "@REQ-M1-041 @REQ-M1-024 Scénario: détournement dans un cas d’opioïde — événement sans PII, lot, m4NotifiedAt, notification",
+      "reqCodes": ["REQ-M1-024", "REQ-M1-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 Scénario: information sans EI — événement sans identifiant de cas",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts",
+      "title": "@REQ-M1-041 Scénario: information sans EI — événement sans identifiant de cas",
+      "reqCodes": ["REQ-M1-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 Scénario: problème de qualité — événement par produit et lot, sans doublon",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts",
+      "title": "@REQ-M1-041 Scénario: problème de qualité — événement par produit et lot, sans doublon",
+      "reqCodes": ["REQ-M1-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts::it::@REQ-M1-041 Scénario: repli par tâche critique si la notification est indisponible",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/liens-m4.acceptance.test.ts",
+      "title": "@REQ-M1-041 Scénario: repli par tâche critique si la notification est indisponible",
+      "reqCodes": ["REQ-M1-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/liens-m4.feature::Scénario: Information sans effet indésirable signalée à M4",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/liens-m4.feature",
+      "title": "Scénario: Information sans effet indésirable signalée à M4",
+      "reqCodes": ["REQ-M1-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/liens-m4.feature::Scénario: Mention de détournement dans un cas d'opioïde",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/liens-m4.feature",
+      "title": "Scénario: Mention de détournement dans un cas d'opioïde",
+      "reqCodes": ["REQ-M1-024", "REQ-M1-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/liens-m4.feature::Scénario: Problème de qualité et notification de repli",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/liens-m4.feature",
+      "title": "Scénario: Problème de qualité et notification de repli",
+      "reqCodes": ["REQ-M1-041"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/litterature.acceptance.test.ts::it::@REQ-M1-010 Scénario: rejouer l’appel ne crée pas de doublon, jour 0 imposé",
       "type": "acceptance",
       "executable": true,
@@ -20954,6 +21083,15 @@
       "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
       "title": "@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",
       "reqCodes": ["REQ-M1-016", "REQ-M1-040"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-041 @REQ-M1-024 situations spéciales (${locale}) : alerte à M4",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
+      "title": "@REQ-M1-041 @REQ-M1-024 situations spéciales (${locale}) : alerte à M4",
+      "reqCodes": ["REQ-M1-024", "REQ-M1-041"]
     },
     {
       "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-002 fiche du cas : état, échéance à la minute, responsable, prochaine action",

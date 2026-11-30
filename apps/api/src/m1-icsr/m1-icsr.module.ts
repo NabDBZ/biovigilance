@@ -25,6 +25,7 @@ import { aggregateProviders } from './aggregate/aggregate.controller.js';
 import type { ProductSubstanceResolver } from './aggregate/aggregate.service.js';
 import { LITERATURE_PROVIDERS } from './intake/literature/literature.providers.js';
 import { NULLIFICATION_PROVIDERS } from './nullification/nullification.providers.js';
+import { M4_BRIDGE_PROVIDERS } from './m4-bridge/m4-bridge.providers.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 import { submissionProviders } from './submission/submission.providers.js';
 import type { M1SubmissionDeps } from './submission/submission.service.js';
@@ -99,6 +100,7 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...M4_BRIDGE_PROVIDERS,
       ...NULLIFICATION_PROVIDERS,
       ...LITERATURE_PROVIDERS,
       ...aggregateProviders(config.aggregate?.substancesOf),

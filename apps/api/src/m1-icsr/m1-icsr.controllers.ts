@@ -12,6 +12,7 @@ import { CausalityController } from './causality/causality.controller.js';
 import { IntakeReceptionController } from './intake/intake.controller.js';
 import { LiteratureController } from './intake/literature/literature.controller.js';
 import { NullificationController } from './nullification/nullification.controller.js';
+import { M4BridgeController } from './m4-bridge/m4-bridge.controller.js';
 import { MeddraController } from './meddra/meddra.controller.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
 import { NarrativeController } from './narrative/narrative.controller.js';
@@ -21,6 +22,7 @@ import { SubmissionController } from './submission/submission.controller.js';
 export const M1_CONTROLLERS = [
   AggregateController,
   CasesController,
+  M4BridgeController,
   NullificationController,
   LiteratureController,
   IntakeReceptionController,

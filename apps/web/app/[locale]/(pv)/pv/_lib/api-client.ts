@@ -112,6 +112,14 @@ async function request<S extends z.ZodTypeAny>(
 
 const reauthCompleteSchema = esignProofSchema;
 const intakeListSchema = z.object({ items: z.array(intakeViewSchema) });
+const flagResultSchema = z
+  .object({
+    caseId: z.string().uuid(),
+    versionNo: z.number(),
+    notified: z.array(z.string()),
+    alreadyNotified: z.array(z.string()),
+  })
+  .strict();
 const changedSchema = z.object({ caseId: z.string().uuid(), versionNo: z.number() }).passthrough();
 const anyObject = z.record(z.unknown());
 
@@ -192,6 +200,9 @@ export const m1Api = {
     request('POST', `/cases/${id}/nullify`, caseNullifyResultSchema, {
       body: input(caseNullifyBodySchema, body),
     }),
+  /** `POST /cases/{id}/flags` (hors catalogue `M1_ROUTES`, lot M1-33). */
+  addFlag: (id: string, situation: string) =>
+    request('POST', `/cases/${id}/flags`, flagResultSchema, { body: { situation } }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
       base: '/api/v1/m0',
