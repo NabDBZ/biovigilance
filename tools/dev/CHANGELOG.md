@@ -1,5 +1,13 @@
 # Changelog — @biovigil/tools-dev
 
+## 0.3.0 (non publié) — INT-FINAL
+
+- Montage sans dégradation : `M2_M1_BASE_URL` et `M2_SERVICE_TOKEN` (compte `svc_m2_safety`)
+  injectés ; l'API agrégée de M1 est servie à M2 (compilation des RSA, INT-03 D5).
+- `disabledIntegrations` : liste des intégrations externes volontairement désactivées (PubMed,
+  Embase, connecteurs de M5, canaux réels de M6, Graph, courriel, XSD ICH), affichée en
+  information au démarrage.
+
 ## 0.2.0 (non publié) — INT-APP : application complète
 
 - Comptes de service synthétiques (`seed/synthetic-cross` : `svc_m1_icsr`, `svc_m2_safety`,

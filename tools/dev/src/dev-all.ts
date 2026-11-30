@@ -24,7 +24,13 @@ import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { DevOidcIssuer } from '@biovigil/identity/oidc';
 import { seedDemoData } from './demo-data.js';
-import { buildDevEnv, devPorts, loadOrCreateSecrets, saveSecrets } from './env.js';
+import {
+  buildDevEnv,
+  devPorts,
+  disabledIntegrations,
+  loadOrCreateSecrets,
+  saveSecrets,
+} from './env.js';
 import {
   REPO_ROOT,
   ensureDatabase,
@@ -124,6 +130,8 @@ async function main(): Promise<void> {
   out('\nComptes de test (synthétiques, MFA simulée) :');
   for (const a of accounts) out(`  ${a.hint.padEnd(20)} ${a.roles.join(', ')}`);
   out(`Comptes de service : ${Object.keys(services.tokens).sort().join(', ')}`);
+  out('Intégrations externes désactivées (volontaire, aucun appel sortant) :');
+  for (const i of disabledIntegrations({ ...process.env, ...env })) out(`  - ${i}`);
   if (args.has('--prepare-only')) return;
 
   const issuer = await new DevOidcIssuer({

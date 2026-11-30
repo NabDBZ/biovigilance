@@ -7,6 +7,7 @@ import {
   DEV_PORTS,
   buildDevEnv,
   devPorts,
+  disabledIntegrations,
   loadOrCreateSecrets,
   saveSecrets,
 } from '../src/env.js';
@@ -73,5 +74,13 @@ describe('environnement de pnpm dev:all', () => {
     saveSecrets(dir, { ...s, serviceTokens: { svc_m2_safety: 'dev-stub.x' } });
     expect(loadOrCreateSecrets(dir).serviceTokens).toEqual({ svc_m2_safety: 'dev-stub.x' });
     expect((await stat(path.join(dir, 'secrets.json'))).mode & 0o777).toBe(0o600);
+  });
+
+  it('liste les intégrations externes désactivées (PubMed activable)', () => {
+    const off = disabledIntegrations({});
+    expect(off.some((i) => i.startsWith('PubMed'))).toBe(true);
+    expect(off.some((i) => i.startsWith('Microsoft Graph'))).toBe(true);
+    const on = disabledIntegrations({ M3_PUBMED_ENABLED: 'true', HC_ICH_XSD_ENTRY: '/x.xsd' });
+    expect(on.some((i) => i.startsWith('PubMed') || i.startsWith('XSD'))).toBe(false);
   });
 });
