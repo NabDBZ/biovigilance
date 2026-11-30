@@ -29,7 +29,10 @@ import {
   EMAIL_AUTO_REPLY_EXPECTED_MS,
   composeEml,
   emailBody,
+  portalCopyData,
+  portalProfile,
   validateRecipients,
+  PORTAL_PROOF_KINDS,
   wormRetainUntil,
   type EmailTransport,
 } from '@biovigil/gateway';
@@ -86,6 +89,7 @@ export class OffCesgChannelService {
     private readonly email: EmailTransport = new DisabledEmailTransport(),
   ) {
     this.register(this.emailHandler());
+    this.register(this.portalHandler());
   }
 
   /** Branche le gestionnaire d'un canal. */
@@ -151,6 +155,45 @@ export class OffCesgChannelService {
           { key: 'record_eml_proof', done: t.status !== 'manual_pending' },
           { key: 'import_auto_reply', done: false },
         ];
+      },
+    };
+  }
+
+  /** Portail assisté (lot M6-18) : aucune saisie automatisée, jamais d'URL préréglée. */
+  private portalHandler(): OffCesgChannelHandler {
+    return {
+      channel: 'portal',
+      taskType: 'm6.portal.record_proof',
+      acceptedProofKinds: [...PORTAL_PROOF_KINDS],
+      owner: (authority) => portalProfile(authority).owner,
+      artifact: async (ctx, t) => {
+        // Fiche des données à copier (sans PII) : texte conservé en WORM avec la tâche.
+        const s = await this.store.getSubmission(t.submissionId);
+        const files = await this.packageFiles(ctx, t);
+        const fields = portalCopyData({
+          reference: t.submissionId,
+          authority: s?.authority ?? '',
+          attachments: files,
+        });
+        const text = fields.map((f) => `${f.key}: ${f.value}`).join('\n');
+        return {
+          bytes: new TextEncoder().encode(text),
+          mime: 'text/plain',
+          fileName: `${t.id}-portal-data.txt`,
+        };
+      },
+      checklist: async (t, cfg) => {
+        const s = await this.store.getSubmission(t.submissionId);
+        const open = t.status === 'manual_pending';
+        return portalProfile(s?.authority ?? '').checklist.map((key) => ({
+          key,
+          done:
+            key === 'open_portal'
+              ? Boolean(cfg?.portalUrl)
+              : key === 'copy_data'
+                ? Boolean(t.artifactRef)
+                : !open,
+        }));
       },
     };
   }
@@ -298,7 +341,12 @@ export class OffCesgChannelService {
             artifact: {
               fileId: t.artifactRef as UUID,
               sha256: t.artifactSha256,
-              mime: t.channel === 'email' ? 'message/rfc822' : 'application/pdf',
+              mime:
+                t.channel === 'email'
+                  ? 'message/rfc822'
+                  : t.channel === 'portal'
+                    ? 'text/plain'
+                    : 'application/pdf',
             },
           }
         : {}),

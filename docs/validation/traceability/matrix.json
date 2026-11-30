@@ -2,13 +2,8 @@
   "schemaVersion": 1,
   "generator": "@biovigil/tools-traceability",
   "scope": {
-    "modules": ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7"],
-    "excluded": [
-      {
-        "module": "m8",
-        "reason": "spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas"
-      }
-    ]
+    "modules": ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"],
+    "excluded": []
   },
   "specs": [
     {
@@ -69,24 +64,24 @@
     },
     {
       "path": "docs/specs/modules/M8_statistiques.md",
-      "gitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "gitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "module": "m8",
-      "inScope": false,
+      "inScope": true,
       "requirements": 12
     }
   ],
   "stats": {
-    "reqTotal": 336,
-    "covered": 290,
+    "reqTotal": 348,
+    "covered": 295,
     "failing": 0,
-    "uncovered": 46,
-    "toConfirm": 16,
+    "uncovered": 53,
+    "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 39,
-    "confirmedWithAnyTest": 281,
-    "confirmedWithExecutableTest": 281
+    "derogated": 37,
+    "confirmedWithAnyTest": 283,
+    "confirmedWithExecutableTest": 283
   },
   "byModule": {
     "m0": {
@@ -169,16 +164,16 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 23,
+      "covered": 25,
       "failing": 0,
-      "uncovered": 14,
+      "uncovered": 12,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 11,
-      "confirmedWithAnyTest": 21,
-      "confirmedWithExecutableTest": 21
+      "derogated": 9,
+      "confirmedWithAnyTest": 23,
+      "confirmedWithExecutableTest": 23
     },
     "m7": {
       "reqTotal": 42,
@@ -192,6 +187,19 @@
       "derogated": 0,
       "confirmedWithAnyTest": 42,
       "confirmedWithExecutableTest": 42
+    },
+    "m8": {
+      "reqTotal": 12,
+      "covered": 3,
+      "failing": 0,
+      "uncovered": 9,
+      "toConfirm": 12,
+      "confirmed": 0,
+      "declaredOnly": 0,
+      "withdrawn": 0,
+      "derogated": 0,
+      "confirmedWithAnyTest": 0,
+      "confirmedWithExecutableTest": 0
     }
   },
   "requirements": [
@@ -12179,9 +12187,34 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/compliance-monitoring/loss-theft.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 BSC : tâche assistée, responsable qp_rsd, aucune URL préréglée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 la preuve exige un numéro de confirmation valide",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Déclaration au BSC par le portail",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/portal.test.ts::it::REQ-M6-029 : le BSC est confié à qp_rsd (représentant officiel)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-030",
@@ -12224,9 +12257,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/drug-establishment-licensing-bulletin/new-website-health-product-shortages.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-032 pénuries et INESSS : responsable regulatory_affairs, liste propre au portail",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Pénuries",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-033",
@@ -14242,27 +14288,34 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Loi 25 (minimisation, confidentialité par défaut) — hérité de REQ-M0-058, REQ-M0-063",
       "timing": "permanent",
       "sourceUrl": "voir M0 §2 (LégisQuébec P-39.1)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
-      "coverage": "uncovered",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — API d’agrégats (DC-M8-02, REQ-M8-001)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-002",
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "interne",
-      "inScope": false,
+      "inScope": true,
       "basis": "Interne (réduction du risque de réidentification ; Loi 25)",
       "timing": "à chaque export",
       "sourceUrl": "—",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14272,42 +14325,56 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Intégrité des données (ALCOA+) — hérité de REQ-M7 (intégrité, PI 041)",
       "timing": "à chaque version",
       "sourceUrl": "voir M7 §2 (PIC/S PI 041)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
-      "coverage": "uncovered",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-004",
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Validation du système informatisé — hérité de REQ-M7 (Annexe 11 §4)",
       "timing": "à chaque version",
       "sourceUrl": "voir M7 §2 (GUI-0050 Annexe 11)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
-      "coverage": "uncovered",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-005",
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Signature électronique et intégrité — hérité de REQ-M0 (signatures)",
       "timing": "à la signature",
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14317,12 +14384,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "RBAC — hérité de REQ-M0 (contrôle d'accès)",
       "timing": "permanent",
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14332,12 +14399,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Hérité des REQ portés par chaque RULE_CODE (04 §2, colonne REQ)",
       "timing": "par période",
       "sourceUrl": "04 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14347,12 +14414,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Hérité de REQ-M3 (fréquence de la veille, GUI-0102)",
       "timing": "par période",
       "sourceUrl": "voir M3 §2 (GUI-0102)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14362,12 +14429,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "interne",
-      "inScope": false,
+      "inScope": true,
       "basis": "Interne",
       "timing": "mensuel (M8_EXEC_MONTHLY_REPORT)",
       "sourceUrl": "—",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14377,12 +14444,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Piste d'audit — hérité de REQ-M0 (audit)",
       "timing": "permanent",
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14392,12 +14459,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Hérité de REQ-M2 (exposition, E2C(R2)) — M2-05",
       "timing": "par calcul",
       "sourceUrl": "voir M2 §2 (ICH E2C(R2))",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14407,12 +14474,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Intégrité des données — hérité de REQ-M7",
       "timing": "permanent",
       "sourceUrl": "voir M7 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -16371,6 +16438,33 @@
       "filePath": "apps/api/test/m6/m6-17-email.test.ts",
       "title": "@REQ-M6-028 sans réponse automatique après 1 h : une alerte, une seule fois",
       "reqCodes": ["REQ-M6-028"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 BSC : tâche assistée, responsable qp_rsd, aucune URL préréglée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-18-portal.test.ts",
+      "title": "@REQ-M6-029 BSC : tâche assistée, responsable qp_rsd, aucune URL préréglée",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 la preuve exige un numéro de confirmation valide",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-18-portal.test.ts",
+      "title": "@REQ-M6-029 la preuve exige un numéro de confirmation valide",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-032 pénuries et INESSS : responsable regulatory_affairs, liste propre au portail",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-18-portal.test.ts",
+      "title": "@REQ-M6-032 pénuries et INESSS : responsable regulatory_affairs, liste propre au portail",
+      "reqCodes": ["REQ-M6-032"]
     },
     {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
@@ -19879,6 +19973,24 @@
       "reqCodes": ["REQ-M6-008", "REQ-M6-022"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Déclaration au BSC par le portail",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-portail.feature",
+      "title": "Scénario: Déclaration au BSC par le portail",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Pénuries",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-portail.feature",
+      "title": "Scénario: Pénuries",
+      "reqCodes": ["REQ-M6-032"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/certificats.feature::Scénario: Certificat près d'expirer",
       "type": "acceptance",
       "executable": false,
@@ -21652,6 +21764,24 @@
       "reqCodes": ["REQ-M7-033"]
     },
     {
+      "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — API d’agrégats (DC-M8-02, REQ-M8-001)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m8/m8.test.ts",
+      "title": "M8 — API d’agrégats (DC-M8-02, REQ-M8-001)",
+      "reqCodes": ["REQ-M8-001"]
+    },
+    {
+      "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m8/m8.test.ts",
+      "title": "M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+      "reqCodes": ["REQ-M8-003", "REQ-M8-004"]
+    },
+    {
       "key": "packages/db/test/m1/m1-02-core.test.ts::it::@REQ-M1-005 refuse un intake « valid » sans jour 0",
       "type": "unit",
       "executable": true,
@@ -23054,6 +23184,15 @@
       "filePath": "packages/gateway/test/pdf.test.ts",
       "title": "@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
       "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/portal.test.ts::it::REQ-M6-029 : le BSC est confié à qp_rsd (représentant officiel)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/portal.test.ts",
+      "title": "REQ-M6-029 : le BSC est confié à qp_rsd (représentant officiel)",
+      "reqCodes": ["REQ-M6-029"]
     },
     {
       "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-015 XML conforme : champs lus, seule l’absence de XSD est signalée (avertissement)",

@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### [M6-18] Portail assisté
+
+- `packages/gateway/src/portal` : profils par autorité (CSPS du BSC : responsable `qp_rsd`,
+  représentant officiel ; pénuries : rappel du mot de passe de 90 jours ; INESSS), validation du
+  numéro de confirmation, données à copier sans PII. Aucune URL préréglée, aucune saisie
+  automatisée.
+- `OffCesgChannelService` : gestionnaire `portal` (tâche `m6.portal.record_proof`, échéance
+  `M6_PORTAL_PROOF`, fiche des données conservée en WORM, liste de contrôle). `manual-record` sur
+  un canal portail exige un numéro de confirmation valide (`CONFIRMATION_NUMBER_REQUIRED`).
+
 ### [M6-17] Canal courriel
 
 - `OffCesgChannelService` (branché à l'entrée en `manual_pending`) : `.eml` composé
