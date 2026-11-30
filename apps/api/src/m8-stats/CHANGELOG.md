@@ -1,5 +1,13 @@
 # Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
 
+## Non publié — [M8-04] Projections par événements
+
+- `projections/` : correspondance des 58 événements consommés → faits `ev.*` et états d'entités
+  (sans PII : l'identité d'un apprenant ou d'un signataire n'est jamais reprise), projecteur
+  idempotent et commutatif (rejeu complet = même état), reconstruction, stockage PostgreSQL et
+  en mémoire, abonnements `m8.projection_*` (hébergés par l'API, décision 2026-11-29b).
+- Écart : aucun état par assignation de formation (pseudonymisation refusée, REQ-M8-001).
+
 ## Non publié — [M8-AGG] API d'agrégats des modules sources
 
 - Hôte commun `aggregate-host/` : lecteurs en lecture seule (sans PII, `asOf` reproductible) pour
