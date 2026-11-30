@@ -10,6 +10,9 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  intakeImportCiomsBodySchema,
+  intakeImportE2bBodySchema,
+  intakeImportReportSchema,
   followUpCreateBodySchema,
   followUpUpdateBodySchema,
   followUpViewSchema,
@@ -42,6 +45,7 @@ export type CaseWorkspace = z.infer<typeof caseWorkspaceSchema>;
 export type CaseListItem = z.infer<typeof caseListResultSchema>['items'][number];
 export type DuplicateView = z.infer<typeof duplicateCandidateViewSchema>;
 export type FollowUpView = z.infer<typeof followUpViewSchema>;
+export type ImportReport = z.infer<typeof intakeImportReportSchema>;
 export type IntakeView = z.infer<typeof intakeViewSchema>;
 export type MessageView = z.infer<typeof messageViewSchema>;
 export type MeddraHit = z.infer<typeof meddraSearchHitSchema>;
@@ -239,6 +243,14 @@ export const m1Api = {
     id: string,
     body: { significantNewInfo: boolean; receivedAt: string; changeSummary: string },
   ) => request('POST', `/follow-ups/${id}/received`, anyObject, { body }),
+  importE2b: async (body: z.input<typeof intakeImportE2bBodySchema>) =>
+    request('POST', '/intakes/import/e2b', intakeImportReportSchema, {
+      body: input(intakeImportE2bBodySchema, body),
+    }),
+  importCioms: async (body: z.input<typeof intakeImportCiomsBodySchema>) =>
+    request('POST', '/intakes/import/cioms', intakeCreatedSchema, {
+      body: input(intakeImportCiomsBodySchema, body),
+    }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
       base: '/api/v1/m0',

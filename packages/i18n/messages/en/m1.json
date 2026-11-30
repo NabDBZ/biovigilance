@@ -11,7 +11,8 @@
     "acks": "Acknowledgements",
     "dashboard": "Dashboard",
     "literature": "Literature",
-    "duplicates": "Duplicates"
+    "duplicates": "Duplicates",
+    "imports": "Imports"
   },
   "common": {
     "loading": "Loading…",
@@ -546,5 +547,24 @@
     },
     "languageFr": "French",
     "languageEn": "English"
+  },
+  "imports": {
+    "title": "Partner imports",
+    "intro": "Import an E2B file (R2 or R3) or a CIOMS I form received from a partner. Each case becomes an intake to validate; replaying the import creates no duplicate.",
+    "kind": "File type",
+    "kinds": {
+      "e2b": "E2B file (R2 or R3)",
+      "cioms": "CIOMS I form"
+    },
+    "fileId": "Uploaded file identifier",
+    "fileHint": "The file must first be stored in the document repository.",
+    "partnerId": "Partner identifier",
+    "externalRef": "Partner reference (optional)",
+    "import": "Import",
+    "created": "Intake created: {number}",
+    "report": "Import report",
+    "summary": "Format {format}: {messages} message(s), {intakes} intake(s) created or found.",
+    "issues": "Issues",
+    "toIntake": "Go to the intake inbox"
   }
 }

@@ -72,16 +72,16 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 296,
+    "covered": 299,
     "failing": 0,
-    "uncovered": 52,
+    "uncovered": 49,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 37,
-    "confirmedWithAnyTest": 283,
-    "confirmedWithExecutableTest": 283
+    "derogated": 34,
+    "confirmedWithAnyTest": 286,
+    "confirmedWithExecutableTest": 286
   },
   "byModule": {
     "m0": {
@@ -99,16 +99,16 @@
     },
     "m1": {
       "reqTotal": 43,
-      "covered": 34,
+      "covered": 37,
       "failing": 0,
-      "uncovered": 9,
+      "uncovered": 6,
       "toConfirm": 2,
       "confirmed": 41,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 9,
-      "confirmedWithAnyTest": 32,
-      "confirmedWithExecutableTest": 32
+      "derogated": 6,
+      "confirmedWithAnyTest": 35,
+      "confirmedWithExecutableTest": 35
     },
     "m2": {
       "reqTotal": 36,
@@ -3582,9 +3582,22 @@
       "sourceUrl": "LD-EI ; E2D(R1)",
       "specPath": "docs/specs/modules/M1_cas_individuels.md",
       "specGitBlob": "bbb93a5dbb93278d6386a9228e81b844cabf5d3b",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-009 Scénario: un cas trouvé sur les médias sociaux est évalué comme les autres",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Un cas trouvé sur Internet ou les médias sociaux est évalué comme les autres",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M1-010",
@@ -3707,9 +3720,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/annonces/precision-section-4-3-ligne-directrice-intitulee-declaration-effets-indesirables-produits-sante-commercialises-avis.html",
       "specPath": "docs/specs/modules/M1_cas_individuels.md",
       "specGitBlob": "bbb93a5dbb93278d6386a9228e81b844cabf5d3b",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-012 Scénario: extrait Canada Vigilance facultatif — désactivé sans index, jamais de cas créé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: L'extrait Canada Vigilance est facultatif, jamais balayé ni soumis",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M1-013",
@@ -3725,6 +3751,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-017 @REQ-M1-013 Scénario: import E2B partenaire, rejoué sans doublon, sans PII dans le rapport",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Import d'un fichier E2B partenaire avec reprise sur erreur",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m1/doublons.acceptance.test.ts::it::@REQ-M1-013 Scénario: le numéro AER d’une réception désigne le cas déjà soumis",
           "type": "acceptance",
@@ -4072,6 +4110,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-017 @REQ-M1-013 Scénario: import E2B partenaire, rejoué sans doublon, sans PII dans le rapport",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Import d'un fichier E2B partenaire avec reprise sur erreur",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/echeances.acceptance.test.ts::it::@REQ-M1-017 Scénario: Échange sortant en retard vers le concédant",
           "type": "acceptance",
           "executable": true,
@@ -4081,6 +4131,12 @@
           "key": "apps/api/tests/acceptance/m1/echeances.feature::Scénario: Échange sortant en retard vers le concédant",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-017 imports de partenaires (${locale}) : rapport sans PII",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -4764,9 +4820,22 @@
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medeffet-canada/declaration-effets-indesirables/declaration-obligatoire-hopitaux/education/module-2.html",
       "specPath": "docs/specs/modules/M1_cas_individuels.md",
       "specGitBlob": "bbb93a5dbb93278d6386a9228e81b844cabf5d3b",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-036 Scénario: un cas reçu d’un hôpital est un cas spontané ordinaire",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Un cas reçu d'un hôpital est un cas spontané ordinaire",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M1-037",
@@ -5120,6 +5189,18 @@
           "key": "apps/api/src/m1-icsr/deadlines/deadlines.test.ts::it::@REQ-M1-014 @REQ-M1-026 tentatives de suivi, issue de grossesse, @REQ-M1-041 alerte RSD en 4 h",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-041 Scénario: plainte qualité de M4 — un seul intake, même livré deux fois",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Une plainte qualité avec effet indésirable de M4 crée un intake, une seule fois",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -17488,6 +17569,96 @@
       "reqCodes": ["REQ-M1-008"]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-009 Scénario: un cas trouvé sur les médias sociaux est évalué comme les autres",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts",
+      "title": "@REQ-M1-009 Scénario: un cas trouvé sur les médias sociaux est évalué comme les autres",
+      "reqCodes": ["REQ-M1-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-012 Scénario: extrait Canada Vigilance facultatif — désactivé sans index, jamais de cas créé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts",
+      "title": "@REQ-M1-012 Scénario: extrait Canada Vigilance facultatif — désactivé sans index, jamais de cas créé",
+      "reqCodes": ["REQ-M1-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-017 @REQ-M1-013 Scénario: import E2B partenaire, rejoué sans doublon, sans PII dans le rapport",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts",
+      "title": "@REQ-M1-017 @REQ-M1-013 Scénario: import E2B partenaire, rejoué sans doublon, sans PII dans le rapport",
+      "reqCodes": ["REQ-M1-013", "REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-036 Scénario: un cas reçu d’un hôpital est un cas spontané ordinaire",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts",
+      "title": "@REQ-M1-036 Scénario: un cas reçu d’un hôpital est un cas spontané ordinaire",
+      "reqCodes": ["REQ-M1-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-041 Scénario: plainte qualité de M4 — un seul intake, même livré deux fois",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts",
+      "title": "@REQ-M1-041 Scénario: plainte qualité de M4 — un seul intake, même livré deux fois",
+      "reqCodes": ["REQ-M1-041"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Import d'un fichier E2B partenaire avec reprise sur erreur",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.feature",
+      "title": "Scénario: Import d'un fichier E2B partenaire avec reprise sur erreur",
+      "reqCodes": ["REQ-M1-013", "REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: L'extrait Canada Vigilance est facultatif, jamais balayé ni soumis",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.feature",
+      "title": "Scénario: L'extrait Canada Vigilance est facultatif, jamais balayé ni soumis",
+      "reqCodes": ["REQ-M1-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Un cas reçu d'un hôpital est un cas spontané ordinaire",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.feature",
+      "title": "Scénario: Un cas reçu d'un hôpital est un cas spontané ordinaire",
+      "reqCodes": ["REQ-M1-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Un cas trouvé sur Internet ou les médias sociaux est évalué comme les autres",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.feature",
+      "title": "Scénario: Un cas trouvé sur Internet ou les médias sociaux est évalué comme les autres",
+      "reqCodes": ["REQ-M1-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/connecteurs.feature::Scénario: Une plainte qualité avec effet indésirable de M4 crée un intake, une seule fois",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/connecteurs.feature",
+      "title": "Scénario: Une plainte qualité avec effet indésirable de M4 crée un intake, une seule fois",
+      "reqCodes": ["REQ-M1-041"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
       "type": "acceptance",
       "executable": true,
@@ -21424,6 +21595,15 @@
       "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
       "title": "@REQ-M1-016 doublons (${locale}) : score, règles, décision",
       "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-017 imports de partenaires (${locale}) : rapport sans PII",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
+      "title": "@REQ-M1-017 imports de partenaires (${locale}) : rapport sans PII",
+      "reqCodes": ["REQ-M1-017"]
     },
     {
       "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-041 @REQ-M1-024 situations spéciales (${locale}) : alerte à M4",

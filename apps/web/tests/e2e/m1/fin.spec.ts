@@ -141,4 +141,29 @@ for (const locale of ['fr', 'en'] as const) {
     await expect(page.getByRole('button', { name: t.followUps.confirmStop })).toBeEnabled();
     await expectNoAxeViolations(page);
   });
+
+  test(`@REQ-M1-017 imports de partenaires (${locale}) : rapport sans PII`, async ({ page }) => {
+    const calls = await mockFin(page, [
+      [
+        'POST',
+        '/intakes/import/e2b',
+        {
+          intakes: [{ id: FIN_IDS.intake, intakeNumber: 'BIO-INT-2027-000150' }],
+          format: 'R3',
+          messageCount: 1,
+          issues: [{ ruleId: 'HC_WARN_1', severity: 'warning', path: '/c/1' }],
+        },
+        201,
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/imports`);
+    await expect(page.getByRole('heading', { level: 1, name: t.imports.title })).toBeVisible();
+    await page.getByLabel(t.imports.fileId).fill(FIN_IDS.exchange);
+    await page.getByLabel(t.imports.partnerId).fill(FIN_IDS.partner);
+    await page.getByRole('button', { name: t.imports.import }).click();
+    await expect(page.getByTestId('import-report')).toContainText('BIO-INT-2027-000150');
+    await expect(page.getByTestId('import-report')).toContainText('HC_WARN_1');
+    expect(calls.some((c) => c.includes('/import/e2b') && c.includes(FIN_IDS.partner))).toBe(true);
+    await expectNoAxeViolations(page);
+  });
 }

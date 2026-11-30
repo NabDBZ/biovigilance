@@ -11,7 +11,8 @@
     "acks": "Accusés",
     "dashboard": "Tableau de bord",
     "literature": "Littérature",
-    "duplicates": "Doublons"
+    "duplicates": "Doublons",
+    "imports": "Imports"
   },
   "common": {
     "loading": "Chargement…",
@@ -546,5 +547,24 @@
     },
     "languageFr": "Français",
     "languageEn": "Anglais"
+  },
+  "imports": {
+    "title": "Imports de partenaires",
+    "intro": "Importez un fichier E2B (R2 ou R3) ou un formulaire CIOMS I reçu d'un partenaire. Chaque cas devient une réception à valider ; rejouer l'import ne crée pas de doublon.",
+    "kind": "Type de fichier",
+    "kinds": {
+      "e2b": "Fichier E2B (R2 ou R3)",
+      "cioms": "Formulaire CIOMS I"
+    },
+    "fileId": "Identifiant du fichier téléversé",
+    "fileHint": "Le fichier doit d'abord être déposé dans le dépôt documentaire.",
+    "partnerId": "Identifiant du partenaire",
+    "externalRef": "Référence du partenaire (facultatif)",
+    "import": "Importer",
+    "created": "Réception créée : {number}",
+    "report": "Rapport d'import",
+    "summary": "Format {format} : {messages} message(s), {intakes} réception(s) créée(s) ou retrouvée(s).",
+    "issues": "Anomalies",
+    "toIntake": "Aller à la boîte de réception"
   }
 }
