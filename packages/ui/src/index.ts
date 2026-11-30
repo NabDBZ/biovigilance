@@ -30,5 +30,6 @@ export type {
   CountdownProps,
   CountdownState,
 } from './components/countdown.js';
+export * from './charts/index.js';
 export { DOSSIER_STATUSES, STATUS_TONES, StatusBadge } from './components/status-badge.js';
 export type { DossierStatus, StatusBadgeProps } from './components/status-badge.js';
