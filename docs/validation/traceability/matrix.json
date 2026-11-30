@@ -72,16 +72,16 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 295,
+    "covered": 296,
     "failing": 0,
-    "uncovered": 53,
+    "uncovered": 52,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 37,
-    "confirmedWithAnyTest": 283,
-    "confirmedWithExecutableTest": 283
+    "derogated": 36,
+    "confirmedWithAnyTest": 284,
+    "confirmedWithExecutableTest": 284
   },
   "byModule": {
     "m0": {
@@ -164,16 +164,16 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 25,
+      "covered": 26,
       "failing": 0,
-      "uncovered": 12,
+      "uncovered": 11,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 9,
-      "confirmedWithAnyTest": 23,
-      "confirmedWithExecutableTest": 23
+      "derogated": 8,
+      "confirmedWithAnyTest": 24,
+      "confirmedWithExecutableTest": 24
     },
     "m7": {
       "reqTotal": 42,
@@ -11347,6 +11347,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-010 paquet signé : verrouillé, mise en file, téléchargement (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-010 suivi : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
           "type": "e2e",
           "executable": true,
@@ -11530,6 +11536,12 @@
           "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11831,6 +11843,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m6/m6-01-init.test.ts::it::REQ-M6-013 / REQ-M6-017 : chemin ≤ 200 et nom ≤ 64 caractères",
           "type": "unit",
           "executable": true,
@@ -12015,9 +12033,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 retour de l’IdP : jeton frais puis signature du paquet (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 signature : défi puis réauthentification (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-022",
@@ -21396,6 +21427,42 @@
       "filePath": "apps/web/tests/e2e/m3/m3.spec.ts",
       "title": "@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1",
       "reqCodes": ["REQ-M3-009", "REQ-M3-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-010 paquet signé : verrouillé, mise en file, téléchargement (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-010 paquet signé : verrouillé, mise en file, téléchargement (${locale})",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-017"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 retour de l’IdP : jeton frais puis signature du paquet (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-021 retour de l’IdP : jeton frais puis signature du paquet (${locale})",
+      "reqCodes": ["REQ-M6-021"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 signature : défi puis réauthentification (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-021 signature : défi puis réauthentification (${locale})",
+      "reqCodes": ["REQ-M6-021"]
     },
     {
       "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-005 démarches externes : liste de contrôle, certificats, mise à jour motivée (${locale})",

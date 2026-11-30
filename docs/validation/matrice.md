@@ -6,9 +6,9 @@
 ## Synthèse
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
-- **REQ confirmés couverts par au moins un test : 283 / 320 (88.4 %)** ; par un test exécutable : 283 / 320 (88.4 %).
-- Tous REQ : couverts 295, en échec 0, Gherkin seul 0, non couverts 53 (dont 37 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1059.
+- **REQ confirmés couverts par au moins un test : 284 / 320 (88.8 %)** ; par un test exécutable : 284 / 320 (88.8 %).
+- Tous REQ : couverts 296, en échec 0, Gherkin seul 0, non couverts 52 (dont 36 sous dérogation transitoire).
+- Tests citant au moins un REQ : 1063.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -21,7 +21,7 @@
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
 | M4     | 61  | 59        | 2           | 60       | 0            | 1            | 1           | 98.3 %              |
 | M5     | 28  | 26        | 2           | 26       | 0            | 2            | 0           | 100.0 %             |
-| M6     | 37  | 32        | 5           | 25       | 0            | 12           | 9           | 71.9 %              |
+| M6     | 37  | 32        | 5           | 26       | 0            | 11           | 8           | 75.0 %              |
 | M7     | 42  | 42        | 0           | 42       | 0            | 0            | 0           | 100.0 %             |
 | M8     | 12  | 0         | 12          | 3        | 0            | 9            | 0           | —                   |
 
@@ -30,7 +30,7 @@
 - **M0** (16) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
 - **M1** (11) : REQ-M1-001, REQ-M1-009, REQ-M1-012, REQ-M1-018, REQ-M1-027, REQ-M1-028, REQ-M1-030, REQ-M1-035, REQ-M1-036, REQ-M1-040, REQ-M1-042
 - **M4** (1) : REQ-M4-071
-- **M6** (9) : REQ-M6-004, REQ-M6-020, REQ-M6-021, REQ-M6-026, REQ-M6-027, REQ-M6-031, REQ-M6-033, REQ-M6-034, REQ-M6-035
+- **M6** (8) : REQ-M6-004, REQ-M6-020, REQ-M6-026, REQ-M6-027, REQ-M6-031, REQ-M6-033, REQ-M6-034, REQ-M6-035
 
 ## Matrice
 
@@ -302,18 +302,18 @@
 | REQ-M6-007 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-008 | confirmé    | couvert                      | 16 (11 exéc.) | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-009 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-010 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-010 | confirmé    | couvert                      | 11 (9 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-011 | confirmé    | couvert                      | 12 (9 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-012 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-013 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-013 | confirmé    | couvert                      | 11 (8 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-014 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-015 | confirmé    | couvert                      | 11 (7 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-016 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-017 | confirmé    | couvert                      | 30 (24 exéc.) | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-017 | confirmé    | couvert                      | 31 (25 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-018 | à confirmer | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-019 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-020 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-021 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-021 | confirmé    | couvert                      | 2 (2 exéc.)   | e2e                   | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-022 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-023 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
 | REQ-M6-024 | confirmé    | couvert                      | 13 (8 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |

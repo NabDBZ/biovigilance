@@ -1,5 +1,15 @@
 # Changelog — @biovigil/web
 
+## Non publié — M6-24 Écrans de M6 : assembleur, validation, signature
+
+- `/submissions/packages/[id]` : résumé (état, échéance avec compte à rebours, responsable,
+  prochaine action ; heure limite 17 h HE et jour réputé estimé), fichiers (chemin 200 / nom 64,
+  condensé, propriétés PDF), assemblage, validation, constats (acceptation d'un avertissement avec
+  raison), signature `submitted` (défi, réauthentification) et mise en file / téléchargement.
+- `/submissions/sign/callback` : retour de l'IdP (jeton frais puis signature du paquet ou revue du
+  rapprochement). Demande de contrat `2026-11-30-m6-esign-retour-module` (liste blanche de retour).
+- Playwright `tests/e2e/m6-paquet.spec.ts` : axe-core sans violation en FR et en EN.
+
 ## Non publié — M6-23 Écrans de M6 : suivi, profil, dossiers, démarches
 
 - Groupe `(submissions)/submissions` : suivi `/submissions` (état, échéance avec compte à rebours,
