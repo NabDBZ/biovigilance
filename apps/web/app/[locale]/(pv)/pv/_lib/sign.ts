@@ -11,7 +11,14 @@ import { saveSignContext } from '../../../(core)/documents/_lib/sign-context';
 /** Ce que la signature en cours doit faire au retour. */
 export type M1SignIntent =
   | { kind: 'case'; caseId: string; versionNo: number; meaning: 'reviewed' | 'approved' }
-  | { kind: 'message'; caseId: string; messageId: string };
+  | { kind: 'message'; caseId: string; messageId: string }
+  | {
+      kind: 'nullify';
+      caseId: string;
+      reasonCode: string;
+      reason: string;
+      masterCaseId?: string;
+    };
 
 const key = (challengeId: string) => `biovigil.m1.sign.${challengeId}`;
 

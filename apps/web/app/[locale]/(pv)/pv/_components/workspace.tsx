@@ -28,6 +28,7 @@ import {
   type ReactionInput,
 } from '../_lib/api-client';
 import { startM1Signature } from '../_lib/sign';
+import { CaseActions } from './case-actions';
 import {
   DateTime,
   Due,
@@ -822,6 +823,7 @@ export function CaseWorkspaceScreen({
       {w.data ? (
         <>
           <Banner w={w.data} />
+          <CaseActions caseId={w.data.case.id} status={w.data.case.status} />
           <div role="tablist" aria-label={t('tabs.label')} className="mb-4 flex flex-wrap gap-1">
             {TABS.map((k, i) => (
               <button

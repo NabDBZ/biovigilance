@@ -32,6 +32,12 @@ export const M1_SIGNING_RULES: readonly M1SigningRule[] = [
   },
   {
     entityModule: 'm1',
+    entityType: 'icsr_case',
+    meaning: 'approved',
+    permission: 'm1.case.nullify',
+  },
+  {
+    entityModule: 'm1',
     entityType: 'icsr_e2b_message',
     meaning: 'submitted',
     permission: 'm1.message.submit',

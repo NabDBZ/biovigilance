@@ -13,27 +13,50 @@ export const FIN_IDS = {
   duplicate: id(6),
   followUp: id(7),
   exchange: id(8),
+  challenge: id(9),
+  signature: id(10),
+  version: id(11),
 };
 
 /** Gestionnaire : `[méthode, fragment d'URL, corps]` ; le premier qui correspond répond. */
 export type FinRoute = [method: string, fragment: string, body: unknown, status?: number];
 
-/** Installe des réponses JSON pour `/api/v1/m1/**` ; renvoie le journal des appels. */
+/** Défi de signature dont la réauthentification simulée revient directement sur le callback. */
+export function signChallenge(origin: string, locale: string, meaning = 'approved') {
+  return {
+    challengeId: FIN_IDS.challenge,
+    targetHash: 'a'.repeat(64),
+    meaning,
+    statement: { fr: 'SYNTH énoncé', en: 'SYNTH statement' },
+    expiresAt: new Date(Date.now() + 600_000).toISOString(),
+    reauthUrl: `${origin}/${locale}/pv/sign/callback?state=${FIN_IDS.challenge}&code=SYNTHCODE`,
+  };
+}
+
+/**
+ * Installe des réponses JSON pour `/api/v1/m1/**` (les appels non décrits passent aux autres
+ * gestionnaires de la page) et la réauthentification simulée ; renvoie le journal des appels.
+ */
 export async function mockFin(page: Page, routes: FinRoute[]): Promise<string[]> {
   const calls: string[] = [];
+  await page.route('**/api/v1/m0/esign/reauth/complete', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        challengeId: FIN_IDS.challenge,
+        idToken: 'eyJhbGciOiJub25lIn0.eyJzdWIiOiJTWU5USCJ9.',
+      }),
+    }),
+  );
   await page.route('**/api/v1/m1/**', async (route: Route) => {
     const req = route.request();
     const url = req.url();
+    const hit = routes.find(([m, f]) => m === req.method() && url.includes(f));
+    if (!hit) return route.fallback();
     calls.push(
       `${req.method()} ${new URL(url).pathname}${new URL(url).search} ${req.postData() ?? ''}`,
     );
-    const hit = routes.find(([m, f]) => m === req.method() && url.includes(f));
-    if (!hit)
-      return route.fulfill({
-        status: 404,
-        contentType: 'application/json',
-        body: '{"error":{"code":"NOT_FOUND"}}',
-      });
     return route.fulfill({
       status: hit[3] ?? 200,
       contentType: 'application/json',

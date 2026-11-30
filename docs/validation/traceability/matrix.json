@@ -72,16 +72,16 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 293,
+    "covered": 294,
     "failing": 0,
-    "uncovered": 55,
+    "uncovered": 54,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 39,
-    "confirmedWithAnyTest": 281,
-    "confirmedWithExecutableTest": 281
+    "derogated": 38,
+    "confirmedWithAnyTest": 282,
+    "confirmedWithExecutableTest": 282
   },
   "byModule": {
     "m0": {
@@ -99,16 +99,16 @@
     },
     "m1": {
       "reqTotal": 43,
-      "covered": 31,
+      "covered": 32,
       "failing": 0,
-      "uncovered": 12,
+      "uncovered": 11,
       "toConfirm": 2,
       "confirmed": 41,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 11,
-      "confirmedWithAnyTest": 30,
-      "confirmedWithExecutableTest": 30
+      "derogated": 10,
+      "confirmedWithAnyTest": 31,
+      "confirmedWithExecutableTest": 31
     },
     "m2": {
       "reqTotal": 36,
@@ -3817,6 +3817,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-015 @REQ-M1-040 Scénario: un amendement n’ouvre pas de nouveau jour 0",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Une correction sans renseignement nouveau est un amendement sans nouveau jour 0",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/cas-et-validite.acceptance.test.ts::it::@REQ-M1-015 Scénario: Correction sans information nouvelle",
           "type": "acceptance",
           "executable": true,
@@ -3853,6 +3865,36 @@
         {
           "key": "apps/api/src/m1-icsr/rules/rules.test.ts::it::@REQ-M1-016 annulation d’un cas soumis : délai interne de 15 j",
           "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-016 @REQ-M1-040 Scénario: un doublon confirmé est annulé par une version nullification signée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-016 Scénario: annulation refusée (cas principal absent, mauvais rôle, mauvais état)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Annulation refusée sans signature valide ni cas principal",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Un doublon confirmé est annulé par une version nullification signée par pv_head",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",
+          "type": "e2e",
           "executable": true,
           "result": "not_run"
         }
@@ -4855,9 +4897,40 @@
       "sourceUrl": "IG E2B",
       "specPath": "docs/specs/modules/M1_cas_individuels.md",
       "specGitBlob": "bbb93a5dbb93278d6386a9228e81b844cabf5d3b",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-015 @REQ-M1-040 Scénario: un amendement n’ouvre pas de nouveau jour 0",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-016 @REQ-M1-040 Scénario: un doublon confirmé est annulé par une version nullification signée",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Un doublon confirmé est annulé par une version nullification signée par pv_head",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Une correction sans renseignement nouveau est un amendement sans nouveau jour 0",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M1-041",
@@ -16927,6 +17000,60 @@
       "reqCodes": ["REQ-M0-025"]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-015 @REQ-M1-040 Scénario: un amendement n’ouvre pas de nouveau jour 0",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts",
+      "title": "@REQ-M1-015 @REQ-M1-040 Scénario: un amendement n’ouvre pas de nouveau jour 0",
+      "reqCodes": ["REQ-M1-015", "REQ-M1-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-016 @REQ-M1-040 Scénario: un doublon confirmé est annulé par une version nullification signée",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts",
+      "title": "@REQ-M1-016 @REQ-M1-040 Scénario: un doublon confirmé est annulé par une version nullification signée",
+      "reqCodes": ["REQ-M1-016", "REQ-M1-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-016 Scénario: annulation refusée (cas principal absent, mauvais rôle, mauvais état)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts",
+      "title": "@REQ-M1-016 Scénario: annulation refusée (cas principal absent, mauvais rôle, mauvais état)",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Annulation refusée sans signature valide ni cas principal",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/annulation.feature",
+      "title": "Scénario: Annulation refusée sans signature valide ni cas principal",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Un doublon confirmé est annulé par une version nullification signée par pv_head",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/annulation.feature",
+      "title": "Scénario: Un doublon confirmé est annulé par une version nullification signée par pv_head",
+      "reqCodes": ["REQ-M1-016", "REQ-M1-040"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/annulation.feature::Scénario: Une correction sans renseignement nouveau est un amendement sans nouveau jour 0",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/annulation.feature",
+      "title": "Scénario: Une correction sans renseignement nouveau est un amendement sans nouveau jour 0",
+      "reqCodes": ["REQ-M1-015", "REQ-M1-040"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/api-agregee.acceptance.test.ts::it::@REQ-M1-010 Scénario: La recherche de cas de littérature par DOI ne renvoie aucune PII",
       "type": "acceptance",
       "executable": true,
@@ -20818,6 +20945,15 @@
       "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
       "title": "@REQ-M1-010 littérature (${locale}) : validité en attente et cas créé",
       "reqCodes": ["REQ-M1-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
+      "title": "@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",
+      "reqCodes": ["REQ-M1-016", "REQ-M1-040"]
     },
     {
       "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-002 fiche du cas : état, échéance à la minute, responsable, prochaine action",

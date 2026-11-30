@@ -371,7 +371,8 @@
     "missing": "Retour de réauthentification invalide ou expiré ; recommencez depuis le cas.",
     "doneCase": "Version du cas signée.",
     "doneMessage": "Message E2B signé et soumis.",
-    "back": "Retour au cas"
+    "back": "Retour au cas",
+    "doneNullify": "Annulation signée : le message d'annulation est prêt à être généré et envoyé."
   },
   "literature": {
     "title": "Cas issus de la littérature",
@@ -384,5 +385,25 @@
     "case": "Cas",
     "openCase": "Ouvrir le cas",
     "validityPending": "Validité en attente (descripteurs manquants)"
+  },
+  "caseActions": {
+    "label": "Actions du cas",
+    "nullify": "Annuler le cas"
+  },
+  "nullify": {
+    "title": "Annuler un cas",
+    "intro": "Un doublon ou un cas erroné confirmé est annulé par une version d'annulation signée par le responsable PV, transmise à Santé Canada. Le cas principal reste inchangé.",
+    "reasonCode": "Motif de l'annulation",
+    "codes": {
+      "duplicate": "Doublon",
+      "erroneous": "Cas erroné",
+      "not_biomed_product": "Produit non Biomed",
+      "other": "Autre"
+    },
+    "master": "Identifiant du cas principal",
+    "masterHint": "Obligatoire pour un doublon : le cas qui conserve les renseignements.",
+    "reason": "Justification",
+    "sign": "Signer l'annulation",
+    "cancel": "Retour au cas"
   }
 }

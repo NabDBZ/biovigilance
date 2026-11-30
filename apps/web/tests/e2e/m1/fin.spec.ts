@@ -1,7 +1,9 @@
 import { messages } from '@biovigil/i18n';
 import { expect, test } from '@playwright/test';
 import { expectNoAxeViolations } from '../helpers/documents';
-import { LITERATURE_INTAKES, mockFin } from './fin-fixtures';
+import { M1_IDS } from '../../m1/handlers';
+import { FIN_IDS, LITERATURE_INTAKES, mockFin, signChallenge } from './fin-fixtures';
+import { mockM1Api } from './fixtures';
 
 // Écrans du lot « M1 fin 2 » : rendu, comportement et axe-core sans violation, FR et EN.
 test.describe.configure({ timeout: 90_000 });
@@ -19,5 +21,31 @@ for (const locale of ['fr', 'en'] as const) {
     await expect(page.getByText(t.literature.validityPending)).toBeVisible();
     await expect(page.getByRole('link', { name: t.literature.openCase })).toBeVisible();
     await expectNoAxeViolations(page);
+  });
+
+  test(`@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation`, async ({
+    page,
+    baseURL,
+  }) => {
+    const state = await mockM1Api(page, baseURL ?? '');
+    state.status = 'acknowledged';
+    const calls = await mockFin(page, [
+      ['POST', '/nullify/sign-challenge', signChallenge(baseURL ?? '', locale), 201],
+      [
+        'POST',
+        `/cases/${M1_IDS.case}/nullify`,
+        { caseId: M1_IDS.case, versionNo: 2, signatureId: FIN_IDS.signature },
+        201,
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/cases/${M1_IDS.case}`);
+    await page.getByRole('link', { name: t.caseActions.nullify }).click();
+    await expect(page.getByRole('heading', { level: 1, name: t.nullify.title })).toBeVisible();
+    await expectNoAxeViolations(page);
+    await page.getByLabel(t.nullify.master).fill(FIN_IDS.case2);
+    await page.getByLabel(t.nullify.reason).fill('SYNTH doublon confirmé');
+    await page.getByRole('button', { name: t.nullify.sign }).click();
+    await expect(page.getByTestId('sign-done')).toContainText(t.sign.doneNullify);
+    expect(calls.some((c) => c.includes('/nullify ') && c.includes('SYNTH doublon'))).toBe(true);
   });
 }

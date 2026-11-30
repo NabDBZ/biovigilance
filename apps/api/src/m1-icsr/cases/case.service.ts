@@ -410,6 +410,79 @@ export class CaseService {
     return { case: c, version: v, sections };
   }
 
+  /**
+   * Version `nullification` (C.1.11.1 = 1, REQ-M1-016, REQ-M1-040), signée par `pv_head` : copie
+   * verrouillée de la version acceptée, cas `acknowledged` → `nullification_pending`. Appelée par
+   * le service d'annulation, dans sa transaction (la signature est vérifiée en amont).
+   */
+  async createNullificationVersion(
+    tctx: TxRequestContext,
+    caseId: UUID,
+    input: { reasonCode: string; reason: string; masterCaseId?: UUID; signatureId: UUID },
+  ): Promise<CaseVersionState> {
+    const st = await this.state(caseId);
+    this.requireTransition(st.case.status, 'nullification_pending', 'manual');
+    if (!st.version.lockedAt) fail('INVALID_STATE', 'current_version_not_locked');
+    if (!input.reason.trim()) fail('REASON_REQUIRED', 'reason_required');
+    const now = nowIso(this.p.clock);
+    const v: VersionRecord = {
+      id: newId(this.p.clock),
+      caseId,
+      versionNo: st.version.versionNo + 1,
+      kind: 'nullification',
+      status: 'locked',
+      latestInfoAt: st.version.latestInfoAt,
+      significantNewInfo: false,
+      ...(st.version.day0At ? { day0At: st.version.day0At } : {}),
+      changeSummary: `nullification:${input.reasonCode}`,
+      nullificationReason: input.reason,
+      meddraVersion: st.version.meddraVersion,
+      ...(st.version.rsiVersionId ? { rsiVersionId: st.version.rsiVersionId } : {}),
+      approvalSignatureId: input.signatureId,
+      lockedAt: now,
+      createdById: tctx.actor.id,
+      createdAt: now,
+    };
+    const sections: VersionSections = structuredClone(st.sections);
+    const snapshot = buildSnapshot(st.case, v, sections);
+    v.snapshot = snapshot as unknown;
+    v.snapshotSha256 = snapshotHash(snapshot);
+    await this.repo.insertVersion(tctx, v, sections);
+    const from = st.case.status;
+    const c: CaseRecord = {
+      ...st.case,
+      status: 'nullification_pending',
+      currentVersionId: v.id,
+      updatedAt: now,
+    };
+    await this.repo.updateCase(tctx, c);
+    await audit(this.p, tctx, {
+      action: 'create',
+      entity: m1Ref('icsr_case_version', v.id),
+      after: versionAudit(v),
+      metadata: { caseId, clonedFrom: st.version.versionNo, reasonCode: input.reasonCode },
+    });
+    await audit(this.p, tctx, {
+      action: 'status_change',
+      entity: m1Ref('icsr_case', caseId),
+      before: { status: from },
+      after: { status: c.status, versionNo: v.versionNo },
+      reason: input.reason,
+      metadata: {
+        reasonCode: input.reasonCode,
+        ...(input.masterCaseId ? { masterCaseId: input.masterCaseId } : {}),
+      },
+    });
+    await publish(this.p, tctx, icsrCaseVersionCreated, { caseId, versionNo: v.versionNo });
+    await publish(this.p, tctx, icsrCaseStatusChanged, {
+      caseId,
+      versionNo: v.versionNo,
+      from,
+      to: c.status,
+    });
+    return { case: c, version: v, sections };
+  }
+
   /** `POST /intakes/{id}/link` mode `followup` : version `followup` depuis un intake valide. */
   async linkFollowup(
     ctx: RequestContext,

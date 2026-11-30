@@ -371,7 +371,8 @@
     "missing": "Invalid or expired re-authentication return; start again from the case.",
     "doneCase": "Case version signed.",
     "doneMessage": "E2B message signed and submitted.",
-    "back": "Back to the case"
+    "back": "Back to the case",
+    "doneNullify": "Nullification signed: the nullification message is ready to be generated and sent."
   },
   "literature": {
     "title": "Literature cases",
@@ -384,5 +385,25 @@
     "case": "Case",
     "openCase": "Open the case",
     "validityPending": "Validity pending (descriptors missing)"
+  },
+  "caseActions": {
+    "label": "Case actions",
+    "nullify": "Nullify the case"
+  },
+  "nullify": {
+    "title": "Nullify a case",
+    "intro": "A confirmed duplicate or erroneous case is nullified by a nullification version signed by the PV head and sent to Health Canada. The master case is left unchanged.",
+    "reasonCode": "Nullification reason",
+    "codes": {
+      "duplicate": "Duplicate",
+      "erroneous": "Erroneous case",
+      "not_biomed_product": "Not a Biomed product",
+      "other": "Other"
+    },
+    "master": "Master case identifier",
+    "masterHint": "Required for a duplicate: the case that keeps the information.",
+    "reason": "Justification",
+    "sign": "Sign the nullification",
+    "cancel": "Back to the case"
   }
 }

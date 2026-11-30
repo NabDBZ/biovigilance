@@ -10,6 +10,9 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  caseNullifyBodySchema,
+  caseNullifyResultSchema,
+  nullifySignChallengeBodySchema,
   caseSignResultSchema,
   caseTransitionResultSchema,
   caseTriageBodySchema,
@@ -180,6 +183,14 @@ export const m1Api = {
   submitMessage: async (messageId: string, esign: z.input<typeof esignProofSchema>) =>
     request('POST', `/messages/${messageId}/submit`, messageSubmitResultSchema, {
       body: { esign: input(esignProofSchema, esign) },
+    }),
+  nullifyChallenge: async (id: string, body: z.input<typeof nullifySignChallengeBodySchema>) =>
+    request('POST', `/cases/${id}/nullify/sign-challenge`, m1SignChallengeResultSchema, {
+      body: input(nullifySignChallengeBodySchema, body),
+    }),
+  nullify: async (id: string, body: z.input<typeof caseNullifyBodySchema>) =>
+    request('POST', `/cases/${id}/nullify`, caseNullifyResultSchema, {
+      body: input(caseNullifyBodySchema, body),
     }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
