@@ -2,6 +2,12 @@
 
 ## Non publié
 
+### [M6-28] Tests d'acceptation
+
+- `test/m6/m6-28-acceptance.test.ts` et `tests/acceptance/m6/exigences-confirmees.feature` :
+  REQ-M6-004, 020, 026, 027, 031, 033, 034 et 035 (exigences confirmées sans canal automatisé).
+  Tous les REQ M6 « confirmé » sont couverts ; REQ-M6-019, 023 et 030 restent « à confirmer ».
+
 ### [M6-27] Veille des versions REP
 
 - `RepWatchService` + `RepWatchController` : `GET|POST /rep-versions`, `observe` (veille : base à la

@@ -72,16 +72,16 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 296,
+    "covered": 304,
     "failing": 0,
-    "uncovered": 52,
+    "uncovered": 44,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 36,
-    "confirmedWithAnyTest": 284,
-    "confirmedWithExecutableTest": 284
+    "derogated": 28,
+    "confirmedWithAnyTest": 292,
+    "confirmedWithExecutableTest": 292
   },
   "byModule": {
     "m0": {
@@ -164,16 +164,16 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 26,
+      "covered": 34,
       "failing": 0,
-      "uncovered": 11,
+      "uncovered": 3,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 8,
-      "confirmedWithAnyTest": 24,
-      "confirmedWithExecutableTest": 24
+      "derogated": 0,
+      "confirmedWithAnyTest": 32,
+      "confirmedWithExecutableTest": 32
     },
     "m7": {
       "reqTotal": 42,
@@ -10990,9 +10990,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway/frequently-asked-questions.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-004 la lettre de non-répudiation est un préalable du mode direct (FDA seulement)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lettre de non-répudiation",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-005",
@@ -12096,9 +12109,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-020 les lignes directrices ne sont fournies que sur demande : réception suivie, sans courriel automatique",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lignes directrices fournies sur demande",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-021",
@@ -12370,9 +12396,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/submitting-annual-summary-reports.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-026 ASR : par le CESG avec le REP, jamais par courriel ; délai de la lettre porté par M2",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: ASR et avis de changement important par le CESG",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-027",
@@ -12385,9 +12424,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/preparing-annual-summary-reports-fdr.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-027 avis de changement important : CESG avec le REP, sans courriel ni lettre",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: ASR et avis de changement important par le CESG",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-028",
@@ -12543,9 +12595,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/recalls/guidance-drug-natural-health-products/guidance.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-031 rappel : formulaire FRM-0356 par courriel à l’Unité Est, sans adresse préréglée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Rappel au ROEB",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-032",
@@ -12598,9 +12663,22 @@
       "sourceUrl": "https://www.inesss.qc.ca/en/themes/medicaments/manufacturer-information-centre/sign-up-for-electronic-submission-of-a-registration-application-checklist-6.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-033 INESSS : dépôt par le portail, gestionnaire des accès désigné, démarche suivie",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: INESSS par le portail",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-034",
@@ -12613,9 +12691,22 @@
       "sourceUrl": "https://www.ramq.gouv.qc.ca/fr/professionnels/fabricants-medicaments/formulaires/Pages/4081.aspx",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-034 RAMQ : formulaires 4081 et 4081-1 par courriel (Excel en pièce jointe), aucun envoi réel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: RAMQ et APP par courriel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-035",
@@ -12628,9 +12719,22 @@
       "sourceUrl": "https://www.ramq.gouv.qc.ca/SiteCollectionDocuments/professionnels/infolettres/2023/info242-23.pdf",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-035 APP (pCPA) puis INESSS : soumission d’abord à l’APP par courriel, repli courriel INESSS",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: RAMQ et APP par courriel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-036",
@@ -16978,6 +17082,78 @@
       "reqCodes": ["REQ-M6-015"]
     },
     {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-004 la lettre de non-répudiation est un préalable du mode direct (FDA seulement)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-004 la lettre de non-répudiation est un préalable du mode direct (FDA seulement)",
+      "reqCodes": ["REQ-M6-004"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-020 les lignes directrices ne sont fournies que sur demande : réception suivie, sans courriel automatique",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-020 les lignes directrices ne sont fournies que sur demande : réception suivie, sans courriel automatique",
+      "reqCodes": ["REQ-M6-020"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-026 ASR : par le CESG avec le REP, jamais par courriel ; délai de la lettre porté par M2",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-026 ASR : par le CESG avec le REP, jamais par courriel ; délai de la lettre porté par M2",
+      "reqCodes": ["REQ-M6-026"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-027 avis de changement important : CESG avec le REP, sans courriel ni lettre",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-027 avis de changement important : CESG avec le REP, sans courriel ni lettre",
+      "reqCodes": ["REQ-M6-027"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-031 rappel : formulaire FRM-0356 par courriel à l’Unité Est, sans adresse préréglée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-031 rappel : formulaire FRM-0356 par courriel à l’Unité Est, sans adresse préréglée",
+      "reqCodes": ["REQ-M6-031"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-033 INESSS : dépôt par le portail, gestionnaire des accès désigné, démarche suivie",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-033 INESSS : dépôt par le portail, gestionnaire des accès désigné, démarche suivie",
+      "reqCodes": ["REQ-M6-033"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-034 RAMQ : formulaires 4081 et 4081-1 par courriel (Excel en pièce jointe), aucun envoi réel",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-034 RAMQ : formulaires 4081 et 4081-1 par courriel (Excel en pièce jointe), aucun envoi réel",
+      "reqCodes": ["REQ-M6-034"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-035 APP (pCPA) puis INESSS : soumission d’abord à l’APP par courriel, repli courriel INESSS",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-035 APP (pCPA) puis INESSS : soumission d’abord à l’APP par courriel, repli courriel INESSS",
+      "reqCodes": ["REQ-M6-035"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -20563,6 +20739,60 @@
       "filePath": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature",
       "title": "Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
       "reqCodes": ["REQ-M6-024", "REQ-M6-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: ASR et avis de changement important par le CESG",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: ASR et avis de changement important par le CESG",
+      "reqCodes": ["REQ-M6-026", "REQ-M6-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: INESSS par le portail",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: INESSS par le portail",
+      "reqCodes": ["REQ-M6-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lettre de non-répudiation",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: Lettre de non-répudiation",
+      "reqCodes": ["REQ-M6-004"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lignes directrices fournies sur demande",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: Lignes directrices fournies sur demande",
+      "reqCodes": ["REQ-M6-020"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: RAMQ et APP par courriel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: RAMQ et APP par courriel",
+      "reqCodes": ["REQ-M6-034", "REQ-M6-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Rappel au ROEB",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: Rappel au ROEB",
+      "reqCodes": ["REQ-M6-031"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Intégrité et conservation de la preuve",
