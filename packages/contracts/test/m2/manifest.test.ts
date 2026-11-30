@@ -81,7 +81,7 @@ describe('manifeste M2 et lint des registres', () => {
   });
 
   it('permissions valides, préfixées `m2.`, rôles connus ; flags avec valeur prudente', () => {
-    expect(m2.M2_PERMISSIONS).toHaveLength(43);
+    expect(m2.M2_PERMISSIONS).toHaveLength(44);
     for (const p of m2.M2_PERMISSIONS) {
       const { code, labelKey, defaultRoles } = p;
       expect(permissionDefSchema.safeParse({ code, labelKey, defaultRoles }).success, code).toBe(

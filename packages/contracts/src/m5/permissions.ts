@@ -93,6 +93,8 @@ export const M5_PERMISSIONS = [
   perm('m5.report.approve', ['qp_rsd']),
   perm('m5.export.generate', [RA, 'qa', 'read_only_auditor']),
   perm('m5.audit.read', ['qa', 'read_only_auditor']),
+  /** Compte de service de M8 (API d'agrégats, DC-M8-02) : aucun rôle humain. */
+  perm('m5.aggregate.read', []),
 ] as const satisfies readonly M5PermissionDef[];
 
 /** Code d'une permission de M5. */

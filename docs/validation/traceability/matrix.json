@@ -2,13 +2,8 @@
   "schemaVersion": 1,
   "generator": "@biovigil/tools-traceability",
   "scope": {
-    "modules": ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7"],
-    "excluded": [
-      {
-        "module": "m8",
-        "reason": "spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas"
-      }
-    ]
+    "modules": ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"],
+    "excluded": []
   },
   "specs": [
     {
@@ -69,18 +64,18 @@
     },
     {
       "path": "docs/specs/modules/M8_statistiques.md",
-      "gitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "gitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "module": "m8",
-      "inScope": false,
+      "inScope": true,
       "requirements": 12
     }
   ],
   "stats": {
-    "reqTotal": 336,
-    "covered": 290,
+    "reqTotal": 348,
+    "covered": 293,
     "failing": 0,
-    "uncovered": 46,
-    "toConfirm": 16,
+    "uncovered": 55,
+    "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
@@ -192,6 +187,19 @@
       "derogated": 0,
       "confirmedWithAnyTest": 42,
       "confirmedWithExecutableTest": 42
+    },
+    "m8": {
+      "reqTotal": 12,
+      "covered": 3,
+      "failing": 0,
+      "uncovered": 9,
+      "toConfirm": 12,
+      "confirmed": 0,
+      "declaredOnly": 0,
+      "withdrawn": 0,
+      "derogated": 0,
+      "confirmedWithAnyTest": 0,
+      "confirmedWithExecutableTest": 0
     }
   },
   "requirements": [
@@ -14242,27 +14250,40 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Loi 25 (minimisation, confidentialité par défaut) — hérité de REQ-M0-058, REQ-M0-063",
       "timing": "permanent",
       "sourceUrl": "voir M0 §2 (LégisQuébec P-39.1)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
-      "coverage": "uncovered",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/src/m8-stats/aggregate-host/aggregate.test.ts::describe::REQ-M8-001 API d’agrégats : réponses conformes et sans PII",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — API d’agrégats (DC-M8-02, REQ-M8-001)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-002",
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "interne",
-      "inScope": false,
+      "inScope": true,
       "basis": "Interne (réduction du risque de réidentification ; Loi 25)",
       "timing": "à chaque export",
       "sourceUrl": "—",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14272,42 +14293,56 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Intégrité des données (ALCOA+) — hérité de REQ-M7 (intégrité, PI 041)",
       "timing": "à chaque version",
       "sourceUrl": "voir M7 §2 (PIC/S PI 041)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
-      "coverage": "uncovered",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-004",
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Validation du système informatisé — hérité de REQ-M7 (Annexe 11 §4)",
       "timing": "à chaque version",
       "sourceUrl": "voir M7 §2 (GUI-0050 Annexe 11)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
-      "coverage": "uncovered",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-005",
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Signature électronique et intégrité — hérité de REQ-M0 (signatures)",
       "timing": "à la signature",
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14317,12 +14352,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "RBAC — hérité de REQ-M0 (contrôle d'accès)",
       "timing": "permanent",
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14332,12 +14367,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Hérité des REQ portés par chaque RULE_CODE (04 §2, colonne REQ)",
       "timing": "par période",
       "sourceUrl": "04 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14347,12 +14382,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Hérité de REQ-M3 (fréquence de la veille, GUI-0102)",
       "timing": "par période",
       "sourceUrl": "voir M3 §2 (GUI-0102)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14362,12 +14397,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "interne",
-      "inScope": false,
+      "inScope": true,
       "basis": "Interne",
       "timing": "mensuel (M8_EXEC_MONTHLY_REPORT)",
       "sourceUrl": "—",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14377,12 +14412,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Piste d'audit — hérité de REQ-M0 (audit)",
       "timing": "permanent",
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14392,12 +14427,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Hérité de REQ-M2 (exposition, E2C(R2)) — M2-05",
       "timing": "par calcul",
       "sourceUrl": "voir M2 §2 (ICH E2C(R2))",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -14407,12 +14442,12 @@
       "module": "m8",
       "status": "to_confirm",
       "statusRaw": "hérité",
-      "inScope": false,
+      "inScope": true,
       "basis": "Intégrité des données — hérité de REQ-M7",
       "timing": "permanent",
       "sourceUrl": "voir M7 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
-      "specGitBlob": "d57db2d783ee2af8b367a0275a29dc52e66ca0b7",
+      "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -15651,6 +15686,15 @@
       "filePath": "apps/api/src/m7-quality/templates/templates.test.ts",
       "title": "REQ-M7-037 avis Loi 25 en anglais",
       "reqCodes": ["REQ-M7-037"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/aggregate-host/aggregate.test.ts::describe::REQ-M8-001 API d’agrégats : réponses conformes et sans PII",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/aggregate-host/aggregate.test.ts",
+      "title": "REQ-M8-001 API d’agrégats : réponses conformes et sans PII",
+      "reqCodes": ["REQ-M8-001"]
     },
     {
       "key": "apps/api/test/access-report.test.ts::it::REQ-M0-012 : rapport CSV daté des personnes autorisées, export audité ; PDF refusé",
@@ -21650,6 +21694,24 @@
       "filePath": "packages/contracts/test/m7/manifest.test.ts",
       "title": "REQ-M7-033 session inspecteur : fin après début ; périmètre obligatoire",
       "reqCodes": ["REQ-M7-033"]
+    },
+    {
+      "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — API d’agrégats (DC-M8-02, REQ-M8-001)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m8/m8.test.ts",
+      "title": "M8 — API d’agrégats (DC-M8-02, REQ-M8-001)",
+      "reqCodes": ["REQ-M8-001"]
+    },
+    {
+      "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m8/m8.test.ts",
+      "title": "M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+      "reqCodes": ["REQ-M8-003", "REQ-M8-004"]
     },
     {
       "key": "packages/db/test/m1/m1-02-core.test.ts::it::@REQ-M1-005 refuse un intake « valid » sans jour 0",

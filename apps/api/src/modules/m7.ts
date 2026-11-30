@@ -31,6 +31,14 @@ import { M7QualityModule } from '../m7-quality/m7-quality.module.js';
 import { PrismaM7Store } from '../m7-quality/store/prisma-store.js';
 import { M7JobsHostModule } from '../m7-quality/jobs/host.js';
 import type { BusinessModuleContext, BusinessModuleFactory } from './index.js';
+import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
+import {
+  M7_AGGREGATE_READERS,
+  type GvpSource,
+  type M7AggregateDb,
+} from '../m7-quality/aggregate/readers.js';
+import { M7_TOKENS } from '../m7-quality/common/tokens.js';
+import type { PrismaClient } from '@prisma/client';
 
 /** Compte de service synthétique des tâches de M7 (`seed/synthetic-cross`). */
 const SYNTH_M7_SERVICE_ACCOUNT = '019acb00-0000-7000-9000-00000000a7c7';
@@ -73,81 +81,84 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
   return {
     manifest: M7_API_MANIFEST,
     routes: M7_ROUTES,
-    nestModule: withJobsHost(
-      ctx,
-      M7QualityModule.forRoot({
-        store: new PrismaM7Store(db),
-        platform: {
-          inject: [
-            t.audit,
-            t.events,
-            t.authz,
-            { token: t.esign, optional: true },
-            { token: t.settings, optional: true },
-            { token: t.documents, optional: true },
-            { token: t.deadlines, optional: true },
-            { token: t.pii, optional: true },
-          ] as unknown as string[],
-          useFactory: ((
-            audit: AuditService,
-            events: EventBus,
-            authz: AuthzService,
-            esign: EsignService | undefined,
-            settings: SettingsService | undefined,
-            documents: DocumentService | undefined,
-            deadlines: DeadlineService | undefined,
-            pii: PiiCrypto | undefined,
-          ): M7Platform => ({
-            clock,
-            transactions,
-            audit,
-            events,
-            authz,
-            esign: esign ?? noEsign,
-            deadlines: deadlines
-              ? ((deadlines as { forModule?: (m: 'm7') => DeadlineService }).forModule?.('m7') ??
-                deadlines)
-              : noDeadlines,
-            settings: settings ?? { flag: async () => true },
-            /** Sans chiffrement de M0 : aucun champ PII n'est écrit (incidents refusés). */
-            pii: pii ?? noPii,
-            /**
-             * Sessions d'inspection de M0 (INT-08) : aucun service n'est encore exposé par M0 aux
-             * modules ; l'ouverture est refusée (prudent) jusqu'à la demande
-             * `2026-11-29-m7-sessions-inspection`.
-             */
-            inspectionSessions: noSessions,
-            directory: {
-              /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
-              usersWithRole: async (role) => {
-                const now = new Date();
-                const rows = await db.userRoleAssignment.findMany({
-                  where: {
-                    roleCode: role,
-                    revokedAt: null,
-                    validFrom: { lte: now },
-                    OR: [{ validTo: null }, { validTo: { gt: now } }],
-                    user: { status: 'active' },
-                  },
-                  select: { userId: true },
-                });
-                return [...new Set(rows.map((r) => r.userId as UUID))];
+    nestModule: withM7Aggregates(
+      db,
+      withJobsHost(
+        ctx,
+        M7QualityModule.forRoot({
+          store: new PrismaM7Store(db),
+          platform: {
+            inject: [
+              t.audit,
+              t.events,
+              t.authz,
+              { token: t.esign, optional: true },
+              { token: t.settings, optional: true },
+              { token: t.documents, optional: true },
+              { token: t.deadlines, optional: true },
+              { token: t.pii, optional: true },
+            ] as unknown as string[],
+            useFactory: ((
+              audit: AuditService,
+              events: EventBus,
+              authz: AuthzService,
+              esign: EsignService | undefined,
+              settings: SettingsService | undefined,
+              documents: DocumentService | undefined,
+              deadlines: DeadlineService | undefined,
+              pii: PiiCrypto | undefined,
+            ): M7Platform => ({
+              clock,
+              transactions,
+              audit,
+              events,
+              authz,
+              esign: esign ?? noEsign,
+              deadlines: deadlines
+                ? ((deadlines as { forModule?: (m: 'm7') => DeadlineService }).forModule?.('m7') ??
+                  deadlines)
+                : noDeadlines,
+              settings: settings ?? { flag: async () => true },
+              /** Sans chiffrement de M0 : aucun champ PII n'est écrit (incidents refusés). */
+              pii: pii ?? noPii,
+              /**
+               * Sessions d'inspection de M0 (INT-08) : aucun service n'est encore exposé par M0 aux
+               * modules ; l'ouverture est refusée (prudent) jusqu'à la demande
+               * `2026-11-29-m7-sessions-inspection`.
+               */
+              inspectionSessions: noSessions,
+              directory: {
+                /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
+                usersWithRole: async (role) => {
+                  const now = new Date();
+                  const rows = await db.userRoleAssignment.findMany({
+                    where: {
+                      roleCode: role,
+                      revokedAt: null,
+                      validFrom: { lte: now },
+                      OR: [{ validTo: null }, { validTo: { gt: now } }],
+                      user: { status: 'active' },
+                    },
+                    select: { userId: true },
+                  });
+                  return [...new Set(rows.map((r) => r.userId as UUID))];
+                },
               },
-            },
-            documents: {
-              getVersion: async (rctx, id) => {
-                if (!documents) return undefined;
-                try {
-                  return await documents.getVersion(rctx, id);
-                } catch (e) {
-                  if (e instanceof BiovigilError && e.code === 'NOT_FOUND') return undefined;
-                  throw e;
-                }
+              documents: {
+                getVersion: async (rctx, id) => {
+                  if (!documents) return undefined;
+                  try {
+                    return await documents.getVersion(rctx, id);
+                  } catch (e) {
+                    if (e instanceof BiovigilError && e.code === 'NOT_FOUND') return undefined;
+                    throw e;
+                  }
+                },
               },
-            },
-          })) as (...deps: never[]) => M7Platform,
-        },
-      }),
+            })) as (...deps: never[]) => M7Platform,
+          },
+        }),
+      ),
     ),
   };
 };
@@ -174,4 +185,20 @@ function withJobsHost(ctx: BusinessModuleContext, quality: DynamicModule): Dynam
         `[m7] tâche m7-jobs en échec : ${e instanceof Error ? e.message.slice(0, 200) : 'erreur'}\n`,
       ),
   });
+}
+
+/** Monte l'API d'agrégats de M7 (`/api/v1/m7/aggregate/...`) à côté du module qualité. */
+function withM7Aggregates(prisma: PrismaClient, quality: DynamicModule): DynamicModule {
+  return withAggregates(
+    quality,
+    aggregateNestModule<M7AggregateDb>({
+      module: 'm7',
+      imports: [quality],
+      db: {
+        inject: [M7_TOKENS.dashboards],
+        useFactory: ((gvp: GvpSource) => ({ prisma, gvp })) as (...deps: never[]) => M7AggregateDb,
+      },
+      readers: M7_AGGREGATE_READERS,
+    }),
+  );
 }

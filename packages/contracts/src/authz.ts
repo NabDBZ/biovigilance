@@ -168,6 +168,7 @@ export const CORE_PERMISSION_CODES = [
   'core.flags.approve',
   'core.holiday.manage',
   'core.system.info',
+  'core.aggregate.read',
   'core.inspection.manage',
   'core.transfer_authorization.manage',
 ] as const;
@@ -269,6 +270,8 @@ export const CORE_PERMISSIONS: readonly CorePermissionDef[] = [
   perm('core.flags.approve', ['pv_head', 'qa']),
   perm('core.holiday.manage', ['admin_system', 'qa']),
   perm('core.system.info', ['admin_system', 'qa', 'read_only_auditor']),
+  /** Compte de service de M8 (API d'agrégats, DC-M8-02) : aucun rôle humain. */
+  perm('core.aggregate.read', []),
   perm('core.inspection.manage', ['pv_head', 'qp_rsd', 'qa']),
   perm('core.transfer_authorization.manage', ['pv_head', 'qa', 'privacy_officer'], ['pv_head']),
 ];
