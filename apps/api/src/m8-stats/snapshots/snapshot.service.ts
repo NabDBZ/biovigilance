@@ -11,7 +11,12 @@
  *
  * @packageDocumentation
  */
-import type { RequestContext, SignatureChallenge, UUID } from '@biovigil/contracts';
+import type {
+  RequestContext,
+  SignatureChallenge,
+  SignaturePlanStep,
+  UUID,
+} from '@biovigil/contracts';
 import {
   M8_METRIC_CATALOGUE,
   m8IdParamsSchema,
@@ -185,7 +190,23 @@ export class SnapshotService {
     const row = await this.require(id);
     if (row.createdBy !== ctx.actor.id) fail('FORBIDDEN', 'snapshot_creator_only', { id });
     if (row.status !== 'draft') return this.modify(ctx, { id }, { status: 'frozen' });
+    return this.freezeRow(ctx, row);
+  }
 
+  /**
+   * Gel d'un brouillon (valeurs, définitions, empreinte, document M0). Appelé par `freeze` (créateur)
+   * et par le rapport mensuel, qui porte son propre plan de signatures (`docOptions`).
+   */
+  async freezeRow(
+    ctx: RequestContext,
+    row: SnapshotRow,
+    docOptions?: {
+      entityType: string;
+      entityId: string;
+      plan: SignaturePlanStep[];
+      title?: string;
+    },
+  ): Promise<M8SnapshotView> {
     // Les définitions doivent être approuvées (REQ-M8-003) : aucune formule non validée n'est figée.
     const defRows = await this.store.definitions.list();
     const facts = await this.store.facts(row.asOf);
@@ -232,7 +253,7 @@ export class SnapshotService {
       }),
     );
     const doc = await createM8Document(this.p, ctx, {
-      title: `${row.number} — ${row.title}`,
+      title: docOptions?.title ?? `${row.number} — ${row.title}`,
       lines: [
         `Période : ${row.periodFrom} au ${row.periodTo} (asOf ${row.asOf.toISOString()})`,
         `Audience : ${row.audience} ; seuil de petits nombres : ${row.smallCellThreshold}`,
@@ -252,9 +273,9 @@ export class SnapshotService {
           ),
         }),
       ],
-      entityType: 'snapshot',
-      entityId: row.id,
-      plan: [{ order: 1, meaning: 'approved', assigneeRole: 'qa' }],
+      entityType: docOptions?.entityType ?? 'snapshot',
+      entityId: docOptions?.entityId ?? row.id,
+      plan: docOptions?.plan ?? [{ order: 1, meaning: 'approved', assigneeRole: 'qa' }],
     });
     return this.p.transactions.run(ctx, async (tctx) => {
       const next: SnapshotRow = {

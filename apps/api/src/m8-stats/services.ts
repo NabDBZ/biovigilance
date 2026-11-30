@@ -6,6 +6,7 @@
  */
 import type { M8Platform } from './common/platform.js';
 import { DefinitionService } from './definitions/definition.service.js';
+import { ExecReportService } from './exec-report/exec-report.service.js';
 import { ExportsService } from './exports/exports.service.js';
 import { QueryService } from './query/query.service.js';
 import { SnapshotService } from './snapshots/snapshot.service.js';
@@ -17,6 +18,7 @@ export interface M8Services {
   definitions: DefinitionService;
   exports: ExportsService;
   snapshots: SnapshotService;
+  execReports: ExecReportService;
 }
 
 /** Entrées de l'assemblage. */
@@ -31,5 +33,6 @@ export function createM8Services(input: M8ServicesInput): M8Services {
   const definitions = new DefinitionService(input.platform, input.store);
   const exports = new ExportsService(input.platform, input.store, query);
   const snapshots = new SnapshotService(input.platform, input.store, query);
-  return { query, definitions, exports, snapshots };
+  const execReports = new ExecReportService(input.platform, input.store, query, snapshots);
+  return { query, definitions, exports, snapshots, execReports };
 }

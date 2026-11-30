@@ -99,3 +99,22 @@ export async function approveCatalogue(t: Pick<M8TestBed, 'store' | 'clock' | 'c
   );
   for (const r of rows) await t.store.definitions.save({} as never, r);
 }
+
+/** Contexte du compte de service de M8 (permission technique `m8.job.run`, aucun rôle humain). */
+export function serviceContext(t: Pick<M8TestBed, 'as'>): RequestContext {
+  const base = t.as('qa');
+  return {
+    ...base,
+    actor: {
+      ...base.actor,
+      id: '019acb00-0000-7000-9000-8000000000a8' as UUID,
+      permissions: new Set([
+        'm8.job.run',
+        'core.document.create',
+        'core.document.read',
+        'core.document.edit',
+        'core.deadline.read',
+      ]),
+    },
+  };
+}

@@ -14556,6 +14556,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m8-stats/exec-report/exec-report.service.test.ts::describe::REQ-M8-009 rapport mensuel à la direction",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-009 : un seul rapport mensuel actif par mois, sans suppression",
           "type": "unit",
           "executable": true,
@@ -14577,6 +14583,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m8-stats/exec-report/exec-report.service.test.ts::it::REQ-M8-010 : génération, signatures et diffusion sont auditées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/src/m8-stats/exports/exports.service.test.ts::describe::REQ-M8-010 export audité, conservé et revérifié",
           "type": "unit",
@@ -15932,6 +15944,24 @@
       "filePath": "apps/api/src/m8-stats/disclosure/small-cells.test.ts",
       "title": "REQ-M8-002 périmètre (QO-M8-01, valeurs prudentes)",
       "reqCodes": ["REQ-M8-002"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/exec-report/exec-report.service.test.ts::describe::REQ-M8-009 rapport mensuel à la direction",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/exec-report/exec-report.service.test.ts",
+      "title": "REQ-M8-009 rapport mensuel à la direction",
+      "reqCodes": ["REQ-M8-009"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/exec-report/exec-report.service.test.ts::it::REQ-M8-010 : génération, signatures et diffusion sont auditées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/exec-report/exec-report.service.test.ts",
+      "title": "REQ-M8-010 : génération, signatures et diffusion sont auditées",
+      "reqCodes": ["REQ-M8-010"]
     },
     {
       "key": "apps/api/src/m8-stats/exports/exports.service.test.ts::describe::REQ-M8-002 export externe : petits nombres masqués",

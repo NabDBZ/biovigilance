@@ -1,5 +1,17 @@
 # Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
 
+## Non publié — [M8-10] Rapport mensuel à la direction
+
+- `exec-report/exec-report.service.ts` : génération (compte de service, `m8.job.run`) d'un
+  instantané `exec_monthly` et du document M0 (plan `authored` RA → `reviewed` PV → `approved`
+  QA), échéance `M8_EXEC_MONTHLY_REPORT` (jour 0 = 1er du mois suivant), signatures par esign,
+  échéance marquée `met` à la signature finale, diffusion par rôle (sans courriel), lecture
+  `executive_reader` limitée aux versions approuvées ; renvoi à M5 (QO-M8-03).
+- Gabarits `TPL-M8-SNAPSHOT` et `TPL-M8-EXEC-MONTHLY` (FR/EN) sous
+  `packages/documents/templates/m8/`.
+- Permissions du compte de service M8 : ajout de `core.document.{create,read,edit}` et
+  `core.deadline.read` (contrats `M8_SERVICE_PERMISSIONS`).
+
 ## Non publié — [M8-09] Instantanés signés
 
 - `snapshots/snapshot.service.ts` : brouillon, gel côté serveur (valeurs, définitions approuvées

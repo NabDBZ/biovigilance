@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 281 / 320 (87.8 %)** ; par un test exécutable : 281 / 320 (87.8 %).
 - Tous REQ : couverts 302, en échec 0, Gherkin seul 0, non couverts 46 (dont 39 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1051.
+- Tests citant au moins un REQ : 1053.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -380,7 +380,7 @@
 | REQ-M8-006 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
 | REQ-M8-007 | à confirmer | couvert                      | 2 (2 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
 | REQ-M8-008 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
-| REQ-M8-009 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
-| REQ-M8-010 | à confirmer | couvert                      | 2 (2 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-009 | à confirmer | couvert                      | 2 (2 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-010 | à confirmer | couvert                      | 3 (3 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
 | REQ-M8-011 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
 | REQ-M8-012 | à confirmer | couvert                      | 4 (4 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
