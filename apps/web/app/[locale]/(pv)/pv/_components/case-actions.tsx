@@ -14,6 +14,7 @@ export function CaseActions({ caseId, status }: { caseId: string; status: string
   const items: [string, string][] = [
     [`/pv/cases/${caseId}/follow-ups`, 'followUps'],
     [`/pv/cases/${caseId}/flags`, 'flags'],
+    [`/pv/cases/${caseId}/export`, 'export'],
   ];
   if (status === 'acknowledged') items.push([`/pv/cases/${caseId}/nullify`, 'nullify']);
   return (

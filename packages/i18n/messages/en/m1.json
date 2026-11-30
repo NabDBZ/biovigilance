@@ -13,7 +13,8 @@
     "literature": "Literature",
     "duplicates": "Duplicates",
     "imports": "Imports",
-    "partners": "Licensors"
+    "partners": "Licensors",
+    "exports": "Exports"
   },
   "common": {
     "loading": "Loading…",
@@ -395,7 +396,8 @@
     "label": "Case actions",
     "nullify": "Nullify the case",
     "flags": "Special situations",
-    "followUps": "Follow-ups"
+    "followUps": "Follow-ups",
+    "export": "Export CIOMS I"
   },
   "nullify": {
     "title": "Nullify a case",
@@ -627,5 +629,33 @@
       "late": "Late",
       "data_mismatch": "Data mismatch"
     }
+  },
+  "exports": {
+    "ciomsTitle": "CIOMS I export",
+    "ciomsIntro": "CIOMS I form of the case (paper mode, REQ-M1-022). Personal information stays masked; the export is audited.",
+    "listingTitle": "Line listings",
+    "listingIntro": "Case extraction for the annual summary or a summary report: case numbers and MedDRA codes only, no patient data. The export is audited.",
+    "language": "Language",
+    "languages": {
+      "fr": "French",
+      "en": "English"
+    },
+    "format": "Format",
+    "formats": {
+      "pdfa": "PDF/A",
+      "docx": "DOCX",
+      "csv": "CSV"
+    },
+    "from": "Period start (day 0)",
+    "to": "Period end (day 0)",
+    "seriousFilter": "Seriousness",
+    "all": "All cases",
+    "serious": "Serious cases",
+    "nonSerious": "Non-serious cases",
+    "export": "Export",
+    "back": "Back to the case",
+    "done": "Export complete",
+    "file": "File",
+    "sha256": "SHA-256 fingerprint"
   }
 }

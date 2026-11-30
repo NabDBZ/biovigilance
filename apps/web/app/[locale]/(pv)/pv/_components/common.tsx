@@ -154,6 +154,7 @@ export function PvPage({ title, children }: { title: string; children: ReactNode
     ['/pv/duplicates', 'duplicates'],
     ['/pv/imports', 'imports'],
     ['/pv/partners', 'partners'],
+    ['/pv/exports', 'exports'],
   ];
   return (
     <div className="mx-auto max-w-6xl">

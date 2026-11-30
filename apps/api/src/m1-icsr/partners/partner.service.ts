@@ -21,8 +21,7 @@ import {
   type TxRequestContext,
   type UUID,
 } from '@biovigil/contracts';
-import type {
-  sdeaTermsSchema} from '@biovigil/contracts/m1';
+import type { sdeaTermsSchema } from '@biovigil/contracts/m1';
 import {
   partnerExchangeCreateBodySchema,
   reconciliationCreateBodySchema,

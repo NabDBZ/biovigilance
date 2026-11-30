@@ -10,6 +10,8 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  exportResultSchema,
+  lineListingQuerySchema,
   partnerExchangeCreateBodySchema,
   partnerExchangeViewSchema,
   reconciliationCreateBodySchema,
@@ -51,6 +53,7 @@ export type CaseListItem = z.infer<typeof caseListResultSchema>['items'][number]
 export type DuplicateView = z.infer<typeof duplicateCandidateViewSchema>;
 export type FollowUpView = z.infer<typeof followUpViewSchema>;
 export type ImportReport = z.infer<typeof intakeImportReportSchema>;
+export type ExportResult = z.infer<typeof exportResultSchema>;
 export type IntakeView = z.infer<typeof intakeViewSchema>;
 export type MessageView = z.infer<typeof messageViewSchema>;
 export type MeddraHit = z.infer<typeof meddraSearchHitSchema>;
@@ -286,6 +289,12 @@ export const m1Api = {
   signReconciliation: async (id: string, esign: z.input<typeof esignProofSchema>) =>
     request('POST', `/partners/reconciliations/${id}/sign`, anyObject, {
       body: { esign: input(esignProofSchema, esign) },
+    }),
+  exportCioms: (id: string, lang: 'fr' | 'en', format: 'pdfa' | 'docx') =>
+    request('GET', `/cases/${id}/exports/cioms`, exportResultSchema, { query: { lang, format } }),
+  exportLineListing: async (query: z.input<typeof lineListingQuerySchema>) =>
+    request('GET', '/exports/line-listing', exportResultSchema, {
+      query: input(lineListingQuerySchema, query) as Record<string, string | undefined>,
     }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {

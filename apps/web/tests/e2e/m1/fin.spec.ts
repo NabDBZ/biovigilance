@@ -275,4 +275,38 @@ for (const locale of ['fr', 'en'] as const) {
     await expect(page.getByTestId('sign-done')).toContainText(t.sign.doneReconciliation);
     expect(calls.some((c) => c.includes('/reconciliations/') && c.includes('/sign '))).toBe(true);
   });
+
+  test(`@REQ-M1-022 @REQ-M1-029 exports (${locale}) : CIOMS I et liste linéaire`, async ({
+    page,
+  }) => {
+    const result = (format: string) => ({
+      exportId: FIN_IDS.exchange,
+      fileId: FIN_IDS.version,
+      format,
+      fileSha256: 'a'.repeat(64),
+    });
+    const calls = await mockFin(page, [
+      ['GET', `/cases/${FIN_IDS.case}/exports/cioms`, result('docx')],
+      ['GET', '/exports/line-listing', result('csv')],
+    ]);
+    await page.goto(`/${locale}/pv/cases/${FIN_IDS.case}/export`);
+    await expect(page.getByRole('heading', { level: 1, name: t.exports.ciomsTitle })).toBeVisible();
+    await page.getByRole('main').getByLabel(t.exports.language).selectOption('en');
+    await page.getByLabel(t.exports.format).selectOption('docx');
+    await page.getByRole('button', { name: t.exports.export }).click();
+    await expect(page.getByTestId('export-result')).toContainText('a'.repeat(64));
+    expect(calls.some((c) => c.includes('lang=en') && c.includes('format=docx'))).toBe(true);
+    await expectNoAxeViolations(page);
+    await page.goto(`/${locale}/pv/exports`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: t.exports.listingTitle }),
+    ).toBeVisible();
+    await page.getByLabel(t.exports.from).fill('2027-03-01');
+    await page.getByLabel(t.exports.to).fill('2027-03-31');
+    await page.getByLabel(t.exports.seriousFilter).selectOption('true');
+    await page.getByRole('button', { name: t.exports.export }).click();
+    await expect(page.getByTestId('export-result')).toBeVisible();
+    expect(calls.some((c) => c.includes('line-listing') && c.includes('serious=true'))).toBe(true);
+    await expectNoAxeViolations(page);
+  });
 }

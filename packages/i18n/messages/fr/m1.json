@@ -13,7 +13,8 @@
     "literature": "Littérature",
     "duplicates": "Doublons",
     "imports": "Imports",
-    "partners": "Concédants"
+    "partners": "Concédants",
+    "exports": "Exports"
   },
   "common": {
     "loading": "Chargement…",
@@ -395,7 +396,8 @@
     "label": "Actions du cas",
     "nullify": "Annuler le cas",
     "flags": "Situations spéciales",
-    "followUps": "Suivis"
+    "followUps": "Suivis",
+    "export": "Exporter le CIOMS I"
   },
   "nullify": {
     "title": "Annuler un cas",
@@ -627,5 +629,33 @@
       "late": "En retard",
       "data_mismatch": "Données divergentes"
     }
+  },
+  "exports": {
+    "ciomsTitle": "Export CIOMS I",
+    "ciomsIntro": "Formulaire CIOMS I du cas (mode papier, REQ-M1-022). Les renseignements personnels restent masqués ; l'export est audité.",
+    "listingTitle": "Listes linéaires",
+    "listingIntro": "Extraction de cas pour le sommaire annuel ou un rapport de synthèse : numéros de cas et codes MedDRA seulement, aucune donnée de patient. L'export est audité.",
+    "language": "Langue",
+    "languages": {
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "format": "Format",
+    "formats": {
+      "pdfa": "PDF/A",
+      "docx": "DOCX",
+      "csv": "CSV"
+    },
+    "from": "Début de la période (jour 0)",
+    "to": "Fin de la période (jour 0)",
+    "seriousFilter": "Gravité",
+    "all": "Tous les cas",
+    "serious": "Cas graves",
+    "nonSerious": "Cas non graves",
+    "export": "Exporter",
+    "back": "Retour au cas",
+    "done": "Export terminé",
+    "file": "Fichier",
+    "sha256": "Empreinte SHA-256"
   }
 }
