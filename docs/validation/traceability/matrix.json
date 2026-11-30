@@ -72,9 +72,9 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 296,
+    "covered": 300,
     "failing": 0,
-    "uncovered": 52,
+    "uncovered": 48,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
@@ -190,9 +190,9 @@
     },
     "m8": {
       "reqTotal": 12,
-      "covered": 6,
+      "covered": 10,
       "failing": 0,
-      "uncovered": 6,
+      "uncovered": 2,
       "toConfirm": 12,
       "confirmed": 0,
       "declaredOnly": 0,
@@ -14272,6 +14272,12 @@
           "result": "not_run"
         },
         {
+          "key": "packages/db/test/m8/fixture.test.ts::it::REQ-M8-001 : aucune dimension de nom, de courriel ou d’identité",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-001 : aucune colonne ne porte de donnée personnelle",
           "type": "unit",
           "executable": true,
@@ -14309,6 +14315,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m8-stats/metrics/definitions.test.ts::describe::REQ-M8-003 définitions des indicateurs",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
           "type": "unit",
           "executable": true,
@@ -14342,6 +14354,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-004 chaque indicateur est testé sur le jeu fixe (valeur attendue)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
           "type": "unit",
@@ -14398,9 +14416,16 @@
       "sourceUrl": "04 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-007 délais par règle : uniquement met/missed ; internes à part",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-008",
@@ -14413,9 +14438,16 @@
       "sourceUrl": "voir M3 §2 (GUI-0102)",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-008 veille bibliographique : exécutions réalisées / attendues",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-009",
@@ -14472,9 +14504,16 @@
       "sourceUrl": "voir M2 §2 (ICH E2C(R2))",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-011 non disponible plutôt qu’un chiffre estimé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-012",
@@ -14487,9 +14526,16 @@
       "sourceUrl": "voir M7 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-012 reproductibilité",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     }
   ],
   "tests": [
@@ -15734,6 +15780,60 @@
       "filePath": "apps/api/src/m8-stats/aggregate-host/aggregate.test.ts",
       "title": "REQ-M8-001 API d’agrégats : réponses conformes et sans PII",
       "reqCodes": ["REQ-M8-001"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-004 chaque indicateur est testé sur le jeu fixe (valeur attendue)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/metrics/compute.test.ts",
+      "title": "REQ-M8-004 chaque indicateur est testé sur le jeu fixe (valeur attendue)",
+      "reqCodes": ["REQ-M8-004"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-007 délais par règle : uniquement met/missed ; internes à part",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/metrics/compute.test.ts",
+      "title": "REQ-M8-007 délais par règle : uniquement met/missed ; internes à part",
+      "reqCodes": ["REQ-M8-007"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-008 veille bibliographique : exécutions réalisées / attendues",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/metrics/compute.test.ts",
+      "title": "REQ-M8-008 veille bibliographique : exécutions réalisées / attendues",
+      "reqCodes": ["REQ-M8-008"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-011 non disponible plutôt qu’un chiffre estimé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/metrics/compute.test.ts",
+      "title": "REQ-M8-011 non disponible plutôt qu’un chiffre estimé",
+      "reqCodes": ["REQ-M8-011"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-012 reproductibilité",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/metrics/compute.test.ts",
+      "title": "REQ-M8-012 reproductibilité",
+      "reqCodes": ["REQ-M8-012"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/metrics/definitions.test.ts::describe::REQ-M8-003 définitions des indicateurs",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/metrics/definitions.test.ts",
+      "title": "REQ-M8-003 définitions des indicateurs",
+      "reqCodes": ["REQ-M8-003"]
     },
     {
       "key": "apps/api/test/access-report.test.ts::it::REQ-M0-012 : rapport CSV daté des personnes autorisées, export audité ; PDF refusé",
@@ -22120,6 +22220,15 @@
       "filePath": "packages/db/test/m7/m7-03-privacy.test.ts",
       "title": "REQ-M7-040 @REQ-M7-036 : un flux hors Québec n’est actif qu’avec une EFVP approuvée",
       "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
+    },
+    {
+      "key": "packages/db/test/m8/fixture.test.ts::it::REQ-M8-001 : aucune dimension de nom, de courriel ou d’identité",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m8/fixture.test.ts",
+      "title": "REQ-M8-001 : aucune dimension de nom, de courriel ou d’identité",
+      "reqCodes": ["REQ-M8-001"]
     },
     {
       "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-001 : aucune colonne ne porte de donnée personnelle",

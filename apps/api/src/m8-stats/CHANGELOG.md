@@ -1,0 +1,16 @@
+# Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
+
+## Non publié — [M8-AGG] API d'agrégats des modules sources
+
+- Hôte commun `aggregate-host/` : lecteurs en lecture seule (sans PII, `asOf` reproductible) pour
+  `/api/v1/m0/aggregate/{deadlines,signatures,documents}` et
+  `/api/v1/m{2..7}/aggregate/...` (26 endpoints du contrat `AGGREGATE_ENDPOINTS`), sous la
+  permission technique `<module>.aggregate.read`. Lecteurs dans `apps/api/src/m<n>-*/aggregate/`.
+- Permissions `core.aggregate.read`, `m2..m7.aggregate.read` déclarées (sans rôle humain).
+
+## Non publié — [M8-03] Moteur pur et catalogue
+
+- `metrics/compute.ts` : `compute()` pur (somme, ouverts à la fin, médiane/maximum, rapport,
+  ventilation, séries multiples, « à date », veille, exposition, non disponible).
+- `metrics/definitions.ts` : empreinte canonique et vue publiée des définitions.
+- Test sur le jeu fixe `fixture-kpi@1` : les 55 indicateurs donnent leur valeur attendue.

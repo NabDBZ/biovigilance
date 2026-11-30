@@ -124,9 +124,9 @@ describe('REQ-M8-001 API d’agrégats : réponses conformes et sans PII', () =>
               k,
               (ctx: { db: unknown }) =>
                 fn(
-                  def.module === 'm7'
+                  (def.module === 'm7'
                     ? ctx
-                    : ({ ...ctx, db: (ctx.db as { db: unknown }).db } as never),
+                    : { ...ctx, db: (ctx.db as { db: unknown }).db }) as never,
                 ),
             ]),
           ) as never,
