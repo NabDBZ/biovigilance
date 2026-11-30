@@ -26,4 +26,6 @@ export const M6_TOKENS = {
   offCesg: 'biovigil:m6:OffCesgChannelService',
   channelConfig: 'biovigil:m6:ChannelConfigService',
   outages: 'biovigil:m6:OutageService',
+  reconciliation: 'biovigil:m6:ReconciliationService',
+  journal: 'biovigil:m6:JournalService',
 } as const;

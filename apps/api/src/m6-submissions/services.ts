@@ -24,6 +24,8 @@ import { ValidationService } from './packages/validation.service.js';
 import { biovigilRuleset } from './packages/biovigil-rules.js';
 import { ectdRuleset, nonEctdRuleset } from './packages/hc-rules.js';
 import { pdfRuleset } from './packages/pdf-rules.js';
+import { JournalService, type JournalRenderer } from './journal/journal.service.js';
+import { ReconciliationService } from './reconciliation/reconciliation.service.js';
 import { OutageService } from './outages/outage.service.js';
 import { OffCesgChannelService } from './channels/off-cesg.service.js';
 import { ChannelConfigService } from './channels/channel-config.service.js';
@@ -39,6 +41,7 @@ export interface M6ServiceDeps {
   /** Transport courriel (absent : désactivé, aucun envoi réel, QO-52). */
   emailTransport?: EmailTransport;
   faxTransport?: FaxTransport;
+  journalRenderer?: JournalRenderer;
   /** Contexte du système (travailleur, récepteur AS2). */
   systemContext: () => RequestContext;
 }
@@ -61,6 +64,8 @@ export interface M6Services {
   offCesg: OffCesgChannelService;
   channelConfig: ChannelConfigService;
   outages: OutageService;
+  reconciliation: ReconciliationService;
+  journal: JournalService;
 }
 
 /** Construit les services de M6. */
@@ -107,7 +112,11 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   });
   const channelConfig = new ChannelConfigService(deps.platform, deps.store);
   const outages = new OutageService(deps.platform, deps.store, transmissions);
+  const reconciliation = new ReconciliationService(deps.platform, deps.store);
+  const journal = new JournalService(deps.platform, deps.store, deps.journalRenderer);
   return {
+    reconciliation,
+    journal,
     outages,
     channelConfig,
     offCesg,

@@ -11135,6 +11135,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 anomalies : envoi manuel sans preuve ; tâches ; passe idempotente",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 revue signée : une seule fois ; échéance respectée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
           "type": "acceptance",
           "executable": true,
@@ -11156,6 +11168,24 @@
           "key": "apps/api/tests/acceptance/m6/canal-cvp.feature::Scénario: ACK E2B accepté",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Envoi manuel sans preuve",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Revue QA signée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m6-reconcile.test.ts::it::REQ-M6-008 : n’agit pas avant 06 h HE",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -12424,7 +12454,19 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-036 journal : filtres, export CSV et PDF audités",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Intégrité et conservation de la preuve",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Export du journal",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -16608,6 +16650,33 @@
       "reqCodes": ["REQ-M6-024"]
     },
     {
+      "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 anomalies : envoi manuel sans preuve ; tâches ; passe idempotente",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-21-reconcile.test.ts",
+      "title": "@REQ-M6-008 anomalies : envoi manuel sans preuve ; tâches ; passe idempotente",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 revue signée : une seule fois ; échéance respectée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-21-reconcile.test.ts",
+      "title": "@REQ-M6-008 revue signée : une seule fois ; échéance respectée",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-036 journal : filtres, export CSV et PDF audités",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-21-reconcile.test.ts",
+      "title": "@REQ-M6-036 journal : filtres, export CSV et PDF audités",
+      "reqCodes": ["REQ-M6-036"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -20285,6 +20354,33 @@
       "reqCodes": ["REQ-M6-015"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Envoi manuel sans preuve",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/rapprochement-journal.feature",
+      "title": "Scénario: Envoi manuel sans preuve",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Export du journal",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/rapprochement-journal.feature",
+      "title": "Scénario: Export du journal",
+      "reqCodes": ["REQ-M6-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Revue QA signée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/rapprochement-journal.feature",
+      "title": "Scénario: Revue QA signée",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
       "type": "acceptance",
       "executable": false,
@@ -21507,6 +21603,15 @@
       "filePath": "apps/worker/test/m6-queue.test.ts",
       "title": "@REQ-M6-011 pilote sans Redis : une passe ne traite que les reprises dues",
       "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/worker/test/m6-reconcile.test.ts::it::REQ-M6-008 : n’agit pas avant 06 h HE",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m6-reconcile.test.ts",
+      "title": "REQ-M6-008 : n’agit pas avant 06 h HE",
+      "reqCodes": ["REQ-M6-008"]
     },
     {
       "key": "apps/worker/test/m7-jobs.test.ts::describe::REQ-M7-026 REQ-M7-027 tâches planifiées de M7",

@@ -43,6 +43,7 @@ export const M6_ENTITY_TYPES: readonly EntityTypeDef[] = [
   entity('validation_finding', (id) => `/submissions/packages?finding=${id}`),
   entity('channel_outage', (id) => `/submissions/outages?id=${id}`),
   entity('reconciliation', (id) => `/submissions/reconciliation?id=${id}`),
+  entity('transmission_journal', () => `/submissions/transmissions`),
   entity('rep_version', (id) => `/submissions/profile?repVersion=${id}`),
   entity('regulatory_contact', (id) => `/submissions/profile/contacts/${id}`, [
     'fullName',

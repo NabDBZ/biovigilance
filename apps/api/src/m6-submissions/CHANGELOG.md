@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### [M6-21] Rapprochement et journal
+
+- `ReconciliationService` : passe J-1 (minuit à minuit, heure de l'Est), idempotente par période ;
+  anomalies `missing_mdn`, `missing_gateway_ack`, `missing_hc_ack_receipt`, `missing_e2b_ack`,
+  `missing_delivery_proof`, `unmatched_acknowledgement` ; tâche de revue (`qa`, échéance
+  `M6_RECONCILIATION_DAILY`) et une tâche par anomalie. Revue signée (`reviewed`) :
+  `GET /reconciliations`, `POST /reconciliations/{id}/review-challenge` (ajout), `…/review`.
+  Écart : pour `unmatched_acknowledgement`, `transmissionId` porte l'identifiant de l'accusé.
+- `JournalService` : `GET /transmissions` (filtres, pagination par curseur) et
+  `GET /transmissions/export` (CSV neutralisant les formules, PDF par `JournalRenderer` ; doublure
+  texte non PDF/A, moteur PDF/A de M0 à brancher) ; export audité avec SHA-256.
+- Travailleur : `apps/worker/src/m6/reconcile` (dès 06 h HE, toutes les 15 min).
+
 ### [M6-20] Pannes et repli
 
 - `OutageService` + `OutagesController` : `GET|POST /outages`, `PATCH /outages/{id}/close`,
