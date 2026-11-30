@@ -14,6 +14,7 @@ import { LiteratureController } from './intake/literature/literature.controller.
 import { NullificationController } from './nullification/nullification.controller.js';
 import { M4BridgeController } from './m4-bridge/m4-bridge.controller.js';
 import { DuplicatesController } from './duplicates/duplicates.controller.js';
+import { FollowUpController } from './followup/followup.controller.js';
 import { MeddraController } from './meddra/meddra.controller.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
 import { NarrativeController } from './narrative/narrative.controller.js';
@@ -23,6 +24,7 @@ import { SubmissionController } from './submission/submission.controller.js';
 export const M1_CONTROLLERS = [
   AggregateController,
   CasesController,
+  FollowUpController,
   DuplicatesController,
   M4BridgeController,
   NullificationController,

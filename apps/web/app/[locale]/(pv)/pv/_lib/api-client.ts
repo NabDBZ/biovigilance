@@ -10,6 +10,9 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  followUpCreateBodySchema,
+  followUpUpdateBodySchema,
+  followUpViewSchema,
   duplicateCandidateViewSchema,
   duplicateDecisionBodySchema,
   caseNullifyBodySchema,
@@ -38,6 +41,7 @@ import { z } from 'zod';
 export type CaseWorkspace = z.infer<typeof caseWorkspaceSchema>;
 export type CaseListItem = z.infer<typeof caseListResultSchema>['items'][number];
 export type DuplicateView = z.infer<typeof duplicateCandidateViewSchema>;
+export type FollowUpView = z.infer<typeof followUpViewSchema>;
 export type IntakeView = z.infer<typeof intakeViewSchema>;
 export type MessageView = z.infer<typeof messageViewSchema>;
 export type MeddraHit = z.infer<typeof meddraSearchHitSchema>;
@@ -216,6 +220,25 @@ export const m1Api = {
     request('POST', `/duplicates/${id}/decision`, duplicateCandidateViewSchema, {
       body: input(duplicateDecisionBodySchema, body),
     }),
+  followUps: (id: string) =>
+    request(
+      'GET',
+      `/cases/${id}/follow-ups`,
+      z.object({ priority: z.number().nullable(), items: z.array(followUpViewSchema) }),
+    ),
+  createFollowUp: async (id: string, body: z.input<typeof followUpCreateBodySchema>) =>
+    request('POST', `/cases/${id}/follow-ups`, followUpViewSchema.passthrough(), {
+      body: input(followUpCreateBodySchema, body),
+    }),
+  updateFollowUp: async (id: string, body: z.input<typeof followUpUpdateBodySchema>) =>
+    request('PATCH', `/follow-ups/${id}`, followUpViewSchema, {
+      body: input(followUpUpdateBodySchema, body),
+    }),
+  /** `POST /follow-ups/{id}/received` (hors catalogue `M1_ROUTES`, lot M1-25). */
+  followUpReceived: (
+    id: string,
+    body: { significantNewInfo: boolean; receivedAt: string; changeSummary: string },
+  ) => request('POST', `/follow-ups/${id}/received`, anyObject, { body }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
       base: '/api/v1/m0',

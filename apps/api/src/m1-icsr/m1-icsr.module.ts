@@ -28,6 +28,7 @@ import { NULLIFICATION_PROVIDERS } from './nullification/nullification.providers
 import { M4_BRIDGE_PROVIDERS } from './m4-bridge/m4-bridge.providers.js';
 import { duplicateProviders } from './duplicates/duplicates.providers.js';
 import type { DuplicateStore } from './duplicates/store.js';
+import { followUpProviders, type M1FollowUpConfig } from './followup/followup.providers.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 import { submissionProviders } from './submission/submission.providers.js';
 import type { M1SubmissionDeps } from './submission/submission.service.js';
@@ -51,6 +52,8 @@ export interface M1IcsrModuleConfig {
   intake?: M1IntakeConfig;
   /** Soumission E2B (lot M1-27) : messages, client de M6, dépôt du XML, lecture des ACK. */
   submission?: M1SubmissionDeps;
+  /** Suivis (lot M1-25) : dépôt des demandes et dépôt documentaire des lettres. */
+  followUps?: M1FollowUpConfig;
   /** Doublons (lot M1-18) : dépôt des candidats (en mémoire si absent). */
   duplicates?: DuplicateStore;
   /** Lecture agrégée (lot M1-32) : substances d'un produit (référentiel de M0). */
@@ -104,6 +107,7 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...followUpProviders(config.followUps),
       ...duplicateProviders(config.duplicates),
       ...M4_BRIDGE_PROVIDERS,
       ...NULLIFICATION_PROVIDERS,

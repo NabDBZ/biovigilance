@@ -390,7 +390,8 @@
   "caseActions": {
     "label": "Actions du cas",
     "nullify": "Annuler le cas",
-    "flags": "Situations spéciales"
+    "flags": "Situations spéciales",
+    "followUps": "Suivis"
   },
   "nullify": {
     "title": "Annuler un cas",
@@ -483,5 +484,67 @@
       "pt": "Même réaction (PT)",
       "onset": "Même date de début"
     }
+  },
+  "followUps": {
+    "title": "Suivis du cas",
+    "intro": "Demandes de renseignements complémentaires : première demande à J+3, relances à J+14 et J+28. Chaque tentative et la décision d'arrêter sont consignées ; l'arrêt exige un motif.",
+    "back": "Retour au cas",
+    "priority": "Priorité de suivi : {n} (1 : grave et imprévu, 2 : grave et prévu, 3 : non grave et imprévu).",
+    "noPriority": "Aucun suivi actif requis (cas non grave et prévu).",
+    "empty": "Aucune demande de suivi.",
+    "caption": "Tentatives de suivi",
+    "attempt": "Tentative",
+    "channel": "Canal",
+    "due": "Échéance",
+    "state": "État",
+    "actions": "Actions",
+    "none": "—",
+    "plan": "Planifier une demande",
+    "template": "Gabarit de lettre",
+    "language": "Langue de la lettre",
+    "questions": "Questions à poser",
+    "create": "Planifier et générer la lettre",
+    "markSent": "Marquer envoyée",
+    "answered": "Réponse reçue",
+    "noAnswer": "Sans réponse",
+    "stop": "Arrêter le suivi",
+    "stopReason": "Motif de l'arrêt",
+    "confirmStop": "Confirmer l'arrêt",
+    "significant": "Renseignement nouveau et important (nouveau jour 0)",
+    "changeSummary": "Résumé du changement",
+    "recordAnswer": "Enregistrer la réponse (nouvelle version)",
+    "channels": {
+      "email": "Courriel",
+      "phone": "Téléphone",
+      "mail": "Courrier",
+      "partner": "Partenaire"
+    },
+    "templates": {
+      "standard": "Standard",
+      "pregnancy": "Grossesse",
+      "death": "Issue fatale"
+    },
+    "statuses": {
+      "planned": "Planifiée",
+      "sent": "Envoyée",
+      "answered": "Réponse reçue",
+      "no_answer": "Sans réponse",
+      "closed": "Arrêtée"
+    },
+    "questionLabels": {
+      "outcome": "Évolution de l'effet",
+      "dechallenge": "Arrêt du produit",
+      "rechallenge": "Reprise du produit",
+      "dose_dates": "Dose, voie et dates",
+      "lot_number": "Numéro de lot",
+      "concomitant": "Médicaments concomitants",
+      "medical_history": "Antécédents médicaux",
+      "tests": "Examens et laboratoire",
+      "hospital_records": "Dossier d'hospitalisation",
+      "pregnancy_outcome": "Issue de la grossesse",
+      "causality": "Lien de causalité selon le déclarant"
+    },
+    "languageFr": "Français",
+    "languageEn": "Anglais"
   }
 }

@@ -390,7 +390,8 @@
   "caseActions": {
     "label": "Case actions",
     "nullify": "Nullify the case",
-    "flags": "Special situations"
+    "flags": "Special situations",
+    "followUps": "Follow-ups"
   },
   "nullify": {
     "title": "Nullify a case",
@@ -483,5 +484,67 @@
       "pt": "Same reaction (PT)",
       "onset": "Same onset date"
     }
+  },
+  "followUps": {
+    "title": "Case follow-ups",
+    "intro": "Requests for additional information: first request at D+3, reminders at D+14 and D+28. Every attempt and the decision to stop are recorded; stopping requires a reason.",
+    "back": "Back to the case",
+    "priority": "Follow-up priority: {n} (1: serious and unexpected, 2: serious and expected, 3: non-serious and unexpected).",
+    "noPriority": "No active follow-up required (non-serious and expected case).",
+    "empty": "No follow-up request.",
+    "caption": "Follow-up attempts",
+    "attempt": "Attempt",
+    "channel": "Channel",
+    "due": "Due",
+    "state": "State",
+    "actions": "Actions",
+    "none": "—",
+    "plan": "Plan a request",
+    "template": "Letter template",
+    "language": "Letter language",
+    "questions": "Questions to ask",
+    "create": "Plan and generate the letter",
+    "markSent": "Mark as sent",
+    "answered": "Answer received",
+    "noAnswer": "No answer",
+    "stop": "Stop the follow-up",
+    "stopReason": "Reason for stopping",
+    "confirmStop": "Confirm the stop",
+    "significant": "New and significant information (new day 0)",
+    "changeSummary": "Change summary",
+    "recordAnswer": "Record the answer (new version)",
+    "channels": {
+      "email": "Email",
+      "phone": "Phone",
+      "mail": "Mail",
+      "partner": "Partner"
+    },
+    "templates": {
+      "standard": "Standard",
+      "pregnancy": "Pregnancy",
+      "death": "Fatal outcome"
+    },
+    "statuses": {
+      "planned": "Planned",
+      "sent": "Sent",
+      "answered": "Answer received",
+      "no_answer": "No answer",
+      "closed": "Stopped"
+    },
+    "questionLabels": {
+      "outcome": "Outcome of the event",
+      "dechallenge": "Product withdrawal",
+      "rechallenge": "Product rechallenge",
+      "dose_dates": "Dose, route and dates",
+      "lot_number": "Lot number",
+      "concomitant": "Concomitant medicines",
+      "medical_history": "Medical history",
+      "tests": "Tests and laboratory",
+      "hospital_records": "Hospital record",
+      "pregnancy_outcome": "Pregnancy outcome",
+      "causality": "Reporter's causality assessment"
+    },
+    "languageFr": "French",
+    "languageEn": "English"
   }
 }

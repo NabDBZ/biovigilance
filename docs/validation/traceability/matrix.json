@@ -72,16 +72,16 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 295,
+    "covered": 296,
     "failing": 0,
-    "uncovered": 53,
+    "uncovered": 52,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 38,
-    "confirmedWithAnyTest": 282,
-    "confirmedWithExecutableTest": 282
+    "derogated": 37,
+    "confirmedWithAnyTest": 283,
+    "confirmedWithExecutableTest": 283
   },
   "byModule": {
     "m0": {
@@ -99,16 +99,16 @@
     },
     "m1": {
       "reqTotal": 43,
-      "covered": 33,
+      "covered": 34,
       "failing": 0,
-      "uncovered": 10,
+      "uncovered": 9,
       "toConfirm": 2,
       "confirmed": 41,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 10,
-      "confirmedWithAnyTest": 31,
-      "confirmedWithExecutableTest": 31
+      "derogated": 9,
+      "confirmedWithAnyTest": 32,
+      "confirmedWithExecutableTest": 32
     },
     "m2": {
       "reqTotal": 36,
@@ -3812,6 +3812,60 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 @REQ-M1-015 Scénario: renseignement reçu — suivi important (nouveau jour 0) ou amendement (aucun)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 Scénario: demande avec lettre FR et EN, priorité 1 et tentative 1 due à J+3",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 Scénario: relances J+14 et J+28, tâche de décision, arrêt justifié",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 Scénario: un cas non grave et prévu ne fait pas l’objet d’un suivi actif",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Demande de suivi avec lettre FR/EN, priorité et échéance de la tentative",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Relances à J+14 et J+28 puis décision d'arrêt justifiée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Un cas non grave et prévu ne fait pas l'objet d'un suivi actif",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Un renseignement reçu devient un suivi (nouveau jour 0) ou un amendement (aucun jour 0)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-014 suivis (${locale}) : planifier, envoyer, arrêt justifié",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -3861,6 +3915,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m1/cas-et-validite.feature::Scénario: Correction sans information nouvelle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 @REQ-M1-015 Scénario: renseignement reçu — suivi important (nouveau jour 0) ou amendement (aucun)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Un renseignement reçu devient un suivi (nouveau jour 0) ou un amendement (aucun jour 0)",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -4371,9 +4437,22 @@
       "sourceUrl": "LD-EI",
       "specPath": "docs/specs/modules/M1_cas_individuels.md",
       "specGitBlob": "bbb93a5dbb93278d6386a9228e81b844cabf5d3b",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M1 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-027 Scénario: le suivi d’un produit abandonné se planifie comme tout autre cas",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Suivi d'un produit abandonné",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M1-028",
@@ -17927,6 +18006,96 @@
       "reqCodes": ["REQ-M1-019"]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 @REQ-M1-015 Scénario: renseignement reçu — suivi important (nouveau jour 0) ou amendement (aucun)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts",
+      "title": "@REQ-M1-014 @REQ-M1-015 Scénario: renseignement reçu — suivi important (nouveau jour 0) ou amendement (aucun)",
+      "reqCodes": ["REQ-M1-014", "REQ-M1-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 Scénario: demande avec lettre FR et EN, priorité 1 et tentative 1 due à J+3",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts",
+      "title": "@REQ-M1-014 Scénario: demande avec lettre FR et EN, priorité 1 et tentative 1 due à J+3",
+      "reqCodes": ["REQ-M1-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 Scénario: relances J+14 et J+28, tâche de décision, arrêt justifié",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts",
+      "title": "@REQ-M1-014 Scénario: relances J+14 et J+28, tâche de décision, arrêt justifié",
+      "reqCodes": ["REQ-M1-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-014 Scénario: un cas non grave et prévu ne fait pas l’objet d’un suivi actif",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts",
+      "title": "@REQ-M1-014 Scénario: un cas non grave et prévu ne fait pas l’objet d’un suivi actif",
+      "reqCodes": ["REQ-M1-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts::it::@REQ-M1-027 Scénario: le suivi d’un produit abandonné se planifie comme tout autre cas",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.acceptance.test.ts",
+      "title": "@REQ-M1-027 Scénario: le suivi d’un produit abandonné se planifie comme tout autre cas",
+      "reqCodes": ["REQ-M1-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Demande de suivi avec lettre FR/EN, priorité et échéance de la tentative",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.feature",
+      "title": "Scénario: Demande de suivi avec lettre FR/EN, priorité et échéance de la tentative",
+      "reqCodes": ["REQ-M1-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Relances à J+14 et J+28 puis décision d'arrêt justifiée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.feature",
+      "title": "Scénario: Relances à J+14 et J+28 puis décision d'arrêt justifiée",
+      "reqCodes": ["REQ-M1-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Suivi d'un produit abandonné",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.feature",
+      "title": "Scénario: Suivi d'un produit abandonné",
+      "reqCodes": ["REQ-M1-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Un cas non grave et prévu ne fait pas l'objet d'un suivi actif",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.feature",
+      "title": "Scénario: Un cas non grave et prévu ne fait pas l'objet d'un suivi actif",
+      "reqCodes": ["REQ-M1-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/suivis.feature::Scénario: Un renseignement reçu devient un suivi (nouveau jour 0) ou un amendement (aucun jour 0)",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/suivis.feature",
+      "title": "Scénario: Un renseignement reçu devient un suivi (nouveau jour 0) ou un amendement (aucun jour 0)",
+      "reqCodes": ["REQ-M1-014", "REQ-M1-015"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/triage.acceptance.test.ts::it::@REQ-M1-003 @REQ-M1-004 Scénario: Cas étranger grave mais prévu",
       "type": "acceptance",
       "executable": true,
@@ -21228,6 +21397,15 @@
       "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
       "title": "@REQ-M1-010 littérature (${locale}) : validité en attente et cas créé",
       "reqCodes": ["REQ-M1-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-014 suivis (${locale}) : planifier, envoyer, arrêt justifié",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
+      "title": "@REQ-M1-014 suivis (${locale}) : planifier, envoyer, arrêt justifié",
+      "reqCodes": ["REQ-M1-014"]
     },
     {
       "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-016 @REQ-M1-040 annulation (${locale}) : signature puis annulation",

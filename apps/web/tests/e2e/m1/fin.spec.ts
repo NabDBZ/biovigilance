@@ -100,4 +100,45 @@ for (const locale of ['fr', 'en'] as const) {
       .poll(() => calls.some((c) => c.includes('/decision') && c.includes('duplicate')))
       .toBe(true);
   });
+
+  test(`@REQ-M1-014 suivis (${locale}) : planifier, envoyer, arrêt justifié`, async ({ page }) => {
+    const row = {
+      id: FIN_IDS.followUp,
+      caseId: FIN_IDS.case,
+      attemptNo: 1,
+      channel: 'email',
+      questionCodes: ['outcome'],
+      plannedAt: '2027-03-04T15:00:00.000Z',
+      dueAt: '2027-03-08T04:59:59.000Z',
+      status: 'planned',
+    };
+    const calls = await mockFin(page, [
+      ['GET', `/cases/${FIN_IDS.case}/follow-ups`, { priority: 1, items: [row] }],
+      ['POST', `/cases/${FIN_IDS.case}/follow-ups`, row, 201],
+      ['PATCH', `/follow-ups/${FIN_IDS.followUp}`, { ...row, status: 'sent' }],
+    ]);
+    await page.goto(`/${locale}/pv/cases/${FIN_IDS.case}/follow-ups`);
+    await expect(page.getByRole('heading', { level: 1, name: t.followUps.title })).toBeVisible();
+    await expect(page.getByTestId('followup-row')).toHaveCount(1);
+    await expect(page.getByTestId('followup-priority')).toContainText('1');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: t.followUps.markSent }).click();
+    await expect
+      .poll(() => calls.some((c) => c.startsWith('PATCH') && c.includes('"sent"')))
+      .toBe(true);
+    await page.getByRole('button', { name: t.followUps.create }).click();
+    await expect
+      .poll(() =>
+        calls.some(
+          (c) =>
+            c.startsWith('POST') && c.includes('lot_number') === false && c.includes('outcome'),
+        ),
+      )
+      .toBe(true);
+    await page.getByRole('button', { name: t.followUps.stop }).click();
+    await expect(page.getByRole('button', { name: t.followUps.confirmStop })).toBeDisabled();
+    await page.getByLabel(t.followUps.stopReason).fill('SYNTH déclarant injoignable');
+    await expect(page.getByRole('button', { name: t.followUps.confirmStop })).toBeEnabled();
+    await expectNoAxeViolations(page);
+  });
 }
