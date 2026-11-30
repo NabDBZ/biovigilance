@@ -92,7 +92,14 @@ export const M8_SERVICE_PERMISSIONS = [
   'm5.aggregate.read',
   'm6.aggregate.read',
   'm7.aggregate.read',
+  /** Tableau GUI-0063 repris sans recalcul par `/m7/aggregate/gui0063` (M7-23). */
+  'm7.gvp_dashboard.read',
   'm8.job.run',
+  /** Documents du rapport mensuel (création, lecture, soumission à la revue) et échéances. */
+  'core.document.create',
+  'core.document.read',
+  'core.document.edit',
+  'core.deadline.read',
 ] as const;
 
 /** Rôle du compte de service de M8. */

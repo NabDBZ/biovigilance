@@ -64,6 +64,8 @@ import type { M4Services } from '../m4-recalls/services.js';
 import { PrismaM4Store } from '../m4-recalls/store/prisma-store.js';
 import { M6_TOKENS } from '../m6-submissions/common/tokens.js';
 import type { BusinessModuleFactory } from './index.js';
+import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
+import { M4_AGGREGATE_READERS } from '../m4-recalls/aggregate/readers.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -333,11 +335,14 @@ export const m4Module: BusinessModuleFactory = (ctx) => {
   return {
     manifest: M4_MANIFEST,
     routes: [...M4_ROUTES, ...M4_ADDED_ROUTES],
-    nestModule: M4MountModule.forRoot({
-      db: ctx.db,
-      licence: licence as UUID,
-      submissions: submissionPort(ctx.env, late, (m) => ctx.warn(m)),
-      late,
-    }),
+    nestModule: withAggregates(
+      M4MountModule.forRoot({
+        db: ctx.db,
+        licence: licence as UUID,
+        submissions: submissionPort(ctx.env, late, (m) => ctx.warn(m)),
+        late,
+      }),
+      aggregateNestModule({ module: 'm4', db: ctx.db, readers: M4_AGGREGATE_READERS }),
+    ),
   };
 };

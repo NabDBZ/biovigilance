@@ -1,5 +1,14 @@
 # Changelog — @biovigil/web
 
+## Non publié — M8-12 à M8-14 Écrans de statistiques
+
+- Groupe `(stats)/stats` : E1 produits, E2 protocoles, E3 conformité (bandeau de filtres commun,
+  infobulle « Définition », graphiques accessibles, petits nombres masqués, passage au détail
+  réservé aux rôles autorisés), E4 instantanés et rapports (liste, état, empreinte, export),
+  E5 définitions. Client typé par `@biovigil/contracts/m8`. Messages `m8` FR/EN.
+- Entrée de navigation de la coquille : `/stats` (au lieu de `/statistics`).
+- Tests Playwright FR/EN avec axe-core (`m8-stats.spec.ts`) ; captures D8 (`m8-screenshots.spec.ts`).
+
 ## Non publié — M2-21 Écrans de M2 (2026-11-29)
 
 - Groupe `(safety)/m2` : tableau de bord `/m2` (compteurs, dossiers ouverts avec état, échéance

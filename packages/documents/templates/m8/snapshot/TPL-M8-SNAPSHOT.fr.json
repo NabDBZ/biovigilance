@@ -1,0 +1,59 @@
+{
+  "code": "TPL-M8-SNAPSHOT",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": false,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": { "level": 1 },
+        "content": [{ "type": "text", "text": "Instantané statistique" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Gabarit Biomed versionné (M8, spec §10). Numéro : " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.number" } }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Période : " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.period" } },
+          { "type": "text", "text": " — asOf : " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.asOf" } }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Audience : " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.audience" } },
+          { "type": "text", "text": " — seuil de petits nombres : " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.smallCellThreshold" } }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "Valeurs figées" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "snapshot.table" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "Annexe — définitions (code, version, empreinte)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "snapshot.definitions" } }]
+      }
+    ]
+  }
+}

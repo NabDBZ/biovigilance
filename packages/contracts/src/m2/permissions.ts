@@ -110,6 +110,8 @@ export const M2_PERMISSIONS = [
   perm('m2.dashboard.read', ['admin_system', ...READ_RSD]),
   perm('m2.audit.read', ['admin_system', 'pv_head', 'qa', 'read_only_auditor']),
   perm('m2.inspection_package.generate', ['pv_head', 'qa']),
+  /** Compte de service de M8 (API d'agrégats, DC-M8-02) : aucun rôle humain. */
+  perm('m2.aggregate.read', []),
 ] as const satisfies readonly M2PermissionDef[];
 
 /** Code d'une permission de M2. */

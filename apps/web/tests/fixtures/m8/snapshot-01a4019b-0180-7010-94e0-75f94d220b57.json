@@ -1,0 +1,152 @@
+{
+  "id": "01a4019b-0180-7010-94e0-75f94d220b57",
+  "number": "BIO-STAT-2027-000002",
+  "title": "Suivi des protocoles — janvier 2027",
+  "kind": "adhoc",
+  "audience": "internal",
+  "status": "frozen",
+  "periodFrom": "2027-01-01",
+  "periodTo": "2027-01-31",
+  "asOf": "2027-03-01T05:00:00.000Z",
+  "smallCellThreshold": 5,
+  "metrics": ["KPI-M8-040", "KPI-M8-043"],
+  "hashSha256": "b149c238622e7c7a24f7aeeffb9a3f4a7b6f9fa401dd951f27ff814987b7c0bd",
+  "createdBy": "019acb00-0000-7000-9000-800000000003",
+  "createdAt": "2027-03-01T15:00:00.000Z",
+  "payload": [
+    {
+      "definition": {
+        "code": "KPI-M8-040",
+        "version": 1,
+        "status": "approved",
+        "hashSha256": "05dd190b2bd49d7bacc368c61f35f9a987823ec812b713ae325927fdc43f819f",
+        "unit": "count"
+      },
+      "series": [
+        {
+          "key": "effective",
+          "points": [
+            {
+              "bucket": "2027-01",
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "value": 3,
+              "suppressed": false
+            }
+          ]
+        },
+        {
+          "key": "review_due_30d",
+          "points": [
+            {
+              "bucket": "2027-01",
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "value": 1,
+              "suppressed": false
+            }
+          ]
+        },
+        {
+          "key": "review_overdue",
+          "points": [
+            {
+              "bucket": "2027-01",
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "value": 0,
+              "suppressed": false
+            }
+          ]
+        }
+      ],
+      "suppressed": [false, false, false],
+      "asOf": "2027-03-01T05:00:00.000Z",
+      "ignoredFilters": [],
+      "smallCell": {
+        "threshold": 5,
+        "applied": false
+      }
+    },
+    {
+      "definition": {
+        "code": "KPI-M8-043",
+        "version": 1,
+        "status": "approved",
+        "hashSha256": "98255ebe1dd6ba5c23d64ce35bba2dec6b695c7c753435fdd8d0132da7b5f778",
+        "unit": "ratio"
+      },
+      "series": [
+        {
+          "key": "ratio",
+          "points": [
+            {
+              "bucket": "2027-01",
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "value": 1,
+              "numerator": 6,
+              "denominator": 6,
+              "suppressed": false
+            }
+          ]
+        },
+        {
+          "key": "executed",
+          "points": [
+            {
+              "bucket": "2027-01",
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "value": 6,
+              "suppressed": false
+            }
+          ]
+        },
+        {
+          "key": "expected",
+          "points": [
+            {
+              "bucket": "2027-01",
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "value": 6,
+              "suppressed": false
+            }
+          ]
+        },
+        {
+          "key": "max_gap_days",
+          "points": [
+            {
+              "bucket": "2027-01",
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "value": 14,
+              "suppressed": false
+            }
+          ]
+        }
+      ],
+      "suppressed": [false, false, false, false],
+      "asOf": "2027-03-01T05:00:00.000Z",
+      "ignoredFilters": [],
+      "smallCell": {
+        "threshold": 5,
+        "applied": false
+      }
+    }
+  ],
+  "definitionsManifest": [
+    {
+      "code": "KPI-M8-040",
+      "version": 1,
+      "hashSha256": "05dd190b2bd49d7bacc368c61f35f9a987823ec812b713ae325927fdc43f819f"
+    },
+    {
+      "code": "KPI-M8-043",
+      "version": 1,
+      "hashSha256": "98255ebe1dd6ba5c23d64ce35bba2dec6b695c7c753435fdd8d0132da7b5f778"
+    }
+  ]
+}

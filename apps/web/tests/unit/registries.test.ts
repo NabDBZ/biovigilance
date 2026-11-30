@@ -183,7 +183,7 @@ describe('entrées de la coquille', () => {
     // L'employé ne voit aucun dossier réglementé : accueil, file de travail, qualité (M7).
     expect(visible('employee')).toEqual(['/', '/tasks', '/quality']);
     // La direction lit les modules et les statistiques, sans administration ni audit.
-    expect(visible('executive_reader')).toContain('/statistics');
+    expect(visible('executive_reader')).toContain('/stats');
     expect(visible('executive_reader')).not.toContain('/audit');
     expect(visible('executive_reader')).not.toContain('/documents');
     // Seul l'admin système gère les utilisateurs.
@@ -203,7 +203,7 @@ describe('entrées de la coquille', () => {
         '/registration',
         '/submissions',
         '/quality',
-        '/statistics',
+        '/stats',
       ]),
     );
   });

@@ -75,7 +75,7 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
     requiredPermission: 'm6.nav.view',
   },
   { module: 'm7', href: '/quality', labelKey: 'm7.nav.main', requiredPermission: 'm7.nav.view' },
-  { module: 'm8', href: '/statistics', labelKey: 'm8.nav.main', requiredPermission: 'm8.nav.view' },
+  { module: 'm8', href: '/stats', labelKey: 'm8.nav.main', requiredPermission: 'm8.nav.view' },
   {
     module: 'm0',
     href: '/audit',

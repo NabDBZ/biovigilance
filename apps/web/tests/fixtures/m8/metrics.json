@@ -1,0 +1,1203 @@
+{
+  "items": [
+    {
+      "code": "KPI-M8-001",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Cas d’EI reçus",
+        "en": "Adverse event cases received"
+      },
+      "formula": {
+        "fr": "Nombre de cas (version initiale) dont le jour 0 tombe dans l’intervalle.",
+        "en": "Number of cases (initial version) whose day 0 falls in the interval."
+      },
+      "source": {
+        "fr": "M1, API agrégée des cas (`/m1/aggregate/cases`)",
+        "en": "M1 aggregate cases API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m1.cases"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Cas annulés (`nullified`) et doublons confirmés ; seule la version initiale compte (date du jour 0).",
+        "en": "Nullified cases and confirmed duplicates; only the initial version counts (day 0 date)."
+      },
+      "unit": "count",
+      "dimensions": ["productId", "presentationId", "substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1a",
+      "hashSha256": "0f7ac7740597b75efb57ee1286816fcb24e4a64673f81a2e223711781834dd34",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [4, 2]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-002",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Cas graves et non graves",
+        "en": "Serious and non-serious cases"
+      },
+      "formula": {
+        "fr": "Ventilation de KPI-M8-001 par gravité (critères E2B).",
+        "en": "KPI-M8-001 broken down by seriousness (E2B criteria)."
+      },
+      "source": {
+        "fr": "M1, API agrégée des cas (`/m1/aggregate/cases`)",
+        "en": "M1 aggregate cases API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m1.cases"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Cas annulés (`nullified`) et doublons confirmés ; seule la version initiale compte (date du jour 0).",
+        "en": "Nullified cases and confirmed duplicates; only the initial version counts (day 0 date)."
+      },
+      "unit": "count",
+      "dimensions": ["productId", "presentationId", "substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1a",
+      "hashSha256": "5853160d025ff85146169fe2300e97f122e0159a146d2a39e4bcb97da9139c64",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "serious": [3, 1],
+        "non_serious": [1, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-003",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Cas graves inattendus",
+        "en": "Serious unexpected cases"
+      },
+      "formula": {
+        "fr": "Cas de KPI-M8-001 graves et inattendus selon l’information de référence en vigueur au jour 0.",
+        "en": "KPI-M8-001 cases that are serious and unexpected per the reference safety information in force at day 0."
+      },
+      "source": {
+        "fr": "M1, API agrégée des cas (`/m1/aggregate/cases`)",
+        "en": "M1 aggregate cases API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m1.cases"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Cas annulés (`nullified`) et doublons confirmés ; seule la version initiale compte (date du jour 0).",
+        "en": "Nullified cases and confirmed duplicates; only the initial version counts (day 0 date)."
+      },
+      "unit": "count",
+      "dimensions": ["productId", "presentationId", "substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1a",
+      "hashSha256": "651c509932eb49a48e4d3faf523dc8a6e92ad58ddd6aba127d0d8a80c1d2b1d8",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [2, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-004",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Cas par source et par pays",
+        "en": "Cases by source and country"
+      },
+      "formula": {
+        "fr": "Ventilation de KPI-M8-001 par type de source (C.1.3) et par pays de survenue ; ventilation SOC/PT par l’API (version MedDRA affichée).",
+        "en": "KPI-M8-001 broken down by source type (C.1.3) and country of occurrence; SOC/PT breakdown via the API (MedDRA version shown)."
+      },
+      "source": {
+        "fr": "M1, API agrégée des cas (`/m1/aggregate/cases`)",
+        "en": "M1 aggregate cases API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m1.cases"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Cas annulés (`nullified`) et doublons confirmés ; seule la version initiale compte (date du jour 0).",
+        "en": "Nullified cases and confirmed duplicates; only the initial version counts (day 0 date)."
+      },
+      "unit": "count",
+      "dimensions": ["productId", "presentationId", "substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1a",
+      "hashSha256": "7ccc6b9d1101c358fee0410b90b96c553607e17ce2509e7f2e436bc01f115db7",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "source:literature": [1, 0],
+        "source:spontaneous": [3, 1],
+        "source:study": [0, 1],
+        "country:CA": [3, 1],
+        "country:FR": [0, 1],
+        "country:US": [1, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-005",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Situations spéciales",
+        "en": "Special situations"
+      },
+      "formula": {
+        "fr": "Cas de KPI-M8-001 portant au moins une situation spéciale : abus, mésusage, dépendance, surdose, erreur de médication, détournement, manque d’efficacité.",
+        "en": "KPI-M8-001 cases with at least one special situation: abuse, misuse, dependence, overdose, medication error, diversion, lack of efficacy."
+      },
+      "source": {
+        "fr": "M1, API agrégée des cas (`/m1/aggregate/cases`)",
+        "en": "M1 aggregate cases API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m1.cases"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Cas annulés (`nullified`) et doublons confirmés ; seule la version initiale compte (date du jour 0).",
+        "en": "Nullified cases and confirmed duplicates; only the initial version counts (day 0 date)."
+      },
+      "unit": "count",
+      "dimensions": ["productId", "presentationId", "substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1a",
+      "hashSha256": "faec969f446862c33c6378dd207a8ce661495b239257b8e8af91b42fe0979669",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [1, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-006",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Taux de déclaration pour 1 000 unités vendues",
+        "en": "Reporting rate per 1,000 units sold"
+      },
+      "formula": {
+        "fr": "KPI-M8-001 ÷ unités vendues dans l’intervalle (mouvements `sale` de M4, hors échantillons) × 1 000.",
+        "en": "KPI-M8-001 ÷ units sold in the interval (M4 `sale` movements, samples excluded) × 1,000."
+      },
+      "source": {
+        "fr": "M1 (cas) et M4 (ventes importées, §11.3)",
+        "en": "M1 (cases) and M4 (imported sales, §11.3)"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m1.cases", "m4.sales"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Cas exclus de KPI-M8-001 ; intervalle sans vente : « non disponible ».",
+        "en": "Cases excluded from KPI-M8-001; interval without sales: “not available”."
+      },
+      "unit": "rate_per_1000",
+      "dimensions": ["presentationId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1a",
+      "method": {
+        "fr": "Ventes brutes de l’ERP (import M4) ; ne mesure pas l’exposition des patients.",
+        "en": "Gross ERP sales (M4 import); does not measure patient exposure."
+      },
+      "hashSha256": "1a6a879cdf7a8dc38ec59faba165c7b4edc8066a114b93cab7b482af274fb48a",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [1.333333, 2]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-007",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Taux pour 1 000 patients-années",
+        "en": "Rate per 1,000 patient-years"
+      },
+      "formula": {
+        "fr": "KPI-M8-001 ÷ patients-années du jeu d’exposition validé (M2-05) couvrant tout l’intervalle, au prorata des jours × 1 000.",
+        "en": "KPI-M8-001 ÷ patient-years of the validated exposure dataset (M2-05) covering the whole interval, prorated by days × 1,000."
+      },
+      "source": {
+        "fr": "M1 (cas) et M2 (jeux d’exposition)",
+        "en": "M1 (cases) and M2 (exposure datasets)"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m1.cases", "m2.exposure"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Jeu d’exposition absent ou non validé : « non disponible » (QO-M8-04).",
+        "en": "Missing or unvalidated exposure dataset: “not available” (QO-M8-04)."
+      },
+      "unit": "rate_per_1000",
+      "dimensions": ["substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1a",
+      "method": {
+        "fr": "Exposition : source, méthode et DDD du jeu M2-05 ; répartition uniforme sur la période du jeu.",
+        "en": "Exposure: source, method and DDD of the M2-05 dataset; uniform distribution over the dataset period."
+      },
+      "hashSha256": "c7b0f443e50fa8ea4b1d1b7bf185c19ea759cb19648813eccd705f927ba62187",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [15.225806, 8.428571]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-010",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Signaux ouverts et fermés",
+        "en": "Open and closed signals"
+      },
+      "formula": {
+        "fr": "Signaux validés ouverts à la fin de l’intervalle ; signaux fermés dans l’intervalle ; signaux non validés ouverts comptés à part.",
+        "en": "Validated signals open at the end of the interval; signals closed in the interval; open non-validated signals counted separately."
+      },
+      "source": {
+        "fr": "Projection des événements `safety.signal.*` (M2)",
+        "en": "Projection of `safety.signal.*` events (M2)"
+      },
+      "sourceKind": "event_projection",
+      "sourceRefs": ["state.signal"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Signaux non validés comptés à part.",
+        "en": "Non-validated signals counted separately."
+      },
+      "unit": "count",
+      "dimensions": ["substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1b",
+      "hashSha256": "9d22299e6269d9c335bfb57dba836aa60a0fd427aa6fddc488becbbec1c7d69f",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "open_validated": [2, 1],
+        "closed": [1, 1],
+        "open_not_validated": [0, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-011",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Mesures étrangères détectées et notifiées",
+        "en": "Foreign actions detected and notified"
+      },
+      "formula": {
+        "fr": "Mesures détectées (date de connaissance) ; mesures notifiées à Santé Canada (date d’envoi) ; délai médian connaissance → notification (jours civils).",
+        "en": "Actions detected (awareness date); actions notified to Health Canada (sent date); median awareness → notification delay (calendar days)."
+      },
+      "source": {
+        "fr": "M2, API d’agrégats des mesures étrangères",
+        "en": "M2 foreign-actions aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m2.foreign_actions"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": ["substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1b",
+      "hashSha256": "9416576c09306805e9651b2ad9c02e83183d3bd431b331ab939936d2d46f2d4f",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "detected": [2, 1],
+        "notified": [1, 1],
+        "median_delay_days": [2, 13]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-012",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Communications sur les risques diffusées",
+        "en": "Risk communications disseminated"
+      },
+      "formula": {
+        "fr": "Nombre de communications diffusées dans l’intervalle (événement `safety.risk_communication.disseminated`).",
+        "en": "Number of communications disseminated in the interval (`safety.risk_communication.disseminated` event)."
+      },
+      "source": {
+        "fr": "Projection des événements de M2",
+        "en": "Projection of M2 events"
+      },
+      "sourceKind": "event_projection",
+      "sourceRefs": ["ev.safety.risk_communication.disseminated"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": ["substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "products",
+      "section": "e1b",
+      "hashSha256": "ee1af5ca3d488df6c7e06296125d48ad9487ede03e1943369c0811d88bfc06a2",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [0, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-020",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Plaintes qualité",
+        "en": "Quality complaints"
+      },
+      "formula": {
+        "fr": "Plaintes reçues et closes dans l’intervalle ; plaintes ouvertes à la fin de l’intervalle.",
+        "en": "Complaints received and closed in the interval; complaints open at the end of the interval."
+      },
+      "source": {
+        "fr": "M4, API d’agrégats des plaintes",
+        "en": "M4 complaints aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m4.complaints"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": ["presentationId"],
+      "ownerRole": "qa",
+      "dashboard": "products",
+      "section": "e1c",
+      "hashSha256": "6171186a639f4761e87dd2673306817473734cb5aa116180aa33acc5c6bea1df",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "received": [2, 1],
+        "closed": [1, 2],
+        "open_at_end": [2, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-021",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Rappels par classe",
+        "en": "Recalls by class"
+      },
+      "formula": {
+        "fr": "Rappels décidés dans l’intervalle, par classe de risque (I, II, III).",
+        "en": "Recalls decided in the interval, by risk class (I, II, III)."
+      },
+      "source": {
+        "fr": "M4, API d’agrégats des rappels",
+        "en": "M4 recalls aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m4.recalls"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "products",
+      "section": "e1c",
+      "hashSha256": "1e1631a0c4813adb7c37e1d8a14c5de49179a646055df17d49465ec2315cea29",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "I": [0, 1],
+        "II": [1, 1],
+        "III": [0, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-022",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Pénuries et cessations",
+        "en": "Shortages and discontinuations"
+      },
+      "formula": {
+        "fr": "Pénuries confirmées (début) et résolues (fin) dans l’intervalle ; durée médiane des pénuries résolues (jours) ; cessations décidées.",
+        "en": "Shortages confirmed (start) and resolved (end) in the interval; median duration of resolved shortages (days); discontinuations decided."
+      },
+      "source": {
+        "fr": "M4, API d’agrégats des pénuries",
+        "en": "M4 shortages aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m4.shortages"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Pénuries rejetées (`dismissed`).",
+        "en": "Dismissed shortages."
+      },
+      "unit": "count",
+      "dimensions": ["presentationId"],
+      "ownerRole": "regulatory_affairs",
+      "dashboard": "products",
+      "section": "e1c",
+      "hashSha256": "3d6b025e8272ecfd8885385cc71b464eea34e349aad320eb7d1942bb26e3c31d",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "confirmed": [1, 1],
+        "resolved": [0, 1],
+        "median_duration_days": [null, 30],
+        "discontinuations": [0, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-023",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Incidents RSD",
+        "en": "CDSA incidents"
+      },
+      "formula": {
+        "fr": "Incidents détectés dans l’intervalle (jour 0), par type : vols, pertes, écarts d’inventaire.",
+        "en": "Incidents detected in the interval (day 0), by type: thefts, losses, inventory discrepancies."
+      },
+      "source": {
+        "fr": "M4, API d’agrégats des incidents RSD",
+        "en": "M4 CDSA incidents aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m4.rsd_incidents"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "qp_rsd",
+      "dashboard": "products",
+      "section": "e1c",
+      "hashSha256": "1fe6e8b80b83e306c378fa4a5a39189ba6e269ba8f3755bd2483582f9a204cd7",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "explained_loss": [1, 0],
+        "inventory_discrepancy": [0, 1],
+        "theft": [1, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-030",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Statut des autorisations",
+        "en": "Authorization status"
+      },
+      "formula": {
+        "fr": "Autorisations par statut à la fin de l’intervalle (dernière lecture de M5).",
+        "en": "Authorizations by status at the end of the interval (latest M5 read)."
+      },
+      "source": {
+        "fr": "M5, API d’agrégats des autorisations",
+        "en": "M5 authorizations aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m5.authorizations"],
+      "periodKind": "at_date",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "regulatory_affairs",
+      "dashboard": "products",
+      "section": "e1d",
+      "hashSha256": "03084f812c9b2492be20c5b5ca73a12654e359b416cffcec03bbeb5c74763197",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "in_review": [1, 0],
+        "issued": [2, 4]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-031",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Écart jalon prévu / réel",
+        "en": "Planned vs actual milestone slip"
+      },
+      "formula": {
+        "fr": "Fin réelle − fin prévue (jours civils) des jalons terminés : médiane et maximum, à la fin de l’intervalle.",
+        "en": "Actual end − planned end (calendar days) of completed milestones: median and maximum, at the end of the interval."
+      },
+      "source": {
+        "fr": "M5, API d’agrégats des jalons",
+        "en": "M5 milestones aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m5.milestones"],
+      "periodKind": "at_date",
+      "exclusions": {
+        "fr": "Jalons non commencés.",
+        "en": "Milestones not started."
+      },
+      "unit": "days",
+      "dimensions": [],
+      "ownerRole": "regulatory_affairs",
+      "dashboard": "products",
+      "section": "e1d",
+      "hashSha256": "995dac50d32b3d14b422fe45b0af69190aaf765c51bb0a25d37e9e6e8ff3c972",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "median": [2.5, 10],
+        "max": [10, 30]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-032",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Respect des normes de service",
+        "en": "Service standards met"
+      },
+      "formula": {
+        "fr": "Autorisations décidées dans la norme de service ÷ autorisations décidées dans l’intervalle.",
+        "en": "Authorizations decided within the service standard ÷ authorizations decided in the interval."
+      },
+      "source": {
+        "fr": "M5, API d’agrégats des autorisations",
+        "en": "M5 authorizations aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m5.authorizations"],
+      "periodKind": "quarter",
+      "exclusions": {
+        "fr": "Jours d’arrêt d’horloge (calculés par M5) ; autorisations sans norme.",
+        "en": "Clock-stop days (computed by M5); authorizations without a standard."
+      },
+      "unit": "ratio",
+      "dimensions": [],
+      "ownerRole": "regulatory_affairs",
+      "dashboard": "products",
+      "section": "e1d",
+      "hashSha256": "4df33826bbf5005ff2ea6da9afd48fae016215938dc73adf2d2cc2ab43cc6d93",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [1, 0.5]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-033",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Frais engagés",
+        "en": "Fees incurred"
+      },
+      "formula": {
+        "fr": "Somme des frais (CAD) facturés, ou attendus à défaut, à la date de dépôt.",
+        "en": "Sum of fees (CAD) invoiced, or expected otherwise, at the filing date."
+      },
+      "source": {
+        "fr": "M5, API d’agrégats des frais",
+        "en": "M5 fees aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m5.fees"],
+      "periodKind": "year",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "cad",
+      "dimensions": [],
+      "ownerRole": "regulatory_affairs",
+      "dashboard": "products",
+      "section": "e1d",
+      "hashSha256": "293429a47e160f93fc54e38f3038e0cb962951b6aa16340973882c440eef8170",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [4500, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-034",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Marché : ventes, part générique, RAMQ",
+        "en": "Market: sales, generic share, RAMQ"
+      },
+      "formula": {
+        "fr": "Unités vendues (M4) ; présentations inscrites à la liste de la RAMQ (M5, à la fin de l’intervalle) ; part du segment générique : non disponible.",
+        "en": "Units sold (M4); presentations on the RAMQ list (M5, at the end of the interval); generic segment share: not available."
+      },
+      "source": {
+        "fr": "M4 (ventes) et M5 (marché)",
+        "en": "M4 (sales) and M5 (market)"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m4.sales", "m5.market"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Échantillons ; part générique sans source de marché (non disponible).",
+        "en": "Samples; generic share without a market source (not available)."
+      },
+      "unit": "count",
+      "dimensions": ["presentationId"],
+      "ownerRole": "regulatory_affairs",
+      "dashboard": "products",
+      "section": "e1e",
+      "hashSha256": "1b89ad12901f3cef0bf60cfc0b99e0c1d0995cabb1926b61f89574cb95565375",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "units_sold": [3000, 1000],
+        "ramq_listed": [1, 2],
+        "generic_share": [null, null]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-040",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "PNF en vigueur et revue",
+        "en": "Effective SOPs and review"
+      },
+      "formula": {
+        "fr": "PNF en vigueur ; revue due dans 30 jours ou moins ; revue en retard (à la fin de l’intervalle).",
+        "en": "Effective SOPs; review due within 30 days; overdue review (at the end of the interval)."
+      },
+      "source": {
+        "fr": "M7, API d’agrégats des PNF",
+        "en": "M7 SOPs aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m7.sops"],
+      "periodKind": "at_date",
+      "exclusions": {
+        "fr": "PNF retirées.",
+        "en": "Retired SOPs."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "protocols",
+      "section": "e2a",
+      "hashSha256": "05dd190b2bd49d7bacc368c61f35f9a987823ec812b713ae325927fdc43f819f",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "effective": [3, 3],
+        "review_due_30d": [1, 1],
+        "review_overdue": [0, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-041",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Formation",
+        "en": "Training"
+      },
+      "formula": {
+        "fr": "Assignations complétées ÷ assignations dues ; assignations en retard (à la fin de l’intervalle).",
+        "en": "Completed assignments ÷ due assignments; overdue assignments (at the end of the interval)."
+      },
+      "source": {
+        "fr": "M7, API d’agrégats de la formation",
+        "en": "M7 training aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m7.training"],
+      "periodKind": "at_date",
+      "exclusions": {
+        "fr": "Comptes désactivés ; assignations dispensées (`waived`).",
+        "en": "Deactivated accounts; waived assignments."
+      },
+      "unit": "ratio",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "protocols",
+      "section": "e2a",
+      "hashSha256": "b89bb2c8fa593a50331c5b8adfd5897d3d676007e71e82d87ee7a8322d86ba92",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "completion_rate": [0.7, 0.9],
+        "overdue": [1, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-042",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Déviations et CAPA",
+        "en": "Deviations and CAPA"
+      },
+      "formula": {
+        "fr": "Déviations détectées et CAPA mises en œuvre dans l’intervalle.",
+        "en": "Deviations detected and CAPA implemented in the interval."
+      },
+      "source": {
+        "fr": "M7, API d’agrégats des déviations et CAPA",
+        "en": "M7 deviations and CAPA aggregate APIs"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m7.deviations", "m7.capa"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Rattachement par PNF non disponible (M7 ne relie pas encore une déviation à une PNF).",
+        "en": "Per-SOP attribution not available (M7 does not yet link a deviation to an SOP)."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "protocols",
+      "section": "e2a",
+      "hashSha256": "cb6a2d1a6815940250277b923bece8b0cadfe544bfba8d1417841cc92dc22dcd",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "deviations": [2, 1],
+        "capa_implemented": [0, 1]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-043",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Veille bibliographique",
+        "en": "Literature monitoring"
+      },
+      "formula": {
+        "fr": "Exécutions réalisées ÷ exécutions attendues (⌊jours de l’intervalle ÷ fréquence de la stratégie⌋, somme des stratégies) ; écart maximal entre deux exécutions (jours).",
+        "en": "Completed runs ÷ expected runs (⌊interval days ÷ strategy frequency⌋, summed over strategies); maximum gap between two runs (days)."
+      },
+      "source": {
+        "fr": "M3, API d’agrégats des exécutions",
+        "en": "M3 runs aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m3.runs"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Stratégies suspendues avec justification (hors statut `approved` ou `active`) ; exécutions non terminées.",
+        "en": "Strategies suspended with justification (status other than `approved` or `active`); unfinished runs."
+      },
+      "unit": "ratio",
+      "dimensions": ["substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "protocols",
+      "section": "e2b",
+      "hashSha256": "98255ebe1dd6ba5c23d64ce35bba2dec6b695c7c753435fdd8d0132da7b5f778",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "ratio": [1, 0.833333],
+        "executed": [6, 5],
+        "expected": [6, 6],
+        "max_gap_days": [14, 14]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-044",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Articles triés et cas créés",
+        "en": "Articles screened and cases created"
+      },
+      "formula": {
+        "fr": "Articles triés (niveau 1) et cas transmis à M1 dans l’intervalle.",
+        "en": "Articles screened (level 1) and cases handed off to M1 in the interval."
+      },
+      "source": {
+        "fr": "M3, API d’agrégats du tri",
+        "en": "M3 screening aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m3.screening"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": ["substanceId"],
+      "ownerRole": "pv_head",
+      "dashboard": "protocols",
+      "section": "e2b",
+      "hashSha256": "43f062900a8e15f0484e199d653ec0c651794dc442fadf318295bfb2bb52eeda",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "screened": [40, 35],
+        "cases_created": [1, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-045",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Mesures des PGR",
+        "en": "RMP measures"
+      },
+      "formula": {
+        "fr": "Engagements des plans de gestion des risques complétés et en retard (à la fin de l’intervalle).",
+        "en": "Risk management plan commitments completed and overdue (at the end of the interval)."
+      },
+      "source": {
+        "fr": "M2, API d’agrégats des engagements",
+        "en": "M2 RMP commitments aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m2.rmp_commitments"],
+      "periodKind": "at_date",
+      "exclusions": {
+        "fr": "Engagements levés (`waived`).",
+        "en": "Waived commitments."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "pv_head",
+      "dashboard": "protocols",
+      "section": "e2c",
+      "hashSha256": "9d99f650e71cd9a57d5439292b8e7d98a9e323737da37f6224b73db27223f00e",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "completed": [1, 2],
+        "overdue": [1, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-046",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Validation",
+        "en": "Validation"
+      },
+      "formula": {
+        "fr": "Tests exécutés ; tests en échec ; REQ couverts ÷ REQ `confirmé` (dernière version publiée).",
+        "en": "Tests executed; failed tests; covered REQs ÷ `confirmed` REQs (latest release)."
+      },
+      "source": {
+        "fr": "M7, API d’agrégats de la validation",
+        "en": "M7 validation aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m7.validation"],
+      "periodKind": "version",
+      "exclusions": {
+        "fr": "REQ retirés ; tests non exécutés.",
+        "en": "Withdrawn REQs; tests not run."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "protocols",
+      "section": "e2d",
+      "hashSha256": "9cb7529a8557a759ab4c41103c35af1f13b8e473b33af86d973d0e541778dc31",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "tests_executed": [120, 120],
+        "tests_failed": [2, 2],
+        "req_coverage": [0.96, 0.96]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-050",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Respect des délais par règle",
+        "en": "Deadline compliance by rule"
+      },
+      "formula": {
+        "fr": "Échéances `met` à temps ÷ (`met` + `missed`) dont l’échéance tombe dans l’intervalle, par `RULE_CODE` ; règles internes affichées à part.",
+        "en": "Deadlines `met` on time ÷ (`met` + `missed`) falling due in the interval, by `RULE_CODE`; internal rules shown separately."
+      },
+      "source": {
+        "fr": "M0, API d’agrégats des échéances",
+        "en": "M0 deadlines aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m0.deadlines"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Échéances levées (`waived`) ou remplacées (`superseded`) ; échéances ouvertes.",
+        "en": "Waived or superseded deadlines; open deadlines."
+      },
+      "unit": "ratio",
+      "dimensions": ["ruleCode"],
+      "ownerRole": "qa",
+      "dashboard": "compliance",
+      "section": "e3",
+      "hashSha256": "0cc4e0bd0a3ea3359bb1ac5e8d2b603632526212b92ad779e47635af3fdb1a84",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "regulatory:M1_HC_SERIOUS_DOMESTIC_ADR_15D": [0.5, 1],
+        "regulatory:M4_RECALL_HC_INITIAL_24H": [null, 1],
+        "internal": [0.5, null]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-051",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Délai médian jour 0 → réception officielle",
+        "en": "Median day 0 → official receipt"
+      },
+      "formula": {
+        "fr": "Médiane (`metAt` − jour 0) des échéances de transmission respectées dans l’intervalle (date de respect), en heures ; `metAt` = réception officielle (INT-03).",
+        "en": "Median (`metAt` − day 0) of transmission deadlines met in the interval (met date), in hours; `metAt` = official receipt (INT-03)."
+      },
+      "source": {
+        "fr": "M0 (échéances) et M6 (accusés)",
+        "en": "M0 (deadlines) and M6 (acknowledgements)"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m0.deadlines"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Échéances ouvertes ; règles sans transmission.",
+        "en": "Open deadlines; non-transmission rules."
+      },
+      "unit": "hours",
+      "dimensions": ["ruleCode"],
+      "ownerRole": "qa",
+      "dashboard": "compliance",
+      "section": "e3",
+      "hashSha256": "67c66c335237e9f2b90becf35208c0f46f7cbd9248d293a9bd7065bb18633d40",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [270, 250]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": false
+    },
+    {
+      "code": "KPI-M8-052",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Retards et manquements",
+        "en": "Late and missed deadlines"
+      },
+      "formula": {
+        "fr": "Échéances `missed` et échéances respectées en retard (`lateByMinutes` > 0) dont l’échéance tombe dans l’intervalle.",
+        "en": "Deadlines `missed` and deadlines met late (`lateByMinutes` > 0) falling due in the interval."
+      },
+      "source": {
+        "fr": "M0, API d’agrégats des échéances",
+        "en": "M0 deadlines aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m0.deadlines"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "La cause saisie en texte libre dans la justification n’est pas reprise (risque de renseignement personnel) : consulter l’échéance dans M0.",
+        "en": "The free-text cause in the justification is not reproduced (personal information risk): see the deadline in M0."
+      },
+      "unit": "count",
+      "dimensions": ["ruleCode"],
+      "ownerRole": "qa",
+      "dashboard": "compliance",
+      "section": "e3",
+      "hashSha256": "45cf4e27c2fb202e0b1ecad937dadb1a32fe39ad6d16aa7fc134019581d29dd8",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "missed": [2, 0],
+        "met_late": [1, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-053",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Taux de rejet des accusés",
+        "en": "Acknowledgement rejection rate"
+      },
+      "formula": {
+        "fr": "Accusés négatifs ÷ accusés reçus dans l’intervalle (M6 et ACK E2B de M1).",
+        "en": "Negative acknowledgements ÷ acknowledgements received in the interval (M6 and M1 E2B ACKs)."
+      },
+      "source": {
+        "fr": "M6 (API d’agrégats des accusés) et événements `icsr.message.*` de M1",
+        "en": "M6 acks aggregate API and M1 `icsr.message.*` events"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m6.acks", "ev.icsr.ack"],
+      "periodKind": "month",
+      "exclusions": {
+        "fr": "Essais en bac à sable (environnement `test`).",
+        "en": "Sandbox tests (`test` environment)."
+      },
+      "unit": "ratio",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "compliance",
+      "section": "e3",
+      "hashSha256": "43c5dcd40ec4052e36f1baa2c1a229a0155383fafcc1255fc6d2054b86955992",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "value": [0.166667, 0]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-054",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Documents en attente de signature",
+        "en": "Documents awaiting signature"
+      },
+      "formula": {
+        "fr": "Étapes de signature ouvertes et leur âge médian (jours), à la fin de l’intervalle.",
+        "en": "Open signature steps and their median age (days), at the end of the interval."
+      },
+      "source": {
+        "fr": "M0, API d’agrégats des signatures",
+        "en": "M0 signatures aggregate API"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m0.signatures"],
+      "periodKind": "at_date",
+      "exclusions": {
+        "fr": "Aucune.",
+        "en": "None."
+      },
+      "unit": "count",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "compliance",
+      "section": "e3",
+      "hashSha256": "b4a63a0c972cf25b4c50c03cba9fd85512a1debe360005178d1fa3ecbaafe2ea",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "open": [3, 1],
+        "median_age_days": [5, 4]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    },
+    {
+      "code": "KPI-M8-055",
+      "version": 1,
+      "status": "approved",
+      "title": {
+        "fr": "Préparation à l’inspection BPV",
+        "en": "GVP inspection readiness"
+      },
+      "formula": {
+        "fr": "Indicateurs du tableau GUI-0063 de M7-23, repris sans recalcul (numérateur ÷ dénominateur fournis par M7).",
+        "en": "Indicators of the M7-23 GUI-0063 dashboard, taken without recalculation (numerator ÷ denominator supplied by M7)."
+      },
+      "source": {
+        "fr": "M7, tableau GUI-0063",
+        "en": "M7 GUI-0063 dashboard"
+      },
+      "sourceKind": "aggregate_api",
+      "sourceRefs": ["m7.gui0063"],
+      "periodKind": "at_date",
+      "exclusions": {
+        "fr": "Celles du tableau de M7.",
+        "en": "Those of the M7 dashboard."
+      },
+      "unit": "ratio",
+      "dimensions": [],
+      "ownerRole": "qa",
+      "dashboard": "compliance",
+      "section": "e3",
+      "hashSha256": "4304d79c883dfe3c749265442fcb9924e5be532b5ba61dc3b970d85c479349e4",
+      "fixtureRef": "packages/db/seed/m8/fixture-kpi@1",
+      "expected": {
+        "GVP-01": [null, 0.9],
+        "GVP-02": [null, 0.75]
+      },
+      "approvedAt": "2027-03-01T15:00:00.000Z",
+      "hasDrilldown": true
+    }
+  ]
+}

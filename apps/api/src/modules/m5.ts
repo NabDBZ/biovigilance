@@ -66,6 +66,8 @@ import {
 } from '../m5-regwatch/sources/api-queue.js';
 import { FsLegacyFileSource, LEGACY_ROOT } from '../m5-regwatch/import/legacy-files.js';
 import type { BusinessModuleFactory } from './index.js';
+import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
+import { M5_AGGREGATE_READERS } from '../m5-regwatch/aggregate/readers.js';
 
 /** Organisation Biomed du jeu synthétique (`seed/synthetic`). */
 const SYNTH_BIOMED_ORG = '019acb00-0000-7000-8000-000000000101';
@@ -251,19 +253,22 @@ export const m5Module: BusinessModuleFactory = (ctx) => {
   return {
     manifest: M5_API_MANIFEST,
     routes: M5_ROUTES,
-    nestModule: M5MountModule.forRoot({
-      db: ctx.db,
-      biomedOrganizationId: ctx.env.M5_BIOMED_ORGANIZATION_ID ?? SYNTH_BIOMED_ORG,
-      ...(ctx.env.M5_LEGACY_DIR ? { legacyDir: ctx.env.M5_LEGACY_DIR } : {}),
-      ...(redisUrl
-        ? {
-            queues: {
-              driver: createQueueDriver(connectionFromUrl(redisUrl)),
-              prefix: ctx.env.M5_QUEUE_PREFIX ?? 'biovigil',
-              consumer: ctx.env.M5_API_CONSUMER !== 'off' && ctx.env.NODE_ENV !== 'test',
-            },
-          }
-        : {}),
-    }),
+    nestModule: withAggregates(
+      M5MountModule.forRoot({
+        db: ctx.db,
+        biomedOrganizationId: ctx.env.M5_BIOMED_ORGANIZATION_ID ?? SYNTH_BIOMED_ORG,
+        ...(ctx.env.M5_LEGACY_DIR ? { legacyDir: ctx.env.M5_LEGACY_DIR } : {}),
+        ...(redisUrl
+          ? {
+              queues: {
+                driver: createQueueDriver(connectionFromUrl(redisUrl)),
+                prefix: ctx.env.M5_QUEUE_PREFIX ?? 'biovigil',
+                consumer: ctx.env.M5_API_CONSUMER !== 'off' && ctx.env.NODE_ENV !== 'test',
+              },
+            }
+          : {}),
+      }),
+      aggregateNestModule({ module: 'm5', db: ctx.db, readers: M5_AGGREGATE_READERS }),
+    ),
   };
 };
