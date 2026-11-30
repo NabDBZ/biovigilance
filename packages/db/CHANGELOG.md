@@ -5,6 +5,7 @@
 - `seed/synthetic-cross` : licence de distributeur autorisé RSD fictive de Biomed
   (`M4_FACILITY_LICENCE_ID`, `SYNTH-RSD-0001`), nœud de classement `QA-M4-SUPPLY` et classe de
   conservation `M4_SUPPLY_RETENTION_NO_PURGE` ; `m4.job.run` pour `svc_m4_supply`.
+
 ## Non publié — [INT-APP] Jeu commun de l'application complète
 
 - `seed/synthetic-cross` : comptes de service `svc_m2_safety`, `svc_m3_literature`,

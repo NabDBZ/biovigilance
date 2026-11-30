@@ -2,7 +2,7 @@
 // Titres identiques à `import.feature`. Données 100 % synthétiques.
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { m0Api} from '@biovigil/contracts';
+import type { m0Api } from '@biovigil/contracts';
 import { type RequestContext, type UUID } from '@biovigil/contracts';
 import { FixedOcrEngine, sha256Hex } from '@biovigil/documents/import';
 import { M0_MANIFEST } from '../../../src/m0-core/platform/index.js';
