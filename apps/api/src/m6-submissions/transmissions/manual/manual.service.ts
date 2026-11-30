@@ -58,6 +58,10 @@ export class ManualTransmissionService {
       m6Fail('TRANSMISSION_INVALID_STATE', { transmissionId, status: t.status });
     }
     for (const proof of body.proofs) await this.verifyFile(ctx, proof.file);
+    // Télécopieur : le rapport de transmission (fournisseur ou saisie manuelle consignée) est obligatoire.
+    if (t.channel === 'fax' && !body.proofs.some((x) => x.kind === 'fax_report')) {
+      m6Fail('FAX_REPORT_REQUIRED', { transmissionId }, 'm6.errors.fax_report_required');
+    }
     // Portail assisté : le numéro de confirmation délivré par le portail est obligatoire.
     if (t.channel === 'portal') {
       const needs = body.proofs.filter((x) => PORTAL_PROOF_KINDS_WITH_NUMBER.includes(x.kind));

@@ -12017,7 +12017,43 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 doublure : envoi seulement avec le flag, un numéro valide ; rapport en échec signalé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 par défaut : page de garde en WORM, aucun numéro, aucun envoi",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 rapport du fournisseur en échec : transmission non enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 saisie manuelle : le rapport de transmission est obligatoire et consigné",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel refusé pour Canada Vigilance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Canada Vigilance par télécopieur",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Saisie manuelle consignée",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -16467,6 +16503,42 @@
       "reqCodes": ["REQ-M6-032"]
     },
     {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 doublure : envoi seulement avec le flag, un numéro valide ; rapport en échec signalé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 doublure : envoi seulement avec le flag, un numéro valide ; rapport en échec signalé",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 par défaut : page de garde en WORM, aucun numéro, aucun envoi",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 par défaut : page de garde en WORM, aucun numéro, aucun envoi",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 rapport du fournisseur en échec : transmission non enregistrée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 rapport du fournisseur en échec : transmission non enregistrée",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 saisie manuelle : le rapport de transmission est obligatoire et consigné",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 saisie manuelle : le rapport de transmission est obligatoire et consigné",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -19989,6 +20061,24 @@
       "filePath": "apps/api/tests/acceptance/m6/canal-portail.feature",
       "title": "Scénario: Pénuries",
       "reqCodes": ["REQ-M6-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Canada Vigilance par télécopieur",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-telecopieur.feature",
+      "title": "Scénario: Canada Vigilance par télécopieur",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Saisie manuelle consignée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-telecopieur.feature",
+      "title": "Scénario: Saisie manuelle consignée",
+      "reqCodes": ["REQ-M6-024"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/certificats.feature::Scénario: Certificat près d'expirer",

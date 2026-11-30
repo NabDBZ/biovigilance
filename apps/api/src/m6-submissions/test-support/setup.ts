@@ -20,7 +20,7 @@ import {
   type M6Platform,
   type M6QualificationPort,
 } from '../common/platform.js';
-import type { As2Transport, EmailTransport } from '@biovigil/gateway';
+import type { As2Transport, EmailTransport, FaxTransport } from '@biovigil/gateway';
 import type { M6ModuleOptions } from '../common/options.js';
 import { InMemoryM6Store } from '../store/store.js';
 import { createM6Services, type M6Services } from '../services.js';
@@ -101,6 +101,7 @@ export function createM6TestBed(
     options?: M6ModuleOptions;
     transport?: As2Transport;
     emailTransport?: EmailTransport;
+    faxTransport?: FaxTransport;
   } = {},
 ): M6TestBed {
   const clock = new FakeClock(new Date(now));
@@ -145,6 +146,7 @@ export function createM6TestBed(
     ...(opts.options ? { options: opts.options } : {}),
     ...(opts.transport ? { transport: opts.transport } : {}),
     ...(opts.emailTransport ? { emailTransport: opts.emailTransport } : {}),
+    ...(opts.faxTransport ? { faxTransport: opts.faxTransport } : {}),
     systemContext: system,
   });
   return {

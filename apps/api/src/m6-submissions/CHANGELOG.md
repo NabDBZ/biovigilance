@@ -2,6 +2,16 @@
 
 ## Non publié
 
+### [M6-19] Télécopieur
+
+- `packages/gateway/src/fax` : interface `FaxTransport` (`DisabledFaxTransport` par défaut,
+  `RecordingFaxTransport` d'essai), numéros validés, page de garde sans PII, contrôle du rapport
+  de transmission (numéro appelé, pages, résultat). Aucun fournisseur, aucun numéro préréglé.
+- Gestionnaire `fax` (tâche `m6.fax.send_manual`) ; envoi par la doublure seulement si
+  `m6.fax.provider_enabled` est approuvé et qu'un numéro valide est configuré ; rapport en échec :
+  anomalie, transmission laissée en `manual_pending`. Saisie manuelle : preuve `fax_report`
+  obligatoire (`FAX_REPORT_REQUIRED`). `PUT /channels/{id}` valide les numéros.
+
 ### [M6-18] Portail assisté
 
 - `packages/gateway/src/portal` : profils par autorité (CSPS du BSC : responsable `qp_rsd`,

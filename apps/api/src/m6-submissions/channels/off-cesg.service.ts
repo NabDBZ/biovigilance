@@ -19,6 +19,7 @@ import type {
 } from '@biovigil/contracts';
 import {
   M6_FLAG_EMAIL_ENABLED,
+  M6_FLAG_FAX_PROVIDER,
   M6_PORTAL_PROOF,
   submissionTransmissionSent,
   type M6ProofKind,
@@ -26,6 +27,11 @@ import {
 } from '@biovigil/contracts/m6';
 import {
   DisabledEmailTransport,
+  DisabledFaxTransport,
+  checkFaxReport,
+  faxCoverPage,
+  validateFaxNumbers,
+  type FaxTransport,
   EMAIL_AUTO_REPLY_EXPECTED_MS,
   composeEml,
   emailBody,
@@ -87,9 +93,11 @@ export class OffCesgChannelService {
     private readonly p: M6Platform,
     private readonly store: M6Store,
     private readonly email: EmailTransport = new DisabledEmailTransport(),
+    private readonly fax: FaxTransport = new DisabledFaxTransport(),
   ) {
     this.register(this.emailHandler());
     this.register(this.portalHandler());
+    this.register(this.faxHandler());
   }
 
   /** Branche le gestionnaire d'un canal. */
@@ -157,6 +165,103 @@ export class OffCesgChannelService {
         ];
       },
     };
+  }
+
+  /** Télécopieur (lot M6-19) : page de garde sans PII ; aucun numéro préréglé. */
+  private faxHandler(): OffCesgChannelHandler {
+    return {
+      channel: 'fax',
+      taskType: 'm6.fax.send_manual',
+      acceptedProofKinds: ['fax_report', 'manual_note'],
+      artifact: async (ctx, t) => {
+        const s = await this.store.getSubmission(t.submissionId);
+        const files = await this.packageFiles(ctx, t);
+        const cover = faxCoverPage({
+          reference: t.submissionId,
+          authority: s?.authority ?? '',
+          pages: files.length,
+          date: this.p.clock.now(),
+        });
+        return {
+          bytes: new TextEncoder().encode(cover.text),
+          mime: 'text/plain',
+          fileName: `${t.id}-fax-cover.txt`,
+        };
+      },
+      checklist: async (t, cfg) => [
+        { key: 'configure_fax_number', done: validateFaxNumbers(cfg?.recipients?.faxNumbers).ok },
+        { key: 'print_cover_page', done: Boolean(t.artifactRef) },
+        { key: 'send_fax', done: t.status !== 'manual_pending' },
+        { key: 'record_fax_report', done: t.status !== 'manual_pending' },
+      ],
+    };
+  }
+
+  /**
+   * Envoi par télécopieur : seulement si `m6.fax.provider_enabled` est approuvé, qu'un transport
+   * actif est branché (aucun en production : fournisseur non choisi) et qu'un numéro valide est
+   * configuré. Le rapport du fournisseur est contrôlé (numéro, pages, résultat) ; un rapport en
+   * échec laisse la transmission en `manual_pending` avec une tâche d'anomalie. Sinon : rien.
+   */
+  async trySendFax(ctx: RequestContext, transmissionId: UUID): Promise<boolean> {
+    const t = await this.store.getTransmission(transmissionId);
+    if (!t || t.channel !== 'fax' || t.status !== 'manual_pending' || !t.artifactRef) return false;
+    if (!this.fax.enabled || !(await this.p.settings.flag(M6_FLAG_FAX_PROVIDER))) return false;
+    const nums = validateFaxNumbers((await this.config(t))?.recipients?.faxNumbers);
+    if (!nums.ok) return false;
+    const files = await this.packageFiles(ctx, t);
+    const pages = files.length;
+    const report = await this.fax.send({
+      coverSha256: t.artifactSha256 ?? '',
+      pages,
+      to: nums.numbers[0] as string,
+    });
+    const problems = checkFaxReport(report, { numbers: nums.numbers, pages });
+    await this.p.transactions.run(ctx, async (tctx) => {
+      if (problems.length > 0) {
+        await this.p.tasks.create(tctx, {
+          type: 'm6.reconciliation.anomaly',
+          entity: m6Ref('transmission', t.id),
+          assigneeRole: 'regulatory_affairs',
+          titleParams: { code: 'fax_report_problem' },
+        });
+        await audit(this.p, tctx, {
+          action: 'status_change',
+          entity: m6Ref('transmission', t.id),
+          after: { alert: 'fax_report_problem', problems },
+        });
+        return;
+      }
+      const sentAt = report.completedAt;
+      await this.store.updateTransmission(tctx, { ...t, status: 'manual_recorded', sentAt });
+      await this.store.insertProof(tctx, {
+        id: newId(this.p.clock),
+        transmissionId: t.id,
+        kind: 'fax_report',
+        fileRef: t.artifactRef as string,
+        sha256: t.artifactSha256 as string,
+        capturedAt: this.p.clock.now(),
+        capturedById: ctx.actor.id,
+      });
+      const s = await this.store.getSubmission(t.submissionId);
+      if (s) await this.store.updateSubmission(tctx, { ...s, status: 'sent', sentAt });
+      await audit(this.p, tctx, {
+        action: 'submit',
+        entity: m6Ref('transmission', t.id),
+        before: { status: t.status },
+        after: { status: 'manual_recorded', transport: this.fax.name, pages },
+      });
+      await publish(this.p, tctx, submissionTransmissionSent, {
+        transmissionId: t.id,
+        submissionId: t.submissionId,
+        channel: t.channel,
+        mode: t.mode,
+        environment: t.environment,
+        attempt: t.attempt,
+        sentAt: sentAt.toISOString(),
+      });
+    });
+    return problems.length === 0;
   }
 
   /** Portail assisté (lot M6-18) : aucune saisie automatisée, jamais d'URL préréglée. */
@@ -321,6 +426,11 @@ export class OffCesgChannelService {
     );
     const recipients =
       t.channel === 'fax' ? (cfg?.recipients?.faxNumbers ?? []) : (cfg?.recipients?.emails ?? []);
+    const faxAuto =
+      t.channel === 'fax' &&
+      this.fax.enabled &&
+      (await this.p.settings.flag(M6_FLAG_FAX_PROVIDER)) &&
+      validateFaxNumbers(cfg?.recipients?.faxNumbers).ok;
     const kind =
       t.channel === 'email' || t.channel === 'portal' || t.channel === 'fax' || t.channel === 'mail'
         ? t.channel
@@ -330,10 +440,11 @@ export class OffCesgChannelService {
       channel: t.channel,
       kind,
       automated:
-        t.channel === 'email' &&
-        this.email.enabled &&
-        (await this.p.settings.flag(M6_FLAG_EMAIL_ENABLED)) &&
-        validateRecipients(cfg?.recipients?.emails).ok,
+        faxAuto ||
+        (t.channel === 'email' &&
+          this.email.enabled &&
+          (await this.p.settings.flag(M6_FLAG_EMAIL_ENABLED)) &&
+          validateRecipients(cfg?.recipients?.emails).ok),
       recipients: [...recipients],
       ...(cfg?.portalUrl ? { portalUrl: cfg.portalUrl } : {}),
       ...(t.artifactRef && t.artifactSha256

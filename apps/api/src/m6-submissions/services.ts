@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 import type { RequestContext } from '@biovigil/contracts';
-import type { As2Transport, EmailTransport } from '@biovigil/gateway';
+import type { As2Transport, EmailTransport, FaxTransport } from '@biovigil/gateway';
 import { AckService } from './acknowledgements/ack.service.js';
 import { CertificateService } from './certificates/certificate.service.js';
 import { InboundAs2Service } from './inbound/inbound.service.js';
@@ -37,6 +37,7 @@ export interface M6ServiceDeps {
   transport?: As2Transport;
   /** Transport courriel (absent : désactivé, aucun envoi réel, QO-52). */
   emailTransport?: EmailTransport;
+  faxTransport?: FaxTransport;
   /** Contexte du système (travailleur, récepteur AS2). */
   systemContext: () => RequestContext;
 }
@@ -92,10 +93,15 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const manual = new ManualTransmissionService(deps.platform, deps.store, acks);
   const profile = new ProfileService(deps.platform, deps.store, options);
   const dossiers = new DossierService(deps.platform, deps.store);
-  const offCesg = new OffCesgChannelService(deps.platform, deps.store, deps.emailTransport);
+  const offCesg = new OffCesgChannelService(
+    deps.platform,
+    deps.store,
+    deps.emailTransport,
+    deps.faxTransport,
+  );
   transmissions.onManual({
     prepare: (tctx, t) => offCesg.prepare(tctx, t),
-    after: (ctx, id) => offCesg.trySendEmail(ctx, id),
+    after: async (ctx, id) => (await offCesg.trySendEmail(ctx, id)) || offCesg.trySendFax(ctx, id),
   });
   const channelConfig = new ChannelConfigService(deps.platform, deps.store);
   return {
