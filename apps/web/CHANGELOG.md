@@ -1,5 +1,14 @@
 # Changelog — @biovigil/web
 
+## Non publié — M6-26 Tableau de bord de M6
+
+- `/submissions/dashboard` : indicateurs de la période (transmissions par autorité et par mois,
+  délai médian envoi → ACK Receipt, taux de rejet de validation, accusés en retard, envois manuels
+  sans preuve, certificats à moins de 60 jours, envois avant l'échéance amont, canaux en panne),
+  export CSV du journal, éléments à suivre (état, échéance avec compte à rebours, responsable,
+  prochaine action).
+- Playwright `tests/e2e/m6-dashboard.spec.ts` : valeurs et axe-core en FR et en EN.
+
 ## Non publié — M6-25 Écrans de M6 : journal, détail, file, repli, rapprochement
 
 - `/submissions/transmissions` (tableau filtrable : autorité, canal, état, période ; état,

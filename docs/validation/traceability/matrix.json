@@ -11153,6 +11153,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-26-dashboard.test.ts::it::@REQ-M6-008 indicateurs calculés sur des transmissions synthétiques",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
           "type": "acceptance",
           "executable": true,
@@ -11186,6 +11192,12 @@
           "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Revue QA signée",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-dashboard.spec.ts::test::@REQ-M6-008 indicateurs et éléments à suivre (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -16903,6 +16915,15 @@
       "reqCodes": ["REQ-M6-029"]
     },
     {
+      "key": "apps/api/test/m6/m6-26-dashboard.test.ts::it::@REQ-M6-008 indicateurs calculés sur des transmissions synthétiques",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-26-dashboard.test.ts",
+      "title": "@REQ-M6-008 indicateurs calculés sur des transmissions synthétiques",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -21469,6 +21490,15 @@
       "filePath": "apps/web/tests/e2e/m3/m3.spec.ts",
       "title": "@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1",
       "reqCodes": ["REQ-M3-009", "REQ-M3-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-dashboard.spec.ts::test::@REQ-M6-008 indicateurs et éléments à suivre (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-dashboard.spec.ts",
+      "title": "@REQ-M6-008 indicateurs et éléments à suivre (${locale})",
+      "reqCodes": ["REQ-M6-008"]
     },
     {
       "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-010 paquet signé : verrouillé, mise en file, téléchargement (${locale})",

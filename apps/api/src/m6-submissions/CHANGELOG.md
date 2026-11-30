@@ -2,6 +2,12 @@
 
 ## Non publié
 
+### [M6-26] Tableau de bord
+
+- `DashboardService` : `GET /dashboard` (§9) ; valeurs vérifiées sur des données synthétiques
+  (médiane, taux de rejet, accusés en retard, envois manuels sans preuve, certificats < 60 j,
+  envois avant l'échéance amont, canaux en panne). Limite de contrat : sans donnée, les taux valent 0.
+
 ### [M6-23] Tableau de suivi (socle des écrans)
 
 - `BoardService` + `DashboardController` : `GET /board` (sections soumissions, transmissions, file,
