@@ -11,6 +11,7 @@ import { M8_DEADLINE_RULES, M8_MANIFEST } from '@biovigil/contracts/m8';
 import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
 import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing/business';
 import type { M8Platform } from '../common/platform.js';
+import { approvedCatalogueRows } from '../definitions/catalogue-rows.js';
 import { loadKpiFixture } from '../metrics/fixture.js';
 import { createM8Services, type M8Services } from '../services.js';
 import { MemoryM8Store } from '../store/store.js';
@@ -87,4 +88,14 @@ export function proofFor(
     nonce: t.biz.esign.nonceOf(challengeId as UUID) ?? '',
   });
   return { challengeId, idToken };
+}
+
+/** Approuve (directement en base de test) les définitions du catalogue : jeu de démonstration. */
+export async function approveCatalogue(t: Pick<M8TestBed, 'store' | 'clock' | 'core'>) {
+  const rows = approvedCatalogueRows(
+    '019acb00-0000-7000-9000-800000000099',
+    t.clock.now(),
+    (code) => `019acb00-0000-7000-9000-8${code.slice(-3).padStart(11, '0')}`,
+  );
+  for (const r of rows) await t.store.definitions.save({} as never, r);
 }

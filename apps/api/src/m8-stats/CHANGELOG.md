@@ -1,5 +1,13 @@
 # Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
 
+## Non publié — [M8-09] Instantanés signés
+
+- `snapshots/snapshot.service.ts` : brouillon, gel côté serveur (valeurs, définitions approuvées
+  seulement, filtres, seuil, `asOf`, empreinte SHA-256, numéro `BIO-STAT-AAAA-NNNNNN`), document
+  M0, soumission, signature `approved` de la QA par `@biovigil/esign`, renvoi motivé,
+  remplacement par la QA ; contenu figé immuable (service, dépôt, SQL), tentative de
+  modification refusée (`LOCKED`) et auditée (REQ-M8-005, 003, 010).
+
 ## Non publié — [M8-08] Exports
 
 - `exports/` : CSV (BOM, injection de formule neutralisée), XLSX produit localement (ZIP minimal),

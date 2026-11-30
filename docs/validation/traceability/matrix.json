@@ -14346,6 +14346,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts::it::REQ-M8-002 : un instantané de comité masque les petits nombres et fige le seuil",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -14371,6 +14377,12 @@
         },
         {
           "key": "apps/api/src/m8-stats/metrics/definitions.test.ts::describe::REQ-M8-003 définitions des indicateurs",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts::it::REQ-M8-003 : refuse de figer une définition non approuvée",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -14443,6 +14455,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts::describe::REQ-M8-005 instantané : gel, hachage, signature",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-005 : le contenu d’un instantané gelé est immuable, sans suppression",
           "type": "unit",
@@ -16058,6 +16076,33 @@
       "filePath": "apps/api/src/m8-stats/query/query.service.test.ts",
       "title": "REQ-M8-012 : même asOf, même réponse ; un asOf futur est borné à maintenant",
       "reqCodes": ["REQ-M8-012"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts::describe::REQ-M8-005 instantané : gel, hachage, signature",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts",
+      "title": "REQ-M8-005 instantané : gel, hachage, signature",
+      "reqCodes": ["REQ-M8-005"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts::it::REQ-M8-002 : un instantané de comité masque les petits nombres et fige le seuil",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts",
+      "title": "REQ-M8-002 : un instantané de comité masque les petits nombres et fige le seuil",
+      "reqCodes": ["REQ-M8-002"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts::it::REQ-M8-003 : refuse de figer une définition non approuvée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/snapshots/snapshot.service.test.ts",
+      "title": "REQ-M8-003 : refuse de figer une définition non approuvée",
+      "reqCodes": ["REQ-M8-003"]
     },
     {
       "key": "apps/api/test/access-report.test.ts::it::REQ-M0-012 : rapport CSV daté des personnes autorisées, export audité ; PDF refusé",
