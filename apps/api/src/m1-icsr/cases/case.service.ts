@@ -143,7 +143,18 @@ export class CaseService {
       ctx,
       'm1.intake.validate',
       { entity: m1Ref('icsr_intake', intakeId) },
-      async (tctx) => {
+      (tctx) => this.createFromIntakeTx(tctx, intakeId, opts),
+    );
+  }
+
+  /** Création du cas dans une transaction ouverte (sans garde : appelants de service). */
+  async createFromIntakeTx(
+    tctx: TxRequestContext,
+    intakeId: UUID,
+    opts: CaseCreateOptions,
+  ): Promise<CaseVersionState> {
+    {
+      {
         const intake = await this.intakes.require(intakeId);
         if (intake.status !== 'valid' || !intake.day0At) {
           fail('INVALID_STATE', 'intake_not_valid', { intakeId, status: intake.status });
@@ -216,8 +227,8 @@ export class CaseService {
           isControlledSubstance: false,
         });
         return { case: c, version: v, sections };
-      },
-    );
+      }
+    }
   }
 
   // ───────────────────────────── Sections ─────────────────────────────
@@ -231,7 +242,20 @@ export class CaseService {
     reason?: string,
   ): Promise<{ caseId: UUID; versionNo: number; changedSections: CaseSection[] }> {
     const entity = m1Ref('icsr_case', caseId);
-    return write(this.p, ctx, 'm1.case.edit', { entity }, async (tctx) => {
+    return write(this.p, ctx, 'm1.case.edit', { entity }, (tctx) =>
+      this.patchVersionTx(tctx, caseId, versionNo, sectionsInput, reason),
+    );
+  }
+
+  /** Correctif de sections dans une transaction ouverte (sans garde). */
+  async patchVersionTx(
+    tctx: TxRequestContext,
+    caseId: UUID,
+    versionNo: number,
+    sectionsInput: unknown,
+    reason?: string,
+  ): Promise<{ caseId: UUID; versionNo: number; changedSections: CaseSection[] }> {
+    {
       const st = await this.state(caseId, versionNo);
       this.assertCurrentEditable(st);
       const result = await applySectionsPatch(this.codec, caseId, st.sections, sectionsInput, () =>
@@ -256,7 +280,7 @@ export class CaseService {
         changedSections: result.changedSections,
       });
       return { caseId, versionNo, changedSections: result.changedSections };
-    });
+    }
   }
 
   /** Remplace des sections calculées par un autre lot (triage, causalité) dans la transaction. */

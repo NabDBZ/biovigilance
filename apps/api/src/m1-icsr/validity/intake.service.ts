@@ -190,7 +190,19 @@ export class IntakeService {
     input: IntakeValidityInput,
   ): Promise<IntakeValidityResult> {
     const entity = m1Ref('icsr_intake', intakeId);
-    return write(this.p, ctx, 'm1.intake.validate', { entity }, async (tctx) => {
+    return write(this.p, ctx, 'm1.intake.validate', { entity }, (tctx) =>
+      this.checkValidityTx(tctx, intakeId, input),
+    );
+  }
+
+  /** Contrôle de validité dans une transaction ouverte (sans garde : appelants de service). */
+  async checkValidityTx(
+    tctx: TxRequestContext,
+    intakeId: UUID,
+    input: IntakeValidityInput,
+  ): Promise<IntakeValidityResult> {
+    const entity = m1Ref('icsr_intake', intakeId);
+    {
       const before = await this.require(intakeId);
       const now = nowIso(this.p.clock);
 
@@ -276,7 +288,7 @@ export class IntakeService {
         result.taskId = task.id;
       }
       return result;
-    });
+    }
   }
 
   /** `POST /intakes/{id}/out-of-scope` (medical_reviewer, REQ-M1-011). */

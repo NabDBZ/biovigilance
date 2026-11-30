@@ -5,11 +5,10 @@
 
 ## Synthèse
 
-- Périmètre : M0, M1, M2, M3, M4, M5, M6, M7 — **336 REQ** (320 confirmés, 16 à confirmer, 0 retirés).
-- Hors périmètre : M8 — spec M8 en attente d’approbation par Biomed (décision D, DECISIONS_2026-11-28) ; ses REQ sont lus mais ne comptent pas.
+- Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 281 / 320 (87.8 %)** ; par un test exécutable : 281 / 320 (87.8 %).
-- Tous REQ : couverts 290, en échec 0, Gherkin seul 0, non couverts 46 (dont 39 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1016.
+- Tous REQ : couverts 293, en échec 0, Gherkin seul 0, non couverts 55 (dont 39 sous dérogation transitoire).
+- Tests citant au moins un REQ : 1023.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -24,6 +23,7 @@
 | M5     | 28  | 26        | 2           | 26       | 0            | 2            | 0           | 100.0 %             |
 | M6     | 37  | 32        | 5           | 23       | 0            | 14           | 11          | 65.6 %              |
 | M7     | 42  | 42        | 0           | 42       | 0            | 0            | 0           | 100.0 %             |
+| M8     | 12  | 0         | 12          | 3        | 0            | 9            | 0           | —                   |
 
 ## REQ confirmés sans test
 
@@ -111,7 +111,7 @@
 | REQ-M1-007 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-008 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-009 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-010 | confirmé    | couvert                      | 1 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-010 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, e2e       | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-011 | confirmé    | couvert                      | 7 (6 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-012 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-013 | à confirmer | **non couvert**              | 0             | —                     | `M1_cas_individuels.md` (bbb93a5d)        |
@@ -372,3 +372,15 @@
 | REQ-M7-040 | confirmé    | couvert                      | 10 (6 exéc.)  | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-041 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-042 | confirmé    | couvert                      | 7 (4 exéc.)   | acceptance, unit      | `M7_qualite_validation.md` (7b09d944)     |
+| REQ-M8-001 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-002 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-003 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-004 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-005 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-006 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-007 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-008 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-009 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-010 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-011 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |
+| REQ-M8-012 | à confirmer | **non couvert**              | 0             | —                     | `M8_statistiques.md` (56c6597c)           |

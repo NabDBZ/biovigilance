@@ -9,7 +9,8 @@
     "intake": "Intake",
     "cases": "Cases",
     "acks": "Acknowledgements",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "literature": "Literature"
   },
   "common": {
     "loading": "Loading…",
@@ -58,7 +59,11 @@
       "initials": "Initials",
       "age": "Age",
       "sex": "Sex",
-      "sexes": { "female": "Female", "male": "Male", "unknown": "Unknown" },
+      "sexes": {
+        "female": "Female",
+        "male": "Male",
+        "unknown": "Unknown"
+      },
       "product": "Product name",
       "event": "Event description",
       "submit": "Send to pharmacovigilance",
@@ -156,7 +161,12 @@
     "M1_RSD_ALERT_TO_M4": "Designated substance alert",
     "M1_MEDDRA_UPVERSION": "MedDRA version change"
   },
-  "sexes": { "male": "Male", "female": "Female", "unknown": "Unknown", "masked": "Masked" },
+  "sexes": {
+    "male": "Male",
+    "female": "Female",
+    "unknown": "Unknown",
+    "masked": "Masked"
+  },
   "versionKinds": {
     "initial": "initial",
     "followup": "follow-up",
@@ -175,7 +185,11 @@
     "ack_rejected": "Rejected (AR)",
     "superseded": "Superseded"
   },
-  "ackCodes": { "AA": "AA — accepted", "AE": "AE — error", "AR": "AR — rejected" },
+  "ackCodes": {
+    "AA": "AA — accepted",
+    "AE": "AE — error",
+    "AR": "AR — rejected"
+  },
   "cases": {
     "title": "Individual cases",
     "empty": "No case.",
@@ -271,7 +285,11 @@
         "seriousOtherMedical": "Other medically important"
       },
       "nonSerious": "Non-serious",
-      "sources": { "reporter": "Reporter", "company": "Biomed", "both": "Reporter and Biomed" },
+      "sources": {
+        "reporter": "Reporter",
+        "company": "Biomed",
+        "both": "Reporter and Biomed"
+      },
       "hint": "The seriousness given by the reporter is never downgraded. Confirming schedules the regulatory deadlines.",
       "decisions": "Reportability decisions",
       "decision": "Reportable: {rule}",
@@ -354,5 +372,17 @@
     "doneCase": "Case version signed.",
     "doneMessage": "E2B message signed and submitted.",
     "back": "Back to the case"
+  },
+  "literature": {
+    "title": "Literature cases",
+    "intro": "Cases handed over by literature surveillance (M3). Day 0 is the date the article meeting the criteria became known.",
+    "caption": "Literature intakes",
+    "empty": "No literature intake.",
+    "intake": "Intake",
+    "day0": "Day 0",
+    "state": "State",
+    "case": "Case",
+    "openCase": "Open the case",
+    "validityPending": "Validity pending (descriptors missing)"
   }
 }

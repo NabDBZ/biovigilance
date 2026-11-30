@@ -9,7 +9,8 @@
     "intake": "Réception",
     "cases": "Cas",
     "acks": "Accusés",
-    "dashboard": "Tableau de bord"
+    "dashboard": "Tableau de bord",
+    "literature": "Littérature"
   },
   "common": {
     "loading": "Chargement…",
@@ -58,7 +59,11 @@
       "initials": "Initiales",
       "age": "Âge",
       "sex": "Sexe",
-      "sexes": { "female": "Féminin", "male": "Masculin", "unknown": "Inconnu" },
+      "sexes": {
+        "female": "Féminin",
+        "male": "Masculin",
+        "unknown": "Inconnu"
+      },
       "product": "Nom du produit",
       "event": "Description de l'effet",
       "submit": "Transmettre à la pharmacovigilance",
@@ -156,7 +161,12 @@
     "M1_RSD_ALERT_TO_M4": "Alerte substance désignée",
     "M1_MEDDRA_UPVERSION": "Changement de version MedDRA"
   },
-  "sexes": { "male": "Masculin", "female": "Féminin", "unknown": "Inconnu", "masked": "Masqué" },
+  "sexes": {
+    "male": "Masculin",
+    "female": "Féminin",
+    "unknown": "Inconnu",
+    "masked": "Masqué"
+  },
   "versionKinds": {
     "initial": "initiale",
     "followup": "suivi",
@@ -175,7 +185,11 @@
     "ack_rejected": "Rejeté (AR)",
     "superseded": "Remplacé"
   },
-  "ackCodes": { "AA": "AA — accepté", "AE": "AE — erreur", "AR": "AR — rejeté" },
+  "ackCodes": {
+    "AA": "AA — accepté",
+    "AE": "AE — erreur",
+    "AR": "AR — rejeté"
+  },
   "cases": {
     "title": "Cas individuels",
     "empty": "Aucun cas.",
@@ -271,7 +285,11 @@
         "seriousOtherMedical": "Autre médicalement important"
       },
       "nonSerious": "Non grave",
-      "sources": { "reporter": "Déclarant", "company": "Biomed", "both": "Déclarant et Biomed" },
+      "sources": {
+        "reporter": "Déclarant",
+        "company": "Biomed",
+        "both": "Déclarant et Biomed"
+      },
       "hint": "La gravité indiquée par le déclarant n'est jamais déclassée. La confirmation programme les échéances réglementaires.",
       "decisions": "Décisions de déclarabilité",
       "decision": "Déclarable : {rule}",
@@ -354,5 +372,17 @@
     "doneCase": "Version du cas signée.",
     "doneMessage": "Message E2B signé et soumis.",
     "back": "Retour au cas"
+  },
+  "literature": {
+    "title": "Cas issus de la littérature",
+    "intro": "Cas transmis par la veille de littérature (M3). Le jour 0 est celui où l'article répondant aux critères est connu.",
+    "caption": "Réceptions de littérature",
+    "empty": "Aucune réception de littérature.",
+    "intake": "Réception",
+    "day0": "Jour 0",
+    "state": "État",
+    "case": "Cas",
+    "openCase": "Ouvrir le cas",
+    "validityPending": "Validité en attente (descripteurs manquants)"
   }
 }

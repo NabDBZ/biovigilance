@@ -301,6 +301,11 @@ export function createD2TestBed(
         if (!r.delivered) return;
       }
     },
+    asService: (...permissions: string[]) => {
+      const ctx = core.context({ actor: { roles: [] } });
+      for (const perm of permissions) (ctx.actor.permissions as Set<string>).add(perm);
+      return ctx;
+    },
     as: (...roles: string[]) => {
       const key = roles.sort().join(',');
       let ctx = users.get(key);

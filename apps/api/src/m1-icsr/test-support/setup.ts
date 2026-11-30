@@ -46,6 +46,8 @@ export interface M1TestBed {
   scheduler: M1DeadlineScheduler;
   /** Contexte d'un acteur synthétique ayant ces rôles. */
   as(...roles: string[]): RequestContext;
+  /** Compte de service synthétique (permissions techniques attribuées, sans rôle humain). */
+  asService(...permissions: string[]): RequestContext;
 }
 
 /** Crée le banc d'essai (horloge fixée à `now`). */
@@ -98,6 +100,11 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
     rsi,
     triage,
     scheduler,
+    asService: (...permissions: string[]) => {
+      const ctx = core.context({ actor: { roles: [] } });
+      for (const perm of permissions) (ctx.actor.permissions as Set<string>).add(perm);
+      return ctx;
+    },
     as: (...roles: string[]) => {
       const key = roles.sort().join(',');
       let ctx = users.get(key);
