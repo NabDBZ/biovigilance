@@ -1,5 +1,18 @@
 # Changelog — @biovigil/web
 
+## Non publié — INT-FINAL Navigation alignée sur les permissions de l'API (2026-11-30)
+
+- La session ne reprend plus de permission réelle de la table provisoire des rôles : seules les
+  permissions d'affichage (`DISPLAY_ONLY_PERMISSIONS` : `core.task.read`, `core.qa.dashboard`)
+  s'ajoutent à celles de `GET /me`. Accès sans condition ABAC calculé (`<permission>:all`, à
+  partir de `CORE_PERMISSIONS`) : `/audit` exige `core.audit.read:all`, `/search`
+  `core.search.use:all`.
+- Entrées principales des modules sur leurs permissions réelles (`m1.case.read`,
+  `m2.dashboard.read`, `m3.source.read`, `m4.dashboard.read`, `m5.dashboard.read`,
+  `m7.validation.read`) ; entrées `/submissions` (M6) et `/statistics` (M8) retirées tant que ces
+  modules n'ont pas d'écran (404).
+- Relevé par le test de fumée `tests/e2e-cross/smoke-all` (403 sur les écrans visibles).
+
 ## Non publié — M2-21 Écrans de M2 (2026-11-29)
 
 - Groupe `(safety)/m2` : tableau de bord `/m2` (compteurs, dossiers ouverts avec état, échéance
@@ -25,6 +38,7 @@
   `code` au module (demande `2026-11-29-m1-esign-retour-module`).
 - Tests : MSW `tests/m1/handlers.ts` (unitaire `m1-api-client.test.ts`, Playwright
   `tests/e2e/m1/` en FR et EN, axe-core sans violation), captures `docs/demos/D2/ecrans/`.
+
 ## Non publié — M4-27 Écrans complets de M4 (2026-11-29)
 
 - `(supply)/m4` : formulaires de saisie (plainte, ERS E4, incident RSD) et écrans E6, E7, E9, E10
@@ -32,6 +46,7 @@
   responsable, prochaine action) ; liens depuis le tableau de bord ; client typé `m4Forms`.
 - Playwright + axe-core sans violation en FR et en EN : `tests/e2e/m4-screens.spec.ts`
   (réponses synthétiques validées par les contrats, `tests/e2e/helpers/m4-fixtures.ts`).
+
 ## Non publié — M0-39 Import antérieur (2026-11-29)
 
 - **E11** (`/imports`, `/imports/[id]`) : lots, dépôt de fichiers (`/files` puis ajout au lot),

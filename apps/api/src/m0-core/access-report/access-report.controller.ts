@@ -10,6 +10,7 @@
 import { Controller, Get, Inject, Optional, Param, Query, Req, Res } from '@nestjs/common';
 import {
   BiovigilError,
+  ROLE_CODES,
   m0Api,
   pageRequestQuerySchema,
   type AuditService,
@@ -24,6 +25,8 @@ import { ACCESS_REPORT_DB } from './tokens.js';
 import { CORE_SERVICE_TOKENS } from '../core.module/tokens.js';
 
 type UserView = z.infer<typeof m0Api.userViewSchema>;
+
+const RBAC_ROLES: ReadonlySet<string> = new Set(ROLE_CODES);
 
 const userInclude = {
   roleAssignments: { orderBy: { validFrom: 'asc' } },
@@ -80,16 +83,20 @@ export class AccessReportController {
       isServiceAccount: u.isServiceAccount,
       ...(u.accessExpiresAt ? { accessExpiresAt: u.accessExpiresAt.toISOString() } : {}),
       ...(u.lastLoginAt ? { lastLoginAt: u.lastLoginAt.toISOString() } : {}),
-      roles: u.roleAssignments.map((a) => ({
-        id: a.id,
-        userId: a.userId,
-        roleCode: a.roleCode,
-        validFrom: a.validFrom.toISOString(),
-        ...(a.validTo ? { validTo: a.validTo.toISOString() } : {}),
-        requestedBy: a.requestedBy,
-        ...(a.approvedBy ? { approvedBy: a.approvedBy } : {}),
-        state: assignmentState(a, now, privileged.get(a.roleCode) ?? false),
-      })),
+      // Rôles RBAC seulement : les rôles techniques des comptes de service (`svc_*`) ne sont pas
+      // des rôles du contrat (le compte reste listé, `isServiceAccount`).
+      roles: u.roleAssignments
+        .filter((a) => RBAC_ROLES.has(a.roleCode))
+        .map((a) => ({
+          id: a.id,
+          userId: a.userId,
+          roleCode: a.roleCode,
+          validFrom: a.validFrom.toISOString(),
+          ...(a.validTo ? { validTo: a.validTo.toISOString() } : {}),
+          requestedBy: a.requestedBy,
+          ...(a.approvedBy ? { approvedBy: a.approvedBy } : {}),
+          state: assignmentState(a, now, privileged.get(a.roleCode) ?? false),
+        })),
     });
   }
 

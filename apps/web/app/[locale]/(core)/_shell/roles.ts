@@ -29,10 +29,6 @@ export const ROLES = [
 export type Role = (typeof ROLES)[number];
 
 const ALL: readonly Role[] = ROLES;
-/** Rôles ayant une lecture des dossiers réglementés (tous sauf `employee` et `privacy_officer`). */
-const REGULATED_READERS: readonly Role[] = ROLES.filter(
-  (r) => r !== 'employee' && r !== 'privacy_officer',
-);
 const BUSINESS_READERS: readonly Role[] = [
   'pv_head',
   'pv_specialist',
@@ -49,8 +45,12 @@ export const PERMISSION_ROLES: Readonly<Record<string, readonly Role[]>> = {
   'core.deadline.read': [...BUSINESS_READERS, 'admin_system', 'executive_reader'],
   'core.document.read': [...BUSINESS_READERS, 'admin_system'],
   'core.search.use': [...BUSINESS_READERS, 'admin_system', 'executive_reader'],
+  /** Recherche (E12) sans condition ABAC (calculée par la session). */
+  'core.search.use:all': BUSINESS_READERS,
   'core.referential.read': [...BUSINESS_READERS, 'admin_system', 'executive_reader'],
   'core.audit.read': [...BUSINESS_READERS, 'admin_system', 'privacy_officer'],
+  /** Piste d'audit complète (E14) : `core.audit.read` sans condition ABAC (calculée par la session). */
+  'core.audit.read:all': ['pv_head', 'qa', 'read_only_auditor'],
   'core.audit.export': ['pv_head', 'qp_rsd', 'qa', 'read_only_auditor'],
   'core.audit.verify_chain': ['admin_system', 'qa', 'read_only_auditor'],
   'core.inspection.manage': ['pv_head', 'qp_rsd', 'qa'],
@@ -67,15 +67,41 @@ export const PERMISSION_ROLES: Readonly<Record<string, readonly Role[]>> = {
   'core.system.info': ['admin_system', 'qa', 'read_only_auditor'],
   /** Indicateurs AQ de l'accueil (E2, M0-49) : permission d'affichage provisoire. */
   'core.qa.dashboard': ['qa', 'pv_head', 'qp_rsd'],
-  'm1.nav.view': REGULATED_READERS,
-  'm2.nav.view': REGULATED_READERS,
-  'm3.nav.view': REGULATED_READERS,
-  'm4.nav.view': REGULATED_READERS,
-  'm5.nav.view': REGULATED_READERS,
-  'm6.nav.view': [...REGULATED_READERS, 'privacy_officer'],
-  'm7.nav.view': ALL,
-  'm8.nav.view': [...BUSINESS_READERS, 'executive_reader'],
+  // Permissions réelles des écrans principaux des modules (INT-FINAL) : rôles par défaut relevés
+  // sur `GET /me` de l'API assemblée (manifestes M1 à M7). Documentation et tests seulement :
+  // la session lit ces permissions dans l'API.
+  'm1.case.read': [
+    'pv_head',
+    'pv_specialist',
+    'qa',
+    'regulatory_affairs',
+    'medical_reviewer',
+    'read_only_auditor',
+  ],
+  'm2.dashboard.read': [...BUSINESS_READERS, 'admin_system'],
+  // Tableau de bord de M3 : `m3.kpi.read` et `m3.source.read` (la plus restreinte).
+  'm3.source.read': [
+    'admin_system',
+    'pv_head',
+    'pv_specialist',
+    'medical_reviewer',
+    'qa',
+    'read_only_auditor',
+  ],
+  'm4.dashboard.read': BUSINESS_READERS,
+  'm5.dashboard.read': [...BUSINESS_READERS, 'admin_system', 'executive_reader'],
+  'm7.validation.read': [...BUSINESS_READERS, 'admin_system', 'privacy_officer'],
 };
+
+/**
+ * Permissions d'affichage seulement (aucune route de l'API ne les exige) : seules permissions de
+ * la table ajoutées à celles de `GET /me` (INT-FINAL). Les autres viennent de l'API.
+ */
+export const DISPLAY_ONLY_PERMISSIONS: ReadonlySet<string> = new Set([
+  // File de travail : route `session` (toute session), sans permission dans l'API.
+  'core.task.read',
+  'core.qa.dashboard',
+]);
 
 export function isRole(value: string): value is Role {
   return (ROLES as readonly string[]).includes(value);
