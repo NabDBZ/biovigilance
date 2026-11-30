@@ -11027,6 +11027,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-005 démarches externes : liste de contrôle, certificats, mise à jour motivée (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/deadlines/test/compute/contracts-0-2.test.ts::it::@REQ-M6-005 M6_CERT_EXPIRY : jour 0 = notAfter, échéance J-7, rappels J-90, J-60, J-30, J-7",
           "type": "unit",
           "executable": true,
@@ -11323,6 +11329,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-010 prochaine action d’une transmission selon l’état et le retard",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Une seule transaction en vol par dossier",
           "type": "acceptance",
           "executable": false,
@@ -11332,6 +11344,12 @@
           "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-010 suivi : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11649,6 +11667,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-015 profil : numéro REP, contacts masqués, modification avec raison (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-015 XML conforme : champs lus, seule l’absence de XSD est signalée (avertissement)",
           "type": "unit",
           "executable": true,
@@ -11686,6 +11710,12 @@
           "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-016 dossiers : liste, demande de numéro, création (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -12342,6 +12372,12 @@
         },
         {
           "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-029 M6_PORTAL_PROOF respectée au dépôt de la preuve",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-029 GET /board : éléments valides au contrat, échéance de preuve et responsable",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -16774,6 +16810,24 @@
       "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
       "title": "@REQ-M6-032 mot de passe des pénuries : 90 jours depuis la réinitialisation consignée",
       "reqCodes": ["REQ-M6-032"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-010 prochaine action d’une transmission selon l’état et le retard",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-23-board.test.ts",
+      "title": "@REQ-M6-010 prochaine action d’une transmission selon l’état et le retard",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-029 GET /board : éléments valides au contrat, échéance de preuve et responsable",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-23-board.test.ts",
+      "title": "@REQ-M6-029 GET /board : éléments valides au contrat, échéance de preuve et responsable",
+      "reqCodes": ["REQ-M6-029"]
     },
     {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
@@ -21342,6 +21396,42 @@
       "filePath": "apps/web/tests/e2e/m3/m3.spec.ts",
       "title": "@REQ-M3-009 @REQ-M3-010 tri L2 et cas : grille des critères, jour 0, transmission à M1",
       "reqCodes": ["REQ-M3-009", "REQ-M3-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-005 démarches externes : liste de contrôle, certificats, mise à jour motivée (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-005 démarches externes : liste de contrôle, certificats, mise à jour motivée (${locale})",
+      "reqCodes": ["REQ-M6-005"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-010 suivi : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-010 suivi : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-015 profil : numéro REP, contacts masqués, modification avec raison (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-015 profil : numéro REP, contacts masqués, modification avec raison (${locale})",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-016 dossiers : liste, demande de numéro, création (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-016 dossiers : liste, demande de numéro, création (${locale})",
+      "reqCodes": ["REQ-M6-016"]
     },
     {
       "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",

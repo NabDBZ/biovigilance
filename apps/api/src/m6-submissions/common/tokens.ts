@@ -28,4 +28,5 @@ export const M6_TOKENS = {
   outages: 'biovigil:m6:OutageService',
   reconciliation: 'biovigil:m6:ReconciliationService',
   journal: 'biovigil:m6:JournalService',
+  board: 'biovigil:m6:BoardService',
 } as const;

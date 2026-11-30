@@ -24,6 +24,7 @@ import { ValidationService } from './packages/validation.service.js';
 import { biovigilRuleset } from './packages/biovigil-rules.js';
 import { ectdRuleset, nonEctdRuleset } from './packages/hc-rules.js';
 import { pdfRuleset } from './packages/pdf-rules.js';
+import { BoardService } from './dashboard/board.service.js';
 import { JournalService, type JournalRenderer } from './journal/journal.service.js';
 import { ReconciliationService } from './reconciliation/reconciliation.service.js';
 import { M6DeadlineService } from './deadlines/deadlines.service.js';
@@ -71,6 +72,7 @@ export interface M6Services {
   deadlineService: M6DeadlineService;
   reconciliation: ReconciliationService;
   journal: JournalService;
+  board: BoardService;
 }
 
 /** Construit les services de M6. */
@@ -124,6 +126,7 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const journal = new JournalService(deps.platform, deps.store, deps.journalRenderer);
   return {
     deadlineService,
+    board: new BoardService(deps.platform, deps.store),
     reconciliation,
     journal,
     outages,

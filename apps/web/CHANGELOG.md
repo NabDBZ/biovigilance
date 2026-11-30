@@ -1,5 +1,14 @@
 # Changelog — @biovigil/web
 
+## Non publié — M6-23 Écrans de M6 : suivi, profil, dossiers, démarches
+
+- Groupe `(submissions)/submissions` : suivi `/submissions` (état, échéance avec compte à rebours,
+  responsable, prochaine action), profil et contacts (masqués selon le rôle) `/submissions/profile`,
+  dossiers et demandes de numéro `/submissions/dossiers`, démarches externes et certificats
+  `/submissions/enrollments`. Client typé `_lib/api-client.ts` (contrats `@biovigil/contracts/m6`),
+  libellés `packages/i18n/messages/{fr,en}/m6.json`.
+- Playwright `tests/e2e/m6-profil-dossiers.spec.ts` : axe-core sans violation en FR et en EN.
+
 ## Non publié — M2-21 Écrans de M2 (2026-11-29)
 
 - Groupe `(safety)/m2` : tableau de bord `/m2` (compteurs, dossiers ouverts avec état, échéance

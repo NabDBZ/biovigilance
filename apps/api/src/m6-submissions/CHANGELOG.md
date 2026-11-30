@@ -2,6 +2,12 @@
 
 ## Non publié
 
+### [M6-23] Tableau de suivi (socle des écrans)
+
+- `BoardService` + `DashboardController` : `GET /board` (sections soumissions, transmissions, file,
+  demandes de numéro, démarches et certificats, pannes, rapprochements) : état, échéance,
+  responsable (§4 : `qp_rsd` pour le BSC) et prochaine action (`m6.board.actions.*`), sans PII.
+
 ### [M6-22] Règles d'échéance
 
 - `deadlines/deadlines.service.ts` (`M6DeadlineService`, crochets appelés par la demande, les accusés,
