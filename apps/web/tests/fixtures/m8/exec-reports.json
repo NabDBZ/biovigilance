@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "01a37168-f180-797c-a90e-7abb74ab1db0",
+      "periodMonth": "2027-01",
+      "status": "distributed",
+      "snapshotId": "01a37168-f180-7f40-8e67-3a9b0de75c3a",
+      "snapshotNumber": "BIO-STAT-2027-000003",
+      "deadlineId": "01a37168-f180-7ae5-b889-a5d8467b4c04",
+      "signatures": [
+        {
+          "meaning": "authored",
+          "signatureId": "01a37168-f180-7d79-b674-e7d1f3947863",
+          "signedAt": "2027-02-01T15:00:00.000Z"
+        },
+        {
+          "meaning": "reviewed",
+          "signatureId": "01a37168-f180-7c2e-8b49-f2ba5121cbf8",
+          "signedAt": "2027-02-01T15:00:00.000Z"
+        },
+        {
+          "meaning": "approved",
+          "signatureId": "01a37168-f180-70db-a57d-b0683fcb5799",
+          "signedAt": "2027-02-01T15:00:00.000Z"
+        }
+      ],
+      "distributedAt": "2027-02-01T15:00:00.000Z",
+      "distributionLog": [
+        {
+          "role": "executive_reader",
+          "at": "2027-02-01T15:00:00.000Z"
+        }
+      ],
+      "m5ReportRef": "/homologation/reports"
+    }
+  ]
+}

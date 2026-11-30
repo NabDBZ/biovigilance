@@ -1,5 +1,14 @@
 # Changelog — @biovigil/web
 
+## Non publié — M8-12 à M8-14 Écrans de statistiques
+
+- Groupe `(stats)/stats` : E1 produits, E2 protocoles, E3 conformité (bandeau de filtres commun,
+  infobulle « Définition », graphiques accessibles, petits nombres masqués, passage au détail
+  réservé aux rôles autorisés), E4 instantanés et rapports (liste, état, empreinte, export),
+  E5 définitions. Client typé par `@biovigil/contracts/m8`. Messages `m8` FR/EN.
+- Entrée de navigation de la coquille : `/stats` (au lieu de `/statistics`).
+- Tests Playwright FR/EN avec axe-core (`m8-stats.spec.ts`) ; captures D8 (`m8-screenshots.spec.ts`).
+
 ## Non publié — M2-21 Écrans de M2 (2026-11-29)
 
 - Groupe `(safety)/m2` : tableau de bord `/m2` (compteurs, dossiers ouverts avec état, échéance
@@ -25,6 +34,7 @@
   `code` au module (demande `2026-11-29-m1-esign-retour-module`).
 - Tests : MSW `tests/m1/handlers.ts` (unitaire `m1-api-client.test.ts`, Playwright
   `tests/e2e/m1/` en FR et EN, axe-core sans violation), captures `docs/demos/D2/ecrans/`.
+
 ## Non publié — M4-27 Écrans complets de M4 (2026-11-29)
 
 - `(supply)/m4` : formulaires de saisie (plainte, ERS E4, incident RSD) et écrans E6, E7, E9, E10
@@ -32,6 +42,7 @@
   responsable, prochaine action) ; liens depuis le tableau de bord ; client typé `m4Forms`.
 - Playwright + axe-core sans violation en FR et en EN : `tests/e2e/m4-screens.spec.ts`
   (réponses synthétiques validées par les contrats, `tests/e2e/helpers/m4-fixtures.ts`).
+
 ## Non publié — M0-39 Import antérieur (2026-11-29)
 
 - **E11** (`/imports`, `/imports/[id]`) : lots, dépôt de fichiers (`/files` puis ajout au lot),

@@ -30,7 +30,7 @@ export interface LineChartProps {
 }
 
 const W = 640;
-const M = { top: 12, right: 16, bottom: 34, left: 44 };
+const M = { top: 12, right: 34, bottom: 34, left: 52 };
 
 /** Graphique en courbes. */
 export function LineChart({
