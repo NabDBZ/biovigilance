@@ -12,7 +12,7 @@
  */
 import { execFile } from 'node:child_process';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import type { PrismaClient } from '@prisma/client';
 import pg from 'pg';
@@ -167,4 +167,56 @@ export async function prepareDevData(
     displayName: u.displayName,
     roles: [...new Set(u.roleAssignments.map((a) => a.roleCode))].sort(),
   }));
+}
+
+/** Version du MedDRA fictif chargée en développement (codes 19999xxx, « synthetic-not-meddra »). */
+export const DEV_MEDDRA_VERSION = '29.1';
+
+/**
+ * Charge le MedDRA **fictif** de M1 (jeu `synthetic-not-meddra`, aucune donnée MSSO) dans les
+ * tables `meddra_*`, non actif, comme le banc D2 : le codage des cas de démonstration est possible
+ * sans fichier sous licence. Idempotent. Développement seulement (écrit hors `audit.record`, comme
+ * les jeux synthétiques) ; l'activation reste une signature (`POST /m1/meddra/versions/…`).
+ */
+export async function loadSyntheticMeddra(prisma: PrismaClient): Promise<boolean> {
+  assertNotProduction(process.env);
+  if (await prisma.meddraVersion.findUnique({ where: { version: DEV_MEDDRA_VERSION } })) {
+    return false;
+  }
+  // Code de M1 (apps/api), chargé à l'exécution par tsx : aucune dépendance de compilation.
+  const src = (rel: string) =>
+    pathToFileURL(path.join(REPO_ROOT, 'apps/api/src/m1-icsr/meddra', rel)).href;
+  const fixtures = (await import(src('fixtures/synthetic.ts'))) as {
+    syntheticMeddraZip(version: string, language: 'en' | 'fr'): Uint8Array;
+  };
+  const dist = (await import(src('distribution.ts'))) as {
+    parseLanguageSet(lang: string, files: unknown, version: string): unknown;
+    buildVersionData(version: string, en: unknown, fr: unknown): { data: unknown };
+  };
+  const zip = (await import(src('zip.ts'))) as { readZip(bytes: Uint8Array): unknown };
+  const store = (await import(src('prisma-store.ts'))) as {
+    PrismaMeddraStore: new (db: PrismaClient) => {
+      insertVersion(tctx: unknown, rec: unknown, data: unknown): Promise<unknown>;
+    };
+  };
+  const set = (lang: 'en' | 'fr') =>
+    dist.parseLanguageSet(
+      lang,
+      zip.readZip(fixtures.syntheticMeddraZip(DEV_MEDDRA_VERSION, lang)),
+      DEV_MEDDRA_VERSION,
+    );
+  const { data } = dist.buildVersionData(DEV_MEDDRA_VERSION, set('en'), set('fr'));
+  await new store.PrismaMeddraStore(prisma).insertVersion(
+    {},
+    {
+      version: DEV_MEDDRA_VERSION,
+      languages: ['en', 'fr'],
+      releasedAt: '2026-09-01',
+      loadedAt: new Date().toISOString(),
+      filesSha256: [],
+      active: false,
+    },
+    data,
+  );
+  return true;
 }

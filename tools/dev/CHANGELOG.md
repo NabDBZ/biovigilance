@@ -7,6 +7,11 @@
 - `disabledIntegrations` : liste des intégrations externes volontairement désactivées (PubMed,
   Embase, connecteurs de M5, canaux réels de M6, Graph, courriel, XSD ICH), affichée en
   information au démarrage.
+- Données de démonstration **SYNTHÉTIQUES** (`seedDemoData`, `src/demo-data.ts`) créées par l'API
+  réelle au démarrage (sauf `--no-demo`), idempotentes par module : M0 deux SOP (une en revue),
+  M1 deux cas, M2 un signal, M3 deux stratégies, M4 une plainte et une pénurie, M5 une
+  autorisation, M7 un changement et une déviation. Rôle de chaque étape choisi d'après `GET /me`.
+- `loadSyntheticMeddra` : MedDRA fictif 29.1 (codes 19999xxx) chargé dans `meddra_*` (non actif).
 
 ## 0.2.0 (non publié) — INT-APP : application complète
 

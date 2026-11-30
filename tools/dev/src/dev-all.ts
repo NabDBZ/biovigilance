@@ -34,6 +34,7 @@ import {
 import {
   REPO_ROOT,
   ensureDatabase,
+  loadSyntheticMeddra,
   migrate,
   prepareDevData,
   seedSynthetic,
@@ -120,6 +121,7 @@ async function main(): Promise<void> {
   await seedSyntheticCross(env);
   const prisma = new PrismaClient({ datasourceUrl: env.DATABASE_URL });
   const accounts = await prepareDevData(prisma, { issuer: env.DEV_OIDC_ISSUER_URL as string });
+  if (await loadSyntheticMeddra(prisma)) log('MedDRA fictif 29.1 chargé (codes 19999xxx)');
   // Comptes de service : jetons de développement (bouchon dev-stub) et variables des modules.
   const services = serviceAccountEnv(await loadServiceAccounts(prisma), apiUrl, process.env);
   await prisma.$disconnect();
