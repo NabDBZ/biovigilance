@@ -1,5 +1,12 @@
 # Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
 
+## Non publié — [M8-06] Petits nombres
+
+- `disclosure/small-cells.ts` : masquage primaire (1 à seuil − 1 : « < N », numérateur ou
+  dénominateur pour les rapports et taux), masquage complémentaire des ventilations additives
+  (jusqu'à stabilité), périmètre prudent (externe et comité toujours ; direction par défaut ;
+  interne non), seuil invalide ramené à 5 (REQ-M8-002, QO-M8-01).
+
 ## Non publié — [M8-04] Projections par événements
 
 - `projections/` : correspondance des 58 événements consommés → faits `ev.*` et états d'entités

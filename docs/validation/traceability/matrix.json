@@ -72,9 +72,9 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 300,
+    "covered": 301,
     "failing": 0,
-    "uncovered": 48,
+    "uncovered": 47,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
@@ -190,9 +190,9 @@
     },
     "m8": {
       "reqTotal": 12,
-      "covered": 10,
+      "covered": 11,
       "failing": 0,
-      "uncovered": 2,
+      "uncovered": 1,
       "toConfirm": 12,
       "confirmed": 0,
       "declaredOnly": 0,
@@ -14308,9 +14308,28 @@
       "sourceUrl": "—",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/src/m8-stats/disclosure/small-cells.test.ts::describe::REQ-M8-002 masquage complémentaire",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m8-stats/disclosure/small-cells.test.ts::describe::REQ-M8-002 masquage primaire",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m8-stats/disclosure/small-cells.test.ts::describe::REQ-M8-002 périmètre (QO-M8-01, valeurs prudentes)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-003",
@@ -15804,6 +15823,33 @@
       "filePath": "apps/api/src/m8-stats/aggregate-host/aggregate.test.ts",
       "title": "REQ-M8-001 API d’agrégats : réponses conformes et sans PII",
       "reqCodes": ["REQ-M8-001"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/disclosure/small-cells.test.ts::describe::REQ-M8-002 masquage complémentaire",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/disclosure/small-cells.test.ts",
+      "title": "REQ-M8-002 masquage complémentaire",
+      "reqCodes": ["REQ-M8-002"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/disclosure/small-cells.test.ts::describe::REQ-M8-002 masquage primaire",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/disclosure/small-cells.test.ts",
+      "title": "REQ-M8-002 masquage primaire",
+      "reqCodes": ["REQ-M8-002"]
+    },
+    {
+      "key": "apps/api/src/m8-stats/disclosure/small-cells.test.ts::describe::REQ-M8-002 périmètre (QO-M8-01, valeurs prudentes)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m8-stats/disclosure/small-cells.test.ts",
+      "title": "REQ-M8-002 périmètre (QO-M8-01, valeurs prudentes)",
+      "reqCodes": ["REQ-M8-002"]
     },
     {
       "key": "apps/api/src/m8-stats/metrics/compute.test.ts::describe::REQ-M8-004 chaque indicateur est testé sur le jeu fixe (valeur attendue)",
