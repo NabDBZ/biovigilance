@@ -12,7 +12,7 @@
 
 - Hôte commun `aggregate-host/` : lecteurs en lecture seule (sans PII, `asOf` reproductible) pour
   `/api/v1/m0/aggregate/{deadlines,signatures,documents}` et
-  `/api/v1/m{2..7}/aggregate/...` (26 endpoints du contrat `AGGREGATE_ENDPOINTS`), sous la
+  `/api/v1/m{2..7}/aggregate/...` (27 endpoints du contrat `AGGREGATE_ENDPOINTS`), sous la
   permission technique `<module>.aggregate.read`. Lecteurs dans `apps/api/src/m<n>-*/aggregate/`.
 - Permissions `core.aggregate.read`, `m2..m7.aggregate.read` déclarées (sans rôle humain).
 

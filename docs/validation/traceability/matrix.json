@@ -14272,6 +14272,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/worker/test/m8-pull.test.ts::describe::REQ-M8-001 conversion des agrégats en faits",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — API d’agrégats (DC-M8-02, REQ-M8-001)",
           "type": "unit",
           "executable": true,
@@ -14543,6 +14549,12 @@
         },
         {
           "key": "apps/api/src/m8-stats/projections/projector.test.ts::describe::REQ-M8-012 rejeu complet = même état",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m8-pull.test.ts::it::REQ-M8-012 : même asOf, même lecture réussie : pas de rejeu",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -21440,6 +21452,24 @@
       "filePath": "apps/worker/test/m7-watch.test.ts",
       "title": "REQ-M7-020 la trousse hors ligne est exportée chaque jour",
       "reqCodes": ["REQ-M7-020"]
+    },
+    {
+      "key": "apps/worker/test/m8-pull.test.ts::describe::REQ-M8-001 conversion des agrégats en faits",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m8-pull.test.ts",
+      "title": "REQ-M8-001 conversion des agrégats en faits",
+      "reqCodes": ["REQ-M8-001"]
+    },
+    {
+      "key": "apps/worker/test/m8-pull.test.ts::it::REQ-M8-012 : même asOf, même lecture réussie : pas de rejeu",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m8-pull.test.ts",
+      "title": "REQ-M8-012 : même asOf, même lecture réussie : pas de rejeu",
+      "reqCodes": ["REQ-M8-012"]
     },
     {
       "key": "apps/worker/test/worker.test.ts::it::REQ-M0-064 : manquement détecté, événement relayé, arrêt propre sur SIGTERM",
