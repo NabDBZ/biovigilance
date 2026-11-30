@@ -11189,6 +11189,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 détail : chronologie des accusés lisible, pas de renvoi (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 rapprochement : anomalies et revue signée (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m6-reconcile.test.ts::it::REQ-M6-008 : n’agit pas avant 06 h HE",
           "type": "unit",
           "executable": true,
@@ -11359,6 +11371,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-010 file d’attente (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/worker/test/m6-queue.test.ts::it::@REQ-M6-010 @REQ-M6-011 BullMQ : tâche idempotente par tentative, reprise différée, balayage",
           "type": "unit",
           "executable": true,
@@ -11444,6 +11462,18 @@
           "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Échéance amont menacée par une panne",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 pannes : déclarer, échéances menacées, clore (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 repli et annulation motivés (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -12426,6 +12456,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-029 détail manuel : assistance, preuve et numéro de confirmation (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/gateway/test/portal.test.ts::it::REQ-M6-029 : le BSC est confié à qp_rsd (représentant officiel)",
           "type": "unit",
           "executable": true,
@@ -12596,6 +12632,12 @@
           "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-036 journal : état, échéance, responsable, prochaine action, filtres, export (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -21499,6 +21541,69 @@
       "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
       "title": "@REQ-M6-016 dossiers : liste, demande de numéro, création (${locale})",
       "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 détail : chronologie des accusés lisible, pas de renvoi (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-008 détail : chronologie des accusés lisible, pas de renvoi (${locale})",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 rapprochement : anomalies et revue signée (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-008 rapprochement : anomalies et revue signée (${locale})",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-010 file d’attente (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-010 file d’attente (${locale})",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 pannes : déclarer, échéances menacées, clore (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-011 pannes : déclarer, échéances menacées, clore (${locale})",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 repli et annulation motivés (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-011 repli et annulation motivés (${locale})",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-029 détail manuel : assistance, preuve et numéro de confirmation (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-029 détail manuel : assistance, preuve et numéro de confirmation (${locale})",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-036 journal : état, échéance, responsable, prochaine action, filtres, export (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-036 journal : état, échéance, responsable, prochaine action, filtres, export (${locale})",
+      "reqCodes": ["REQ-M6-036"]
     },
     {
       "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",

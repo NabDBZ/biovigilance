@@ -1,5 +1,16 @@
 # Changelog — @biovigil/web
 
+## Non publié — M6-25 Écrans de M6 : journal, détail, file, repli, rapprochement
+
+- `/submissions/transmissions` (tableau filtrable : autorité, canal, état, période ; état,
+  échéance avec compte à rebours, responsable, prochaine action ; export CSV et PDF audité),
+  `/submissions/transmissions/[id]` (chronologie des accusés : mise en file → envoi → MDN → accusé
+  de la FDA → ACK Receipt de Santé Canada ; accusés, preuves ; envoi assisté avec liste de contrôle
+  et consignation de la preuve et du numéro de confirmation ; annulation et repli motivés, repli
+  masqué après le MDN), `/submissions/queue`, `/submissions/outages` (déclaration, échéances
+  menacées, clôture), `/submissions/reconciliation` (anomalies, revue signée).
+- Playwright `tests/e2e/m6-transmissions.spec.ts` : axe-core sans violation en FR et en EN.
+
 ## Non publié — M6-24 Écrans de M6 : assembleur, validation, signature
 
 - `/submissions/packages/[id]` : résumé (état, échéance avec compte à rebours, responsable,
