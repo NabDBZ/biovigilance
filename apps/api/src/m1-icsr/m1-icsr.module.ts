@@ -33,6 +33,7 @@ import {
   connectorProviders,
   type M1ConnectorsConfig,
 } from './intake/connectors/connectors.providers.js';
+import { partnerProviders, type M1PartnersConfig } from './partners/partner.providers.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 import { submissionProviders } from './submission/submission.providers.js';
 import type { M1SubmissionDeps } from './submission/submission.service.js';
@@ -58,6 +59,8 @@ export interface M1IcsrModuleConfig {
   submission?: M1SubmissionDeps;
   /** Connecteurs de réception (lot M1-16) : fichiers importés, index de l'extrait CV (doublures). */
   connectors?: M1ConnectorsConfig;
+  /** Partenaires et concédants (lot M1-29) : annuaire, `TransferGuard`, fichiers, rapports. */
+  partners?: M1PartnersConfig;
   /** Suivis (lot M1-25) : dépôt des demandes et dépôt documentaire des lettres. */
   followUps?: M1FollowUpConfig;
   /** Doublons (lot M1-18) : dépôt des candidats (en mémoire si absent). */
@@ -113,6 +116,7 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...partnerProviders(config.partners),
       ...connectorProviders(config.connectors),
       ...followUpProviders(config.followUps),
       ...duplicateProviders(config.duplicates),

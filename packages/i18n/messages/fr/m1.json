@@ -12,7 +12,8 @@
     "dashboard": "Tableau de bord",
     "literature": "Littérature",
     "duplicates": "Doublons",
-    "imports": "Imports"
+    "imports": "Imports",
+    "partners": "Concédants"
   },
   "common": {
     "loading": "Chargement…",
@@ -27,7 +28,8 @@
       "LOCKED": "La version est verrouillée (signée).",
       "NETWORK": "Service injoignable.",
       "CONTRACT": "Réponse inattendue du service.",
-      "generic": "Une erreur est survenue."
+      "generic": "Une erreur est survenue.",
+      "TRANSFER_NOT_AUTHORIZED": "Envoi refusé : aucune autorisation de transfert valide (EFVP et entente écrite) pour cette organisation hors Québec. Aucun renseignement n'a été communiqué."
     },
     "countdown": {
       "none": "Aucune échéance",
@@ -374,7 +376,8 @@
     "doneCase": "Version du cas signée.",
     "doneMessage": "Message E2B signé et soumis.",
     "back": "Retour au cas",
-    "doneNullify": "Annulation signée : le message d'annulation est prêt à être généré et envoyé."
+    "doneNullify": "Annulation signée : le message d'annulation est prêt à être généré et envoyé.",
+    "doneReconciliation": "Rapport de réconciliation signé."
   },
   "literature": {
     "title": "Cas issus de la littérature",
@@ -566,5 +569,63 @@
     "summary": "Format {format} : {messages} message(s), {intakes} réception(s) créée(s) ou retrouvée(s).",
     "issues": "Anomalies",
     "toIntake": "Aller à la boîte de réception"
+  },
+  "partners": {
+    "title": "Concédants et partenaires",
+    "intro": "Conditions d'entente, échanges de cas et réconciliation périodique. Biomed reste responsable de la déclaration à Santé Canada. Aucun cas n'est communiqué hors Québec sans autorisation de transfert.",
+    "partnerId": "Identifiant du partenaire",
+    "open": "Ouvrir",
+    "terms": "Conditions d'entente",
+    "noTerms": "Aucune condition d'entente signée.",
+    "termsLine": "En vigueur dès le {from} : entrant grave {inS} j, sortant grave {outS} j, réconciliation {freq}.",
+    "frequencies": {
+      "monthly": "mensuelle",
+      "quarterly": "trimestrielle"
+    },
+    "exchanges": "Échanges de cas",
+    "noExchanges": "Aucun échange.",
+    "exchangesCaption": "Échanges de cas avec le partenaire",
+    "direction": "Sens",
+    "directions": {
+      "inbound": "Entrant",
+      "outbound": "Sortant"
+    },
+    "partnerCaseNo": "N° de cas du partenaire",
+    "due": "Échéance de l'entente",
+    "exchangedAt": "Échangé le",
+    "late": "Retard",
+    "lateDays": "{n} j",
+    "none": "—",
+    "newExchange": "Enregistrer un échange",
+    "caseId": "Identifiant du cas",
+    "method": "Canal",
+    "methods": {
+      "e2b": "E2B",
+      "cioms": "CIOMS I",
+      "secure_email": "Courriel sécurisé",
+      "portal": "Portail",
+      "sftp": "SFTP"
+    },
+    "record": "Enregistrer l'échange",
+    "recorded": "Échange enregistré.",
+    "reconciliations": "Réconciliations",
+    "reconciliationsCaption": "Réconciliations périodiques",
+    "noReconciliations": "Aucune réconciliation.",
+    "period": "Période",
+    "counts": "Cas Biomed / partenaire",
+    "discrepancies": "Écarts",
+    "state": "Rapport",
+    "signed": "Signé",
+    "sign": "Signer le rapport",
+    "periodStart": "Début de la période",
+    "periodEnd": "Fin de la période",
+    "listFile": "Identifiant du fichier de la liste du partenaire",
+    "reconcile": "Lancer la réconciliation",
+    "issues": {
+      "missing_at_biomed": "Absent chez Biomed",
+      "missing_at_partner": "Absent chez le partenaire",
+      "late": "En retard",
+      "data_mismatch": "Données divergentes"
+    }
   }
 }

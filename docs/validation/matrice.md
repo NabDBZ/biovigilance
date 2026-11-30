@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 286 / 320 (89.4 %)** ; par un test exécutable : 286 / 320 (89.4 %).
 - Tous REQ : couverts 299, en échec 0, Gherkin seul 0, non couverts 49 (dont 34 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1070.
+- Tests citant au moins un REQ : 1079.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -118,7 +118,7 @@
 | REQ-M1-014 | confirmé    | couvert                      | 17 (12 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-015 | confirmé    | couvert                      | 9 (6 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-016 | confirmé    | couvert                      | 14 (9 exéc.)  | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-017 | confirmé    | couvert                      | 9 (7 exéc.)   | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-017 | confirmé    | couvert                      | 18 (12 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-018 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-019 | à confirmer | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-020 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |

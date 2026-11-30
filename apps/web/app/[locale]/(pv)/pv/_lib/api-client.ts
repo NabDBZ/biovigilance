@@ -10,6 +10,11 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  partnerExchangeCreateBodySchema,
+  partnerExchangeViewSchema,
+  reconciliationCreateBodySchema,
+  reconciliationResultSchema,
+  sdeaTermsViewSchema,
   intakeImportCiomsBodySchema,
   intakeImportE2bBodySchema,
   intakeImportReportSchema,
@@ -250,6 +255,37 @@ export const m1Api = {
   importCioms: async (body: z.input<typeof intakeImportCiomsBodySchema>) =>
     request('POST', '/intakes/import/cioms', intakeCreatedSchema, {
       body: input(intakeImportCiomsBodySchema, body),
+    }),
+  partnerTerms: (id: string) =>
+    request('GET', `/partners/${id}/sdea-terms`, z.object({ items: z.array(sdeaTermsViewSchema) })),
+  partnerExchanges: (id: string) =>
+    request(
+      'GET',
+      `/partners/${id}/exchanges`,
+      z.object({ items: z.array(partnerExchangeViewSchema) }),
+    ),
+  createExchange: async (caseId: string, body: z.input<typeof partnerExchangeCreateBodySchema>) =>
+    request('POST', `/cases/${caseId}/exchanges`, partnerExchangeViewSchema, {
+      body: input(partnerExchangeCreateBodySchema, body),
+    }),
+  partnerReconciliations: (id: string) =>
+    request(
+      'GET',
+      `/partners/${id}/reconciliations`,
+      z.object({
+        items: z.array(reconciliationResultSchema.extend({ signed: z.boolean() })),
+      }),
+    ),
+  reconcile: async (id: string, body: z.input<typeof reconciliationCreateBodySchema>) =>
+    request('POST', `/partners/${id}/reconciliations`, reconciliationResultSchema, {
+      body: input(reconciliationCreateBodySchema, body),
+    }),
+  /** Signature du rapport de réconciliation (hors catalogue `M1_ROUTES`, lot M1-29). */
+  reconciliationChallenge: (id: string) =>
+    request('POST', `/partners/reconciliations/${id}/sign-challenge`, m1SignChallengeResultSchema),
+  signReconciliation: async (id: string, esign: z.input<typeof esignProofSchema>) =>
+    request('POST', `/partners/reconciliations/${id}/sign`, anyObject, {
+      body: { esign: input(esignProofSchema, esign) },
     }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {

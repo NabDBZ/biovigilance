@@ -12,7 +12,8 @@
     "dashboard": "Dashboard",
     "literature": "Literature",
     "duplicates": "Duplicates",
-    "imports": "Imports"
+    "imports": "Imports",
+    "partners": "Licensors"
   },
   "common": {
     "loading": "Loading…",
@@ -27,7 +28,8 @@
       "LOCKED": "The version is locked (signed).",
       "NETWORK": "Service unreachable.",
       "CONTRACT": "Unexpected response from the service.",
-      "generic": "An error occurred."
+      "generic": "An error occurred.",
+      "TRANSFER_NOT_AUTHORIZED": "Sending refused: no valid transfer authorization (PIA and written agreement) for this organization outside Quebec. No information was disclosed."
     },
     "countdown": {
       "none": "No deadline",
@@ -374,7 +376,8 @@
     "doneCase": "Case version signed.",
     "doneMessage": "E2B message signed and submitted.",
     "back": "Back to the case",
-    "doneNullify": "Nullification signed: the nullification message is ready to be generated and sent."
+    "doneNullify": "Nullification signed: the nullification message is ready to be generated and sent.",
+    "doneReconciliation": "Reconciliation report signed."
   },
   "literature": {
     "title": "Literature cases",
@@ -566,5 +569,63 @@
     "summary": "Format {format}: {messages} message(s), {intakes} intake(s) created or found.",
     "issues": "Issues",
     "toIntake": "Go to the intake inbox"
+  },
+  "partners": {
+    "title": "Licensors and partners",
+    "intro": "Agreement terms, case exchanges and periodic reconciliation. Biomed remains responsible for reporting to Health Canada. No case is disclosed outside Quebec without a transfer authorization.",
+    "partnerId": "Partner identifier",
+    "open": "Open",
+    "terms": "Agreement terms",
+    "noTerms": "No signed agreement terms.",
+    "termsLine": "Effective {from}: inbound serious {inS} d, outbound serious {outS} d, {freq} reconciliation.",
+    "frequencies": {
+      "monthly": "monthly",
+      "quarterly": "quarterly"
+    },
+    "exchanges": "Case exchanges",
+    "noExchanges": "No exchange.",
+    "exchangesCaption": "Case exchanges with the partner",
+    "direction": "Direction",
+    "directions": {
+      "inbound": "Inbound",
+      "outbound": "Outbound"
+    },
+    "partnerCaseNo": "Partner case no.",
+    "due": "Agreement due date",
+    "exchangedAt": "Exchanged on",
+    "late": "Delay",
+    "lateDays": "{n} d",
+    "none": "—",
+    "newExchange": "Record an exchange",
+    "caseId": "Case identifier",
+    "method": "Channel",
+    "methods": {
+      "e2b": "E2B",
+      "cioms": "CIOMS I",
+      "secure_email": "Secure email",
+      "portal": "Portal",
+      "sftp": "SFTP"
+    },
+    "record": "Record the exchange",
+    "recorded": "Exchange recorded.",
+    "reconciliations": "Reconciliations",
+    "reconciliationsCaption": "Periodic reconciliations",
+    "noReconciliations": "No reconciliation.",
+    "period": "Period",
+    "counts": "Biomed / partner cases",
+    "discrepancies": "Discrepancies",
+    "state": "Report",
+    "signed": "Signed",
+    "sign": "Sign the report",
+    "periodStart": "Period start",
+    "periodEnd": "Period end",
+    "listFile": "Partner list file identifier",
+    "reconcile": "Run the reconciliation",
+    "issues": {
+      "missing_at_biomed": "Missing at Biomed",
+      "missing_at_partner": "Missing at partner",
+      "late": "Late",
+      "data_mismatch": "Data mismatch"
+    }
   }
 }

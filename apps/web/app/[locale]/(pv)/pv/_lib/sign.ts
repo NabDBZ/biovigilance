@@ -12,6 +12,7 @@ import { saveSignContext } from '../../../(core)/documents/_lib/sign-context';
 export type M1SignIntent =
   | { kind: 'case'; caseId: string; versionNo: number; meaning: 'reviewed' | 'approved' }
   | { kind: 'message'; caseId: string; messageId: string }
+  | { kind: 'reconciliation'; caseId: string; reconciliationId: string }
   | {
       kind: 'nullify';
       caseId: string;

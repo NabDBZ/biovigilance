@@ -38,6 +38,18 @@ export const M1_SIGNING_RULES: readonly M1SigningRule[] = [
   },
   {
     entityModule: 'm1',
+    entityType: 'icsr_sdea_terms',
+    meaning: 'approved',
+    permission: 'm1.sdea_terms.manage',
+  },
+  {
+    entityModule: 'm1',
+    entityType: 'icsr_partner_reconciliation',
+    meaning: 'approved',
+    permission: 'm1.sdea_terms.manage',
+  },
+  {
+    entityModule: 'm1',
     entityType: 'icsr_e2b_message',
     meaning: 'submitted',
     permission: 'm1.message.submit',

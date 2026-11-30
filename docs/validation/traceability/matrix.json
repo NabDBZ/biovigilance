@@ -4110,6 +4110,54 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: aucune PII vers le concédant hors Québec sans autorisation de transfert",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: conditions d’entente signées, versionnées, signature liée au contenu",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: réconciliation périodique, écarts sans PII, rapport signé",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: échange entrant — retard calculé contre les délais de l’entente",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Aucune PII vers Rusan sans autorisation de transfert",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Conditions d'entente signées par le responsable PV",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Réconciliation périodique et rapport signé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Échange entrant : retard calculé contre les délais de l'entente",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-017 @REQ-M1-013 Scénario: import E2B partenaire, rejoué sans doublon, sans PII dans le rapport",
           "type": "acceptance",
           "executable": true,
@@ -4131,6 +4179,12 @@
           "key": "apps/api/tests/acceptance/m1/echeances.feature::Scénario: Échange sortant en retard vers le concédant",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-017 concédants (${locale}) : retard, refus de transfert, réconciliation signée",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -17569,6 +17623,78 @@
       "reqCodes": ["REQ-M1-008"]
     },
     {
+      "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: aucune PII vers le concédant hors Québec sans autorisation de transfert",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts",
+      "title": "@REQ-M1-017 Scénario: aucune PII vers le concédant hors Québec sans autorisation de transfert",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: conditions d’entente signées, versionnées, signature liée au contenu",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts",
+      "title": "@REQ-M1-017 Scénario: conditions d’entente signées, versionnées, signature liée au contenu",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: réconciliation périodique, écarts sans PII, rapport signé",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts",
+      "title": "@REQ-M1-017 Scénario: réconciliation périodique, écarts sans PII, rapport signé",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts::it::@REQ-M1-017 Scénario: échange entrant — retard calculé contre les délais de l’entente",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.acceptance.test.ts",
+      "title": "@REQ-M1-017 Scénario: échange entrant — retard calculé contre les délais de l’entente",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Aucune PII vers Rusan sans autorisation de transfert",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.feature",
+      "title": "Scénario: Aucune PII vers Rusan sans autorisation de transfert",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Conditions d'entente signées par le responsable PV",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.feature",
+      "title": "Scénario: Conditions d'entente signées par le responsable PV",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Réconciliation périodique et rapport signé",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.feature",
+      "title": "Scénario: Réconciliation périodique et rapport signé",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m1/concedants.feature::Scénario: Échange entrant : retard calculé contre les délais de l'entente",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m1/concedants.feature",
+      "title": "Scénario: Échange entrant : retard calculé contre les délais de l'entente",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-009 Scénario: un cas trouvé sur les médias sociaux est évalué comme les autres",
       "type": "acceptance",
       "executable": true,
@@ -21595,6 +21721,15 @@
       "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
       "title": "@REQ-M1-016 doublons (${locale}) : score, règles, décision",
       "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-017 concédants (${locale}) : retard, refus de transfert, réconciliation signée",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
+      "title": "@REQ-M1-017 concédants (${locale}) : retard, refus de transfert, réconciliation signée",
+      "reqCodes": ["REQ-M1-017"]
     },
     {
       "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-017 imports de partenaires (${locale}) : rapport sans PII",

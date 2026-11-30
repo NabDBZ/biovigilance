@@ -166,4 +166,113 @@ for (const locale of ['fr', 'en'] as const) {
     expect(calls.some((c) => c.includes('/import/e2b') && c.includes(FIN_IDS.partner))).toBe(true);
     await expectNoAxeViolations(page);
   });
+
+  test(`@REQ-M1-017 concédants (${locale}) : retard, refus de transfert, réconciliation signée`, async ({
+    page,
+    baseURL,
+  }) => {
+    let recs: unknown[] = [
+      {
+        id: FIN_IDS.exchange,
+        partnerId: FIN_IDS.partner,
+        periodStart: '2027-03-01',
+        periodEnd: '2027-03-31',
+        biomedCount: 2,
+        partnerCount: 2,
+        discrepancies: [{ partnerCaseNo: 'RUSAN-0777', issue: 'missing_at_biomed' }],
+        status: 'open',
+        signed: false,
+      },
+    ];
+    const calls = await mockFin(page, [
+      [
+        'GET',
+        `/partners/${FIN_IDS.partner}/sdea-terms`,
+        {
+          items: [
+            {
+              id: FIN_IDS.version,
+              partnerId: FIN_IDS.partner,
+              agreementDocumentId: FIN_IDS.org,
+              effectiveFrom: '2027-01-01T00:00:00.000Z',
+              productIds: [],
+              inboundSeriousDays: 2,
+              inboundNonSeriousDays: 30,
+              outboundSeriousDays: 2,
+              outboundNonSeriousDays: 30,
+              dayType: 'calendar',
+              exchangeFormat: 'e2b_r3',
+              literatureOwner: 'biomed',
+              foreignCasesScope: 'SYNTH',
+              reconciliationFrequency: 'monthly',
+              hcSubmitter: 'biomed',
+            },
+          ],
+        },
+      ],
+      [
+        'GET',
+        `/partners/${FIN_IDS.partner}/exchanges`,
+        {
+          items: [
+            {
+              id: FIN_IDS.exchange,
+              partnerId: FIN_IDS.partner,
+              caseId: FIN_IDS.case,
+              direction: 'inbound',
+              partnerCaseNo: 'RUSAN-0001',
+              dueAt: '2027-03-04T04:59:59.000Z',
+              exchangedAt: '2027-03-05T15:00:00.000Z',
+              method: 'e2b',
+              lateDays: 2,
+            },
+          ],
+        },
+      ],
+      [
+        'POST',
+        `/cases/${FIN_IDS.case}/exchanges`,
+        { error: { code: 'TRANSFER_NOT_AUTHORIZED' } },
+        403,
+      ],
+      [
+        'GET',
+        `/partners/${FIN_IDS.partner}/reconciliations`,
+        {
+          get items() {
+            return recs;
+          },
+        },
+      ],
+      ['POST', '/sign-challenge', signChallenge(baseURL ?? '', locale), 201],
+      ['POST', `/partners/reconciliations/${FIN_IDS.exchange}/sign`, { signed: true }],
+    ]);
+    await page.route('**/api/v1/m1/partners/reconciliations/**', async (route) => {
+      if (route.request().url().endsWith('/sign'))
+        recs = [{ ...(recs[0] as object), signed: true }];
+      await route.fallback();
+    });
+    await page.goto(`/${locale}/pv/partners`);
+    await expect(page.getByRole('heading', { level: 1, name: t.partners.title })).toBeVisible();
+    await page.getByLabel(t.partners.partnerId).fill(FIN_IDS.partner);
+    await page.getByRole('button', { name: t.partners.open }).click();
+    await expect(page.getByTestId('terms-list')).toContainText('2');
+    await expect(page.getByTestId('exchange-row')).toContainText('RUSAN-0001');
+    await expect(
+      page.getByTestId('exchange-row').getByText(locale === 'fr' ? '2 j' : '2 d'),
+    ).toBeVisible();
+    await expect(page.getByTestId('reconciliation-row')).toContainText('RUSAN-0777');
+    await expectNoAxeViolations(page);
+    // Refus de transfert : message explicite, rien n'est enregistré.
+    await page.getByLabel(t.partners.caseId).fill(FIN_IDS.case);
+    await page.getByRole('button', { name: t.partners.record }).click();
+    await expect(page.locator('p[role="alert"]')).toContainText(
+      t.common.errors.TRANSFER_NOT_AUTHORIZED,
+    );
+    await expect(page.getByTestId('exchange-ok')).toHaveCount(0);
+    // Signature du rapport de réconciliation.
+    await page.getByRole('button', { name: t.partners.sign }).click();
+    await expect(page.getByTestId('sign-done')).toContainText(t.sign.doneReconciliation);
+    expect(calls.some((c) => c.includes('/reconciliations/') && c.includes('/sign '))).toBe(true);
+  });
 }
