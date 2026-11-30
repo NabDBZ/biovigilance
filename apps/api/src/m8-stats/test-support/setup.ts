@@ -47,6 +47,7 @@ export function createM8TestBed(now = '2027-03-01T15:00:00Z'): M8TestBed {
     esign: biz.esign,
     deadlines: biz.deadlines.forModule('m8'),
     documents: biz.documents,
+    exports: biz.exports,
     storage: core.storage,
     settings: core.settings,
   };

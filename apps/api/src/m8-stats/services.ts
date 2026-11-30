@@ -6,6 +6,7 @@
  */
 import type { M8Platform } from './common/platform.js';
 import { DefinitionService } from './definitions/definition.service.js';
+import { ExportsService } from './exports/exports.service.js';
 import { QueryService } from './query/query.service.js';
 import type { M8Store } from './store/store.js';
 
@@ -13,6 +14,7 @@ import type { M8Store } from './store/store.js';
 export interface M8Services {
   query: QueryService;
   definitions: DefinitionService;
+  exports: ExportsService;
 }
 
 /** Entrées de l'assemblage. */
@@ -25,5 +27,6 @@ export interface M8ServicesInput {
 export function createM8Services(input: M8ServicesInput): M8Services {
   const query = new QueryService(input.platform, input.store);
   const definitions = new DefinitionService(input.platform, input.store);
-  return { query, definitions };
+  const exports = new ExportsService(input.platform, input.store, query);
+  return { query, definitions, exports };
 }

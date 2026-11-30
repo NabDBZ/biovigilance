@@ -21,6 +21,7 @@ import {
   type DocumentService,
   type EntityRef,
   type EsignService,
+  type ExportService,
   type EventBus,
   type EventDef,
   type JsonValue,
@@ -50,6 +51,8 @@ export interface M8Platform {
   /** Vue « m8 » du service d'échéances (M8 ne planifie que `M8_EXEC_MONTHLY_REPORT`). */
   deadlines: DeadlineService;
   documents: DocumentService;
+  /** Rendu PDF/A d'une version de document (M0) ; absent : l'export PDF/A est refusé. */
+  exports?: Pick<ExportService, 'renderPdfA'>;
   storage: ObjectStore;
   settings: Pick<SettingsService, 'flag' | 'value'>;
 }
@@ -153,4 +156,9 @@ export function toJson(value: unknown): JsonValue {
 /** Le lecteur n'a que le rôle `executive_reader` (lecture seule de la direction). */
 export function isExecutiveOnly(ctx: RequestContext): boolean {
   return ctx.actor.roles.length > 0 && ctx.actor.roles.every((r) => r === 'executive_reader');
+}
+
+/** Objet JSON sûr (métadonnées d'audit). */
+export function toJsonRecord(value: Record<string, unknown>): Record<string, JsonValue> {
+  return toJson(value) as Record<string, JsonValue>;
 }

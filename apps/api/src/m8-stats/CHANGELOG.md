@@ -1,5 +1,12 @@
 # Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
 
+## Non publié — [M8-08] Exports
+
+- `exports/` : CSV (BOM, injection de formule neutralisée), XLSX produit localement (ZIP minimal),
+  PDF/A par le service d'export de M0 ; mêmes valeurs que les écrans ; petits nombres toujours
+  appliqués à l'audience externe ; création et téléchargement audités, événement
+  `stats.export.generated`, fichier conservé et revérifié par son empreinte (REQ-M8-002, 010).
+
 ## Non publié — [M8-07] API de requêtes (services)
 
 - `query/query.service.ts` : définitions publiées, séries d'un indicateur (filtres applicables ou
