@@ -28,6 +28,14 @@ BioVigil : plateforme de pharmacovigilance et d'affaires réglementaires de Biom
 - Chromium préinstallé ; `@playwright/test` 1.65.1 ; `executablePath` via `/opt/pw-browsers/chromium-*/chrome-linux64/chrome` (voir `apps/web/playwright.config.ts`) ; jamais `playwright install` ; `--trace off`.
 - Versions épinglées : TypeScript 5.9.3, zod 3.25.76, vitest 3.2.7, Prisma 6.19.3, Next 15.5.x, NestJS 11, React 19.1.
 
+
+## Économie de tokens (obligatoire)
+- Ne lis jamais une spec ou un gros fichier en entier : `grep -n` pour trouver la section, puis lecture ciblée (`sed -n a,bp` ou Read avec offset/limit).
+- Lis les CHANGELOG et les en-têtes de modules plutôt que le code complet.
+- Pendant le travail : tests ciblés (`vitest run <fichier>`). Suite complète **une seule fois**, à la fin.
+- N'affiche pas de longues sorties : filtre avec `grep`/`tail`.
+- Rapport final **court** (≤ 40 lignes) : commits, REQ couverts, résultats, demandes de contrat, écarts. Pas de répétition de la mission.
+
 ## Règles de travail
 - **Processus et ports partagés** : plusieurs agents tournent en même temps sur la même machine. N'arrête **jamais** un processus que tu n'as pas lancé (`pkill`, `kill` interdits sauf sur un PID que tu as obtenu toi-même). Pour Playwright et les serveurs de test, choisis des ports propres à ton couloir (ex. `E2E_PORT` et `MOCK_API_PORT` = 3000 + un nombre tiré au hasard entre 300 et 900) et passe-les par variables d'environnement.
 - **Charge** : la machine a 4 cœurs. Pendant ton travail, lance seulement les tests de tes paquets ; la suite complète une seule fois en fin de mission, avec `TURBO_TEST_CONCURRENCY=2 pnpm test` (builds : `pnpm build --concurrency=1` si la mémoire manque). Un échec par délai dépassé dans un paquet que tu n'as pas touché, qui passe seul, n'est pas bloquant : signale-le.

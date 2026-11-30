@@ -1218,9 +1218,15 @@ importers:
       '@biovigil/esign':
         specifier: workspace:*
         version: link:../../packages/esign
+      '@biovigil/gateway':
+        specifier: workspace:*
+        version: link:../../packages/gateway
       '@biovigil/identity':
         specifier: workspace:*
         version: link:../../packages/identity
+      '@biovigil/m6-simulator':
+        specifier: workspace:*
+        version: link:../m6-simulator
       '@prisma/client':
         specifier: 6.19.3
         version: 6.19.3(prisma@6.19.3(magicast@0.3.5)(typescript@5.9.3))(typescript@5.9.3)

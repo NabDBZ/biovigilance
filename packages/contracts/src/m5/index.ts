@@ -10,5 +10,6 @@ export * from './schemas.js';
 export * from './permissions.js';
 export * from './routes.js';
 export * from './manifest.js';
+export * from './commands.js';
 export * from '../events/m5/index.js';
 export * from '../deadlines/m5.js';

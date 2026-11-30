@@ -1,5 +1,13 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — [INT-APP] File des tâches de M7 hébergée par l'API
+
+- `jobs/host.ts` (branchement seulement, décision 2026-11-29b) : file `m7-jobs` (pilote
+  `createQueueDriver` de `@biovigil/events`), travaux `m7.reviews.daily` et
+  `m7.offline_kit.daily` sur les services de M7, compte de service `svc_m7_quality`
+  (`M7_SERVICE_ACCOUNT_ID`) ; `M7_JOBS=off` l'arrête ; non hébergée sous `NODE_ENV=test`. La
+  veille des lignes directrices (lecture de pages publiques) n'est pas hébergée.
+
 ## Non publié — [M7-27/28/29] Écrans de qualité
 
 - `DossiersService` (`GET /api/v1/m7/dossiers?kind=`) : chaque dossier (système, changement, déviation, CAPA, PNF, formation, fournisseur, audit, inspection, demande d'inspecteur, incident Loi 25, EFVP, activation de continuité) avec état, échéance (échéance ouverte la plus proche du moteur de M0, sinon la date propre), responsable (personne ou rôle) et prochaine action ; incidents réservés aux rôles du registre, sans texte libre.

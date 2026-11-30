@@ -74,6 +74,18 @@ export async function seedSynthetic(env: Record<string, string | undefined>): Pr
   });
 }
 
+/**
+ * Amorce le jeu commun inter-modules (`seed/synthetic-cross`, idempotent) : comptes de service des
+ * modules, licence RSD synthétique, classement des messages E2B.
+ */
+export async function seedSyntheticCross(env: Record<string, string | undefined>): Promise<void> {
+  assertNotProduction(env);
+  await run(path.join(DB_PKG, 'node_modules/.bin/tsx'), ['seed/synthetic-cross/index.ts'], {
+    cwd: DB_PKG,
+    env: { ...process.env, ...env },
+  });
+}
+
 /** Compte de test synthétique. */
 export interface DevAccount {
   /** Clé de l'émetteur de développement (`login_hint`). */

@@ -2,6 +2,12 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — INT-APP (2026-11-29, demande `2026-11-29-m5-files-api.md` acceptée)
+
+- `createQueueDriver(connection)` : pilote de files BullMQ (`queue` : `add`, `repeat`, `close` ;
+  `worker` : consommateur, concurrence 1 par défaut) pour les modules métier hébergés par l'API
+  (files `m5-api`, `m5-ingestion`, `m7-jobs`) ; `MemoryQueueDriver` (doublure de test).
+
 ## Non publié — INT-D2 socle (2026-11-29, décision 2026-11-29b)
 
 - Relais unique, une file BullMQ par module consommateur (`moduleQueueName`, `<base>-<module>`) :

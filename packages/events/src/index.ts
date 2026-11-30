@@ -11,3 +11,4 @@ export * from './metrics.js';
 export * from './relay.js';
 export * from './runtime.js';
 export * from './validation.js';
+export * from './queue-driver.js';
