@@ -74,3 +74,53 @@ export function catalogueViews(
     return definitionView(def, a?.status ?? 'draft', a?.approvedAt);
   });
 }
+
+/** Texte et version d'une ligne de définition en base (l'expression reste celle du catalogue). */
+export interface DefinitionTexts {
+  code: string;
+  version: number;
+  status: M8DefinitionStatus;
+  approvedAt?: Date | undefined;
+  texts: {
+    title: { fr: string; en: string };
+    formula: { fr: string; en: string };
+    exclusions: { fr: string; en: string };
+    method?: { fr: string; en: string } | undefined;
+  };
+}
+
+/** Définition effective : catalogue (expression) + textes de la version de la ligne. */
+export function effectiveDefinition(
+  base: M8MetricDefinitionDef,
+  row: DefinitionTexts,
+): M8MetricDefinitionDef {
+  return {
+    ...base,
+    version: row.version,
+    title: row.texts.title,
+    formula: row.texts.formula,
+    exclusions: row.texts.exclusions,
+    ...(row.texts.method ? { method: row.texts.method } : {}),
+  };
+}
+
+/**
+ * Définition publiée d'un indicateur : la version approuvée en base (textes de cette version),
+ * sinon la version 1 du catalogue, « proposée » (`draft`).
+ */
+export function resolveDefinition(
+  base: M8MetricDefinitionDef,
+  rows: readonly DefinitionTexts[],
+): { def: M8MetricDefinitionDef; status: M8DefinitionStatus; approvedAt?: string } {
+  const approved = rows
+    .filter((r) => r.code === base.code && r.status === 'approved')
+    .sort((a, b) => b.version - a.version)[0];
+  if (approved) {
+    return {
+      def: effectiveDefinition(base, approved),
+      status: 'approved',
+      ...(approved.approvedAt ? { approvedAt: approved.approvedAt.toISOString() } : {}),
+    };
+  }
+  return { def: base, status: 'draft' };
+}

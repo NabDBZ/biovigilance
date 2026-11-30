@@ -1,5 +1,16 @@
 # Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
 
+## Non publié — [M8-07] API de requêtes (services)
+
+- `query/query.service.ts` : définitions publiées, séries d'un indicateur (filtres applicables ou
+  ignorés, comparaison de périodes, `asOf` borné à maintenant, petits nombres selon le rôle),
+  tableaux E1 à E3 (section « études post-commercialisation » non disponible, renvoi au rapport
+  mensuel de M5), passage au détail = lien seulement (refusé à `executive_reader`).
+- `definitions/definition.service.ts` : rédaction, soumission, approbation par signature de la QA,
+  une seule version approuvée par code.
+- `store/` : dépôt en mémoire et PostgreSQL ; `common/` : plateforme et documents M0.
+- Les contrôleurs HTTP sont montés avec le module (`modules/m8.ts`).
+
 ## Non publié — [M8-06] Petits nombres
 
 - `disclosure/small-cells.ts` : masquage primaire (1 à seuil − 1 : « < N », numérateur ou
@@ -28,4 +39,4 @@
 - `metrics/compute.ts` : `compute()` pur (somme, ouverts à la fin, médiane/maximum, rapport,
   ventilation, séries multiples, « à date », veille, exposition, non disponible).
 - `metrics/definitions.ts` : empreinte canonique et vue publiée des définitions.
-- Test sur le jeu fixe `fixture-kpi@1` : les 55 indicateurs donnent leur valeur attendue.
+- Test sur le jeu fixe `fixture-kpi@1` : les 32 indicateurs donnent leur valeur attendue.

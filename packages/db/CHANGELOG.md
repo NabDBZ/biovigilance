@@ -4,7 +4,7 @@
 
 - `seed/m8/fixture-kpi.ts` et `fixture-kpi.json` (généré par `seed/m8/generate.ts`) : jeu fixe
   synthétique `fixture-kpi@1` (période 2027-01-01 → 2027-02-28) qui donne les valeurs attendues des
-  55 indicateurs du catalogue (REQ-M8-004). Aucune PII.
+  32 indicateurs du catalogue (REQ-M8-004). Aucune PII.
 
 ## Non publié — [M8-02] Schéma des statistiques
 
