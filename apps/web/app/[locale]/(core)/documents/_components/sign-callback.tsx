@@ -7,7 +7,12 @@ import { useEffect, useState } from 'react';
 import { Link } from '../../../../../i18n/navigation';
 import { documentsApi, type SignatureView } from '../_lib/api-client';
 import { shortHash } from '../_lib/progress';
-import { clearSignContext, readSignContext, type SignContext } from '../_lib/sign-context';
+import {
+  clearSignContext,
+  readSignContext,
+  safeReturnTo,
+  type SignContext,
+} from '../_lib/sign-context';
 import { ErrorAlert, useDateTime } from './common';
 
 /** Codes de retour déjà traités (un code d'autorisation ne sert qu'une fois, même en double rendu). */
@@ -50,10 +55,9 @@ export function SignCallback() {
     }
     const ctx = readSignContext(state);
     // Signature d'un module métier : son propre retour complète la réauthentification.
-    if (ctx?.returnTo && /^\/[a-z0-9/-]+$/.test(ctx.returnTo)) {
-      window.location.replace(
-        `/${ctx.locale}${ctx.returnTo}?${new URLSearchParams({ state, code }).toString()}`,
-      );
+    const back = ctx ? safeReturnTo(ctx.locale, ctx.returnTo) : undefined;
+    if (back) {
+      window.location.replace(`${back}?${new URLSearchParams({ state, code }).toString()}`);
       return;
     }
     // Retour sur la langue de départ (l'adresse de retour enregistrée auprès de l'IdP est unique).

@@ -335,8 +335,16 @@ export const INTAKE_LINK_MODES = ['new_case', 'followup', 'duplicate'] as const;
 /** Schéma du mode de rattachement. */
 export const intakeLinkModeSchema = z.enum(INTAKE_LINK_MODES);
 
-/** Résultat de `POST /cases/from-literature` (DC-M3-01). */
-export const LITERATURE_CASE_STATUSES = ['created', 'followup_linked', 'duplicate_review'] as const;
+/**
+ * Résultat de `POST /cases/from-literature` (DC-M3-01). `validity_pending` : descripteurs
+ * structurés absents, intake en revue de validité (décision 2026-11-29b « AM »).
+ */
+export const LITERATURE_CASE_STATUSES = [
+  'created',
+  'followup_linked',
+  'duplicate_review',
+  'validity_pending',
+] as const;
 /** Résultat d'une création depuis la littérature. */
 export type LiteratureCaseStatus = (typeof LITERATURE_CASE_STATUSES)[number];
 /** Schéma d'un {@link LiteratureCaseStatus}. */
