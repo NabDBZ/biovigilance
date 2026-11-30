@@ -29,13 +29,15 @@ function text(v: ExportCell): string {
   return safeText(v);
 }
 
+const BOM = String.fromCharCode(0xfeff);
+
 /** CSV UTF-8 (BOM pour Excel), séparateur virgule, fins de ligne CRLF. */
 export function toCsv(table: ExportTable): Uint8Array {
   const esc = (s: string) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
   const lines = [table.headers, ...table.rows].map((r, i) =>
     r.map((c) => esc(i === 0 ? safeText(String(c ?? '')) : text(c))).join(','),
   );
-  return new TextEncoder().encode(`﻿${lines.join('\r\n')}\r\n`);
+  return new TextEncoder().encode(`${BOM}${lines.join('\r\n')}\r\n`);
 }
 
 // ─────────────────────────── ZIP minimal (XLSX) ───────────────────────────
