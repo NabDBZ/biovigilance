@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — Montage de M8
+
+- `seed/m8/index.ts` : amorçage idempotent du compte de service `svc_m8_stats` (permissions
+  techniques de lecture des agrégats et commande du travailleur, aucune écriture hors M8) et du
+  nœud de classement `M8-STATS`. À appeler depuis `seed/synthetic-cross` (fichier INT).
+
 ## Non publié — [M8-03] Jeu fixe des indicateurs
 
 - `seed/m8/fixture-kpi.ts` et `fixture-kpi.json` (généré par `seed/m8/generate.ts`) : jeu fixe

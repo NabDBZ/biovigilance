@@ -14562,6 +14562,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/worker/test/m8-module.test.ts::describe::REQ-M8-009 commande du rapport du mois précédent",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-009 : un seul rapport mensuel actif par mois, sans suppression",
           "type": "unit",
           "executable": true,
@@ -21709,6 +21715,15 @@
       "filePath": "apps/worker/test/m7-watch.test.ts",
       "title": "REQ-M7-020 la trousse hors ligne est exportée chaque jour",
       "reqCodes": ["REQ-M7-020"]
+    },
+    {
+      "key": "apps/worker/test/m8-module.test.ts::describe::REQ-M8-009 commande du rapport du mois précédent",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m8-module.test.ts",
+      "title": "REQ-M8-009 commande du rapport du mois précédent",
+      "reqCodes": ["REQ-M8-009"]
     },
     {
       "key": "apps/worker/test/m8-pull.test.ts::describe::REQ-M8-001 conversion des agrégats en faits",

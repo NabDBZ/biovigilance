@@ -1,5 +1,14 @@
 # Journal des modifications — M8 Statistiques (`apps/api/src/m8-stats`)
 
+## Non publié — Montage de M8
+
+- `modules/m8.ts` (une ligne dans `BUSINESS_MODULES`) : module Nest, contrôleurs `/api/v1/m8`
+  (26 routes du catalogue `M8_ROUTES`, permission par route), API d'agrégats de M0, consommateurs
+  de projection hébergés par l'API.
+- Travailleur (`apps/worker/src/modules/m8.ts`, une ligne dans `WORKER_MODULES`) : lecture
+  planifiée des agrégats et commande mensuelle du rapport.
+- Amorçage `packages/db/seed/m8` : compte de service `svc_m8_stats`, nœud `M8-STATS`.
+
 ## Non publié — [M8-10] Rapport mensuel à la direction
 
 - `exec-report/exec-report.service.ts` : génération (compte de service, `m8.job.run`) d'un
