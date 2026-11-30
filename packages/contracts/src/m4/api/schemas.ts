@@ -133,6 +133,8 @@ export const m4ImportBatchSchema = z
     source: m4ImportSourceSchema,
     schemaVersion: z.string(),
     sha256: sha256HexSchema,
+    /** Objet WORM des lignes validées en attente (lot M4-28) ; nul pour un lot rejeté. */
+    fileRef: z.string().nullable().optional(),
     periodStart: isoInstantSchema,
     periodEnd: isoInstantSchema,
     periodClosed: z.boolean(),
@@ -765,6 +767,11 @@ export const m4AuthorityRequestCreateBodySchema = z
     /** Échéance fixée par l'autorité (forme `explicit`) ; calculée pour la RAMQ (24 h). */
     dueAt: isoInstantSchema.optional(),
     entityRef: z.string().trim().min(1).max(200).optional(),
+    /**
+     * Effets d'un avis du ministre (art. 60.0.5, 60.1 ; REQ-M4-034) : obligations et mesures
+     * prises (texte sans PII). Exigé pour ces avis ; `dueAt` = fin prévue de l'avis.
+     */
+    effects: text().optional(),
   })
   .strict();
 
@@ -1388,6 +1395,25 @@ export const m4RecallAckBodySchema = z
 
 /** Corps de `POST /rsd/monthly-reports/{id}/lines/{lineId}/incident`. */
 export const m4MonthlyLineIncidentBodySchema = z.object({ incidentId: uuidSchema }).strict();
+
+/** Corps de `POST /stakeholder-notices` (REQ-M4-035 : avis RAMQ et clients, par prudence). */
+export const m4StakeholderNoticeBodySchema = z
+  .object({
+    entityType: z.enum(['shortage', 'discontinuation', 'recall']),
+    entityId: uuidSchema,
+    /** Avis (gabarit M4 livré) en version figée. */
+    documentVersionId: uuidSchema,
+  })
+  .strict();
+
+/** Réponse de `POST /stakeholder-notices`. */
+export const m4StakeholderNoticeResultSchema = z
+  .object({
+    ramqSubmissionId: uuidSchema.nullable(),
+    replayed: z.boolean(),
+    taskIds: z.array(uuidSchema),
+  })
+  .strict();
 
 // ───────────────────────────── Tâches du travailleur (lot M4-24) ─────────────────────────────
 

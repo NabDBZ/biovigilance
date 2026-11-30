@@ -2,6 +2,75 @@
 
 ## Non publié
 
+### [M4-27] Écrans complets
+
+- `apps/web/app/[locale]/(supply)/m4/**` : formulaires de saisie (plainte `/m4/complaints/new`,
+  ERS E4 `/m4/hha/new` avec les 11 rubriques de l'annexe A et la classe proposée, incident RSD
+  `/m4/rsd/new`) ; E6 destinataires (`/m4/recalls/{id}/consignees`), E7 prévision
+  (`/m4/forecast`), E9 DIN sans vente (`/m4/no-sale`), E10 détail d'un incident
+  (`/m4/rsd/incidents/{id}`), E11 feuille d'inventaire avec écart en temps réel (`/m4/rsd/counts`),
+  E12 rapport mensuel (`/m4/rsd/monthly/{id}`), E13 destruction, E14 retour, E15 registres (export
+  CSV), E16 imports (téléversement multipart, erreurs par ligne, acceptation), E17 paramètres
+  (seuils de perte). `DossierSummary` : état, prochaine échéance (compte à rebours à la minute
+  pour les règles en heures), responsable et prochaine action. Liens depuis le tableau de bord.
+- Client typé `m4Forms` (schémas de `@biovigil/contracts/m4`), libellés `m4.full.*` FR/EN.
+- Playwright + axe-core sans violation en FR et en EN (`tests/e2e/m4-screens.spec.ts`).
+- Reste : signatures depuis l'écran (défi + réauthentification de M0 puis preuve) pour la
+  décision de l'ERS, le gel, l'inventaire et le rapport mensuel ; export PDF/A signé du tableau
+  de bord (M0).
+
+### [M4-28] Imports : WORM, multipart, matérialisation, double calcul du rapport mensuel
+
+- Lignes validées en attente conservées en **WORM** (stockage objet de M0, JSON canonique, au
+  moins « DLU la plus tardive + 1 an » et « 2 ans », REQ-M4-071) dans `fileRef` ; l'acceptation
+  relit l'objet WORM (plus de perte au redémarrage) ; le fichier source d'un dépôt de fichier est
+  aussi conservé (identifiants dans l'audit).
+- `POST /imports` en **multipart** (`file` CSV ou JSONL + `manifest`) et `createFromFile` (relève
+  SFTP) : nom conforme, type, SHA-256 des octets et nombre de lignes contrôlés contre le
+  manifeste, `supersedes` résolu par l'empreinte ; même validation que le dépôt JSON.
+- Matérialisation de `licensor_supply` (code du concédant → `Partner` par le paramètre
+  `m4.import.licensor_codes` ; inconnu : `E_UNKNOWN_LICENSOR`, rejet), `backorders` (client
+  inconnu : `E_UNKNOWN_CUSTOMER`) et `inventory_snapshot` (inventaire importé consigné, jamais
+  retenu comme inventaire physique signé du rapport mensuel).
+- `rsd/monthly/sql-units.ts` : calcul SQL indépendant des mouvements du rapport mensuel et
+  comparaison au calcul TypeScript ; test sur base réelle, jeu de référence de 12 mois (§12-2).
+- Reste : rapprochement de clôture automatique (`periodClosed`) avec l'inventaire importé.
+
+### [M4-26] Les 4 exigences non couvertes
+
+- REQ-M4-026 : une pénurie confirmée pour un DIN qui fait l'objet d'une décision de cesser la vente
+  (ou de motif `discontinuation`) est refusée (`M4_SHORTAGE_IS_DISCONTINUATION`) : régime de la
+  cessation (C.01.014.9(5)).
+- REQ-M4-034 : avis du ministre art. 60.0.5 (approvisionner tout pharmacien) et 60.1 (substitution)
+  consignés comme demandes d'autorité avec leurs effets (exigés) et la fin de l'avis, sans
+  échéance (aucune règle au registre) ; aucune réponse attendue.
+- REQ-M4-035 : `StakeholderNoticeService` (`POST /stakeholder-notices`) — avis à la RAMQ par M6
+  (courriel, adresse à confirmer, QO-45 ; destination `ramq_supply_notice`) et tâches d'avis aux
+  grossistes et au CAG (`m4.stakeholder.notify`), idempotent ; permission du dossier visé.
+- REQ-M4-053 : abonnement `m4.rsd_licence_final_report` (`homologation.authorization.status_changed`,
+  licence connue de M4 passée à `expired` ou `cancelled`) → `M4_RSD_FINAL_REPORT_3M` ; rapport final
+  refusé sans inventaire physique (`M4_FINAL_REPORT_COUNT_REQUIRED`) ; échéance `met` à l'envoi.
+- Routes du catalogue servies : `POST /authority-requests/{id}/respond` (réponse par M6, échéance
+  `met` à l'envoi) et `GET /rsd/loss-thresholds` ; défi de signature d'un seuil
+  (`POST /rsd/loss-thresholds/{id}/challenge`). `POST /rsd/loss-thresholds` (sans identifiant)
+  reste non servi : la signature lie l'instantané à l'identifiant (forme `/{id}`). Test de
+  cohérence routes servies ↔ contrat (`routes-coverage.test.ts`).
+- Matrice `docs/validation/m4/tracabilite.md` : 61 / 61.
+
+### [M4-25] Montage complet sur la pile réelle (M4 ↔ M6)
+
+- `modules/m4.ts` : `M4MountModule` — soumissions à M6 par l'API réelle (`M4_M6_BASE_URL` +
+  `M4_SERVICE_TOKEN`) ou **en processus** (`SubmissionService` de M6 résolu à l'initialisation,
+  compte de service `svc_m4_supply` : `M4_SERVICE_ACCOUNT_ID`, défaut hors production : compte du
+  jeu `synthetic-cross`), sinon mode dégradé manuel ; règles de signature des instantanés de M4
+  (`common/signing-rules.ts`, `M4_SIGNING_RULES`) déclarées à `@biovigil/esign` ; référentiels de
+  M0 branchés (DIN → présentation des imports, substance désignée et teneur en mg, désignations
+  RSD d'une personne).
+- Corrections révélées par la pile réelle : preuve du jour 0 transmise à chaque échéance (note sans
+  PII par défaut, `day0_evidence_required`) ; `biovigil_number($1, $2::integer, $3::integer)`.
+- Jeu `seed/synthetic-cross` : licence RSD fictive de Biomed (`M4_FACILITY_LICENCE_ID`), nœud
+  `QA-M4-SUPPLY`, classe `M4_SUPPLY_RETENTION_NO_PURGE`.
+
 ### [M4-24] Travailleur de M4
 
 - `M4JobsService` et `M4JobsController` (`/api/v1/m4/jobs/...`, permission `m4.job.run`,

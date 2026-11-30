@@ -7,7 +7,7 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, Req } from '@nestjs/common';
 import type { UUID } from '@biovigil/contracts';
 import { m4IdParamsSchema, m4ShortageUpdateParamsSchema } from '@biovigil/contracts/m4';
-import { RequirePermission, toServiceContext } from '@biovigil/identity/guard';
+import { RequireAccess, RequirePermission, toServiceContext } from '@biovigil/identity/guard';
 import { M4_TOKENS } from '../../common/tokens.js';
 import type { M4Services } from '../../services.js';
 
@@ -132,5 +132,20 @@ export class ShortagesController {
   @RequirePermission('m4.authority_request.respond')
   authority(@Body() body: unknown, @Req() req: unknown) {
     return this.s.shortages.authorityRequest(toServiceContext(req), body);
+  }
+
+  /** Avis RAMQ et clients (REQ-M4-035) : permission contrôlée par le service selon le dossier. */
+  @Post('stakeholder-notices')
+  @HttpCode(201)
+  @RequireAccess('session')
+  stakeholderNotices(@Body() body: unknown, @Req() req: unknown) {
+    return this.s.notices.notify(toServiceContext(req), body);
+  }
+
+  @Post('authority-requests/:id/respond')
+  @HttpCode(200)
+  @RequirePermission('m4.authority_request.respond')
+  respond(@Param() p: unknown, @Body() body: unknown, @Req() req: unknown) {
+    return this.s.shortages.respondToAuthority(toServiceContext(req), idOf(p), body ?? {});
   }
 }

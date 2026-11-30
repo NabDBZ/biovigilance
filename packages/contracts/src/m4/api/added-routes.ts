@@ -73,7 +73,7 @@ function challenge(path: string, op: string, summary: string, access: string, ta
   });
 }
 
-/** Endpoints ajoutés de M4 (35 de la décision, 7 du travailleur). */
+/** Endpoints ajoutés de M4 (35 de la décision, 2 du lot M4-26, 7 du travailleur). */
 export const M4_ADDED_ROUTES: readonly ApiRouteDef[] = [
   // ───────── Lectures ─────────
   route('get', '/complaints', {
@@ -349,6 +349,28 @@ export const M4_ADDED_ROUTES: readonly ApiRouteDef[] = [
     ok: s.m4LossThresholdSchema,
     tag: 'm4-rsd',
   }),
+  // ───────── Exigences complétées (lot M4-26) ─────────
+  route('post', '/rsd/loss-thresholds/{id}/challenge', {
+    op: 'm4ChallengeLossThreshold',
+    summary:
+      'Défi de signature d’un seuil de perte (corps du seuil ; meaning = authored | approved)',
+    access: 'm4.rsd_incident.read',
+    params: id,
+    body: s.m4ChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    tag: 'm4-rsd',
+  }),
+  route('post', '/stakeholder-notices', {
+    op: 'm4NotifyStakeholders',
+    summary:
+      'Avis à la RAMQ (M6) et aux clients (grossistes, CAG : tâches) d’une pénurie, cessation ou rappel (REQ-M4-035)',
+    access: 'session',
+    body: s.m4StakeholderNoticeBodySchema,
+    ok: s.m4StakeholderNoticeResultSchema,
+    status: 201,
+    tag: 'm4-shortages',
+  }),
+
   // ───────── Tâches du travailleur (file m4-jobs ; compte de service, lot M4-24) ─────────
   route('get', '/jobs/recall-follow-ups', {
     op: 'm4JobPendingConsignees',

@@ -32,7 +32,9 @@ export function scheduleDeadline(
     day0: torontoDate(day0At),
     day0At: iso(day0At),
     ...(extra.dueAt ? { dueAt: iso(extra.dueAt) } : {}),
-    ...(extra.note ? { day0Evidence: { note: extra.note } } : {}),
+    // Preuve du jour 0 exigée par le moteur (`day0_evidence_required`) : la note du domaine, sinon
+    // l'entité et l'instant du jour 0 (aucune PII).
+    day0Evidence: { note: extra.note ?? `jour 0 : ${entity.type} ${entity.id} à ${iso(day0At)}` },
     ...(extra.ownerRole ? { owner: { role: extra.ownerRole } } : {}),
   });
 }

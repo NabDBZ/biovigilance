@@ -767,6 +767,14 @@ export class RsdIncidentService {
 
   // ───────────────────────────── Seuils de perte explicable ─────────────────────────────
 
+  /** `GET /rsd/loss-thresholds` : seuils de perte explicable (en vigueur ou non). */
+  async listThresholds(ctx: RequestContext) {
+    await this.p.authz.assert(ctx, 'm4.rsd_incident.read');
+    return (await this.store.find('m4ExplainedLossThreshold', {})).sort((a, b) =>
+      a.validFrom < b.validFrom ? 1 : -1,
+    );
+  }
+
   /** Défi de signature d'un seuil (`authored` par le `qp_rsd`, `approved` par l'AQ). */
   async thresholdChallenge(
     ctx: RequestContext,

@@ -88,6 +88,7 @@ export function createM4TestBed(
     flags: new M4Flags(flagSource),
     submissions,
     options: { defaultFacilityLicenceId: SYNTH_FACILITY_LICENCE },
+    storage: core.storage,
     persons: { activeRegulatoryRoles: async (id) => designations.get(id) ?? [] },
     products: {
       designatedSubstanceOf: async (id) =>
@@ -102,6 +103,9 @@ export function createM4TestBed(
   const services = createM4Services({ platform, store, numbers, systemContext: system });
   services.imports.presentations = {
     presentationIdByDin: async (din) => (din === SYNTH_DIN ? SYNTH_PRESENTATION : undefined),
+  };
+  services.imports.licensors = {
+    partnerIdByCode: async (code) => (code === 'LIC-SYNTH' ? SYNTH_LICENSOR : undefined),
   };
   const users = new Map<string, RequestContext>();
   const as = (...roles: string[]) => {

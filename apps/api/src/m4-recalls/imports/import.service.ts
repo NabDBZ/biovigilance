@@ -19,7 +19,10 @@ import type { RequestContext, TxRequestContext, UUID } from '@biovigil/contracts
 import {
   m4ImportAcceptBodySchema,
   m4ImportCreateBodySchema,
+  m4ImportManifestSchema,
   m4QtyBaseMg,
+  parseM4ImportCsv,
+  parseM4ImportFileName,
   parseM4ImportJsonl,
   supplyImportBatchAccepted,
   supplyImportBatchReceived,
@@ -60,15 +63,30 @@ const RSD_PERMITTED = new Set([
 /** Instant ISO d'une date ou d'un horodatage du manifeste. */
 const instant = (v: string) => (v.length === 10 ? `${v}T00:00:00.000Z` : iso(v));
 
+/** Lignes de données distinctes portant au moins une erreur bloquante (contrôle du nombre de lignes). */
+const countRowIssues = (issues: readonly M4ImportIssue[]) =>
+  new Set(
+    issues
+      .filter((i) => i.severity === 'blocking' && i.rowNumber > 0 && i.code !== 'E_HEADER_INVALID')
+      .map((i) => i.rowNumber),
+  ).size;
+
 /** Référentiel des présentations (DIN) lu par l'API de M0. */
 export interface M4PresentationLookup {
   presentationIdByDin(din: string): Promise<UUID | undefined>;
+}
+
+/** Correspondance des codes de concédant (fichier `licensor_supply`) avec les partenaires de M0. */
+export interface M4LicensorLookup {
+  partnerIdByCode(code: string): Promise<UUID | undefined>;
 }
 
 /** Service d'import. */
 export class ImportService {
   /** Référentiel des DIN (injecté ; absent : tout DIN est inconnu, rejet prudent). */
   presentations: M4PresentationLookup | undefined;
+  /** Code du concédant → `Partner` (injecté ; absent : tout code est inconnu, rejet prudent). */
+  licensors: M4LicensorLookup | undefined;
 
   constructor(
     private readonly p: M4Platform,
@@ -126,6 +144,25 @@ export class ImportService {
       if (din) {
         pp = await this.presentations?.presentationIdByDin(din);
         if (!pp) add(rowNumber, 'din', 'E_UNKNOWN_DIN', 'DIN inconnu du référentiel');
+      }
+      if (kind === 'licensor_supply') {
+        const code = data.licensor_code as string;
+        if (!(await this.licensors?.partnerIdByCode(code))) {
+          add(rowNumber, 'licensor_code', 'E_UNKNOWN_LICENSOR', 'code du concédant inconnu');
+        }
+      }
+      if (kind === 'backorders') {
+        const [c] = await this.store.find('m4Customer', {
+          externalId: data.customer_external_id as string,
+        });
+        if (!c) add(rowNumber, 'customer_external_id', 'E_UNKNOWN_CUSTOMER', 'client inconnu');
+      }
+      if (kind === 'inventory_snapshot' && pp) {
+        const [lot] = await this.store.find('m4Lot', {
+          productPresentationId: pp,
+          lotNumber: data.lot_number as string,
+        });
+        if (!lot) add(rowNumber, 'lot_number', 'E_UNKNOWN_LOT_NO_EXPIRY', 'lot inconnu');
       }
       if (kind !== 'stock_movements' || !pp) continue;
       const key = `${data.erp_movement_id as string}|${data.movement_type as string}`;
@@ -193,13 +230,15 @@ export class ImportService {
     ctx: RequestContext,
     raw: unknown,
     source: 'erp_api' | 'sftp_file' | 'manual_upload' = 'erp_api',
+    file?: { name: string; bytes: Uint8Array; mime: string; issues: M4ImportIssue[] },
   ) {
     const b = parseM4Input(m4ImportCreateBodySchema, raw);
     await this.p.authz.assert(ctx, 'm4.import.upload');
     const [existing] = await this.store.find('m4ImportBatch', { sha256: b.sha256 });
     if (existing) return this.view(existing);
-    const issues: M4ImportIssue[] = [];
-    if (sha256Hex(canonicalJson(b.rows)) !== b.sha256) {
+    const issues: M4ImportIssue[] = [...(file?.issues ?? [])];
+    // Dépôt JSON : SHA-256 du contenu canonique ; fichier : SHA-256 des octets (vérifié en amont).
+    if (!file && sha256Hex(canonicalJson(b.rows)) !== b.sha256) {
       issues.push({
         rowNumber: 0,
         field: null,
@@ -222,13 +261,16 @@ export class ImportService {
       )),
     );
     const blocking = issues.filter((i) => i.severity === 'blocking').length;
+    // Lignes en attente et fichier source conservés en WORM (REQ-M4-071) : l'acceptation relit les
+    // lignes depuis le stockage (redémarrage du processus sans perte).
+    const kept = blocking === 0 ? await this.keep(ctx, b.kind, b.rows, file) : undefined;
     const row = await write(this.p, ctx, null, undefined, async (tctx) => {
       const batch: ImportBatchRow = {
         id: newId(this.p.clock),
         kind: b.kind,
         source,
         schemaVersion: b.schemaVersion,
-        fileRef: null,
+        fileRef: kept?.rowsFileId ?? null,
         sha256: b.sha256,
         periodStart: period.start,
         periodEnd: period.end,
@@ -258,6 +300,15 @@ export class ImportService {
         action: 'import',
         entity: ref(batch.id),
         after: { kind: batch.kind, rows: batch.rowCount, status: batch.status, errors: blocking },
+        ...(kept
+          ? {
+              metadata: {
+                rowsFileId: kept.rowsFileId,
+                ...(kept.sourceFileId ? { sourceFileId: kept.sourceFileId } : {}),
+                retainUntil: kept.retainUntil,
+              },
+            }
+          : {}),
       });
       await publish(this.p, tctx, supplyImportBatchReceived, {
         batchId: batch.id,
@@ -267,13 +318,123 @@ export class ImportService {
       });
       return batch;
     });
-    // Lignes gardées en mémoire du processus jusqu'à l'acceptation (fichier WORM en production).
-    this.pending.set(row.id, b.rows);
+    // Cache du processus ; la source de vérité est l'objet WORM `fileRef` quand le stockage existe.
+    if (blocking === 0) this.pending.set(row.id, b.rows);
     return this.view(row);
   }
 
-  /** Lignes validées en attente d'acceptation (le fichier source est l'objet WORM `fileRef`). */
+  /** Lignes validées en attente d'acceptation (cache ; l'objet WORM `fileRef` fait foi). */
   private readonly pending = new Map<UUID, Record<string, unknown>[]>();
+
+  /**
+   * Conserve en WORM les lignes validées (JSON canonique) et, pour un dépôt de fichier, le fichier
+   * source : au moins le plus long de « DLU la plus tardive + 1 an » et « 2 ans » (REQ-M4-071).
+   */
+  private async keep(
+    ctx: RequestContext,
+    kind: string,
+    rows: Record<string, unknown>[],
+    file?: { name: string; bytes: Uint8Array; mime: string },
+  ) {
+    if (!this.p.storage) return undefined;
+    const now = this.p.clock.now();
+    let until = Date.UTC(now.getUTCFullYear() + 2, now.getUTCMonth(), now.getUTCDate());
+    for (const r of rows) {
+      const exp =
+        typeof r.expiry_date === 'string' ? Date.parse(`${r.expiry_date}T00:00:00Z`) : NaN;
+      if (Number.isFinite(exp)) until = Math.max(until, exp + 366 * 86_400_000);
+    }
+    const retainUntil = new Date(until).toISOString();
+    const worm = { retainUntil: retainUntil as never };
+    const stored = await this.p.storage.put(ctx, {
+      bytes: new TextEncoder().encode(canonicalJson(rows)),
+      mime: 'application/json',
+      filename: `m4-import-${kind}-rows.json`,
+      worm,
+    });
+    const source = file
+      ? await this.p.storage.put(ctx, {
+          bytes: file.bytes,
+          mime: file.mime,
+          filename: file.name,
+          worm,
+        })
+      : undefined;
+    return { rowsFileId: stored.fileId, sourceFileId: source?.fileId, retainUntil };
+  }
+
+  /** Lignes d'un lot : cache du processus, sinon l'objet WORM `fileRef`. */
+  private async rowsOf(ctx: RequestContext, b: ImportBatchRow) {
+    const cached = this.pending.get(b.id);
+    if (cached) return cached;
+    if (!b.fileRef || !this.p.storage) return undefined;
+    const f = await this.p.storage.get(ctx, b.fileRef as UUID);
+    const text = await new Response(f.stream as ReadableStream).text();
+    return JSON.parse(text) as Record<string, unknown>[];
+  }
+
+  /**
+   * Dépôt d'un fichier CSV ou JSONL avec son manifeste (`POST /imports` multipart, relève SFTP) :
+   * nom conforme (`<kind>_<AAAAMMJJ>_<seq>.csv|jsonl`), type identique au manifeste, SHA-256 des
+   * octets égal au manifeste, nombre de lignes égal ; puis même validation que le dépôt JSON.
+   */
+  async createFromFile(
+    ctx: RequestContext,
+    input: { name: string; bytes: Uint8Array; manifest: unknown },
+    source: 'sftp_file' | 'manual_upload' = 'manual_upload',
+  ) {
+    const manifest = parseM4Input(m4ImportManifestSchema, input.manifest);
+    const name = parseM4ImportFileName(input.name);
+    const issues: M4ImportIssue[] = [];
+    const issue = (code: M4ImportIssue['code'], message: string) =>
+      issues.push({ rowNumber: 0, field: null, code, severity: 'blocking', message });
+    if (!name || name.kind !== manifest.kind) {
+      issue('E_MANIFEST_MISMATCH', 'nom de fichier non conforme au manifeste');
+    }
+    if (sha256Hex(input.bytes) !== manifest.sha256) issue('E_HASH_MISMATCH', 'hachage incohérent');
+    const text = new TextDecoder().decode(input.bytes);
+    const parsed =
+      name?.format === 'csv'
+        ? parseM4ImportCsv(manifest.kind, text)
+        : parseM4ImportJsonl(manifest.kind, text);
+    if (
+      !parsed.rejected &&
+      parsed.rows.length + countRowIssues(parsed.issues) !== manifest.rowCount
+    ) {
+      issue('E_MANIFEST_MISMATCH', 'nombre de lignes différent du manifeste');
+    }
+    // Erreurs propres au fichier (en-tête, cellules, types) : les lignes rejetées n'y reviennent pas.
+    issues.push(...parsed.issues);
+    let supersedes: UUID | undefined;
+    if (manifest.supersedes) {
+      const [old] = await this.store.find('m4ImportBatch', { sha256: manifest.supersedes });
+      if (old) supersedes = old.id;
+      else issue('E_MANIFEST_MISMATCH', 'lot remplacé inconnu');
+    }
+    return this.create(
+      ctx,
+      {
+        kind: manifest.kind,
+        schemaVersion: manifest.schemaVersion,
+        periodStart: manifest.periodStart,
+        periodEnd: manifest.periodEnd,
+        periodClosed: manifest.periodClosed,
+        ...(manifest.facilityLicenceNumber
+          ? { facilityLicenceNumber: manifest.facilityLicenceNumber }
+          : {}),
+        sha256: manifest.sha256,
+        ...(supersedes ? { supersedes } : {}),
+        rows: parsed.rows.map((r) => r.data as Record<string, string | number | boolean | null>),
+      },
+      source,
+      {
+        name: input.name,
+        bytes: input.bytes,
+        mime: name?.format === 'csv' ? 'text/csv' : 'application/x-ndjson',
+        issues,
+      },
+    );
+  }
 
   /** `POST /imports/{id}/accept`. */
   async accept(ctx: RequestContext, id: UUID, raw: unknown) {
@@ -282,7 +443,7 @@ export class ImportService {
       const b = await mustGet(this.store, 'm4ImportBatch', id, tctx);
       if (b.status !== 'validating')
         m4Fail('M4_INVALID_TRANSITION', { from: b.status, action: 'accept' });
-      const rows = this.pending.get(id);
+      const rows = await this.rowsOf(tctx, b);
       if (!rows) m4Fail('M4_MISSING_FIELD', { field: 'rows' });
       await this.materialize(tctx, b, rows);
       if (b.supersedesId) {
@@ -323,6 +484,7 @@ export class ImportService {
     rows: Record<string, unknown>[],
   ) {
     const lastSale = new Map<UUID, string>();
+    const snapshots = new Map<string, UUID>();
     for (const r of rows) {
       const pp = r.din ? await this.presentations?.presentationIdByDin(r.din as string) : undefined;
       if (b.kind === 'customers') {
@@ -421,9 +583,75 @@ export class ImportService {
           weekStart: r.week_start as string,
           qtyUnits: Number(r.qty_units),
         });
+      } else if (b.kind === 'licensor_supply') {
+        const partner = await this.licensors?.partnerIdByCode(r.licensor_code as string);
+        if (!partner) continue;
+        await this.store.insert(tctx, 'm4SupplyForecast', {
+          id: newId(this.p.clock),
+          batchId: b.id,
+          productPresentationId: pp,
+          licensorPartnerId: partner,
+          expectedReceiptWeek: r.expected_receipt_week as string,
+          qtyUnits: Number(r.qty_units),
+          status: r.status as string,
+          delayReason: (r.delay_reason as string | undefined) ?? null,
+        });
+      } else if (b.kind === 'backorders') {
+        const [c] = await this.store.find(
+          'm4Customer',
+          { externalId: r.customer_external_id as string },
+          tctx,
+        );
+        if (!c) continue;
+        await this.store.insert(tctx, 'm4Backorder', {
+          id: newId(this.p.clock),
+          batchId: b.id,
+          asOf: String(r.as_of).slice(0, 10),
+          productPresentationId: pp,
+          customerId: c.id,
+          qtyUnitsBackordered: Number(r.qty_units_backordered),
+          orderDate: r.order_date as string,
+        });
+      } else if (b.kind === 'inventory_snapshot') {
+        const [lot] = await this.store.find(
+          'm4Lot',
+          { productPresentationId: pp, lotNumber: r.lot_number as string },
+          tctx,
+        );
+        if (!lot) continue;
+        // Un instantané par date et nature (physique ou théorique) dans le lot importé.
+        const asOf = instant(String(r.as_of));
+        const physical = r.is_physical_count === true || r.is_physical_count === 'true';
+        const key = `${asOf}|${physical}`;
+        let snapshotId = snapshots.get(key);
+        if (!snapshotId) {
+          snapshotId = newId(this.p.clock);
+          snapshots.set(key, snapshotId);
+          await this.store.insert(tctx, 'm4InventorySnapshot', {
+            id: snapshotId,
+            batchId: b.id,
+            facilityLicenceId: b.facilityLicenceId ?? this.p.options.defaultFacilityLicenceId,
+            asOf,
+            // Un inventaire physique importé n'est jamais l'inventaire signé du rapport mensuel
+            // (deux personnes distinctes, `POST /rsd/physical-counts`) : consigné, non retenu.
+            isPhysicalCount: false,
+            countedById: null,
+            verifiedById: null,
+            signedDocVersionId: null,
+          });
+        }
+        const subst = await this.p.products?.designatedSubstanceOf(pp);
+        const qty = Number(r.qty_units);
+        await this.store.insert(tctx, 'm4InventoryLine', {
+          id: newId(this.p.clock),
+          snapshotId,
+          lotId: lot.id,
+          location: r.location as string,
+          qtyTheoretical: physical ? null : qty,
+          qtyPhysical: physical ? qty : null,
+          qtyBase: subst ? m4QtyBaseMg(qty, subst.mgPerUnit) : null,
+        });
       }
-      // `licensor_supply` (code du concédant → Partner), `backorders`, `inventory_snapshot` :
-      // correspondance des codes à faire avec le référentiel de M0 (non matérialisés, voir le CHANGELOG).
     }
     for (const [pp, day] of lastSale) await this.shortages.watchNoSale(tctx, pp, day);
   }

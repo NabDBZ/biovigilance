@@ -20,6 +20,7 @@ import {
   type EntityRef,
   type EsignProof,
   type EsignService,
+  type ObjectStore,
   type EventBus,
   type EventDef,
   type JsonValue,
@@ -74,6 +75,11 @@ export interface M4Platform {
    * son API) : `rp`, `qp`, `aqp`… Absent : aucune désignation (refus prudent).
    */
   persons?: { activeRegulatoryRoles(personId: UUID, at: string): Promise<string[]> };
+  /**
+   * Stockage objet de M0 (WORM) : lignes d'import en attente et fichiers sources (lot M4-28).
+   * Absent : lignes gardées en mémoire du processus jusqu'à l'acceptation (bancs d'essai).
+   */
+  storage?: ObjectStore;
   /**
    * Substance désignée et teneur d'une présentation (référentiel de M0 : `units_per_pack`,
    * `substance_amount_per_unit_mg`), lue par son API. Absent : aucune conversion en mg.

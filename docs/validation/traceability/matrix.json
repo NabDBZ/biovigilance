@@ -77,16 +77,16 @@
   ],
   "stats": {
     "reqTotal": 336,
-    "covered": 282,
+    "covered": 286,
     "failing": 0,
-    "uncovered": 54,
+    "uncovered": 50,
     "toConfirm": 16,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 46,
-    "confirmedWithAnyTest": 274,
-    "confirmedWithExecutableTest": 274
+    "derogated": 43,
+    "confirmedWithAnyTest": 277,
+    "confirmedWithExecutableTest": 277
   },
   "byModule": {
     "m0": {
@@ -143,16 +143,16 @@
     },
     "m4": {
       "reqTotal": 61,
-      "covered": 56,
+      "covered": 60,
       "failing": 0,
-      "uncovered": 5,
+      "uncovered": 1,
       "toConfirm": 2,
       "confirmed": 59,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 4,
-      "confirmedWithAnyTest": 55,
-      "confirmedWithExecutableTest": 55
+      "derogated": 1,
+      "confirmedWithAnyTest": 58,
+      "confirmedWithExecutableTest": 58
     },
     "m5": {
       "reqTotal": 28,
@@ -7209,6 +7209,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
           "type": "acceptance",
           "executable": true,
@@ -7273,6 +7279,12 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -7293,6 +7305,12 @@
         {
           "key": "apps/api/src/m4-recalls/m4-recalls.http.test.ts::it::@REQ-M4-002 D3 : lancement refusé en 409 M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY",
           "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
           "executable": true,
           "result": "not_run"
         },
@@ -7331,6 +7349,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -7348,6 +7372,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
           "type": "acceptance",
@@ -7374,6 +7404,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rappels.feature::Scénario: Rapports à Santé Canada par M6 en mode paquet ; échéances respectées à l'instant prouvé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -7475,6 +7511,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
           "type": "acceptance",
           "executable": true,
@@ -7524,6 +7566,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rappels.feature::Scénario: Échéance de 24 h à la décision de rappel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -7837,6 +7885,36 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts::it::@REQ-M4-014 Scénario: Fichier refusé si son empreinte ou son nombre de lignes diffère du manifeste",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.feature::Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.feature::Scénario: Fichier refusé si son empreinte ou son nombre de lignes diffère du manifeste",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
           "type": "acceptance",
           "executable": true,
@@ -7870,6 +7948,12 @@
           "key": "packages/contracts/test/m4/import-parser.test.ts::it::@REQ-M4-014 accepte un fichier valide (cellule entre guillemets avec virgule)",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -8093,6 +8177,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts::it::@REQ-M4-021 Scénario: Prévisions du concédant, commandes en souffrance et inventaires matérialisés",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.feature::Scénario: Prévisions du concédant, commandes en souffrance et inventaires matérialisés",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/penuries.acceptance.test.ts::it::@REQ-M4-021 @REQ-M4-022 Scénario: Choix de la règle selon l'horizon de la pénurie prévue",
           "type": "acceptance",
           "executable": true,
@@ -8253,9 +8349,22 @@
       "sourceUrl": "[S11]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-026 Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-027",
@@ -8470,9 +8579,22 @@
       "sourceUrl": "[S17]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-034 Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-035",
@@ -8485,9 +8607,22 @@
       "sourceUrl": "[S18], [S19]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-035 Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-040",
@@ -8506,6 +8641,12 @@
         {
           "key": "apps/api/src/m4-recalls/m4-recalls.http.test.ts::it::@REQ-M4-040 D4 : incident RSD créé par HTTP avec ses échéances ; knowledge_at futur refusé",
           "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+          "type": "acceptance",
           "executable": true,
           "result": "not_run"
         },
@@ -8580,6 +8721,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -8597,6 +8744,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: Jalon D4 — vol de stupéfiant signalé dans un cas M1 : incident RSD, police 24 h, ministre 72 h (INT-05)",
           "type": "acceptance",
@@ -8617,6 +8770,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.feature::Scénario: Vol déclaré à la police en 24 h et au ministre en 72 h",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -8812,6 +8971,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m4/gabarits.acceptance.test.ts::it::@REQ-M4-070 @REQ-M4-048 Scénario: Aucun PII dans la déclaration de perte ou de vol",
           "type": "acceptance",
           "executable": true,
@@ -8831,6 +8996,12 @@
         },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-incidents.feature::Scénario: Jalon D4 — vol de stupéfiant signalé dans un cas M1 : incident RSD, police 24 h, ministre 72 h (INT-05)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -8879,6 +9050,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m4-recalls/rsd/monthly/dual-calc.db.test.ts::it::@REQ-M4-050 concordance des deux calculs pour chaque mois de 2027",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m4/rsd-mensuel.acceptance.test.ts::it::@REQ-M4-050 @REQ-M4-051 @REQ-M4-052 Scénario: Écart rattaché à un incident, rapport en unités et en mg signé et transmis par M6",
           "type": "acceptance",
@@ -9038,9 +9215,22 @@
       "sourceUrl": "[S21]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-053 Scénario: Rapport final RSD à la fin de la licence",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Rapport final RSD à la fin de la licence",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M4-054",
@@ -9056,6 +9246,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/imports-fichiers.feature::Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
           "type": "acceptance",
@@ -14883,6 +15085,15 @@
       "reqCodes": ["REQ-M4-040"]
     },
     {
+      "key": "apps/api/src/m4-recalls/rsd/monthly/dual-calc.db.test.ts::it::@REQ-M4-050 concordance des deux calculs pour chaque mois de 2027",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m4-recalls/rsd/monthly/dual-calc.db.test.ts",
+      "title": "@REQ-M4-050 concordance des deux calculs pour chaque mois de 2027",
+      "reqCodes": ["REQ-M4-050"]
+    },
+    {
       "key": "apps/api/src/m4-recalls/shortages/forecast/forecast.test.ts::describe::prévision des pénuries (REQ-M4-021, REQ-M4-022)",
       "type": "unit",
       "executable": true,
@@ -17975,6 +18186,24 @@
       "reqCodes": ["REQ-M4-015"]
     },
     {
+      "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
+      "reqCodes": ["REQ-M4-001", "REQ-M4-002", "REQ-M4-003", "REQ-M4-006", "REQ-M4-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M4-040 @REQ-M4-041 @REQ-M4-048 Scénario: D4 — vol de stupéfiant : incident RSD, police 24 h, ministre 72 h par M6 (pile réelle)",
+      "reqCodes": ["REQ-M4-040", "REQ-M4-041", "REQ-M4-048"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m4/d3-m6.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 Scénario: FRM-0356, stratégie et copie des communications soumis à M6 ; lancement débloqué par l’envoi consigné",
       "type": "acceptance",
       "executable": true,
@@ -18038,6 +18267,78 @@
       "reqCodes": ["REQ-M4-005"]
     },
     {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-026 Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-026 Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "reqCodes": ["REQ-M4-026"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-034 Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-034 Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "reqCodes": ["REQ-M4-034"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-035 Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-035 Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "reqCodes": ["REQ-M4-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts::it::@REQ-M4-053 Scénario: Rapport final RSD à la fin de la licence",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.acceptance.test.ts",
+      "title": "@REQ-M4-053 Scénario: Rapport final RSD à la fin de la licence",
+      "reqCodes": ["REQ-M4-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Avis du ministre consignés avec leurs effets, sans échéance",
+      "reqCodes": ["REQ-M4-034"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Avis à la RAMQ et aux clients pour une pénurie",
+      "reqCodes": ["REQ-M4-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Rapport final RSD à la fin de la licence",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Rapport final RSD à la fin de la licence",
+      "reqCodes": ["REQ-M4-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/exigences-completees.feature::Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/exigences-completees.feature",
+      "title": "Scénario: Une pénurie issue d'une cessation suit le régime de la cessation",
+      "reqCodes": ["REQ-M4-026"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m4/gabarits.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-006 @REQ-M4-011 Scénario: FRM-0356 prérempli depuis le rappel, en français et en anglais (gabarit Biomed)",
       "type": "acceptance",
       "executable": true,
@@ -18072,6 +18373,60 @@
       "filePath": "apps/api/tests/acceptance/m4/gabarits.feature",
       "title": "Scénario: FRM-0356 prérempli depuis le rappel, en français et en anglais (gabarit Biomed)",
       "reqCodes": ["REQ-M4-001", "REQ-M4-006", "REQ-M4-011"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts",
+      "title": "@REQ-M4-014 @REQ-M4-054 Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+      "reqCodes": ["REQ-M4-014", "REQ-M4-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts::it::@REQ-M4-014 Scénario: Fichier refusé si son empreinte ou son nombre de lignes diffère du manifeste",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts",
+      "title": "@REQ-M4-014 Scénario: Fichier refusé si son empreinte ou son nombre de lignes diffère du manifeste",
+      "reqCodes": ["REQ-M4-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts::it::@REQ-M4-021 Scénario: Prévisions du concédant, commandes en souffrance et inventaires matérialisés",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports-fichiers.acceptance.test.ts",
+      "title": "@REQ-M4-021 Scénario: Prévisions du concédant, commandes en souffrance et inventaires matérialisés",
+      "reqCodes": ["REQ-M4-021"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports-fichiers.feature::Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports-fichiers.feature",
+      "title": "Scénario: Fichier CSV avec manifeste, lignes en WORM, acceptation après redémarrage",
+      "reqCodes": ["REQ-M4-014", "REQ-M4-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports-fichiers.feature::Scénario: Fichier refusé si son empreinte ou son nombre de lignes diffère du manifeste",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports-fichiers.feature",
+      "title": "Scénario: Fichier refusé si son empreinte ou son nombre de lignes diffère du manifeste",
+      "reqCodes": ["REQ-M4-014"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/imports-fichiers.feature::Scénario: Prévisions du concédant, commandes en souffrance et inventaires matérialisés",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/imports-fichiers.feature",
+      "title": "Scénario: Prévisions du concédant, commandes en souffrance et inventaires matérialisés",
+      "reqCodes": ["REQ-M4-021"]
     },
     {
       "key": "apps/api/tests/acceptance/m4/imports.acceptance.test.ts::it::@REQ-M4-014 @REQ-M4-054 Scénario: Intégrité des imports : rejet complet, hachage, idempotence, acceptation",
@@ -22651,6 +23006,33 @@
         "REQ-M6-008",
         "REQ-M6-025"
       ]
+    },
+    {
+      "key": "tests/e2e-cross/d3-d5/d3.feature::Scénario: D3 — rappel de type I sur la pile réelle",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/d3-d5/d3.feature",
+      "title": "Scénario: D3 — rappel de type I sur la pile réelle",
+      "reqCodes": ["REQ-M4-001", "REQ-M4-002", "REQ-M4-003", "REQ-M4-006", "REQ-M4-014"]
+    },
+    {
+      "key": "tests/e2e-cross/d3-d5/d4.feature::Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/d3-d5/d4.feature",
+      "title": "Scénario: D4 — incident RSD, police 24 h, ministre 72 h",
+      "reqCodes": ["REQ-M4-040", "REQ-M4-041", "REQ-M4-048"]
+    },
+    {
+      "key": "tests/e2e-cross/d3-d5/d5.feature::Scénario: D5 — RSA compilé et signé par le PSQ",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/d3-d5/d5.feature",
+      "title": "Scénario: D5 — RSA compilé et signé par le PSQ",
+      "reqCodes": []
     },
     {
       "key": "tools/dev/e2e/documents-real-api.spec.ts::test::REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",

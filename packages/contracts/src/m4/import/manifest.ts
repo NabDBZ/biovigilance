@@ -116,6 +116,10 @@ export const M4_IMPORT_ERROR_CODES = {
   E_MANIFEST_MISMATCH: 'blocking',
   E_HASH_MISMATCH: 'blocking',
   E_SUPERSEDE_AFTER_SIGNED_REPORT: 'blocking',
+  /** Code du concédant sans partenaire correspondant (`licensor_supply`, lot M4-28). */
+  E_UNKNOWN_LICENSOR: 'blocking',
+  /** Client inconnu (`backorders` : importer `customers` d'abord ; lot M4-28). */
+  E_UNKNOWN_CUSTOMER: 'blocking',
   W_MISSING_WRITTEN_ORDER: 'warning',
   W_CUSTOMER_TYPE_NOT_PERMITTED: 'warning',
   W_DISTRIBUTOR_LICENCE_UNVERIFIED: 'warning',

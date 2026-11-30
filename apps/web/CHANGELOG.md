@@ -25,6 +25,13 @@
   `code` au module (demande `2026-11-29-m1-esign-retour-module`).
 - Tests : MSW `tests/m1/handlers.ts` (unitaire `m1-api-client.test.ts`, Playwright
   `tests/e2e/m1/` en FR et EN, axe-core sans violation), captures `docs/demos/D2/ecrans/`.
+## Non publié — M4-27 Écrans complets de M4 (2026-11-29)
+
+- `(supply)/m4` : formulaires de saisie (plainte, ERS E4, incident RSD) et écrans E6, E7, E9, E10
+  (détail), E11 à E17 ; résumé de dossier (état, échéance avec compte à rebours à la minute,
+  responsable, prochaine action) ; liens depuis le tableau de bord ; client typé `m4Forms`.
+- Playwright + axe-core sans violation en FR et en EN : `tests/e2e/m4-screens.spec.ts`
+  (réponses synthétiques validées par les contrats, `tests/e2e/helpers/m4-fixtures.ts`).
 
 ## Non publié — M0-29 Conservation (2026-11-29)
 

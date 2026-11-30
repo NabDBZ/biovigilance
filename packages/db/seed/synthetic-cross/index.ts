@@ -13,6 +13,7 @@
  */
 import { pathToFileURL } from 'node:url';
 import { PrismaClient } from '@prisma/client';
+import { organizations } from '../synthetic/data.js';
 
 /** Acteur système (bus, travailleur, récepteurs : `SYSTEM_ACTOR_ID` de `@biovigil/events`). */
 export const SYSTEM_USER_ID = '00000000-0000-7000-8000-000000000001';
@@ -34,6 +35,16 @@ export const M4_SERVICE_PERMISSIONS = [
   // Appels du travailleur (file `m4-jobs`, lot M4-24).
   'm4.job.run',
 ] as const;
+
+/**
+ * Licence de distributeur autorisé (RSD) synthétique de Biomed : licence d'installation par
+ * défaut de M4 (`M4_DEFAULT_FACILITY_LICENCE_ID`, INT-05). Numéro fictif.
+ */
+export const M4_FACILITY_LICENCE_ID = '019acb00-0000-7000-9000-0000000a4f01';
+/** Nœud de classement des documents de M4 (rappels, pénuries, RSD). */
+export const M4_CLASSIFICATION_CODE = 'QA-M4-SUPPLY';
+/** Classe de conservation de M4 (registre 04 §2, ligne 167 ; INT-10). */
+export const M4_RETENTION_CLASS = 'M4_SUPPLY_RETENTION_NO_PURGE';
 
 /** Comptes de service du jeu commun. */
 const SERVICE_ACCOUNTS = [
@@ -138,6 +149,49 @@ export async function seedSyntheticCross(prisma: PrismaClient): Promise<void> {
         defaultConfidentiality: 'confidential',
       },
     });
+    // M4 (INT-03) : classe de conservation, nœud de classement et licence RSD d'installation.
+    await tx.retentionClass.upsert({
+      where: { code: M4_RETENTION_CLASS },
+      update: {},
+      create: {
+        code: M4_RETENTION_CLASS,
+        version: 1,
+        titleFr: 'Approvisionnement et substances désignées (sans purge automatique)',
+        titleEn: 'Supply and controlled substances (no automatic purge)',
+        // REQ-M4-071 : au moins DLU + 1 an et 2 ans ; aucune purge automatique (revue par M7).
+        legalBasis: 'RAD C.02.021 à C.02.023 ; RSD art. 87',
+        trigger: 'created',
+        durationYears: null,
+        endAction: 'review',
+      },
+    });
+    await tx.classificationNode.upsert({
+      where: { code: M4_CLASSIFICATION_CODE },
+      update: {},
+      create: {
+        code: M4_CLASSIFICATION_CODE,
+        titleFr: 'Rappels, pénuries et substances désignées',
+        titleEn: 'Recalls, shortages and controlled substances',
+        defaultRetentionClass: M4_RETENTION_CLASS,
+        defaultConfidentiality: 'confidential',
+      },
+    });
+    const biomed = organizations.find((o) => o.roles.includes('biomed'));
+    if (biomed) {
+      await tx.regulatoryAuthorization.upsert({
+        where: { id: M4_FACILITY_LICENCE_ID },
+        update: {},
+        create: {
+          id: M4_FACILITY_LICENCE_ID,
+          type: 'rsd_dealer_licence',
+          number: 'SYNTH-RSD-0001',
+          status: 'active',
+          holderOrganizationId: biomed.id,
+          issuedAt: new Date('2026-01-01T00:00:00Z'),
+          expiresAt: new Date('2029-12-31T00:00:00Z'),
+        },
+      });
+    }
   });
 }
 
