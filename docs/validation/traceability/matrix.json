@@ -72,9 +72,9 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 293,
+    "covered": 296,
     "failing": 0,
-    "uncovered": 55,
+    "uncovered": 52,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
@@ -190,9 +190,9 @@
     },
     "m8": {
       "reqTotal": 12,
-      "covered": 3,
+      "covered": 6,
       "failing": 0,
-      "uncovered": 9,
+      "uncovered": 6,
       "toConfirm": 12,
       "confirmed": 0,
       "declaredOnly": 0,
@@ -14270,6 +14270,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-001 : aucune colonne ne porte de donnée personnelle",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -14304,6 +14310,18 @@
       "tests": [
         {
           "key": "packages/contracts/test/m8/m8.test.ts::describe::M8 — catalogue des indicateurs (REQ-M8-003, REQ-M8-004)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-003 : une définition approuvée est immuable (retrait seulement)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-003 : une seule version approuvée active par code",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -14343,9 +14361,16 @@
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-005 : le contenu d’un instantané gelé est immuable, sans suppression",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-006",
@@ -14403,9 +14428,16 @@
       "sourceUrl": "—",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-009 : un seul rapport mensuel actif par mois, sans suppression",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-010",
@@ -14418,9 +14450,16 @@
       "sourceUrl": "voir M0 §2",
       "specPath": "docs/specs/modules/M8_statistiques.md",
       "specGitBlob": "56c6597c347ea7ec7633837ffc5f23a7bf7a8c43",
-      "coverage": "uncovered",
+      "coverage": "covered",
       "derogation": null,
-      "tests": []
+      "tests": [
+        {
+          "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-010 : lectures d’agrégats en ajout seulement ; faits idempotents par événement",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M8-011",
@@ -22081,6 +22120,60 @@
       "filePath": "packages/db/test/m7/m7-03-privacy.test.ts",
       "title": "REQ-M7-040 @REQ-M7-036 : un flux hors Québec n’est actif qu’avec une EFVP approuvée",
       "reqCodes": ["REQ-M7-036", "REQ-M7-040"]
+    },
+    {
+      "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-001 : aucune colonne ne porte de donnée personnelle",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m8/m8-02-stats.test.ts",
+      "title": "REQ-M8-001 : aucune colonne ne porte de donnée personnelle",
+      "reqCodes": ["REQ-M8-001"]
+    },
+    {
+      "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-003 : une définition approuvée est immuable (retrait seulement)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m8/m8-02-stats.test.ts",
+      "title": "REQ-M8-003 : une définition approuvée est immuable (retrait seulement)",
+      "reqCodes": ["REQ-M8-003"]
+    },
+    {
+      "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-003 : une seule version approuvée active par code",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m8/m8-02-stats.test.ts",
+      "title": "REQ-M8-003 : une seule version approuvée active par code",
+      "reqCodes": ["REQ-M8-003"]
+    },
+    {
+      "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-005 : le contenu d’un instantané gelé est immuable, sans suppression",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m8/m8-02-stats.test.ts",
+      "title": "REQ-M8-005 : le contenu d’un instantané gelé est immuable, sans suppression",
+      "reqCodes": ["REQ-M8-005"]
+    },
+    {
+      "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-009 : un seul rapport mensuel actif par mois, sans suppression",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m8/m8-02-stats.test.ts",
+      "title": "REQ-M8-009 : un seul rapport mensuel actif par mois, sans suppression",
+      "reqCodes": ["REQ-M8-009"]
+    },
+    {
+      "key": "packages/db/test/m8/m8-02-stats.test.ts::it::REQ-M8-010 : lectures d’agrégats en ajout seulement ; faits idempotents par événement",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/db/test/m8/m8-02-stats.test.ts",
+      "title": "REQ-M8-010 : lectures d’agrégats en ajout seulement ; faits idempotents par événement",
+      "reqCodes": ["REQ-M8-010"]
     },
     {
       "key": "packages/deadlines/test/compute/acceptance.test.ts::it::@REQ-M0-064 @REQ-M0-065 15 jours civils, politique none : 2027-06-24 23:59:59 HE malgré la Fête nationale",

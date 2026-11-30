@@ -1,10 +1,20 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [M8-02] Schéma des statistiques
+
+- `schema/m8_stats.prisma` et migration `20261201010000_m8_02_stats` : `m8_metric_definition`,
+  `m8_fact_daily`, `m8_entity_state`, `m8_aggregate_pull`, `m8_snapshot`, `m8_exec_report`,
+  `m8_export` (aucune PII). Une seule définition `approved` par code, définition approuvée et
+  instantané gelé immuables, exports et lectures en ajout seulement, un rapport actif par mois,
+  idempotence des faits par événement (écarts à la spec §5 : voir §17 de M8).
+- Test `test/m8/m8-02-stats.test.ts` (REQ-M8-001, 003, 005, 009, 010).
+
 ## Non publié — [M4-25] Jeu commun pour D3 et D4
 
 - `seed/synthetic-cross` : licence de distributeur autorisé RSD fictive de Biomed
   (`M4_FACILITY_LICENCE_ID`, `SYNTH-RSD-0001`), nœud de classement `QA-M4-SUPPLY` et classe de
   conservation `M4_SUPPLY_RETENTION_NO_PURGE` ; `m4.job.run` pour `svc_m4_supply`.
+
 ## Non publié — [INT-APP] Jeu commun de l'application complète
 
 - `seed/synthetic-cross` : comptes de service `svc_m2_safety`, `svc_m3_literature`,
