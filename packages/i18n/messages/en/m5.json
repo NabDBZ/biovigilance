@@ -562,5 +562,12 @@
     "subtype": "Authorization",
     "status": "Status",
     "planCode": "Code"
+  },
+  "flags": {
+    "zero_qty_declaration": "Import declaration even when no quantity was imported",
+    "forecast_use_benchmark": "Forecasts based on Biomed’s actual timelines",
+    "llm_summary": "Automatic summary by a language model",
+    "npv_r2_variant": "R2 variant of the NPV calculation",
+    "report_qa_review": "QA review of the monthly report"
   }
 }

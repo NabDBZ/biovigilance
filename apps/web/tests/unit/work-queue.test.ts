@@ -2,6 +2,7 @@ import type { UUID } from '@biovigil/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   dueOf,
+  emptyStateOf,
   isActive,
   isOverdue,
   nextAction,
@@ -57,5 +58,14 @@ describe('file de travail', () => {
     expect(responsibleOf({ assigneeRole: 'qa' }, ME)).toEqual({ kind: 'role', role: 'qa' });
     expect(responsibleOf({}, ME)).toEqual({ kind: 'none' });
     expect(taskTypeKey('core.signature.step')).toBe('signature_step');
+  });
+});
+
+describe('« Mes tâches » vide et files de rôles', () => {
+  it('renvoie vers « Files de mes rôles » quand des tâches de rôle attendent', () => {
+    expect(emptyStateOf('mine', 1)).toBe('seeRoleQueues');
+    expect(emptyStateOf('mine', 0)).toBe('empty');
+    expect(emptyStateOf('roles', 3)).toBe('empty');
+    expect(emptyStateOf('overdue', 3)).toBe('empty');
   });
 });

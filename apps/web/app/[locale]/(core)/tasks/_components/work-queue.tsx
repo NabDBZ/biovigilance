@@ -7,7 +7,7 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useSession } from '../../_shell/session';
 import { ErrorAlert, Loading, useApi } from '../../documents/_components/common';
 import { fieldClass, labelClass } from '../../documents/_components/form';
-import { sortByDue } from '../_lib/queue';
+import { emptyStateOf, sortByDue } from '../_lib/queue';
 import { workApi, type TaskView } from '../_lib/work-api';
 import { TaskTable } from './task-table';
 
@@ -36,6 +36,12 @@ export function WorkQueue() {
   const [priority, setPriority] = useState('');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tasks = useApi(() => load(tab, module), [tab, module]);
+  // « Mes tâches » vide : tâches qui attendent dans les files de mes rôles (renvoi, pas de fusion).
+  const waiting = useApi(
+    async () => (tab === 'mine' ? (await load('roles', module)).length : 0),
+    [tab, module],
+  );
+  const emptyState = emptyStateOf(tab, waiting.data ?? 0);
   const shown = sortByDue((tasks.data ?? []).filter((x) => !priority || x.priority === priority));
 
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -132,7 +138,16 @@ export function WorkQueue() {
         {tasks.data ? (
           shown.length === 0 ? (
             <p className="rounded-md border border-dashed border-border-strong bg-muted px-4 py-6 text-center">
-              {t('tasks.empty')}
+              {emptyState === 'seeRoleQueues' ? (
+                <>
+                  {t('tasks.emptyMineRoles', { count: waiting.data ?? 0 })}{' '}
+                  <button type="button" className="underline" onClick={() => setTab('roles')}>
+                    {t('tasks.openRoleQueues')}
+                  </button>
+                </>
+              ) : (
+                t('tasks.empty')
+              )}
             </p>
           ) : (
             <TaskTable

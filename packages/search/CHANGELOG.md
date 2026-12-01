@@ -2,6 +2,10 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — Correctifs du guide (2026-12-01)
+
+- Recherche par préfixe : sans syntaxe avancée, chaque mot est aussi cherché comme préfixe (`to_tsquery('mot:*')`, mots d'au moins deux caractères) ; « SYNTH » trouve « SYNTHÉTIQUE », sans égard à la casse ni aux accents (`unaccent`). Les guillemets, `OR` et l'exclusion gardent la correspondance par mots entiers.
+
 ## 0.1.0 — M0-40, M0-41, M0-44 Recherche (2026-11-29)
 
 - `PrismaSearchService` (contrat `SearchService`, M0 §7.1.9) sur `search_entries` :

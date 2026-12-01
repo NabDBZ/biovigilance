@@ -562,5 +562,12 @@
     "subtype": "Autorisation",
     "status": "État",
     "planCode": "Code"
+  },
+  "flags": {
+    "zero_qty_declaration": "Déclaration d’importation même sans quantité importée",
+    "forecast_use_benchmark": "Prévisions fondées sur les délais réels de Biomed",
+    "llm_summary": "Résumé automatique par un modèle de langue",
+    "npv_r2_variant": "Variante R2 du calcul de la VAN",
+    "report_qa_review": "Revue du rapport mensuel par l’assurance qualité"
   }
 }

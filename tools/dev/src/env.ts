@@ -40,8 +40,37 @@ export function devPorts(base: Record<string, string | undefined> = {}): DevPort
   };
 }
 
+/** Organisation Biomed synthétique (`seed/synthetic-cross`, `BIOMED_ORGANIZATION_ID`). */
+export const DEV_BIOMED_ORGANIZATION_ID = '019acb00-0000-7000-8000-000000000101';
+
 /** Licence RSD d'installation synthétique (`seed/synthetic-cross`). */
 export const DEV_FACILITY_LICENCE_ID = '019acb00-0000-7000-9000-0000000a4f01';
+
+/**
+ * Dossier des données locales (`secrets.json`, stockage objet, identités AS2).
+ *
+ * La base `biovigil_dev` est partagée par toutes les extractions du dépôt (arbres de travail
+ * git) : ses PII sont chiffrées avec la KEK de `secrets.json` et les ancrages WORM de la piste
+ * d'audit vivent dans le stockage objet local. Un dossier propre à chaque extraction rendait ces
+ * objets introuvables depuis une autre extraction (vérification de la chaîne en échec au seq 1,
+ * PII indéchiffrables). Le dossier suit donc l'extraction principale (`git --git-common-dir`),
+ * sauf `DEV_DATA_DIR` explicite.
+ */
+export function resolveDevDataDir(input: {
+  repoRoot: string;
+  /** Résultat de `git rev-parse --path-format=absolute --git-common-dir` (absent hors git). */
+  gitCommonDir?: string | null;
+  env?: Record<string, string | undefined>;
+}): string {
+  const explicit = input.env?.DEV_DATA_DIR?.trim();
+  if (explicit) return path.resolve(explicit);
+  const common = input.gitCommonDir?.trim();
+  const root =
+    common && path.isAbsolute(common) && path.basename(common) === '.git'
+      ? path.dirname(common)
+      : input.repoRoot;
+  return path.join(root, 'tools/dev/.data');
+}
 
 /** Clés locales générées (développement seulement). */
 export interface DevSecrets {
@@ -125,6 +154,9 @@ export function buildDevEnv(
     NEXT_PUBLIC_API_BASE_URL: api,
     // M4 : licence RSD d'installation synthétique (rattachement des incidents et rapports).
     M4_DEFAULT_FACILITY_LICENCE_ID: DEV_FACILITY_LICENCE_ID,
+    // M6 : organisation du profil de l'entreprise (synthétique) ; sans elle, le profil ne peut
+    // pas être créé et l'écran « Profil et contacts » reste « non configuré ».
+    M6_ORGANIZATION_ID: DEV_BIOMED_ORGANIZATION_ID,
     // M6 : bac à sable Canada Vigilance vers le simulateur local (boucle locale seulement).
     M6_SANDBOX_CVP_URL: `http://127.0.0.1:${ports.sim}/cvp/as2`,
     M6_SANDBOX_AS2_CERT: path.join(as2, 'biovigil.cert.pem'),

@@ -878,7 +878,44 @@
       "second_person_check": "Double vérification par une seconde personne",
       "deadline_late_justification": "Justifier un retard d'échéance",
       "signature_step": "Signer un document",
-      "import_review": "Revoir les items d'un import"
+      "import_review": "Revoir les items d'un import",
+      "m1_milestone_triage": "Triage du cas (jalon interne)",
+      "m1_milestone_medical_review": "Évaluation médicale du cas (jalon interne)",
+      "m1_milestone_ready_to_submit": "Cas prêt à soumettre (jalon interne)",
+      "m1_deadline_downgrade_waiver": "Dérogation au délai à examiner",
+      "m1_fallback_reconcile": "Rapprocher une soumission de repli",
+      "m1_followup_attempt_due": "Tentative de suivi à faire",
+      "m1_mailbox_read_failed": "Échec de lecture de la boîte de pharmacovigilance",
+      "m1_m4_alert_followup": "Suivre l’alerte transmise aux rappels et RSD",
+      "m1_nullification_proposed": "Annulation de cas proposée",
+      "m1_message_ack_rejected": "Accusé de réception négatif à traiter",
+      "m1_transmission_failed": "Échec de transmission à traiter",
+      "m1_intake_missing_criteria": "Critères de validité manquants à obtenir",
+      "m2_deadline_late_justification": "Justifier un retard",
+      "m2_foreign_action_notify_m4": "Aviser les rappels et pénuries d’une mesure étrangère",
+      "m2_foreign_action_follow_up": "Suivi d’une mesure étrangère",
+      "m2_foreign_watch_manual_review": "Revue manuelle de la veille étrangère",
+      "m2_hc_request_obtain_due_date": "Obtenir l’échéance d’une demande de Santé Canada",
+      "m2_hc_request_respond_hearing": "Répondre à une demande de Santé Canada (possibilité d’être entendu)",
+      "m2_hc_request_escalation": "Escalade d’une demande de Santé Canada",
+      "m3_manual_import": "Import manuel de la veille bibliographique",
+      "m4_recall_follow_up": "Relancer un destinataire du rappel",
+      "m4_stakeholder_notify": "Aviser les clients",
+      "m5_refusal_analysis": "Analyser un refus",
+      "m5_regchange_assess": "Évaluer un changement réglementaire",
+      "m5_alert_follow_up": "Suivi d’une alerte de veille",
+      "m6_certificate_renew": "Renouveler un certificat",
+      "m6_reconciliation_review": "Revoir le rapprochement quotidien",
+      "m6_reconciliation_anomaly": "Anomalie de rapprochement à traiter",
+      "m6_fallback_switch": "Passer au canal de repli",
+      "m6_dossier_id_request": "Demander un numéro de dossier",
+      "m6_manual_upload_package": "Téléverser le paquet manuellement",
+      "m6_rep_review_versions": "Revoir les nouvelles versions du REP",
+      "m6_email_send_manual": "Envoyer par courriel (manuel)",
+      "m6_fax_send_manual": "Envoyer par télécopieur (manuel)",
+      "m6_portal_record_proof": "Consigner la preuve de dépôt sur le portail",
+      "m6_fda_contact_esg_helpdesk": "Contacter le soutien ESG de la FDA",
+      "m6_cesg_contact_hc": "Contacter Santé Canada (CESG)"
     },
     "actions": {
       "claim": "Prendre",
@@ -908,7 +945,9 @@
       "filterModule": "Module",
       "filterPriority": "Priorité",
       "caption": "{count, plural, =0 {Aucune tâche} one {# tâche} other {# tâches}}",
-      "empty": "Aucune tâche dans cette vue."
+      "empty": "Aucune tâche dans cette vue.",
+      "emptyMineRoles": "Aucune tâche ne vous est attribuée. {count, plural, one {# tâche attend} other {# tâches attendent}} dans les files de vos rôles : prenez-en une pour qu’elle apparaisse ici.",
+      "openRoleQueues": "Voir les files de mes rôles"
     },
     "today": {
       "overdueCount": "{count, plural, =0 {Aucune tâche en retard} one {# tâche en retard} other {# tâches en retard}}",
@@ -994,7 +1033,9 @@
       "templates": {
         "core_deadline_reminder": "Rappel d'échéance",
         "core_deadline_escalated": "Escalade d'échéance",
-        "core_daily_digest": "Résumé quotidien"
+        "core_daily_digest": "Résumé quotidien",
+        "core_privacy_signal": "Signal Loi 25 (protection des renseignements personnels)",
+        "m1_m4_safety_alert": "Alerte de sécurité transmise aux rappels et RSD"
       }
     }
   },

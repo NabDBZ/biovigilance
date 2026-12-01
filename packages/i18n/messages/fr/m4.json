@@ -453,5 +453,27 @@
       "imports": "Imports",
       "settings": "Paramètres"
     }
+  },
+  "flags": {
+    "rsd": {
+      "day0_from_agent_discovery": "Jour 0 d’un incident RSD : découverte par le mandataire si elle est antérieure",
+      "treat_undetermined_as_theft": "Traiter un incident RSD de nature indéterminée comme un vol",
+      "wet_ink_destruction": "Exiger une signature manuscrite numérisée pour les destructions",
+      "written_order_required": "Exiger une commande écrite pour tout retour de substance désignée",
+      "monthly_report_formats": "Formats du rapport mensuel RSD",
+      "monthly_report_units": "Unités des quantités du rapport mensuel RSD",
+      "explained_loss_threshold_zero": "Seuil de perte explicable nul (toute perte est traitée comme inexpliquée)"
+    },
+    "shortage": {
+      "day0_from_signal": "Jour 0 d’une pénurie prévue : date du signal interne"
+    },
+    "recall": {
+      "frm0356_biomed_template": "Produire le FRM-0356 depuis le gabarit Biomed",
+      "type1_phone_notice": "Consigner l’appel à Santé Canada pour un rappel de type I"
+    },
+    "destinations": {
+      "both_known_addresses": "Envoyer aux deux adresses connues du BSC",
+      "real_send_enabled": "Envois réels aux destinataires (sinon mode paquet par les soumissions)"
+    }
   }
 }

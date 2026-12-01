@@ -19,8 +19,7 @@
  *
  * @packageDocumentation
  */
-import { spawn, type ChildProcess } from 'node:child_process';
-import path from 'node:path';
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { PrismaClient } from '@prisma/client';
 import { DevOidcIssuer } from '@biovigil/identity/oidc';
 import { seedDemoData } from './demo-data.js';
@@ -29,6 +28,7 @@ import {
   devPorts,
   disabledIntegrations,
   loadOrCreateSecrets,
+  resolveDevDataDir,
   saveSecrets,
 } from './env.js';
 import {
@@ -47,6 +47,19 @@ const args = new Set(process.argv.slice(2));
 /** Sortie de la console (CLI de développement). */
 const out = (text: string) => void process.stdout.write(`${text}\n`);
 const log = (msg: string) => out(`[dev:all] ${msg}`);
+
+/** Dossier git commun (extraction principale), `null` hors dépôt git. */
+function gitCommonDir(): string | null {
+  try {
+    return execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    return null;
+  }
+}
 
 function pnpm(
   cmd: string[],
@@ -91,7 +104,12 @@ let stopping = false;
 
 async function main(): Promise<void> {
   if (process.env.NODE_ENV === 'production') throw new Error('dev:all interdit en production');
-  const dataDir = path.join(REPO_ROOT, 'tools/dev/.data');
+  const dataDir = resolveDevDataDir({
+    repoRoot: REPO_ROOT,
+    gitCommonDir: gitCommonDir(),
+    env: process.env,
+  });
+  log(`données locales : ${dataDir}`);
   const ports = devPorts(process.env);
   const secrets = loadOrCreateSecrets(dataDir);
   const env = buildDevEnv({ dataDir, secrets, ports }, process.env);

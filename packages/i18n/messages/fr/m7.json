@@ -209,5 +209,10 @@
   },
   "gvp": {
     "indicative_only": "Indicatif ; ne prédit pas la cote de Santé Canada."
+  },
+  "flags": {
+    "training_block_function": "Bloquer la fonction si la formation n’est pas faite avant la date d’effet",
+    "privacy_officer_fallback_qa": "L’assurance qualité assume le rôle de responsable de la protection des renseignements personnels",
+    "continuity_propose_on_outage": "Proposer le plan de continuité lors d’une panne déclarée"
   }
 }

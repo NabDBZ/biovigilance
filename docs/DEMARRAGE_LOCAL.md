@@ -66,8 +66,10 @@ veille REP du lundi) appelle l'API sous `svc_m6_submissions`.
 Au démarrage, `dev:all` charge le MedDRA **fictif** 29.1 (codes 19999xxx, non actif) puis crée,
 par l'API réelle et une seule fois par module, des données marquées `SYNTHÉTIQUE` : deux SOP (une
 en revue), deux cas M1, un signal M2, deux stratégies M3, une plainte et une pénurie M4, une
-autorisation M5, un changement et une déviation M7. `--no-demo` les désactive. Les soumissions
-(M6) et les statistiques (M8) se remplissent à partir des parcours ci-dessous.
+autorisation M5, le profil de l'entreprise M6 (organisation Biomed synthétique,
+`M6_ORGANIZATION_ID`, sans numéro de compagnie REP : à saisir), un changement et une déviation M7.
+`--no-demo` les désactive. Les soumissions (M6) et les statistiques (M8) se remplissent à partir
+des parcours ci-dessous.
 
 Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,
 aucune transmission réelle). `dev:all` les affiche en information :
@@ -83,7 +85,18 @@ aucune transmission réelle). `dev:all` les affiche en information :
 | XSD ICH officielle | M1 | XSD de test du bac à sable, sauf si `HC_ICH_XSD_ENTRY` est fourni |
 
 `Ctrl+C` arrête tous les processus. Pour repartir de zéro, supprimer la base `biovigil_dev`
-(`dropdb biovigil_dev`) et le dossier `tools/dev/.data/`.
+(`dropdb biovigil_dev`) et le dossier `tools/dev/.data/` de l'extraction principale.
+
+**Arbres de travail git.** La base `biovigil_dev` est commune à toutes les extractions du dépôt.
+Le dossier `tools/dev/.data/` (KEK des PII, stockage objet local qui contient les ancrages WORM de
+la piste d'audit) est donc toujours celui de l'extraction principale, même lancé depuis un arbre
+de travail (`DEV_DATA_DIR` l'emporte). Avant ce correctif, chaque arbre avait son propre dossier :
+la vérification de la chaîne d'audit lancée depuis un autre arbre que celui qui avait écrit
+l'ancrage ne trouvait pas le document WORM et signalait, à juste titre (fermeture prudente),
+« chaîne rompue au numéro 1 », alors que les hachages étaient intègres. Si la vérification échoue
+encore pour cette raison (ancrage écrit depuis un arbre supprimé), repartir de zéro :
+`dropdb -h localhost -U biovigil biovigil_dev && rm -rf <extraction principale>/tools/dev/.data`,
+puis `pnpm dev:all`. Ne jamais modifier les lignes de `audit_events` ni de `audit_anchors`.
 
 Toute variable déjà présente dans l'environnement l'emporte. Exemple :
 `DATABASE_URL=postgresql://…/autre_base pnpm dev:all`. La liste commentée des variables est dans

@@ -197,6 +197,8 @@
     "intro": "Numéro de compagnie REP et contacts réglementaires par rôle et par autorité.",
     "companyId": "Numéro de compagnie REP",
     "notSet": "Non renseigné",
+    "notConfigured": "Le profil de l’entreprise n’est pas encore configuré. Les affaires réglementaires ou la direction PV peuvent le créer.",
+    "notConfiguredManage": "Le profil de l’entreprise n’est pas encore configuré. Saisissez le numéro de compagnie REP et un motif ci-dessous pour le créer, puis ajoutez les contacts réglementaires.",
     "repCoLastSent": "Dernier XML CO envoyé",
     "contacts": "Contacts",
     "contactsCaption": "Contacts réglementaires",
@@ -588,5 +590,16 @@
     "percent": "{value} %",
     "boardTitle": "À suivre",
     "export": "Exporter le journal (CSV)"
+  },
+  "flags": {
+    "direct_mode_enabled": "Transmission directe aux autorités (sinon mode paquet)",
+    "cesg_api_hc_routing_confirmed": "Acheminement vers Santé Canada par l’API CESG confirmé",
+    "cvp_profile_confirmed": "Profil AS2 de Canada Vigilance confirmé",
+    "email_enabled": "Envoi réel par courriel",
+    "fax_provider_enabled": "Fournisseur de télécopie activé (sinon saisie manuelle)",
+    "ectd_rules_confirmed": "Règles de validation eCTD confirmées",
+    "nonectd_extensions_confirmed": "Extensions de fichiers non eCTD confirmées",
+    "pdf_hc_mapping_confirmed": "Correspondance des contrôles PDF de Santé Canada confirmée",
+    "rep_watch_fetch_enabled": "Lecture automatique du site public du REP (sinon vérification manuelle)"
   }
 }

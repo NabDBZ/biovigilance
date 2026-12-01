@@ -16,6 +16,7 @@ import {
   importItemSearchInput,
   indexableText,
   parseSearchQueryString,
+  prefixTsQuery,
   safeSnippet,
   snippetSegments,
   toQueryString,
@@ -23,6 +24,16 @@ import {
 import { actorAuthz, contextOf, createMigratedDb, hasDatabase, type ScratchDb } from './helpers.js';
 
 describe('recherche (sans base)', () => {
+  it('préfixes : mots seulement, syntaxe avancée exclue', () => {
+    expect(prefixTsQuery('SYNTH')).toBe('SYNTH:*');
+    expect(prefixTsQuery("synthé l'hôpital")).toBe('synthé:* & hôpital:*');
+    expect(prefixTsQuery("a:* | b & !c')")).toBeNull();
+    expect(prefixTsQuery("x' | ab:*")).toBe('ab:*');
+    expect(prefixTsQuery('"rapport annuel"')).toBeNull();
+    expect(prefixTsQuery('rapport -annuel')).toBeNull();
+    expect(prefixTsQuery('rapport OR synthèse')).toBeNull();
+  });
+
   it('extrait sûr : HTML échappé, termes en <b>', () => {
     expect(safeSnippet('a <script> \u0002terme\u0003 & b')).toBe(
       'a &lt;script&gt; <b>terme</b> &amp; b',
@@ -162,6 +173,25 @@ describe.skipIf(!hasDatabase)('M0-40 : index PostgreSQL', () => {
     expect(r.items[0]?.snippet).toContain('<b>');
     const hop = await search.search(reader, { q: 'hopital' });
     expect(hop.items.map((h) => h.source.id)).toEqual([docs[2]]);
+  });
+
+  it('REQ-M0-043 : recherche par préfixe, sans égard à la casse ni aux accents (« SYNTH », « synthé »)', async () => {
+    for (const q of ['SYNTH', 'synth', 'SYNTHÈ', 'synthe', 'Synthèse']) {
+      const r = await search.search(reader, { q });
+      expect(
+        r.items.map((h) => h.source.id),
+        q,
+      ).toEqual([docs[2]]);
+    }
+    // Préfixe de chaque mot (ET) ; un mot entier reste trouvé comme avant.
+    expect(
+      (await search.search(reader, { q: 'pharmaco PNF' })).items.map((h) => h.source.id),
+    ).toEqual([docs[0]]);
+    expect((await search.search(reader, { q: 'SOP' })).items.map((h) => h.source.id)).toEqual([
+      docs[1],
+    ]);
+    // La syntaxe avancée garde les mots entiers : pas de préfixe.
+    expect((await search.search(reader, { q: '"synth"' })).total).toBe(0);
   });
 
   it('anglais (racinisation) et recherche « auto » sur les deux langues', async () => {

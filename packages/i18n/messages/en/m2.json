@@ -420,5 +420,16 @@
     "CONTRACT": "Response does not match the contract.",
     "VALIDATION": "Invalid data.",
     "UNKNOWN": "Unexpected error."
+  },
+  "flags": {
+    "asr_finalize_days": "Annual safety report finalisation period (days)",
+    "hc_request_provisional_days": "Provisional due date of an undated Health Canada request (days)",
+    "sig_change_target_hours": "Target for the significant change notice (hours)",
+    "foreign_follow_up_days": "Internal follow-up period for a foreign action (days)",
+    "hprc_use_business_days": "Count HPRC timelines in business days (otherwise calendar days)",
+    "qhp_roles": "Roles acting as qualified health professional",
+    "cvdb_enabled": "Disproportionality analysis on the Canada Vigilance database",
+    "detection_disproportionality_enabled": "PRR and ROR calculation for signal detection",
+    "foreign_awareness_includes_third_party": "Awareness by an appointed third party starts the clock for a foreign action"
   }
 }
