@@ -110,8 +110,9 @@ describe.skipIf(!hasServices)('travailleur : démarrage et arrêt', () => {
       const ev = await prisma.eventOutbox.findFirst({ where: { name: 'core.deadline.missed' } });
       return Boolean(ev?.publishedAt);
     });
-    // La base de test peut être partagée en CI : au moins notre manquement est compté.
-    expect(ticks.some((m) => m >= 1)).toBe(true);
+    // onTick est appelé après la validation du tick : sur un exécuteur lent, le relais peut
+    // publier l'événement avant que le rappel n'ait été invoqué.
+    await waitFor(async () => ticks.some((m) => m === 1));
     // Escalades notifiées en interne au pv_head actif (pont des notifications, M0-47).
     await waitFor(
       async () => (await prisma.notification.count({ where: { recipientId: PV_HEAD } })) >= 2,
