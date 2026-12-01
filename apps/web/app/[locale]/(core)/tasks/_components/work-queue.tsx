@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { useSession } from '../../_shell/session';
 import { ErrorAlert, Loading, useApi } from '../../documents/_components/common';
-import { sortByDue } from '../_lib/queue';
+import { emptyStateOf, sortByDue } from '../_lib/queue';
 import { workApi, type TaskView } from '../_lib/work-api';
 import { TaskTable } from './task-table';
 
@@ -45,6 +45,12 @@ export function WorkQueue() {
   const [module, setModule] = useState<ModuleCode | ''>('');
   const [priority, setPriority] = useState('');
   const tasks = useApi(() => load(tab, module), [tab, module]);
+  // « Mes tâches » vide : tâches qui attendent dans les files de mes rôles (renvoi, pas de fusion).
+  const waiting = useApi(
+    async () => (tab === 'mine' ? (await load('roles', module)).length : 0),
+    [tab, module],
+  );
+  const emptyState = emptyStateOf(tab, waiting.data ?? 0);
   const shown = sortByDue((tasks.data ?? []).filter((x) => !priority || x.priority === priority));
   const filtered = module !== '' || priority !== '';
   const icons = { mine: UserRound, roles: UsersRound, overdue: AlarmClock } as const;
@@ -121,7 +127,21 @@ export function WorkQueue() {
               <EmptyState
                 illustration={filtered ? 'search' : 'done'}
                 title={filtered ? t('tasks.emptyFiltered') : t('tasks.empty')}
-                description={filtered ? t('tasks.emptyFilteredHint') : t(`tasks.emptyHints.${tab}`)}
+                description={
+                  filtered
+                    ? t('tasks.emptyFilteredHint')
+                    : emptyState === 'seeRoleQueues'
+                      ? t('tasks.emptyMineRoles', { count: waiting.data ?? 0 })
+                      : t(`tasks.emptyHints.${tab}`)
+                }
+                action={
+                  !filtered && emptyState === 'seeRoleQueues' ? (
+                    <Button variant="secondary" onClick={() => setTab('roles')}>
+                      <UsersRound {...ICON_PROPS} />
+                      {t('tasks.openRoleQueues')}
+                    </Button>
+                  ) : undefined
+                }
               />
             ) : (
               <TaskTable

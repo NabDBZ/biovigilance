@@ -1,5 +1,14 @@
 # Changelog — @biovigil/web
 
+## Non publié — Correctifs du guide (2026-12-01)
+
+- Signature : contexte et intentions M1/M6 gardés aussi sous le `state` OIDC de `reauthUrl` ; le retour de l'IdP retrouve la langue active et le retour de module.
+- Accueil déconnecté : `gateAllows` exige une session ouverte ; aucun widget (notifications) rendu ni appelé sans session.
+- Fil d'Ariane : `resolveTrail` nomme les pages de liste des modules (M3, M4, M6, M7, M8) ; « Détail » réservé aux identifiants.
+- M6 « Profil et contacts » : profil absent = état « non configuré » avec invitation pour `m6.profile.manage`.
+- Libellés FR/EN des types de tâches des modules et des gabarits de notification.
+- « Mes tâches » vide : renvoi vers « Files de mes rôles » quand des tâches de rôle attendent.
+
 ## Non publié — Refonte visuelle (phase 1) « L'Officine lumineuse »
 
 - Polices auto-hébergées (`app/fonts.ts`, next/font/local, OFL) ; thème de `@biovigil/ui`.

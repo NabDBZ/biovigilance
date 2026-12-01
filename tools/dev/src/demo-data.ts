@@ -1,7 +1,7 @@
 /**
  * Données de démonstration **SYNTHÉTIQUES** par module (INT-FINAL), créées une seule fois par
  * base, par l'API réelle (audit, événements et échéances comme en usage normal) : chaque écran
- * principal de M0 à M7 est peuplé. Aucune donnée réelle : textes marqués `SYNTHÉTIQUE`, produits
+ * principal de M0 à M7 est peuplé (M6 : profil de l'entreprise seulement). Aucune donnée réelle : textes marqués `SYNTHÉTIQUE`, produits
  * et substances du jeu `seed/synthetic`, MedDRA fictif (codes 19999xxx).
  *
  * Les appels utilisent le bouchon OIDC de développement (`dev-stub`, refusé en production) au nom
@@ -293,6 +293,20 @@ export const DEMO_STEPS: readonly DemoStep[] = [
         authority: 'HC_PDD',
         plannedSubmissionAt: new Date(Date.now() + 30 * 86_400_000).toISOString(),
         notes: `${DEMO_MARK} — demande de DIN fictive (démonstration).`,
+      });
+      return 1;
+    },
+  },
+  {
+    module: 'M6',
+    label: 'profil de l’entreprise',
+    // Profil synthétique sans numéro de compagnie REP (format à confirmer, QO-28 : aucune valeur
+    // inventée) : l'écran « Profil et contacts » s'ouvre et invite à le compléter.
+    present: (db) => any(db.m6CompanyProfile.count()),
+    async run(api) {
+      const role = await api.who('m6.profile.manage', ['regulatory_affairs', 'pv_head']);
+      await api.ok(role, 'PUT', '/m6/company-profile', {
+        reason: `${DEMO_MARK} — création du profil de démonstration.`,
       });
       return 1;
     },

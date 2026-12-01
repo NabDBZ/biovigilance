@@ -1,5 +1,11 @@
 # Changelog — @biovigil/tools-dev
 
+## Non publié — Correctifs du guide (2026-12-01)
+
+- `resolveDevDataDir` : `tools/dev/.data` (KEK, stockage objet avec les ancrages WORM de l'audit)
+  suit l'extraction principale, car la base `biovigil_dev` est partagée par les arbres de travail ;
+  `DEV_DATA_DIR` l'emporte. Corrige « chaîne rompue au numéro 1 » vu depuis un autre arbre.
+
 ## 0.3.0 (non publié) — INT-FINAL
 
 - Montage sans dégradation : `M2_M1_BASE_URL` et `M2_SERVICE_TOKEN` (compte `svc_m2_safety`)

@@ -420,5 +420,16 @@
     "CONTRACT": "Réponse non conforme au contrat.",
     "VALIDATION": "Données invalides.",
     "UNKNOWN": "Erreur inattendue."
+  },
+  "flags": {
+    "asr_finalize_days": "Délai de finalisation du rapport annuel de sécurité (jours)",
+    "hc_request_provisional_days": "Échéance provisoire d’une demande de Santé Canada sans date (jours)",
+    "sig_change_target_hours": "Cible de l’avis de changement important (heures)",
+    "foreign_follow_up_days": "Délai interne de suivi d’une mesure étrangère (jours)",
+    "hprc_use_business_days": "Compter les délais des CRPS en jours ouvrables (sinon en jours civils)",
+    "qhp_roles": "Rôles qui tiennent lieu de professionnel de la santé qualifié",
+    "cvdb_enabled": "Analyse de disproportionnalité sur la base de Canada Vigilance",
+    "detection_disproportionality_enabled": "Calcul du PRR et du ROR pour la détection des signaux",
+    "foreign_awareness_includes_third_party": "La connaissance par un tiers mandaté fait courir le délai d’une mesure étrangère"
   }
 }

@@ -87,3 +87,16 @@ export function responsibleOf(
 export function taskTypeKey(type: string): string {
   return type.replace(/^core\./, '').replace(/[^a-z0-9]+/g, '_');
 }
+
+/**
+ * État vide d'une vue de la file. « Mes tâches » ne liste que les tâches attribuées à la personne
+ * (une tâche de file de rôle se « prend » d'abord : attribution nominative, traçable) ; si la vue
+ * est vide alors que des tâches attendent dans les files de ses rôles, l'écran le dit et renvoie
+ * vers « Files de mes rôles » au lieu d'un simple « Aucune tâche ».
+ */
+export function emptyStateOf(
+  tab: 'mine' | 'roles' | 'overdue',
+  roleQueueCount: number,
+): 'empty' | 'seeRoleQueues' {
+  return tab === 'mine' && roleQueueCount > 0 ? 'seeRoleQueues' : 'empty';
+}

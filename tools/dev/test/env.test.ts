@@ -3,14 +3,40 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  DEV_BIOMED_ORGANIZATION_ID,
   DEV_FACILITY_LICENCE_ID,
   DEV_PORTS,
   buildDevEnv,
   devPorts,
   disabledIntegrations,
   loadOrCreateSecrets,
+  resolveDevDataDir,
   saveSecrets,
 } from '../src/env.js';
+
+describe('dossier des données locales (base de démo partagée)', () => {
+  it('suit l’extraction principale depuis un arbre de travail git', () => {
+    expect(
+      resolveDevDataDir({
+        repoRoot: '/r/.claude/worktrees/x',
+        gitCommonDir: '/r/.git',
+      }),
+    ).toBe(path.join('/r', 'tools/dev/.data'));
+  });
+  it('reste dans l’extraction hors git ou si le dossier commun est inattendu', () => {
+    expect(resolveDevDataDir({ repoRoot: '/r', gitCommonDir: null })).toBe(
+      path.join('/r', 'tools/dev/.data'),
+    );
+    expect(resolveDevDataDir({ repoRoot: '/r', gitCommonDir: 'relatif/.git' })).toBe(
+      path.join('/r', 'tools/dev/.data'),
+    );
+  });
+  it('DEV_DATA_DIR l’emporte', () => {
+    expect(
+      resolveDevDataDir({ repoRoot: '/r', gitCommonDir: '/m/.git', env: { DEV_DATA_DIR: '/d' } }),
+    ).toBe('/d');
+  });
+});
 
 describe('environnement de pnpm dev:all', () => {
   let dir = '';
@@ -64,6 +90,7 @@ describe('environnement de pnpm dev:all', () => {
     const env = buildDevEnv({ dataDir: dir, secrets: loadOrCreateSecrets(dir), ports });
     expect(env.API_PORT).toBe('3601');
     expect(env.M4_DEFAULT_FACILITY_LICENCE_ID).toBe(DEV_FACILITY_LICENCE_ID);
+    expect(env.M6_ORGANIZATION_ID).toBe(DEV_BIOMED_ORGANIZATION_ID);
     expect(env.M6_SANDBOX_CVP_URL).toBe('http://127.0.0.1:3602/cvp/as2');
     expect(env.M6_SANDBOX_AS2_CERT).toBe(path.join(dir, 'as2', 'biovigil.cert.pem'));
   });

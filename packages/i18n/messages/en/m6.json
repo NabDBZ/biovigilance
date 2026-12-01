@@ -197,6 +197,8 @@
     "intro": "REP company ID and regulatory contacts by role and authority.",
     "companyId": "REP company ID",
     "notSet": "Not set",
+    "notConfigured": "The company profile is not configured yet. Regulatory affairs or the PV head can create it.",
+    "notConfiguredManage": "The company profile is not configured yet. Enter the REP company number and a reason below to create it, then add the regulatory contacts.",
     "repCoLastSent": "Last CO XML sent",
     "contacts": "Contacts",
     "contactsCaption": "Regulatory contacts",
@@ -588,5 +590,16 @@
     "percent": "{value}%",
     "boardTitle": "To follow",
     "export": "Export the log (CSV)"
+  },
+  "flags": {
+    "direct_mode_enabled": "Direct transmission to authorities (otherwise package mode)",
+    "cesg_api_hc_routing_confirmed": "Health Canada routing through the CESG API confirmed",
+    "cvp_profile_confirmed": "Canada Vigilance AS2 profile confirmed",
+    "email_enabled": "Real email sending",
+    "fax_provider_enabled": "Fax provider enabled (otherwise manual entry)",
+    "ectd_rules_confirmed": "eCTD validation rules confirmed",
+    "nonectd_extensions_confirmed": "Non-eCTD file extensions confirmed",
+    "pdf_hc_mapping_confirmed": "Health Canada PDF checks mapping confirmed",
+    "rep_watch_fetch_enabled": "Automatic reading of the public REP site (otherwise manual check)"
   }
 }

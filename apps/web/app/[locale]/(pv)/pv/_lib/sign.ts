@@ -6,7 +6,7 @@
  *
  * @packageDocumentation
  */
-import { saveSignContext } from '../../../(core)/documents/_lib/sign-context';
+import { saveSignContext, signStorageIds } from '../../../(core)/documents/_lib/sign-context';
 
 /** Ce que la signature en cours doit faire au retour. */
 export type M1SignIntent =
@@ -31,17 +31,24 @@ export function startM1Signature(
   go: (url: string) => void = (url) => window.location.assign(url),
 ): void {
   try {
-    sessionStorage.setItem(key(challenge.challengeId), JSON.stringify(intent));
+    // Sous le défi et sous le `state` OIDC que la page de retour reçoit.
+    for (const id of signStorageIds(challenge.challengeId, challenge.reauthUrl)) {
+      sessionStorage.setItem(key(id), JSON.stringify(intent));
+    }
   } catch {
     // Stockage indisponible : le retour affichera une erreur sans signer.
   }
-  saveSignContext(challenge.challengeId, {
-    documentId: '',
-    versionId: '',
-    meaning: challenge.meaning as never,
-    locale,
-    returnTo: '/pv/sign/callback',
-  });
+  saveSignContext(
+    challenge.challengeId,
+    {
+      documentId: '',
+      versionId: '',
+      meaning: challenge.meaning as never,
+      locale,
+      returnTo: '/pv/sign/callback',
+    },
+    challenge.reauthUrl,
+  );
   go(challenge.reauthUrl);
 }
 

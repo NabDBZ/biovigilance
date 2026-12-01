@@ -109,7 +109,17 @@ export function allows(permissions: ReadonlySet<string>, required: readonly stri
   return required.length === 0 || required.some((p) => permissions.has(p));
 }
 
-/** Affiche ses enfants seulement si la session porte l'une des permissions exigées. */
+/**
+ * Vrai si le contenu gardé peut être rendu : session ouverte (`ready`) **et** l'une des
+ * permissions exigées. Un contenu sans permission exigée (ex. widget des notifications) appelle
+ * quand même l'API de l'utilisateur : rien n'est rendu ni appelé sans session (ni pendant son
+ * chargement), ce qui évitait « Une erreur est survenue (UNAUTHENTICATED) » à l'accueil déconnecté.
+ */
+export function gateAllows(state: SessionState, required: readonly string[]): boolean {
+  return state.status === 'ready' && allows(state.permissions, required);
+}
+
+/** Affiche ses enfants seulement si la session est ouverte et porte l'une des permissions exigées. */
 export function PermissionGate({
   required,
   children,
@@ -118,7 +128,5 @@ export function PermissionGate({
   children: ReactNode;
 }) {
   const { state } = useSession();
-  if (required.length === 0) return <>{children}</>;
-  if (state.status !== 'ready' || !allows(state.permissions, required)) return null;
-  return <>{children}</>;
+  return gateAllows(state, required) ? <>{children}</> : null;
 }

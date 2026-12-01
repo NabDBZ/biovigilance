@@ -2,6 +2,11 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient ou de personne).
 
+## Non publié — Correctifs du guide (2026-12-01)
+
+- Ancrage : la tête de chaîne (`head()`) et la liste des ancrages (`list()`) étaient triées sur l'alias texte (`ORDER BY seq` sur `seq::text AS seq`) : une chaîne de 10 à 89 événements était ancrée au seq 9, puis l'ancrage cessait d'avancer. Tri sur la colonne `bigint`. Aucune entrée existante modifiée.
+- Tests : ancrage au-delà de 9 événements ; document d'ancrage introuvable → vérification en échec (fermeture prudente).
+
 ## Non publié — M0-59c Contrats 0.3.0 (2026-11-29)
 
 - Métadonnées dans la colonne `audit_events.metadata` (plus sous `after.$metadata`), couvertes par la forme canonique 2 (`schema_version = 2`) ; les événements de forme 1 restent vérifiés et leurs métadonnées relues ; `AuditEventView.metadata`.

@@ -468,7 +468,22 @@
     "m4At": "M4 alerté le",
     "m4Not": "pas d'alerte à M4 requise",
     "notified": "M4 a été alerté et le responsable RSD notifié.",
-    "alreadyNotified": "Situation déjà signalée à M4 : aucune nouvelle alerte."
+    "alreadyNotified": "Situation déjà signalée à M4 : aucune nouvelle alerte.",
+    "hc_cv_format": "Format des déclarations transmises à Canada Vigilance (R2 ou R3)",
+    "hc_regional_profile": "Profil régional de Santé Canada utilisé pour valider les déclarations",
+    "treat_medically_important_as_serious": "Traiter un événement médicalement important comme grave",
+    "unknown_country_is_domestic": "Traiter un pays d’origine inconnu comme le Canada",
+    "fatal_not_listed_is_unexpected": "Traiter un décès non mentionné dans la monographie comme inattendu",
+    "loe_rule_enabled_for_all_biomed_dins": "Appliquer la règle du manque d’efficacité à tous les DIN de Biomed",
+    "transmit_reporter_identity_to_hc": "Transmettre l’identité du déclarant à Santé Canada (sinon masquée)",
+    "transmit_patient_dob_to_hc": "Transmettre la date de naissance du patient à Santé Canada (sinon l’âge seulement)",
+    "flag_lit_attach": "Joindre l’article de littérature à la déclaration",
+    "cv_db_import_enabled": "Importer les cas de la base de données de Canada Vigilance",
+    "cv_db_cases_auto_submit": "Soumettre automatiquement les cas importés de Canada Vigilance",
+    "due_time_mode": "Mode de calcul de l’heure d’échéance",
+    "internal_target_on_time_rate": "Cible interne du taux de déclarations dans les délais",
+    "partner_awareness_starts_clock": "La connaissance par le concédant ou le tiers mandaté fait courir le délai",
+    "licensor_foreign_product_is_biomed": "Traiter un cas étranger du produit du concédant comme un produit Biomed"
   },
   "notifications": {
     "m4_safety_alert": {

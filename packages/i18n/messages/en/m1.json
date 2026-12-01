@@ -468,7 +468,22 @@
     "m4At": "M4 alerted on",
     "m4Not": "no alert to M4 required",
     "notified": "M4 was alerted and the RSD officer notified.",
-    "alreadyNotified": "Situation already reported to M4: no new alert."
+    "alreadyNotified": "Situation already reported to M4: no new alert.",
+    "hc_cv_format": "Format of reports sent to Canada Vigilance (R2 or R3)",
+    "hc_regional_profile": "Health Canada regional profile used to validate reports",
+    "treat_medically_important_as_serious": "Treat a medically important event as serious",
+    "unknown_country_is_domestic": "Treat an unknown country of origin as Canada",
+    "fatal_not_listed_is_unexpected": "Treat a death not listed in the product monograph as unexpected",
+    "loe_rule_enabled_for_all_biomed_dins": "Apply the lack-of-efficacy rule to all Biomed DINs",
+    "transmit_reporter_identity_to_hc": "Send the reporter’s identity to Health Canada (otherwise masked)",
+    "transmit_patient_dob_to_hc": "Send the patient’s date of birth to Health Canada (otherwise age only)",
+    "flag_lit_attach": "Attach the literature article to the report",
+    "cv_db_import_enabled": "Import cases from the Canada Vigilance database",
+    "cv_db_cases_auto_submit": "Automatically submit cases imported from Canada Vigilance",
+    "due_time_mode": "Due-time calculation mode",
+    "internal_target_on_time_rate": "Internal on-time reporting rate target",
+    "partner_awareness_starts_clock": "Awareness by the licensor or appointed third party starts the clock",
+    "licensor_foreign_product_is_biomed": "Treat a foreign case for the licensor’s product as a Biomed product"
   },
   "notifications": {
     "m4_safety_alert": {
