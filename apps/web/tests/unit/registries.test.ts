@@ -148,11 +148,9 @@ describe('entrées de la coquille', () => {
   const widgets = new WidgetRegistry();
   registerShellEntries(nav, widgets);
 
-  it('déclare une entrée par module ayant un écran (M6 et M8 : aucun), libellés FR et EN', () => {
+  it('déclare une entrée par module (M0 à M8), libellés FR et EN', () => {
     const modules = new Set(nav.all().map((item) => item.module));
-    expect([...modules].sort()).toEqual(
-      [...MODULE_CODES].filter((m) => m !== 'm6' && m !== 'm8').sort(),
-    );
+    expect([...modules].sort()).toEqual([...MODULE_CODES].sort());
     for (const item of SHELL_NAV_ITEMS) {
       for (const locale of locales) expect(hasMessage(locale, item.labelKey)).toBe(true);
     }

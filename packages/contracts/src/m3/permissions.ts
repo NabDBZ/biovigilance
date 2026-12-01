@@ -78,6 +78,8 @@ export const M3_PERMISSIONS = [
   ]),
   perm('m3.evidence_package.generate', ['pv_head', 'qa']),
   perm('m3.audit.read', ['admin_system', 'pv_head', 'qa', 'read_only_auditor']),
+  /** Compte de service de M8 (API d'agrégats, DC-M8-02) : aucun rôle humain. */
+  perm('m3.aggregate.read', []),
 ] as const satisfies readonly M3PermissionDef[];
 
 /** Code d'une permission de M3. */

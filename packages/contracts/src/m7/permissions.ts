@@ -116,6 +116,8 @@ export const M7_PERMISSIONS = [
   // Continuité
   perm('m7.continuity.manage', ['admin_system', 'pv_head', 'qp_rsd', 'qa']),
   perm('m7.offline_kit.read', ['pv_head', 'qp_rsd', 'qa']),
+  /** Compte de service de M8 (API d'agrégats, DC-M8-02) : aucun rôle humain. */
+  perm('m7.aggregate.read', []),
 ] as const satisfies readonly M7PermissionDef[];
 
 /** Code d'une permission de M7. */

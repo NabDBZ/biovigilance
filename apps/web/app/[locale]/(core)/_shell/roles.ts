@@ -91,6 +91,27 @@ export const PERMISSION_ROLES: Readonly<Record<string, readonly Role[]>> = {
   'm4.dashboard.read': BUSINESS_READERS,
   'm5.dashboard.read': [...BUSINESS_READERS, 'admin_system', 'executive_reader'],
   'm7.validation.read': [...BUSINESS_READERS, 'admin_system', 'privacy_officer'],
+  'm6.dashboard.read': [
+    'admin_system',
+    'pv_head',
+    'pv_specialist',
+    'qp_rsd',
+    'qa',
+    'regulatory_affairs',
+    'medical_reviewer',
+    'read_only_auditor',
+  ],
+  'm8.dashboard.read': [
+    'pv_head',
+    'pv_specialist',
+    'medical_reviewer',
+    'qp_rsd',
+    'qa',
+    'regulatory_affairs',
+    'executive_reader',
+    'read_only_auditor',
+    'privacy_officer',
+  ],
 };
 
 /**

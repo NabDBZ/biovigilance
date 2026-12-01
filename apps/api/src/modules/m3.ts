@@ -70,6 +70,8 @@ import { M3LiteratureModule } from '../m3-literature/m3-literature.module.js';
 import type { M3Services } from '../m3-literature/services.js';
 import { PrismaM3Store } from '../m3-literature/store/prisma-store.js';
 import type { BusinessModuleFactory } from './index.js';
+import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
+import { M3_AGGREGATE_READERS } from '../m3-literature/aggregate/readers.js';
 
 /** Compte de service synthétique de M3 (traitements de fond). */
 export const SYNTH_M3_SERVICE_ACCOUNT = '019acb00-0000-7000-9000-00000000a3c3';
@@ -339,11 +341,14 @@ export const m3Module: BusinessModuleFactory = (ctx) => {
   return {
     manifest: M3_APP_MANIFEST,
     routes: M3_ROUTES,
-    nestModule: M3MountModule.forRoot({
-      db: ctx.db,
-      env: ctx.env,
-      accountId: ctx.env.M3_SERVICE_ACCOUNT_ID ?? SYNTH_M3_SERVICE_ACCOUNT,
-      ...(ctx.config.REDIS_URL ? { redisUrl: ctx.config.REDIS_URL } : {}),
-    }),
+    nestModule: withAggregates(
+      M3MountModule.forRoot({
+        db: ctx.db,
+        env: ctx.env,
+        accountId: ctx.env.M3_SERVICE_ACCOUNT_ID ?? SYNTH_M3_SERVICE_ACCOUNT,
+        ...(ctx.config.REDIS_URL ? { redisUrl: ctx.config.REDIS_URL } : {}),
+      }),
+      aggregateNestModule({ module: 'm3', db: ctx.db, readers: M3_AGGREGATE_READERS }),
+    ),
   };
 };

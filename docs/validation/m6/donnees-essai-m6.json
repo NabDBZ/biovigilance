@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "date": "2026-11-30",
+  "synthetic": true,
+  "note": "Données entièrement synthétiques ; domaines et numéros réservés ou non attribués ; aucune donnée réelle.",
+  "identifiers": {
+    "dossierNonEctd": "p123456",
+    "dossierEctd": "e123456",
+    "repCompanyId": "SYNTH-0001",
+    "messageIdDomain": "biovigil.invalid",
+    "testRecipientEmail": "licences.synth@exemple.test",
+    "testFaxNumber": "(555) 010-0199",
+    "portalConfirmationNumber": "CSPS-2026-000123"
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "ASR par le CESG",
+      "input": { "authority": "HC_PDD", "sourceModule": "m2", "sourceRef": "asr:synth:2027" },
+      "expected": { "channel": "CESG_USP", "mode": "package", "dossierIdTask": true }
+    },
+    {
+      "id": "S2",
+      "title": "Licence du BSC par courriel",
+      "input": { "authority": "HC_OCS", "channel": "email", "signerRole": "qp_rsd" },
+      "expected": { "status": "manual_pending", "emlWorm": true, "sent": false }
+    },
+    {
+      "id": "S3",
+      "title": "Perte ou vol par le portail",
+      "input": { "authority": "HC_OCS", "channel": "portal" },
+      "expected": { "owner": "qp_rsd", "proofRequiresConfirmationNumber": true }
+    },
+    {
+      "id": "S4",
+      "title": "ICSR sans inscription au TPMO",
+      "input": { "authority": "HC_CV", "channelHint": "email" },
+      "expected": { "error": "CHANNEL_NOT_ALLOWED", "fallback": "fax" }
+    },
+    {
+      "id": "S5",
+      "title": "Paquet signé immuable",
+      "input": { "package": "validated", "esign": "simulated" },
+      "expected": { "status": "signed", "modification": "PACKAGE_LOCKED" }
+    },
+    {
+      "id": "S6",
+      "title": "Panne du courriel avant une échéance",
+      "input": { "outageChannel": "email", "upstreamDueInHours": 10 },
+      "expected": { "fallbackTask": "immediate", "fallbackChannel": "fax" }
+    },
+    {
+      "id": "S7",
+      "title": "Jour réputé de réception",
+      "input": { "receivedAtLocal": ["16:59", "17:00"], "calendars": ["CA_FED", "ON"] },
+      "expected": { "before17": "same business day", "from17": "next business day" }
+    },
+    {
+      "id": "S8",
+      "title": "Changement de version REP",
+      "input": { "rtVersions": ["2.1", "2.2"] },
+      "expected": { "observation": "changed", "reviewTask": true, "autoAccept": false }
+    },
+    {
+      "id": "S9",
+      "title": "Rapprochement quotidien",
+      "input": { "manualPendingSinceDays": 1, "unmatchedAcknowledgements": 1 },
+      "expected": { "anomalies": ["missing_delivery_proof", "unmatched_acknowledgement"] }
+    }
+  ]
+}

@@ -52,6 +52,8 @@ import { M3_TOKENS } from '../m3-literature/common/tokens.js';
 import { M6_TOKENS } from '../m6-submissions/common/tokens.js';
 import type { SubmissionService } from '../m6-submissions/submissions/submission.service.js';
 import type { BusinessModuleFactory } from './index.js';
+import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
+import { M2_AGGREGATE_READERS } from '../m2-safety/aggregate/readers.js';
 
 /** Compte de service synthétique de M2 (à remplacer par le compte réel, `M2_SERVICE_ACCOUNT_ID`). */
 const SYNTH_M2_SERVICE_ACCOUNT = '019acb00-0000-7000-9000-00000000a2c2';
@@ -241,11 +243,14 @@ export const m2Module: BusinessModuleFactory = (ctx) => {
   return {
     manifest: M2_MANIFEST,
     routes: M2_ROUTES,
-    nestModule: M2MountModule.forRoot({
-      store: new PrismaM2Store(ctx.db),
-      db: ctx.db,
-      env: ctx.env,
-      serviceAccountId: ctx.env['M2_SERVICE_ACCOUNT_ID'] ?? SYNTH_M2_SERVICE_ACCOUNT,
-    }),
+    nestModule: withAggregates(
+      M2MountModule.forRoot({
+        store: new PrismaM2Store(ctx.db),
+        db: ctx.db,
+        env: ctx.env,
+        serviceAccountId: ctx.env['M2_SERVICE_ACCOUNT_ID'] ?? SYNTH_M2_SERVICE_ACCOUNT,
+      }),
+      aggregateNestModule({ module: 'm2', db: ctx.db, readers: M2_AGGREGATE_READERS }),
+    ),
   };
 };

@@ -150,7 +150,7 @@ describe('manifeste M5 et lint des registres', () => {
       );
       for (const r of defaultRoles) expect(ROLE_CODES).toContain(r);
     }
-    expect(m5.M5_PERMISSIONS).toHaveLength(31);
+    expect(m5.M5_PERMISSIONS).toHaveLength(32);
     // CR-M5-03 : executive_reader en lecture seulement.
     const exec = m5.M5_PERMISSIONS.filter((p) =>
       (p.defaultRoles as string[]).includes('executive_reader'),

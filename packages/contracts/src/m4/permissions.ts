@@ -102,6 +102,8 @@ export const M4_PERMISSIONS: readonly PermissionDef[] = [
   p('m4.dashboard.read', QUALITY_READERS),
   /** Appels du travailleur (file `m4-jobs`) : comptes de service seulement, aucun rôle humain. */
   p('m4.job.run', []),
+  /** Compte de service de M8 (API d'agrégats, DC-M8-02) : aucun rôle humain. */
+  p('m4.aggregate.read', []),
 ];
 
 /** Codes des permissions de M4. */

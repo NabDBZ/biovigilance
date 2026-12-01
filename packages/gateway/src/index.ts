@@ -26,3 +26,5 @@ export * from './validation/pdf/synthetic.js';
 export * from './validation/ectd/index.js';
 export * from './lock/index.js';
 export * from './email/index.js';
+export * from './portal/index.js';
+export * from './fax/index.js';

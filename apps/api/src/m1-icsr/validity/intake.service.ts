@@ -104,8 +104,22 @@ export interface IntakeServiceOptions {
   biomedOrganizationId: UUID;
 }
 
+/** Crochet « situations spéciales » d'un intake (alerte M4, lot M1-33). */
+export type IntakeSituationHook = (
+  tctx: TxRequestContext,
+  intake: IntakeRecord,
+  situations: readonly SpecialSituation[],
+) => Promise<void>;
+
 /** Service de réception et de validité. */
 export class IntakeService {
+  private readonly situationHooks: IntakeSituationHook[] = [];
+
+  /** Enregistre un crochet appelé à la création d'un intake et à son classement « non-cas ». */
+  onSituations(hook: IntakeSituationHook): void {
+    this.situationHooks.push(hook);
+  }
+
   constructor(
     private readonly p: M1Platform,
     private readonly repo: IcsrRepository,
@@ -180,6 +194,9 @@ export class IntakeService {
       receivedAt: rec.receivedAt,
       awarenessPartyOrgId: rec.awarenessPartyOrgId,
     });
+    if (rec.specialSituations.length > 0) {
+      for (const hook of this.situationHooks) await hook(tctx, rec, rec.specialSituations);
+    }
     return { id, intakeNumber };
   }
 
@@ -190,7 +207,19 @@ export class IntakeService {
     input: IntakeValidityInput,
   ): Promise<IntakeValidityResult> {
     const entity = m1Ref('icsr_intake', intakeId);
-    return write(this.p, ctx, 'm1.intake.validate', { entity }, async (tctx) => {
+    return write(this.p, ctx, 'm1.intake.validate', { entity }, (tctx) =>
+      this.checkValidityTx(tctx, intakeId, input),
+    );
+  }
+
+  /** Contrôle de validité dans une transaction ouverte (sans garde : appelants de service). */
+  async checkValidityTx(
+    tctx: TxRequestContext,
+    intakeId: UUID,
+    input: IntakeValidityInput,
+  ): Promise<IntakeValidityResult> {
+    const entity = m1Ref('icsr_intake', intakeId);
+    {
       const before = await this.require(intakeId);
       const now = nowIso(this.p.clock);
 
@@ -214,6 +243,9 @@ export class IntakeService {
           reason: input.nonCaseInformation.rationale,
           metadata: { category: input.nonCaseInformation.category },
         });
+        for (const hook of this.situationHooks) {
+          await hook(tctx, after, [input.nonCaseInformation.category]);
+        }
         return { intakeId, status: after.status, missing: [] };
       }
 
@@ -276,7 +308,7 @@ export class IntakeService {
         result.taskId = task.id;
       }
       return result;
-    });
+    }
   }
 
   /** `POST /intakes/{id}/out-of-scope` (medical_reviewer, REQ-M1-011). */

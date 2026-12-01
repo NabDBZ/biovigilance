@@ -55,6 +55,8 @@ import { M6SubmissionsModule } from '../m6-submissions/m6-submissions.module.js'
 import { PrismaM6Store } from '../m6-submissions/store/prisma-store.js';
 import type { TransmissionService } from '../m6-submissions/transmissions/transmission.service.js';
 import type { BusinessModuleFactory } from './index.js';
+import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
+import { M6_AGGREGATE_READERS } from '../m6-submissions/aggregate/readers.js';
 
 /** Contexte système de M6 (travailleur, récepteur AS2). */
 export const m6SystemContext = (): RequestContext => auditSystemContext('m6');
@@ -245,11 +247,14 @@ export const m6Module: BusinessModuleFactory = (ctx) => {
   return {
     manifest: M6_MANIFEST,
     routes: M6_ROUTES,
-    nestModule: M6MountModule.forRoot({
-      store: new PrismaM6Store(ctx.db),
-      options,
-      ...(transport ? { transport } : {}),
-      dispatchEveryMs: Number.isFinite(every) ? every : 2000,
-    }),
+    nestModule: withAggregates(
+      M6MountModule.forRoot({
+        store: new PrismaM6Store(ctx.db),
+        options,
+        ...(transport ? { transport } : {}),
+        dispatchEveryMs: Number.isFinite(every) ? every : 2000,
+      }),
+      aggregateNestModule({ module: 'm6', db: ctx.db, readers: M6_AGGREGATE_READERS }),
+    ),
   };
 };

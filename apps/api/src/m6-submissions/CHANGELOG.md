@@ -2,6 +2,90 @@
 
 ## Non publié
 
+### [M6-28] Tests d'acceptation
+
+- `test/m6/m6-28-acceptance.test.ts` et `tests/acceptance/m6/exigences-confirmees.feature` :
+  REQ-M6-004, 020, 026, 027, 031, 033, 034 et 035 (exigences confirmées sans canal automatisé).
+  Tous les REQ M6 « confirmé » sont couverts ; REQ-M6-019, 023 et 030 restent « à confirmer ».
+
+### [M6-27] Veille des versions REP
+
+- `RepWatchService` + `RepWatchController` : `GET|POST /rep-versions`, `observe` (veille : base à la
+  première observation, alerte et tâche `m6.rep.review_versions` sur changement, rien si inchangé),
+  tâche de vérification manuelle. Jamais d'acceptation automatique d'une version.
+- Migration `m6_27_rep_versions` (table d'observations en ajout seulement) ; la revue signée du
+  rapprochement conserve `review_signature_id` (complément de M6-21).
+- Écart : la planification de `M6_REP_VERSION_WATCH` par le moteur de M0 n'est pas branchée (cadence
+  assurée par le travailleur : chaque lundi HE).
+
+### [M6-26] Tableau de bord
+
+- `DashboardService` : `GET /dashboard` (§9) ; valeurs vérifiées sur des données synthétiques
+  (médiane, taux de rejet, accusés en retard, envois manuels sans preuve, certificats < 60 j,
+  envois avant l'échéance amont, canaux en panne). Limite de contrat : sans donnée, les taux valent 0.
+
+### [M6-23] Tableau de suivi (socle des écrans)
+
+- `BoardService` + `DashboardController` : `GET /board` (sections soumissions, transmissions, file,
+  demandes de numéro, démarches et certificats, pannes, rapprochements) : état, échéance,
+  responsable (§4 : `qp_rsd` pour le BSC) et prochaine action (`m6.board.actions.*`), sans PII.
+
+### [M6-22] Règles d'échéance
+
+- `deadlines/deadlines.service.ts` (`M6DeadlineService`, crochets appelés par la demande, les accusés,
+  la consignation manuelle et les envois automatiques) : `M6_CUTOFF_RISK` planifiée à la demande
+  (jour 0 = date HE de l'échéance amont, minuit HE, échéance 16 h HE), respectée quand le jour
+  réputé de réception est au plus ce jour (lecture du jour 0 de la règle M6 : aucune lecture de
+  l'échéance d'un autre module à la clôture) ; `M6_PORTAL_PROOF` respectée au dépôt de la preuve ;
+  `M6_SHORTAGES_PASSWORD` replanifiée à chaque réinitialisation consignée.
+- Abonnements `m6.cutoff_risk_on_escalation` et `m6.cutoff_risk_on_reminder` : tâche d'alerte
+  `m6.fallback.switch` si la soumission n'est pas en file (une par niveau).
+- Tests aux limites : 16 h 59 / 17 h 00 HE, fin de semaine, jours fériés `CA_FED` + `ON`.
+
+### [M6-21] Rapprochement et journal
+
+- `ReconciliationService` : passe J-1 (minuit à minuit, heure de l'Est), idempotente par période ;
+  anomalies `missing_mdn`, `missing_gateway_ack`, `missing_hc_ack_receipt`, `missing_e2b_ack`,
+  `missing_delivery_proof`, `unmatched_acknowledgement` ; tâche de revue (`qa`, échéance
+  `M6_RECONCILIATION_DAILY`) et une tâche par anomalie. Revue signée (`reviewed`) :
+  `GET /reconciliations`, `POST /reconciliations/{id}/review-challenge` (ajout), `…/review`.
+  Écart : pour `unmatched_acknowledgement`, `transmissionId` porte l'identifiant de l'accusé.
+- `JournalService` : `GET /transmissions` (filtres, pagination par curseur) et
+  `GET /transmissions/export` (CSV neutralisant les formules, PDF par `JournalRenderer` ; doublure
+  texte non PDF/A, moteur PDF/A de M0 à brancher) ; export audité avec SHA-256.
+- Travailleur : `apps/worker/src/m6/reconcile` (dès 06 h HE, toutes les 15 min).
+
+### [M6-20] Pannes et repli
+
+- `OutageService` + `OutagesController` : `GET|POST /outages`, `PATCH /outages/{id}/close`,
+  `POST /transmissions/{id}/fallback`. Déclaration : événement, puis tâche `m6.fallback.switch`
+  créée immédiatement (une par soumission) quand l'échéance amont tombe dans moins de 24 h
+  (règle `M6_FALLBACK_SWITCH` planifiée). Repli : transmission liée (`fallbackOfId`, `outageId`),
+  ancienne annulée avec raison, refusé après le MDN (`RESEND_NOT_ALLOWED`, REQ-M6-011).
+- `apps/worker/src/m6` : ordonnanceur léger et passe de repli toutes les 5 min (port vers l'API ;
+  non branché dans `WORKER_MODULES` : voir le rapport).
+- Banc d'essai : règles M4 chargées (échéances amont synthétiques).
+
+### [M6-19] Télécopieur
+
+- `packages/gateway/src/fax` : interface `FaxTransport` (`DisabledFaxTransport` par défaut,
+  `RecordingFaxTransport` d'essai), numéros validés, page de garde sans PII, contrôle du rapport
+  de transmission (numéro appelé, pages, résultat). Aucun fournisseur, aucun numéro préréglé.
+- Gestionnaire `fax` (tâche `m6.fax.send_manual`) ; envoi par la doublure seulement si
+  `m6.fax.provider_enabled` est approuvé et qu'un numéro valide est configuré ; rapport en échec :
+  anomalie, transmission laissée en `manual_pending`. Saisie manuelle : preuve `fax_report`
+  obligatoire (`FAX_REPORT_REQUIRED`). `PUT /channels/{id}` valide les numéros.
+
+### [M6-18] Portail assisté
+
+- `packages/gateway/src/portal` : profils par autorité (CSPS du BSC : responsable `qp_rsd`,
+  représentant officiel ; pénuries : rappel du mot de passe de 90 jours ; INESSS), validation du
+  numéro de confirmation, données à copier sans PII. Aucune URL préréglée, aucune saisie
+  automatisée.
+- `OffCesgChannelService` : gestionnaire `portal` (tâche `m6.portal.record_proof`, échéance
+  `M6_PORTAL_PROOF`, fiche des données conservée en WORM, liste de contrôle). `manual-record` sur
+  un canal portail exige un numéro de confirmation valide (`CONFIRMATION_NUMBER_REQUIRED`).
+
 ### [M6-17] Canal courriel
 
 - `OffCesgChannelService` (branché à l'entrée en `manual_pending`) : `.eml` composé

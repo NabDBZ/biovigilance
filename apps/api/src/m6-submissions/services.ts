@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 import type { RequestContext } from '@biovigil/contracts';
-import type { As2Transport, EmailTransport } from '@biovigil/gateway';
+import type { As2Transport, EmailTransport, FaxTransport } from '@biovigil/gateway';
 import { AckService } from './acknowledgements/ack.service.js';
 import { CertificateService } from './certificates/certificate.service.js';
 import { InboundAs2Service } from './inbound/inbound.service.js';
@@ -24,6 +24,14 @@ import { ValidationService } from './packages/validation.service.js';
 import { biovigilRuleset } from './packages/biovigil-rules.js';
 import { ectdRuleset, nonEctdRuleset } from './packages/hc-rules.js';
 import { pdfRuleset } from './packages/pdf-rules.js';
+import { BoardService } from './dashboard/board.service.js';
+import { RepWatchService } from './watch/rep-watch.service.js';
+import { DashboardService } from './dashboard/dashboard.service.js';
+import { JournalService, type JournalRenderer } from './journal/journal.service.js';
+import { ReconciliationService } from './reconciliation/reconciliation.service.js';
+import { M6DeadlineService } from './deadlines/deadlines.service.js';
+import { registerM6Subscriptions } from './deadlines/subscriptions.js';
+import { OutageService } from './outages/outage.service.js';
 import { OffCesgChannelService } from './channels/off-cesg.service.js';
 import { ChannelConfigService } from './channels/channel-config.service.js';
 import type { PackageRuleset } from './packages/validator.js';
@@ -37,6 +45,10 @@ export interface M6ServiceDeps {
   transport?: As2Transport;
   /** Transport courriel (absent : désactivé, aucun envoi réel, QO-52). */
   emailTransport?: EmailTransport;
+  faxTransport?: FaxTransport;
+  journalRenderer?: JournalRenderer;
+  /** Faux : aucun abonnement au bus (essais). */
+  subscribe?: boolean;
   /** Contexte du système (travailleur, récepteur AS2). */
   systemContext: () => RequestContext;
 }
@@ -58,6 +70,13 @@ export interface M6Services {
   validation: ValidationService;
   offCesg: OffCesgChannelService;
   channelConfig: ChannelConfigService;
+  outages: OutageService;
+  deadlineService: M6DeadlineService;
+  reconciliation: ReconciliationService;
+  journal: JournalService;
+  board: BoardService;
+  dashboard: DashboardService;
+  repWatch: RepWatchService;
 }
 
 /** Construit les services de M6. */
@@ -92,13 +111,31 @@ export function createM6Services(deps: M6ServiceDeps): M6Services {
   const manual = new ManualTransmissionService(deps.platform, deps.store, acks);
   const profile = new ProfileService(deps.platform, deps.store, options);
   const dossiers = new DossierService(deps.platform, deps.store);
-  const offCesg = new OffCesgChannelService(deps.platform, deps.store, deps.emailTransport);
+  const offCesg = new OffCesgChannelService(
+    deps.platform,
+    deps.store,
+    deps.emailTransport,
+    deps.faxTransport,
+  );
   transmissions.onManual({
     prepare: (tctx, t) => offCesg.prepare(tctx, t),
-    after: (ctx, id) => offCesg.trySendEmail(ctx, id),
+    after: async (ctx, id) => (await offCesg.trySendEmail(ctx, id)) || offCesg.trySendFax(ctx, id),
   });
   const channelConfig = new ChannelConfigService(deps.platform, deps.store);
+  const outages = new OutageService(deps.platform, deps.store, transmissions);
+  const deadlineService = new M6DeadlineService(deps.platform, deps.store);
+  for (const s of [submissions, acks, manual, offCesg]) s.setDeadlineHooks(deadlineService);
+  if (deps.subscribe !== false) registerM6Subscriptions(deps.platform, deadlineService);
+  const reconciliation = new ReconciliationService(deps.platform, deps.store);
+  const journal = new JournalService(deps.platform, deps.store, deps.journalRenderer);
   return {
+    deadlineService,
+    board: new BoardService(deps.platform, deps.store),
+    dashboard: new DashboardService(deps.platform, deps.store),
+    repWatch: new RepWatchService(deps.platform, deps.store),
+    reconciliation,
+    journal,
+    outages,
     channelConfig,
     offCesg,
     rep,

@@ -30,6 +30,7 @@ import type {
   ContactRow,
   DossierIdRequestRow,
   OutageRow,
+  RepVersionRow,
   ReconciliationRow,
   ValidationFindingRow,
   ValidationRunRow,
@@ -154,6 +155,9 @@ export interface M6Store {
   getOutage(id: UUID): Promise<OutageRow | undefined>;
   saveOutage(tctx: TxRequestContext, row: OutageRow): Promise<void>;
 
+  listRepVersions(): Promise<RepVersionRow[]>;
+  insertRepVersion(tctx: TxRequestContext, row: RepVersionRow): Promise<void>;
+
   listReconciliations(): Promise<ReconciliationRow[]>;
   getReconciliation(id: UUID): Promise<ReconciliationRow | undefined>;
   saveReconciliation(tctx: TxRequestContext, row: ReconciliationRow): Promise<void>;
@@ -182,6 +186,7 @@ type Tables = {
   runs: Map<UUID, ValidationRunRow>;
   findings: Map<UUID, ValidationFindingRow>;
   outages: Map<UUID, OutageRow>;
+  repVersions: Map<UUID, RepVersionRow>;
   reconciliations: Map<UUID, ReconciliationRow>;
 };
 
@@ -205,6 +210,7 @@ export class InMemoryM6Store implements M6Store {
     runs: new Map(),
     findings: new Map(),
     outages: new Map(),
+    repVersions: new Map(),
     reconciliations: new Map(),
   };
 
@@ -515,6 +521,14 @@ export class InMemoryM6Store implements M6Store {
     this.put(tctx, 'findings', id, { ...f, ...accepted });
   }
 
+  async listRepVersions() {
+    return this.values('repVersions').sort(
+      (a, b) => a.observedAt.getTime() - b.observedAt.getTime(),
+    );
+  }
+  async insertRepVersion(tctx: TxRequestContext, row: RepVersionRow) {
+    this.put(tctx, 'repVersions', row.id, row);
+  }
   async listOutages() {
     return this.values('outages').sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime());
   }

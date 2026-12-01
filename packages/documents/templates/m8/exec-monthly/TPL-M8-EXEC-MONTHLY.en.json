@@ -1,0 +1,76 @@
+{
+  "code": "TPL-M8-EXEC-MONTHLY",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": false,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": { "level": 1 },
+        "content": [{ "type": "text", "text": "Monthly executive report — statistics" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Month: " },
+          { "type": "mergeField", "attrs": { "key": "report.periodMonth" } },
+          { "type": "text", "text": " — snapshot: " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.number" } }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "1. Compliance summary (E3)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "report.compliance" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "2. Highlights by product (E1)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "report.products" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "3. Protocols (E2)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "report.protocols" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "4. Authorizations" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "See the monthly authorizations report (M5), not duplicated here (QO-M8-03)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Small numbers are masked (“< N”) according to the privacy officer's threshold.",
+            "marks": [{ "type": "italic" }]
+          }
+        ]
+      }
+    ]
+  }
+}

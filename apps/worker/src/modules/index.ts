@@ -14,6 +14,7 @@ import { m2WorkerModule } from './m2.js';
 import { m3WorkerModule } from './m3.js';
 import { m4WorkerModule } from './m4.js';
 import { m5WorkerModule } from './m5.js';
+import { m8WorkerModule } from './m8.js';
 
 /** Ce que le travailleur fournit à une fabrique de module. */
 export interface WorkerModuleContext {
@@ -45,6 +46,7 @@ export const WORKER_MODULES: readonly WorkerModuleFactory[] = [
   m3WorkerModule,
   m4WorkerModule,
   m5WorkerModule,
+  m8WorkerModule,
 ];
 
 /** Construit les tâches de fond des modules métier. */

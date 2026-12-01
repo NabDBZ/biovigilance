@@ -59,8 +59,7 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
     order: 50,
   },
   // Entrée principale de chaque module : permission réelle de l'API lue par son écran principal
-  // (INT-FINAL ; remplace les permissions provisoires `<m>.nav.view`). M6 (soumissions) et M8
-  // (statistiques) n'ont pas encore d'écran : aucune entrée tant qu'ils n'en ont pas.
+  // (INT-FINAL ; remplace les permissions provisoires `<m>.nav.view`).
   { module: 'm1', href: '/pv/cases', labelKey: 'm1.nav.main', requiredPermission: 'm1.case.read' },
   { module: 'm2', href: '/m2', labelKey: 'm2.nav.main', requiredPermission: 'm2.dashboard.read' },
   { module: 'm3', href: '/m3', labelKey: 'm3.nav.main', requiredPermission: 'm3.source.read' },
@@ -76,6 +75,18 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
     href: '/quality',
     labelKey: 'm7.nav.main',
     requiredPermission: 'm7.validation.read',
+  },
+  {
+    module: 'm6',
+    href: '/submissions',
+    labelKey: 'm6.nav.main',
+    requiredPermission: 'm6.dashboard.read',
+  },
+  {
+    module: 'm8',
+    href: '/stats',
+    labelKey: 'm8.nav.main',
+    requiredPermission: 'm8.dashboard.read',
   },
   {
     module: 'm0',

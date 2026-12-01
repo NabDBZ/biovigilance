@@ -1,0 +1,1233 @@
+{
+  "dashboard": "products",
+  "asOf": "2027-03-01T05:00:00.000Z",
+  "sections": [
+    {
+      "section": "e1a",
+      "metrics": [
+        {
+          "definition": {
+            "code": "KPI-M8-001",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "0f7ac7740597b75efb57ee1286816fcb24e4a64673f81a2e223711781834dd34",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-002",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "5853160d025ff85146169fe2300e97f122e0159a146d2a39e4bcb97da9139c64",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "serious",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "non_serious",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-003",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "651c509932eb49a48e4d3faf523dc8a6e92ad58ddd6aba127d0d8a80c1d2b1d8",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-004",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "7ccc6b9d1101c358fee0410b90b96c553607e17ce2509e7f2e436bc01f115db7",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "source:literature",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "source:spontaneous",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "source:study",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "country:CA",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "country:FR",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "country:US",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, true, true, true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-005",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "faec969f446862c33c6378dd207a8ce661495b239257b8e8af91b42fe0979669",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-006",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "1a6a879cdf7a8dc38ec59faba165c7b4edc8066a114b93cab7b482af274fb48a",
+            "unit": "rate_per_1000"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-007",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "c7b0f443e50fa8ea4b1d1b7bf185c19ea759cb19648813eccd705f927ba62187",
+            "unit": "rate_per_1000"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        }
+      ]
+    },
+    {
+      "section": "e1b",
+      "metrics": [
+        {
+          "definition": {
+            "code": "KPI-M8-010",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "9d22299e6269d9c335bfb57dba836aa60a0fd427aa6fddc488becbbec1c7d69f",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "open_validated",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "closed",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "open_not_validated",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-011",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "9416576c09306805e9651b2ad9c02e83183d3bd431b331ab939936d2d46f2d4f",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "detected",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "notified",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "median_delay_days",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 13,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-012",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "ee1af5ca3d488df6c7e06296125d48ad9487ede03e1943369c0811d88bfc06a2",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        }
+      ]
+    },
+    {
+      "section": "e1c",
+      "metrics": [
+        {
+          "definition": {
+            "code": "KPI-M8-020",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "6171186a639f4761e87dd2673306817473734cb5aa116180aa33acc5c6bea1df",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "received",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "closed",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "open_at_end",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-021",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "1e1631a0c4813adb7c37e1d8a14c5de49179a646055df17d49465ec2315cea29",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "I",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "II",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "III",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-022",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "3d6b025e8272ecfd8885385cc71b464eea34e349aad320eb7d1942bb26e3c31d",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "confirmed",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "resolved",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "median_duration_days",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 30,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "discontinuations",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, false, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-023",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "1fe6e8b80b83e306c378fa4a5a39189ba6e269ba8f3755bd2483582f9a204cd7",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "explained_loss",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "inventory_discrepancy",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "theft",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        }
+      ]
+    },
+    {
+      "section": "e1d",
+      "metrics": [
+        {
+          "definition": {
+            "code": "KPI-M8-030",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "03084f812c9b2492be20c5b5ca73a12654e359b416cffcec03bbeb5c74763197",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "in_review",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "issued",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-031",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "995dac50d32b3d14b422fe45b0af69190aaf765c51bb0a25d37e9e6e8ff3c972",
+            "unit": "days"
+          },
+          "series": [
+            {
+              "key": "median",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 2.5,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 10,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "max",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 10,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 30,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-032",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "4df33826bbf5005ff2ea6da9afd48fae016215938dc73adf2d2cc2ab43cc6d93",
+            "unit": "ratio"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-033",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "293429a47e160f93fc54e38f3038e0cb962951b6aa16340973882c440eef8170",
+            "unit": "cad"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 4500,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        }
+      ]
+    },
+    {
+      "section": "e1e",
+      "metrics": [
+        {
+          "definition": {
+            "code": "KPI-M8-034",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "1b89ad12901f3cef0bf60cfc0b99e0c1d0995cabb1926b61f89574cb95565375",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "units_sold",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 3000,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 1000,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "ramq_listed",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "generic_share",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, true, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "module": "m5",
+      "href": "/homologation/reports",
+      "labelKey": "m8.references.m5_monthly_report"
+    }
+  ]
+}

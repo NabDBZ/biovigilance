@@ -100,7 +100,7 @@ describe('manifeste M3 et lint des registres', () => {
       );
       for (const r of defaultRoles) expect(ROLE_CODES).toContain(r);
     }
-    expect(m3.M3_PERMISSIONS).toHaveLength(26);
+    expect(m3.M3_PERMISSIONS).toHaveLength(27);
     const codes = new Set(m3.M3_PERMISSION_CODES);
     const piiPaths = new Set<string>();
     for (const r of m3.M3_ROUTES) {

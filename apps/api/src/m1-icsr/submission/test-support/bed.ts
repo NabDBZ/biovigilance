@@ -301,11 +301,21 @@ export function createD2TestBed(
         if (!r.delivered) return;
       }
     },
+    asService: (...permissions: string[]) => {
+      const ctx = core.context({ actor: { roles: [] } });
+      for (const perm of permissions) (ctx.actor.permissions as Set<string>).add(perm);
+      return ctx;
+    },
     as: (...roles: string[]) => {
       const key = roles.sort().join(',');
       let ctx = users.get(key);
       if (!ctx) {
-        ctx = core.context({ actor: { roles } });
+        ctx = core.context({
+          actor: {
+            roles,
+            id: `0190a000-0000-7000-8000-${(0xb000 + users.size).toString(16).padStart(12, '0')}` as UUID,
+          },
+        });
         core.authz.registerUser({
           userId: ctx.actor.id,
           displayName: `SYNTH ${key}`,

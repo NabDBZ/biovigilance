@@ -1,0 +1,345 @@
+{
+  "dashboard": "compliance",
+  "asOf": "2027-03-01T05:00:00.000Z",
+  "sections": [
+    {
+      "section": "e3",
+      "metrics": [
+        {
+          "definition": {
+            "code": "KPI-M8-050",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "0cc4e0bd0a3ea3359bb1ac5e8d2b603632526212b92ad779e47635af3fdb1a84",
+            "unit": "ratio"
+          },
+          "series": [
+            {
+              "key": "regulatory:M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0.5,
+                  "numerator": 2,
+                  "denominator": 4,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": 1,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "regulatory:M4_RECALL_HC_INITIAL_24H",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": 1,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "internal",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0.5,
+                  "numerator": 1,
+                  "denominator": 2,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, false, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-051",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "67c66c335237e9f2b90becf35208c0f46f7cbd9248d293a9bd7065bb18633d40",
+            "unit": "hours"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 270,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 250,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-052",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "45cf4e27c2fb202e0b1ecad937dadb1a32fe39ad6d16aa7fc134019581d29dd8",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "missed",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 2,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "met_late",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 1,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-053",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "43c5dcd40ec4052e36f1baa2c1a229a0155383fafcc1255fc6d2054b86955992",
+            "unit": "ratio"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0.166667,
+                  "numerator": 1,
+                  "denominator": 6,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": 4,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-054",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "b4a63a0c972cf25b4c50c03cba9fd85512a1debe360005178d1fa3ecbaafe2ea",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "open",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 3,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 1,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "median_age_days",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 5,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 4,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-055",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "4304d79c883dfe3c749265442fcb9924e5be532b5ba61dc3b970d85c479349e4",
+            "unit": "ratio"
+          },
+          "series": [
+            {
+              "key": "GVP-01",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0.9,
+                  "numerator": 9,
+                  "denominator": 10,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "GVP-02",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0.75,
+                  "numerator": 3,
+                  "denominator": 4,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        }
+      ]
+    }
+  ],
+  "references": []
+}
