@@ -94,7 +94,8 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-const INPUT = 'rounded-md border border-border bg-background px-2 py-1';
+const INPUT =
+  'min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus';
 const BUTTON = 'w-fit rounded-md border border-border px-4 py-2 disabled:opacity-60';
 
 /** Date-heure locale (champ `datetime-local`) → ISO UTC. */

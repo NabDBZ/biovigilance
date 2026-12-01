@@ -70,7 +70,7 @@ export function RegistrationDashboard() {
           id={`${id}-scenario`}
           value={scenario}
           onChange={(e) => setScenario(e.target.value as M5Scenario)}
-          className="w-40 rounded-md border border-border-strong bg-background px-2 py-1"
+          className="w-40 min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           {M5_SCENARIOS.map((s) => (
             <option key={s} value={s}>
@@ -103,13 +103,15 @@ export function RegistrationDashboard() {
                 .map((k) => (
                   <li
                     key={k.code}
-                    className="rounded-md border border-border-strong p-3"
+                    className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4 shadow-card"
                     data-testid={`kpi-${k.code}`}
                   >
                     <p className="text-xs text-muted-foreground">
                       {tk(k.code as 'AUTH_IN_REVIEW')}
                     </p>
-                    <p className="text-xl font-semibold">{k.value}</p>
+                    <p className="font-display text-3xl font-semibold text-primary-strong tabular-nums">
+                      {k.value}
+                    </p>
                   </li>
                 ))}
             </ul>

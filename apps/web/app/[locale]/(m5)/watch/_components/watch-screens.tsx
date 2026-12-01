@@ -42,7 +42,8 @@ export function severityTone(s: M5Severity): BadgeTone {
         : 'neutral';
 }
 
-const field = 'rounded-md border border-border-strong bg-background px-2 py-1';
+const field =
+  'min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 /** Écran E7 « Veille concurrentielle par molécule ». */
 export function WatchScreen() {

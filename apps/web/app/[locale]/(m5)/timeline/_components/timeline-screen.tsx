@@ -77,7 +77,7 @@ export function TimelineScreen() {
           id={`${id}-sc`}
           value={scenario}
           onChange={(e) => setScenario(e.target.value as M5Scenario)}
-          className="w-40 rounded-md border border-border-strong bg-background px-2 py-1"
+          className="w-40 min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           {M5_SCENARIOS.map((s) => (
             <option key={s} value={s}>
@@ -182,7 +182,7 @@ export function TimelineScreen() {
       {list.length > 0 ? (
         <form
           onSubmit={submit}
-          className="flex flex-col gap-2 rounded-md border border-border-strong p-4"
+          className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5 shadow-card"
           aria-labelledby={`${id}-form`}
         >
           <h2 id={`${id}-form`} className="font-display text-xl font-semibold text-primary-strong">
@@ -194,7 +194,7 @@ export function TimelineScreen() {
           <select
             id={`${id}-m`}
             name="milestone"
-            className="rounded-md border border-border-strong bg-background px-2 py-1"
+            className="min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {list.map((m) => (
               <option key={m.id} value={m.id}>
@@ -210,7 +210,7 @@ export function TimelineScreen() {
             name="date"
             type="date"
             required
-            className="rounded-md border border-border-strong bg-background px-2 py-1"
+            className="min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
           <label htmlFor={`${id}-r`} className="text-sm font-medium">
             {t('form.reason')}
@@ -220,7 +220,7 @@ export function TimelineScreen() {
             name="reason"
             required
             minLength={3}
-            className="rounded-md border border-border-strong bg-background px-2 py-1"
+            className="min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
           <Button type="submit">{t('form.submit')}</Button>
           {message ? (
