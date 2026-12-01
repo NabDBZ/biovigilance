@@ -1501,5 +1501,14 @@
     "close": "Close the batch (transfer record)",
     "closed": "Batch closed; transfer record {id} created for QA signature.",
     "transferRecord": "Open the transfer record"
+  },
+  "privacy": {
+    "metaTitle": "Privacy — BioVigil",
+    "title": "Privacy",
+    "officerTitle": "Person in charge of the protection of personal information",
+    "name": "Name",
+    "contact": "Contact",
+    "notConfigured": "The person in charge of the protection of personal information has not yet been designated in BioVigil. Contact the system administration.",
+    "intro": "Personal information is encrypted at rest, masked by default and kept in Canada. Any access or rectification request goes to the person below."
   }
 }

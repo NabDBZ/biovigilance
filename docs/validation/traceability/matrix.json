@@ -72,30 +72,30 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 330,
+    "covered": 335,
     "failing": 0,
-    "uncovered": 18,
+    "uncovered": 13,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 12,
-    "confirmedWithAnyTest": 308,
-    "confirmedWithExecutableTest": 308
+    "derogated": 7,
+    "confirmedWithAnyTest": 313,
+    "confirmedWithExecutableTest": 313
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 53,
+      "covered": 58,
       "failing": 0,
-      "uncovered": 13,
+      "uncovered": 8,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 12,
-      "confirmedWithAnyTest": 50,
-      "confirmedWithExecutableTest": 50
+      "derogated": 7,
+      "confirmedWithAnyTest": 55,
+      "confirmedWithExecutableTest": 55
     },
     "m1": {
       "reqTotal": 43,
@@ -2569,9 +2569,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-053 Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-054",
@@ -2584,9 +2597,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-054 Scénario: Règles de conservation versionnées et approuvées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Règles de conservation versionnées et approuvées",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-055",
@@ -2599,9 +2625,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-055 Scénario: Inventaire des PII et des flux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Inventaire des PII et des flux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-056",
@@ -2614,9 +2653,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-056 Scénario: Signal d'incident de confidentialité potentiel",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Signal d'incident de confidentialité potentiel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-057",
@@ -2629,9 +2681,22 @@
       "sourceUrl": "[P39] ; [RIC]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-057 Scénario: Classe de conservation du registre des incidents",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Classe de conservation du registre des incidents",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-058",
@@ -2908,6 +2973,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-062 Scénario: Recherche par index aveugle pour une demande d’accès",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Recherche par index aveugle pour une demande d'accès",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/security/test/pii-crypto.test.ts::it::REQ-M0-062 : index aveugle déterministe, normalisé, propre au champ et à la clé",
           "type": "unit",
@@ -18978,6 +19055,114 @@
       "filePath": "apps/api/tests/acceptance/m0/audit-inspection.feature",
       "title": "Scénario: Revue de la piste d'audit",
       "reqCodes": ["REQ-M0-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-053 Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-053 Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "reqCodes": ["REQ-M0-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-054 Scénario: Règles de conservation versionnées et approuvées",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-054 Scénario: Règles de conservation versionnées et approuvées",
+      "reqCodes": ["REQ-M0-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-055 Scénario: Inventaire des PII et des flux",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-055 Scénario: Inventaire des PII et des flux",
+      "reqCodes": ["REQ-M0-055"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-056 Scénario: Signal d'incident de confidentialité potentiel",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-056 Scénario: Signal d'incident de confidentialité potentiel",
+      "reqCodes": ["REQ-M0-056"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-057 Scénario: Classe de conservation du registre des incidents",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-057 Scénario: Classe de conservation du registre des incidents",
+      "reqCodes": ["REQ-M0-057"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-062 Scénario: Recherche par index aveugle pour une demande d’accès",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-062 Scénario: Recherche par index aveugle pour une demande d’accès",
+      "reqCodes": ["REQ-M0-062"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Classe de conservation du registre des incidents",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Classe de conservation du registre des incidents",
+      "reqCodes": ["REQ-M0-057"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Inventaire des PII et des flux",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Inventaire des PII et des flux",
+      "reqCodes": ["REQ-M0-055"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "reqCodes": ["REQ-M0-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Recherche par index aveugle pour une demande d'accès",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Recherche par index aveugle pour une demande d'accès",
+      "reqCodes": ["REQ-M0-062"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Règles de conservation versionnées et approuvées",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Règles de conservation versionnées et approuvées",
+      "reqCodes": ["REQ-M0-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Signal d'incident de confidentialité potentiel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Signal d'incident de confidentialité potentiel",
+      "reqCodes": ["REQ-M0-056"]
     },
     {
       "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
