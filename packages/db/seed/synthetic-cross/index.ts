@@ -1,7 +1,8 @@
 /**
  * INT-01 — jeu synthétique commun aux démonstrations inter-modules (D2…), après
  * `seed/synthetic` : acteur système des tâches et du bus, comptes de service des modules
- * (`svc_m1_icsr`, `svc_m2_safety`, `svc_m3_literature`, `svc_m4_supply`, `svc_m7_quality` :
+ * (`svc_m1_icsr`, `svc_m2_safety`, `svc_m3_literature`, `svc_m4_supply`, `svc_m6_submissions`,
+ * `svc_m7_quality` :
  * permissions techniques nominatives seulement, **aucune signature**), nœud de classement des
  * messages E2B, licence RSD d'installation synthétique de Biomed (M4) et MedDRA de
  * démonstration (aucun code réel : plage 19999xxx chargée par l'API). Idempotent ; refusé en
@@ -89,6 +90,10 @@ export const M7_SERVICE_PERMISSIONS = [
   'core.deadline.read',
   'core.task.create',
 ] as const;
+/** Compte de service du travailleur de M6 (repli, rapprochement, veille REP : `POST /m6/jobs`). */
+export const M6_SERVICE_ACCOUNT_ID = '019acb00-0000-7000-9000-00000000a6c6';
+export const M6_SERVICE_ROLE = 'svc_m6_submissions';
+export const M6_SERVICE_PERMISSIONS = ['m6.transmission.read'] as const;
 /** Organisation Biomed du jeu `seed/synthetic`. */
 export const BIOMED_ORGANIZATION_ID = '019acb00-0000-7000-8000-000000000101';
 
@@ -121,6 +126,13 @@ export const SERVICE_ACCOUNTS = [
     key: 'm4_supply',
     email: 'm4-supply',
     permissions: M4_SERVICE_PERMISSIONS,
+  },
+  {
+    id: M6_SERVICE_ACCOUNT_ID,
+    role: M6_SERVICE_ROLE,
+    key: 'm6_submissions',
+    email: 'm6-submissions',
+    permissions: M6_SERVICE_PERMISSIONS,
   },
   {
     id: M7_SERVICE_ACCOUNT_ID,

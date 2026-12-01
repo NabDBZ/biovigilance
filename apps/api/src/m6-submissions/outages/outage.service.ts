@@ -129,7 +129,9 @@ export class OutageService {
         ? await this.p.deadlines.schedule(tctx, {
             rule: M6_FALLBACK_SWITCH.code,
             entity,
-            day0: this.p.clock.now().toISOString().slice(0, 10),
+            day0: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(
+              this.p.clock.now(),
+            ),
             day0At: this.p.clock.now().toISOString(),
             owner: { role: 'pv_head' },
           })

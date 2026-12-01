@@ -13,6 +13,7 @@ import { DashboardController } from './dashboard/dashboard.controller.js';
 import { ReconciliationController } from './reconciliation/reconciliation.controller.js';
 import { OutagesController } from './outages/outages.controller.js';
 import { OffCesgController } from './channels/channels.controller.js';
+import { M6JobsController } from './jobs/jobs.controller.js';
 
 /** Contrôleurs des lots suivants. */
 export const M6_EXTRA_CONTROLLERS: Type[] = [
@@ -24,4 +25,5 @@ export const M6_EXTRA_CONTROLLERS: Type[] = [
   ReconciliationController,
   DashboardController,
   RepWatchController,
+  M6JobsController,
 ];

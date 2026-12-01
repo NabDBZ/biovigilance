@@ -5,6 +5,8 @@
 - `seed/synthetic-cross` : nœuds de classement des documents générés par M2 (`PV-M2-*`), M3
   (`PV-M3-LITERATURE`) et M5 (`RA-M5-LEGACY`, `M5-REPORT-MONTHLY`), conservation 25 ans (valeur
   prudente) ; sans eux, la création du document d'un RSA échoue (`classificationUnknown`).
+- `seed/synthetic-cross` : compte de service `svc_m6_submissions` (travailleur de M6,
+  `m6.transmission.read` seulement).
 - `seed/synthetic-cross` appelle `seedM8` ; `seedM8` réutilise l'utilisateur système existant
   (clé unique émetteur et sujet) au lieu d'en créer un second (échec d'unicité).
 

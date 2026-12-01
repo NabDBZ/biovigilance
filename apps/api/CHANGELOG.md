@@ -14,6 +14,10 @@
   - INT-03 D5 exécuté sur la pile réelle (`tests/acceptance/m4/d3-d5-pile-reelle`) ;
   - M7 : `M7JobsHostModule` ré-exporte le module qualité ; sans cela l'API ne démarrait pas avec
     Redis (API d'agrégats de M7 pour M8 : `DashboardsService` introuvable) ;
+  - M6 : `POST /api/v1/m6/jobs/:job/run` (`M6JobsController`, compte de service ; tâches
+    `fallback_check`, `reconciliation`, `rep_watch_observe`, `rep_watch_manual`) ; preuve du jour 0
+    par défaut au montage (`M6_RECONCILIATION_DAILY` refusée sans elle) ; jour 0 HE de
+    `M6_FALLBACK_SWITCH` ;
   - M0 : `GET /users` ne renvoie que les rôles RBAC du contrat (les rôles techniques `svc_*` des
     comptes de service faisaient échouer la réponse en 400, écran E15).
 

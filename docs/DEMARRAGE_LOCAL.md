@@ -58,7 +58,8 @@ Autres options :
 Le montage est complet : M0 à M8 sont montés dans l'API, sans avertissement « non monté » ni
 « montage dégradé ». L'API agrégée de M1 est servie à M2 par la même API (`M2_M1_BASE_URL`,
 jeton du compte `svc_m2_safety`) : la compilation des RSA est possible. Le travailleur de M8 lit
-les agrégats des modules sous le compte `svc_m8_stats`.
+les agrégats des modules sous le compte `svc_m8_stats` ; celui de M6 (repli, rapprochement,
+veille REP du lundi) appelle l'API sous `svc_m6_submissions`.
 
 ### Données de démonstration (SYNTHÉTIQUE)
 
