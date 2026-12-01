@@ -67,7 +67,7 @@
 État inconnu pour P-01 à P-17 : à fournir par Biomed.
 
 ## Qualité de `main`
-2026-11-29 (nuit) : M1 à M7 montés réellement dans l'API ; **M2, M3, M5, M7 complets (aucune dérogation)** ; M4 57/61 ; couverture des REQ confirmés **267/320** ; barrière verte.
+2026-12-01 : **M0 à M8 complets** et montés sur la pile réelle ; **320/320 REQ confirmés couverts, 0 dérogation** (1294 tests) ; `pnpm dev:all` lance l'application complète avec données de démonstration synthétiques. En cours : INT-04 (version candidate 1.0.0-rc.1) et dossier de validation (brouillons, signatures Biomed requises).
 
 ## Blocages et risques
 | # | Sujet | Impact | Action attendue |
