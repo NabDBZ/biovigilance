@@ -110,7 +110,8 @@ describe.skipIf(!hasServices)('travailleur : démarrage et arrêt', () => {
       const ev = await prisma.eventOutbox.findFirst({ where: { name: 'core.deadline.missed' } });
       return Boolean(ev?.publishedAt);
     });
-    expect(ticks.some((m) => m === 1)).toBe(true);
+    // La base de test peut être partagée en CI : au moins notre manquement est compté.
+    expect(ticks.some((m) => m >= 1)).toBe(true);
     // Escalades notifiées en interne au pv_head actif (pont des notifications, M0-47).
     await waitFor(
       async () => (await prisma.notification.count({ where: { recipientId: PV_HEAD } })) >= 2,

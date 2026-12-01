@@ -23,13 +23,14 @@ jobs:
       DATABASE_URL: postgresql://biovigil:biovigil@localhost:5432/biovigil_test
       TEST_DATABASE_URL: postgresql://biovigil:biovigil@localhost:5432/biovigil_test
       REDIS_URL: redis://localhost:6379
+      PG_BIN: /usr/lib/postgresql/16/bin
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - name: LibreOffice (moteur PDF/A de dev, tests de rendu)
-        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-writer-nogui
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-writer-nogui postgresql-client-16
       - run: pnpm install --frozen-lockfile
       - name: Formatage
         run: pnpm format:check
