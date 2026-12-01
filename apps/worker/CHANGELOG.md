@@ -1,5 +1,12 @@
 # Changelog — @biovigil/worker
 
+## Non publié — INT-FINAL : M6 dans `WORKER_MODULES`
+
+- `modules/m6.ts` : repli (5 min), rapprochement de la veille (dès 06 h HE), veille des versions
+  REP (chaque lundi HE, aucune lecture réseau : tâche de vérification manuelle) par
+  `POST /api/v1/m6/jobs/:job/run` (`M6JobsClient`, compte `svc_m6_submissions`) ; non démarré sans
+  `M6_INTERNAL_API_URL` et `M6_WORKER_SERVICE_TOKEN`. La file d'envoi reste dans l'API.
+
 ## Non publié — M8-05 (lecture des API d'agrégats)
 
 - `src/m8/pull/` : client HTTP des API d'agrégats (contrats stricts, refus de toute dimension

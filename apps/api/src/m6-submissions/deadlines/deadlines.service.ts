@@ -15,7 +15,12 @@
  *
  * @packageDocumentation
  */
-import type { RequestContext, TxRequestContext, UUID } from '@biovigil/contracts';
+import {
+  BiovigilError,
+  type RequestContext,
+  type TxRequestContext,
+  type UUID,
+} from '@biovigil/contracts';
 import { M6_CUTOFF_RISK, M6_PORTAL_PROOF, M6_SHORTAGES_PASSWORD } from '@biovigil/contracts/m6';
 import { audit, m6Fail, m6Ref, write, type M6Platform } from '../common/platform.js';
 import type { SubmissionRow } from '../store/model.js';
@@ -94,10 +99,22 @@ export class M6DeadlineService implements M6DeadlineHooks {
     const open = await this.openCutoff(s);
     // Jour 0 de la règle = date HE de l'échéance amont : pas de lecture de l'échéance d'un autre module.
     if (!open || deemed > open.day0) return;
-    await this.p.deadlines.markMet(tctx, open.id, {
-      kind: 'entity_state',
-      ref: `submission:${s.id}:deemed_receipt:${deemed}`,
-    });
+    try {
+      await this.p.deadlines.markMet(tctx, open.id, {
+        kind: 'entity_state',
+        ref: `submission:${s.id}:deemed_receipt:${deemed}`,
+      });
+    } catch (error) {
+      // Le moteur de M0 refuse un respect antérieur au jour 0 (date de l'échéance amont) : la
+      // réception de l'accusé ne doit pas échouer pour autant (pile réelle, INT-FINAL ; demande de
+      // contrat `2026-12-01-int-m6-preuve-envoi-manuel` §2). L'échéance reste ouverte.
+      if (
+        !(error instanceof BiovigilError) ||
+        error.i18nKey !== 'errors.deadlines.met_at_before_day0'
+      ) {
+        throw error;
+      }
+    }
   }
 
   /** Respect de `M6_PORTAL_PROOF` au dépôt de la preuve. */

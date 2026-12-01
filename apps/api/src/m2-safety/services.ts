@@ -4,7 +4,11 @@
  * @packageDocumentation
  */
 import type { UUID } from '@biovigil/contracts';
-import { corePresentationDinStatusChanged, icsrMeddraVersionActivated } from '@biovigil/contracts';
+import {
+  coreDocumentVersionStatusChanged,
+  corePresentationDinStatusChanged,
+  icsrMeddraVersionActivated,
+} from '@biovigil/contracts';
 import { literaturePeriodSummaryReady } from '@biovigil/contracts/m3';
 import type { M1CasePort } from './adapters/m1/m1-client.js';
 import type { M3LiteraturePort } from './adapters/m3/m3-client.js';
@@ -185,6 +189,19 @@ export function registerM2Subscriptions(
         from: evt.payload.from,
         to: evt.payload.to,
       });
+    },
+  );
+  platform.events.subscribe(
+    'm2.document_status',
+    coreDocumentVersionStatusChanged,
+    async (evt, tctx) => {
+      if (evt.payload.module !== 'm2' || evt.payload.to !== 'signed') return;
+      await services.reports.onDocumentSigned(
+        tctx,
+        evt.payload.documentId as UUID,
+        evt.payload.versionId as UUID,
+        evt.payload.hashSha256,
+      );
     },
   );
   platform.events.subscribe(

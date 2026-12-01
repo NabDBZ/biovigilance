@@ -65,7 +65,11 @@ export const SERVICE_ACCOUNT_ENV: Readonly<
     token: ['M4_SERVICE_TOKEN', 'M4_WORKER_TOKEN'],
     apiUrl: ['M4_M6_BASE_URL', 'M4_API_BASE_URL'],
   },
+  // M6 : tâches de fond du travailleur (`POST /m6/jobs/:job/run`).
+  svc_m6_submissions: { token: ['M6_WORKER_SERVICE_TOKEN'], apiUrl: ['M6_INTERNAL_API_URL'] },
   svc_m7_quality: { id: ['M7_SERVICE_ACCOUNT_ID'] },
+  // M8 : le travailleur lit les agrégats des modules par l'API (compte `svc_m8_stats`).
+  svc_m8_stats: { token: ['M8_WORKER_SERVICE_TOKEN'], apiUrl: ['M8_INTERNAL_API_URL'] },
 };
 
 /** Jetons et variables des comptes de service ; l'environnement existant l'emporte. */

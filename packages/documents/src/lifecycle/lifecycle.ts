@@ -126,9 +126,13 @@ export class DocumentLifecycle {
       where: {
         userId,
         revokedAt: null,
-        approvedBy: { not: null },
+        // Comme l'autorisation (`PrismaAuthzService`) : seule une attribution de rôle privilégié
+        // attend une seconde approbation (04 §5.1) ; les autres sont actives dès leur création.
+        AND: [
+          { OR: [{ approvedBy: { not: null } }, { role: { privileged: false } }] },
+          { OR: [{ validTo: null }, { validTo: { gt: at } }] },
+        ],
         validFrom: { lte: at },
-        OR: [{ validTo: null }, { validTo: { gt: at } }],
         user: { status: 'active' },
       },
       select: { roleCode: true },

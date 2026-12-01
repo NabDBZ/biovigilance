@@ -25,6 +25,7 @@ import {
   type SignatureChallenge,
   type SignatureMeaning,
   type TxRequestContext,
+  type IsoInstant,
   type UUID,
   type VersionView,
 } from '@biovigil/contracts';
@@ -264,34 +265,75 @@ export class ReportWorkflowService {
         });
         return reportView(r);
       }
-      const final = await this.setStatus(
-        tctx,
-        r,
-        { status: 'final', finalVersionId: v.id },
-        'approved',
-        { signatureId: sig.id, versionHash: v.hashSha256 ?? '' },
+      return reportView(
+        await this.finalize(tctx, r, v, { id: sig.id, signedAt: sig.signedAt }, ctx.actor.id),
       );
-      for (const d of await this.p.deadlines.listForEntity(reportRef(r.id))) {
-        if (d.rule === 'M2_HC_ASR_FINALIZE_70D' && d.status !== 'met') {
-          await this.p.deadlines.markMet(tctx, d.id, {
-            kind: 'document_signed',
-            ref: `document_version:${v.id}`,
-            metAt: sig.signedAt,
-          });
-        }
-      }
-      await publish(this.p, tctx, safetyReportFinalized, {
-        reportId: r.id as UUID,
-        documentVersionId: v.id,
-        sigChangeConclusion: final.sigChangeConclusion,
-      });
-      await publish(this.p, tctx, safetyReportFinal, {
-        reportId: r.id as UUID,
-        occurredAt: final.updatedAt,
-        actorId: ctx.actor.id,
-      });
-      return reportView(final);
     });
+  }
+
+  /** `final` : version signée, échéance de 70 jours satisfaite, événements de finalisation. */
+  private async finalize(
+    tctx: TxRequestContext,
+    r: ReportRecord,
+    v: { id: UUID; hashSha256?: string | null },
+    sig: { id: UUID; signedAt: string },
+    actorId: UUID,
+  ): Promise<ReportRecord> {
+    const final = await this.setStatus(
+      tctx,
+      r,
+      { status: 'final', finalVersionId: v.id },
+      'approved',
+      { signatureId: sig.id, versionHash: v.hashSha256 ?? '' },
+    );
+    for (const d of await this.p.deadlines.listForEntity(reportRef(r.id))) {
+      if (d.rule === 'M2_HC_ASR_FINALIZE_70D' && d.status !== 'met') {
+        await this.p.deadlines.markMet(tctx, d.id, {
+          kind: 'document_signed',
+          ref: `document_version:${v.id}`,
+          metAt: sig.signedAt as IsoInstant,
+        });
+      }
+    }
+    await publish(this.p, tctx, safetyReportFinalized, {
+      reportId: r.id as UUID,
+      documentVersionId: v.id,
+      sigChangeConclusion: final.sigChangeConclusion,
+    });
+    await publish(this.p, tctx, safetyReportFinal, {
+      reportId: r.id as UUID,
+      occurredAt: final.updatedAt,
+      actorId,
+    });
+    return final;
+  }
+
+  /**
+   * Consommateur `m2.document_status` (`core.document_version.status_changed`) : sur la pile
+   * réelle, la version approuvée est rendue en PDF/A puis passe à `signed` après la signature
+   * `approved` (file de rendu de M0). Le rapport `in_review` dont la version courante devient
+   * `signed` avec une signature `approved` passe alors à `final` (INT-FINAL, D5).
+   */
+  async onDocumentSigned(
+    tctx: TxRequestContext,
+    documentId: UUID,
+    versionId: UUID,
+    hashSha256: string | undefined,
+  ) {
+    const [r] = await this.store.find('report', { documentId, status: 'in_review' });
+    if (!r) return;
+    const approved = (await this.p.esign.listForTarget({ documentVersionId: versionId })).find(
+      (s) => s.meaning === 'approved' && !s.invalidatedAt,
+    );
+    if (!approved) return;
+    // Version et empreinte de l'événement (le contexte système ne lit pas le dépôt documentaire).
+    await this.finalize(
+      tctx,
+      r,
+      { id: versionId, hashSha256: hashSha256 ?? null },
+      { id: approved.id, signedAt: approved.signedAt },
+      approved.signerUserId as UUID,
+    );
   }
 
   private async cancel(ctx: RequestContext, r: ReportRecord, reason: string | undefined) {

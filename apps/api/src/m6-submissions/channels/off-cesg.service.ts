@@ -344,8 +344,11 @@ export class OffCesgChannelService {
       ? await this.p.deadlines.schedule(tctx, {
           rule: M6_PORTAL_PROOF.code,
           entity,
-          day0: now.toISOString().slice(0, 10),
+          // Jour 0 en heure de l'Est (le moteur refuse un jour UTC différent de `day0At`).
+          day0: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(now),
           day0At: now.toISOString(),
+          // Preuve du jour 0 exigée par le moteur (pile réelle, INT-FINAL) : note sans PII.
+          day0Evidence: { note: `jour 0 : mise en file de la transmission ${t.id}` },
           owner: { role: owner },
         })
       : undefined;

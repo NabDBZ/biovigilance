@@ -1,13 +1,11 @@
 # language: fr
-# INT-03 — Démo D5 (non exécutable à ce jour : voir docs/demos/D3-D5/README.md).
+# INT-03 — Démo D5 sur la pile réelle : apps/api/tests/acceptance/m4/d3-d5-pile-reelle.
 Fonctionnalité: Rapport de synthèse annuel compilé depuis M1 et M3
 
-  # Exigence à étiqueter quand le scénario sera exécutable (M2 : RSA).
+  @REQ-M2-001 @REQ-M2-007 @REQ-M2-020
   Scénario: D5 — RSA compilé et signé par le PSQ
-    Étant donné des cas M1 et une synthèse de période M3 pour la substance de référence
+    Étant donné un calendrier approuvé dont la DLP est passée et le MedDRA activé par M1
     Quand M2 compile le RSA de la période
-    Alors la compilation lit l'API agrégée de M1 et la synthèse de M3 (jamais leurs bases)
-    Quand le PSQ signe le RSA
-    Alors M2 le soumet à M6 et marque son échéance "met" à l'envoi consigné
-
-  # Bloqué : M1 ne sert pas `GET /api/v1/m1/aggregate/cases` (compilation refusée par M2).
+    Alors la compilation lit l'API agrégée de M1 par HTTP et la synthèse de M3 (jamais leurs bases)
+    Quand l'auteur, puis les PSQ medical_reviewer et pv_head signent le RSA
+    Alors le PDF/A signé fait passer le RSA à "final" et l'échéance de 70 jours est "met"

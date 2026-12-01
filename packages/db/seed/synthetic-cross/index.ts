@@ -1,7 +1,8 @@
 /**
  * INT-01 — jeu synthétique commun aux démonstrations inter-modules (D2…), après
  * `seed/synthetic` : acteur système des tâches et du bus, comptes de service des modules
- * (`svc_m1_icsr`, `svc_m2_safety`, `svc_m3_literature`, `svc_m4_supply`, `svc_m7_quality` :
+ * (`svc_m1_icsr`, `svc_m2_safety`, `svc_m3_literature`, `svc_m4_supply`, `svc_m6_submissions`,
+ * `svc_m7_quality` :
  * permissions techniques nominatives seulement, **aucune signature**), nœud de classement des
  * messages E2B, licence RSD d'installation synthétique de Biomed (M4) et MedDRA de
  * démonstration (aucun code réel : plage 19999xxx chargée par l'API). Idempotent ; refusé en
@@ -22,6 +23,7 @@ import pg from 'pg';
 import { seedM2 } from '../m2/index.js';
 import { seedM3Sources } from '../m3/index.js';
 import { seedM5Sources } from './m5-sources.js';
+import { seedM8 } from '../m8/index.js';
 
 /** Acteur système (bus, travailleur, récepteurs : `SYSTEM_ACTOR_ID` de `@biovigil/events`). */
 export const SYSTEM_USER_ID = '00000000-0000-7000-8000-000000000001';
@@ -88,6 +90,10 @@ export const M7_SERVICE_PERMISSIONS = [
   'core.deadline.read',
   'core.task.create',
 ] as const;
+/** Compte de service du travailleur de M6 (repli, rapprochement, veille REP : `POST /m6/jobs`). */
+export const M6_SERVICE_ACCOUNT_ID = '019acb00-0000-7000-9000-00000000a6c6';
+export const M6_SERVICE_ROLE = 'svc_m6_submissions';
+export const M6_SERVICE_PERMISSIONS = ['m6.transmission.read'] as const;
 /** Organisation Biomed du jeu `seed/synthetic`. */
 export const BIOMED_ORGANIZATION_ID = '019acb00-0000-7000-8000-000000000101';
 
@@ -122,6 +128,13 @@ export const SERVICE_ACCOUNTS = [
     permissions: M4_SERVICE_PERMISSIONS,
   },
   {
+    id: M6_SERVICE_ACCOUNT_ID,
+    role: M6_SERVICE_ROLE,
+    key: 'm6_submissions',
+    email: 'm6-submissions',
+    permissions: M6_SERVICE_PERMISSIONS,
+  },
+  {
     id: M7_SERVICE_ACCOUNT_ID,
     role: M7_SERVICE_ROLE,
     key: 'm7_quality',
@@ -131,6 +144,19 @@ export const SERVICE_ACCOUNTS = [
 ] as const;
 /** Nœud de classement des messages E2B déposés par M1. */
 export const E2B_CLASSIFICATION_CODE = 'PV-04-E2B';
+
+/** Nœuds de classement des documents générés par les modules (code, titre FR, titre EN). */
+export const MODULE_CLASSIFICATIONS: readonly (readonly [string, string, string])[] = [
+  ['PV-M2-REPORTS', 'Rapports périodiques (RSA, RSSP)', 'Periodic reports (ASR, PSUR)'],
+  ['PV-M2-NOTICES', 'Avis de changement important', 'Significant change notices'],
+  ['PV-M2-MEETINGS', 'Réunions d’innocuité', 'Safety meetings'],
+  ['PV-M2-RMP', 'Plans de gestion des risques', 'Risk management plans'],
+  ['PV-M2-HPRC', 'Communications aux professionnels', 'Health professional communications'],
+  ['PV-M2-INSPECTION', 'Dossiers d’inspection de M2', 'M2 inspection files'],
+  ['PV-M3-LITERATURE', 'Veille bibliographique', 'Literature monitoring'],
+  ['RA-M5-LEGACY', 'Documents réglementaires antérieurs', 'Legacy regulatory documents'],
+  ['M5-REPORT-MONTHLY', 'Rapports mensuels d’homologation', 'Monthly registration reports'],
+];
 const ISSUER = 'urn:biovigil:internal';
 
 /** Amorce le jeu commun (idempotent). */
@@ -215,6 +241,22 @@ export async function seedSyntheticCross(prisma: PrismaClient): Promise<void> {
         defaultConfidentiality: 'confidential',
       },
     });
+    // INT-FINAL : nœuds de classement des documents générés par M2, M3 et M5 (sans eux, le dépôt
+    // documentaire refuse `classificationUnknown` sur la pile réelle). Conservation la plus longue
+    // (25 ans, valeur prudente) tant que leur classe n'est pas fixée par le plan de classement.
+    for (const [code, titleFr, titleEn] of MODULE_CLASSIFICATIONS) {
+      await tx.classificationNode.upsert({
+        where: { code },
+        update: {},
+        create: {
+          code,
+          titleFr,
+          titleEn,
+          defaultRetentionClass: 'PV_RECORDS_25Y',
+          defaultConfidentiality: 'confidential',
+        },
+      });
+    }
     // M4 (INT-03) : classe de conservation, nœud de classement et licence RSD d'installation.
     await tx.retentionClass.upsert({
       where: { code: M4_RETENTION_CLASS },
@@ -268,6 +310,8 @@ async function main(): Promise<void> {
     // Référentiels des modules (autorités étrangères de M2, sources bibliographiques de M3).
     await seedM2(prisma);
     await seedM5Sources(prisma);
+    // M8 : compte de service `svc_m8_stats` et nœud de classement `M8-STATS`.
+    await seedM8(prisma);
     const sql = new pg.Client({ connectionString: process.env.DATABASE_URL });
     await sql.connect();
     try {

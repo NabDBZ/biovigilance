@@ -55,10 +55,19 @@ Autres options :
 
 ### Avertissements au démarrage
 
-Le montage est complet : M0 à M7 sont montés dans l'API, sans avertissement « non monté » ni
+Le montage est complet : M0 à M8 sont montés dans l'API, sans avertissement « non monté » ni
 « montage dégradé ». L'API agrégée de M1 est servie à M2 par la même API (`M2_M1_BASE_URL`,
-jeton du compte `svc_m2_safety`) : la compilation des RSA est possible. M8 (statistiques) n'a
-encore que ses contrats ; il n'est pas monté.
+jeton du compte `svc_m2_safety`) : la compilation des RSA est possible. Le travailleur de M8 lit
+les agrégats des modules sous le compte `svc_m8_stats` ; celui de M6 (repli, rapprochement,
+veille REP du lundi) appelle l'API sous `svc_m6_submissions`.
+
+### Données de démonstration (SYNTHÉTIQUE)
+
+Au démarrage, `dev:all` charge le MedDRA **fictif** 29.1 (codes 19999xxx, non actif) puis crée,
+par l'API réelle et une seule fois par module, des données marquées `SYNTHÉTIQUE` : deux SOP (une
+en revue), deux cas M1, un signal M2, deux stratégies M3, une plainte et une pénurie M4, une
+autorisation M5, un changement et une déviation M7. `--no-demo` les désactive. Les soumissions
+(M6) et les statistiques (M8) se remplissent à partir des parcours ci-dessous.
 
 Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,
 aucune transmission réelle). `dev:all` les affiche en information :
@@ -131,7 +140,35 @@ Les adresses de courriel sont fictives (`<rôle>@example.test`).
 5. Le travailleur traite les rappels et escalades d'échéances et les notifications. Il ancre aussi
    la piste d'audit chaque heure et la vérifie chaque jour à 02:00 (heure de l'Est).
 
-## 6. Tests
+## 6. Parcours de test par module
+
+Connexion : http://localhost:3000/fr, puis « Se connecter » et le compte indiqué chez l'émetteur.
+Pour changer de compte : menu utilisateur, « Se déconnecter ». Une signature demande une
+réauthentification : choisissez de nouveau le même compte.
+
+| Module | Compte | Écran | Quoi cliquer | Résultat attendu |
+|---|---|---|---|---|
+| M0 Accueil | `qa` | `/fr` | Widgets « À faire aujourd'hui », « À signer », indicateurs AQ | La SOP `SYNTHÉTIQUE` en revue apparaît à signer |
+| M0 Documents | `qa` | `/fr/documents` | Ouvrir la SOP « réception des cas », « Signer » (reviewed) | Étape `reviewed` signée ; `pv_head` approuve ensuite (parcours D1, §5) |
+| M0 Tâches, échéances | `qa` | `/fr/tasks`, `/fr/deadlines` | Filtrer par module | Tâche et échéance `CORE_SIGNATURE_STEP` de la SOP |
+| M0 Recherche | `pv_specialist` | `/fr/search` | Chercher « SYNTHÉTIQUE » | Les deux SOP ; aucun document inaccessible |
+| M0 Référentiels | `regulatory_affairs` | `/fr/referentials` | Produits, puis une fiche | 10 produits fictifs (DIN 9900000x), historique |
+| M0 Audit | `read_only_auditor` | `/fr/audit` | Filtrer par entité | Événements des données de démonstration |
+| M0 Inspection | `qa` | `/fr/inspection` | « Nouvelle session » | Session pour un inspecteur `read_only_auditor` |
+| M0 Administration | `admin_system` | `/fr/admin/users`, `/fr/admin/system` | Liste des comptes, inventaire | Comptes synthétiques et de service ; versions |
+| M1 Cas | `pv_specialist` | `/fr/pv/cases` | Ouvrir un cas `SYNTHÉTIQUE`, compléter, « Triage » | Échéances M1 à la minute ; PII masquées |
+| M1 Réception | `pv_specialist` | `/fr/pv/intake` | Nouveau formulaire, validité | Jour 0 et cas créé |
+| M2 Tableau de bord | `pv_specialist` | `/fr/m2` | Signal `SYNTHÉTIQUE`, puis validation (PSQ `pv_head`) | Signal validé et signé |
+| M2 RSA | `pv_specialist` puis `medical_reviewer`, `pv_head` | `/fr/m2`, puis un rapport | Compiler, document, conclusion, signer | RSA `final` après le PDF/A (démo D5) |
+| M3 Veille | `pv_specialist` | `/fr/m3`, `/fr/m3/strategies` | Ouvrir une stratégie brouillon, la soumettre | Stratégie en approbation (PSQ) |
+| M4 Approvisionnement | `qa` | `/fr/m4` | Plainte et pénurie `SYNTHÉTIQUE` ; « Nouvelle ERS » | Échéances M4 ; ERS signée → rappel (démo D3) |
+| M4 RSD | `qp_rsd` | `/fr/m4/rsd` | « Nouvel incident » | Échéances police 24 h et ministre 72 h (démo D4) |
+| M5 Homologation | `regulatory_affairs` | `/fr/registration` | Autorisation `SYNTHÉTIQUE`, transitions | Jalons et échéances M5 |
+| M6 Soumissions | `regulatory_affairs` | `/fr/submissions` | Ouvrir une soumission issue de M4, assembler, signer, transmettre | Paquet signé ; envoi manuel consigné ; échéance `met` |
+| M7 Qualité | `qa` | `/fr/quality` | Changement et déviation `SYNTHÉTIQUE` | Échéance d'enquête de 30 jours |
+| M8 Statistiques | `executive_reader` | `/fr/stats` | Tableau de bord | Indicateurs agrégés (sans PII) |
+
+## 7. Tests
 
 ```bash
 export TEST_DATABASE_URL=postgresql://biovigil:biovigil@localhost:5432/biovigil
@@ -147,11 +184,21 @@ pnpm --filter @biovigil/tools-dev test:e2e
 
 Si `pnpm dev:all` tourne déjà, le passage Playwright utilise la pile en cours (et sa base).
 
-## 7. Limites connues
+Test de fumée de l'application complète (10 comptes, écran principal de chaque module visible,
+aucune réponse 4xx/5xx ni erreur de console ; base jetable `biovigil_e2e_smoke`, ports 3712 à
+3715) :
+
+```bash
+pnpm --filter @biovigil/tools-dev exec playwright test -c ../../tests/e2e-cross/smoke-all --trace off
+```
+
+## 8. Limites connues
 
 - L'émetteur OIDC de développement remplace Entra ID. Entra ID réel n'est pas testé (P-05).
 - La conformité PDF/A n'est contrôlée que de façon minimale (veraPDF n'est pas installé).
 - La file des rendus PDF/A tourne dans le processus de l'API, pas dans le travailleur.
 - Le canal courriel des notifications est désactivé (QO-52). Les notifications restent internes.
-- Les routes `GET /templates` et `GET /merge-fields` ne sont pas encore dans l'API réelle. Les
-  écrans « nouveau document » qui en dépendent restent limités.
+- Le MedDRA chargé est fictif (`synthetic-not-meddra`) ; aucun fichier MSSO.
+- Plusieurs piles sur la même machine partagent Redis : les files nommées sans préfixe (rendus,
+  notifications, M4, M7) peuvent être consommées par une autre pile. Utilisez une seule pile à la
+  fois, ou des noms de file propres (`EVENTS_QUEUE_NAME`, `M7_JOBS_QUEUE_NAME`).

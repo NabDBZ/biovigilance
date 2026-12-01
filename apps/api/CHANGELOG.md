@@ -7,6 +7,19 @@
     bloquait toute création de déviation, de changement, de revue et d'activation de continuité) ;
   - M4 : la vue d'une plainte reste masquée si `core.pii.unmask` (motif exigé, M0 §4.1) n'est pas
     accordé, au lieu d'échouer en 403 à la création et à la lecture ;
+  - M2 : consommateur `m2.document_status` (déclaré, non implémenté) : le RSA passe à `final`
+    quand sa version approuvée devient `signed` (PDF/A asynchrone) ; `finalize` partagé ;
+  - M6 : `M6_PORTAL_PROOF` avec preuve du jour 0 et jour 0 en heure de l'Est ;
+  - M5 : preuve du jour 0 pour `M5_RSD_RENEWAL_PREP`, `M5_MONTHLY_REPORT`, `M5_REGCHANGE_COMMENT` ;
+  - INT-03 D5 exécuté sur la pile réelle (`tests/acceptance/m4/d3-d5-pile-reelle`) ;
+  - M7 : `M7JobsHostModule` ré-exporte le module qualité ; sans cela l'API ne démarrait pas avec
+    Redis (API d'agrégats de M7 pour M8 : `DashboardsService` introuvable) ;
+  - M6 : `POST /api/v1/m6/jobs/:job/run` (`M6JobsController`, compte de service ; tâches
+    `fallback_check`, `reconciliation`, `rep_watch_observe`, `rep_watch_manual`) ; preuve du jour 0
+    par défaut au montage (`M6_RECONCILIATION_DAILY` refusée sans elle) ; jour 0 HE de
+    `M6_FALLBACK_SWITCH` ; la réception d'un accusé n'échoue plus sur `M6_CUTOFF_RISK`
+    (`met_at_before_day0`, démo D2 rétablie ; demande de contrat
+    `2026-12-01-int-m6-preuve-envoi-manuel`) ;
   - M0 : `GET /users` ne renvoie que les rôles RBAC du contrat (les rôles techniques `svc_*` des
     comptes de service faisaient échouer la réponse en 400, écran E15).
 

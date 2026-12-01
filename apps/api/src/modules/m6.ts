@@ -36,6 +36,7 @@ import {
   type UUID,
 } from '@biovigil/contracts';
 import { M6_ROUTES } from '@biovigil/contracts/m6';
+import { M6_JOB_ROUTES } from '../m6-submissions/jobs/jobs.controller.js';
 import type { PrismaEventBus } from '@biovigil/events';
 import type { DocumentRepository } from '@biovigil/documents/repository';
 import { NodeDevAs2Transport, type As2Transport } from '@biovigil/gateway';
@@ -197,7 +198,15 @@ export class M6MountModule {
           documents: m0DocumentPort(documents),
           deadlines: {
             get: (_ctx, id) => deadlineById(deadlines, id),
-            schedule: (ctx, input) => deadlines.schedule('m6' as ModuleCode, ctx, input),
+            // Preuve du jour 0 exigée par le moteur : note sans PII par défaut (pile réelle,
+            // INT-FINAL ; même principe que M2, M4 et M7).
+            schedule: (ctx, input) =>
+              deadlines.schedule('m6' as ModuleCode, ctx, {
+                ...input,
+                day0Evidence: input.day0Evidence ?? {
+                  note: `${input.rule} : jour 0 = ${input.day0At ?? input.day0} (${input.entity.type} ${input.entity.id})`,
+                },
+              }),
             markMet: (ctx, id, evidence) =>
               deadlines.markMet('m6' as ModuleCode, ctx, id, evidence),
             listForEntity: (entity) => deadlines.listForEntity(entity),
@@ -246,7 +255,7 @@ export const m6Module: BusinessModuleFactory = (ctx) => {
   const every = Number(ctx.env.M6_DISPATCH_EVERY_MS ?? 2000);
   return {
     manifest: M6_MANIFEST,
-    routes: M6_ROUTES,
+    routes: [...M6_ROUTES, ...M6_JOB_ROUTES],
     nestModule: withAggregates(
       M6MountModule.forRoot({
         store: new PrismaM6Store(ctx.db),

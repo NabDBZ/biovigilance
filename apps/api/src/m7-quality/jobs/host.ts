@@ -133,6 +133,8 @@ export class M7JobsHostModule {
       module: M7JobsHostModule,
       imports: [quality],
       providers: [{ provide: OPTIONS, useValue: opts }, M7JobsHost],
+      // Ré-exporte le module qualité : l'API d'agrégats de M7 (M8) l'importe par ce module.
+      exports: [quality],
     };
   }
 }

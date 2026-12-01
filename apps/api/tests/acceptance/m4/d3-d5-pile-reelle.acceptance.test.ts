@@ -6,7 +6,9 @@
 // relais unique de l'outbox (rôle du travailleur), consommateurs de M4 dans l'API, M4 → M6 en
 // processus par le compte de service (INT-02), M6 en mode paquet (assemblage, signature
 // `submitted`, mise en file, envoi manuel consigné) ; M4 marque ses échéances `met` (INT-03).
-// D5 : voir `docs/demos/D3-D5/README.md` (compilation du RSA par M2 refusée : API agrégée de M1).
+// D5 : RSA compilé par M2 depuis l'API agrégée de M1 (HTTP, `M2_M1_BASE_URL`, compte
+// `svc_m2_safety`) et la synthèse de M3, signé par l'auteur puis les PSQ, `final` à la signature
+// du PDF/A (consommateur `m2.document_status`) ; voir `docs/demos/D3-D5/README.md`.
 // Aucune transmission réelle ; données 100 % synthétiques.
 import { execFile } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -27,6 +29,12 @@ import { M4_MANIFEST } from '../../../src/m4-recalls/common/manifest.js';
 import { canonicalJson, sha256Hex } from '../../../src/m4-recalls/common/platform.js';
 import { FULL_ANNEX_A } from '../../../src/m4-recalls/test-support/fixtures.js';
 import { M6_MANIFEST } from '../../../src/m6-submissions/common/manifest.js';
+import { M1_MANIFEST } from '@biovigil/contracts/m1';
+import { M2_MANIFEST } from '@biovigil/contracts/m2';
+import { buildVersionData, parseLanguageSet } from '../../../src/m1-icsr/meddra/distribution.js';
+import { syntheticMeddraZip } from '../../../src/m1-icsr/meddra/fixtures/synthetic.js';
+import { PrismaMeddraStore } from '../../../src/m1-icsr/meddra/prisma-store.js';
+import { readZip } from '../../../src/m1-icsr/meddra/zip.js';
 import { M6_TOKENS } from '../../../src/m6-submissions/common/tokens.js';
 import type { EnrollmentService } from '../../../src/m6-submissions/enrollments/enrollment.service.js';
 import { m6SystemContext } from '../../../src/modules/m6.js';
@@ -43,15 +51,25 @@ const FACILITY_LICENCE = '019acb00-0000-7000-9000-0000000a4f01';
 const CLASSIFICATION = 'QA-M4-SUPPLY';
 /** DIN fictif du jeu synthétique (Bio-Méthylphénidate ER 36 mg). */
 const DIN = '99000001';
-const ROLES = ['qa', 'regulatory_affairs', 'qp_rsd'] as const;
+const ROLES = [
+  'qa',
+  'regulatory_affairs',
+  'qp_rsd',
+  'pv_specialist',
+  'pv_head',
+  'medical_reviewer',
+] as const;
+/** Port fixe de l'API : M2 lit l'API agrégée de M1 servie par la même API (`M2_M1_BASE_URL`). */
+const API_PORT = ISSUER_PORT + 1;
 
-describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3 et D4 sur la pile réelle', () => {
+describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3, D4 et D5 sur la pile réelle', () => {
   let db: ScratchDb;
   let root: string;
   let issuer: DevOidcIssuer;
   let runtime: ApiRuntime;
   let relay: EventsRuntime;
   let base = '';
+  let m2ServiceToken = '';
   const users = new Map<string, { id: UUID; sub: string }>();
 
   async function seed(script: string) {
@@ -85,6 +103,16 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3 et D4 sur la pile ré
       });
       users.set(role, { id: u.id as UUID, sub: u.oidcSubject });
     }
+    // Compte de service de M2 (`m1.aggregate.read`) : jeton du bouchon de développement.
+    const svcM2 = await db.prisma.user.findFirstOrThrow({
+      where: { isServiceAccount: true, roleAssignments: { some: { roleCode: 'svc_m2_safety' } } },
+    });
+    const svcRole = await db.prisma.role.findUniqueOrThrow({ where: { code: 'svc_m2_safety' } });
+    m2ServiceToken = devStubToken({
+      sub: svcM2.id,
+      kind: 'service',
+      permissions: svcRole.permissions.slice(0, 50) as never,
+    });
     const queue = `biovigil-d3-${randomBytes(4).toString('hex')}`;
     runtime = await assembleApi(
       {
@@ -107,10 +135,15 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3 et D4 sur la pile ré
         STORAGE_LOCAL_SIGNING_KEY: randomBytes(32).toString('hex'),
         M4_DEFAULT_FACILITY_LICENCE_ID: FACILITY_LICENCE,
         M6_DISPATCH_EVERY_MS: '300',
+        // D5 : rendu PDF/A (LibreOffice) de la version approuvée, puis `signed`.
+        PDF_RENDERER: 'libreoffice',
+        // D5 : API agrégée de M1 servie à M2 par la même API (compte `svc_m2_safety`).
+        M2_M1_BASE_URL: `http://127.0.0.1:${API_PORT}`,
+        M2_SERVICE_TOKEN: m2ServiceToken,
       },
       process.env.DEBUG_D3 ? {} : { logger: { log: () => undefined, warn: () => undefined } },
     );
-    await runtime.app.listen({ port: 0, host: '127.0.0.1' });
+    await runtime.app.listen({ port: API_PORT, host: '127.0.0.1' });
     base = `http://127.0.0.1:${(runtime.app.getHttpServer().address() as AddressInfo).port}`;
     await runtime.app.get<EnrollmentService>(M6_TOKENS.enrollments).seedDefaults(m6SystemContext());
     // Écart M6 (montage `modules/m6.ts`) : la règle de signature `submitted` du paquet n'est pas
@@ -129,7 +162,7 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3 et D4 sur la pile ré
     }
     relay = createEventsRuntime({
       prisma: db.prisma,
-      manifests: [M0_MANIFEST, M4_MANIFEST, M6_MANIFEST],
+      manifests: [M0_MANIFEST, M1_MANIFEST, M2_MANIFEST, M4_MANIFEST, M6_MANIFEST],
       redisUrl: REDIS_URL!,
       queueName: queue,
       routeByModule: true,
@@ -541,7 +574,186 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3 et D4 sur la pile ré
   it.todo(
     'D4 — création automatique de l’incident depuis le cas M1 : attend l’émetteur M1 de icsr.case.special_situation_flagged (INT-05)',
   );
-  it.todo(
-    'D5 — RSA compilé depuis M1 et M3, signé PSQ : attend l’API agrégée de M1 servie à M2 (M2_M1_BASE_URL ; « compilation refusée » au montage de M2)',
-  );
+  it('@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle', async () => {
+    // Substance de référence : celle du DIN fictif (jeu synthétique).
+    const presentation = await db.prisma.productPresentation.findUniqueOrThrow({
+      where: { din: DIN },
+    });
+    const { substanceId } = await db.prisma.productSubstance.findFirstOrThrow({
+      where: { productId: presentation.productId },
+    });
+    // Calendrier annuel dont la DLP est passée : période du 2025-11-01 au 2026-10-31.
+    const ibd = '2015-11-01';
+    const evidence = await upload(
+      'pv_specialist',
+      'ibd.pdf',
+      '%PDF-1.7 SYNTH IBD',
+      'application/pdf',
+    );
+    expect(
+      (
+        await call('pv_specialist', 'put', `/api/v1/m2/reference-dates/${substanceId}`, {
+          ibd,
+          ibdSource: 'licensor',
+          evidenceAttachmentId: evidence.fileId,
+        })
+      ).status,
+    ).toBeLessThan(300);
+    const schedule = await call<{ id: UUID }>('pv_specialist', 'post', '/api/v1/m2/schedules', {
+      substanceId,
+      presentationIds: [presentation.id],
+      anchor: 'ibd',
+      anchorDate: ibd,
+      firstPeriodStart: '2025-11-01',
+      periodMonths: 12,
+      defaultFormat: 'pbrer',
+    });
+    expect(schedule.status).toBe(201);
+    // Approbation signée du calendrier (pv_head, OIDC frais) : crée le rapport de la période.
+    const sc = await call<{ reauthUrl: string }>(
+      'pv_head',
+      'post',
+      `/api/v1/m2/schedules/${schedule.body.id}/sign-challenge`,
+      { meaning: 'approved' },
+    );
+    expect(sc.status).toBe(201);
+    const approved = await call(
+      'pv_head',
+      'post',
+      `/api/v1/m2/schedules/${schedule.body.id}/approve`,
+      {
+        esign: await proof('pv_head', sc.body),
+      },
+    );
+    expect(approved.status).toBeLessThan(300);
+    // Cycle du planificateur (compte de service de M2) : gel à la DLP.
+    const tick = await fetch(`${base}/api/v1/m2/jobs/asr_tick/run`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${m2ServiceToken}` },
+    });
+    expect(tick.status).toBeLessThan(300);
+    const reports = await call<{ items: { id: UUID; status: string; scheduleId?: UUID }[] }>(
+      'pv_specialist',
+      'get',
+      '/api/v1/m2/reports',
+    );
+    const report = reports.body.items.find((r) => r.status === 'data_locked');
+    expect(report, JSON.stringify(reports.body.items.map((r) => r.status))).toBeDefined();
+    const id = report!.id;
+    // Compilation : API agrégée de M1 par HTTP (compte de service) et synthèse de M3 en processus.
+    // Version MedDRA de la compilation : M1 active le MedDRA fictif (signature pv_head) et publie
+    // `icsr.meddra_version.activated`, consommé par M2 (file `m2` de l'API).
+    const meddra = buildVersionData(
+      '29.1',
+      parseLanguageSet('en', readZip(syntheticMeddraZip('29.1', 'en')), '29.1'),
+      parseLanguageSet('fr', readZip(syntheticMeddraZip('29.1', 'fr')), '29.1'),
+    ).data;
+    await new PrismaMeddraStore(db.prisma).insertVersion(
+      {} as never,
+      {
+        version: '29.1',
+        languages: ['en', 'fr'],
+        releasedAt: '2026-09-01' as never,
+        loadedAt: new Date().toISOString() as never,
+        filesSha256: [],
+        active: false,
+      },
+      meddra,
+    );
+    const mc = await call<{ reauthUrl: string }>(
+      'pv_head',
+      'post',
+      '/api/v1/m1/meddra/versions/29.1/sign-challenge',
+    );
+    expect(mc.status, JSON.stringify(mc.body)).toBe(201);
+    const activated = await call('pv_head', 'post', '/api/v1/m1/meddra/versions/29.1/activate', {
+      esign: await proof('pv_head', mc.body),
+    });
+    expect(activated.status, JSON.stringify(activated.body)).toBeLessThan(300);
+    const snap = await waitFor(async () => {
+      const r = await call<{ id: UUID }>(
+        'pv_specialist',
+        'post',
+        `/api/v1/m2/reports/${id}/compile`,
+        {
+          exposureDatasetIds: [],
+          exposureUnavailableJustification: 'SYNTH : ventes non reçues (QO-65)',
+        },
+      );
+      return r.status === 201 ? r : undefined;
+    });
+    expect(snap.status, JSON.stringify(snap.body)).toBe(201);
+    const full = await call<{ literatureSummary?: unknown; tabulations?: unknown }>(
+      'pv_specialist',
+      'get',
+      `/api/v1/m2/reports/${id}/compilation/${snap.body.id}`,
+    );
+    expect(full.status).toBe(200);
+    expect(full.body.literatureSummary).toBeDefined();
+    // Lecture de M1 par son API agrégée (HTTP, compte de service), reproductible à `asOf`.
+    const m1 = full.body as {
+      m1Query?: { asOf?: string; substanceId?: string };
+      m1CaseIds?: unknown;
+    };
+    expect(m1.m1Query?.substanceId).toBe(substanceId);
+    expect(m1.m1Query?.asOf).toBeTruthy();
+    expect(Array.isArray(m1.m1CaseIds)).toBe(true);
+    // Document du rapport (gabarit), conclusion sur le changement important.
+    const doc = await call('pv_specialist', 'post', `/api/v1/m2/reports/${id}/document`, {
+      templateCode: 'TPL-M2-ASR-CA',
+      language: 'fr',
+    });
+    expect(doc.status, JSON.stringify(doc.body)).toBeLessThan(300);
+    const conclusion = await call(
+      'pv_specialist',
+      'post',
+      `/api/v1/m2/reports/${id}/significant-change`,
+      {
+        conclusion: 'none',
+        rationale: 'SYNTH : aucun enjeu émergent pendant la période.',
+      },
+    );
+    expect(conclusion.status, JSON.stringify(conclusion.body)).toBeLessThan(300);
+    // Signatures : auteur, révision PSQ (medical_reviewer), approbation PSQ (pv_head).
+    for (const [role, meaning, to] of [
+      ['pv_specialist', 'authored', 'in_review'],
+      ['medical_reviewer', 'reviewed', 'final'],
+      ['pv_head', 'approved', 'final'],
+    ] as const) {
+      const ch = await call<{ reauthUrl: string }>(
+        role,
+        'post',
+        `/api/v1/m2/reports/${id}/sign-challenge`,
+        { meaning },
+      );
+      expect(ch.status, JSON.stringify(ch.body)).toBe(201);
+      const t = await call(role, 'post', `/api/v1/m2/reports/${id}/transition`, {
+        to,
+        esign: await proof(role, ch.body),
+      });
+      expect(t.status, `${meaning} ${JSON.stringify(t.body)}`).toBeLessThan(300);
+    }
+    // La version approuvée est rendue en PDF/A puis signée (file de M0) ; M2 passe alors à `final`.
+    let last = '';
+    const final = await waitFor(async () => {
+      const r = await call<{
+        status: string;
+        sigChangeConclusion: string;
+        deadlines: { rule: string; status: string }[];
+      }>('qa', 'get', `/api/v1/m2/reports/${id}`);
+      last = r.body.status;
+      return r.body.status === 'final' ? r : undefined;
+    }, 90_000).catch(async () => {
+      const versions = await db.prisma.documentVersion.findMany({
+        where: { document: { module: 'm2' } },
+        select: { status: true },
+      });
+      throw new Error(`rapport resté à ${last} (versions ${JSON.stringify(versions)})`);
+    });
+    expect(final.body.status).toBe('final');
+    expect(final.body.sigChangeConclusion).toBe('none');
+    expect(final.body.deadlines.find((d) => d.rule === 'M2_HC_ASR_FINALIZE_70D')?.status).toBe(
+      'met',
+    );
+  }, 240_000);
 });

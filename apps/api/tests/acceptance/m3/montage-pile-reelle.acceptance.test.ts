@@ -104,8 +104,11 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('M3 monté sur la pile réelle (asse
     }
     substanceId = (await db.prisma.substance.findFirstOrThrow({ select: { id: true } })).id;
     // Nœud du plan de classement des documents de M3 (configuration de Biomed, synthétique ici).
-    await db.prisma.classificationNode.create({
-      data: {
+    // Créé aussi par `seed/synthetic-cross` (INT-FINAL) : upsert.
+    await db.prisma.classificationNode.upsert({
+      where: { code: 'PV-M3-LITERATURE' },
+      update: {},
+      create: {
         code: 'PV-M3-LITERATURE',
         titleFr: 'Veille bibliographique (synthétique)',
         titleEn: 'Literature surveillance (synthetic)',

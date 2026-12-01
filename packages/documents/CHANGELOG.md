@@ -2,6 +2,12 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — INT-FINAL (2026-11-30)
+
+- `activeRoles` (signataires assignés par rôle) : comme `PrismaAuthzService`, seule l'attribution
+  d'un rôle **privilégié** attend une seconde approbation ; un `pv_specialist` peut signer
+  `authored` (refus `notAssignedSigner` sur la pile réelle, démo D5).
+
 ## Non publié — M0-36 à M0-39 Import de la documentation antérieure (2026-11-29)
 
 - `./import` : `PrismaImportService` (contrat `ImportService`) — lots `BIO-IMP-…`, ingestion
