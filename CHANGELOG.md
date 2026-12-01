@@ -61,7 +61,6 @@ dossier de validation, VSR et EFVP sont des brouillons ou restent à faire par B
   VAN « non validé » (données financières de Biomed absentes) ; délais internes aux valeurs prudentes (P-17).
 - M8 : exigences « à confirmer » (12 REQ) ; 28 REQ « à confirmer » au total, hors barrière.
 
-
 ## M0-01 — Monodépôt et CI (2026-11-28)
 
 - pnpm + Turborepo, TypeScript 5.9 strict, ESLint 9 partagé (`@biovigil/config-eslint`), Prettier, Vitest.
