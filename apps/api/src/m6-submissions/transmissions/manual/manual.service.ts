@@ -8,8 +8,10 @@
  *
  * @packageDocumentation
  */
+import type { M6DeadlineHooks } from '../../deadlines/deadlines.service.js';
 import type { RequestContext, UUID } from '@biovigil/contracts';
 import { m6ManualRecordBodySchema, submissionTransmissionSent } from '@biovigil/contracts/m6';
+import { PORTAL_PROOF_KINDS_WITH_NUMBER, validateConfirmationNumber } from '@biovigil/gateway';
 import type { AckService, IngestedAck } from '../../acknowledgements/ack.service.js';
 import {
   audit,
@@ -34,6 +36,13 @@ export class ManualTransmissionService {
     private readonly acks: AckService,
   ) {}
 
+  private deadlineHooks?: M6DeadlineHooks;
+
+  /** Crochets d'échéance (M6-22). */
+  setDeadlineHooks(h: M6DeadlineHooks): void {
+    this.deadlineHooks = h;
+  }
+
   private async verifyFile(ctx: RequestContext, file: { fileId: string; sha256: string }) {
     const stored = await this.p.storage.get(ctx, file.fileId as UUID);
     const bytes = await readAll(stored.stream);
@@ -57,6 +66,22 @@ export class ManualTransmissionService {
       m6Fail('TRANSMISSION_INVALID_STATE', { transmissionId, status: t.status });
     }
     for (const proof of body.proofs) await this.verifyFile(ctx, proof.file);
+    // Télécopieur : le rapport de transmission (fournisseur ou saisie manuelle consignée) est obligatoire.
+    if (t.channel === 'fax' && !body.proofs.some((x) => x.kind === 'fax_report')) {
+      m6Fail('FAX_REPORT_REQUIRED', { transmissionId }, 'm6.errors.fax_report_required');
+    }
+    // Portail assisté : le numéro de confirmation délivré par le portail est obligatoire.
+    if (t.channel === 'portal') {
+      const needs = body.proofs.filter((x) => PORTAL_PROOF_KINDS_WITH_NUMBER.includes(x.kind));
+      const hasNumber = needs.some((x) => validateConfirmationNumber(x.confirmationNumber).ok);
+      if (!hasNumber || needs.length === 0) {
+        m6Fail(
+          'CONFIRMATION_NUMBER_REQUIRED',
+          { transmissionId },
+          'm6.errors.confirmation_number_required',
+        );
+      }
+    }
     const sentAt = new Date(body.sentAt);
     if (sentAt.getTime() > this.p.clock.now().getTime()) {
       m6Fail('TRANSMISSION_INVALID_STATE', { transmissionId, cause: 'sent_at_in_future' });
@@ -85,6 +110,8 @@ export class ManualTransmissionService {
       const submission = await this.store.getSubmission(t.submissionId);
       if (submission)
         await this.store.updateSubmission(tctx, { ...submission, status: 'sent', sentAt });
+      if (body.proofs[0])
+        await this.deadlineHooks?.onProofRecorded(tctx, t.id, body.proofs[0].file.fileId);
       await audit(this.p, tctx, {
         action: 'status_change',
         entity: m6Ref('transmission', t.id),

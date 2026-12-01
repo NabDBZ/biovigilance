@@ -8,7 +8,7 @@
 import type { RequestContext, UUID } from '@biovigil/contracts';
 import { m6UpdateChannelBodySchema } from '@biovigil/contracts/m6';
 import { BiovigilError } from '@biovigil/contracts';
-import { EMAIL_ADDRESS_PATTERN } from '@biovigil/gateway';
+import { EMAIL_ADDRESS_PATTERN, validateFaxNumbers } from '@biovigil/gateway';
 import { audit, m6Fail, m6Ref, parseM6Input, write, type M6Platform } from '../common/platform.js';
 import type { ChannelConfigRow } from '../store/model.js';
 import type { M6Store } from '../store/store.js';
@@ -41,6 +41,9 @@ export class ChannelConfigService {
     const faxes = body.recipients?.faxNumbers;
     if (emails?.some((e) => !EMAIL_ADDRESS_PATTERN.test(e))) {
       invalid('recipients.emails');
+    }
+    if (faxes && faxes.length > 0 && validateFaxNumbers(faxes).invalid > 0) {
+      invalid('recipients.faxNumbers');
     }
     if (body.portalUrl && !body.portalUrl.startsWith('https://')) {
       invalid('portalUrl');

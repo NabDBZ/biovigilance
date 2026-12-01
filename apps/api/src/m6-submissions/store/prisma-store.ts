@@ -37,6 +37,7 @@ import type {
   ContactRow,
   DossierIdRequestRow,
   OutageRow,
+  RepVersionRow,
   ReconciliationRow,
   ValidationFindingRow,
   ValidationRunRow,
@@ -1081,12 +1082,45 @@ export class PrismaM6Store implements M6Store {
       anomalies: row.anomalies as unknown as Prisma.InputJsonValue,
       reviewedById: row.reviewedById ?? null,
       reviewedAt: row.reviewedAt ?? null,
+      reviewSignatureId: row.reviewSignatureId ?? null,
     };
     await this.guarded(() =>
       this.tx(tctx).m6Reconciliation.upsert({
         where: { id: row.id },
         create: { id: row.id, ...data },
         update: data,
+      }),
+    );
+  }
+
+  async listRepVersions() {
+    const rows = await this.db.m6RepVersionObservation.findMany({ orderBy: { observedAt: 'asc' } });
+    return rows.map(
+      (r): RepVersionRow => ({
+        id: r.id as UUID,
+        template: r.template as RepVersionRow['template'],
+        version: r.version,
+        observedAt: r.observedAt,
+        source: r.source as RepVersionRow['source'],
+        ...(r.sourceSha256 ? { sourceSha256: r.sourceSha256 } : {}),
+        changed: r.changed,
+        ...(r.taskId ? { taskId: r.taskId as UUID } : {}),
+      }),
+    );
+  }
+  async insertRepVersion(tctx: TxRequestContext, row: RepVersionRow) {
+    await this.guarded(() =>
+      this.tx(tctx).m6RepVersionObservation.create({
+        data: {
+          id: row.id,
+          template: row.template,
+          version: row.version,
+          observedAt: row.observedAt,
+          source: row.source,
+          sourceSha256: row.sourceSha256 ?? null,
+          changed: row.changed,
+          taskId: row.taskId ?? null,
+        },
       }),
     );
   }

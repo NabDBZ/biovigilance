@@ -97,6 +97,12 @@ export const M6_ERROR_REASONS = {
   RECONCILIATION_NOT_FOUND: 'NOT_FOUND',
   /** Rapprochement déjà revu. */
   RECONCILIATION_ALREADY_REVIEWED: 'CONFLICT',
+  /** Preuve de portail sans numéro de confirmation valide (REQ-M6-029). */
+  CONFIRMATION_NUMBER_REQUIRED: 'VALIDATION',
+  /** Envoi par télécopieur sans rapport de transmission (REQ-M6-024). */
+  FAX_REPORT_REQUIRED: 'VALIDATION',
+  /** Démarche externe inconnue (données de départ non chargées). */
+  ENROLLMENT_NOT_FOUND: 'NOT_FOUND',
   /** Panne inconnue. */
   OUTAGE_NOT_FOUND: 'NOT_FOUND',
 } as const satisfies Record<string, BiovigilErrorCode>;

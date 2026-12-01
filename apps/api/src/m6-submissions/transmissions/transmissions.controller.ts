@@ -5,7 +5,18 @@
  *
  * @packageDocumentation
  */
-import { Body, Controller, Get, HttpCode, Inject, Param, Post, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Inject,
+  Param,
+  Post,
+  Query,
+  Req,
+  Res,
+} from '@nestjs/common';
 import type { UUID } from '@biovigil/contracts';
 import {
   m6IdParamsSchema,
@@ -19,7 +30,14 @@ import { m6Fail } from '../common/platform.js';
 import { M6_TOKENS } from '../common/tokens.js';
 import type { M6Store } from '../store/store.js';
 import { acknowledgementView, proofView, transmissionView } from '../submissions/views.js';
+import type { JournalService } from '../journal/journal.service.js';
 import type { TransmissionService } from './transmission.service.js';
+
+interface BinaryReply {
+  status(code: number): BinaryReply;
+  headers(h: Record<string, string>): BinaryReply;
+  send(body: Uint8Array): unknown;
+}
 
 /** Transmissions. */
 @Controller('api/v1/m6')
@@ -27,7 +45,29 @@ export class TransmissionsController {
   constructor(
     @Inject(M6_TOKENS.transmissions) private readonly transmissions: TransmissionService,
     @Inject(M6_TOKENS.store) private readonly store: M6Store,
+    @Inject(M6_TOKENS.journal) private readonly journal: JournalService,
   ) {}
+
+  @Get('transmissions')
+  @RequirePermission('m6.transmission.read')
+  list(@Query() query: unknown, @Req() req: unknown) {
+    return this.journal.list(toServiceContext(req), query);
+  }
+
+  // Déclaré avant `transmissions/:id` : `export` ne doit pas être pris pour un identifiant.
+  @Get('transmissions/export')
+  @RequirePermission('m6.journal.export')
+  async exportJournal(@Query() query: unknown, @Req() req: unknown, @Res() reply: BinaryReply) {
+    const out = await this.journal.export(toServiceContext(req), query);
+    return reply
+      .status(200)
+      .headers({
+        'content-type': out.mime,
+        'content-disposition': `attachment; filename="${out.fileName}"`,
+        'x-content-sha256': out.sha256,
+      })
+      .send(out.bytes);
+  }
 
   @Post('packages/:id/transmit')
   @HttpCode(201)

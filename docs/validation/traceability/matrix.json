@@ -72,16 +72,16 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 302,
+    "covered": 313,
     "failing": 0,
-    "uncovered": 46,
+    "uncovered": 35,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 39,
-    "confirmedWithAnyTest": 281,
-    "confirmedWithExecutableTest": 281
+    "derogated": 28,
+    "confirmedWithAnyTest": 292,
+    "confirmedWithExecutableTest": 292
   },
   "byModule": {
     "m0": {
@@ -164,16 +164,16 @@
     },
     "m6": {
       "reqTotal": 37,
-      "covered": 23,
+      "covered": 34,
       "failing": 0,
-      "uncovered": 14,
+      "uncovered": 3,
       "toConfirm": 5,
       "confirmed": 32,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 11,
-      "confirmedWithAnyTest": 21,
-      "confirmedWithExecutableTest": 21
+      "derogated": 0,
+      "confirmedWithAnyTest": 32,
+      "confirmedWithExecutableTest": 32
     },
     "m7": {
       "reqTotal": 42,
@@ -10990,9 +10990,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway/frequently-asked-questions.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-004 la lettre de non-répudiation est un préalable du mode direct (FDA seulement)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lettre de non-répudiation",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-005",
@@ -11024,6 +11037,12 @@
           "key": "apps/api/tests/acceptance/m6/certificats.feature::Scénario: Certificat près d'expirer",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-005 démarches externes : liste de contrôle, certificats, mise à jour motivée (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11135,6 +11154,24 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 anomalies : envoi manuel sans preuve ; tâches ; passe idempotente",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 revue signée : une seule fois ; échéance respectée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-26-dashboard.test.ts::it::@REQ-M6-008 indicateurs calculés sur des transmissions synthétiques",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/d2-bout-en-bout.acceptance.test.ts::it::@REQ-M1-002 @REQ-M1-005 @REQ-M1-037 @REQ-M1-039 @REQ-M6-008 @REQ-M6-025 Scénario: D2 de bout en bout",
           "type": "acceptance",
           "executable": true,
@@ -11156,6 +11193,42 @@
           "key": "apps/api/tests/acceptance/m6/canal-cvp.feature::Scénario: ACK E2B accepté",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Envoi manuel sans preuve",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Revue QA signée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-dashboard.spec.ts::test::@REQ-M6-008 indicateurs et éléments à suivre (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 détail : chronologie des accusés lisible, pas de renvoi (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 rapprochement : anomalies et revue signée (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m6-reconcile.test.ts::it::REQ-M6-008 : n’agit pas avant 06 h HE",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11211,7 +11284,37 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 M6_CUTOFF_RISK planifiée à la demande ; respectée si reçue avant l’échéance amont",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 jour réputé de réception : limite de 17 h, fin de semaine, jour férié",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 rappel ou escalade amont : tâche d’alerte si pas en file, une par niveau",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/accuses.feature::Scénario: L'ACK Receipt de Santé Canada fixe la date officielle de réception",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Jour réputé de réception aux limites",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Risque d'heure limite",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -11263,6 +11366,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-010 prochaine action d’une transmission selon l’état et le retard",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Une seule transaction en vol par dossier",
           "type": "acceptance",
           "executable": false,
@@ -11272,6 +11381,24 @@
           "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence inattendue et règles eCTD à confirmer",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-010 paquet signé : verrouillé, mise en file, téléchargement (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-010 suivi : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-010 file d’attente (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11333,9 +11460,51 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 aucun repli après le MDN (pas de renvoi)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 panne : tâche de repli immédiate si l’échéance amont est dans moins de 24 h",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Pas de renvoi automatique sans accusé",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Aucun renvoi après le MDN",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Échéance amont menacée par une panne",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 pannes : déclarer, échéances menacées, clore (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 repli et annulation motivés (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m6-fallback.test.ts::it::REQ-M6-011 : exécute la passe et signale une erreur sans propager",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11422,6 +11591,12 @@
           "key": "apps/api/tests/acceptance/m6/sequence-ectd.feature::Scénario: Séquence conforme",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11529,6 +11704,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-27-rep-watch.test.ts::it::@REQ-M6-015 changement simulé : observation `changed` et tâche de revue",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-27-rep-watch.test.ts::it::@REQ-M6-015 version constatée à la main : raison obligatoire, droit de gestion du profil",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
           "type": "unit",
           "executable": true,
@@ -11547,6 +11734,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m6/veille-rep.feature::Scénario: Aucune lecture réseau par défaut",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/veille-rep.feature::Scénario: Changement de version simulé",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
           "type": "acceptance",
           "executable": false,
@@ -11556,6 +11755,24 @@
           "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Version du modèle REP non acceptée",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-015 profil : numéro REP, contacts masqués, modification avec raison (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m6-watch.test.ts::it::@REQ-M6-015 alerte sur un changement simulé de version",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/m6-watch.test.ts::it::@REQ-M6-015 aucune lecture sans flag ni adresse : tâche de vérification manuelle",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11596,6 +11813,12 @@
           "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-016 dossiers : liste, demande de numéro, création (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11708,6 +11931,12 @@
           "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -11880,9 +12109,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-020 les lignes directrices ne sont fournies que sur demande : réception suivie, sans courriel automatique",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lignes directrices fournies sur demande",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-021",
@@ -11895,9 +12137,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 retour de l’IdP : jeton frais puis signature du paquet (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 signature : défi puis réauthentification (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-022",
@@ -12017,13 +12272,61 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 doublure : envoi seulement avec le flag, un numéro valide ; rapport en échec signalé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 par défaut : page de garde en WORM, aucun numéro, aucun envoi",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 rapport du fournisseur en échec : transmission non enregistrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 saisie manuelle : le rapport de transmission est obligatoire et consigné",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-024 repli : nouvelle transmission liée à l’ancienne et à la panne",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/canal-courriel.feature::Scénario: Courriel refusé pour Canada Vigilance",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Canada Vigilance par télécopieur",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Saisie manuelle consignée",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature::Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Repli lié à la transmission d'origine",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -12093,9 +12396,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/submitting-annual-summary-reports.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-026 ASR : par le CESG avec le REP, jamais par courriel ; délai de la lettre porté par M2",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: ASR et avis de changement important par le CESG",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-027",
@@ -12108,9 +12424,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/preparing-annual-summary-reports-fdr.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-027 avis de changement important : CESG avec le REP, sans courriel ni lettre",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: ASR et avis de changement important par le CESG",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-028",
@@ -12187,9 +12516,58 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/compliance-monitoring/loss-theft.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 BSC : tâche assistée, responsable qp_rsd, aucune URL préréglée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 la preuve exige un numéro de confirmation valide",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-029 M6_PORTAL_PROOF respectée au dépôt de la preuve",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-029 GET /board : éléments valides au contrat, échéance de preuve et responsable",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Déclaration au BSC par le portail",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Preuve d'un envoi manuel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-029 détail manuel : assistance, preuve et numéro de confirmation (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/gateway/test/portal.test.ts::it::REQ-M6-029 : le BSC est confié à qp_rsd (représentant officiel)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-030",
@@ -12217,9 +12595,22 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/recalls/guidance-drug-natural-health-products/guidance.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-031 rappel : formulaire FRM-0356 par courriel à l’Unité Est, sans adresse préréglée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Rappel au ROEB",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-032",
@@ -12232,9 +12623,34 @@
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/drug-establishment-licensing-bulletin/new-website-health-product-shortages.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-032 pénuries et INESSS : responsable regulatory_affairs, liste propre au portail",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-032 mot de passe des pénuries : 90 jours depuis la réinitialisation consignée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Pénuries",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Mot de passe des pénuries",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-033",
@@ -12247,9 +12663,22 @@
       "sourceUrl": "https://www.inesss.qc.ca/en/themes/medicaments/manufacturer-information-centre/sign-up-for-electronic-submission-of-a-registration-application-checklist-6.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-033 INESSS : dépôt par le portail, gestionnaire des accès désigné, démarche suivie",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: INESSS par le portail",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-034",
@@ -12262,9 +12691,22 @@
       "sourceUrl": "https://www.ramq.gouv.qc.ca/fr/professionnels/fabricants-medicaments/formulaires/Pages/4081.aspx",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-034 RAMQ : formulaires 4081 et 4081-1 par courriel (Excel en pièce jointe), aucun envoi réel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: RAMQ et APP par courriel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-035",
@@ -12277,9 +12719,22 @@
       "sourceUrl": "https://www.ramq.gouv.qc.ca/SiteCollectionDocuments/professionnels/infolettres/2023/info242-23.pdf",
       "specPath": "docs/specs/modules/M6_soumissions.md",
       "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M6 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-035 APP (pCPA) puis INESSS : soumission d’abord à l’APP par courriel, repli courriel INESSS",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: RAMQ et APP par courriel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M6-036",
@@ -12308,7 +12763,19 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-036 journal : filtres, export CSV et PDF audités",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Intégrité et conservation de la preuve",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Export du journal",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -12317,6 +12784,12 @@
           "key": "apps/api/tests/acceptance/m6/signature-verrouillage.feature::Scénario: Paquet signé immuable",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-036 journal : état, échéance, responsable, prochaine action, filtres, export (${locale})",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -17065,6 +17538,285 @@
       "reqCodes": ["REQ-M6-028"]
     },
     {
+      "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 BSC : tâche assistée, responsable qp_rsd, aucune URL préréglée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-18-portal.test.ts",
+      "title": "@REQ-M6-029 BSC : tâche assistée, responsable qp_rsd, aucune URL préréglée",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-029 la preuve exige un numéro de confirmation valide",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-18-portal.test.ts",
+      "title": "@REQ-M6-029 la preuve exige un numéro de confirmation valide",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-18-portal.test.ts::it::@REQ-M6-032 pénuries et INESSS : responsable regulatory_affairs, liste propre au portail",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-18-portal.test.ts",
+      "title": "@REQ-M6-032 pénuries et INESSS : responsable regulatory_affairs, liste propre au portail",
+      "reqCodes": ["REQ-M6-032"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 doublure : envoi seulement avec le flag, un numéro valide ; rapport en échec signalé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 doublure : envoi seulement avec le flag, un numéro valide ; rapport en échec signalé",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 par défaut : page de garde en WORM, aucun numéro, aucun envoi",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 par défaut : page de garde en WORM, aucun numéro, aucun envoi",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 rapport du fournisseur en échec : transmission non enregistrée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 rapport du fournisseur en échec : transmission non enregistrée",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-19-fax.test.ts::it::@REQ-M6-024 saisie manuelle : le rapport de transmission est obligatoire et consigné",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-19-fax.test.ts",
+      "title": "@REQ-M6-024 saisie manuelle : le rapport de transmission est obligatoire et consigné",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 aucun repli après le MDN (pas de renvoi)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-20-outages.test.ts",
+      "title": "@REQ-M6-011 aucun repli après le MDN (pas de renvoi)",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-011 panne : tâche de repli immédiate si l’échéance amont est dans moins de 24 h",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-20-outages.test.ts",
+      "title": "@REQ-M6-011 panne : tâche de repli immédiate si l’échéance amont est dans moins de 24 h",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-20-outages.test.ts::it::@REQ-M6-024 repli : nouvelle transmission liée à l’ancienne et à la panne",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-20-outages.test.ts",
+      "title": "@REQ-M6-024 repli : nouvelle transmission liée à l’ancienne et à la panne",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 anomalies : envoi manuel sans preuve ; tâches ; passe idempotente",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-21-reconcile.test.ts",
+      "title": "@REQ-M6-008 anomalies : envoi manuel sans preuve ; tâches ; passe idempotente",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-008 revue signée : une seule fois ; échéance respectée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-21-reconcile.test.ts",
+      "title": "@REQ-M6-008 revue signée : une seule fois ; échéance respectée",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-21-reconcile.test.ts::it::@REQ-M6-036 journal : filtres, export CSV et PDF audités",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-21-reconcile.test.ts",
+      "title": "@REQ-M6-036 journal : filtres, export CSV et PDF audités",
+      "reqCodes": ["REQ-M6-036"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 M6_CUTOFF_RISK planifiée à la demande ; respectée si reçue avant l’échéance amont",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-009 M6_CUTOFF_RISK planifiée à la demande ; respectée si reçue avant l’échéance amont",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 jour réputé de réception : limite de 17 h, fin de semaine, jour férié",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-009 jour réputé de réception : limite de 17 h, fin de semaine, jour férié",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-009 rappel ou escalade amont : tâche d’alerte si pas en file, une par niveau",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-009 rappel ou escalade amont : tâche d’alerte si pas en file, une par niveau",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-029 M6_PORTAL_PROOF respectée au dépôt de la preuve",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-029 M6_PORTAL_PROOF respectée au dépôt de la preuve",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-22-deadlines.test.ts::it::@REQ-M6-032 mot de passe des pénuries : 90 jours depuis la réinitialisation consignée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-22-deadlines.test.ts",
+      "title": "@REQ-M6-032 mot de passe des pénuries : 90 jours depuis la réinitialisation consignée",
+      "reqCodes": ["REQ-M6-032"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-010 prochaine action d’une transmission selon l’état et le retard",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-23-board.test.ts",
+      "title": "@REQ-M6-010 prochaine action d’une transmission selon l’état et le retard",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-23-board.test.ts::it::@REQ-M6-029 GET /board : éléments valides au contrat, échéance de preuve et responsable",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-23-board.test.ts",
+      "title": "@REQ-M6-029 GET /board : éléments valides au contrat, échéance de preuve et responsable",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-26-dashboard.test.ts::it::@REQ-M6-008 indicateurs calculés sur des transmissions synthétiques",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-26-dashboard.test.ts",
+      "title": "@REQ-M6-008 indicateurs calculés sur des transmissions synthétiques",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-27-rep-watch.test.ts::it::@REQ-M6-015 changement simulé : observation `changed` et tâche de revue",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-27-rep-watch.test.ts",
+      "title": "@REQ-M6-015 changement simulé : observation `changed` et tâche de revue",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-27-rep-watch.test.ts::it::@REQ-M6-015 version constatée à la main : raison obligatoire, droit de gestion du profil",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-27-rep-watch.test.ts",
+      "title": "@REQ-M6-015 version constatée à la main : raison obligatoire, droit de gestion du profil",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-004 la lettre de non-répudiation est un préalable du mode direct (FDA seulement)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-004 la lettre de non-répudiation est un préalable du mode direct (FDA seulement)",
+      "reqCodes": ["REQ-M6-004"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-020 les lignes directrices ne sont fournies que sur demande : réception suivie, sans courriel automatique",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-020 les lignes directrices ne sont fournies que sur demande : réception suivie, sans courriel automatique",
+      "reqCodes": ["REQ-M6-020"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-026 ASR : par le CESG avec le REP, jamais par courriel ; délai de la lettre porté par M2",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-026 ASR : par le CESG avec le REP, jamais par courriel ; délai de la lettre porté par M2",
+      "reqCodes": ["REQ-M6-026"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-027 avis de changement important : CESG avec le REP, sans courriel ni lettre",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-027 avis de changement important : CESG avec le REP, sans courriel ni lettre",
+      "reqCodes": ["REQ-M6-027"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-031 rappel : formulaire FRM-0356 par courriel à l’Unité Est, sans adresse préréglée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-031 rappel : formulaire FRM-0356 par courriel à l’Unité Est, sans adresse préréglée",
+      "reqCodes": ["REQ-M6-031"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-033 INESSS : dépôt par le portail, gestionnaire des accès désigné, démarche suivie",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-033 INESSS : dépôt par le portail, gestionnaire des accès désigné, démarche suivie",
+      "reqCodes": ["REQ-M6-033"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-034 RAMQ : formulaires 4081 et 4081-1 par courriel (Excel en pièce jointe), aucun envoi réel",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-034 RAMQ : formulaires 4081 et 4081-1 par courriel (Excel en pièce jointe), aucun envoi réel",
+      "reqCodes": ["REQ-M6-034"]
+    },
+    {
+      "key": "apps/api/test/m6/m6-28-acceptance.test.ts::it::@REQ-M6-035 APP (pCPA) puis INESSS : soumission d’abord à l’APP par courriel, repli courriel INESSS",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/test/m6/m6-28-acceptance.test.ts",
+      "title": "@REQ-M6-035 APP (pCPA) puis INESSS : soumission d’abord à l’APP par courriel, repli courriel INESSS",
+      "reqCodes": ["REQ-M6-035"]
+    },
+    {
       "key": "apps/api/test/m6/m6-suite-prisma-store.test.ts::it::@REQ-M6-015 profil et contacts (suppression logique)",
       "type": "unit",
       "executable": true,
@@ -20571,6 +21323,42 @@
       "reqCodes": ["REQ-M6-008", "REQ-M6-022"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Déclaration au BSC par le portail",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-portail.feature",
+      "title": "Scénario: Déclaration au BSC par le portail",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-portail.feature::Scénario: Pénuries",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-portail.feature",
+      "title": "Scénario: Pénuries",
+      "reqCodes": ["REQ-M6-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Canada Vigilance par télécopieur",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-telecopieur.feature",
+      "title": "Scénario: Canada Vigilance par télécopieur",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/canal-telecopieur.feature::Scénario: Saisie manuelle consignée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/canal-telecopieur.feature",
+      "title": "Scénario: Saisie manuelle consignée",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/certificats.feature::Scénario: Certificat près d'expirer",
       "type": "acceptance",
       "executable": false,
@@ -20614,6 +21402,60 @@
       "filePath": "apps/api/tests/acceptance/m6/demarches-et-soumissions.feature",
       "title": "Scénario: Repli télécopieur pour un ICSR sans inscription E2B",
       "reqCodes": ["REQ-M6-024", "REQ-M6-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: ASR et avis de changement important par le CESG",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: ASR et avis de changement important par le CESG",
+      "reqCodes": ["REQ-M6-026", "REQ-M6-027"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: INESSS par le portail",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: INESSS par le portail",
+      "reqCodes": ["REQ-M6-033"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lettre de non-répudiation",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: Lettre de non-répudiation",
+      "reqCodes": ["REQ-M6-004"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Lignes directrices fournies sur demande",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: Lignes directrices fournies sur demande",
+      "reqCodes": ["REQ-M6-020"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: RAMQ et APP par courriel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: RAMQ et APP par courriel",
+      "reqCodes": ["REQ-M6-034", "REQ-M6-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/exigences-confirmees.feature::Scénario: Rappel au ROEB",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/exigences-confirmees.feature",
+      "title": "Scénario: Rappel au ROEB",
+      "reqCodes": ["REQ-M6-031"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/file-envoi.feature::Scénario: Intégrité et conservation de la preuve",
@@ -20661,6 +21503,33 @@
       "reqCodes": ["REQ-M6-001", "REQ-M6-013", "REQ-M6-037"]
     },
     {
+      "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Aucun renvoi après le MDN",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/pannes-repli.feature",
+      "title": "Scénario: Aucun renvoi après le MDN",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Repli lié à la transmission d'origine",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/pannes-repli.feature",
+      "title": "Scénario: Repli lié à la transmission d'origine",
+      "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/pannes-repli.feature::Scénario: Échéance amont menacée par une panne",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/pannes-repli.feature",
+      "title": "Scénario: Échéance amont menacée par une panne",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m6/profil-dossiers.feature::Scénario: Demande de numéro de dossier dans la fenêtre de 8 semaines",
       "type": "acceptance",
       "executable": false,
@@ -20677,6 +21546,69 @@
       "filePath": "apps/api/tests/acceptance/m6/profil-dossiers.feature",
       "title": "Scénario: Profil et contacts réglementaires",
       "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Envoi manuel sans preuve",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/rapprochement-journal.feature",
+      "title": "Scénario: Envoi manuel sans preuve",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Export du journal",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/rapprochement-journal.feature",
+      "title": "Scénario: Export du journal",
+      "reqCodes": ["REQ-M6-036"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/rapprochement-journal.feature::Scénario: Revue QA signée",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/rapprochement-journal.feature",
+      "title": "Scénario: Revue QA signée",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Jour réputé de réception aux limites",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Jour réputé de réception aux limites",
+      "reqCodes": ["REQ-M6-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Mot de passe des pénuries",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Mot de passe des pénuries",
+      "reqCodes": ["REQ-M6-032"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Preuve d'un envoi manuel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Preuve d'un envoi manuel",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/regles-echeance.feature::Scénario: Risque d'heure limite",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/regles-echeance.feature",
+      "title": "Scénario: Risque d'heure limite",
+      "reqCodes": ["REQ-M6-009"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/regles-non-ectd.feature::Scénario: Avertissement accepté avec justification",
@@ -20731,6 +21663,24 @@
       "filePath": "apps/api/tests/acceptance/m6/signature-verrouillage.feature",
       "title": "Scénario: Paquet signé immuable",
       "reqCodes": ["REQ-M6-036", "REQ-M6-037"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/veille-rep.feature::Scénario: Aucune lecture réseau par défaut",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/veille-rep.feature",
+      "title": "Scénario: Aucune lecture réseau par défaut",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m6/veille-rep.feature::Scénario: Changement de version simulé",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m6/veille-rep.feature",
+      "title": "Scénario: Changement de version simulé",
+      "reqCodes": ["REQ-M6-015"]
     },
     {
       "key": "apps/api/tests/acceptance/m6/xml-rep.feature::Scénario: Cohérence du XML REP et du dossier",
@@ -21777,6 +22727,150 @@
       "reqCodes": ["REQ-M3-009", "REQ-M3-010"]
     },
     {
+      "key": "apps/web/tests/e2e/m6-dashboard.spec.ts::test::@REQ-M6-008 indicateurs et éléments à suivre (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-dashboard.spec.ts",
+      "title": "@REQ-M6-008 indicateurs et éléments à suivre (${locale})",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-010 paquet signé : verrouillé, mise en file, téléchargement (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-010 paquet signé : verrouillé, mise en file, téléchargement (${locale})",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-013 @REQ-M6-017 assembler, valider, accepter un avertissement (${locale})",
+      "reqCodes": ["REQ-M6-013", "REQ-M6-017"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 retour de l’IdP : jeton frais puis signature du paquet (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-021 retour de l’IdP : jeton frais puis signature du paquet (${locale})",
+      "reqCodes": ["REQ-M6-021"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-paquet.spec.ts::test::@REQ-M6-021 signature : défi puis réauthentification (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-paquet.spec.ts",
+      "title": "@REQ-M6-021 signature : défi puis réauthentification (${locale})",
+      "reqCodes": ["REQ-M6-021"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-005 démarches externes : liste de contrôle, certificats, mise à jour motivée (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-005 démarches externes : liste de contrôle, certificats, mise à jour motivée (${locale})",
+      "reqCodes": ["REQ-M6-005"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-010 suivi : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-010 suivi : état, échéance avec compte à rebours, responsable, prochaine action (${locale})",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-015 profil : numéro REP, contacts masqués, modification avec raison (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-015 profil : numéro REP, contacts masqués, modification avec raison (${locale})",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts::test::@REQ-M6-016 dossiers : liste, demande de numéro, création (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-profil-dossiers.spec.ts",
+      "title": "@REQ-M6-016 dossiers : liste, demande de numéro, création (${locale})",
+      "reqCodes": ["REQ-M6-016"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 détail : chronologie des accusés lisible, pas de renvoi (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-008 détail : chronologie des accusés lisible, pas de renvoi (${locale})",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-008 rapprochement : anomalies et revue signée (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-008 rapprochement : anomalies et revue signée (${locale})",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-010 file d’attente (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-010 file d’attente (${locale})",
+      "reqCodes": ["REQ-M6-010"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 pannes : déclarer, échéances menacées, clore (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-011 pannes : déclarer, échéances menacées, clore (${locale})",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-011 repli et annulation motivés (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-011 repli et annulation motivés (${locale})",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-029 détail manuel : assistance, preuve et numéro de confirmation (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-029 détail manuel : assistance, preuve et numéro de confirmation (${locale})",
+      "reqCodes": ["REQ-M6-029"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m6-transmissions.spec.ts::test::@REQ-M6-036 journal : état, échéance, responsable, prochaine action, filtres, export (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m6-transmissions.spec.ts",
+      "title": "@REQ-M6-036 journal : état, échéance, responsable, prochaine action, filtres, export (${locale})",
+      "reqCodes": ["REQ-M6-036"]
+    },
+    {
       "key": "apps/web/tests/e2e/m7-quality.spec.ts::test::REQ-M7-020 REQ-M7-027 sections : déviations et continuité (${locale})",
       "type": "e2e",
       "executable": true,
@@ -22155,6 +23249,15 @@
       "reqCodes": ["REQ-M5-027"]
     },
     {
+      "key": "apps/worker/test/m6-fallback.test.ts::it::REQ-M6-011 : exécute la passe et signale une erreur sans propager",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m6-fallback.test.ts",
+      "title": "REQ-M6-011 : exécute la passe et signale une erreur sans propager",
+      "reqCodes": ["REQ-M6-011"]
+    },
+    {
       "key": "apps/worker/test/m6-queue.test.ts::it::@REQ-M6-010 @REQ-M6-011 BullMQ : tâche idempotente par tentative, reprise différée, balayage",
       "type": "unit",
       "executable": true,
@@ -22171,6 +23274,33 @@
       "filePath": "apps/worker/test/m6-queue.test.ts",
       "title": "@REQ-M6-011 pilote sans Redis : une passe ne traite que les reprises dues",
       "reqCodes": ["REQ-M6-011"]
+    },
+    {
+      "key": "apps/worker/test/m6-reconcile.test.ts::it::REQ-M6-008 : n’agit pas avant 06 h HE",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m6-reconcile.test.ts",
+      "title": "REQ-M6-008 : n’agit pas avant 06 h HE",
+      "reqCodes": ["REQ-M6-008"]
+    },
+    {
+      "key": "apps/worker/test/m6-watch.test.ts::it::@REQ-M6-015 alerte sur un changement simulé de version",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m6-watch.test.ts",
+      "title": "@REQ-M6-015 alerte sur un changement simulé de version",
+      "reqCodes": ["REQ-M6-015"]
+    },
+    {
+      "key": "apps/worker/test/m6-watch.test.ts::it::@REQ-M6-015 aucune lecture sans flag ni adresse : tâche de vérification manuelle",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/m6-watch.test.ts",
+      "title": "@REQ-M6-015 aucune lecture sans flag ni adresse : tâche de vérification manuelle",
+      "reqCodes": ["REQ-M6-015"]
     },
     {
       "key": "apps/worker/test/m7-jobs.test.ts::describe::REQ-M7-026 REQ-M7-027 tâches planifiées de M7",
@@ -24133,6 +25263,15 @@
       "filePath": "packages/gateway/test/pdf.test.ts",
       "title": "@REQ-M6-017 signets au-delà de 10 pages ; texte non interrogeable : avertissements",
       "reqCodes": ["REQ-M6-017"]
+    },
+    {
+      "key": "packages/gateway/test/portal.test.ts::it::REQ-M6-029 : le BSC est confié à qp_rsd (représentant officiel)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/gateway/test/portal.test.ts",
+      "title": "REQ-M6-029 : le BSC est confié à qp_rsd (représentant officiel)",
+      "reqCodes": ["REQ-M6-029"]
     },
     {
       "key": "packages/gateway/test/rep.test.ts::it::@REQ-M6-015 XML conforme : champs lus, seule l’absence de XSD est signalée (avertissement)",

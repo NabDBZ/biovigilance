@@ -8,6 +8,44 @@
   E5 définitions. Client typé par `@biovigil/contracts/m8`. Messages `m8` FR/EN.
 - Entrée de navigation de la coquille : `/stats` (au lieu de `/statistics`).
 - Tests Playwright FR/EN avec axe-core (`m8-stats.spec.ts`) ; captures D8 (`m8-screenshots.spec.ts`).
+## Non publié — M6-26 Tableau de bord de M6
+
+- `/submissions/dashboard` : indicateurs de la période (transmissions par autorité et par mois,
+  délai médian envoi → ACK Receipt, taux de rejet de validation, accusés en retard, envois manuels
+  sans preuve, certificats à moins de 60 jours, envois avant l'échéance amont, canaux en panne),
+  export CSV du journal, éléments à suivre (état, échéance avec compte à rebours, responsable,
+  prochaine action).
+- Playwright `tests/e2e/m6-dashboard.spec.ts` : valeurs et axe-core en FR et en EN.
+
+## Non publié — M6-25 Écrans de M6 : journal, détail, file, repli, rapprochement
+
+- `/submissions/transmissions` (tableau filtrable : autorité, canal, état, période ; état,
+  échéance avec compte à rebours, responsable, prochaine action ; export CSV et PDF audité),
+  `/submissions/transmissions/[id]` (chronologie des accusés : mise en file → envoi → MDN → accusé
+  de la FDA → ACK Receipt de Santé Canada ; accusés, preuves ; envoi assisté avec liste de contrôle
+  et consignation de la preuve et du numéro de confirmation ; annulation et repli motivés, repli
+  masqué après le MDN), `/submissions/queue`, `/submissions/outages` (déclaration, échéances
+  menacées, clôture), `/submissions/reconciliation` (anomalies, revue signée).
+- Playwright `tests/e2e/m6-transmissions.spec.ts` : axe-core sans violation en FR et en EN.
+
+## Non publié — M6-24 Écrans de M6 : assembleur, validation, signature
+
+- `/submissions/packages/[id]` : résumé (état, échéance avec compte à rebours, responsable,
+  prochaine action ; heure limite 17 h HE et jour réputé estimé), fichiers (chemin 200 / nom 64,
+  condensé, propriétés PDF), assemblage, validation, constats (acceptation d'un avertissement avec
+  raison), signature `submitted` (défi, réauthentification) et mise en file / téléchargement.
+- `/submissions/sign/callback` : retour de l'IdP (jeton frais puis signature du paquet ou revue du
+  rapprochement). Demande de contrat `2026-11-30-m6-esign-retour-module` (liste blanche de retour).
+- Playwright `tests/e2e/m6-paquet.spec.ts` : axe-core sans violation en FR et en EN.
+
+## Non publié — M6-23 Écrans de M6 : suivi, profil, dossiers, démarches
+
+- Groupe `(submissions)/submissions` : suivi `/submissions` (état, échéance avec compte à rebours,
+  responsable, prochaine action), profil et contacts (masqués selon le rôle) `/submissions/profile`,
+  dossiers et demandes de numéro `/submissions/dossiers`, démarches externes et certificats
+  `/submissions/enrollments`. Client typé `_lib/api-client.ts` (contrats `@biovigil/contracts/m6`),
+  libellés `packages/i18n/messages/{fr,en}/m6.json`.
+- Playwright `tests/e2e/m6-profil-dossiers.spec.ts` : axe-core sans violation en FR et en EN.
 
 ## Non publié — M2-21 Écrans de M2 (2026-11-29)
 

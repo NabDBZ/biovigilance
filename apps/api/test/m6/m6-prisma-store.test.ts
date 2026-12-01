@@ -281,4 +281,46 @@ describe.skipIf(!hasDatabase)('M6 — PrismaM6Store (PostgreSQL)', () => {
       'CERTIFICATE_DUPLICATE',
     );
   });
+  it('M6-27 versions REP en ajout seulement ; M6-21 signature de la revue conservée', async () => {
+    const rep = {
+      id: id(),
+      template: 'rt' as const,
+      version: '2.1',
+      observedAt: new Date('2026-12-07T15:00:00Z'),
+      source: 'watch' as const,
+      sourceSha256: 'd'.repeat(64),
+      changed: false,
+    };
+    await tx((t) => store.insertRepVersion(t, rep));
+    await tx((t) => store.insertRepVersion(t, { ...rep, id: id(), version: '2.2', changed: true }));
+    expect((await store.listRepVersions()).map((r) => [r.template, r.version, r.changed])).toEqual([
+      ['rt', '2.1', false],
+      ['rt', '2.2', true],
+    ]);
+    await expect(
+      db.prisma.m6RepVersionObservation.update({ where: { id: rep.id }, data: { version: '9' } }),
+    ).rejects.toThrow();
+    await expect(
+      db.prisma.m6RepVersionObservation.delete({ where: { id: rep.id } }),
+    ).rejects.toThrow();
+    const sig = id();
+    const rec = {
+      id: id(),
+      runAt: new Date('2026-12-07T11:00:00Z'),
+      periodFrom: new Date('2026-12-06T05:00:00Z'),
+      periodTo: new Date('2026-12-07T05:00:00Z'),
+      checkedCount: 1,
+      anomalies: [],
+    };
+    await tx((t) => store.saveReconciliation(t, rec));
+    await tx((t) =>
+      store.saveReconciliation(t, {
+        ...rec,
+        reviewedById: userId,
+        reviewedAt: new Date('2026-12-07T12:00:00Z'),
+        reviewSignatureId: sig,
+      }),
+    );
+    expect((await store.getReconciliation(rec.id))?.reviewSignatureId).toBe(sig);
+  });
 });

@@ -108,11 +108,13 @@ describe.skipIf(!hasDatabase)('M6-01 Prisma : soumissions (PostgreSQL)', () => {
     await db?.drop();
   });
 
-  it('crée les 17 tables de M6 (sans toucher aux tables des autres modules)', async () => {
+  it('crée les 18 tables de M6 (17 du lot M6-01 et les observations de versions REP du lot M6-27)', async () => {
     const { rows } = await c.query<{ table_name: string }>(
       `SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE 'm6\\_%'`,
     );
-    expect(rows.map((r) => r.table_name).sort()).toEqual([...TABLES].sort());
+    expect(rows.map((r) => r.table_name).sort()).toEqual(
+      [...TABLES, 'm6_rep_version_observation'].sort(),
+    );
   });
 
   it('clés étrangères SQL vers le socle (submissions, users)', async () => {

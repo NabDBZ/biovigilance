@@ -326,6 +326,18 @@ export interface OutageRow {
   externalRef?: string;
 }
 
+/** Version d'un modèle REP observée (`m6_rep_version_observation`). */
+export interface RepVersionRow {
+  id: UUID;
+  template: 'co' | 'rt' | 'pi';
+  version: string;
+  observedAt: Date;
+  source: 'seed' | 'watch' | 'manual';
+  sourceSha256?: string;
+  changed: boolean;
+  taskId?: UUID;
+}
+
 /** Rapprochement (`m6_reconciliation`). */
 export interface ReconciliationRow {
   id: UUID;
