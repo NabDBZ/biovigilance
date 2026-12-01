@@ -218,7 +218,7 @@ Synthèse (vérifiée par `lint:registry`) : **167 lignes** (170 codes : la lign
 | 133 | `M6_CESG_HC_ACK_OVERDUE` | M6 | Réception du MDN | 4 h ouvrables (param.) | hours | interne | — |
 | 134 | `M6_MDN_OVERDUE` | M6 | `sentAt` | 1 h (param. ; plusieurs heures si > 1 Go) | hours | interne | — |
 | 135 | `M6_E2B_ACK_OVERDUE` | M6 | MDN de CVP | 24 h (à confirmer, TPMO) | hours | interne | — |
-| 136 | `M6_CUTOFF_RISK` | M6 | `Deadline.due_at` amont | Alerte si pas en file à J (due) 16 h HE, ou à 16 h 30 si > 5 Go | hours | interne | — |
+| 136 | `M6_CUTOFF_RISK` | M6 | `Deadline.due_at` amont | Alerte si pas en file au moins 1 jour civil avant l'échéance amont (due = jour 0 − 1 ; valeur prudente, remplace 16 h HE / 16 h 30 si > 5 Go ; INT-FINAL) | offset_before | interne | — |
 | 137 | `M6_DOSSIER_ID_WINDOW` | M6 | `plannedFilingDate` | Ouvre à J-56 ; alerte si pas de numéro à J-10 | offset_before | interne | — |
 | 138 | `M6_CERT_EXPIRY` | M6 | `M6Certificate.notAfter` | Rappels dès J-90 ; échéance à J-7 (blocage du mode `direct`) | offset_before | interne | — |
 | 139 | `M6_SHORTAGES_PASSWORD` | M6 | Dernière réinitialisation | 90 jours (REQ-M6-032) | calendar_days | interne | — |

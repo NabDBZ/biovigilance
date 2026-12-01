@@ -71,7 +71,7 @@
 | `M6_CESG_HC_ACK_OVERDUE` | hours (4) | 1 | `m6.cesg.contact_hc` | submission_ack |
 | `M6_MDN_OVERDUE` | hours (1) | 0 | `m6.fda.contact_esg_helpdesk` | submission_ack |
 | `M6_E2B_ACK_OVERDUE` | hours (24) | 1 | — | submission_ack |
-| `M6_CUTOFF_RISK` | hours (16) | 2 | — | entity_state |
+| `M6_CUTOFF_RISK` | offset_before (1 j) | 2 | — | entity_state |
 | `M6_DOSSIER_ID_WINDOW` | offset_before (10) | 3 | `m6.dossier_id.request` | entity_state |
 | `M6_CERT_EXPIRY` | offset_before (7) | 4 | `m6.certificate.renew` | entity_state |
 | `M6_SHORTAGES_PASSWORD` | calendar_days (90) | 2 | `m6.shortages.reset_password` | manual_with_document |

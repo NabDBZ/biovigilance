@@ -50,7 +50,7 @@
     },
     {
       "path": "docs/specs/modules/M6_soumissions.md",
-      "gitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "gitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "module": "m6",
       "inScope": true,
       "requirements": 37
@@ -11727,7 +11727,7 @@
       "timing": "Permanent",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/regulatory-enrolment-process/notice.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11755,7 +11755,7 @@
       "timing": "Avant le 1er envoi",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway/instructions-benefits-common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11789,7 +11789,7 @@
       "timing": null,
       "sourceUrl": "https://www.fda.gov/esg",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11811,7 +11811,7 @@
       "timing": "Avant l'activation du compte",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway/frequently-asked-questions.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11839,7 +11839,7 @@
       "timing": "Renouvellement avant expiration",
       "sourceUrl": "https://www.fda.gov/industry/create-esg-account/frequently-asked-questions-process",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11891,7 +11891,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11919,7 +11919,7 @@
       "timing": "Avant la production",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11953,7 +11953,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12089,7 +12089,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12165,7 +12165,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12253,7 +12253,7 @@
       "timing": "Sur incident",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12353,7 +12353,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12381,7 +12381,7 @@
       "timing": "Chaque paquet",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12463,7 +12463,7 @@
       "timing": "Sur rejet",
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/annonces/avis-regles-validation-electronique-format-autre-ectd.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12497,7 +12497,7 @@
       "timing": "Chaque transaction",
       "sourceUrl": "https://health-products.canada.ca/rep-pir/index.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12615,7 +12615,7 @@
       "timing": "≤ 8 semaines avant le dépôt",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/filing-submissions-electronically.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12661,7 +12661,7 @@
       "timing": "Chaque paquet non-eCTD",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/filing-submissions-electronically.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12863,7 +12863,7 @@
       "timing": "Chaque séquence eCTD",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/ectd/notice-validation-rules-regulatory-transactions-submitted-health-canada-electronic-common-technical-document-format-2016-12-1.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12915,7 +12915,7 @@
       "timing": null,
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -12930,7 +12930,7 @@
       "timing": "Avant le lot M6-07",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12958,7 +12958,7 @@
       "timing": "Chaque document signé",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12986,7 +12986,7 @@
       "timing": "Avant le 1er envoi E2B",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/reporting-adverse-reactions-marketed-health-products-guidance-industry/guidance-document.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13062,7 +13062,7 @@
       "timing": null,
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/guidelines.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -13077,7 +13077,7 @@
       "timing": "15 jours civils (règle M1)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/guidelines.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13171,7 +13171,7 @@
       "timing": "15 j",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/guidelines.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13217,7 +13217,7 @@
       "timing": "Délai de la lettre",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/submitting-annual-summary-reports.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13245,7 +13245,7 @@
       "timing": "« Sans délai » (règle M2)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/preparing-annual-summary-reports-fdr.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13273,7 +13273,7 @@
       "timing": "Selon l'événement (M5)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/applications-controlled-drugs-substances-dealers-licences.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13337,7 +13337,7 @@
       "timing": "24 h (police) / 72 h (ministre), règle M4",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/compliance-monitoring/loss-theft.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13401,7 +13401,7 @@
       "timing": "Mensuel",
       "sourceUrl": "voir /home/claude/revision.md (A-31, A-32)",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -13416,7 +13416,7 @@
       "timing": "24 h / 72 h (règle M4)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/recalls/guidance-drug-natural-health-products/guidance.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13444,7 +13444,7 @@
       "timing": "Délais : règle M4",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/drug-establishment-licensing-bulletin/new-website-health-product-shortages.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13484,7 +13484,7 @@
       "timing": "Selon le calendrier INESSS",
       "sourceUrl": "https://www.inesss.qc.ca/en/themes/medicaments/manufacturer-information-centre/sign-up-for-electronic-submission-of-a-registration-application-checklist-6.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13512,7 +13512,7 @@
       "timing": "Annuel, 1er mars",
       "sourceUrl": "https://www.ramq.gouv.qc.ca/fr/professionnels/fabricants-medicaments/formulaires/Pages/4081.aspx",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13540,7 +13540,7 @@
       "timing": "Avant l'INESSS",
       "sourceUrl": "https://www.ramq.gouv.qc.ca/SiteCollectionDocuments/professionnels/infolettres/2023/info242-23.pdf",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13568,7 +13568,7 @@
       "timing": "25 ans",
       "sourceUrl": "https://www.ramq.gouv.qc.ca/SiteCollectionDocuments/professionnels/infolettres/2023/info242-23.pdf",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13632,7 +13632,7 @@
       "timing": "Chaque échange",
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [

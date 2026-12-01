@@ -291,43 +291,43 @@
 | REQ-M5-026 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-027 | confirmé    | couvert                      | 34 (25 exéc.) | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-028 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
-| REQ-M6-001 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-002 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-003 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-004 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-005 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-006 | confirmé    | couvert                      | 2 (2 exéc.)   | unit                  | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-007 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-008 | confirmé    | couvert                      | 20 (15 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-009 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-010 | confirmé    | couvert                      | 12 (10 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-011 | confirmé    | couvert                      | 14 (11 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-012 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-013 | confirmé    | couvert                      | 11 (8 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-014 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-015 | confirmé    | couvert                      | 17 (11 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-016 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-017 | confirmé    | couvert                      | 31 (25 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-018 | à confirmer | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-019 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-020 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-021 | confirmé    | couvert                      | 2 (2 exéc.)   | e2e                   | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-022 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-023 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-024 | confirmé    | couvert                      | 13 (8 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-025 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-026 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-027 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-028 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-029 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-030 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-031 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-032 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-033 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-034 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-035 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-036 | confirmé    | couvert                      | 8 (5 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (860f7e3a)            |
-| REQ-M6-037 | confirmé    | couvert                      | 11 (7 exéc.)  | acceptance, unit      | `M6_soumissions.md` (860f7e3a)            |
+| REQ-M6-001 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-002 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-003 | à confirmer | couvert                      | 1 (1 exéc.)   | unit                  | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-004 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-005 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-006 | confirmé    | couvert                      | 2 (2 exéc.)   | unit                  | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-007 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-008 | confirmé    | couvert                      | 20 (15 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-009 | confirmé    | couvert                      | 10 (7 exéc.)  | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-010 | confirmé    | couvert                      | 12 (10 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-011 | confirmé    | couvert                      | 14 (11 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-012 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-013 | confirmé    | couvert                      | 11 (8 exéc.)  | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-014 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-015 | confirmé    | couvert                      | 17 (11 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-016 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-017 | confirmé    | couvert                      | 31 (25 exéc.) | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-018 | à confirmer | couvert                      | 6 (4 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-019 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-020 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-021 | confirmé    | couvert                      | 2 (2 exéc.)   | e2e                   | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-022 | confirmé    | couvert                      | 10 (8 exéc.)  | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-023 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-024 | confirmé    | couvert                      | 13 (8 exéc.)  | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-025 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-026 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-027 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-028 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-029 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-030 | à confirmer | **non couvert**              | 0             | —                     | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-031 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-032 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-033 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-034 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-035 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-036 | confirmé    | couvert                      | 8 (5 exéc.)   | acceptance, e2e, unit | `M6_soumissions.md` (3fdcaf27)            |
+| REQ-M6-037 | confirmé    | couvert                      | 11 (7 exéc.)  | acceptance, unit      | `M6_soumissions.md` (3fdcaf27)            |
 | REQ-M7-001 | confirmé    | couvert                      | 8 (7 exéc.)   | acceptance, iq, unit  | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-002 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |
 | REQ-M7-003 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M7_qualite_validation.md` (7b09d944)     |

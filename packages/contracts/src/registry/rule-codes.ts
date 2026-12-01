@@ -10,7 +10,7 @@ import type { RuleRegistryEntry } from './types.js';
 
 /** Empreinte SHA-256 du §2 au moment de la génération. */
 export const RULE_REGISTRY_SOURCE_SHA256 =
-  '714153fabb3ce702d610e55552668878f3d1b9cefa0529b6b10860e58d740aec';
+  'c3a61fb49182192b94964255db639313e1913c249b7f873766b955c03eb2b771';
 
 /** Registre des RULE_CODE (une entrée par code ; lignes groupées développées). */
 export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
@@ -1808,9 +1808,10 @@ export const RULE_CODE_REGISTRY: readonly RuleRegistryEntry[] = [
     module: 'm6',
     isPattern: false,
     day0: '`Deadline.due_at` amont',
-    delay: 'Alerte si pas en file à J (due) 16 h HE, ou à 16 h 30 si > 5 Go',
-    shape: 'hours',
-    computation: 'hours',
+    delay:
+      "Alerte si pas en file au moins 1 jour civil avant l'échéance amont (due = jour 0 − 1 ; valeur prudente, remplace 16 h HE / 16 h 30 si > 5 Go ; INT-FINAL)",
+    shape: 'offset_before',
+    computation: 'offset_before',
     legalBasis: 'interne',
     reqs: [],
     status: 'active',
