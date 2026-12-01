@@ -50,7 +50,7 @@ test('@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à
   await expect(first).toContainText(t.states.to_screen_l1);
   await expect(first).toContainText(t.roles.pv_specialist);
   await expect(first).toContainText(t.actions.screen_l1);
-  await expect(first).toContainText('J-2');
+  await expect(first).toContainText('Dans 2 jours');
   await expect(rows.nth(1)).toContainText(t.common.countdown.overdue.short);
   await expect(page.getByTestId('coverage-row')).toContainText(t.dashboard.noGap);
   await expect(page.getByTestId('ncbi-notice')).toBeVisible();

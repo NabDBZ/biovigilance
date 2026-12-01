@@ -60,9 +60,11 @@ export function ReportingScreen() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <PageHeader title={t('title')} intro={t('intro')} />
-      <p className="rounded-md border border-border-strong p-3 text-sm">{t('caveat')}</p>
+      <p className="rounded-md border border-warning/35 border-l-4 border-l-warning bg-warning-soft p-4">
+        {t('caveat')}
+      </p>
       <section aria-labelledby={`${id}-npv`} className="flex flex-col gap-3">
-        <h2 id={`${id}-npv`} className="text-lg font-semibold">
+        <h2 id={`${id}-npv`} className="font-display text-xl font-semibold text-primary-strong">
           {t('npvTitle')}
         </h2>
         {runs.loading ? <Loading /> : null}
@@ -72,19 +74,25 @@ export function ReportingScreen() {
             <dl className="grid grid-cols-1 gap-3 md:grid-cols-3">
               <div>
                 <dt className="text-xs text-muted-foreground">{t('reference')}</dt>
-                <dd className="text-xl font-semibold">
+                <dd className="font-display text-2xl font-semibold text-primary-strong tabular-nums">
                   {t('musd', { v: (reference ?? latest).baseNpv.toFixed(2) })}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">{t('current')}</dt>
-                <dd className="text-xl font-semibold" data-testid="npv-current">
+                <dd
+                  className="font-display text-2xl font-semibold text-primary-strong tabular-nums"
+                  data-testid="npv-current"
+                >
                   {t('musd', { v: latest.baseNpv.toFixed(2) })}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">{t('delta')}</dt>
-                <dd className="text-xl font-semibold" data-testid="npv-delta">
+                <dd
+                  className="font-display text-2xl font-semibold text-primary-strong tabular-nums"
+                  data-testid="npv-delta"
+                >
                   {t('musd', { v: latest.deltaVsReference.toFixed(2) })}
                 </dd>
               </div>
@@ -121,7 +129,7 @@ export function ReportingScreen() {
         </div>
       </section>
       <section aria-labelledby={`${id}-rep`} className="flex flex-col gap-3">
-        <h2 id={`${id}-rep`} className="text-lg font-semibold">
+        <h2 id={`${id}-rep`} className="font-display text-xl font-semibold text-primary-strong">
           {t('reportsTitle')}
         </h2>
         <form onSubmit={generate} className="flex flex-wrap items-end gap-2">
@@ -134,7 +142,7 @@ export function ReportingScreen() {
               name="period"
               type="month"
               required
-              className="rounded-md border border-border-strong bg-background px-2 py-1"
+              className="min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
             />
           </div>
           <Button type="submit">{t('generate')}</Button>
@@ -149,7 +157,10 @@ export function ReportingScreen() {
               >
                 {trs(r.status)}
               </Pill>
-              <a href={m5Api.reportPdfUrl(r.id)} className="underline">
+              <a
+                href={m5Api.reportPdfUrl(r.id)}
+                className="font-semibold text-primary-strong underline"
+              >
                 {t('pdf', { period: r.period })}
               </a>
             </li>

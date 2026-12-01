@@ -1,5 +1,11 @@
 # Changelog — @biovigil/ui
 
+## Non publié — Refonte visuelle (phase 2)
+
+- Nouveaux : `Section`, `DataTable`, `FilterBar` (emplacement `search`), `Toolbar` /
+  `ToolbarGroup` / `ToolbarButton` (info-bulles, flèches), `LoadingState`, `DescriptionList`.
+- Tests : `test/phase2.test.tsx` (rendu, clavier de la barre d'outils, axe-core).
+
 ## Non publié — Refonte visuelle (phase 1) « L'Officine lumineuse »
 
 - Thème (`styles/theme.css`) : palette signature (encre de pharmacopée `#0E5C55`, ambre

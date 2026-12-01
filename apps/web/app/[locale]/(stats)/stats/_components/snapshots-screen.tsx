@@ -4,7 +4,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import {
   Badge,
+  type BadgeTone,
   Button,
+  EmptyState,
+  PageHeader,
   Table,
   TableBody,
   TableCaption,
@@ -12,7 +15,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  type BadgeTone,
 } from '@biovigil/ui';
 import {
   apiBaseUrl,
@@ -65,7 +67,7 @@ function SnapshotDetail({ id }: { id: string }) {
   const [failed, setFailed] = useState(false);
   const locale = useLocale() as 'fr' | 'en';
   const field =
-    'mt-1 block w-full rounded-md border border-border-strong bg-surface px-2 py-1.5 text-sm';
+    'mt-1 block w-full min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
   const runExport = async (s: M8SnapshotData) => {
     setFailed(false);
@@ -92,7 +94,10 @@ function SnapshotDetail({ id }: { id: string }) {
           className="space-y-4 rounded-md border border-border bg-surface p-4"
           data-testid="snapshot-detail"
         >
-          <h2 id="snapshot-detail-title" className="text-lg font-semibold">
+          <h2
+            id="snapshot-detail-title"
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
             {s.number} — {s.title}
           </h2>
           <dl className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
@@ -246,8 +251,7 @@ function SnapshotDetail({ id }: { id: string }) {
 function ExecReports({ reports }: { reports: M8ExecReportData[] }) {
   const t = useTranslations('m8');
   const date = useDate();
-  if (reports.length === 0)
-    return <p className="text-sm text-muted-foreground">{t('snapshots.reportEmpty')}</p>;
+  if (reports.length === 0) return <EmptyState size="compact" title={t('snapshots.reportEmpty')} />;
   return (
     <Table>
       <TableCaption>{t('snapshots.reportCaption')}</TableCaption>
@@ -293,20 +297,31 @@ export function SnapshotsScreen() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-semibold">{t('snapshots.title')}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t('snapshots.intro')}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{t('ui.readOnly')}</p>
-      </header>
+      <PageHeader
+        title={t('snapshots.title')}
+        description={
+          <span className="flex flex-col gap-2">
+            <span>{t('snapshots.intro')}</span>
+            <span className="text-sm">
+              <Badge tone="info" icon>
+                {t('ui.readOnly')}
+              </Badge>
+            </span>
+          </span>
+        }
+      />
 
       <section aria-labelledby="snapshots-list-title" className="space-y-2">
-        <h2 id="snapshots-list-title" className="text-lg font-semibold">
+        <h2
+          id="snapshots-list-title"
+          className="font-display text-xl font-semibold text-primary-strong"
+        >
           {t('snapshots.listCaption')}
         </h2>
         <AsyncBoundary state={list}>
           {(data) =>
             data.items.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{t('snapshots.empty')}</p>
+              <EmptyState size="compact" title={t('snapshots.empty')} />
             ) : (
               <Table>
                 <TableCaption>{t('snapshots.listCaption')}</TableCaption>
@@ -356,7 +371,7 @@ export function SnapshotsScreen() {
       {selected ? <SnapshotDetail id={selected} /> : null}
 
       <section aria-labelledby="reports-title" className="space-y-2">
-        <h2 id="reports-title" className="text-lg font-semibold">
+        <h2 id="reports-title" className="font-display text-xl font-semibold text-primary-strong">
           {t('snapshots.reportTitle')}
         </h2>
         <AsyncBoundary state={reports}>

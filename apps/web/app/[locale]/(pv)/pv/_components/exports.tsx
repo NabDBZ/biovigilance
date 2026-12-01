@@ -14,7 +14,11 @@ import { ErrorText, Field, PvPage, inputClass, useM1T } from './common';
 function Result({ r }: { r: ExportResult }) {
   const t = useM1T('m1.exports');
   return (
-    <section role="status" data-testid="export-result" className="mt-4 rounded border p-3">
+    <section
+      role="status"
+      data-testid="export-result"
+      className="mt-4 rounded-lg border border-success/30 border-l-4 border-l-success bg-success-soft p-4"
+    >
       <h2 className="font-semibold">{t('done')}</h2>
       <dl>
         <dt>{t('format')}</dt>
@@ -50,9 +54,11 @@ export function CiomsExportScreen({ caseId }: { caseId: string }) {
     }
   };
   return (
-    <PvPage title={t('ciomsTitle')}>
-      <p className="mb-3 max-w-prose">{t('ciomsIntro')}</p>
-      <form onSubmit={(e) => void run(e)} className="max-w-xl">
+    <PvPage title={t('ciomsTitle')} description={t('ciomsIntro')}>
+      <form
+        onSubmit={(e) => void run(e)}
+        className="flex max-w-2xl flex-col rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+      >
         <Field id={`${id}-l`} label={t('language')}>
           <select
             id={`${id}-l`}
@@ -123,9 +129,11 @@ export function LineListingScreen() {
     }
   };
   return (
-    <PvPage title={t('listingTitle')}>
-      <p className="mb-3 max-w-prose">{t('listingIntro')}</p>
-      <form onSubmit={(e) => void run(e)} className="max-w-xl">
+    <PvPage title={t('listingTitle')} description={t('listingIntro')}>
+      <form
+        onSubmit={(e) => void run(e)}
+        className="flex max-w-2xl flex-col rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+      >
         <Field id={`${id}-a`} label={t('from')}>
           <input
             id={`${id}-a`}

@@ -5,7 +5,7 @@
  * code contre un jeton OIDC frais (`POST /api/v1/m0/esign/reauth/complete`), puis appel de
  * l'endpoint de signature de M6 (paquet `submitted` ou revue du rapprochement `reviewed`).
  */
-import { buttonClasses } from '@biovigil/ui';
+import { buttonClasses, Callout } from '@biovigil/ui';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -67,9 +67,7 @@ export function M6SignCallback() {
       <PageHeader title={t('signCallbackTitle')} />
       {outcome.kind === 'working' ? <Loading /> : null}
       {outcome.kind === 'missing' ? (
-        <p role="alert" className="rounded-md border border-danger bg-danger/10 p-3 text-sm">
-          {t('signCallbackMissing')}
-        </p>
+        <Callout tone="danger" role="alert" title={t('signCallbackMissing')} />
       ) : null}
       {outcome.kind === 'failed' ? <ErrorAlert error={outcome.error} /> : null}
       {outcome.kind === 'done' ? (

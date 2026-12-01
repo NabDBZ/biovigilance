@@ -127,7 +127,7 @@ export function FiltersBar({
   const set = (k: keyof StatsFilters) => (e: { target: { value: string } }) =>
     setF((cur) => ({ ...cur, [k]: e.target.value }));
   const input =
-    'mt-1 block w-full rounded-md border border-border-strong bg-surface px-2 py-1.5 text-sm';
+    'mt-1 block w-full min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus';
   return (
     <form
       aria-labelledby="stats-filters-legend"
@@ -235,7 +235,7 @@ export function MetricCard({
       aria-label={`${def.code} ${title}`}
     >
       <header className="flex flex-wrap items-center gap-2">
-        <h3 className="text-base font-semibold">
+        <h3 className="font-display text-lg font-semibold text-primary-strong">
           {def.code} — {title}
         </h3>
         <DefinitionTooltip

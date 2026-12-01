@@ -1,5 +1,18 @@
 # Changelog — @biovigil/web
 
+## Non publié — Refonte visuelle (phase 2) « L'Officine lumineuse »
+
+- Accueil : widgets en cartes iconifiées (échéances en clair, documents à signer, notifications,
+  documents récents, indicateurs AQ) ; `core.countdown` en langage clair (« Dans 3 jours »).
+- Socle : Mes tâches, échéances (titre de règle en clair, code technique dans le détail),
+  documents (bibliothèque, fiche avec étapes, création en sections, éditeur à barre d'outils
+  iconifiée, signature en étapes), recherche, référentiels, reprise de l'historique, notifications,
+  confidentialité, session expirée, piste d'audit, espace inspecteur, administration.
+- M1 : réception, accusés, doublons, concédants, exports, imports, tableau de bord.
+- M2 à M8 : gabarits communs (en-têtes, sous-navigation à onglets, erreurs, chargements, puces
+  d'échéance, champs de 44 px) ; tableaux de bord M2 et M4.
+- Logique, appels d'API, permissions et signatures inchangés.
+
 ## Non publié — Correctifs du guide (2026-12-01)
 
 - Signature : contexte et intentions M1/M6 gardés aussi sous le `state` OIDC de `reauthUrl` ; le retour de l'IdP retrouve la langue active et le retour de module.

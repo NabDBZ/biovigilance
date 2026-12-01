@@ -164,7 +164,7 @@
   },
   "countdown": {
     "hoursMinutes": "{hours} h {minutes} min left",
-    "days": "{days} d left",
+    "days": "{days, plural, =0 {Less than a day} one {# day left} other {# days left}}",
     "overdueHoursMinutes": "Overdue by {hours} h {minutes} min",
     "overdueDays": "Overdue by {days} d",
     "due": "Due: {at}"

@@ -179,7 +179,7 @@ export function LicensorDetail({ id }: { id: string }) {
         </TableBody>
       </Table>
       <section aria-labelledby={`${uid}-fin`} data-testid="financials">
-        <h2 id={`${uid}-fin`} className="text-lg font-semibold">
+        <h2 id={`${uid}-fin`} className="font-display text-xl font-semibold text-primary-strong">
           {t('financials')}
         </h2>
         {fin ? (
@@ -229,7 +229,7 @@ export function LicensorDetail({ id }: { id: string }) {
               required
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="rounded-md border border-border-strong px-2 py-1"
+              className="min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
             />
           </fieldset>
           <Button type="submit" variant="secondary">

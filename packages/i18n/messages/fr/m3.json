@@ -33,11 +33,11 @@
     "countdown": {
       "none": "Aucune échéance",
       "upcoming": {
-        "short": "J-{days}",
+        "short": "Dans {days, plural, one {# jour} other {# jours}}",
         "full": "{days, plural, one {# jour restant} other {# jours restants}}"
       },
       "due_today": {
-        "short": "J0",
+        "short": "Aujourd'hui",
         "full": "Échéance aujourd’hui"
       },
       "overdue": {

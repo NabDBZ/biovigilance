@@ -2,7 +2,21 @@
 
 import type { EditorContentJson } from '@biovigil/documents/editor';
 import { DocumentEditor, type EditorLabels } from '@biovigil/documents/editor/react';
-import { Button } from '@biovigil/ui';
+import {
+  Badge,
+  Button,
+  buttonClasses,
+  EmptyState,
+  ICON_PROPS,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@biovigil/ui';
+import { Globe, PackageSearch } from 'lucide-react';
 import { useMessages, useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
 import { Link } from '../../../../../i18n/navigation';
@@ -32,56 +46,72 @@ const dayOffset = (n: number) => new Date(Date.now() + n * 86_400_000).toISOStri
 function DossierTable({ items }: { items: M2Dossier[] }) {
   const t = useTranslations('m2');
   return (
-    <table className="w-full text-left text-sm" data-testid="dossiers">
-      <caption className="sr-only">{t('table.caption')}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{t('table.dossier')}</th>
-          <th scope="col">{t('table.status')}</th>
-          <th scope="col">{t('table.deadline')}</th>
-          <th scope="col">{t('table.owner')}</th>
-          <th scope="col">{t('table.nextAction')}</th>
-        </tr>
-      </thead>
-      <tbody>
+    <Table data-testid="dossiers">
+      <TableCaption className="sr-only">{t('table.caption')}</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>{t('table.dossier')}</TableHead>
+          <TableHead>{t('table.status')}</TableHead>
+          <TableHead>{t('table.deadline')}</TableHead>
+          <TableHead>{t('table.owner')}</TableHead>
+          <TableHead>{t('table.nextAction')}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
         {items.length === 0 ? (
-          <tr>
-            <td colSpan={5}>{t('table.empty')}</td>
-          </tr>
+          <TableRow>
+            <TableCell colSpan={5}>
+              <EmptyState size="compact" title={t('table.empty')} />
+            </TableCell>
+          </TableRow>
         ) : (
           items.map((i) => (
-            <tr key={i.id} className="border-t border-border align-top">
-              <th scope="row" className="py-2 font-normal">
-                <span className="block text-xs text-muted-foreground">
+            <TableRow key={i.id} className="align-top">
+              <TableHead
+                scope="row"
+                className="h-auto py-3 font-normal whitespace-normal text-foreground"
+              >
+                <span className="block text-sm text-muted-foreground">
                   {t(`kinds.${i.kind}` as 'kinds.report')}
                 </span>
                 {i.kind === 'report' ? (
-                  <Link href={`/m2/reports/${i.id}`} className="underline">
+                  <Link
+                    href={`/m2/reports/${i.id}`}
+                    className="font-mono font-semibold text-primary-strong underline"
+                  >
                     {i.number}
                   </Link>
                 ) : (
-                  i.number
+                  <span className="font-mono font-semibold">{i.number}</span>
                 )}
-                <span className="block text-xs">{i.title}</span>
-              </th>
-              <td className="py-2">{t(`statuses.${i.status}` as 'statuses.draft')}</td>
-              <td className="py-2">
+                <span className="block">{i.title}</span>
+              </TableHead>
+              <TableCell>
+                <Badge tone="neutral" icon>
+                  {t(`statuses.${i.status}` as 'statuses.draft')}
+                </Badge>
+              </TableCell>
+              <TableCell>
                 {i.dueAt && i.rule ? (
-                  <span className="flex flex-col">
-                    <span className="text-xs">{t(`rules.${i.rule}` as 'rules.M2_HC_ASR_DLP')}</span>
+                  <span className="flex flex-col gap-1">
+                    <span className="text-sm font-semibold">
+                      {t(`rules.${i.rule}` as 'rules.M2_HC_ASR_DLP')}
+                    </span>
                     <CountdownLabel dueAt={i.dueAt} hourly={i.hourly} />
                   </span>
                 ) : (
                   '—'
                 )}
-              </td>
-              <td className="py-2">{t(`roles.${i.ownerRole}` as 'roles.pv_head')}</td>
-              <td className="py-2">{t(`nextActions.${i.nextAction}` as 'nextActions.review')}</td>
-            </tr>
+              </TableCell>
+              <TableCell>{t(`roles.${i.ownerRole}` as 'roles.pv_head')}</TableCell>
+              <TableCell className="font-semibold">
+                {t(`nextActions.${i.nextAction}` as 'nextActions.review')}
+              </TableCell>
+            </TableRow>
           ))
         )}
-      </tbody>
-    </table>
+      </TableBody>
+    </Table>
   );
 }
 
@@ -91,13 +121,15 @@ export function DashboardScreen() {
   const dash = useApi(() => m2Api.dashboard(), []);
   const kpis = useApi(() => m2Api.kpis(dayOffset(-365), dayOffset(0)), []);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('screens.dashboard.title')} intro={t('screens.dashboard.intro')} />
-      <nav aria-label={t('screens.dashboard.title')} className="flex flex-wrap gap-4 text-sm">
-        <Link href="/m2/inspection" className="underline">
+      <nav aria-label={t('screens.dashboard.title')} className="flex flex-wrap gap-3">
+        <Link href="/m2/inspection" className={buttonClasses('secondary')}>
+          <PackageSearch {...ICON_PROPS} />
           {t('screens.dashboard.inspection')}
         </Link>
-        <Link href="/m2/foreign-watch" className="underline">
+        <Link href="/m2/foreign-watch" className={buttonClasses('secondary')}>
+          <Globe {...ICON_PROPS} />
           {t('screens.dashboard.foreignWatch')}
         </Link>
       </nav>
@@ -106,19 +138,30 @@ export function DashboardScreen() {
       {dash.data ? (
         <>
           <Section title={t('screens.dashboard.counters')}>
-            <ul className="grid grid-cols-2 gap-2 md:grid-cols-4" data-testid="counters">
+            <ul className="grid grid-cols-2 gap-3 md:grid-cols-4" data-testid="counters">
               {Object.entries(dash.data.counters).map(([k, v]) => (
-                <li key={k} className="rounded-md border border-border p-2">
-                  <span className="block text-xs">
+                <li
+                  key={k}
+                  className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4 shadow-card"
+                >
+                  <span className="text-sm font-semibold text-muted-foreground">
                     {t(`counters.${k}` as 'counters.reportsOpen')}
                   </span>
-                  <span className="text-xl font-semibold">{v}</span>
+                  <span
+                    className={
+                      Number(v) > 0 && k.toLowerCase().includes('overdue')
+                        ? 'font-display text-3xl font-semibold text-danger tabular-nums'
+                        : 'font-display text-3xl font-semibold text-primary-strong tabular-nums'
+                    }
+                  >
+                    {v}
+                  </span>
                 </li>
               ))}
             </ul>
           </Section>
           <Section title={t('screens.dashboard.dossiers')}>
-            <p className="text-xs text-muted-foreground">{t('common.timezone')}</p>
+            <p className="text-sm text-muted-foreground">{t('common.timezone')}</p>
             <DossierTable items={dash.data.dossiers} />
           </Section>
         </>
@@ -127,9 +170,12 @@ export function DashboardScreen() {
         <Section title={t('kpis.title')}>
           <ul className="grid gap-2 md:grid-cols-2" data-testid="kpis">
             {kpis.data.kpis.map((k) => (
-              <li key={k.code} className="flex justify-between rounded-md border border-border p-2">
+              <li
+                key={k.code}
+                className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface px-4 py-3"
+              >
                 <span>{t(`kpis.${k.code}` as 'kpis.schedule_gaps')}</span>
-                <span className="font-semibold">
+                <span className="font-semibold whitespace-nowrap text-primary-strong tabular-nums">
                   {k.rate !== null
                     ? `${Math.round(k.rate * 100)} %`
                     : t('kpis.value', { numerator: k.numerator, denominator: k.denominator })}
@@ -192,7 +238,7 @@ export function ReportWorkspace({ id }: { id: string }) {
   const r = report.data;
   const open = r.deadlines.filter((d) => d.status === 'open');
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <Link href="/m2" className="text-sm underline">
         {t('common.back')}
       </Link>
@@ -259,7 +305,7 @@ export function InspectionScreen() {
     }
   };
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <Link href="/m2" className="text-sm underline">
         {t('common.back')}
       </Link>
@@ -271,7 +317,7 @@ export function InspectionScreen() {
             type="date"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
-            className="rounded-md border border-border px-2 py-1"
+            className="min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
             required
           />
         </label>
@@ -281,7 +327,7 @@ export function InspectionScreen() {
             type="date"
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className="rounded-md border border-border px-2 py-1"
+            className="min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
             required
           />
         </label>
@@ -328,7 +374,7 @@ export function ForeignWatchScreen() {
   const fmt = useFormatDateTime();
   const list = useApi(() => m2Api.authorities(), []);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <Link href="/m2" className="text-sm underline">
         {t('common.back')}
       </Link>

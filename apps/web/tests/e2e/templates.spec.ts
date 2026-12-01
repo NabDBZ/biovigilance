@@ -15,7 +15,8 @@ test('@REQ-M0-033 catalogue des 10 gabarits et création d’un gabarit SOP en b
   const rows = page.getByTestId('template-catalogue').locator('tbody tr');
   await expect(rows).toHaveCount(10);
   await expect(rows.first()).toContainText('TPL-CORE-SOP');
-  await expect(rows.first()).toContainText('revu (qa)');
+  // Rôle affiché en clair (« Assurance qualité »), plus le code « qa ».
+  await expect(rows.first()).toContainText(`revu (${fr.roles.qa})`);
   await page.getByRole('button', { name: 'Créer le gabarit TPL-CORE-SOP' }).click();
   await expect(page.getByRole('status').filter({ hasText: /brouillon/ })).toBeVisible();
   await expect(page.getByTestId('templates')).toContainText('TPL-CORE-SOP');

@@ -52,9 +52,11 @@ export function NullifyScreen({ caseId }: { caseId: string }) {
     }
   };
   return (
-    <PvPage title={t('title')}>
-      <p className="mb-3 max-w-prose">{t('intro')}</p>
-      <form onSubmit={(e) => void submit(e)} className="max-w-xl">
+    <PvPage title={t('title')} description={t('intro')}>
+      <form
+        onSubmit={(e) => void submit(e)}
+        className="flex max-w-2xl flex-col rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+      >
         <Field id={`${id}-code`} label={t('reasonCode')}>
           <select
             id={`${id}-code`}

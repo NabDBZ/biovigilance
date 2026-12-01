@@ -6,6 +6,7 @@
  */
 import {
   Badge,
+  EmptyState,
   Table,
   TableBody,
   TableCaption,
@@ -23,11 +24,11 @@ export function AcksScreen() {
   const t = useM1T('m1');
   const list = useApi(() => m1Api.messages(), []);
   return (
-    <PvPage title={t('acks.title')}>
+    <PvPage title={t('acks.title')} description={t('acks.description')}>
       <Status loading={list.loading} error={list.error} />
       {list.data ? (
         list.data.items.length === 0 ? (
-          <p>{t('acks.empty')}</p>
+          <EmptyState headingLevel={2} illustration="inbox" title={t('acks.empty')} />
         ) : (
           <Table>
             <TableCaption>{t('acks.caption')}</TableCaption>
@@ -46,12 +47,19 @@ export function AcksScreen() {
                 return (
                   <TableRow key={m.id} data-testid="ack-row">
                     <TableCell>
-                      <Link href={`/pv/cases/${m.caseId}`} className="font-mono underline">
+                      <Link
+                        href={`/pv/cases/${m.caseId}`}
+                        className="font-mono font-semibold text-primary-strong underline"
+                      >
                         {m.caseNumber}
                       </Link>
                     </TableCell>
                     <TableCell className="font-mono">{m.messageNumber}</TableCell>
-                    <TableCell>{t(`messageStatuses.${m.status}`)}</TableCell>
+                    <TableCell>
+                      <Badge tone="neutral" icon>
+                        {t(`messageStatuses.${m.status}`)}
+                      </Badge>
+                    </TableCell>
                     <TableCell>
                       {m.sentAt ? <DateTime iso={m.sentAt} /> : t('common.empty')}
                     </TableCell>

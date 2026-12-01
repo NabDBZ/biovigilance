@@ -9,6 +9,7 @@ import {
   controlClasses,
   DeadlineChip,
   DISPLAY_TIME_ZONE,
+  FormField,
   ICON_PROPS,
   PageHeader,
   SubNav,
@@ -242,30 +243,33 @@ export function PvPage({
   );
 }
 
-/** Champ de formulaire étiqueté. */
+/** Champ de formulaire étiqueté (`FormField` du système : étiquette, aide, mise en page). */
 export function Field({
   id,
   label,
   children,
   hint,
+  wide,
 }: {
   id: string;
   label: string;
   children: ReactNode;
   hint?: string;
+  /** Occupe toute la largeur d'une grille de champs. */
+  wide?: boolean;
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-1.5">
-      <label htmlFor={id} className="font-semibold">
-        {label}
-      </label>
+    <FormField
+      id={id}
+      label={label}
+      hint={hint}
+      className={cn(
+        'mb-4 [&>input]:w-full [&>select]:w-full [&>textarea]:w-full',
+        wide && 'col-span-full',
+      )}
+    >
       {children}
-      {hint ? (
-        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
-    </div>
+    </FormField>
   );
 }
 

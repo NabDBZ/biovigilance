@@ -9,6 +9,7 @@
 import {
   Badge,
   Button,
+  EmptyState,
   Table,
   TableBody,
   TableCaption,
@@ -101,12 +102,11 @@ export function DuplicatesScreen() {
   const list = useApi(() => m1Api.duplicates(), []);
   const [open, setOpen] = useState<string>();
   return (
-    <PvPage title={t('title')}>
-      <p className="mb-3 max-w-prose">{t('intro')}</p>
+    <PvPage title={t('title')} description={t('intro')}>
       <Status loading={list.loading && !list.data} error={list.error} />
       {list.data ? (
         list.data.items.length === 0 ? (
-          <p>{t('empty')}</p>
+          <EmptyState headingLevel={2} illustration="done" title={t('empty')} />
         ) : (
           <Table>
             <TableCaption>{t('caption')}</TableCaption>
@@ -133,13 +133,19 @@ export function DuplicatesScreen() {
                   <TableCell>
                     <div className="flex flex-wrap items-center gap-3">
                       {d.caseAId ? (
-                        <Link href={`/pv/cases/${d.caseAId}`} className="underline">
+                        <Link
+                          href={`/pv/cases/${d.caseAId}`}
+                          className="font-semibold text-primary-strong underline"
+                        >
                           {t('newCase')}
                         </Link>
                       ) : (
                         <span>{t('intake')}</span>
                       )}
-                      <Link href={`/pv/cases/${d.caseBId}`} className="underline">
+                      <Link
+                        href={`/pv/cases/${d.caseBId}`}
+                        className="font-semibold text-primary-strong underline"
+                      >
                         {t('existingCase')}
                       </Link>
                       {d.decision === 'pending' ? (

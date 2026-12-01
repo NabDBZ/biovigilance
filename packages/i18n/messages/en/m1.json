@@ -89,7 +89,10 @@
       "case": "Case",
       "openCase": "Open case",
       "noCase": "No case"
-    }
+    },
+    "description": "Report here, the same day, any adverse effect you hear about. No expertise needed: fill in what you know.",
+    "criteriaHelpLabel": "What information is essential?",
+    "criteriaHelp": "Four elements make a valid case: someone reporting it, an identifiable patient, a Biomed product and an effect. The numbers guide you."
   },
   "channels": {
     "web_form": "Internal form",
@@ -392,7 +395,8 @@
     "status": "Status",
     "sentAt": "Sent",
     "ack": "Acknowledgement",
-    "pending": "Pending"
+    "pending": "Pending",
+    "description": "Health Canada's responses to our electronic reports. A red acknowledgement means a rejection: open the case to correct and resend it."
   },
   "sign": {
     "title": "Electronic signature",
@@ -713,8 +717,8 @@
       "rule": "Rule"
     },
     "target": "Internal on-time target",
-    "dueJ5": "Due at D-5",
-    "dueJ2": "Due at D-2",
+    "dueJ5": "Due within 5 days",
+    "dueJ2": "Due within 2 days",
     "openFollowUps": "Open follow-ups",
     "pregnancies": "Pregnancies in follow-up",
     "controlled": "Controlled-substance cases",
@@ -735,7 +739,10 @@
       "technical": "Technical",
       "ack_rejection": "ACK rejection"
     },
-    "channels": "Volume by channel"
+    "channels": "Volume by channel",
+    "description": "Are we reporting cases on time? The figures below compare our timelines with the internal target and flag what falls due soon.",
+    "filtersLabel": "Period and grouping",
+    "kpisLabel": "Key indicators"
   },
   "settings": {
     "title": "M1 settings",

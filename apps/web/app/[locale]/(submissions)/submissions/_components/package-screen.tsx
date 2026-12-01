@@ -139,7 +139,7 @@ export function PackageScreen({ id }: { id: string }) {
       <PageHeader title={t('title')} intro={t('intro')} />
       <M6Nav />
       <section aria-labelledby={`${uid}-sum`} className="flex flex-col gap-3">
-        <h2 id={`${uid}-sum`} className="text-lg font-semibold">
+        <h2 id={`${uid}-sum`} className="font-display text-xl font-semibold text-primary-strong">
           {t('summary')}
         </h2>
         <dl
@@ -204,7 +204,7 @@ export function PackageScreen({ id }: { id: string }) {
       </section>
 
       <section aria-labelledby={`${uid}-files`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-files`} className="text-lg font-semibold">
+        <h2 id={`${uid}-files`} className="font-display text-xl font-semibold text-primary-strong">
           {t('filesTitle')}
         </h2>
         {p.files.length === 0 ? (
@@ -274,7 +274,7 @@ export function PackageScreen({ id }: { id: string }) {
       </section>
 
       <section aria-labelledby={`${uid}-val`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-val`} className="text-lg font-semibold">
+        <h2 id={`${uid}-val`} className="font-display text-xl font-semibold text-primary-strong">
           {t('validation')}
         </h2>
         {p.latestValidationRuns.length === 0 ? (
@@ -377,7 +377,7 @@ export function PackageScreen({ id }: { id: string }) {
       </section>
 
       <section aria-labelledby={`${uid}-sign`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-sign`} className="text-lg font-semibold">
+        <h2 id={`${uid}-sign`} className="font-display text-xl font-semibold text-primary-strong">
           {t('sign')}
         </h2>
         {p.status === 'validated' ? (
@@ -395,7 +395,7 @@ export function PackageScreen({ id }: { id: string }) {
 
       {p.status === 'signed' ? (
         <section aria-labelledby={`${uid}-send`} className="flex flex-col gap-3">
-          <h2 id={`${uid}-send`} className="text-lg font-semibold">
+          <h2 id={`${uid}-send`} className="font-display text-xl font-semibold text-primary-strong">
             {t('transmit')}
           </h2>
           <div className="flex flex-wrap items-end gap-3">
@@ -439,13 +439,20 @@ export function PackageScreen({ id }: { id: string }) {
           </div>
           {gate ? <p className="text-sm">{gate}</p> : null}
           {queued ? (
-            <Link className="underline" href={`/submissions/transmissions/${queued}`}>
+            <Link
+              className="font-semibold text-primary-strong underline"
+              href={`/submissions/transmissions/${queued}`}
+            >
               {t('openTransmission')}
             </Link>
           ) : null}
           <p className="flex gap-4 text-sm">
             {M6_ARCHIVE_FORMATS.map((f) => (
-              <a key={f} className="underline" href={m6Api.downloadUrl(id, f)}>
+              <a
+                key={f}
+                className="font-semibold text-primary-strong underline"
+                href={m6Api.downloadUrl(id, f)}
+              >
                 {t('download')} {t(f)}
               </a>
             ))}

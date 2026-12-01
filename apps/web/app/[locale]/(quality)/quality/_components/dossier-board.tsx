@@ -2,6 +2,12 @@
 
 import {
   Badge,
+  Callout,
+  DeadlineChip,
+  EmptyState,
+  LoadingState,
+  PageHeader,
+  SubNav,
   Table,
   TableBody,
   TableCaption,
@@ -9,7 +15,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  type BadgeTone,
 } from '@biovigil/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -18,13 +23,6 @@ import { M7ApiError, m7Api, type M7Dossier } from '../_lib/api-client';
 import { M7_SECTIONS, daysLeft, type M7Section } from '../_lib/sections';
 
 type Load = { data?: M7Dossier[]; error?: unknown };
-
-/** Tonalité d'une échéance (retard, moins de 3 jours, à venir). */
-function dueTone(days: number): BadgeTone {
-  if (days < 0) return 'danger';
-  if (days <= 3) return 'warning';
-  return 'neutral';
-}
 
 /**
  * Tableau des dossiers de M7 : chaque dossier montre son état, son échéance avec compte à
@@ -59,39 +57,33 @@ export function DossierBoard({ section }: { section?: M7Section }) {
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        <p className="text-sm text-muted-foreground">{t('intro')}</p>
-      </header>
-      <nav aria-label={t('subnav')} className="flex flex-wrap gap-4 text-sm">
-        <Link href="/quality" className="underline" aria-current={section ? undefined : 'page'}>
-          {t('all')}
-        </Link>
-        {(Object.keys(M7_SECTIONS) as M7Section[]).map((s) => (
-          <Link
-            key={s}
-            href={`/quality/${s}`}
-            className="underline"
-            aria-current={s === section ? 'page' : undefined}
-          >
-            {t(`sections.${s}`)}
-          </Link>
-        ))}
-      </nav>
+      <SubNav
+        label={t('subnav')}
+        linkAs={Link}
+        items={[
+          { href: '/quality', label: t('all'), current: !section },
+          ...(Object.keys(M7_SECTIONS) as M7Section[]).map((s) => ({
+            href: `/quality/${s}`,
+            label: t(`sections.${s}`),
+            current: s === section,
+          })),
+        ]}
+      />
+      <PageHeader title={title} description={t('intro')} />
       {state.error ? (
-        <p role="alert" className="rounded-md border border-danger bg-danger/10 p-3 text-sm">
-          {t(
+        <Callout
+          tone="danger"
+          role="alert"
+          title={t(
             key(
               `errors.${state.error instanceof M7ApiError && ['FORBIDDEN', 'NETWORK', 'CONTRACT'].includes(state.error.code) ? state.error.code : 'UNKNOWN'}`,
             ),
           )}
-        </p>
+        />
       ) : !state.data ? (
-        <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-          {t('loading')}
-        </p>
+        <LoadingState label={t('loading')} />
       ) : state.data.length === 0 ? (
-        <p className="text-sm">{t('empty')}</p>
+        <EmptyState illustration="done" title={t('empty')} />
       ) : (
         <Table data-testid="dossiers">
           <TableCaption>{t('caption')}</TableCaption>
@@ -120,7 +112,7 @@ export function DossierBoard({ section }: { section?: M7Section }) {
                   </TableHead>
                   <TableCell>{t(`kinds.${d.kind}`)}</TableCell>
                   <TableCell>
-                    <Badge tone="info">
+                    <Badge tone="info" icon>
                       {t.has(key(`statuses.${d.status}`))
                         ? t(key(`statuses.${d.status}`))
                         : d.status}
@@ -130,13 +122,27 @@ export function DossierBoard({ section }: { section?: M7Section }) {
                     {d.dueAt && days !== null ? (
                       <span className="flex flex-col gap-1">
                         <time dateTime={d.dueAt}>{fmt(d.dueAt)}</time>
-                        <Badge tone={dueTone(days)}>
-                          {days < 0
-                            ? t('countdown.overdue', { days: -days })
-                            : days === 0
-                              ? t('countdown.today')
-                              : t('countdown.left', { days })}
-                        </Badge>
+                        <DeadlineChip
+                          className="self-start"
+                          urgency={
+                            days < 0
+                              ? 'overdue'
+                              : days === 0
+                                ? 'today'
+                                : days <= 2
+                                  ? 'soon'
+                                  : days <= 5
+                                    ? 'upcoming'
+                                    : 'later'
+                          }
+                          label={
+                            days < 0
+                              ? t('countdown.overdue', { days: -days })
+                              : days === 0
+                                ? t('countdown.today')
+                                : t('countdown.left', { days })
+                          }
+                        />
                       </span>
                     ) : (
                       t('countdown.none')

@@ -7,7 +7,12 @@
  * le jour 0 + 15 jours, texte libre masqué).
  */
 import {
+  Badge,
   Button,
+  Callout,
+  EmptyState,
+  HelpHint,
+  ICON_PROPS,
   Table,
   TableBody,
   TableCaption,
@@ -16,6 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from '@biovigil/ui';
+import { ArrowRight, Send } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
 import { Link } from '../../../../../i18n/navigation';
 import { m1Api } from '../_lib/api-client';
@@ -88,20 +94,31 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
 
   if (ack) {
     return (
-      <div role="status" className="rounded border border-success p-4" data-testid="intake-ack">
-        <p>{t('ack', { number: ack })}</p>
-        <Button className="mt-2" onClick={() => setAck(undefined)}>
-          {t('another')}
-        </Button>
-      </div>
+      <Callout
+        tone="success"
+        role="status"
+        data-testid="intake-ack"
+        title={t('ack', { number: ack })}
+        action={
+          <Button variant="secondary" onClick={() => setAck(undefined)}>
+            {t('another')}
+          </Button>
+        }
+      />
     );
   }
   return (
-    <form onSubmit={submit} aria-labelledby={`${id}-title`} className="max-w-2xl">
-      <h2 id={`${id}-title`} className="mb-2 text-xl font-semibold">
-        {t('title')}
-      </h2>
-      <p className="mb-4 text-sm text-muted-foreground">{t('intro')}</p>
+    <form
+      onSubmit={submit}
+      aria-labelledby={`${id}-title`}
+      className="flex max-w-3xl flex-col gap-4 rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+    >
+      <div className="flex flex-col gap-1">
+        <h2 id={`${id}-title`} className="font-display text-xl font-semibold text-primary-strong">
+          {t('title')}
+        </h2>
+        <p className="text-muted-foreground">{t('intro')}</p>
+      </div>
       <Field id={`${id}-aware`} label={t('awareAt')} hint={t('awareAtHint')}>
         <input
           id={`${id}-aware`}
@@ -113,8 +130,16 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           onChange={(e) => setAwareAt(e.target.value)}
         />
       </Field>
-      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
-        <legend className="font-medium">{t('criteria.reporter')}</legend>
+      <fieldset className="flex flex-col gap-1 rounded-md border border-border bg-canvas px-4 pt-2 pb-1 sm:grid sm:grid-cols-2 sm:gap-x-4">
+        <legend className="flex items-center gap-2 px-1 font-semibold text-primary-strong">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-7 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+          >
+            {1}
+          </span>
+          {t('criteria.reporter')}
+        </legend>
         <Field id={`${id}-rname`} label={t('reporterName')}>
           <input
             id={`${id}-rname`}
@@ -139,8 +164,16 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           </select>
         </Field>
       </fieldset>
-      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
-        <legend className="font-medium">{t('criteria.patient')}</legend>
+      <fieldset className="flex flex-col gap-1 rounded-md border border-border bg-canvas px-4 pt-2 pb-1 sm:grid sm:grid-cols-2 sm:gap-x-4">
+        <legend className="flex items-center gap-2 px-1 font-semibold text-primary-strong">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-7 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+          >
+            {2}
+          </span>
+          {t('criteria.patient')}
+        </legend>
         <Field id={`${id}-pinit`} label={t('initials')}>
           <input
             id={`${id}-pinit`}
@@ -173,8 +206,16 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           </select>
         </Field>
       </fieldset>
-      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
-        <legend className="font-medium">{t('criteria.product')}</legend>
+      <fieldset className="flex flex-col gap-1 rounded-md border border-border bg-canvas px-4 pt-2 pb-1 sm:grid sm:grid-cols-2 sm:gap-x-4">
+        <legend className="flex items-center gap-2 px-1 font-semibold text-primary-strong">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-7 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+          >
+            {3}
+          </span>
+          {t('criteria.product')}
+        </legend>
         <Field id={`${id}-prod`} label={t('product')}>
           <input
             id={`${id}-prod`}
@@ -185,9 +226,17 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           />
         </Field>
       </fieldset>
-      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
-        <legend className="font-medium">{t('criteria.event')}</legend>
-        <Field id={`${id}-event`} label={t('event')}>
+      <fieldset className="flex flex-col gap-1 rounded-md border border-border bg-canvas px-4 pt-2 pb-1 sm:grid sm:grid-cols-2 sm:gap-x-4">
+        <legend className="flex items-center gap-2 px-1 font-semibold text-primary-strong">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-7 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+          >
+            {4}
+          </span>
+          {t('criteria.event')}
+        </legend>
+        <Field id={`${id}-event`} label={t('event')} wide>
           <textarea
             id={`${id}-event`}
             required
@@ -199,9 +248,12 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
         </Field>
       </fieldset>
       {error ? <ErrorText error={error} /> : null}
-      <Button type="submit" disabled={busy}>
-        {t('submit')}
-      </Button>
+      <div>
+        <Button type="submit" size="lg" disabled={busy}>
+          <Send {...ICON_PROPS} />
+          {t('submit')}
+        </Button>
+      </div>
     </form>
   );
 }
@@ -212,14 +264,14 @@ export function IntakeInbox({ version }: { version: number }) {
   const tm = useM1T('m1');
   const list = useApi(() => m1Api.intakes(), [version]);
   return (
-    <section aria-labelledby="inbox-title" className="mt-8">
-      <h2 id="inbox-title" className="mb-2 text-xl font-semibold">
+    <section aria-labelledby="inbox-title" className="mt-6 flex flex-col gap-3">
+      <h2 id="inbox-title" className="font-display text-xl font-semibold text-primary-strong">
         {t('title')}
       </h2>
       <Status loading={list.loading} error={list.error} />
       {list.data ? (
         list.data.items.length === 0 ? (
-          <p>{t('empty')}</p>
+          <EmptyState illustration="inbox" title={t('empty')} />
         ) : (
           <Table>
             <TableCaption>{t('caption')}</TableCaption>
@@ -238,7 +290,11 @@ export function IntakeInbox({ version }: { version: number }) {
                 <TableRow key={i.id} data-testid="intake-row">
                   <TableCell className="font-mono">{i.intakeNumber}</TableCell>
                   <TableCell>{tm(`channels.${i.channel}`)}</TableCell>
-                  <TableCell>{tm(`intakeStatuses.${i.status}`)}</TableCell>
+                  <TableCell>
+                    <Badge tone={i.caseId ? 'success' : 'info'} icon>
+                      {tm(`intakeStatuses.${i.status}`)}
+                    </Badge>
+                  </TableCell>
                   <TableCell>
                     <DateTime iso={i.receivedAt} />
                   </TableCell>
@@ -247,8 +303,12 @@ export function IntakeInbox({ version }: { version: number }) {
                   </TableCell>
                   <TableCell>
                     {i.caseId ? (
-                      <Link href={`/pv/cases/${i.caseId}`} className="underline">
+                      <Link
+                        href={`/pv/cases/${i.caseId}`}
+                        className="inline-flex items-center gap-1 font-semibold text-primary-strong underline"
+                      >
                         {t('openCase')}
+                        <ArrowRight {...ICON_PROPS} className="size-4" />
                       </Link>
                     ) : (
                       t('noCase')
@@ -269,7 +329,14 @@ export function IntakeScreen() {
   const t = useM1T('m1.intake');
   const [version, setVersion] = useState(0);
   return (
-    <PvPage title={t('title')}>
+    <PvPage
+      title={t('title')}
+      description={
+        <>
+          {t('description')} <HelpHint label={t('criteriaHelpLabel')}>{t('criteriaHelp')}</HelpHint>
+        </>
+      }
+    >
       <IntakeForm onSubmitted={() => setVersion((v) => v + 1)} />
       <IntakeInbox version={version} />
     </PvPage>

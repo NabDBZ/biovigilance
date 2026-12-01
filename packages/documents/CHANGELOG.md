@@ -2,6 +2,13 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — Barre d'outils de l'éditeur regroupée (refonte visuelle phase 2)
+
+- `TOOLBAR_GROUPS` (texte, titres, listes, tableau, insertion, historique), `TOOLBAR_SHORTCUTS`
+  (`aria-keyshortcuts`), propriété `toolbarIcons` de `DocumentEditor` : boutons iconifiés de 44 px
+  avec info-bulle (survol et focus) ; libellés de groupes optionnels `toolbar.groups`. Styles
+  alignés sur le thème (`editor.css`). Comportement clavier inchangé.
+
 ## Non publié — INT-FINAL (2026-11-30)
 
 - `activeRoles` (signataires assignés par rôle) : comme `PrismaAuthzService`, seule l'attribution

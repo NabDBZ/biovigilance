@@ -13,7 +13,7 @@ import {
 import { isEditableStatus, usesFrozenMergeValues } from '../read-only.js';
 import { fillLabel, type EditorLabels } from './labels.js';
 import { MergeFieldPicker, type EditorMergeField } from './merge-field-picker.js';
-import { Toolbar, type ToolbarHandle } from './toolbar.js';
+import { Toolbar, type ToolbarHandle, type ToolbarIcons } from './toolbar.js';
 
 /** Propriétés de {@link DocumentEditor}. */
 export interface DocumentEditorProps {
@@ -29,6 +29,8 @@ export interface DocumentEditorProps {
    */
   values: Readonly<Record<string, string | null>>;
   labels: EditorLabels;
+  /** Icônes des outils (barre d'outils iconifiée avec info-bulles) ; sinon boutons texte. */
+  toolbarIcons?: ToolbarIcons;
   /** Appelé à chaque modification (brouillon seulement). */
   onChange?: (content: JSONContent) => void;
   /**
@@ -71,6 +73,7 @@ export function DocumentEditor({
   fields,
   values,
   labels,
+  toolbarIcons,
   onChange,
   suggestions,
 }: DocumentEditorProps) {
@@ -185,6 +188,7 @@ export function DocumentEditor({
                 editor={editor}
                 labels={labels.toolbar}
                 hintId={`${id}-hint`}
+                icons={toolbarIcons}
               />
               <MergeFieldPicker editor={editor} fields={fields} labels={labels} />
             </>

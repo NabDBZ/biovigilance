@@ -94,16 +94,18 @@ test('@REQ-M0-065 échéances : liste, détails de la règle et aperçu du calcu
     page.getByRole('heading', { level: 1, name: fr.work.deadlines.title }),
   ).toBeVisible();
   const first = page.getByTestId('deadline-row').first();
-  await expect(first).toContainText('CORE_SIGNATURE_STEP');
+  // Langage clair : le code de la règle n'apparaît plus dans la liste, seulement dans les détails.
+  await expect(first).not.toContainText('CORE_SIGNATURE_STEP');
   await first.getByRole('button', { expanded: false }).click();
   const details = page.getByTestId('deadline-details');
+  await expect(details).toContainText('CORE_SIGNATURE_STEP');
   await expect(details).toContainText(fr.work.deadlines.legalBasis);
   await expect(details).toContainText(
     fill(fr.work.deadlines.computationKinds.calendar_days, { value: 3 }),
   );
 
   // Jour 0 = 2 novembre 2026 : 3 jours civils, jour 0 non compté → 5 novembre 23 h 59 HE.
-  await page.getByLabel(fr.work.deadlines.preview.day0).fill('2026-11-02');
+  await page.getByLabel(fr.work.deadlines.preview.day0, { exact: true }).fill('2026-11-02');
   await page.getByRole('button', { name: fr.work.deadlines.preview.submit }).click();
   const result = page.getByTestId('deadline-preview-result');
   await expect(result).toContainText('5 nov. 2026');

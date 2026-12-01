@@ -2,13 +2,20 @@
 
 import type { AuditAction, SignatureMeaning } from '@biovigil/contracts';
 import {
+  Badge,
   Button,
   buttonClasses,
+  Callout,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  DescriptionList,
+  EmptyState,
+  ICON_PROPS,
+  PageHeader,
+  StepIndicator,
   Table,
   TableBody,
   TableCaption,
@@ -17,6 +24,21 @@ import {
   TableHeader,
   TableRow,
 } from '@biovigil/ui';
+import {
+  ArrowLeft,
+  Download,
+  FileArchive,
+  FileClock,
+  History,
+  Info,
+  Link2,
+  ListOrdered,
+  Lock,
+  PencilLine,
+  Eye,
+  Signature,
+  Layers,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import { Link } from '../../../../../i18n/navigation';
@@ -27,7 +49,14 @@ import {
   type ProductView,
   type VersionView,
 } from '../_lib/api-client';
-import { canSignStep, isEditable, isLocked, progressOf, shortHash } from '../_lib/progress';
+import {
+  canSignStep,
+  isEditable,
+  isLocked,
+  nextPendingStep,
+  progressOf,
+  shortHash,
+} from '../_lib/progress';
 import {
   DeadlineCountdown,
   ErrorAlert,
@@ -62,37 +91,45 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6" data-document-id={d.id}>
-      <div className="flex flex-col gap-3">
-        <Link href="/documents" className="text-sm">
-          {t('common.backToLibrary')}
-        </Link>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-2xl font-bold tracking-tight">
-              {t('detail.title', { number: d.number, title: d.title })}
-            </h1>
-            <div className="flex flex-wrap items-center gap-3 text-sm">
-              <VersionStatusBadge status={version.status} />
-              <span>{t('edit.metadata', { number: d.number, version: version.version })}</span>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link href={`/documents/${d.id}/edit`} className={buttonClasses('secondary')}>
+      <Link href="/documents" className={buttonClasses('ghost', 'sm', '-ml-3 self-start')}>
+        <ArrowLeft {...ICON_PROPS} />
+        {t('common.backToLibrary')}
+      </Link>
+      <PageHeader
+        eyebrow={t(`common.types.${d.type}`)}
+        title={t('detail.title', { number: d.number, title: d.title })}
+        description={
+          <span className="flex flex-wrap items-center gap-3 text-base">
+            <VersionStatusBadge status={version.status} />
+            <span>{t('edit.metadata', { number: d.number, version: version.version })}</span>
+          </span>
+        }
+        actions={
+          <>
+            <Link
+              href={`/documents/${d.id}/edit`}
+              className={buttonClasses(
+                signable || !isEditable(version) ? 'secondary' : 'primary',
+                'lg',
+              )}
+            >
+              {isEditable(version) ? <PencilLine {...ICON_PROPS} /> : <Eye {...ICON_PROPS} />}
               {isEditable(version) ? t('detail.actions.edit') : t('detail.actions.view')}
             </Link>
             {signable && progress.next.kind === 'sign' ? (
               <Link
                 href={`/documents/${d.id}/sign?version=${version.id}`}
-                className={buttonClasses('primary')}
+                className={buttonClasses('primary', 'lg')}
               >
+                <Signature {...ICON_PROPS} />
                 {t('detail.actions.sign', {
                   meaning: t(`common.meanings.${progress.next.meaning}`),
                 })}
               </Link>
             ) : null}
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {isLocked(version) ? <LockedNotice version={version} /> : null}
 
@@ -115,25 +152,57 @@ export function LockedNotice({ version }: { version: VersionView }) {
   const t = useTranslations('core.documents.detail');
   const format = useDateTime();
   return (
-    <p
-      data-testid="locked-notice"
-      className="rounded-md border border-success bg-success-soft px-4 py-3 text-sm"
-    >
+    <Callout tone="success" data-testid="locked-notice" icon={<Lock {...ICON_PROPS} />}>
       {t('locked', { version: version.version, date: format(version.lockedAt) })}
-    </p>
+    </Callout>
   );
 }
 
-function Dl({ rows }: { rows: { label: string; value: ReactNode; testId?: string }[] }) {
+function Dl({
+  rows,
+  columns = 1,
+}: {
+  rows: { label: string; value: ReactNode; testId?: string }[];
+  columns?: 1 | 2;
+}) {
   return (
-    <dl className="grid grid-cols-1 gap-x-4 gap-y-2 text-sm sm:grid-cols-[minmax(10rem,auto)_1fr]">
-      {rows.map((r) => (
-        <div key={r.label} className="contents">
-          <dt className="font-medium text-muted-foreground">{r.label}</dt>
-          <dd data-testid={r.testId}>{r.value}</dd>
-        </div>
-      ))}
-    </dl>
+    <DescriptionList
+      columns={columns}
+      items={rows.map((r) => ({
+        term: r.label,
+        description: r.value,
+        ...(r.testId ? { testId: r.testId } : {}),
+      }))}
+    />
+  );
+}
+
+/** Avancement de la version : rédaction, étapes du plan de signature, verrouillage. */
+function VersionSteps({ version }: { version: VersionView }) {
+  const t = useTranslations('core.documents');
+  const plan = [...version.steps].sort((a, b) => a.order - b.order);
+  const steps = [
+    { id: 'draft', label: t('detail.progress.steps.draft') },
+    ...plan.map((s) => ({ id: `step-${s.order}`, label: t(`common.meanings.${s.meaning}`) })),
+    { id: 'locked', label: t('detail.progress.steps.locked') },
+  ];
+  const pending = nextPendingStep(version);
+  const current = isLocked(version)
+    ? steps.length
+    : version.status === 'draft'
+      ? 0
+      : pending
+        ? 1 + plan.indexOf(pending)
+        : steps.length - 1;
+  return (
+    <StepIndicator
+      label={t('detail.progress.stepsLabel')}
+      steps={steps}
+      current={current}
+      srCompleted={t('detail.progress.srCompleted')}
+      srCurrent={t('detail.progress.srCurrent')}
+      className="mb-5 border-b border-border pb-5"
+    />
   );
 }
 
@@ -164,10 +233,11 @@ function ProgressCard({
       : t(`detail.progress.next.${progress.next.kind}`);
   return (
     <Card aria-labelledby={`progress-${doc.id}`} data-testid="progress-card">
-      <CardHeader>
+      <CardHeader icon={<FileClock {...ICON_PROPS} />}>
         <CardTitle id={`progress-${doc.id}`}>{t('detail.progress.title')}</CardTitle>
       </CardHeader>
       <CardContent>
+        <VersionSteps version={doc.currentVersion} />
         <Dl
           rows={[
             {
@@ -180,7 +250,9 @@ function ProgressCard({
               value: progress.deadline ? (
                 <span className="flex flex-wrap items-center gap-2">
                   <DeadlineCountdown dueAt={progress.deadline.dueAt} />
-                  <span>{format(progress.deadline.dueAt)}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {format(progress.deadline.dueAt)}
+                  </span>
                 </span>
               ) : (
                 t('detail.progress.noDeadline')
@@ -210,7 +282,7 @@ function MetadataCard({ doc }: { doc: DocumentView }) {
   const format = useDateTime();
   return (
     <Card aria-labelledby={`metadata-${doc.id}`}>
-      <CardHeader>
+      <CardHeader icon={<Info {...ICON_PROPS} />}>
         <CardTitle id={`metadata-${doc.id}`}>{t('detail.metadata.title')}</CardTitle>
       </CardHeader>
       <CardContent>
@@ -234,6 +306,7 @@ function MetadataCard({ doc }: { doc: DocumentView }) {
               value: doc.legalHold ? t('detail.metadata.yes') : t('detail.metadata.no'),
             },
           ]}
+          columns={2}
         />
       </CardContent>
     </Card>
@@ -253,7 +326,7 @@ function VersionsCard({ doc }: { doc: DocumentView }) {
   }
   return (
     <Card aria-labelledby={`versions-${doc.id}`}>
-      <CardHeader>
+      <CardHeader icon={<Layers {...ICON_PROPS} />}>
         <CardTitle id={`versions-${doc.id}`}>{t('detail.versions.title')}</CardTitle>
       </CardHeader>
       <CardContent>
@@ -295,12 +368,12 @@ function PlanCard({ version }: { version: VersionView }) {
   const steps = [...version.steps].sort((a, b) => a.order - b.order);
   return (
     <Card aria-labelledby={`plan-${version.id}`}>
-      <CardHeader>
+      <CardHeader icon={<ListOrdered {...ICON_PROPS} />}>
         <CardTitle id={`plan-${version.id}`}>{t('detail.plan.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         {steps.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('detail.plan.empty')}</p>
+          <EmptyState size="compact" headingLevel={3} title={t('detail.plan.empty')} />
         ) : (
           <PlanTable version={version} steps={steps} tRoles={tRoles} />
         )}
@@ -338,9 +411,13 @@ export function PlanTable({
             <TableCell>{t(`common.meanings.${s.meaning}`)}</TableCell>
             <TableCell>{s.assignee ? roleLabel(tRoles, s.assignee) : t('common.none')}</TableCell>
             <TableCell>
-              {s.status === 'signed' || s.status === 'pending'
-                ? t(`common.stepStatus.${s.status}`)
-                : s.status}
+              {s.status === 'signed' || s.status === 'pending' ? (
+                <Badge tone={s.status === 'signed' ? 'success' : 'warning'} icon>
+                  {t(`common.stepStatus.${s.status}`)}
+                </Badge>
+              ) : (
+                s.status
+              )}
             </TableCell>
           </TableRow>
         ))}
@@ -354,12 +431,12 @@ function SignaturesCard({ version }: { version: VersionView }) {
   const format = useDateTime();
   return (
     <Card aria-labelledby={`signatures-${version.id}`}>
-      <CardHeader>
+      <CardHeader icon={<Signature {...ICON_PROPS} />}>
         <CardTitle id={`signatures-${version.id}`}>{t('detail.signatures.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         {version.signatures.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('detail.signatures.empty')}</p>
+          <EmptyState size="compact" headingLevel={3} title={t('detail.signatures.empty')} />
         ) : (
           <Table data-testid="signatures">
             <TableCaption>
@@ -377,16 +454,22 @@ function SignaturesCard({ version }: { version: VersionView }) {
             <TableBody>
               {version.signatures.map((s) => (
                 <TableRow key={s.id} data-signature-meaning={s.meaning}>
-                  <TableCell>{s.signerPrintedName}</TableCell>
+                  <TableCell className="font-semibold">{s.signerPrintedName}</TableCell>
                   <TableCell>{t(`common.meanings.${s.meaning as SignatureMeaning}`)}</TableCell>
                   <TableCell>{format(s.signedAt)}</TableCell>
                   <TableCell className="font-mono" title={s.signedHash}>
                     {shortHash(s.signedHash)}
                   </TableCell>
                   <TableCell>
-                    {s.invalidatedAt
-                      ? t('detail.signatures.invalidated', { date: format(s.invalidatedAt) })
-                      : t('detail.signatures.valid')}
+                    {s.invalidatedAt ? (
+                      <Badge tone="danger" icon>
+                        {t('detail.signatures.invalidated', { date: format(s.invalidatedAt) })}
+                      </Badge>
+                    ) : (
+                      <Badge tone="success" icon>
+                        {t('detail.signatures.valid')}
+                      </Badge>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
@@ -421,7 +504,7 @@ function RenditionsCard({ version, current }: { version: VersionView; current: V
   };
   return (
     <Card aria-labelledby={`renditions-${version.id}`}>
-      <CardHeader>
+      <CardHeader icon={<FileArchive {...ICON_PROPS} />}>
         <CardTitle id={`renditions-${version.id}`}>{t('title')}</CardTitle>
         <CardDescription>{t('intro')}</CardDescription>
       </CardHeader>
@@ -438,6 +521,7 @@ function RenditionsCard({ version, current }: { version: VersionView; current: V
               })
             }
           >
+            <Download {...ICON_PROPS} />
             {busy === 'docx' ? t('preparing') : t('docx')}
           </Button>
           {pdfa ? (
@@ -445,6 +529,7 @@ function RenditionsCard({ version, current }: { version: VersionView; current: V
               disabled={busy !== undefined}
               onClick={() => void run('pdfa', () => download(pdfa.fileId))}
             >
+              <Download {...ICON_PROPS} />
               {busy === 'pdfa' ? t('preparing') : t('pdfa')}
             </Button>
           ) : null}
@@ -458,7 +543,7 @@ function RenditionsCard({ version, current }: { version: VersionView; current: V
             })}
           </p>
         ) : (
-          <p className="text-sm text-muted-foreground">{t('pdfaPending')}</p>
+          <p className="text-muted-foreground">{t('pdfaPending')}</p>
         )}
       </CardContent>
     </Card>
@@ -484,12 +569,12 @@ function LinksCard({ doc, products }: { doc: DocumentView; products: readonly Pr
       : role;
   return (
     <Card aria-labelledby={`links-${doc.id}`}>
-      <CardHeader>
+      <CardHeader icon={<Link2 {...ICON_PROPS} />}>
         <CardTitle id={`links-${doc.id}`}>{t('detail.links.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         {doc.links.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('detail.links.empty')}</p>
+          <EmptyState size="compact" headingLevel={3} title={t('detail.links.empty')} />
         ) : (
           <Table>
             <TableCaption>{t('detail.links.caption')}</TableCaption>
@@ -536,14 +621,14 @@ function AuditCard({ doc }: { doc: DocumentView }) {
   }, [doc.id, versionIds.join(), signatureIds.join(), doc.currentVersion.status]);
   return (
     <Card aria-labelledby={`audit-${doc.id}`}>
-      <CardHeader>
+      <CardHeader icon={<History {...ICON_PROPS} />}>
         <CardTitle id={`audit-${doc.id}`}>{t('title')}</CardTitle>
       </CardHeader>
       <CardContent>
         {history.error ? <ErrorAlert error={history.error} /> : null}
         {history.loading && !history.data ? <Loading /> : null}
         {history.data && history.data.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('empty')}</p>
+          <EmptyState size="compact" headingLevel={3} title={t('empty')} />
         ) : null}
         {history.data && history.data.length > 0 ? (
           <Table data-testid="audit-history">

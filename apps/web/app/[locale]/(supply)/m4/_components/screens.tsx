@@ -1,5 +1,19 @@
 'use client';
 
+import {
+  Badge,
+  buttonClasses,
+  EmptyState,
+  ICON_PROPS,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@biovigil/ui';
+import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '../../../../../i18n/navigation';
 import { m4Api, type M4WorkItem } from '../_lib/api-client';
@@ -19,40 +33,52 @@ type Kind = 'recall' | 'shortage' | 'complaint' | 'rsd_incident';
 function WorkTable({ items, caption }: { items: M4WorkItem[]; caption: string }) {
   const t = useTranslations('m4');
   return (
-    <table className="w-full text-left text-sm" data-testid="work-items">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{t('table.dossier')}</th>
-          <th scope="col">{t('table.status')}</th>
-          <th scope="col">{t('table.deadline')}</th>
-          <th scope="col">{t('table.owner')}</th>
-          <th scope="col">{t('table.nextAction')}</th>
-        </tr>
-      </thead>
-      <tbody>
+    <Table data-testid="work-items">
+      <TableCaption className="sr-only">{caption}</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>{t('table.dossier')}</TableHead>
+          <TableHead>{t('table.status')}</TableHead>
+          <TableHead>{t('table.deadline')}</TableHead>
+          <TableHead>{t('table.owner')}</TableHead>
+          <TableHead>{t('table.nextAction')}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
         {items.length === 0 ? (
-          <tr>
-            <td colSpan={5}>{t('table.empty')}</td>
-          </tr>
+          <TableRow>
+            <TableCell colSpan={5}>
+              <EmptyState size="compact" title={t('table.empty')} />
+            </TableCell>
+          </TableRow>
         ) : (
           items.map((i) => (
-            <tr key={i.id} className="border-t border-border align-top">
-              <th scope="row" className="py-2 font-normal">
-                <span className="block text-xs text-muted-foreground">{t(`kinds.${i.kind}`)}</span>
+            <TableRow key={i.id} className="align-top">
+              <TableHead
+                scope="row"
+                className="h-auto py-3 font-normal whitespace-normal text-foreground"
+              >
+                <span className="block text-sm text-muted-foreground">{t(`kinds.${i.kind}`)}</span>
                 {i.kind === 'recall' ? (
-                  <Link href={`/m4/recalls/${i.id}`} className="underline">
+                  <Link
+                    href={`/m4/recalls/${i.id}`}
+                    className="font-mono font-semibold text-primary-strong underline"
+                  >
                     {i.number}
                   </Link>
                 ) : (
-                  i.number
+                  <span className="font-mono font-semibold">{i.number}</span>
                 )}
-              </th>
-              <td className="py-2">{t(`statuses.${i.status}` as 'statuses.decided')}</td>
-              <td className="py-2">
+              </TableHead>
+              <TableCell>
+                <Badge tone="neutral" icon>
+                  {t(`statuses.${i.status}` as 'statuses.decided')}
+                </Badge>
+              </TableCell>
+              <TableCell>
                 {i.deadline ? (
-                  <span className="flex flex-col">
-                    <span className="text-xs">
+                  <span className="flex flex-col gap-1">
+                    <span className="text-sm font-semibold">
                       {t(`rules.${i.deadline.rule}` as 'rules.M4_RECALL_HC_INITIAL_24H')}
                     </span>
                     <CountdownLabel dueAt={i.deadline.dueAt} hourly={i.deadline.hourly} />
@@ -60,14 +86,16 @@ function WorkTable({ items, caption }: { items: M4WorkItem[]; caption: string })
                 ) : (
                   '—'
                 )}
-              </td>
-              <td className="py-2">{t(`roles.${i.ownerRole}` as 'roles.qa')}</td>
-              <td className="py-2">{t(`actions.${i.nextAction}` as 'actions.none')}</td>
-            </tr>
+              </TableCell>
+              <TableCell>{t(`roles.${i.ownerRole}` as 'roles.qa')}</TableCell>
+              <TableCell className="font-semibold">
+                {t(`actions.${i.nextAction}` as 'actions.none')}
+              </TableCell>
+            </TableRow>
           ))
         )}
-      </tbody>
-    </table>
+      </TableBody>
+    </Table>
   );
 }
 
@@ -79,17 +107,22 @@ export function WorkQueueScreen({ kind }: { kind?: Kind }) {
   const title = kind ? t(`screens.${kind}.title`) : t('screens.dashboard.title');
   const list = (items.data?.items ?? []).filter((i) => !kind || i.kind === kind);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={title} intro={t('screens.dashboard.intro')} />
       {!kind && dash.data ? (
         <Section title={t('screens.dashboard.indicators')}>
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-5" data-testid="indicators">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-5" data-testid="indicators">
             {dash.data.indicators.map((x) => (
-              <li key={x.key} className="rounded-md border border-border p-2">
-                <span className="block text-xs">
+              <li
+                key={x.key}
+                className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4 shadow-card"
+              >
+                <span className="text-sm font-semibold text-muted-foreground">
                   {t(`indicators.${x.key}` as 'indicators.recalls.open')}
                 </span>
-                <span className="text-xl font-semibold">{x.value}</span>
+                <span className="font-display text-3xl font-semibold text-primary-strong tabular-nums">
+                  {x.value}
+                </span>
               </li>
             ))}
           </ul>
@@ -97,7 +130,10 @@ export function WorkQueueScreen({ kind }: { kind?: Kind }) {
       ) : null}
       {!kind ? (
         <nav aria-label={t('full.links.title')}>
-          <ul className="flex flex-wrap gap-3 text-sm" data-testid="m4-links">
+          <ul
+            className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"
+            data-testid="m4-links"
+          >
             {(
               [
                 ['complaintNew', '/m4/complaints/new'],
@@ -112,8 +148,12 @@ export function WorkQueueScreen({ kind }: { kind?: Kind }) {
               ] as const
             ).map(([key, href]) => (
               <li key={key}>
-                <Link href={href} className="underline">
+                <Link
+                  href={href}
+                  className={buttonClasses('secondary', 'md', 'w-full justify-between')}
+                >
                   {t(`full.links.${key}`)}
+                  <ArrowRight {...ICON_PROPS} />
                 </Link>
               </li>
             ))}
@@ -137,7 +177,7 @@ export function RecallScreen({ id }: { id: string }) {
   const r = recall.data;
   const commsSent = r?.hcReports.some((h) => h.type === 'comms_prelaunch' && h.sentAt) ?? false;
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       {recall.loading ? <Loading /> : null}
       {recall.error ? <ErrorAlert error={recall.error} /> : null}
       {r ? (

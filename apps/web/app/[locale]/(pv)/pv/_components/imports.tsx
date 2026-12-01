@@ -48,9 +48,11 @@ export function ImportsScreen() {
     }
   };
   return (
-    <PvPage title={t('title')}>
-      <p className="mb-3 max-w-prose">{t('intro')}</p>
-      <form onSubmit={(e) => void submit(e)} className="max-w-xl">
+    <PvPage title={t('title')} description={t('intro')}>
+      <form
+        onSubmit={(e) => void submit(e)}
+        className="flex max-w-2xl flex-col rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+      >
         <Field id={`${id}-k`} label={t('kind')}>
           <select
             id={`${id}-k`}
@@ -103,7 +105,7 @@ export function ImportsScreen() {
       ) : null}
       {report ? (
         <section aria-labelledby={`${id}-rep`} className="mt-4" data-testid="import-report">
-          <h2 id={`${id}-rep`} className="text-lg font-semibold">
+          <h2 id={`${id}-rep`} className="font-display text-xl font-semibold text-primary-strong">
             {t('report')}
           </h2>
           <p>
@@ -131,7 +133,7 @@ export function ImportsScreen() {
             </ul>
           ) : null}
           <p className="mt-2">
-            <Link href="/pv/intake" className="underline">
+            <Link href="/pv/intake" className="font-semibold text-primary-strong underline">
               {t('toIntake')}
             </Link>
           </p>

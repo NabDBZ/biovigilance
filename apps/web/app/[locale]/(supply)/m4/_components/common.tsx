@@ -1,5 +1,13 @@
 'use client';
 
+import {
+  Callout,
+  DeadlineChip,
+  type DeadlineUrgency,
+  LoadingState,
+  PageHeader as UiPageHeader,
+  Section as UiSection,
+} from '@biovigil/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   useCallback,
@@ -76,10 +84,11 @@ export function useFormatDateTime() {
   };
 }
 
-const TONE: Record<string, string> = {
-  ok: 'border-success text-foreground',
-  warning: 'border-warning text-foreground',
-  danger: 'border-danger text-foreground font-semibold',
+/** Urgence affichée selon le ton du compte à rebours. */
+const URGENCY: Record<string, DeadlineUrgency> = {
+  ok: 'later',
+  warning: 'soon',
+  danger: 'overdue',
 };
 
 /** Compte à rebours d'une échéance (à la minute pour les règles en heures). */
@@ -89,11 +98,16 @@ export function CountdownLabel({ dueAt, hourly }: { dueAt: string; hourly: boole
   const now = useNow();
   const c = countdown(dueAt, now, hourly);
   return (
-    <span className={`inline-flex flex-col rounded-md border-l-4 pl-2 ${TONE[c.tone]}`}>
-      <span data-testid="countdown">
-        {t(c.key, { hours: c.hours, minutes: c.minutes, days: c.days })}
-      </span>
-      <span className="text-xs text-muted-foreground">{t('due', { at: fmt(dueAt) })}</span>
+    <span className="inline-flex flex-col items-start gap-1">
+      <DeadlineChip
+        urgency={URGENCY[c.tone] ?? 'later'}
+        label={
+          <span data-testid="countdown">
+            {t(c.key, { hours: c.hours, minutes: c.minutes, days: c.days })}
+          </span>
+        }
+      />
+      <span className="text-sm text-muted-foreground">{t('due', { at: fmt(dueAt) })}</span>
     </span>
   );
 }
@@ -110,38 +124,26 @@ export function ErrorAlert({ error }: { error: unknown }) {
     'M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY',
   ].includes(reason);
   return (
-    <p role="alert" className="rounded-md border border-danger bg-danger/10 p-3 text-sm">
-      {t(known ? (reason as 'UNKNOWN') : 'UNKNOWN')}
-    </p>
+    <Callout tone="danger" role="alert" title={t(known ? (reason as 'UNKNOWN') : 'UNKNOWN')} />
   );
 }
 
 /** Indicateur de chargement accessible. */
 export function Loading() {
   const t = useTranslations('m4.common');
-  return (
-    <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-      {t('loading')}
-    </p>
-  );
+  return <LoadingState label={t('loading')} />;
 }
 
 /** En-tête de page. */
 export function PageHeader({ title, intro }: { title: string; intro?: string }) {
-  return (
-    <header className="flex flex-col gap-1">
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      {intro ? <p className="text-sm text-muted-foreground">{intro}</p> : null}
-    </header>
-  );
+  return <UiPageHeader title={title} description={intro} />;
 }
 
 /** Section titrée. */
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2" aria-label={title}>
-      <h2 className="text-lg font-semibold">{title}</h2>
+    <UiSection title={title} aria-label={title} variant="plain">
       {children}
-    </section>
+    </UiSection>
   );
 }

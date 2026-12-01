@@ -94,7 +94,8 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-const INPUT = 'rounded-md border border-border bg-background px-2 py-1';
+const INPUT =
+  'min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus';
 const BUTTON = 'w-fit rounded-md border border-border px-4 py-2 disabled:opacity-60';
 
 /** Date-heure locale (champ `datetime-local`) → ISO UTC. */
@@ -138,7 +139,7 @@ export function ComplaintForm() {
     m4Forms.createComplaint({ ...v, receivedAt: toIso(v.receivedAt) } as never),
   );
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.complaint.title')} intro={t('full.complaint.intro')} />
       <form className="flex max-w-xl flex-col gap-3" onSubmit={s.submit}>
         <Field label={t('full.complaint.receivedAt')}>
@@ -249,7 +250,7 @@ export function HhaForm() {
     } as never),
   );
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.hha.title')} intro={t('full.hha.intro')} />
       <form className="flex max-w-2xl flex-col gap-3" onSubmit={s.submit}>
         <Field label={t('full.hha.hazard')}>
@@ -353,7 +354,7 @@ export function IncidentForm({ defaultLicence = '' }: { defaultLicence?: string 
     } as never),
   );
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.incident.title')} intro={t('full.incident.intro')} />
       <form className="flex max-w-xl flex-col gap-3" onSubmit={s.submit}>
         <Field label={t('full.incident.licence')}>
@@ -406,7 +407,10 @@ export function IncidentForm({ defaultLicence = '' }: { defaultLicence?: string 
       {s.error ? <ErrorAlert error={s.error} /> : null}
       {s.result ? (
         <p>
-          <Link href={`/m4/rsd/incidents/${s.result.id}`} className="underline">
+          <Link
+            href={`/m4/rsd/incidents/${s.result.id}`}
+            className="font-semibold text-primary-strong underline"
+          >
             {s.result.number}
           </Link>
         </p>
@@ -432,7 +436,7 @@ export function IncidentDetail({ id }: { id: string }) {
   const q = useApi(() => m4Forms.incident(id), [id]);
   const i = q.data as (NonNullable<typeof q.data> & { deadlines?: DeadlineLike[] }) | undefined;
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       {q.loading ? <Loading /> : null}
       {q.error ? <ErrorAlert error={q.error} /> : null}
       {i ? (
@@ -470,7 +474,7 @@ export function ConsigneesScreen({ id }: { id: string }) {
   const fmt = useFormatDateTime();
   const q = useApi(() => m4Forms.consignees(id), [id]);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.consignees.title')} intro={t('full.consignees.intro')} />
       {q.loading ? <Loading /> : null}
       {q.error ? <ErrorAlert error={q.error} /> : null}
@@ -512,7 +516,7 @@ export function ForecastScreen() {
   const t = useTranslations('m4');
   const q = useApi(() => m4Forms.signals(), []);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.forecast.title')} intro={t('full.forecast.intro')} />
       {q.loading ? <Loading /> : null}
       {q.error ? <ErrorAlert error={q.error} /> : null}
@@ -550,7 +554,7 @@ export function NoSaleScreen() {
   const t = useTranslations('m4');
   const q = useApi(() => m4Forms.noSale(), []);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.noSale.title')} intro={t('full.noSale.intro')} />
       {q.loading ? <Loading /> : null}
       {q.error ? <ErrorAlert error={q.error} /> : null}
@@ -596,7 +600,7 @@ export function CountScreen() {
   const t = useTranslations('m4');
   const [lines, setLines] = useState([{ lot: '', theoretical: 0, physical: 0 }]);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.count.title')} intro={t('full.count.intro')} />
       <table className="w-full text-left text-sm" data-testid="count-sheet">
         <caption className="sr-only">{t('full.count.title')}</caption>
@@ -670,7 +674,7 @@ export function MonthlyScreen({ id }: { id: string }) {
     (l) => Number(l.variance) !== 0 && l.varianceIncidentIds.length === 0,
   );
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       {q.loading ? <Loading /> : null}
       {q.error ? <ErrorAlert error={q.error} /> : null}
       {r ? (
@@ -733,7 +737,7 @@ export function DestructionScreen({ id }: { id: string }) {
     declaration_signed: 'close',
   };
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       {q.loading ? <Loading /> : null}
       {q.error ? <ErrorAlert error={q.error} /> : null}
       {d ? (
@@ -767,7 +771,7 @@ export function ReturnScreen({ id }: { id: string }) {
     quarantined: 'qa_decide',
   };
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       {q.loading ? <Loading /> : null}
       {q.error ? <ErrorAlert error={q.error} /> : null}
       {r ? (
@@ -805,7 +809,7 @@ export function RegistersScreen() {
   const [from, setFrom] = useState('2027-01-01');
   const [to, setTo] = useState('2027-01-31');
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.registers.title')} intro={t('full.registers.intro')} />
       <div className="flex gap-3">
         <Field label={t('full.registers.from')}>
@@ -823,7 +827,10 @@ export function RegistersScreen() {
       <ul className="flex flex-col gap-1" data-testid="registers">
         {REGISTERS.map((k) => (
           <li key={k}>
-            <a className="underline" href={m4Forms.registerUrl(k, from, to)}>
+            <a
+              className="font-semibold text-primary-strong underline"
+              href={m4Forms.registerUrl(k, from, to)}
+            >
               {t(`full.registers.kinds.${k}` as 'full.registers.kinds.receipts')}
             </a>
           </li>
@@ -853,7 +860,7 @@ export function ImportsScreen() {
   });
   const [acceptError, setAcceptError] = useState<unknown>();
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.imports.title')} intro={t('full.imports.intro')} />
       <form className="flex flex-wrap items-end gap-3" onSubmit={s.submit}>
         <Field label={t('full.imports.file')}>
@@ -893,7 +900,11 @@ export function ImportsScreen() {
             {q.data.items.map((b) => (
               <tr key={b.id} className="border-t border-border">
                 <th scope="row" className="font-normal">
-                  <button type="button" className="underline" onClick={() => setSelected(b)}>
+                  <button
+                    type="button"
+                    className="font-semibold text-primary-strong underline"
+                    onClick={() => setSelected(b)}
+                  >
                     {t(`full.imports.kinds.${b.kind}` as 'full.imports.kinds.sales')}
                   </button>
                 </th>
@@ -950,7 +961,7 @@ export function SettingsScreen() {
   const t = useTranslations('m4');
   const q = useApi(() => m4Forms.thresholds(), []);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('full.settings.title')} intro={t('full.settings.intro')} />
       <Section title={t('full.settings.thresholds')}>
         {q.loading ? <Loading /> : null}

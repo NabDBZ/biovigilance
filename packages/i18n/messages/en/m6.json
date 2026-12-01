@@ -45,11 +45,11 @@
   },
   "countdown": {
     "upcoming": {
-      "short": "D-{days}",
+      "short": "In {days, plural, one {# day} other {# days}}",
       "full": "{days, plural, one {# day left} other {# days left}} before the deadline"
     },
     "due_today": {
-      "short": "D0",
+      "short": "Today",
       "full": "Due today"
     },
     "overdue": {

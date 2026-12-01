@@ -89,7 +89,10 @@
       "case": "Cas",
       "openCase": "Ouvrir le cas",
       "noCase": "Aucun cas"
-    }
+    },
+    "description": "Signalez ici, le jour même, tout effet indésirable dont vous entendez parler. Pas besoin d'être expert : remplissez ce que vous savez.",
+    "criteriaHelpLabel": "Quelles informations sont indispensables ?",
+    "criteriaHelp": "Quatre éléments suffisent pour qu'un cas soit valide : quelqu'un qui le signale, un patient identifiable, un produit de Biomed et un effet. Les numéros vous guident."
   },
   "channels": {
     "web_form": "Formulaire interne",
@@ -392,7 +395,8 @@
     "status": "État",
     "sentAt": "Envoyé le",
     "ack": "Accusé",
-    "pending": "En attente"
+    "pending": "En attente",
+    "description": "Les réponses de Santé Canada à nos déclarations électroniques. Un accusé rouge signale un rejet : ouvrez le cas pour corriger et renvoyer."
   },
   "sign": {
     "title": "Signature électronique",
@@ -713,8 +717,8 @@
       "rule": "Règle"
     },
     "target": "Cible interne de déclaration à temps",
-    "dueJ5": "Échéances à J-5",
-    "dueJ2": "Échéances à J-2",
+    "dueJ5": "Échéance dans 5 jours ou moins",
+    "dueJ2": "Échéance dans 2 jours ou moins",
     "openFollowUps": "Suivis ouverts",
     "pregnancies": "Grossesses en suivi",
     "controlled": "Cas de substances désignées",
@@ -735,7 +739,10 @@
       "technical": "Technique",
       "ack_rejection": "Rejet d'ACK"
     },
-    "channels": "Volume par canal"
+    "channels": "Volume par canal",
+    "description": "Déclarons-nous les cas à temps ? Les chiffres ci-dessous comparent nos délais à la cible interne et signalent ce qui arrive bientôt à échéance.",
+    "filtersLabel": "Période et regroupement",
+    "kpisLabel": "Indicateurs clés"
   },
   "settings": {
     "title": "Paramètres de M1",

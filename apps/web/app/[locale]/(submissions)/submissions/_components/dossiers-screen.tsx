@@ -101,7 +101,7 @@ export function DossiersScreen() {
                 {d.inFlightTransmissionId ? (
                   <Link
                     href={`/submissions/transmissions/${d.inFlightTransmissionId}`}
-                    className="underline"
+                    className="font-semibold text-primary-strong underline"
                   >
                     {d.inFlightTransmissionId.slice(0, 8)}
                   </Link>
@@ -114,14 +114,14 @@ export function DossiersScreen() {
         </TableBody>
       </Table>
       <section aria-labelledby={`${uid}-req`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-req`} className="text-lg font-semibold">
+        <h2 id={`${uid}-req`} className="font-display text-xl font-semibold text-primary-strong">
           {t('requestsTitle')}
         </h2>
         <BoardSection section="dossiers" caption={t('requestsTitle')} />
       </section>
       <div className="grid gap-6 md:grid-cols-2">
         <form onSubmit={create} className="flex flex-col gap-3" aria-label={t('create')}>
-          <h2 className="text-lg font-semibold">{t('create')}</h2>
+          <h2 className="font-display text-xl font-semibold text-primary-strong">{t('create')}</h2>
           <div className="flex flex-col gap-1">
             <label htmlFor={`${uid}-code`} className={labelClass}>
               {t('code')} ({t('codeHint')})
@@ -165,7 +165,7 @@ export function DossiersScreen() {
           </Button>
         </form>
         <form onSubmit={request} className="flex flex-col gap-3" aria-label={t('request')}>
-          <h2 className="text-lg font-semibold">{t('request')}</h2>
+          <h2 className="font-display text-xl font-semibold text-primary-strong">{t('request')}</h2>
           <div className="flex flex-col gap-1">
             <label htmlFor={`${uid}-date`} className={labelClass}>
               {t('plannedFilingDate')}

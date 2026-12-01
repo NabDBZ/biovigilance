@@ -25,11 +25,12 @@
   gap: 0.5rem;
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 2;
   padding: 0.5rem;
-  border: 1px solid var(--color-border, #d5dbe3);
-  border-radius: 0.375rem;
+  border: 1px solid var(--color-border, #dcd8cd);
+  border-radius: 0.875rem;
   background: var(--color-surface, #ffffff);
+  box-shadow: var(--shadow-card, 0 1px 2px rgb(22 33 31 / 0.06));
 }
 
 .bv-editor-toolbar,
@@ -40,38 +41,111 @@
   gap: 0.25rem;
 }
 
+.bv-merge-picker {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border, #dcd8cd);
+}
+
+/* Groupe d'outils apparentés, séparé du suivant par un filet. */
+.bv-editor-group {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding-right: 0.375rem;
+  margin-right: 0.125rem;
+  border-right: 1px solid var(--color-border, #dcd8cd);
+}
+
+.bv-editor-group:last-child {
+  border-right: 0;
+}
+
 .bv-editor-button {
-  min-height: 2rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
   padding: 0 0.625rem;
-  border: 1px solid var(--color-border-strong, #64748b);
-  border-radius: 0.25rem;
-  background: var(--color-surface, #ffffff);
-  color: var(--color-foreground, #0f172a);
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--color-primary-strong, #073a36);
   font: inherit;
   font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.bv-editor-icon-button {
+  padding: 0;
+}
+
+.bv-editor-icon {
+  display: inline-flex;
+}
+
+.bv-editor-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .bv-editor-button:hover {
-  background: var(--color-muted, #eef1f5);
-}
-
-.bv-editor-button.bv-group-start {
-  margin-left: 0.5rem;
+  background: var(--color-primary-soft, #dcefea);
 }
 
 .bv-editor-button[aria-pressed='true'] {
-  background: var(--color-primary, #1d4ed8);
-  border-color: var(--color-primary, #1d4ed8);
-  color: var(--color-primary-foreground, #ffffff);
+  background: var(--color-primary-soft, #dcefea);
+  border-color: var(--color-primary, #0e5c55);
+  color: var(--color-primary-strong, #073a36);
+  box-shadow: inset 0 -3px 0 var(--color-accent, #b5651d);
 }
 
 .bv-editor-button[aria-disabled='true'],
 .bv-editor-button:disabled {
   cursor: not-allowed;
-  /* Contraste conservé (texte gris foncé), pas d'opacité. */
-  background: var(--color-muted, #eef1f5);
-  color: var(--color-muted-foreground, #475569);
+  /* Contraste conservé (texte gris foncé ≥ 4,5:1), pas d'opacité. */
+  background: transparent;
+  color: var(--color-muted-foreground, #4a5552);
+}
+
+.bv-editor-button[aria-disabled='true']:hover {
+  background: var(--color-sunken, #ece9e1);
+}
+
+/* Info-bulle : visible au survol et au focus clavier (WCAG 1.4.13 : persiste tant qu'on la survole). */
+.bv-editor-tooltip {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 50%;
+  z-index: 5;
+  display: none;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--color-foreground, #16211f);
+  color: var(--color-surface, #ffffff);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-raised, 0 4px 12px rgb(22 33 31 / 0.16));
+}
+
+.bv-editor-shortcut {
+  margin-left: 0.375rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.bv-editor-button:hover .bv-editor-tooltip,
+.bv-editor-button:focus-visible .bv-editor-tooltip {
+  display: block;
 }
 
 .bv-editor-button:focus-visible,
@@ -88,12 +162,13 @@
 }
 
 .bv-merge-picker-select {
-  min-height: 2rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
   max-width: 100%;
-  border: 1px solid var(--color-border-strong, #64748b);
-  border-radius: 0.25rem;
+  border: 1px solid var(--color-border-strong, #7a817c);
+  border-radius: 0.625rem;
   background: var(--color-surface, #ffffff);
-  color: var(--color-foreground, #0f172a);
+  color: var(--color-foreground, #16211f);
   font: inherit;
   font-size: 0.875rem;
 }
@@ -106,17 +181,19 @@
 }
 
 .bv-editor-readonly {
-  padding: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.625rem;
   border-left: 4px solid var(--color-info, #1e40af);
   background: var(--color-info-soft, #eff6ff);
   color: var(--color-info, #1e40af);
 }
 
 .bv-editor-content {
-  min-height: 16rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-border-strong, #64748b);
-  border-radius: 0.375rem;
+  min-height: 24rem;
+  padding: 2rem 2.5rem;
+  border: 1px solid var(--color-border-strong, #7a817c);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-card, 0 1px 2px rgb(22 33 31 / 0.06));
   background: var(--color-surface, #ffffff);
   color: var(--color-foreground, #0f172a);
   line-height: 1.6;
@@ -126,8 +203,15 @@
   background: var(--color-muted, #eef1f5);
 }
 
+.bv-editor-content h1,
+.bv-editor-content h2,
+.bv-editor-content h3 {
+  font-family: var(--font-display, inherit);
+  color: var(--color-primary-strong, #073a36);
+}
+
 .bv-editor-content h1 {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   margin: 1rem 0 0.5rem;
 }
@@ -247,4 +331,59 @@
 .bv-merge-preview-item dt {
   font-weight: 600;
   min-width: 14rem;
+}
+
+.bv-merge-picker-lock {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.bv-merge-picker-lock input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-primary, #0e5c55);
+}
+
+.bv-merge-picker .bv-editor-button {
+  border-color: var(--color-border-strong, #7a817c);
+  background: var(--color-surface, #ffffff);
+}
+
+.bv-merge-picker .bv-editor-button:hover {
+  background: var(--color-primary-soft, #dcefea);
+}
+
+.bv-suggestions,
+.bv-merge-preview {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border, #dcd8cd);
+  border-radius: 0.875rem;
+  background: var(--color-surface, #ffffff);
+}
+
+.bv-merge-preview-title {
+  font-family: var(--font-display, inherit);
+  color: var(--color-primary-strong, #073a36);
+  font-size: 1.125rem;
+}
+
+.bv-button {
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--color-border-strong, #7a817c);
+  border-radius: 0.625rem;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-primary-strong, #073a36);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bv-button:hover {
+  background: var(--color-primary-soft, #dcefea);
+}
+
+.bv-button:focus-visible {
+  outline: 3px solid var(--color-focus, #c4610f);
+  outline-offset: 2px;
 }

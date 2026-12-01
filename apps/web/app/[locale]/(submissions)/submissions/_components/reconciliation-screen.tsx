@@ -81,7 +81,7 @@ export function ReconciliationScreen() {
                         ) : (
                           <Link
                             href={`/submissions/transmissions/${a.transmissionId}`}
-                            className="underline"
+                            className="font-semibold text-primary-strong underline"
                           >
                             {t('openTransmission')} {a.transmissionId.slice(0, 8)}
                           </Link>

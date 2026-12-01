@@ -1,37 +1,79 @@
 'use client';
 
-import { Button } from '@biovigil/ui';
+import {
+  Badge,
+  Button,
+  buttonClasses,
+  Callout,
+  EmptyState,
+  FormField,
+  ICON_PROPS,
+  PageHeader,
+  Section,
+} from '@biovigil/ui';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarRange,
+  Download,
+  Eye,
+  FileStack,
+  Landmark,
+  Lock,
+  PackageOpen,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState, type FormEvent } from 'react';
 import { Link } from '../../../../../i18n/navigation';
 import { useSession } from '../../_shell/session';
 import { AuditFiltersForm } from '../../audit/_components/audit-screen';
 import { AuditEventsTable } from '../../audit/_components/audit-timeline';
-import { ErrorAlert, Loading, useApi, useDateTime } from '../../documents/_components/common';
-import { fieldClass, labelClass } from '../../documents/_components/form';
+import {
+  ErrorAlert,
+  Loading,
+  SuccessNotice,
+  useApi,
+  useDateTime,
+} from '../../documents/_components/common';
+import { fieldClass } from '../../documents/_components/form';
 import { auditApi, type AuditFilters, type InspectionSession } from '../../audit/_lib/audit-api';
 
 function SessionList({ sessions }: { sessions: readonly InspectionSession[] }) {
   const t = useTranslations('core.inspection');
   const format = useDateTime();
-  if (sessions.length === 0) return <p className="text-sm text-muted-foreground">{t('empty')}</p>;
+  if (sessions.length === 0)
+    return <EmptyState illustration="folder" title={t('empty')} description={t('emptyHint')} />;
   return (
-    <ul className="flex flex-col gap-2" data-testid="inspection-sessions">
+    <ul className="grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="inspection-sessions">
       {sessions.map((s) => (
-        <li key={s.id} className="rounded-lg border border-border p-3 text-sm">
+        <li key={s.id}>
           <Link
             href={`/inspection/${s.id}`}
-            className="font-semibold text-primary-strong underline"
+            className="group flex h-full items-start gap-4 rounded-lg border border-border bg-surface p-4 text-foreground no-underline shadow-card transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-px hover:border-primary/40 hover:shadow-raised"
           >
-            {s.authority}
+            <span
+              aria-hidden="true"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary-strong"
+            >
+              <Landmark {...ICON_PROPS} className="size-5" />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <span className="font-display text-lg font-semibold text-primary-strong group-hover:underline">
+                {s.authority}
+              </span>
+              <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <CalendarRange {...ICON_PROPS} className="size-4" />
+                {t('window', { from: format(s.startsAt), to: format(s.endsAt) })}
+              </span>
+              <span className="flex flex-wrap gap-2">
+                <Badge tone={s.closedAt ? 'neutral' : 'success'} icon>
+                  {s.closedAt ? t('closed') : t('open')}
+                </Badge>
+                <Badge tone="info">{t('itemsCount', { count: s.itemsProvided.length })}</Badge>
+              </span>
+            </span>
+            <ArrowRight {...ICON_PROPS} className="size-5 shrink-0 text-primary" />
           </Link>
-          <p className="text-muted-foreground">
-            {t('window', { from: format(s.startsAt), to: format(s.endsAt) })}
-            {' · '}
-            {s.closedAt ? t('closed') : t('open')}
-            {' · '}
-            {t('itemsCount', { count: s.itemsProvided.length })}
-          </p>
         </li>
       ))}
     </ul>
@@ -73,18 +115,14 @@ export function InspectionHome() {
   };
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="text-muted-foreground">
-          {canManage ? t('introManage') : t('introInspector')}
-        </p>
-      </div>
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <PageHeader
+        title={t('title')}
+        description={canManage ? t('introManage') : t('introInspector')}
+      />
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
       <section aria-labelledby={`${id}-list`} className="flex flex-col gap-2">
-        <h2 id={`${id}-list`} className="text-lg font-semibold">
+        <h2 id={`${id}-list`} className="font-display text-xl font-semibold text-primary-strong">
           {canManage ? t('sessions') : t('mySessions')}
         </h2>
         {sessions.loading && !sessions.data ? <Loading /> : null}
@@ -92,11 +130,13 @@ export function InspectionHome() {
         {sessions.data ? <SessionList sessions={sessions.data} /> : null}
       </section>
       {canManage ? (
-        <section aria-labelledby={`${id}-open`} className="rounded-lg border border-border p-4">
-          <h2 id={`${id}-open`} className="text-lg font-semibold">
-            {t('openTitle')}
-          </h2>
-          <form onSubmit={open} className="mt-3 grid gap-3 sm:grid-cols-2">
+        <Section
+          id={`${id}-open`}
+          title={t('openTitle')}
+          description={t('openHint')}
+          icon={<PackageOpen {...ICON_PROPS} />}
+        >
+          <form onSubmit={open} className="grid gap-4 sm:grid-cols-2">
             {(
               [
                 ['authority', 'text'],
@@ -105,10 +145,7 @@ export function InspectionHome() {
                 ['to', 'datetime-local'],
               ] as const
             ).map(([k, type]) => (
-              <div key={k} className="flex flex-col gap-1">
-                <label htmlFor={`${id}-${k}`} className={labelClass}>
-                  {t(`form.${k}`)}
-                </label>
+              <FormField key={k} id={`${id}-${k}`} label={t(`form.${k}`)}>
                 <input
                   id={`${id}-${k}`}
                   type={type}
@@ -117,15 +154,16 @@ export function InspectionHome() {
                   value={form[k]}
                   onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))}
                 />
-              </div>
+              </FormField>
             ))}
-            <div>
+            <div className="sm:col-span-2">
               <Button type="submit" data-testid="open-session">
+                <PackageOpen {...ICON_PROPS} />
                 {t('openButton')}
               </Button>
             </div>
           </form>
-        </section>
+        </Section>
       ) : null}
     </div>
   );
@@ -158,33 +196,35 @@ export function InspectionSessionScreen({ id }: { id: string }) {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <nav aria-label={t('breadcrumb')}>
-        <Link href="/inspection" className="text-sm text-primary-strong underline">
+        <Link href="/inspection" className={buttonClasses('ghost', 'sm', '-ml-3')}>
+          <ArrowLeft {...ICON_PROPS} />
           {t('back')}
         </Link>
       </nav>
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{s.authority}</h1>
-        <p className="text-muted-foreground">
-          {t('window', { from: format(s.startsAt), to: format(s.endsAt) })}
-          {' · '}
-          {open ? t('open') : t('closed')}
-        </p>
-        <p className="text-sm text-muted-foreground">{t('readOnly')}</p>
-      </div>
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <PageHeader
+        eyebrow={t('sessionEyebrow')}
+        title={s.authority}
+        description={
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
+            <span>{t('window', { from: format(s.startsAt), to: format(s.endsAt) })}</span>
+            <Badge tone={open ? 'success' : 'neutral'} icon>
+              {open ? t('open') : t('closed')}
+            </Badge>
+          </span>
+        }
+      />
+      <Callout tone="info" icon={<Eye {...ICON_PROPS} />}>
+        {t('readOnly')}
+      </Callout>
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
-      <section aria-labelledby={`${uid}-items`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-items`} className="text-lg font-semibold">
-          {t('items')}
-        </h2>
+      <Section id={`${uid}-items`} title={t('items')} icon={<FileStack {...ICON_PROPS} />}>
         {s.itemsProvided.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('noItems')}</p>
+          <EmptyState size="compact" title={t('noItems')} />
         ) : (
-          <ol className="flex flex-col gap-1 text-sm" data-testid="items-provided">
+          <ol className="flex flex-col divide-y divide-border" data-testid="items-provided">
             {s.itemsProvided.map((i, n) => (
-              <li key={`${i.at}-${n}`}>
+              <li key={`${i.at}-${n}`} className="py-2">
                 {i.exportId
                   ? t('itemExport', { id: i.exportId, at: format(i.at) })
                   : t('itemVersion', { id: i.documentVersionId ?? '', at: format(i.at) })}
@@ -192,19 +232,24 @@ export function InspectionSessionScreen({ id }: { id: string }) {
             ))}
           </ol>
         )}
-      </section>
+      </Section>
       {perms.has('core.audit.read') ? (
         <section aria-labelledby={`${uid}-audit`} className="flex flex-col gap-3">
-          <h2 id={`${uid}-audit`} className="text-lg font-semibold">
+          <h2
+            id={`${uid}-audit`}
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
             {t('auditTitle')}
           </h2>
-          <AuditFiltersForm
-            value={filters}
-            onSubmit={(f) => {
-              setFilters(f);
-              void run(async () => setPreview(await auditApi.events(f)));
-            }}
-          />
+          <div className="rounded-lg border border-border bg-sunken/60 p-4 sm:p-5">
+            <AuditFiltersForm
+              value={filters}
+              onSubmit={(f) => {
+                setFilters(f);
+                void run(async () => setPreview(await auditApi.events(f)));
+              }}
+            />
+          </div>
           {preview ? <AuditEventsTable events={preview.items} caption={t('auditCaption')} /> : null}
           {open && perms.has('core.audit.export') ? (
             <div className="flex flex-wrap gap-2">
@@ -221,6 +266,7 @@ export function InspectionSessionScreen({ id }: { id: string }) {
                     })
                   }
                 >
+                  <Download {...ICON_PROPS} />
                   {t('exportButton', { format: fmt.toUpperCase() })}
                 </Button>
               ))}
@@ -240,6 +286,7 @@ export function InspectionSessionScreen({ id }: { id: string }) {
               })
             }
           >
+            <Lock {...ICON_PROPS} />
             {t('close')}
           </Button>
         </div>

@@ -1,8 +1,11 @@
 'use client';
 
 import {
+  Badge,
   Button,
   Dialog,
+  FormField,
+  type BadgeTone,
   Table,
   TableBody,
   TableCaption,
@@ -14,7 +17,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { DeadlineCountdown, ErrorAlert, useDateTime } from '../../documents/_components/common';
-import { fieldClass, labelClass } from '../../documents/_components/form';
+import { fieldClass } from '../../documents/_components/form';
 import { isRole } from '../../_shell/roles';
 import { dueOf, nextAction, responsibleOf, taskTypeKey } from '../_lib/queue';
 import { workApi, type TaskView } from '../_lib/work-api';
@@ -27,6 +30,21 @@ export function useTaskTitle(): (task: TaskView) => string {
     return t.has(key as never) ? t(key as never) : task.title;
   };
 }
+
+/** Ton des pastilles d'état et de priorité (la couleur ne fait que renforcer le libellé). */
+const STATUS_TONE: Record<string, BadgeTone> = {
+  open: 'info',
+  in_progress: 'info',
+  blocked: 'warning',
+  done: 'success',
+  cancelled: 'neutral',
+};
+const PRIORITY_TONE: Record<string, BadgeTone> = {
+  low: 'neutral',
+  normal: 'neutral',
+  high: 'warning',
+  critical: 'danger',
+};
 
 /** Libellé du responsable d'une tâche. */
 export function ResponsibleLabel({ task, meId }: { task: TaskView; meId: string | undefined }) {
@@ -84,7 +102,10 @@ export function TaskTable({ tasks, meId, caption, onChanged, compact = false }: 
 
   return (
     <div className="flex flex-col gap-3">
-      <p role="status" className="text-sm text-success empty:hidden">
+      <p
+        role="status"
+        className="rounded-md border border-success/30 bg-success-soft px-4 py-2 font-semibold text-success empty:hidden"
+      >
         {notice}
       </p>
       {error ? <ErrorAlert error={error} /> : null}
@@ -111,26 +132,34 @@ export function TaskTable({ tasks, meId, caption, onChanged, compact = false }: 
                   {due ? (
                     <div className="flex flex-col gap-1">
                       <DeadlineCountdown dueAt={due} />
-                      <span className="text-xs text-muted-foreground">{format(due)}</span>
+                      <span className="text-sm text-muted-foreground">{format(due)}</span>
                     </div>
                   ) : (
                     <span className="text-sm text-muted-foreground">{t('common.noDue')}</span>
                   )}
                 </TableCell>
                 <TableCell>
-                  <span className="font-medium">{title(task)}</span>
-                  <span className="block text-xs text-muted-foreground">{task.number}</span>
+                  <span className="font-semibold">{title(task)}</span>
+                  <span className="block font-mono text-sm text-muted-foreground">
+                    {task.number}
+                  </span>
                 </TableCell>
                 {compact ? null : <TableCell>{t(`modules.${task.module}`)}</TableCell>}
                 <TableCell>
                   <ResponsibleLabel task={task} meId={meId} />
                 </TableCell>
-                <TableCell>{t(`taskStatus.${task.status}`)}</TableCell>
+                <TableCell>
+                  <Badge tone={STATUS_TONE[task.status] ?? 'neutral'} icon>
+                    {t(`taskStatus.${task.status}`)}
+                  </Badge>
+                </TableCell>
                 {compact ? null : (
                   <TableCell>
-                    {t.has(`priority.${task.priority}` as never)
-                      ? t(`priority.${task.priority}` as never)
-                      : task.priority}
+                    <Badge tone={PRIORITY_TONE[task.priority] ?? 'neutral'}>
+                      {t.has(`priority.${task.priority}` as never)
+                        ? t(`priority.${task.priority}` as never)
+                        : task.priority}
+                    </Badge>
                   </TableCell>
                 )}
                 <TableCell>
@@ -189,10 +218,7 @@ export function TaskTable({ tasks, meId, caption, onChanged, compact = false }: 
           </div>
         }
       >
-        <div className="flex flex-col gap-1">
-          <label htmlFor={outcomeId} className={labelClass}>
-            {t('actions.outcome')}
-          </label>
+        <FormField id={outcomeId} label={t('actions.outcome')}>
           <input
             id={outcomeId}
             className={fieldClass}
@@ -200,7 +226,7 @@ export function TaskTable({ tasks, meId, caption, onChanged, compact = false }: 
             value={outcome}
             onChange={(e) => setOutcome(e.target.value)}
           />
-        </div>
+        </FormField>
       </Dialog>
     </div>
   );

@@ -2,6 +2,11 @@
 
 import {
   Button,
+  EmptyState,
+  ICON_PROPS,
+  PageHeader,
+  Section,
+  SubNav,
   Table,
   TableBody,
   TableCaption,
@@ -10,11 +15,22 @@ import {
   TableHeader,
   TableRow,
 } from '@biovigil/ui';
+import {
+  Building2,
+  FlaskConical,
+  Handshake,
+  KeyRound,
+  Package,
+  Pill,
+  Plus,
+  UsersRound,
+  type LucideIcon,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState, type FormEvent } from 'react';
 import { Link } from '../../../../../i18n/navigation';
 import { useSession } from '../../_shell/session';
-import { ErrorAlert, Loading, useApi } from '../../documents/_components/common';
+import { ErrorAlert, Loading, SuccessNotice, useApi } from '../../documents/_components/common';
 import {
   CREATABLE_KINDS,
   REFERENTIAL_FIELDS,
@@ -26,6 +42,17 @@ import {
   titleOf,
   type ReferentialKind,
 } from '../_lib/referentials-api';
+
+/** Pictogramme de chaque liste de référence (décoratif). */
+const KIND_ICONS: Record<ReferentialKind, LucideIcon> = {
+  product: Pill,
+  presentation: Package,
+  substance: FlaskConical,
+  organization: Building2,
+  partner: Handshake,
+  person: UsersRound,
+  authorization: KeyRound,
+};
 import { FieldInputs, useValueLabel } from './fields';
 
 /** Écran E13 « Référentiels » : liste d'un type, création des types simples. */
@@ -60,41 +87,30 @@ export function ReferentialsScreen({ kind }: { kind: ReferentialKind }) {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="text-muted-foreground">{t('intro')}</p>
-      </div>
-      <nav aria-label={t('kindsLabel')}>
-        <ul className="flex flex-wrap gap-2">
-          {REFERENTIAL_KINDS.map((k) => (
-            <li key={k}>
-              <Link
-                href={`/referentials/${k}`}
-                aria-current={k === kind ? 'page' : undefined}
-                className={
-                  k === kind
-                    ? 'inline-block rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground'
-                    : 'inline-block rounded-md border border-border-strong px-3 py-2 text-sm font-medium text-foreground hover:bg-muted'
-                }
-              >
-                {t(`kinds.${k}`)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <PageHeader title={t('title')} description={t('intro')} />
+      <SubNav
+        label={t('kindsLabel')}
+        linkAs={Link}
+        items={REFERENTIAL_KINDS.map((k) => {
+          const Icon = KIND_ICONS[k];
+          return {
+            href: `/referentials/${k}`,
+            label: t(`kinds.${k}`),
+            icon: <Icon {...ICON_PROPS} />,
+            current: k === kind,
+          };
+        })}
+      />
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
       <section aria-labelledby={`${id}-list`} className="flex flex-col gap-2">
-        <h2 id={`${id}-list`} className="text-lg font-semibold">
+        <h2 id={`${id}-list`} className="font-display text-xl font-semibold text-primary-strong">
           {t(`kinds.${kind}`)}
         </h2>
         {list.loading && !list.data ? <Loading /> : null}
         {list.error ? <ErrorAlert error={list.error} /> : null}
         {list.data && list.data.items.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('empty')}</p>
+          <EmptyState illustration="folder" title={t('empty')} description={t('emptyHint')} />
         ) : null}
         {list.data && list.data.items.length > 0 ? (
           <Table data-testid="referential-list">
@@ -126,7 +142,7 @@ export function ReferentialsScreen({ kind }: { kind: ReferentialKind }) {
                           {i === 0 ? (
                             <Link
                               href={`/referentials/${kind}/${String(row.id)}`}
-                              className="font-medium text-primary-strong underline"
+                              className="font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 hover:decoration-2"
                             >
                               {f.pii ? text : titleOf(kind, row) || text}
                             </Link>
@@ -144,11 +160,13 @@ export function ReferentialsScreen({ kind }: { kind: ReferentialKind }) {
         ) : null}
       </section>
       {creatable ? (
-        <section aria-labelledby={`${id}-create`} className="rounded-lg border border-border p-4">
-          <h2 id={`${id}-create`} className="text-lg font-semibold">
-            {t('createTitle', { kind: t(`kinds.${kind}`) })}
-          </h2>
-          <form onSubmit={create} className="mt-3 flex flex-col gap-3">
+        <Section
+          id={`${id}-create`}
+          title={t('createTitle', { kind: t(`kinds.${kind}`) })}
+          description={t('createHint')}
+          icon={<Plus {...ICON_PROPS} />}
+        >
+          <form onSubmit={create} className="flex flex-col gap-4">
             <FieldInputs
               idPrefix={`${id}-new`}
               fields={fields.filter((f) => !f.readOnly)}
@@ -157,11 +175,12 @@ export function ReferentialsScreen({ kind }: { kind: ReferentialKind }) {
             />
             <div>
               <Button type="submit" data-testid="referential-create">
+                <Plus {...ICON_PROPS} />
                 {t('create')}
               </Button>
             </div>
           </form>
-        </section>
+        </Section>
       ) : null}
     </div>
   );

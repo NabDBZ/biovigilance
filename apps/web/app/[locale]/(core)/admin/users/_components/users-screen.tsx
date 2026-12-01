@@ -1,7 +1,13 @@
 'use client';
 
 import {
+  Avatar,
+  Badge,
   Button,
+  buttonClasses,
+  Callout,
+  ICON_PROPS,
+  PageHeader,
   Table,
   TableBody,
   TableCaption,
@@ -11,12 +17,19 @@ import {
   TableRow,
 } from '@biovigil/ui';
 import { m0Api, pageSchema } from '@biovigil/contracts';
+import { Bot, Download, FileSpreadsheet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import type { z } from 'zod';
 import { isRole } from '../../../_shell/roles';
 import { useSession } from '../../../_shell/session';
-import { ErrorAlert, Loading, useApi, useDateTime } from '../../../documents/_components/common';
+import {
+  ErrorAlert,
+  Loading,
+  SuccessNotice,
+  useApi,
+  useDateTime,
+} from '../../../documents/_components/common';
 import { fieldClass, labelClass } from '../../../documents/_components/form';
 import { apiBaseUrl, parseInput, request } from '../../../documents/_lib/api-client';
 
@@ -77,35 +90,48 @@ export function UsersScreen() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="text-muted-foreground">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} description={t('intro')} />
       {canReport ? (
-        <section aria-labelledby={`${id}-report`} className="rounded-lg border border-border p-4">
-          <h2 id={`${id}-report`} className="text-lg font-semibold">
-            {t('reportTitle')}
-          </h2>
-          <p className="text-sm text-muted-foreground">{t('reportIntro')}</p>
+        <section
+          aria-labelledby={`${id}-report`}
+          className="flex flex-wrap items-center gap-4 rounded-lg border border-border bg-surface p-5 shadow-card"
+        >
+          <span
+            aria-hidden="true"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary-strong"
+          >
+            <FileSpreadsheet {...ICON_PROPS} className="size-5" />
+          </span>
+          <div className="flex min-w-60 flex-1 flex-col gap-1">
+            <h2
+              id={`${id}-report`}
+              className="font-display text-xl font-semibold text-primary-strong"
+            >
+              {t('reportTitle')}
+            </h2>
+            <p className="text-sm text-muted-foreground">{t('reportIntro')}</p>
+          </div>
           <a
-            className="mt-2 inline-block text-sm font-medium text-primary-strong underline"
+            className={buttonClasses('secondary')}
             href={`${apiBaseUrl()}/api/v1/m0/access-report?format=csv`}
             data-testid="access-report-link"
           >
+            <Download {...ICON_PROPS} />
             {t('reportCsv')}
           </a>
         </section>
       ) : null}
-      {!canManage ? <p className="text-sm text-muted-foreground">{t('noAccess')}</p> : null}
+      {!canManage ? <Callout tone="info">{t('noAccess')}</Callout> : null}
       {users.loading && !users.data && canManage ? <Loading /> : null}
       {users.error ? <ErrorAlert error={users.error} /> : null}
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
       {users.data && pending.length > 0 ? (
         <section aria-labelledby={`${id}-pending`} className="flex flex-col gap-2">
-          <h2 id={`${id}-pending`} className="text-lg font-semibold">
+          <h2
+            id={`${id}-pending`}
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
             {t('pendingTitle')}
           </h2>
           {canApprove ? (
@@ -157,23 +183,41 @@ export function UsersScreen() {
             {items.map((u) => (
               <TableRow key={u.id} data-testid="user-row">
                 <TableCell>
-                  {u.displayName}
-                  {u.isServiceAccount ? (
-                    <span className="block text-xs text-muted-foreground">
-                      {t('serviceAccount')}
+                  <span className="flex items-center gap-3">
+                    {u.isServiceAccount ? (
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sunken text-muted-foreground"
+                      >
+                        <Bot {...ICON_PROPS} className="size-5" />
+                      </span>
+                    ) : (
+                      <Avatar name={u.displayName} />
+                    )}
+                    <span className="flex flex-col">
+                      <span className="font-semibold">{u.displayName}</span>
+                      {u.isServiceAccount ? (
+                        <span className="text-sm text-muted-foreground">{t('serviceAccount')}</span>
+                      ) : null}
                     </span>
-                  ) : null}
+                  </span>
                 </TableCell>
                 <TableCell>
                   <span aria-label={t('maskedEmail')}>{maskEmail(u.email)}</span>
                 </TableCell>
-                <TableCell>{t(`statuses.${u.status}` as never)}</TableCell>
                 <TableCell>
-                  <ul>
+                  <Badge tone={u.status === 'active' ? 'success' : 'neutral'} icon>
+                    {t(`statuses.${u.status}` as never)}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  <ul className="flex flex-col gap-1">
                     {u.roles.map((r) => (
-                      <li key={r.id}>
-                        {roleLabel(r.roleCode)}{' '}
-                        <span className="text-xs text-muted-foreground">
+                      <li key={r.id} className="flex flex-wrap items-center gap-x-2">
+                        <Badge tone={r.state === 'active' ? 'info' : 'warning'}>
+                          {roleLabel(r.roleCode)}
+                        </Badge>
+                        <span className="text-sm text-muted-foreground">
                           {t(`roleStates.${r.state}`)}
                           {r.validTo ? ` — ${t('until', { date: format(r.validTo) })}` : ''}
                         </span>

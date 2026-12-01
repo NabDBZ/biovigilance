@@ -133,28 +133,41 @@
     },
     "deadlines": {
       "title": "Échéances proches",
-      "description": "Échéances ouvertes à J-5 ou moins, retards compris",
-      "empty": "Aucune échéance dans les 5 prochains jours."
+      "description": "Ce qui arrive à échéance dans les 5 prochains jours, retards compris.",
+      "empty": "Aucune échéance dans les 5 prochains jours.",
+      "emptyHint": "Vous êtes à jour : rien n'arrive à échéance cette semaine.",
+      "signatureStep": "Signature d'un document attendue",
+      "dueOn": "À remettre le {date}"
     },
     "toSign": {
       "title": "Documents à réviser ou signer",
-      "description": "Étapes de signature qui vous reviennent",
+      "description": "Les documents qui attendent votre relecture ou votre signature.",
       "empty": "Aucun document en attente de votre signature.",
-      "item": "{number} — {title}"
+      "item": "{number} — {title}",
+      "emptyHint": "Quand quelqu'un vous demandera une signature, le document apparaîtra ici.",
+      "itemDetail": "Document {number}",
+      "open": "Tous les documents"
     },
     "notifications": {
       "title": "Notifications",
       "unread": "{count, plural, =0 {Aucune notification non lue} one {# notification non lue} other {# notifications non lues}}",
-      "open": "Ouvrir la boîte de réception"
+      "open": "Ouvrir mes notifications",
+      "description": "Les messages que vous n'avez pas encore lus.",
+      "emptyTitle": "Vous avez tout lu.",
+      "emptyHint": "Les nouveaux messages apparaîtront ici."
     },
     "recent": {
       "title": "Documents récents",
       "empty": "Aucun document.",
-      "item": "{number} — {title}"
+      "item": "{number} — {title}",
+      "description": "Les derniers documents créés ou modifiés.",
+      "emptyHint": "Créez un premier document depuis la bibliothèque.",
+      "itemDetail": "Document {number}",
+      "open": "Ouvrir la bibliothèque"
     },
     "qa": {
       "title": "Indicateurs de l'assurance qualité",
-      "description": "Respect des échéances et points de contrôle",
+      "description": "Respect des échéances et contrôles de sécurité des données.",
       "compliance30": "Taux de respect (30 jours)",
       "compliance90": "Taux de respect (90 jours)",
       "pendingSignatures": "Signatures en attente depuis plus de 3 jours",
@@ -172,8 +185,8 @@
     }
   },
   "countdown": {
-    "remaining": "J-{days}",
-    "dueToday": "J0",
+    "remaining": "Dans {days, plural, one {# jour} other {# jours}}",
+    "dueToday": "Aujourd'hui",
     "overdue": "En retard",
     "srRemaining": "{days, plural, one {# jour restant} other {# jours restants}} avant l'échéance du {date}",
     "srDueToday": "Échéance aujourd'hui, le {date}",
@@ -349,7 +362,7 @@
     },
     "library": {
       "title": "Bibliothèque documentaire",
-      "intro": "Documents natifs et importés, avec leur état et leur version en cours.",
+      "intro": "Toutes les procédures, lettres et gabarits de Biomed. Cherchez un document par son titre ou son numéro, ou créez-en un nouveau.",
       "newDocument": "Nouveau document",
       "filters": {
         "legend": "Filtrer les documents",
@@ -360,7 +373,9 @@
         "din": "DIN",
         "language": "Langue",
         "all": "Tous",
-        "reset": "Réinitialiser les filtres"
+        "reset": "Réinitialiser les filtres",
+        "searchPlaceholder": "Titre ou numéro, par exemple « procédure »",
+        "dinHint": "Choisissez d'abord un produit."
       },
       "results": "{count, plural, =0 {Aucun document} one {# document} other {# documents}}",
       "table": {
@@ -373,7 +388,10 @@
         "language": "Langue"
       },
       "empty": "Aucun document ne correspond aux filtres.",
-      "dinOption": "{din} — {strength}"
+      "dinOption": "{din} — {strength}",
+      "resultsLabel": "Résultats de la bibliothèque",
+      "emptyHint": "La bibliothèque est vide. Créez un premier document pour commencer.",
+      "emptyFilteredHint": "Vérifiez l'orthographe ou effacez les filtres pour voir tous les documents."
     },
     "create": {
       "title": "Nouveau document",
@@ -394,7 +412,7 @@
       "product": "Produit rattaché (facultatif)",
       "productNone": "Aucun",
       "plan": {
-        "legend": "Plan de signature",
+        "legend": "3. Circuit de signature",
         "hint": "Étapes signées dans l’ordre après la soumission en revue. Le rédacteur ne peut pas réviser ni approuver son propre document.",
         "step": "Étape {order}",
         "meaning": "Signification de l’étape {order}",
@@ -404,7 +422,16 @@
       },
       "submit": "Créer le brouillon",
       "creating": "Création…",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "sections": {
+        "start": "1. Point de départ",
+        "startHint": "Partez d'un gabarit signé (recommandé) ou d'une page blanche.",
+        "identity": "2. Identification",
+        "identityHint": "Ces informations permettent de retrouver et de classer le document."
+      },
+      "required": "obligatoire",
+      "classificationHelpLabel": "Qu'est-ce que le code de classement ?",
+      "classificationHelp": "Le code du plan de classement de Biomed (par exemple « CORE-SOP ») : il détermine où le document est rangé et combien de temps il est conservé."
     },
     "detail": {
       "title": "{number} — {title}",
@@ -436,7 +463,14 @@
           "sign": "Signature « {meaning} »",
           "render": "Rendu PDF/A et verrouillage",
           "none": "Aucune : version verrouillée"
-        }
+        },
+        "steps": {
+          "draft": "Rédaction",
+          "locked": "Verrouillé"
+        },
+        "stepsLabel": "Avancement de la version",
+        "srCompleted": "terminée",
+        "srCurrent": "étape en cours"
       },
       "actions": {
         "edit": "Modifier le brouillon",
@@ -552,7 +586,8 @@
         "intro": "Le contenu sera figé : les champs fusionnés sont résolus et figés, le hachage SHA-256 est calculé et les étapes de signature ci-dessous sont créées.",
         "confirm": "Confirmer la soumission",
         "cancel": "Annuler"
-      }
+      },
+      "hint": "Rédigez votre texte, enregistrez régulièrement, puis soumettez le document en revue quand il est prêt."
     },
     "sign": {
       "title": "Signature électronique",
@@ -576,7 +611,8 @@
         "reason": "Motif du rejet",
         "reasonHint": "Le document revient à l’état de brouillon et ses signatures sont invalidées.",
         "submit": "Rejeter la version",
-        "done": "Version rejetée et renvoyée en brouillon."
+        "done": "Version rejetée et renvoyée en brouillon.",
+        "intro": "Si le document ne peut pas être signé tel quel, renvoyez-le à son auteur en expliquant pourquoi."
       },
       "callback": {
         "title": "Retour de la réauthentification",
@@ -588,7 +624,14 @@
         "signedBy": "Signé par {name} le {date}",
         "hash": "Hachage signé : {hash}",
         "failed": "La signature n’a pas été appliquée."
-      }
+      },
+      "steps": {
+        "label": "Étapes de la signature",
+        "check": "Vérifier ce que vous signez",
+        "reauth": "Confirmer votre identité",
+        "done": "Signature apposée"
+      },
+      "declarationTitle": "Votre signature vous engage"
     },
     "compare": {
       "title": "Comparaison des versions : {title}",
@@ -777,6 +820,14 @@
       "meta": "par {author}, {at}",
       "modeOn": "Mode suivi : activé",
       "modeOff": "Mode suivi : désactivé"
+    },
+    "toolbarGroups": {
+      "text": "Mise en forme du texte",
+      "blocks": "Titres et paragraphes",
+      "lists": "Listes et citations",
+      "table": "Tableau",
+      "insert": "Insertion",
+      "history": "Annuler et rétablir"
     }
   },
   "deadlines": {
@@ -935,7 +986,7 @@
     },
     "tasks": {
       "title": "File de travail",
-      "intro": "Vos tâches et celles de vos rôles, triées par échéance réglementaire (heure de l'Est).",
+      "intro": "Tout ce qu'on attend de vous, le plus urgent en premier. Prenez une tâche pour la faire, puis marquez-la terminée.",
       "tabsLabel": "Vues de la file de travail",
       "tabs": {
         "mine": "Mes tâches",
@@ -945,7 +996,21 @@
       "filterModule": "Module",
       "filterPriority": "Priorité",
       "caption": "{count, plural, =0 {Aucune tâche} one {# tâche} other {# tâches}}",
-      "empty": "Aucune tâche dans cette vue.",
+      "empty": "Rien à faire dans cette vue.",
+      "filtersLabel": "Filtrer les tâches",
+      "resetFilters": "Effacer les filtres",
+      "emptyFiltered": "Aucune tâche ne correspond à ces filtres.",
+      "emptyFilteredHint": "Essayez « Tous » pour le module ou la priorité, ou effacez les filtres.",
+      "tabHints": {
+        "mine": "Les tâches qui vous sont confiées personnellement.",
+        "roles": "Les tâches de vos équipes que personne n'a encore prises : prenez-en une pour vous en occuper.",
+        "overdue": "Les tâches dont l'échéance est dépassée : à traiter en priorité."
+      },
+      "emptyHints": {
+        "mine": "Vous êtes à jour. Consultez « Files de mes rôles » pour aider votre équipe.",
+        "roles": "Personne n'attend d'aide dans vos équipes pour l'instant.",
+        "overdue": "Bonne nouvelle : aucune tâche n'est en retard."
+      },
       "emptyMineRoles": "Aucune tâche ne vous est attribuée. {count, plural, one {# tâche attend} other {# tâches attendent}} dans les files de vos rôles : prenez-en une pour qu’elle apparaisse ici.",
       "openRoleQueues": "Voir les files de mes rôles"
     },
@@ -956,7 +1021,7 @@
     },
     "deadlines": {
       "title": "Échéances",
-      "intro": "Échéances calculées par le moteur d'échéances (jour 0 non compté, fin de journée, heure de l'Est).",
+      "intro": "Les dates limites fixées par la réglementation, la plus proche en premier. Cliquez sur une échéance pour voir d'où elle vient.",
       "filterStatus": "État",
       "statuses": {
         "open": "Ouverte",
@@ -968,7 +1033,7 @@
       "caption": "{count, plural, =0 {Aucune échéance} one {# échéance} other {# échéances}}",
       "empty": "Aucune échéance pour ce filtre.",
       "rule": "Règle",
-      "entity": "Entité",
+      "entity": "Dossier concerné",
       "day0": "Jour 0",
       "dueAt": "Échéance",
       "escalation": "Escalade",
@@ -1003,11 +1068,20 @@
         "result": "Échéance calculée : {date}",
         "reminders": "Rappels"
       },
-      "versionShort": "v{version}"
+      "versionShort": "v{version}",
+      "filtersLabel": "Filtrer les échéances",
+      "what": "Ce qui est attendu",
+      "reference": "Réf. …{id}",
+      "technicalCode": "Code technique (pour le soutien)",
+      "emptyHint": "Choisissez un autre état dans le filtre pour voir d'autres échéances.",
+      "emptyOpenHint": "Aucune échéance ouverte : tout est à jour.",
+      "day0HelpLabel": "Qu'est-ce que le jour 0 ?",
+      "day0Help": "Le jour 0 est la date où Biomed (ou son mandataire) a eu connaissance de l'information. Il ne compte pas : le délai commence le lendemain et se termine à 23 h 59, heure de l'Est.",
+      "genericRule": "Échéance réglementaire — {module}"
     },
     "notifications": {
       "title": "Notifications",
-      "intro": "Notifications internes (sans renseignement personnel).",
+      "intro": "Les messages que BioVigil vous envoie : rappels d'échéance, escalades et résumés. Choisissez plus bas comment les recevoir.",
       "inbox": "Boîte de réception",
       "caption": "{count, plural, =0 {Aucune notification} one {# notification} other {# notifications}}",
       "empty": "Aucune notification.",
@@ -1036,7 +1110,10 @@
         "core_daily_digest": "Résumé quotidien",
         "core_privacy_signal": "Signal Loi 25 (protection des renseignements personnels)",
         "m1_m4_safety_alert": "Alerte de sécurité transmise aux rappels et RSD"
-      }
+      },
+      "inboxHint": "Les messages non lus sont en gras. Marquez-les comme lus une fois traités.",
+      "emptyHint": "Vous recevrez ici les rappels d'échéance et les messages de vos équipes.",
+      "preferencesHint": "Pour chaque type de message, choisissez de le recevoir tout de suite ou dans un résumé quotidien."
     }
   },
   "admin": {
@@ -1089,7 +1166,8 @@
       "rejectLabel": "Rejeter le changement de {key}",
       "ownRequest": "Votre demande : une autre personne doit décider",
       "approved": "Changement de {key} approuvé et appliqué.",
-      "rejected": "Changement de {key} rejeté."
+      "rejected": "Changement de {key} rejeté.",
+      "flag": "Indicateur"
     },
     "system": {
       "title": "Système",
@@ -1104,7 +1182,10 @@
       "noRestoreTest": "Aucun test enregistré (lot M0-52)",
       "components": "Composants",
       "migrations": "{count, plural, =0 {Aucune migration appliquée} one {# migration appliquée} other {# migrations appliquées}}",
-      "export": "Exporter l'inventaire (JSON)"
+      "export": "Exporter l'inventaire (JSON)",
+      "installTitle": "Installation",
+      "migrationsHint": "Évolutions de la base de données déjà appliquées, dans l'ordre. Utile pour le soutien technique et la validation.",
+      "showMigrations": "Afficher la liste des migrations"
     },
     "users": {
       "title": "Utilisateurs et rôles",
@@ -1233,11 +1314,15 @@
     "global": {
       "label": "Recherche globale",
       "placeholder": "Rechercher (Ctrl+K)"
-    }
+    },
+    "placeholder": "Un mot, un numéro de document ou de cas, un DIN…",
+    "refine": "Affiner la recherche (DIN, langue, tri)",
+    "emptyHint": "Tapez un mot dans la barre ci-dessus, puis appuyez sur Entrée. Les résultats tiennent compte de vos droits d'accès.",
+    "noResultsHint": "Essayez un mot plus court ou plus général, ou décochez des filtres à gauche."
   },
   "referentials": {
     "title": "Référentiels",
-    "intro": "Produits, teneurs et DIN, substances, organisations, partenaires, personnes et désignations, autorisations. Toute modification exige un motif et est auditée.",
+    "intro": "Les listes communes à tous les modules : produits, DIN, substances, organisations, partenaires, personnes et autorisations. Choisissez une liste, puis ouvrez une fiche pour la consulter ou la modifier.",
     "kindsLabel": "Types de référentiels",
     "kinds": {
       "product": "Produits",
@@ -1382,11 +1467,17 @@
         "import_permit": "Permis d’importation",
         "export_permit": "Permis d’exportation"
       }
-    }
+    },
+    "createHint": "Remplissez au moins les champs marqués « obligatoire ». Chaque ajout est consigné dans la piste d'audit.",
+    "emptyHint": "Cette liste ne contient encore aucune fiche.",
+    "detailHintWrite": "Vérifiez les valeurs en vigueur ; pour les corriger, utilisez le formulaire « Modifier » plus bas.",
+    "detailHintRead": "Valeurs en vigueur de cette fiche et historique de ses modifications.",
+    "editHint": "Changez les valeurs nécessaires, expliquez pourquoi, puis enregistrez. L'ancienne valeur reste visible dans l'historique.",
+    "reasonHint": "Une phrase suffit, par exemple « Correction de la teneur selon la monographie »."
   },
   "audit": {
     "title": "Piste d’audit",
-    "intro": "Recherche multicritère dans la piste d’audit chaînée, vérification de la chaîne, exports et revue fondée sur le risque. Lecture seule.",
+    "intro": "Qui a fait quoi, et quand : chaque action sur un dossier réglementé est consignée ici, sans possibilité de modification. Filtrez les événements, vérifiez l'intégrité de la chaîne ou tirez un échantillon pour la revue.",
     "noAccess": "Vous n’avez pas accès à la piste d’audit.",
     "filters": {
       "label": "Filtres de la piste d’audit",
@@ -1410,7 +1501,8 @@
     "search": {
       "title": "Événements",
       "caption": "Événements d’audit, du plus ancien au plus récent",
-      "more": "Afficher plus d’événements"
+      "more": "Afficher plus d’événements",
+      "emptyHint": "Élargissez la période ou retirez un filtre, puis relancez la recherche."
     },
     "export": {
       "button": "Exporter en {format}",
@@ -1468,7 +1560,10 @@
     "exportButton": "Exporter en {format} et remettre",
     "exported": "Export {id} remis et audité.",
     "close": "Clore la session",
-    "closedNotice": "Session close (auditée)."
+    "closedNotice": "Session close (auditée).",
+    "emptyHint": "Ouvrez une session quand une autorité annonce une inspection : les inspecteurs y consultent, en lecture seule, ce que vous leur remettez.",
+    "openHint": "Indiquez l'autorité, les comptes des inspecteurs et la période pendant laquelle ils auront accès.",
+    "sessionEyebrow": "Session d'inspection"
   },
   "retention": {
     "title": "Conservation et destruction",
@@ -1548,11 +1643,13 @@
       "acknowledged": "pris connaissance",
       "witnessed": "témoin",
       "submitted": "soumis"
-    }
+    },
+    "optionsLabel": "Options du nouveau gabarit",
+    "noneHint": "Choisissez un modèle dans le catalogue ci-dessus et cliquez sur « Créer »."
   },
   "imports": {
-    "title": "Import de la documentation antérieure",
-    "intro": "Lots d’import : originaux conservés intacts avec leur SHA-256, doublons, OCR, PII suspectées, suggestions de rattachement, revue humaine et procès-verbal de transfert.",
+    "title": "Reprise de l'historique",
+    "intro": "Versez dans BioVigil les documents de l'ancien système (PDF, Word, courriels, archives ZIP). Chaque original est conservé intact, puis vérifié par une personne avant de devenir un document.",
     "createLabel": "Nouveau lot",
     "source": "Source (description)",
     "create": "Créer le lot",
@@ -1600,7 +1697,33 @@
     "uploadHint": "Chaque original est conservé tel quel ; un ZIP est décompressé de façon sûre et un courriel produit ses pièces jointes en items enfants.",
     "close": "Clore le lot (procès-verbal de transfert)",
     "closed": "Lot clos ; procès-verbal {id} créé pour signature par l’AQ.",
-    "transferRecord": "Ouvrir le procès-verbal de transfert"
+    "transferRecord": "Ouvrir le procès-verbal de transfert",
+    "createHint": "Un lot regroupe les fichiers d'une même source, par exemple un dossier partagé ou une boîte courriel.",
+    "sourceHint": "Décrivez d'où viennent les fichiers, par exemple « Lecteur réseau AQ, dossier 2019 ».",
+    "batchesCaption": "{count, plural, =0 {Aucun lot} one {# lot d'import} other {# lots d'import}}, du plus récent au plus ancien",
+    "columns": {
+      "number": "Lot",
+      "source": "Source",
+      "status": "État",
+      "createdAt": "Créé le"
+    },
+    "emptyBatches": "Aucun lot d'import pour l'instant.",
+    "emptyBatchesHint": "Créez un premier lot ci-dessus pour commencer la reprise.",
+    "fingerprint": "Empreinte SHA-256 : {hash}",
+    "uploadLabel": "Fichiers à verser",
+    "itemsTitle": "{count, plural, =0 {Fichiers du lot} one {# fichier dans le lot} other {# fichiers dans le lot}}",
+    "emptyItems": "Ce lot est encore vide.",
+    "emptyItemsHint": "Déposez des fichiers ci-dessus : ils apparaîtront ici pour vérification.",
+    "steps": {
+      "label": "Étapes de la reprise",
+      "create": "Créer le lot",
+      "upload": "Déposer les fichiers",
+      "review": "Vérifier chaque fichier",
+      "close": "Clore : procès-verbal",
+      "pending": "{count, plural, one {# fichier à vérifier} other {# fichiers à vérifier}}",
+      "srCompleted": "terminée",
+      "srCurrent": "étape en cours"
+    }
   },
   "privacy": {
     "metaTitle": "Confidentialité — BioVigil",
@@ -1615,7 +1738,8 @@
       "mass_export": "Exports massifs",
       "failed_logins": "Échecs de connexion répétés",
       "off_hours_access": "Accès hors des heures de travail"
-    }
+    },
+    "officerHint": "La personne à joindre pour toute question sur vos renseignements personnels, une demande d'accès ou de rectification."
   },
   "shell": {
     "menuOpen": "Ouvrir le menu",

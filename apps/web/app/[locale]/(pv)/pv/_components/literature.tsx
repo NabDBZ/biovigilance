@@ -7,6 +7,7 @@
  */
 import {
   Badge,
+  EmptyState,
   Table,
   TableBody,
   TableCaption,
@@ -25,12 +26,11 @@ export function LiteratureScreen() {
   const list = useApi(() => m1Api.intakes(), []);
   const items = list.data?.items.filter((i) => i.channel === 'literature') ?? [];
   return (
-    <PvPage title={t('literature.title')}>
-      <p className="mb-3">{t('literature.intro')}</p>
+    <PvPage title={t('literature.title')} description={t('literature.intro')}>
       <Status loading={list.loading} error={list.error} />
       {list.data ? (
         items.length === 0 ? (
-          <p>{t('literature.empty')}</p>
+          <EmptyState headingLevel={2} illustration="search" title={t('literature.empty')} />
         ) : (
           <Table>
             <TableCaption>{t('literature.caption')}</TableCaption>
@@ -58,7 +58,10 @@ export function LiteratureScreen() {
                   </TableCell>
                   <TableCell>
                     {i.caseId ? (
-                      <Link href={`/pv/cases/${i.caseId}`} className="underline">
+                      <Link
+                        href={`/pv/cases/${i.caseId}`}
+                        className="font-semibold text-primary-strong underline"
+                      >
                         {t('literature.openCase')}
                       </Link>
                     ) : (

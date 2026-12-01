@@ -27,8 +27,11 @@ function Declare({ onDone }: { onDone: () => void }) {
     }
   };
   return (
-    <form onSubmit={(e) => void submit(e)} className="max-w-xl">
-      <h2 className="mb-2 text-lg font-semibold">{t('declare')}</h2>
+    <form
+      onSubmit={(e) => void submit(e)}
+      className="flex max-w-2xl flex-col rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+    >
+      <h2 className="font-display text-xl font-semibold text-primary-strong">{t('declare')}</h2>
       <Field id={`${id}-r`} label={t('reason')}>
         <input
           id={`${id}-r`}
@@ -72,7 +75,7 @@ function PaperForm({ episodeId, onDone }: { episodeId: string; onDone: () => voi
   };
   return (
     <form onSubmit={(e) => void submit(e)} className="mt-6 max-w-xl">
-      <h2 className="mb-2 text-lg font-semibold">{t('paper')}</h2>
+      <h2 className="font-display text-xl font-semibold text-primary-strong">{t('paper')}</h2>
       <Field id={`${id}-d`} label={t('receivedAt')} hint={t('receivedAtHint')}>
         <input
           id={`${id}-d`}
@@ -136,7 +139,7 @@ export function FallbackScreen() {
   return (
     <PvPage title={t('title')}>
       <section aria-labelledby="fallback-proc" className="mb-4 max-w-prose">
-        <h2 id="fallback-proc" className="text-lg font-semibold">
+        <h2 id="fallback-proc" className="font-display text-xl font-semibold text-primary-strong">
           {t('procedure')}
         </h2>
         <ol className="list-decimal pl-5">

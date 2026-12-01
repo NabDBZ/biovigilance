@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { buttonClasses, Callout, ICON_PROPS, Section } from '@biovigil/ui';
+import { Download, LifeBuoy, LogIn, TimerOff } from 'lucide-react';
 import { routing } from '../../../../i18n/routing';
 
 /**
@@ -36,32 +38,42 @@ export default async function SessionExpiredPage({
   const signInHref = `/api/v1/m0/auth/login?returnTo=${encodeURIComponent(`/${locale}`)}`;
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-4 py-12" data-testid="session-expired">
-      <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-      <p className="text-muted-foreground">{t('body')}</p>
-      {reason === 'locked' ? <p role="status">{t('locked')}</p> : null}
-      <p>{t('resume')}</p>
-      <div>
-        <a
-          href={signInHref}
-          className="inline-flex items-center rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+    <div className="mx-auto flex max-w-2xl flex-col gap-6 py-8" data-testid="session-expired">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-border bg-surface p-8 text-center shadow-card">
+        <span
+          aria-hidden="true"
+          className="inline-flex size-14 items-center justify-center rounded-full bg-accent-soft text-accent-strong"
         >
+          <TimerOff {...ICON_PROPS} className="size-7" />
+        </span>
+        <h1 className="font-display text-3xl font-semibold text-primary-strong">{t('title')}</h1>
+        <p className="max-w-lg text-lg text-muted-foreground">{t('body')}</p>
+        {reason === 'locked' ? (
+          <Callout tone="warning" role="status" className="text-left">
+            {t('locked')}
+          </Callout>
+        ) : null}
+        <p>{t('resume')}</p>
+        <a href={signInHref} className={buttonClasses('primary', 'lg')}>
+          <LogIn {...ICON_PROPS} />
           {t('signIn')}
         </a>
       </div>
-      <section
-        aria-labelledby="continuity-title"
-        className="rounded-md border p-4"
+      <Section
+        id="continuity"
+        title={t('continuityTitle')}
+        icon={<LifeBuoy {...ICON_PROPS} />}
         data-testid="continuity"
       >
-        <h2 id="continuity-title" className="text-lg font-semibold">
-          {t('continuityTitle')}
-        </h2>
         <p>{t('continuityBody')}</p>
-        <a className="underline" href="/api/v1/m7/continuity/offline-kit">
+        <a
+          className={buttonClasses('secondary', 'md', 'self-start')}
+          href="/api/v1/m7/continuity/offline-kit"
+        >
+          <Download {...ICON_PROPS} />
           {t('continuityKit')}
         </a>
-      </section>
+      </Section>
     </div>
   );
 }

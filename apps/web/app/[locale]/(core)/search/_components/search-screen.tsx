@@ -1,12 +1,19 @@
 'use client';
 
 import type { SearchQuery } from '@biovigil/contracts';
-import { Button } from '@biovigil/ui';
+import { Badge, Button, EmptyState, FormField, ICON_PROPS, PageHeader } from '@biovigil/ui';
+import { ArrowRight, Bookmark, Search, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { Link, usePathname, useRouter } from '../../../../../i18n/navigation';
-import { ErrorAlert, Loading, useApi, useDateTime } from '../../documents/_components/common';
+import {
+  ErrorAlert,
+  Loading,
+  SuccessNotice,
+  useApi,
+  useDateTime,
+} from '../../documents/_components/common';
 import { fieldClass, labelClass } from '../../documents/_components/form';
 import {
   paramsFromQuery,
@@ -137,120 +144,136 @@ export function SearchScreen() {
   const nextAvailable = cursor === undefined ? results.data?.nextCursor : cursor || undefined;
   const facetLabel = (key: FacetKey, value: string) => {
     const k = `facetValues.${key}.${value}`;
-    return t.has(k as never) ? t(k as never) : value;
+    if (t.has(k as never)) return t(k as never);
+    // Module : nom en clair (« Socle ») plutôt que le code (`m0`).
+    const m = `modules.${value}`;
+    return key === 'module' && t.has(m as never) ? t(m as never) : value;
   };
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="text-muted-foreground">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} description={t('intro')} />
       <form
         role="search"
         aria-label={t('formLabel')}
         onSubmit={submit}
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
       >
-        <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-q`} className={labelClass}>
-            {t('query')}
-          </label>
-          <input
-            id={`${id}-q`}
-            type="search"
-            className={fieldClass}
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            aria-describedby={`${id}-q-hint`}
-            data-testid="search-input"
-          />
-          <p id={`${id}-q-hint`} className="text-sm text-muted-foreground">
-            {t('syntaxHint')}
-          </p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-din`} className={labelClass}>
-              {t('din')}
-            </label>
-            <input
-              id={`${id}-din`}
-              className={fieldClass}
-              inputMode="numeric"
-              value={din}
-              onChange={(e) => setDin(e.target.value)}
-            />
+        <FormField id={`${id}-q`} label={t('query')} hint={t('syntaxHint')}>
+          <span className="flex flex-col gap-3 sm:flex-row">
+            <span className="relative flex flex-1 items-center">
+              <Search
+                {...ICON_PROPS}
+                className="pointer-events-none absolute left-3.5 size-5 text-muted-foreground"
+              />
+              <input
+                id={`${id}-q`}
+                type="search"
+                className={`${fieldClass} min-h-13 pl-11 text-lg`}
+                placeholder={t('placeholder')}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                aria-describedby={`${id}-q-hint`}
+                data-testid="search-input"
+              />
+            </span>
+            <Button type="submit" size="lg" data-testid="search-submit">
+              <Search {...ICON_PROPS} />
+              {t('submit')}
+            </Button>
+          </span>
+        </FormField>
+        <details className="group rounded-md border border-border bg-canvas px-4 py-2 open:pb-4">
+          <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-primary-strong">
+            <SlidersHorizontal {...ICON_PROPS} className="size-5" />
+            {t('refine')}
+          </summary>
+          <div className="mt-2 grid gap-3 sm:grid-cols-3">
+            <div className="flex flex-col gap-1">
+              <label htmlFor={`${id}-din`} className={labelClass}>
+                {t('din')}
+              </label>
+              <input
+                id={`${id}-din`}
+                className={fieldClass}
+                inputMode="numeric"
+                value={din}
+                onChange={(e) => setDin(e.target.value)}
+              />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label htmlFor={`${id}-lang`} className={labelClass}>
+                {t('language')}
+              </label>
+              <select
+                id={`${id}-lang`}
+                className={fieldClass}
+                value={query.language ?? 'auto'}
+                onChange={(e) =>
+                  go({
+                    ...query,
+                    language:
+                      e.target.value === 'auto' ? undefined : (e.target.value as 'fr' | 'en'),
+                  })
+                }
+              >
+                <option value="auto">{t('languages.auto')}</option>
+                <option value="fr">{t('languages.fr')}</option>
+                <option value="en">{t('languages.en')}</option>
+              </select>
+            </div>
+            <div className="flex flex-col gap-1">
+              <label htmlFor={`${id}-sort`} className={labelClass}>
+                {t('sort')}
+              </label>
+              <select
+                id={`${id}-sort`}
+                className={fieldClass}
+                value={query.sort ?? 'relevance'}
+                onChange={(e) =>
+                  go({ ...query, sort: e.target.value as NonNullable<SearchQuery['sort']> })
+                }
+              >
+                <option value="relevance">{t('sorts.relevance')}</option>
+                <option value="date_desc">{t('sorts.date_desc')}</option>
+                <option value="date_asc">{t('sorts.date_asc')}</option>
+              </select>
+            </div>
           </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-lang`} className={labelClass}>
-              {t('language')}
-            </label>
-            <select
-              id={`${id}-lang`}
-              className={fieldClass}
-              value={query.language ?? 'auto'}
-              onChange={(e) =>
-                go({
-                  ...query,
-                  language: e.target.value === 'auto' ? undefined : (e.target.value as 'fr' | 'en'),
-                })
-              }
-            >
-              <option value="auto">{t('languages.auto')}</option>
-              <option value="fr">{t('languages.fr')}</option>
-              <option value="en">{t('languages.en')}</option>
-            </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-sort`} className={labelClass}>
-              {t('sort')}
-            </label>
-            <select
-              id={`${id}-sort`}
-              className={fieldClass}
-              value={query.sort ?? 'relevance'}
-              onChange={(e) =>
-                go({ ...query, sort: e.target.value as NonNullable<SearchQuery['sort']> })
-              }
-            >
-              <option value="relevance">{t('sorts.relevance')}</option>
-              <option value="date_desc">{t('sorts.date_desc')}</option>
-              <option value="date_asc">{t('sorts.date_asc')}</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <Button type="submit" data-testid="search-submit">
-            {t('submit')}
-          </Button>
-        </div>
+        </details>
       </form>
 
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
 
       <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
-        <aside className="flex flex-col gap-4" aria-label={t('facetsLabel')}>
+        <aside
+          className="flex flex-col gap-4 self-start rounded-lg border border-border bg-surface p-4 shadow-card"
+          aria-label={t('facetsLabel')}
+        >
           {results.data
             ? FACET_KEYS.map((key) => {
                 const values = results.data?.facets[key] ?? [];
                 if (values.length === 0) return null;
                 return (
-                  <fieldset key={key} className="flex flex-col gap-1">
+                  <fieldset key={key} className="flex flex-col gap-0.5 border-b border-border pb-3">
                     <legend className={labelClass}>{t(`facets.${key}`)}</legend>
                     {values.map((f) => (
-                      <label key={f.value} className="flex items-center gap-2 text-sm">
+                      <label
+                        key={f.value}
+                        className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-sm px-1 hover:bg-primary-soft/50"
+                      >
                         <input
                           type="checkbox"
-                          className="size-4"
+                          className="size-5 accent-[var(--color-primary)]"
                           checked={isActive(key, f.value)}
                           onChange={() => toggleFacet(key, f.value)}
                         />
-                        <span>
-                          {facetLabel(key, f.value)} ({f.count})
+                        <span className="flex flex-1 items-center justify-between gap-2">
+                          {facetLabel(key, f.value)}
+                          <span className="rounded-full bg-sunken px-2 text-sm tabular-nums text-muted-foreground">
+                            {f.count}
+                          </span>
                         </span>
                       </label>
                     ))}
@@ -259,7 +282,11 @@ export function SearchScreen() {
               })
             : null}
           <section aria-labelledby={`${id}-saved`} className="flex flex-col gap-2">
-            <h2 id={`${id}-saved`} className="text-lg font-semibold">
+            <h2
+              id={`${id}-saved`}
+              className="flex items-center gap-2 font-display text-lg font-semibold text-primary-strong"
+            >
+              <Bookmark {...ICON_PROPS} className="size-5" />
               {t('saved.title')}
             </h2>
             {saved.error ? <ErrorAlert error={saved.error} /> : null}
@@ -275,22 +302,21 @@ export function SearchScreen() {
                   >
                     {s.name}
                   </Link>
-                  {s.shared ? (
-                    <span className="text-xs text-muted-foreground">{t('saved.sharedBadge')}</span>
-                  ) : null}
+                  {s.shared ? <Badge tone="info">{t('saved.sharedBadge')}</Badge> : null}
                   <Button
                     size="sm"
                     variant="ghost"
                     aria-label={t('saved.remove', { name: s.name })}
                     onClick={() => void remove(s.id, s.name)}
                   >
+                    <Trash2 {...ICON_PROPS} />
                     {t('saved.removeShort')}
                   </Button>
                 </li>
               ))}
             </ul>
             {hasQuery ? (
-              <div className="flex flex-col gap-2 rounded-md border border-border p-3">
+              <div className="flex flex-col gap-2 rounded-md border border-dashed border-border-strong/60 bg-canvas p-3">
                 <label htmlFor={`${id}-save-name`} className={labelClass}>
                   {t('saved.name')}
                 </label>
@@ -300,10 +326,10 @@ export function SearchScreen() {
                   value={saveName}
                   onChange={(e) => setSaveName(e.target.value)}
                 />
-                <label className="flex items-center gap-2 text-sm">
+                <label className="flex min-h-11 items-center gap-2.5">
                   <input
                     type="checkbox"
-                    className="size-4"
+                    className="size-5 accent-[var(--color-primary)]"
                     checked={shared}
                     onChange={(e) => setShared(e.target.checked)}
                   />
@@ -323,30 +349,43 @@ export function SearchScreen() {
         </aside>
 
         <section aria-labelledby={`${id}-results`} className="flex flex-col gap-3">
-          <h2 id={`${id}-results`} className="text-lg font-semibold">
+          <h2
+            id={`${id}-results`}
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
             {results.data
               ? t('resultsCount', { count: results.data.total ?? items.length })
               : t('results')}
           </h2>
-          {!hasQuery ? <p className="text-sm text-muted-foreground">{t('empty')}</p> : null}
+          {!hasQuery ? (
+            <EmptyState illustration="search" title={t('empty')} description={t('emptyHint')} />
+          ) : null}
           {results.loading && hasQuery ? <Loading /> : null}
           {results.error ? <ErrorAlert error={results.error} /> : null}
           {results.data && items.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('noResults')}</p>
+            <EmptyState
+              illustration="search"
+              title={t('noResults')}
+              description={t('noResultsHint')}
+            />
           ) : null}
           <ol className="flex flex-col gap-3" data-testid="search-results">
             {items.map((h) => (
               <li
                 key={`${h.source.module}/${h.source.type}/${h.source.id}`}
-                className="rounded-lg border border-border p-3"
+                className="group flex flex-col gap-1.5 rounded-lg border border-border bg-surface p-4 shadow-card transition-[box-shadow,border-color] hover:border-primary/40 hover:shadow-raised"
                 data-testid="search-hit"
               >
-                <Link href={h.urlPath} className="font-semibold text-primary-strong underline">
+                <Link
+                  href={h.urlPath}
+                  className="inline-flex items-center gap-2 text-lg font-semibold text-primary-strong underline decoration-primary/30 underline-offset-4 hover:decoration-2"
+                >
                   {h.title}
+                  <ArrowRight {...ICON_PROPS} className="size-5 shrink-0" />
                 </Link>
-                <p className="text-xs text-muted-foreground">
+                <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  <Badge tone="neutral">{t(`modules.${h.source.module}`)}</Badge>
                   {[
-                    t(`modules.${h.source.module}`),
                     h.docType ? facetLabel('docType', h.docType) : undefined,
                     h.status ? facetLabel('status', h.status) : undefined,
                     h.occurredAt ? format(h.occurredAt) : undefined,

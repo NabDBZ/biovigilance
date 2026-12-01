@@ -70,7 +70,7 @@ export function RegistrationDashboard() {
           id={`${id}-scenario`}
           value={scenario}
           onChange={(e) => setScenario(e.target.value as M5Scenario)}
-          className="w-40 rounded-md border border-border-strong bg-background px-2 py-1"
+          className="w-40 min-h-11 rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-foreground hover:border-primary focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           {M5_SCENARIOS.map((s) => (
             <option key={s} value={s}>
@@ -84,7 +84,10 @@ export function RegistrationDashboard() {
       {dash.data ? (
         <>
           <section aria-labelledby={`${id}-kpis`}>
-            <h2 id={`${id}-kpis`} className="mb-2 text-lg font-semibold">
+            <h2
+              id={`${id}-kpis`}
+              className="font-display text-xl font-semibold text-primary-strong"
+            >
               {t('kpisTitle')}
             </h2>
             <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -100,13 +103,15 @@ export function RegistrationDashboard() {
                 .map((k) => (
                   <li
                     key={k.code}
-                    className="rounded-md border border-border-strong p-3"
+                    className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4 shadow-card"
                     data-testid={`kpi-${k.code}`}
                   >
                     <p className="text-xs text-muted-foreground">
                       {tk(k.code as 'AUTH_IN_REVIEW')}
                     </p>
-                    <p className="text-xl font-semibold">{k.value}</p>
+                    <p className="font-display text-3xl font-semibold text-primary-strong tabular-nums">
+                      {k.value}
+                    </p>
                   </li>
                 ))}
             </ul>
@@ -127,7 +132,10 @@ export function RegistrationDashboard() {
               {dash.data.matrix.map((row) => (
                 <TableRow key={row.productId}>
                   <TableHead scope="row">
-                    <Link href={`/registration/products/${row.productId}`} className="underline">
+                    <Link
+                      href={`/registration/products/${row.productId}`}
+                      className="font-semibold text-primary-strong underline"
+                    >
                       {names.get(row.productId)?.name ?? t('unknownProduct')}
                     </Link>
                   </TableHead>
@@ -145,7 +153,7 @@ export function RegistrationDashboard() {
             </TableBody>
           </Table>
           <section aria-labelledby={`${id}-ms`}>
-            <h2 id={`${id}-ms`} className="mb-2 text-lg font-semibold">
+            <h2 id={`${id}-ms`} className="font-display text-xl font-semibold text-primary-strong">
               {t('nextMilestones')}
             </h2>
             <ul className="flex flex-col gap-1">
@@ -183,7 +191,10 @@ export function RegistrationDashboard() {
               return (
                 <TableRow key={a.id}>
                   <TableCell>
-                    <Link href={`/registration/authorizations/${a.id}`} className="underline">
+                    <Link
+                      href={`/registration/authorizations/${a.id}`}
+                      className="font-semibold text-primary-strong underline"
+                    >
                       {ts(a.subtype)}
                     </Link>
                   </TableCell>

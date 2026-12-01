@@ -32,13 +32,41 @@ export const TOOLBAR_COMMANDS = [
 /** Commande de la barre d'outils. */
 export type ToolbarCommand = (typeof TOOLBAR_COMMANDS)[number];
 
+/** Groupes d'outils apparentés (dans l'ordre d'affichage). */
+export const TOOLBAR_GROUPS = {
+  text: ['bold', 'italic', 'underline', 'strike'],
+  blocks: ['paragraph', 'heading1', 'heading2', 'heading3'],
+  lists: ['bulletList', 'orderedList', 'blockquote'],
+  table: ['insertTable', 'addRow', 'addColumn', 'deleteRow', 'deleteColumn', 'deleteTable'],
+  insert: ['pageBreak'],
+  history: ['undo', 'redo'],
+} as const satisfies Record<string, readonly ToolbarCommand[]>;
+
+/** Identifiant d'un groupe d'outils. */
+export type ToolbarGroupId = keyof typeof TOOLBAR_GROUPS;
+
+/** Raccourcis clavier de TipTap annoncés (`aria-keyshortcuts`) et affichés dans l'info-bulle. */
+export const TOOLBAR_SHORTCUTS: Partial<Record<ToolbarCommand, string>> = {
+  bold: 'Control+B',
+  italic: 'Control+I',
+  underline: 'Control+U',
+  strike: 'Control+Shift+S',
+  undo: 'Control+Z',
+  redo: 'Control+Shift+Z',
+};
+
 /** Libellés de l'éditeur (déjà traduits ; `{label}` et `{value}` sont remplacés). */
 export interface EditorLabels {
   /** Nom accessible de la zone de texte. */
   content: string;
   /** Avis affiché en lecture seule (déjà mis en forme). */
   readOnly: string;
-  toolbar: { label: string; hint: string } & Record<ToolbarCommand, string>;
+  toolbar: {
+    label: string;
+    hint: string;
+    /** Noms accessibles des groupes d'outils (« Texte », « Listes »…). */
+    groups?: Partial<Record<ToolbarGroupId, string>>;
+  } & Record<ToolbarCommand, string>;
   mergeField: {
     picker: string;
     select: string;

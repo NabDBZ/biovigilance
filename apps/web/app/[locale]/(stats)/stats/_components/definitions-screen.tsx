@@ -3,7 +3,9 @@
 import { useLocale, useTranslations } from 'next-intl';
 import {
   Badge,
+  type BadgeTone,
   DefinitionTooltip,
+  PageHeader,
   Table,
   TableBody,
   TableCaption,
@@ -11,7 +13,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  type BadgeTone,
 } from '@biovigil/ui';
 import { m8Api, type M8MetricDefinitionData } from '../_lib/api-client';
 import { AsyncBoundary, useApi } from './common';
@@ -37,11 +38,19 @@ export function DefinitionsScreen() {
   const state = useApi(() => m8Api.metrics(), []);
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-semibold">{t('definitions.title')}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t('definitions.intro')}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{t('definitions.proposedNote')}</p>
-      </header>
+      <PageHeader
+        title={t('definitions.title')}
+        description={
+          <span className="flex flex-col gap-2">
+            <span>{t('definitions.intro')}</span>
+            <span className="text-sm">
+              <Badge tone="info" icon>
+                {t('definitions.proposedNote')}
+              </Badge>
+            </span>
+          </span>
+        }
+      />
       <AsyncBoundary state={state}>
         {(data) => (
           <Table>

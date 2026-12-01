@@ -1,6 +1,6 @@
 # Direction visuelle de BioVigil — « L'Officine lumineuse »
 
-> Phase 1 de la refonte visuelle. Ce document fait foi pour tout écran de BioVigil : il fixe le
+> Phases 1 et 2 de la refonte visuelle. Ce document fait foi pour tout écran de BioVigil : il fixe le
 > concept, les jetons (`packages/ui/src/styles/theme.css`), les composants (`@biovigil/ui`) et les
 > règles d'ergonomie. Captures avant/après : `docs/design/captures/`.
 
@@ -178,9 +178,45 @@ Nouveaux : `PageHeader`, `EmptyState`, `KpiTile`, `StepIndicator`, `HelpHint`, `
 
 Le paquet UI ne contient aucun texte : tout libellé arrive par propriété depuis `@biovigil/i18n`.
 
-## 10. Phase 2 (à migrer avec ce langage)
+### Composants ajoutés en phase 2
 
-Voir le rapport de l'orchestrateur ; en bref : widgets de l'accueil (`_widgets/widgets.tsx`),
-file de travail, échéances, documents (bibliothèque, détail, signature), recherche, référentiels,
-imports, piste d'audit, espace inspecteur, administration, puis chaque module (M2 à M8) et les
-autres écrans de M1 (réception, accusés, doublons, concédants, exports, tableau de bord).
+| Composant | Rôle | Règles |
+| --- | --- | --- |
+| `Section` | « Tiroir » titré qui regroupe une information ou un groupe de champs : titre Fraunces (h2 à h4), phrase d'aide, icône, actions, pied | Variantes `card` (défaut), `flush` (tableau collé aux bords), `plain` (sans carte). La région est nommée par son titre (`aria-labelledby`). Remplace les `<section><h2>` bruts. |
+| `DataTable<T>` | Tableau déclaratif au-dessus de `Table` : colonnes typées, légende, en-tête de ligne, état vide | `empty` reçoit un `EmptyState` : jamais de tableau vide. Colonne d'actions : `srOnlyHeader`. |
+| `FilterBar` | Barre de filtres : groupe nommé, emplacement `search` pleine largeur, champs `FormField` sur grille souple, actions, résumé | Le résumé (« 12 documents ») est annoncé (`aria-live="polite"`). Toujours un bouton « Effacer les filtres » quand un filtre est actif. |
+| `Toolbar`, `ToolbarGroup`, `ToolbarButton` | Barre d'outils WAI-ARIA : groupes nommés séparés d'un filet, boutons iconifiés de 44 px, info-bulle visible au survol **et** au focus, raccourci affiché, `aria-pressed` | Flèches gauche/droite, Début, Fin. L'info-bulle n'est jamais la seule porteuse du nom : `aria-label` porte le libellé. |
+| `LoadingState` | Chargement : anneau + libellé, `role="status"` | Immobile si `prefers-reduced-motion`. |
+| `DescriptionList` | Fiche « libellé : valeur » (`dl`) sur 1 à 3 colonnes | Libellé discret au-dessus, valeur lisible ; un tiret plutôt qu'une case vide. |
+
+L'éditeur de documents (`@biovigil/documents/editor/react`) suit le même langage sans dépendre de
+`@biovigil/ui` : sa barre d'outils est regroupée (texte, titres, listes, tableau, insertion,
+historique), iconifiée par l'application (`toolbarIcons`), avec info-bulles et raccourcis ; les
+groupes sont nommés par `core.editor.toolbarGroups`.
+
+## 10. Phase 2 — état
+
+Règles appliquées à chaque écran migré : `PageHeader` (titre + phrase d'aide), **une** action
+principale dans l'en-tête, sous-navigation `SubNav` au-dessus du titre, `EmptyState` pédagogique
+(ce qui apparaîtra ici + quoi faire), formulaires en `Section` + `FormField` (aide, mention
+obligatoire, `HelpHint` sur les termes réglementaires), parcours en `StepIndicator`, états en
+`Badge`/`StatusBadge` (icône + texte), échéances en `DeadlineChip` en langage clair (« Dans 3
+jours », « Aujourd'hui », « En retard » : plus de `J-3`, `J0`, `D-3`), aucun code de règle visible
+(`CORE_SIGNATURE_STEP` n'apparaît plus que dans le détail « Code technique (pour le soutien) »),
+confirmations vertes `SuccessNotice`, erreurs en `Callout` danger, champs de 44 px.
+
+| Priorité | Écrans | État |
+| --- | --- | --- |
+| 1 | Widgets de l'accueil (échéances, à signer, notifications, documents récents, indicateurs AQ) ; `core.countdown` en clair | Fait |
+| 2 | Mes tâches (onglets, filtres, état vide qui renvoie aux files des rôles), échéances (titres de règle en clair, détail, aperçu du calcul), documents (bibliothèque, fiche avec avancement en étapes, création en trois sections, éditeur, signature en étapes), recherche, référentiels (liste à onglets, fiche), reprise de l'historique (lots, étapes du lot, fichiers), notifications, confidentialité, session expirée, piste d'audit, espace inspecteur (sessions, session), administration (utilisateurs, paramètres et flags, système, gabarits, conservation) | Fait |
+| 3 | M1 : réception (quatre critères numérotés), accusés, doublons, concédants, exports, imports, tableau de bord (tuiles) | Fait (gabarit commun + écrans) |
+| 4 | M2 (tableau de bord), M3 (gabarit, sous-navigation), M4 (tableau de bord, accès rapides), M5 (sous-navigation, tuiles, champs), M6 (sous-navigation, tableau de suivi), M7 (sous-navigation, puces d'échéance), M8 (sous-navigation, en-têtes) | En-têtes, navigation, erreurs, chargements, échéances et champs migrés par les gabarits communs ; écrans de détail et formulaires profonds à reprendre (voir ci-dessous) |
+
+Reste à faire (phase 3) : formulaires détaillés de M4 (`full-screens.tsx` : rappels,
+destinataires, RSD), M5 (veille, ligne du temps, concédants), M6 (paquet, transmission,
+démarches, pannes, rapprochement), M3 (stratégies, tri de niveau 1 et 2), M2 (fiche de rapport,
+veille étrangère) : sections `Section`/`FormField`, états vides illustrés et ordre « SubNav puis
+PageHeader » partout (M6 affiche encore l'en-tête avant la sous-navigation) ; phrases d'aide des
+écrans de M3 (`M3Page` accepte désormais `description`).
+
+Captures après la phase 2 : `docs/design/captures/apres-phase2-*.png`.

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { Callout, ICON_PROPS, PageHeader, Section } from '@biovigil/ui';
+import { ShieldCheck } from 'lucide-react';
 import { routing } from '../../../../i18n/routing';
 
 /**
@@ -46,26 +48,34 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const notice = await loadNotice();
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-4 py-12" data-testid="privacy-page">
-      <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-      <p>{t('intro')}</p>
-      <h2 className="text-lg font-semibold">{t('officerTitle')}</h2>
-      {notice?.configured ? (
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1" data-testid="privacy-officer">
-          {notice.fullName ? (
-            <>
-              <dt className="font-medium">{t('name')}</dt>
-              <dd>{notice.fullName}</dd>
-            </>
-          ) : null}
-          <dt className="font-medium">{t('contact')}</dt>
-          <dd>{notice.contact}</dd>
-        </dl>
-      ) : (
-        <p role="status" data-testid="privacy-not-configured">
-          {t('notConfigured')}
-        </p>
-      )}
+    <div className="mx-auto flex max-w-4xl flex-col gap-6" data-testid="privacy-page">
+      <PageHeader title={t('title')} description={t('intro')} />
+      <Section
+        id="privacy-officer"
+        title={t('officerTitle')}
+        description={t('officerHint')}
+        icon={<ShieldCheck {...ICON_PROPS} />}
+      >
+        {notice?.configured ? (
+          <dl
+            className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]"
+            data-testid="privacy-officer"
+          >
+            {notice.fullName ? (
+              <>
+                <dt className="font-semibold text-muted-foreground">{t('name')}</dt>
+                <dd className="text-lg font-semibold">{notice.fullName}</dd>
+              </>
+            ) : null}
+            <dt className="font-semibold text-muted-foreground">{t('contact')}</dt>
+            <dd className="text-lg">{notice.contact}</dd>
+          </dl>
+        ) : (
+          <Callout tone="warning" role="status" data-testid="privacy-not-configured">
+            {t('notConfigured')}
+          </Callout>
+        )}
+      </Section>
     </div>
   );
 }
