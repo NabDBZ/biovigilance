@@ -148,7 +148,7 @@ describe('entrées de la coquille', () => {
   const widgets = new WidgetRegistry();
   registerShellEntries(nav, widgets);
 
-  it('déclare une entrée par module M0 à M8, avec des libellés FR et EN', () => {
+  it('déclare une entrée par module (M0 à M8), libellés FR et EN', () => {
     const modules = new Set(nav.all().map((item) => item.module));
     expect([...modules].sort()).toEqual([...MODULE_CODES].sort());
     for (const item of SHELL_NAV_ITEMS) {
@@ -179,11 +179,11 @@ describe('entrées de la coquille', () => {
 
   const visible = (role: Role) => nav.visibleFor(permissionsForRoles([role])).map((i) => i.href);
 
-  it('filtre la navigation selon le rôle (matrice 04 §5.2, provisoire)', () => {
-    // L'employé ne voit aucun dossier réglementé : accueil, file de travail, qualité (M7).
-    expect(visible('employee')).toEqual(['/', '/tasks', '/quality']);
-    // La direction lit les modules et les statistiques, sans administration ni audit.
-    expect(visible('executive_reader')).toContain('/statistics');
+  it('filtre la navigation selon le rôle (permissions réelles de l’API)', () => {
+    // L'employé ne voit aucun dossier réglementé : accueil et file de travail.
+    expect(visible('employee')).toEqual(['/', '/tasks']);
+    // La direction lit l'homologation (M5), sans administration ni audit.
+    expect(visible('executive_reader')).toContain('/registration');
     expect(visible('executive_reader')).not.toContain('/audit');
     expect(visible('executive_reader')).not.toContain('/documents');
     // Seul l'admin système gère les utilisateurs.
@@ -193,18 +193,9 @@ describe('entrées de la coquille', () => {
     // L'inspecteur lit la piste d'audit mais n'administre pas la configuration.
     expect(visible('read_only_auditor')).toContain('/audit');
     expect(visible('read_only_auditor')).not.toContain('/admin/config');
-    // Le responsable PV voit tous les modules M1 à M8.
+    // Le responsable PV voit tous les modules qui ont un écran (M1 à M5, M7).
     expect(visible('pv_head')).toEqual(
-      expect.arrayContaining([
-        '/pv/cases',
-        '/m2',
-        '/m3',
-        '/m4',
-        '/registration',
-        '/submissions',
-        '/quality',
-        '/statistics',
-      ]),
+      expect.arrayContaining(['/pv/cases', '/m2', '/m3', '/m4', '/registration', '/quality']),
     );
   });
 
@@ -215,6 +206,6 @@ describe('entrées de la coquille', () => {
     expect(permissionsForRoles([])).toEqual(new Set());
     const union = permissionsForRoles(['employee', 'admin_system']);
     expect(union.has('core.user.manage')).toBe(true);
-    expect(union.has('m7.nav.view')).toBe(true);
+    expect(union.has('m7.validation.read')).toBe(true);
   });
 });

@@ -1,0 +1,1785 @@
+{
+  "ref": "packages/db/seed/m8/fixture-kpi@1",
+  "period": {
+    "from": "2027-01-01",
+    "to": "2027-02-28",
+    "asOf": "2027-03-01T05:00:00.000Z"
+  },
+  "facts": [
+    {
+      "kind": "m1.cases",
+      "at": "2027-01-05",
+      "dims": {
+        "nullified": false,
+        "duplicate": false,
+        "seriousness": "serious",
+        "expectedness": "unexpected",
+        "sourceType": "spontaneous",
+        "country": "CA",
+        "specialSituations": ["overdose"]
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-01-12",
+      "dims": {
+        "nullified": false,
+        "duplicate": false,
+        "seriousness": "serious",
+        "expectedness": "unexpected",
+        "sourceType": "spontaneous",
+        "country": "CA",
+        "specialSituations": []
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-01-18",
+      "dims": {
+        "nullified": false,
+        "duplicate": false,
+        "seriousness": "serious",
+        "expectedness": "expected",
+        "sourceType": "literature",
+        "country": "US",
+        "specialSituations": []
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-01-25",
+      "dims": {
+        "nullified": false,
+        "duplicate": false,
+        "seriousness": "non_serious",
+        "expectedness": "expected",
+        "sourceType": "spontaneous",
+        "country": "CA",
+        "specialSituations": []
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-01-08",
+      "dims": {
+        "nullified": true,
+        "duplicate": false,
+        "seriousness": "serious",
+        "expectedness": "unexpected",
+        "sourceType": "spontaneous",
+        "country": "CA",
+        "specialSituations": []
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-01-20",
+      "dims": {
+        "nullified": false,
+        "duplicate": true,
+        "seriousness": "non_serious",
+        "expectedness": "expected",
+        "sourceType": "spontaneous",
+        "country": "FR",
+        "specialSituations": []
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-02-03",
+      "dims": {
+        "nullified": false,
+        "duplicate": false,
+        "seriousness": "serious",
+        "expectedness": "expected",
+        "sourceType": "spontaneous",
+        "country": "CA",
+        "specialSituations": ["misuse"]
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-02-17",
+      "dims": {
+        "nullified": false,
+        "duplicate": false,
+        "seriousness": "non_serious",
+        "expectedness": "expected",
+        "sourceType": "study",
+        "country": "FR",
+        "specialSituations": []
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m1.cases",
+      "at": "2027-02-10",
+      "dims": {
+        "nullified": true,
+        "duplicate": false,
+        "seriousness": "serious",
+        "expectedness": "unexpected",
+        "sourceType": "study",
+        "country": "CA",
+        "specialSituations": []
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m4.sales",
+      "at": "2027-01-01",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "month": "2027-01"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "sum": 2000
+    },
+    {
+      "kind": "m4.sales",
+      "at": "2027-01-01",
+      "dims": {
+        "presentationId": "SYNTH-PRES-2",
+        "month": "2027-01"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "sum": 1000
+    },
+    {
+      "kind": "m4.sales",
+      "at": "2027-02-01",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "month": "2027-02"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "sum": 1000
+    },
+    {
+      "kind": "m2.exposure",
+      "at": "2027-01-01",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "periodStart": "2027-01-01",
+        "periodEnd": "2027-02-28",
+        "validated": true,
+        "method": "ddd"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": "2027-02-28",
+      "sum": 500
+    },
+    {
+      "kind": "m2.exposure",
+      "at": "2026-12-01",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "periodStart": "2026-12-01",
+        "periodEnd": "2027-12-31",
+        "validated": false,
+        "method": "ddd"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": "2027-12-31",
+      "sum": 100
+    },
+    {
+      "kind": "state.signal",
+      "at": "2026-12-10",
+      "dims": {
+        "validated": true
+      },
+      "count": 1,
+      "until": "2027-01-15"
+    },
+    {
+      "kind": "state.signal",
+      "at": "2027-01-05",
+      "dims": {
+        "validated": true
+      },
+      "count": 1,
+      "until": "2027-02-10"
+    },
+    {
+      "kind": "state.signal",
+      "at": "2027-01-20",
+      "dims": {
+        "validated": true
+      },
+      "count": 1,
+      "until": null
+    },
+    {
+      "kind": "state.signal",
+      "at": "2027-02-12",
+      "dims": {
+        "validated": false
+      },
+      "count": 1,
+      "until": null
+    },
+    {
+      "kind": "m2.foreign_actions",
+      "at": "2027-01-05",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "country": "US",
+        "status": "submitted",
+        "awarenessDay": "2027-01-05",
+        "notifiedDay": "2027-01-07",
+        "delayDays": 2
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m2.foreign_actions",
+      "at": "2027-01-20",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "country": "US",
+        "status": "assessing",
+        "awarenessDay": "2027-01-20",
+        "notifiedDay": null,
+        "delayDays": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m2.foreign_actions",
+      "at": "2027-02-03",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "country": "US",
+        "status": "submitted",
+        "awarenessDay": "2027-02-03",
+        "notifiedDay": "2027-02-16",
+        "delayDays": 13
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "ev.safety.risk_communication.disseminated",
+      "at": "2027-02-20",
+      "dims": {
+        "type": "hprc_hcp"
+      },
+      "count": 1
+    },
+    {
+      "kind": "m2.rmp_commitments",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "study",
+        "status": "completed"
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m2.rmp_commitments",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "study",
+        "status": "overdue"
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m2.rmp_commitments",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "study",
+        "status": "completed"
+      },
+      "count": 2,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m4.complaints",
+      "at": "2027-01-10",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "category": "quality",
+        "status": "closed",
+        "critical": false,
+        "receivedDay": "2027-01-10",
+        "closedDay": "2027-01-25"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": "2027-01-25"
+    },
+    {
+      "kind": "m4.complaints",
+      "at": "2027-01-12",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "category": "quality",
+        "status": "closed",
+        "critical": false,
+        "receivedDay": "2027-01-12",
+        "closedDay": "2027-02-05"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": "2027-02-05"
+    },
+    {
+      "kind": "m4.complaints",
+      "at": "2027-02-03",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "category": "quality",
+        "status": "closed",
+        "critical": false,
+        "receivedDay": "2027-02-03",
+        "closedDay": "2027-02-20"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": "2027-02-20"
+    },
+    {
+      "kind": "m4.complaints",
+      "at": "2026-12-15",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "category": "quality",
+        "status": "open",
+        "critical": false,
+        "receivedDay": "2026-12-15",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": null
+    },
+    {
+      "kind": "m4.recalls",
+      "at": "2027-01-14",
+      "dims": {
+        "recallClass": "II",
+        "status": "open",
+        "decisionDay": "2027-01-14",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m4.recalls",
+      "at": "2027-02-02",
+      "dims": {
+        "recallClass": "I",
+        "status": "open",
+        "decisionDay": "2027-02-02",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m4.recalls",
+      "at": "2027-02-18",
+      "dims": {
+        "recallClass": "II",
+        "status": "open",
+        "decisionDay": "2027-02-18",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m4.shortages",
+      "at": "2027-01-10",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "kind": "shortage",
+        "status": "resolved",
+        "startDay": "2027-01-10",
+        "endDay": "2027-02-09",
+        "durationDays": 30
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": "2027-02-09"
+    },
+    {
+      "kind": "m4.shortages",
+      "at": "2027-02-15",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "kind": "shortage",
+        "status": "posted_actual",
+        "startDay": "2027-02-15",
+        "endDay": null,
+        "durationDays": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": null
+    },
+    {
+      "kind": "m4.shortages",
+      "at": "2027-01-20",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "kind": "shortage",
+        "status": "dismissed",
+        "startDay": "2027-01-20",
+        "endDay": null,
+        "durationDays": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": null
+    },
+    {
+      "kind": "m4.shortages",
+      "at": "2027-02-01",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "kind": "discontinuation",
+        "status": "posted",
+        "startDay": "2027-02-01",
+        "endDay": null,
+        "durationDays": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "until": null
+    },
+    {
+      "kind": "m4.rsd_incidents",
+      "at": "2027-01-08",
+      "dims": {
+        "type": "explained_loss",
+        "status": "open",
+        "day0Day": "2027-01-08",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m4.rsd_incidents",
+      "at": "2027-01-22",
+      "dims": {
+        "type": "theft",
+        "status": "open",
+        "day0Day": "2027-01-22",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m4.rsd_incidents",
+      "at": "2027-02-12",
+      "dims": {
+        "type": "inventory_discrepancy",
+        "status": "open",
+        "day0Day": "2027-02-12",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.authorizations",
+      "at": "2027-01-31",
+      "dims": {
+        "subtype": "din_application_div1",
+        "status": "issued",
+        "authority": "hc",
+        "decisionDay": "2026-12-20",
+        "withinStandard": true
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.authorizations",
+      "at": "2027-01-31",
+      "dims": {
+        "subtype": "din_application_div1",
+        "status": "issued",
+        "authority": "hc",
+        "decisionDay": "2027-01-14",
+        "withinStandard": true
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.authorizations",
+      "at": "2027-01-31",
+      "dims": {
+        "subtype": "din_application_div1",
+        "status": "in_review",
+        "authority": "hc",
+        "decisionDay": null,
+        "withinStandard": null
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.authorizations",
+      "at": "2027-02-28",
+      "dims": {
+        "subtype": "din_application_div1",
+        "status": "issued",
+        "authority": "hc",
+        "decisionDay": "2026-12-20",
+        "withinStandard": true
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.authorizations",
+      "at": "2027-02-28",
+      "dims": {
+        "subtype": "din_application_div1",
+        "status": "issued",
+        "authority": "hc",
+        "decisionDay": "2027-01-14",
+        "withinStandard": true
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.authorizations",
+      "at": "2027-02-28",
+      "dims": {
+        "subtype": "din_application_div1",
+        "status": "issued",
+        "authority": "hc",
+        "decisionDay": "2027-02-10",
+        "withinStandard": true
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.authorizations",
+      "at": "2027-02-28",
+      "dims": {
+        "subtype": "din_application_div1",
+        "status": "issued",
+        "authority": "hc",
+        "decisionDay": "2027-02-24",
+        "withinStandard": false
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "milestone",
+        "status": "done",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": 0
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "milestone",
+        "status": "done",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": 2
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "milestone",
+        "status": "done",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": 3
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "milestone",
+        "status": "done",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": 10
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "milestone",
+        "status": "not_started",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": null
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "milestone",
+        "status": "in_progress",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": 2
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "milestone",
+        "status": "in_progress",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": 10
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "milestone",
+        "status": "in_progress",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": 30
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.milestones",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "milestone",
+        "status": "not_started",
+        "critical": false,
+        "baseEndDay": "2027-01-01",
+        "actualEndDay": null,
+        "slipDays": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.fees",
+      "at": "2027-01-18",
+      "dims": {
+        "feeCode": "DIN_DIV1",
+        "day": "2027-01-18",
+        "paid": true
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "sum": 3000
+    },
+    {
+      "kind": "m5.fees",
+      "at": "2027-01-28",
+      "dims": {
+        "feeCode": "ANDS_MINOR",
+        "day": "2027-01-28",
+        "paid": false
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28",
+      "sum": 1500
+    },
+    {
+      "kind": "m5.market",
+      "at": "2027-01-31",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "type": "ramq_listing",
+        "status": "active"
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.market",
+      "at": "2027-01-31",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "type": "ramq_listing",
+        "status": "pending"
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m5.market",
+      "at": "2027-02-28",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "type": "ramq_listing",
+        "status": "active"
+      },
+      "count": 2,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m5.market",
+      "at": "2027-02-28",
+      "dims": {
+        "presentationId": "SYNTH-PRES-1",
+        "type": "right_to_sell",
+        "status": "active"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-01-31",
+      "dims": {
+        "family": "PV",
+        "status": "effective",
+        "reviewState": "ok",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-01-31",
+      "dims": {
+        "family": "PV",
+        "status": "effective",
+        "reviewState": "due_30d",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-01-31",
+      "dims": {
+        "family": "PV",
+        "status": "effective",
+        "reviewState": "ok",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-01-31",
+      "dims": {
+        "family": "PV",
+        "status": "draft",
+        "reviewState": "none",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-02-28",
+      "dims": {
+        "family": "PV",
+        "status": "effective",
+        "reviewState": "ok",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-02-28",
+      "dims": {
+        "family": "PV",
+        "status": "effective",
+        "reviewState": "due_30d",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-02-28",
+      "dims": {
+        "family": "PV",
+        "status": "effective",
+        "reviewState": "overdue",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.sops",
+      "at": "2027-02-28",
+      "dims": {
+        "family": "PV",
+        "status": "retired",
+        "reviewState": "none",
+        "effectiveDay": null,
+        "nextReviewDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.training",
+      "at": "2027-01-31",
+      "dims": {
+        "sopCode": "SYNTH-SOP-1",
+        "status": "completed",
+        "dueDay": null,
+        "completedDay": null,
+        "overdue": false
+      },
+      "count": 7,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.training",
+      "at": "2027-01-31",
+      "dims": {
+        "sopCode": "SYNTH-SOP-1",
+        "status": "assigned",
+        "dueDay": null,
+        "completedDay": null,
+        "overdue": true
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.training",
+      "at": "2027-01-31",
+      "dims": {
+        "sopCode": "SYNTH-SOP-1",
+        "status": "assigned",
+        "dueDay": null,
+        "completedDay": null,
+        "overdue": false
+      },
+      "count": 2,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.training",
+      "at": "2027-01-31",
+      "dims": {
+        "sopCode": "SYNTH-SOP-1",
+        "status": "waived",
+        "dueDay": null,
+        "completedDay": null,
+        "overdue": false
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.training",
+      "at": "2027-02-28",
+      "dims": {
+        "sopCode": "SYNTH-SOP-1",
+        "status": "completed",
+        "dueDay": null,
+        "completedDay": null,
+        "overdue": false
+      },
+      "count": 9,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.training",
+      "at": "2027-02-28",
+      "dims": {
+        "sopCode": "SYNTH-SOP-1",
+        "status": "assigned",
+        "dueDay": null,
+        "completedDay": null,
+        "overdue": true
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.training",
+      "at": "2027-02-28",
+      "dims": {
+        "sopCode": "SYNTH-SOP-1",
+        "status": "waived",
+        "dueDay": null,
+        "completedDay": null,
+        "overdue": false
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.deviations",
+      "at": "2027-01-06",
+      "dims": {
+        "source": "process",
+        "status": "open",
+        "detectedDay": "2027-01-06",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.deviations",
+      "at": "2027-01-20",
+      "dims": {
+        "source": "process",
+        "status": "open",
+        "detectedDay": "2027-01-20",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.deviations",
+      "at": "2027-02-09",
+      "dims": {
+        "source": "process",
+        "status": "open",
+        "detectedDay": "2027-02-09",
+        "closedDay": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.capa",
+      "at": "2027-02-12",
+      "dims": {
+        "sourceType": "deviation",
+        "status": "closed",
+        "dueDay": "2027-02-20",
+        "implementedDay": "2027-02-12"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "test_execution",
+        "result": "pass",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 115,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "test_execution",
+        "result": "fail",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 2,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "test_execution",
+        "result": "blocked",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 3,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "test_execution",
+        "result": "not_run",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 5,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "requirement",
+        "result": null,
+        "reqStatus": "confirmed",
+        "covered": true
+      },
+      "count": 96,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "requirement",
+        "result": null,
+        "reqStatus": "confirmed",
+        "covered": false
+      },
+      "count": 4,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-01-31",
+      "dims": {
+        "kind": "requirement",
+        "result": null,
+        "reqStatus": "proposed",
+        "covered": false
+      },
+      "count": 10,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "test_execution",
+        "result": "pass",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 115,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "test_execution",
+        "result": "fail",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 2,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "test_execution",
+        "result": "blocked",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 3,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "test_execution",
+        "result": "not_run",
+        "reqStatus": null,
+        "covered": null
+      },
+      "count": 5,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "requirement",
+        "result": null,
+        "reqStatus": "confirmed",
+        "covered": true
+      },
+      "count": 96,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "requirement",
+        "result": null,
+        "reqStatus": "confirmed",
+        "covered": false
+      },
+      "count": 4,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.validation",
+      "at": "2027-02-28",
+      "dims": {
+        "kind": "requirement",
+        "result": null,
+        "reqStatus": "proposed",
+        "covered": false
+      },
+      "count": 10,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.gui0063",
+      "at": "2027-02-28",
+      "dims": {
+        "code": "GVP-01",
+        "category": "procedures",
+        "numerator": 9,
+        "denominator": 10,
+        "alert": false
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m7.gui0063",
+      "at": "2027-02-28",
+      "dims": {
+        "code": "GVP-02",
+        "category": "procedures",
+        "numerator": 3,
+        "denominator": 4,
+        "alert": false
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-04",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-7",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "active",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-04",
+        "completedDay": "2027-01-04"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-11",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-7",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "active",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-11",
+        "completedDay": "2027-01-11"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-18",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-7",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "active",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-18",
+        "completedDay": "2027-01-18"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-25",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-7",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "active",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-25",
+        "completedDay": "2027-01-25"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-02-01",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-7",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "active",
+        "runStatus": "completed",
+        "scheduledDay": "2027-02-01",
+        "completedDay": "2027-02-01"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-02-08",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-7",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "active",
+        "runStatus": "completed",
+        "scheduledDay": "2027-02-08",
+        "completedDay": "2027-02-08"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-02-22",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-7",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "active",
+        "runStatus": "completed",
+        "scheduledDay": "2027-02-22",
+        "completedDay": "2027-02-22"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-05",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-14",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 14,
+        "strategyStatus": "approved",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-05",
+        "completedDay": "2027-01-05"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-19",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-14",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 14,
+        "strategyStatus": "approved",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-19",
+        "completedDay": "2027-01-19"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-02-02",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-14",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 14,
+        "strategyStatus": "approved",
+        "runStatus": "completed",
+        "scheduledDay": "2027-02-02",
+        "completedDay": "2027-02-02"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-02-16",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-14",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 14,
+        "strategyStatus": "approved",
+        "runStatus": "completed",
+        "scheduledDay": "2027-02-16",
+        "completedDay": "2027-02-16"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-06",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-OLD",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "retired",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-06",
+        "completedDay": "2027-01-06"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.runs",
+      "at": "2027-01-13",
+      "dims": {
+        "strategyId": "SYNTH-STRAT-OLD",
+        "substanceId": "SYNTH-SUB-1",
+        "frequencyDays": 7,
+        "strategyStatus": "retired",
+        "runStatus": "completed",
+        "scheduledDay": "2027-01-13",
+        "completedDay": "2027-01-13"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.screening",
+      "at": "2027-01-15",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "kind": "screened",
+        "day": "2027-01-15"
+      },
+      "count": 40,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.screening",
+      "at": "2027-02-15",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "kind": "screened",
+        "day": "2027-02-15"
+      },
+      "count": 35,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m3.screening",
+      "at": "2027-01-21",
+      "dims": {
+        "substanceId": "SYNTH-SUB-1",
+        "kind": "case_created",
+        "day": "2027-01-21"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-01-10",
+      "dims": {
+        "ruleCode": "M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+        "module": "m1",
+        "status": "met",
+        "dueDay": "2027-01-10",
+        "metDay": "2027-01-08",
+        "late": false,
+        "internal": false,
+        "transmission": true,
+        "day0ToMetHours": 250,
+        "lateByMinutes": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-01-12",
+      "dims": {
+        "ruleCode": "M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+        "module": "m1",
+        "status": "met",
+        "dueDay": "2027-01-12",
+        "metDay": "2027-01-10",
+        "late": false,
+        "internal": false,
+        "transmission": true,
+        "day0ToMetHours": 270,
+        "lateByMinutes": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-01-15",
+      "dims": {
+        "ruleCode": "M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+        "module": "m1",
+        "status": "missed",
+        "dueDay": "2027-01-15",
+        "metDay": null,
+        "late": true,
+        "internal": false,
+        "transmission": true,
+        "day0ToMetHours": null,
+        "lateByMinutes": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-01-20",
+      "dims": {
+        "ruleCode": "M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+        "module": "m1",
+        "status": "met",
+        "dueDay": "2027-01-20",
+        "metDay": "2027-01-22",
+        "late": true,
+        "internal": false,
+        "transmission": true,
+        "day0ToMetHours": 290,
+        "lateByMinutes": 45
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-01-07",
+      "dims": {
+        "ruleCode": "M8_EXEC_MONTHLY_REPORT",
+        "module": "m8",
+        "status": "met",
+        "dueDay": "2027-01-07",
+        "metDay": "2027-01-06",
+        "late": false,
+        "internal": true,
+        "transmission": false,
+        "day0ToMetHours": null,
+        "lateByMinutes": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-01-25",
+      "dims": {
+        "ruleCode": "M8_EXEC_MONTHLY_REPORT",
+        "module": "m8",
+        "status": "missed",
+        "dueDay": "2027-01-25",
+        "metDay": null,
+        "late": true,
+        "internal": true,
+        "transmission": false,
+        "day0ToMetHours": null,
+        "lateByMinutes": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-02-10",
+      "dims": {
+        "ruleCode": "M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+        "module": "m1",
+        "status": "met",
+        "dueDay": "2027-02-10",
+        "metDay": "2027-02-09",
+        "late": false,
+        "internal": false,
+        "transmission": true,
+        "day0ToMetHours": 240,
+        "lateByMinutes": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m0.deadlines",
+      "at": "2027-02-12",
+      "dims": {
+        "ruleCode": "M4_RECALL_HC_INITIAL_24H",
+        "module": "m4",
+        "status": "met",
+        "dueDay": "2027-02-12",
+        "metDay": "2027-02-11",
+        "late": false,
+        "internal": false,
+        "transmission": true,
+        "day0ToMetHours": 260,
+        "lateByMinutes": null
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-01-05",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": false,
+        "environment": "production",
+        "receivedDay": "2027-01-05"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-01-12",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": false,
+        "environment": "production",
+        "receivedDay": "2027-01-12"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-01-19",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": true,
+        "environment": "production",
+        "receivedDay": "2027-01-19"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-01-26",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": false,
+        "environment": "production",
+        "receivedDay": "2027-01-26"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-01-27",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": true,
+        "environment": "test",
+        "receivedDay": "2027-01-27"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-02-04",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": false,
+        "environment": "production",
+        "receivedDay": "2027-02-04"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-02-11",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": false,
+        "environment": "production",
+        "receivedDay": "2027-02-11"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "m6.acks",
+      "at": "2027-02-18",
+      "dims": {
+        "type": "e2b_ack",
+        "negative": false,
+        "environment": "production",
+        "receivedDay": "2027-02-18"
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    },
+    {
+      "kind": "ev.icsr.ack",
+      "at": "2027-01-14",
+      "dims": {
+        "negative": false,
+        "environment": "production"
+      },
+      "count": 1
+    },
+    {
+      "kind": "ev.icsr.ack",
+      "at": "2027-01-28",
+      "dims": {
+        "negative": false,
+        "environment": "production"
+      },
+      "count": 1
+    },
+    {
+      "kind": "ev.icsr.ack",
+      "at": "2027-02-25",
+      "dims": {
+        "negative": false,
+        "environment": "production"
+      },
+      "count": 1
+    },
+    {
+      "kind": "m0.signatures",
+      "at": "2027-01-31",
+      "dims": {
+        "status": "pending",
+        "meaning": "approved",
+        "module": "m4",
+        "openedDay": null,
+        "ageDays": 3
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m0.signatures",
+      "at": "2027-01-31",
+      "dims": {
+        "status": "pending",
+        "meaning": "approved",
+        "module": "m4",
+        "openedDay": null,
+        "ageDays": 5
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m0.signatures",
+      "at": "2027-01-31",
+      "dims": {
+        "status": "pending",
+        "meaning": "approved",
+        "module": "m4",
+        "openedDay": null,
+        "ageDays": 9
+      },
+      "count": 1,
+      "pulledDay": "2027-01-31"
+    },
+    {
+      "kind": "m0.signatures",
+      "at": "2027-02-28",
+      "dims": {
+        "status": "pending",
+        "meaning": "approved",
+        "module": "m4",
+        "openedDay": null,
+        "ageDays": 4
+      },
+      "count": 1,
+      "pulledDay": "2027-02-28"
+    }
+  ]
+}

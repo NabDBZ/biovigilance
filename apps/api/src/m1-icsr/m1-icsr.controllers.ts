@@ -10,6 +10,14 @@ import { AggregateController } from './aggregate/aggregate.controller.js';
 import { CasesController } from './cases/cases.controller.js';
 import { CausalityController } from './causality/causality.controller.js';
 import { IntakeReceptionController } from './intake/intake.controller.js';
+import { LiteratureController } from './intake/literature/literature.controller.js';
+import { NullificationController } from './nullification/nullification.controller.js';
+import { M4BridgeController } from './m4-bridge/m4-bridge.controller.js';
+import { DuplicatesController } from './duplicates/duplicates.controller.js';
+import { FollowUpController } from './followup/followup.controller.js';
+import { ConnectorsController } from './intake/connectors/connectors.controller.js';
+import { PartnerController } from './partners/partner.controller.js';
+import { ExportController } from './exports/export.controller.js';
 import { MeddraController } from './meddra/meddra.controller.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
 import { NarrativeController } from './narrative/narrative.controller.js';
@@ -19,6 +27,14 @@ import { SubmissionController } from './submission/submission.controller.js';
 export const M1_CONTROLLERS = [
   AggregateController,
   CasesController,
+  ExportController,
+  PartnerController,
+  ConnectorsController,
+  FollowUpController,
+  DuplicatesController,
+  M4BridgeController,
+  NullificationController,
+  LiteratureController,
   IntakeReceptionController,
   MeddraController,
   MeddraUpversionController,

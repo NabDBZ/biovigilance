@@ -53,6 +53,26 @@ Autres options :
 - `pnpm dev:all --prepare-only` : prépare la base et affiche les comptes, sans lancer les services ;
 - `pnpm dev:all --no-web` : sans l'application web.
 
+### Avertissements au démarrage
+
+Le montage est complet : M0 à M7 sont montés dans l'API, sans avertissement « non monté » ni
+« montage dégradé ». L'API agrégée de M1 est servie à M2 par la même API (`M2_M1_BASE_URL`,
+jeton du compte `svc_m2_safety`) : la compilation des RSA est possible. M8 (statistiques) n'a
+encore que ses contrats ; il n'est pas monté.
+
+Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,
+aucune transmission réelle). `dev:all` les affiche en information :
+
+| Intégration | Module | Comportement en développement |
+|---|---|---|
+| PubMed | M3 | Désactivé (`M3_PUBMED_ENABLED`) : import manuel (assistant en 4 étapes) |
+| Embase | M3 | Exécution manuelle |
+| Connecteurs des sources | M5 | Sources désactivées : téléversement manuel (mode dégradé prévu) |
+| Canaux réels (ESG de la FDA, Santé Canada) | M6 | Bac à sable vers le simulateur local |
+| Microsoft Graph (boîte PV) | M1 | Désactivé (P-05) |
+| Courriel des notifications | M0, M6 | Désactivé (QO-52) : notifications internes seulement |
+| XSD ICH officielle | M1 | XSD de test du bac à sable, sauf si `HC_ICH_XSD_ENTRY` est fourni |
+
 `Ctrl+C` arrête tous les processus. Pour repartir de zéro, supprimer la base `biovigil_dev`
 (`dropdb biovigil_dev`) et le dossier `tools/dev/.data/`.
 

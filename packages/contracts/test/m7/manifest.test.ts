@@ -139,7 +139,7 @@ describe('manifeste M7 et lint des registres', () => {
     expect(roles('m7.release.gate')).toEqual([]);
     expect(roles('m7.vsr.approve')).toEqual(['qa']);
     expect(roles('m7.quality.close')).toEqual(['qa']);
-    expect(m7.M7_PERMISSIONS).toHaveLength(35);
+    expect(m7.M7_PERMISSIONS).toHaveLength(36);
     expect(m7.M7_MANIFEST.featureFlags).toHaveLength(3);
   });
 

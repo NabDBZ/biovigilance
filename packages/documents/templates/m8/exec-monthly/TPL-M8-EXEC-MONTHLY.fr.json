@@ -1,0 +1,76 @@
+{
+  "code": "TPL-M8-EXEC-MONTHLY",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": false,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": { "level": 1 },
+        "content": [{ "type": "text", "text": "Rapport mensuel à la direction — statistiques" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Mois : " },
+          { "type": "mergeField", "attrs": { "key": "report.periodMonth" } },
+          { "type": "text", "text": " — instantané : " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.number" } }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "1. Synthèse de la conformité (E3)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "report.compliance" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "2. Faits marquants par produit (E1)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "report.products" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "3. Protocoles (E2)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "report.protocols" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "4. Homologations" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Voir le rapport mensuel des homologations (M5), non dupliqué ici (QO-M8-03)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Petits nombres masqués (« < N ») selon le paramètre de la responsable Loi 25.",
+            "marks": [{ "type": "italic" }]
+          }
+        ]
+      }
+    ]
+  }
+}

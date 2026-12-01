@@ -36,6 +36,7 @@ export const M6_PERMISSION_CODES = [
   'm6.outage.manage',
   'm6.reconciliation.review',
   'm6.dashboard.read',
+  'm6.aggregate.read',
 ] as const;
 /** Code d'une permission de M6. */
 export type M6PermissionCode = (typeof M6_PERMISSION_CODES)[number];
@@ -90,6 +91,7 @@ export const M6_PERMISSIONS: readonly PermissionDef[] = [
   perm('m6.outage.manage', ['admin_system', 'pv_head', 'qp_rsd', 'regulatory_affairs']),
   perm('m6.reconciliation.review', ['pv_head', 'qa', 'regulatory_affairs']),
   perm('m6.dashboard.read', ALL_READERS),
+  perm('m6.aggregate.read', []),
 ];
 
 /**

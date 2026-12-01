@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 import type { UUID } from '../common.js';
+import type { NotificationTemplateDef } from '../notifications.js';
 import {
   defineManifest,
   type BiovigilModuleManifest,
@@ -69,6 +70,7 @@ export const M1_ENTITY_TYPES: readonly EntityTypeDef[] = [
   entity('icsr_e2b_message', (id) => `/pv/messages/${id}`, [], false),
   entity('icsr_e2b_ack', (id) => `/pv/acks/${id}`, [], false),
   entity('icsr_follow_up_request', (id) => `/pv/follow-ups/${id}`, [], false),
+  entity('icsr_export', () => '/pv/cases', [], false),
   entity('icsr_duplicate_candidate', (id) => `/pv/duplicates/${id}`, [], false),
   entity('icsr_partner_exchange', (id) => `/pv/partners/exchanges/${id}`, [], false),
   entity('icsr_partner_reconciliation', (id) => `/pv/partners/reconciliations/${id}`, [], false),
@@ -105,6 +107,21 @@ export const M1_SUBSCRIPTIONS: readonly EventSubscriptionDef[] = [
   { consumer: 'm1.regchange_closed', event: 'regwatch.regchange.closed' },
 ];
 
+/**
+ * Gabarits de notification de M1. `m1.m4_safety_alert` : repli de l'alerte à M4 (INT-05, REQ-M1-041,
+ * M4 n'accuse pas réception) ; les paramètres ne portent aucune PII.
+ */
+export const M1_NOTIFICATION_TEMPLATES: NotificationTemplateDef[] = [
+  {
+    code: 'm1.m4_safety_alert',
+    module: 'm1',
+    channels: ['in_app', 'email'],
+    params: { reference: 'ref', situation: 'enum', receivedAt: 'date' },
+    subjectKey: 'm1.notifications.m4_safety_alert.subject',
+    bodyKey: 'm1.notifications.m4_safety_alert.body',
+  },
+];
+
 /** Manifeste de M1. */
 export const M1_MANIFEST: BiovigilModuleManifest = defineManifest({
   module: 'm1',
@@ -116,6 +133,7 @@ export const M1_MANIFEST: BiovigilModuleManifest = defineManifest({
   subscriptions: [...M1_SUBSCRIPTIONS],
   retentionClasses: [...M1_RETENTION_CLASSES],
   featureFlags: [...M1_FEATURE_FLAGS],
+  notificationTemplates: [...M1_NOTIFICATION_TEMPLATES],
   navigation: [
     {
       key: 'm1.intake',

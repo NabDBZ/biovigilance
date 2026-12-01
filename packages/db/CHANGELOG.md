@@ -1,5 +1,25 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — Montage de M8
+
+- `seed/m8/index.ts` : amorçage idempotent du compte de service `svc_m8_stats` (permissions
+  techniques de lecture des agrégats et commande du travailleur, aucune écriture hors M8) et du
+  nœud de classement `M8-STATS`. À appeler depuis `seed/synthetic-cross` (fichier INT).
+
+## Non publié — [M8-03] Jeu fixe des indicateurs
+
+- `seed/m8/fixture-kpi.ts` et `fixture-kpi.json` (généré par `seed/m8/generate.ts`) : jeu fixe
+  synthétique `fixture-kpi@1` (période 2027-01-01 → 2027-02-28) qui donne les valeurs attendues des
+  32 indicateurs du catalogue (REQ-M8-004). Aucune PII.
+
+## Non publié — [M8-02] Schéma des statistiques
+
+- `schema/m8_stats.prisma` et migration `20261201010000_m8_02_stats` : `m8_metric_definition`,
+  `m8_fact_daily`, `m8_entity_state`, `m8_aggregate_pull`, `m8_snapshot`, `m8_exec_report`,
+  `m8_export` (aucune PII). Une seule définition `approved` par code, définition approuvée et
+  instantané gelé immuables, exports et lectures en ajout seulement, un rapport actif par mois,
+  idempotence des faits par événement (écarts à la spec §5 : voir §17 de M8).
+- Test `test/m8/m8-02-stats.test.ts` (REQ-M8-001, 003, 005, 009, 010).
 ## Non publié — [M6-27] Versions REP
 
 - Migration `20261201010000_m6_27_rep_versions` : table `m6_rep_version_observation` (ajout

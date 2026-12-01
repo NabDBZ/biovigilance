@@ -22,6 +22,15 @@ function completeOnce(state: string, code: string, intent: M1SignIntent): Promis
   const run = m1Api.completeReauth(state, code).then(async (proof) => {
     if (intent.kind === 'case') {
       await m1Api.signCase(intent.caseId, intent.versionNo, intent.meaning, proof);
+    } else if (intent.kind === 'reconciliation') {
+      await m1Api.signReconciliation(intent.reconciliationId, proof);
+    } else if (intent.kind === 'nullify') {
+      await m1Api.nullify(intent.caseId, {
+        reasonCode: intent.reasonCode as never,
+        reason: intent.reason,
+        ...(intent.masterCaseId ? { masterCaseId: intent.masterCaseId } : {}),
+        esign: proof,
+      });
     } else {
       await m1Api.submitMessage(intent.messageId, proof);
     }
@@ -70,8 +79,25 @@ export function M1SignCallback() {
       {outcome.kind === 'failed' ? <ErrorText error={outcome.error} /> : null}
       {outcome.kind === 'done' ? (
         <div role="status" data-testid="sign-done">
-          <p>{t(outcome.intent.kind === 'case' ? 'doneCase' : 'doneMessage')}</p>
-          <Link href={`/pv/cases/${outcome.intent.caseId}`} className={buttonClasses('secondary')}>
+          <p>
+            {t(
+              outcome.intent.kind === 'case'
+                ? 'doneCase'
+                : outcome.intent.kind === 'nullify'
+                  ? 'doneNullify'
+                  : outcome.intent.kind === 'reconciliation'
+                    ? 'doneReconciliation'
+                    : 'doneMessage',
+            )}
+          </p>
+          <Link
+            href={
+              outcome.intent.kind === 'reconciliation'
+                ? '/pv/partners'
+                : `/pv/cases/${outcome.intent.caseId}`
+            }
+            className={buttonClasses('secondary')}
+          >
             {t('back')}
           </Link>
         </div>

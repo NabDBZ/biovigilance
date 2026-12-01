@@ -10,6 +10,24 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  exportResultSchema,
+  lineListingQuerySchema,
+  partnerExchangeCreateBodySchema,
+  partnerExchangeViewSchema,
+  reconciliationCreateBodySchema,
+  reconciliationResultSchema,
+  sdeaTermsViewSchema,
+  intakeImportCiomsBodySchema,
+  intakeImportE2bBodySchema,
+  intakeImportReportSchema,
+  followUpCreateBodySchema,
+  followUpUpdateBodySchema,
+  followUpViewSchema,
+  duplicateCandidateViewSchema,
+  duplicateDecisionBodySchema,
+  caseNullifyBodySchema,
+  caseNullifyResultSchema,
+  nullifySignChallengeBodySchema,
   caseSignResultSchema,
   caseTransitionResultSchema,
   caseTriageBodySchema,
@@ -32,6 +50,10 @@ import { z } from 'zod';
 
 export type CaseWorkspace = z.infer<typeof caseWorkspaceSchema>;
 export type CaseListItem = z.infer<typeof caseListResultSchema>['items'][number];
+export type DuplicateView = z.infer<typeof duplicateCandidateViewSchema>;
+export type FollowUpView = z.infer<typeof followUpViewSchema>;
+export type ImportReport = z.infer<typeof intakeImportReportSchema>;
+export type ExportResult = z.infer<typeof exportResultSchema>;
 export type IntakeView = z.infer<typeof intakeViewSchema>;
 export type MessageView = z.infer<typeof messageViewSchema>;
 export type MeddraHit = z.infer<typeof meddraSearchHitSchema>;
@@ -109,6 +131,14 @@ async function request<S extends z.ZodTypeAny>(
 
 const reauthCompleteSchema = esignProofSchema;
 const intakeListSchema = z.object({ items: z.array(intakeViewSchema) });
+const flagResultSchema = z
+  .object({
+    caseId: z.string().uuid(),
+    versionNo: z.number(),
+    notified: z.array(z.string()),
+    alreadyNotified: z.array(z.string()),
+  })
+  .strict();
 const changedSchema = z.object({ caseId: z.string().uuid(), versionNo: z.number() }).passthrough();
 const anyObject = z.record(z.unknown());
 
@@ -180,6 +210,91 @@ export const m1Api = {
   submitMessage: async (messageId: string, esign: z.input<typeof esignProofSchema>) =>
     request('POST', `/messages/${messageId}/submit`, messageSubmitResultSchema, {
       body: { esign: input(esignProofSchema, esign) },
+    }),
+  nullifyChallenge: async (id: string, body: z.input<typeof nullifySignChallengeBodySchema>) =>
+    request('POST', `/cases/${id}/nullify/sign-challenge`, m1SignChallengeResultSchema, {
+      body: input(nullifySignChallengeBodySchema, body),
+    }),
+  nullify: async (id: string, body: z.input<typeof caseNullifyBodySchema>) =>
+    request('POST', `/cases/${id}/nullify`, caseNullifyResultSchema, {
+      body: input(caseNullifyBodySchema, body),
+    }),
+  /** `POST /cases/{id}/flags` (hors catalogue `M1_ROUTES`, lot M1-33). */
+  addFlag: (id: string, situation: string) =>
+    request('POST', `/cases/${id}/flags`, flagResultSchema, { body: { situation } }),
+  duplicates: () =>
+    request(
+      'GET',
+      '/duplicates',
+      z.object({ items: z.array(duplicateCandidateViewSchema), total: z.number().optional() }),
+    ),
+  decideDuplicate: async (id: string, body: z.input<typeof duplicateDecisionBodySchema>) =>
+    request('POST', `/duplicates/${id}/decision`, duplicateCandidateViewSchema, {
+      body: input(duplicateDecisionBodySchema, body),
+    }),
+  followUps: (id: string) =>
+    request(
+      'GET',
+      `/cases/${id}/follow-ups`,
+      z.object({ priority: z.number().nullable(), items: z.array(followUpViewSchema) }),
+    ),
+  createFollowUp: async (id: string, body: z.input<typeof followUpCreateBodySchema>) =>
+    request('POST', `/cases/${id}/follow-ups`, followUpViewSchema.passthrough(), {
+      body: input(followUpCreateBodySchema, body),
+    }),
+  updateFollowUp: async (id: string, body: z.input<typeof followUpUpdateBodySchema>) =>
+    request('PATCH', `/follow-ups/${id}`, followUpViewSchema, {
+      body: input(followUpUpdateBodySchema, body),
+    }),
+  /** `POST /follow-ups/{id}/received` (hors catalogue `M1_ROUTES`, lot M1-25). */
+  followUpReceived: (
+    id: string,
+    body: { significantNewInfo: boolean; receivedAt: string; changeSummary: string },
+  ) => request('POST', `/follow-ups/${id}/received`, anyObject, { body }),
+  importE2b: async (body: z.input<typeof intakeImportE2bBodySchema>) =>
+    request('POST', '/intakes/import/e2b', intakeImportReportSchema, {
+      body: input(intakeImportE2bBodySchema, body),
+    }),
+  importCioms: async (body: z.input<typeof intakeImportCiomsBodySchema>) =>
+    request('POST', '/intakes/import/cioms', intakeCreatedSchema, {
+      body: input(intakeImportCiomsBodySchema, body),
+    }),
+  partnerTerms: (id: string) =>
+    request('GET', `/partners/${id}/sdea-terms`, z.object({ items: z.array(sdeaTermsViewSchema) })),
+  partnerExchanges: (id: string) =>
+    request(
+      'GET',
+      `/partners/${id}/exchanges`,
+      z.object({ items: z.array(partnerExchangeViewSchema) }),
+    ),
+  createExchange: async (caseId: string, body: z.input<typeof partnerExchangeCreateBodySchema>) =>
+    request('POST', `/cases/${caseId}/exchanges`, partnerExchangeViewSchema, {
+      body: input(partnerExchangeCreateBodySchema, body),
+    }),
+  partnerReconciliations: (id: string) =>
+    request(
+      'GET',
+      `/partners/${id}/reconciliations`,
+      z.object({
+        items: z.array(reconciliationResultSchema.extend({ signed: z.boolean() })),
+      }),
+    ),
+  reconcile: async (id: string, body: z.input<typeof reconciliationCreateBodySchema>) =>
+    request('POST', `/partners/${id}/reconciliations`, reconciliationResultSchema, {
+      body: input(reconciliationCreateBodySchema, body),
+    }),
+  /** Signature du rapport de réconciliation (hors catalogue `M1_ROUTES`, lot M1-29). */
+  reconciliationChallenge: (id: string) =>
+    request('POST', `/partners/reconciliations/${id}/sign-challenge`, m1SignChallengeResultSchema),
+  signReconciliation: async (id: string, esign: z.input<typeof esignProofSchema>) =>
+    request('POST', `/partners/reconciliations/${id}/sign`, anyObject, {
+      body: { esign: input(esignProofSchema, esign) },
+    }),
+  exportCioms: (id: string, lang: 'fr' | 'en', format: 'pdfa' | 'docx') =>
+    request('GET', `/cases/${id}/exports/cioms`, exportResultSchema, { query: { lang, format } }),
+  exportLineListing: async (query: z.input<typeof lineListingQuerySchema>) =>
+    request('GET', '/exports/line-listing', exportResultSchema, {
+      query: input(lineListingQuerySchema, query) as Record<string, string | undefined>,
     }),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {

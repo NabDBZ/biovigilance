@@ -1,0 +1,59 @@
+{
+  "code": "TPL-M8-SNAPSHOT",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": false,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": { "level": 1 },
+        "content": [{ "type": "text", "text": "Statistics snapshot" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Versioned Biomed template (M8, spec section 10). Number: " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.number" } }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Period: " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.period" } },
+          { "type": "text", "text": " — asOf: " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.asOf" } }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Audience: " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.audience" } },
+          { "type": "text", "text": " — small-number threshold: " },
+          { "type": "mergeField", "attrs": { "key": "snapshot.smallCellThreshold" } }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "Frozen values" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "snapshot.table" } }]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "Appendix — definitions (code, version, hash)" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "mergeField", "attrs": { "key": "snapshot.definitions" } }]
+      }
+    ]
+  }
+}

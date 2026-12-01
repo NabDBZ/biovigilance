@@ -7,7 +7,13 @@
  *
  * @packageDocumentation
  */
-import type { EsignProof, RequestContext, TxRequestContext, UUID } from '@biovigil/contracts';
+import {
+  BiovigilError,
+  type EsignProof,
+  type RequestContext,
+  type TxRequestContext,
+  type UUID,
+} from '@biovigil/contracts';
 import {
   m4ComplaintCloseBodySchema,
   m4ComplaintCreateBodySchema,
@@ -106,9 +112,20 @@ export class ComplaintService {
 
   /** Vue d'une plainte ; PII masquée sauf permission de démasquer. */
   async view(ctx: RequestContext, row: ComplaintRow): Promise<ComplaintView> {
-    const unmask = await this.p.authz.can(ctx, 'm4.complaint.unmask_pii', {
+    let unmask = await this.p.authz.can(ctx, 'm4.complaint.unmask_pii', {
       entity: entity(row.id),
     });
+    // Le déchiffrement à l'écran exige aussi `core.pii.unmask` (motif, M0 §4.1) : sans elle, la vue
+    // reste masquée au lieu d'échouer (pile réelle, INT-FINAL).
+    let description: string | null = null;
+    if (unmask) {
+      try {
+        description = await this.decrypt(ctx, row.id, row.description);
+      } catch (error) {
+        if (!(error instanceof BiovigilError) || error.code !== 'FORBIDDEN') throw error;
+        unmask = false;
+      }
+    }
     return {
       id: row.id,
       number: row.number,
@@ -117,7 +134,7 @@ export class ComplaintService {
       reporterType: row.reporterType as ComplaintView['reporterType'],
       reporterName: unmask ? await this.decrypt(ctx, row.id, row.reporterName) : null,
       reporterContact: unmask ? await this.decrypt(ctx, row.id, row.reporterContact) : null,
-      description: unmask ? await this.decrypt(ctx, row.id, row.description) : null,
+      description: unmask ? description : null,
       piiMasked: !unmask,
       productPresentationId: row.productPresentationId,
       lotId: row.lotId,

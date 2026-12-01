@@ -2,8 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { CORE_PERMISSIONS } from '@biovigil/contracts';
 import { ApiError, apiBaseUrl, documentsApi, type MeView } from '../documents/_lib/api-client';
-import { isRole, permissionsForRoles } from './roles';
+import { DISPLAY_ONLY_PERMISSIONS, isRole, permissionsForRoles } from './roles';
 
 /**
  * Session de l'utilisateur connecté (défaut n° 1 de la démo D1) : `GET /api/v1/m0/me`, appelé
@@ -26,13 +27,29 @@ interface SessionContextValue {
 
 const SessionContext = createContext<SessionContextValue | null>(null);
 
-/** Permissions effectives : celles de l'API, plus les permissions de navigation des rôles. */
+/**
+ * Permissions effectives : celles de l'API, plus les permissions d'affichage seulement des rôles
+ * (`DISPLAY_ONLY_PERMISSIONS`, sans équivalent dans l'API). La table provisoire des rôles n'ajoute
+ * plus de permission réelle : une entrée visible ne mène jamais à un écran refusé (403).
+ */
 export function effectivePermissions(me: {
   roles: readonly string[];
   permissions: readonly string[];
 }): Set<string> {
   const granted = new Set<string>(me.permissions);
-  for (const p of permissionsForRoles(me.roles.filter(isRole))) granted.add(p);
+  for (const p of permissionsForRoles(me.roles.filter(isRole))) {
+    if (DISPLAY_ONLY_PERMISSIONS.has(p)) granted.add(p);
+  }
+  // Accès sans condition ABAC (◐ de M0 §4.2) : `<permission>:all` si l'un des rôles de la session
+  // la détient sans condition (ex. la piste d'audit complète, E14).
+  for (const def of CORE_PERMISSIONS) {
+    if (!granted.has(def.code)) continue;
+    const holders: readonly string[] = def.defaultRoles;
+    const conditional: readonly string[] = def.conditionalRoles ?? [];
+    if (me.roles.some((r) => holders.includes(r) && !conditional.includes(r))) {
+      granted.add(`${def.code}:all`);
+    }
+  }
   return granted;
 }
 

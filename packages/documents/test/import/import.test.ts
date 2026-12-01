@@ -12,15 +12,18 @@ import {
   safeUnzip,
   sha256Hex,
   suggestLinks,
+  type OcrEngine,
+  type TextExtractor,
+  type VirusScanner,
 } from '../../src/import/index.js';
 
 const zipOf = async (
   files: Record<string, Uint8Array | string>,
-  opts: JSZip.JSZipGeneratorOptions = {},
-) => {
+  opts: Omit<JSZip.JSZipGeneratorOptions<'uint8array'>, 'type'> = {},
+): Promise<Uint8Array> => {
   const z = new JSZip();
   for (const [k, v] of Object.entries(files)) z.file(k, v);
-  return z.generateAsync({ type: 'uint8array', compression: 'DEFLATE', ...opts });
+  return z.generateAsync({ ...opts, type: 'uint8array', compression: 'DEFLATE' });
 };
 
 describe('ingestion', () => {
@@ -61,7 +64,7 @@ describe('ingestion', () => {
     const eicar = new TextEncoder().encode(
       'X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*',
     );
-    expect(await new EicarOnlyScanner().scan(eicar, 'x')).toEqual({
+    expect(await (new EicarOnlyScanner() as VirusScanner).scan(eicar, 'x')).toEqual({
       clean: false,
       signature: 'EICAR-Test-File',
     });
@@ -71,7 +74,9 @@ describe('ingestion', () => {
     const pdf = new TextEncoder().encode(
       '%PDF-1.4\nBT (Rapport de pharmacovigilance) Tj ET\n%%EOF',
     );
-    expect(await new SimpleTextExtractor().extract(pdf, 'application/pdf', 'a.pdf')).toEqual({
+    expect(
+      await (new SimpleTextExtractor() as TextExtractor).extract(pdf, 'application/pdf', 'a.pdf'),
+    ).toEqual({
       text: 'Rapport de pharmacovigilance',
       hasTextLayer: true,
     });
@@ -80,7 +85,7 @@ describe('ingestion', () => {
 
 describe('OCR et langue', () => {
   it('REQ-M0-038 : OCR d’un PDF numérisé (doublure), langue détectée', async () => {
-    const ocr = new FixedOcrEngine({
+    const ocr: OcrEngine = new FixedOcrEngine({
       '%PDF-scan': { text: 'Procédure de rappel des lots et des produits', confidence: 0.91 },
     });
     const r = await ocr.recognize(new TextEncoder().encode('%PDF-scan…'), 'application/pdf', [

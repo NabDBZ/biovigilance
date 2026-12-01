@@ -1,0 +1,195 @@
+// packages/db/schema/m8_stats.prisma — propriété exclusive de M8 (lot M8-02, statistiques).
+// Transcription de M8_statistiques.md §5. Conventions : références au socle par colonne `…_id` +
+// clé étrangère SQL (migration), aucune relation Prisma vers `core.prisma`. AUCUN champ PII.
+// Écarts à la spec §5 (voir §17) :
+//   - `m8_fact_daily.fact_kind` remplace `metric_code` (un fait alimente plusieurs indicateurs) ;
+//     `pull_id` relie un fait lu à sa lecture d'agrégats ; `until_day` (fin d'un fait durable) et
+//     `pulled_day` (jour de la lecture) servent au moteur pur ; `value_num` = compte, `value_den`
+//     = somme facultative (unités, CAD, patients-années) ;
+//   - `m8_snapshot.frozen_payload`, `hash_sha256` et `definitions_manifest` sont immuables dès
+//     que l'instantané est gelé (déclencheur) ; aucune suppression physique d'un instantané,
+//     d'un rapport, d'un export ni d'une lecture (déclencheurs) ;
+//   - `m8_metric_definition` : une seule version `approved` par code (index unique partiel) ; une
+//     définition approuvée est immuable (déclencheur) ;
+//   - `m8_exec_report` : un seul rapport actif par mois (index unique partiel hors `superseded`).
+
+model M8MetricDefinition {
+  id                String    @id @default(uuid(7)) @db.Uuid
+  /// KPI-M8-NNN
+  code              String
+  version           Int
+  titleKey          String    @map("title_key")
+  descriptionFr     String    @map("description_fr")
+  descriptionEn     String    @map("description_en")
+  /// { text: {fr,en}, machine: M8Expr }
+  formula           Json
+  /// event_projection | aggregate_api
+  sourceKind        String    @map("source_kind")
+  sourceRef         String[]  @map("source_ref")
+  /// month | quarter | year | at_date | version
+  periodKind        String    @map("period_kind")
+  /// { fr, en }
+  exclusions        Json
+  /// count | ratio | rate_per_1000 | days | hours | cad
+  unit              String
+  dimensions        String[]
+  ownerRole         String    @map("owner_role")
+  /// draft | in_review | approved | retired
+  status            String    @default("draft")
+  /// → document_versions (définition signée)
+  documentVersionId String?   @map("document_version_id") @db.Uuid
+  testFixtureRef    String?   @map("test_fixture_ref")
+  hashSha256        String    @map("hash_sha256")
+  approvedAt        DateTime? @map("approved_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([code, version])
+  @@index([status])
+  @@map("m8_metric_definition")
+}
+
+/// Projection reconstructible : aucune donnée non dérivable des événements et des agrégats.
+model M8FactDaily {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  /// `m1.cases`, `m0.deadlines`, `ev.<événement>`, `state.<type>`
+  factKind              String    @map("fact_kind")
+  /// date civile HE
+  day                   DateTime  @db.Date
+  untilDay              DateTime? @map("until_day") @db.Date
+  productId             String?   @map("product_id") @db.Uuid
+  productPresentationId String?   @map("product_presentation_id") @db.Uuid
+  substanceId           String?   @map("substance_id") @db.Uuid
+  rsdSchedule           String?   @map("rsd_schedule")
+  partnerId             String?   @map("partner_id") @db.Uuid
+  protocolKind          String?   @map("protocol_kind")
+  protocolRef           String?   @map("protocol_ref")
+  ruleCode              String?   @map("rule_code")
+  /// dimensions sans PII (ex. { soc, pt, country, seriousness, source })
+  dimensionKey          Json      @map("dimension_key")
+  valueNum              Decimal   @map("value_num") @db.Decimal(18, 6)
+  valueDen              Decimal?  @map("value_den") @db.Decimal(18, 6)
+  sourceEventId         String?   @map("source_event_id") @db.Uuid
+  /// → m8_aggregate_pull
+  pullId                String?   @map("pull_id") @db.Uuid
+  pulledDay             DateTime? @map("pulled_day") @db.Date
+  asOf                  DateTime  @map("as_of") @db.Timestamptz(6)
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([factKind, day])
+  @@index([pullId])
+  @@map("m8_fact_daily")
+}
+
+/// État courant d'une entité suivie (ouverts / fermés).
+model M8EntityState {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  /// signal | recall | shortage | rsd_incident | complaint | authorization | capa | deviation …
+  entityKind            String    @map("entity_kind")
+  entityId              String    @map("entity_id") @db.Uuid
+  productPresentationId String?   @map("product_presentation_id") @db.Uuid
+  state                 String
+  openedAt              DateTime  @map("opened_at") @db.Timestamptz(6)
+  closedAt              DateTime? @map("closed_at") @db.Timestamptz(6)
+  /// sans PII
+  attributes            Json      @default("{}")
+  lastEventId           String?   @map("last_event_id") @db.Uuid
+  updatedAt             DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([entityKind, entityId])
+  @@map("m8_entity_state")
+}
+
+/// Journal des lectures d'agrégats.
+model M8AggregatePull {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  sourceModule  String   @map("source_module")
+  endpoint      String
+  paramsHash    String   @map("params_hash")
+  asOf          DateTime @map("as_of") @db.Timestamptz(6)
+  /// succeeded | failed | not_served
+  status        String
+  rowCount      Int      @default(0) @map("row_count")
+  payloadSha256 String?  @map("payload_sha256")
+  errorCode     String?  @map("error_code")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([sourceModule, endpoint, asOf])
+  @@map("m8_aggregate_pull")
+}
+
+model M8Snapshot {
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  /// BIO-STAT-AAAA-NNNNNN
+  number              String         @unique
+  title               String
+  /// committee | exec_monthly | adhoc
+  kind                String
+  filters             Json
+  periodFrom          DateTime       @map("period_from") @db.Date
+  periodTo            DateTime       @map("period_to") @db.Date
+  compareFrom         DateTime?      @map("compare_from") @db.Date
+  compareTo           DateTime?      @map("compare_to") @db.Date
+  asOf                DateTime       @map("as_of") @db.Timestamptz(6)
+  /// internal | external
+  audience            String
+  smallCellThreshold  Int            @map("small_cell_threshold")
+  /// draft | frozen | in_review | signed | distributed | superseded
+  status              String         @default("draft")
+  frozenPayload       Json?          @map("frozen_payload")
+  /// [{ code, version, hash }]
+  definitionsManifest Json?          @map("definitions_manifest")
+  hashSha256          String?        @map("hash_sha256")
+  /// → documents
+  documentId          String?        @map("document_id") @db.Uuid
+  createdBy           String         @map("created_by") @db.Uuid
+  supersededById      String?        @map("superseded_by_id") @db.Uuid
+  createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  execReports         M8ExecReport[]
+  exports             M8Export[]
+
+  @@index([status])
+  @@map("m8_snapshot")
+}
+
+model M8ExecReport {
+  id                String     @id @default(uuid(7)) @db.Uuid
+  /// AAAA-MM
+  periodMonth       String     @map("period_month")
+  snapshotId        String     @map("snapshot_id") @db.Uuid
+  snapshot          M8Snapshot @relation(fields: [snapshotId], references: [id], onDelete: Restrict)
+  /// → document_versions
+  documentVersionId String?    @map("document_version_id") @db.Uuid
+  /// draft | in_review | signed | distributed | superseded
+  status            String     @default("draft")
+  /// → deadlines
+  deadlineId        String?    @map("deadline_id") @db.Uuid
+  distributedAt     DateTime?  @map("distributed_at") @db.Timestamptz(6)
+  /// rôles destinataires seulement (aucun courriel personnel)
+  distributionLog   Json       @default("[]") @map("distribution_log")
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([periodMonth])
+  @@map("m8_exec_report")
+}
+
+model M8Export {
+  id               String      @id @default(uuid(7)) @db.Uuid
+  snapshotId       String?     @map("snapshot_id") @db.Uuid
+  snapshot         M8Snapshot? @relation(fields: [snapshotId], references: [id], onDelete: Restrict)
+  query            Json
+  /// csv | xlsx | pdfa
+  format           String
+  /// internal | external
+  audience         String
+  smallCellApplied Boolean     @map("small_cell_applied")
+  /// → file_objects
+  fileObjectId     String      @map("file_object_id") @db.Uuid
+  sha256           String
+  createdBy        String      @map("created_by") @db.Uuid
+  createdAt        DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m8_export")
+}

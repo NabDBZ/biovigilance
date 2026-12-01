@@ -27,10 +27,10 @@ describe('registre des règles (04 §2)', () => {
       m1: [18, 18, 16],
       m2: [29, 29, 28],
       m3: [11, 11, 10],
-      m4: [41, 40, 40],
+      m4: [42, 41, 40],
       m5: [22, 22, 22],
       m6: [11, 11, 11],
-      m7: [22, 21, 18],
+      m7: [23, 22, 18],
     };
     for (const m of MODULES) {
       const rows = new Map<number, string>();
@@ -41,16 +41,16 @@ describe('registre des règles (04 §2)', () => {
     }
   });
 
-  it('164 lignes : 6 retirées, 4 classes de conservation, 2 barrières, 1 action, 151 datées', () => {
+  it('167 lignes : 6 retirées, 6 classes de conservation, 2 barrières, 1 action, 152 datées', () => {
     const byRow = new Map<number, string>();
     for (const r of RULE_CODE_REGISTRY) byRow.set(r.row, r.status);
     const count = (s: string) => [...byRow.values()].filter((x) => x === s).length;
-    expect(byRow.size).toBe(164);
+    expect(byRow.size).toBe(167);
     expect(count('retired')).toBe(6);
-    expect(count('retention_class')).toBe(4);
+    expect(count('retention_class')).toBe(6);
     expect(count('barrier')).toBe(2);
     expect(count('action')).toBe(1);
-    expect(count('active')).toBe(151);
+    expect(count('active')).toBe(152);
   });
 
   it('corrections M0-59b : formes M6 et M1, action M1_HC_DOWNGRADE_STOP', () => {
@@ -74,7 +74,7 @@ describe('registre des règles (04 §2)', () => {
     expect(findRegisteredRule('M5_RAMQ_STATS_H2')?.row).toBe(125);
     // Gabarit : une instance est reconnue par son préfixe.
     expect(findRegisteredRule('M5_HC_CLOCK_NOC_300')?.isPattern).toBe(true);
-    expect(RULE_CODE_REGISTRY).toHaveLength(167);
+    expect(RULE_CODE_REGISTRY).toHaveLength(170);
   });
 
   it('les jours ouvrables gardent la mention « civils par défaut »', () => {
@@ -112,13 +112,13 @@ describe('registre des règles (04 §2)', () => {
 });
 
 describe('registre des événements (04 §3.3)', () => {
-  it('230 événements en vigueur, 121 avec au moins un consommateur, 109 de traçabilité', () => {
-    expect(EVENT_REGISTRY).toHaveLength(230);
+  it('237 événements en vigueur, 148 avec au moins un consommateur, 89 de traçabilité', () => {
+    expect(EVENT_REGISTRY).toHaveLength(237);
     const consumed = EVENT_REGISTRY.filter(
       (e) => e.declaredConsumers.length + e.announcedConsumers.length > 0,
     );
-    expect(consumed).toHaveLength(121);
-    expect(EVENT_REGISTRY.length - consumed.length).toBe(109);
+    expect(consumed).toHaveLength(148);
+    expect(EVENT_REGISTRY.length - consumed.length).toBe(89);
     // « 95 lignes portent des abonnements à ajouter (colonne 4) ».
     expect(EVENT_REGISTRY.filter((e) => e.announcedConsumers.length > 0)).toHaveLength(95);
   });
@@ -185,12 +185,12 @@ describe('lignes « Synthèse » (contrôle 4)', () => {
     const md = await readRegistryMarkdown();
     expect(lintRegistrySummaries(md)).toEqual([]);
     const { rules, events } = computeRegistrySummaries(md);
-    expect(rules).toMatchObject({ rows: 164, codes: 167, inForce: 158, dated: 151, actions: 1 });
+    expect(rules).toMatchObject({ rows: 167, codes: 170, inForce: 161, dated: 152, actions: 1 });
     expect(events).toEqual({
-      events: 230,
+      events: 237,
       retired: 1,
-      consumed: 121,
-      traceability: 109,
+      consumed: 148,
+      traceability: 89,
       announcedRows: 95,
     });
   });
@@ -198,15 +198,15 @@ describe('lignes « Synthèse » (contrôle 4)', () => {
   it('détecte une synthèse inexacte ou illisible', async () => {
     const md = await readRegistryMarkdown();
     const wrong = md
-      .replace('soit **151 règles datées**', 'soit **152 règles datées**')
-      .replace('M7 22 / 21 / 18', 'M7 22 / 21 / 19')
-      .replace('109 sont de traçabilité', '108 sont de traçabilité');
+      .replace('soit **152 règles datées**', 'soit **153 règles datées**')
+      .replace('M7 23 / 22 / 18', 'M7 23 / 22 / 19')
+      .replace('89 sont de traçabilité', '88 sont de traçabilité');
     const errors = lintRegistrySummaries(wrong).join('\n');
     expect(errors).toContain(
-      '[SUMMARY_MISMATCH] 04 §2 : règles datées = 152 écrit, 151 au tableau',
+      '[SUMMARY_MISMATCH] 04 §2 : règles datées = 153 écrit, 152 au tableau',
     );
-    expect(errors).toContain('[SUMMARY_MISMATCH] 04 §2 : M7 22 / 21 / 19 écrit, 22 / 21 / 18');
-    expect(errors).toContain('[SUMMARY_MISMATCH] 04 §3.3 : traçabilité = 108 écrit, 109');
+    expect(errors).toContain('[SUMMARY_MISMATCH] 04 §2 : M7 23 / 22 / 19 écrit, 23 / 22 / 18');
+    expect(errors).toContain('[SUMMARY_MISMATCH] 04 §3.3 : traçabilité = 88 écrit, 89');
     const unreadable = md
       .replace('1 action (pas de calcul)', 'une action')
       .replace('M0 10 / 6 / 6', 'M0 dix');
