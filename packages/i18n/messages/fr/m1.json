@@ -657,5 +657,45 @@
     "done": "Export terminé",
     "file": "Fichier",
     "sha256": "Empreinte SHA-256"
+  },
+  "dashboard": {
+    "title": "Tableau de bord de conformité",
+    "notReady": "Déclaration électronique non configurée : identifiants à obtenir du BGRPC de Canada Vigilance ({missing}).",
+    "from": "Début (jour 0)",
+    "to": "Fin (jour 0)",
+    "groupBy": "Regrouper par",
+    "apply": "Appliquer",
+    "groups": {
+      "month": "Mois",
+      "product": "Produit",
+      "din": "Présentation (DIN)",
+      "source": "Source",
+      "partner": "Partenaire",
+      "rule": "Règle"
+    },
+    "target": "Cible interne de déclaration à temps",
+    "dueJ5": "Échéances à J-5",
+    "dueJ2": "Échéances à J-2",
+    "openFollowUps": "Suivis ouverts",
+    "pregnancies": "Grossesses en suivi",
+    "controlled": "Cas de substances désignées",
+    "caption": "Respect des 15 jours par groupe",
+    "group": "Groupe",
+    "reportable": "Déclarables",
+    "onTime": "À temps",
+    "rate": "Taux",
+    "late": "En retard",
+    "median": "Délai médian jour 0 → soumission (j)",
+    "ackRejection": "Rejets d'ACK",
+    "causes": "Retards par cause",
+    "noLate": "Aucun retard.",
+    "lateDays": "{n} j de retard",
+    "causesNames": {
+      "partner": "Partenaire",
+      "internal": "Interne",
+      "technical": "Technique",
+      "ack_rejection": "Rejet d'ACK"
+    },
+    "channels": "Volume par canal"
   }
 }

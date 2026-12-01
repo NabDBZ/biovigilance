@@ -10,6 +10,7 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  complianceDashboardSchema,
   exportResultSchema,
   lineListingQuerySchema,
   partnerExchangeCreateBodySchema,
@@ -296,6 +297,17 @@ export const m1Api = {
     request('GET', '/exports/line-listing', exportResultSchema, {
       query: input(lineListingQuerySchema, query) as Record<string, string | undefined>,
     }),
+  compliance: (from: string, to: string, groupBy: string) =>
+    request('GET', '/dashboards/compliance', complianceDashboardSchema, {
+      query: { from, to, groupBy },
+    }),
+  /** `GET /dashboards/readiness` (hors catalogue `M1_ROUTES`, lot M1-31). */
+  readiness: () =>
+    request(
+      'GET',
+      '/dashboards/readiness',
+      z.object({ ready: z.boolean(), missing: z.array(z.string()), format: z.string() }),
+    ),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
       base: '/api/v1/m0',

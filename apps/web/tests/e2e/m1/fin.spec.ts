@@ -309,4 +309,57 @@ for (const locale of ['fr', 'en'] as const) {
     expect(calls.some((c) => c.includes('line-listing') && c.includes('serious=true'))).toBe(true);
     await expectNoAxeViolations(page);
   });
+
+  test(`@REQ-M1-035 @REQ-M1-018 tableau de bord (${locale}) : taux, causes, J-5 et J-2`, async ({
+    page,
+  }) => {
+    const calls = await mockFin(page, [
+      [
+        'GET',
+        '/dashboards/readiness',
+        { ready: false, missing: ['HC_CV_SENDER_ID'], format: 'R2' },
+      ],
+      [
+        'GET',
+        '/dashboards/compliance',
+        {
+          from: '2027-01-01',
+          to: '2027-03-31',
+          groupBy: 'month',
+          targetOnTimeRate: 1,
+          groups: [
+            {
+              key: '2027-03',
+              reportable: 4,
+              submittedOnTime: 3,
+              onTimeRate: 0.75,
+              late: 1,
+              medianDay0ToSubmissionDays: 8.5,
+              ackRejectionRate: 0.25,
+            },
+          ],
+          lateCauses: [{ cause: 'ack_rejection', count: 1, lateDays: 2 }],
+          dueSoon: { atJ5: 2, atJ2: 1 },
+          partnerTimeliness: [],
+          openFollowUps: 3,
+          pregnanciesInFollowUp: 1,
+          volumeByChannel: [{ channel: 'email', count: 5 }],
+          controlledSubstanceCases: 1,
+          specialSituations: [],
+          byRule: [],
+        },
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/dashboard`);
+    await expect(page.getByRole('heading', { level: 1, name: t.dashboard.title })).toBeVisible();
+    await expect(page.getByTestId('group-row')).toContainText('75 %');
+    await expect(page.getByTestId('due-j5')).toHaveText('2');
+    await expect(page.getByTestId('due-j2')).toHaveText('1');
+    await expect(page.getByTestId('causes')).toContainText('2');
+    await expect(page.getByTestId('readiness-warning')).toContainText('HC_CV_SENDER_ID');
+    await expectNoAxeViolations(page);
+    await page.getByRole('main').getByLabel(t.dashboard.groupBy).selectOption('rule');
+    await page.getByRole('button', { name: t.dashboard.apply }).click();
+    await expect.poll(() => calls.some((c) => c.includes('groupBy=rule'))).toBe(true);
+  });
 }

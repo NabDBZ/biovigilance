@@ -657,5 +657,45 @@
     "done": "Export complete",
     "file": "File",
     "sha256": "SHA-256 fingerprint"
+  },
+  "dashboard": {
+    "title": "Compliance dashboard",
+    "notReady": "Electronic reporting not configured: identifiers to obtain from the Canada Vigilance BGRPC ({missing}).",
+    "from": "Start (day 0)",
+    "to": "End (day 0)",
+    "groupBy": "Group by",
+    "apply": "Apply",
+    "groups": {
+      "month": "Month",
+      "product": "Product",
+      "din": "Presentation (DIN)",
+      "source": "Source",
+      "partner": "Partner",
+      "rule": "Rule"
+    },
+    "target": "Internal on-time target",
+    "dueJ5": "Due at D-5",
+    "dueJ2": "Due at D-2",
+    "openFollowUps": "Open follow-ups",
+    "pregnancies": "Pregnancies in follow-up",
+    "controlled": "Controlled-substance cases",
+    "caption": "15-day compliance by group",
+    "group": "Group",
+    "reportable": "Reportable",
+    "onTime": "On time",
+    "rate": "Rate",
+    "late": "Late",
+    "median": "Median day 0 → submission (d)",
+    "ackRejection": "ACK rejections",
+    "causes": "Delays by cause",
+    "noLate": "No delay.",
+    "lateDays": "{n} d late",
+    "causesNames": {
+      "partner": "Partner",
+      "internal": "Internal",
+      "technical": "Technical",
+      "ack_rejection": "ACK rejection"
+    },
+    "channels": "Volume by channel"
   }
 }

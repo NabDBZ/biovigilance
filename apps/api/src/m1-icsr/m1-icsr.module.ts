@@ -35,6 +35,7 @@ import {
 } from './intake/connectors/connectors.providers.js';
 import { partnerProviders, type M1PartnersConfig } from './partners/partner.providers.js';
 import { exportProviders, type M1ExportsConfig } from './exports/export.providers.js';
+import { DASHBOARD_PROVIDERS } from './dashboards/dashboard.providers.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 import { submissionProviders } from './submission/submission.providers.js';
 import type { M1SubmissionDeps } from './submission/submission.service.js';
@@ -119,6 +120,7 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...DASHBOARD_PROVIDERS,
       ...exportProviders(config.exports),
       ...partnerProviders(config.partners),
       ...connectorProviders(config.connectors),
