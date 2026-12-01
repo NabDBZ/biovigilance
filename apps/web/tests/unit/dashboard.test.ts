@@ -12,7 +12,7 @@ import {
 import { SHELL_WIDGETS, registerShellEntries } from '../../app/[locale]/(core)/_shell/entries';
 import { NavRegistry } from '../../app/[locale]/(core)/_shell/nav-registry';
 import { isRole, permissionsForRoles } from '../../app/[locale]/(core)/_shell/roles';
-import { allows, effectivePermissions } from '../../app/[locale]/(core)/_shell/session';
+import { allows, effectivePermissions, gateAllows } from '../../app/[locale]/(core)/_shell/session';
 import { WidgetRegistry } from '../../app/[locale]/(core)/_shell/widget-registry';
 import type { DeadlineView } from '../../app/[locale]/(core)/tasks/_lib/work-api';
 
@@ -154,5 +154,21 @@ describe('accueil par rôle', () => {
     expect(allows(p, [])).toBe(true);
     expect(allows(p, ['core.user.manage'])).toBe(false);
     expect(permissionsForRoles(['qa']).has('core.qa.dashboard')).toBe(true);
+  });
+});
+
+describe('accueil déconnecté : aucun widget sans session', () => {
+  it('un widget sans permission exigée (notifications) n’est rendu qu’avec une session ouverte', () => {
+    expect(gateAllows({ status: 'anonymous' }, [])).toBe(false);
+    expect(gateAllows({ status: 'loading' }, [])).toBe(false);
+    expect(gateAllows({ status: 'error' }, [])).toBe(false);
+    const ready = {
+      status: 'ready' as const,
+      me: {} as never,
+      permissions: new Set(['core.task.read']),
+    };
+    expect(gateAllows(ready, [])).toBe(true);
+    expect(gateAllows(ready, ['core.task.read'])).toBe(true);
+    expect(gateAllows(ready, ['core.user.manage'])).toBe(false);
   });
 });
