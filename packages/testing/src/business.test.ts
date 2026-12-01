@@ -364,6 +364,20 @@ describe('échéances (simulacre)', () => {
     expect(core.events.published('core.deadline.escalated').length).toBeGreaterThan(0);
   });
 
+  it('`offset_before` déjà passée dans une transaction ouverte : escalade sans blocage', async () => {
+    core.clock.set('2027-06-09T14:00:00.000Z');
+    const author = core.context({ actor: { kind: 'service', id: ADMIN, roles: [] } });
+    const v = await core.transaction(author, (tctx) =>
+      biz.deadlines.forModule('m4').schedule(tctx, {
+        rule: RULE_BEFORE.code,
+        entity: { module: 'm4', type: 'shortage', id: REVIEWER },
+        day0: '2027-06-20',
+      }),
+    );
+    expect(Date.parse(v.dueAt)).toBe(Date.parse('2027-06-09T14:00:00Z'));
+    expect(core.events.published('core.deadline.escalated').length).toBeGreaterThan(0);
+  });
+
   it('travailleur : missed, tâche de justification de retard, rappels publiés une fois', async () => {
     const m2 = biz.deadlines.forModule('m2');
     const v = await m2.schedule(ctx(), {

@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 320 / 320 (100.0 %)** ; par un test exécutable : 320 / 320 (100.0 %).
 - Tous REQ : couverts 342, en échec 0, Gherkin seul 0, non couverts 6 (dont 0 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1294.
+- Tests citant au moins un REQ : 1295.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -83,9 +83,9 @@ Aucun.
 | REQ-M0-048 | confirmé    | couvert         | 8 (5 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-049 | confirmé    | couvert         | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-050 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-051 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-051 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-052 | à confirmer | **non couvert** | 0             | —                     | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-053 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-053 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-054 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-055 | confirmé    | couvert         | 4 (2 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-056 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |

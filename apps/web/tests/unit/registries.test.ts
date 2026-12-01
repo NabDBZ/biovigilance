@@ -181,7 +181,7 @@ describe('entrées de la coquille', () => {
 
   it('filtre la navigation selon le rôle (permissions réelles de l’API)', () => {
     // L'employé ne voit aucun dossier réglementé : accueil et file de travail.
-    expect(visible('employee')).toEqual(['/', '/tasks']);
+    expect(visible('employee')).toEqual(['/', '/tasks', '/privacy']);
     // La direction lit l'homologation (M5), sans administration ni audit.
     expect(visible('executive_reader')).toContain('/registration');
     expect(visible('executive_reader')).not.toContain('/audit');

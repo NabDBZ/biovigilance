@@ -320,7 +320,7 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('INT-03 — D3, D4 et D5 sur la pile
       sentAt,
       proofs: [{ kind: 'eml', file: proofFile }],
     });
-    expect(recorded.status).toBe(200);
+    expect(recorded.status, JSON.stringify(recorded.body)).toBe(200);
   }
 
   type Deadline = { rule: string; status: string; metAt?: string };

@@ -66,6 +66,34 @@ export interface PlatformServicesOptions {
   blindIndexKey?: Uint8Array;
   /** Horloge (tests). */
   now?: () => Date;
+  /**
+   * Observateur des écritures d'audit (signaux Loi 25 : démasquages, exports) ; appelé après
+   * l'écriture, jamais bloquant, sans valeur PII.
+   */
+  onAudit?: AuditObserver;
+}
+
+/** Observateur d'une écriture d'audit. */
+export type AuditObserver = (
+  ctx: Parameters<AuditService['record']>[0],
+  input: Parameters<AuditService['record']>[1],
+) => void;
+
+/**
+ * Enveloppe un service d'audit : chaque `record` réussi est signalé à l'observateur. Une erreur de
+ * l'observateur est ignorée (la piste d'audit prime).
+ */
+export function observeAudit<T extends AuditService>(audit: T, observer: AuditObserver): T {
+  const record: AuditService['record'] = async (ctx, input) => {
+    const ref = await audit.record(ctx, input);
+    try {
+      observer(ctx, input);
+    } catch {
+      /* jamais bloquant */
+    }
+    return ref;
+  };
+  return Object.create(audit, { record: { value: record, enumerable: true } }) as T;
 }
 
 /** Services transverses réels. */
@@ -182,14 +210,23 @@ export function createPlatformServices(options: PlatformServicesOptions): Platfo
   });
   holder.audit = audit;
   const transactions = prismaTransactionRunner(options.db as never);
+  const observed = options.onAudit ? observeAudit(audit, options.onAudit) : audit;
   const pii = options.blindIndexKey
     ? new EnvelopePiiCrypto({
         encryption,
         blindIndex: new BlindIndexer(options.blindIndexKey),
         authz: options.authz,
-        audit: () => audit,
+        audit: () => observed,
         transactions,
       })
     : undefined;
-  return { audit, events, store, entityTypes, sealer, transactions, ...(pii ? { pii } : {}) };
+  return {
+    audit: observed,
+    events,
+    store,
+    entityTypes,
+    sealer,
+    transactions,
+    ...(pii ? { pii } : {}),
+  };
 }

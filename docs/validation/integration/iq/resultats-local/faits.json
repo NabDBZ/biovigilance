@@ -1,0 +1,63 @@
+{
+  "collectedAt": "2026-12-01T04:23:15.387Z",
+  "systemInfo": {
+    "application": {
+      "version": "1.0.0-rc.1",
+      "commitSha": "f3d69d49dbbaf358c0032b83e24a69c3c1c290db"
+    },
+    "migrations": [
+      "0001_core",
+      "20261129001301_m1_02_core",
+      "20261129001737_m1_03_clinical",
+      "20261129002408_m1_04_exchanges",
+      "20261129020000_m0_24_signed_version_immutable",
+      "20261129030000_m0_59c_contrats_d2",
+      "20261129100000_m6_01_init",
+      "20261129200000_m2_01_init",
+      "20261129200000_m5_01_init",
+      "20261129200000_m7_01_validation",
+      "20261129200100_m3_01_init",
+      "20261129200100_m4_01_imports",
+      "20261129200300_m3_03_strategy_soft_delete",
+      "20261129200300_m5_03_reference_status",
+      "20261129200400_m5_28_milestone_forecast_input",
+      "20261129200500_m4_05_complaints",
+      "20261129200500_m5_32_monthly_report_content",
+      "20261129200600_m4_06_hha",
+      "20261129200700_m4_07_recalls",
+      "20261129201000_m3_10_handoff",
+      "20261129201400_m3_14_period_summary",
+      "20261129201400_m4_14_rsd_incidents",
+      "20261129201450_m4_13_shortages",
+      "20261129201600_m4_16_rsd_destruction",
+      "20261129201700_m4_15_rsd_monthly",
+      "20261129210000_m2_03_schedule_approval",
+      "20261129210000_m7_02_quality",
+      "20261129220000_m7_03_privacy",
+      "20261130000000_m1_27_message_files",
+      "20261130010000_m0_29_disposal_purge",
+      "20261130010000_m4_10_returns",
+      "20261130020000_m2_15_foreign_watch_items",
+      "20261130300000_m6_17_transmission_artifact",
+      "20261201000000_m8_01_module_code",
+      "20261201010000_m6_27_rep_versions",
+      "20261201010000_m8_02_stats",
+      "20261201100000_m1_39_fin2_stores"
+    ],
+    "configHash": "158ea33c1a8a984c16339ec5859e6f6f53069bd846e785e631f058fa7fd75507",
+    "dataRegion": "canada-east-dev"
+  },
+  "deployedImages": {},
+  "serviceRegions": {
+    "database": "canada-east-dev"
+  },
+  "encryption": {
+    "databaseAtRest": false,
+    "objectStoreAtRest": false,
+    "tlsMinVersion": "none"
+  },
+  "backups": {
+    "enabled": false
+  },
+  "ntpOffsetMs": 2147483647
+}

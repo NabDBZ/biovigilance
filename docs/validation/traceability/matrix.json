@@ -2626,6 +2626,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m0-core/platform/privacy-security.test.ts::describe::montage confidentialité (REQ-M0-053, REQ-M0-051)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m0/securite.acceptance.test.ts::it::@REQ-M0-051 Scénario: Incident technique transmis à la qualité",
           "type": "acceptance",
           "executable": true,
@@ -2668,6 +2674,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m0-core/platform/privacy-security.test.ts::describe::montage confidentialité (REQ-M0-053, REQ-M0-051)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-053 Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
           "type": "acceptance",
@@ -16423,6 +16435,15 @@
     }
   ],
   "tests": [
+    {
+      "key": "apps/api/src/m0-core/platform/privacy-security.test.ts::describe::montage confidentialité (REQ-M0-053, REQ-M0-051)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m0-core/platform/privacy-security.test.ts",
+      "title": "montage confidentialité (REQ-M0-053, REQ-M0-051)",
+      "reqCodes": ["REQ-M0-051", "REQ-M0-053"]
+    },
     {
       "key": "apps/api/src/m1-icsr/cases/cases.test.ts::it::@REQ-M1-007 Interdiction de déclasser la gravité du déclarant (opinion de Biomed en H.4)",
       "type": "unit",

@@ -58,6 +58,8 @@ export const SHELL_NAV_ITEMS: readonly NavItemDef[] = [
     requiredPermission: 'core.referential.read',
     order: 50,
   },
+  // Page « Confidentialité » (E20) : ouverte à toute personne connectée.
+  { module: 'm0', href: '/privacy', labelKey: 'core.nav.privacy', order: 90 },
   // Entrée principale de chaque module : permission réelle de l'API lue par son écran principal
   // (INT-FINAL ; remplace les permissions provisoires `<m>.nav.view`).
   { module: 'm1', href: '/pv/cases', labelKey: 'm1.nav.main', requiredPermission: 'm1.case.read' },
