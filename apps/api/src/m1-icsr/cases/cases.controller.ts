@@ -237,8 +237,27 @@ export class CasesController {
     const { meddraVersion, ...rest } = raw;
     const input = intakeLinkBodySchema.parse(rest);
     const opts = linkBody.parse({ meddraVersion });
-    if (input.mode !== 'new_case')
-      fail('VALIDATION', 'link_mode_not_supported', { mode: input.mode });
+    if (input.mode === 'duplicate') {
+      // Une fusion se décide à deux personnes (`POST /duplicates/{id}/decision`, lot M1-18).
+      fail('VALIDATION', 'link_use_duplicate_decision');
+    }
+    if (input.mode === 'followup') {
+      const fu = await this.cases.linkFollowup(
+        toServiceContext(req),
+        id as UUID,
+        input.caseId as UUID,
+        input.significantNewInfo ?? false,
+        input.reason ?? 'followup',
+      );
+      return {
+        intakeId: id,
+        status: 'linked_followup',
+        caseId: fu.case.id,
+        caseNumber: fu.case.caseNumber,
+        versionNo: fu.version.versionNo,
+        versionKind: fu.version.kind,
+      };
+    }
     const st = await this.cases.createFromIntake(toServiceContext(req), id as UUID, {
       meddraVersion: opts.meddraVersion ?? DEFAULT_MEDDRA,
     });

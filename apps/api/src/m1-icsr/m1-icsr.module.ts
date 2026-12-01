@@ -23,6 +23,18 @@ import { intakeProviders, type M1IntakeConfig } from './intake/intake.providers.
 import { narrativeProviders } from './narrative/narrative.providers.js';
 import { aggregateProviders } from './aggregate/aggregate.controller.js';
 import type { ProductSubstanceResolver } from './aggregate/aggregate.service.js';
+import { LITERATURE_PROVIDERS } from './intake/literature/literature.providers.js';
+import { NULLIFICATION_PROVIDERS } from './nullification/nullification.providers.js';
+import { M4_BRIDGE_PROVIDERS } from './m4-bridge/m4-bridge.providers.js';
+import { duplicateProviders } from './duplicates/duplicates.providers.js';
+import type { DuplicateStore } from './duplicates/store.js';
+import { followUpProviders, type M1FollowUpConfig } from './followup/followup.providers.js';
+import {
+  connectorProviders,
+  type M1ConnectorsConfig,
+} from './intake/connectors/connectors.providers.js';
+import { partnerProviders, type M1PartnersConfig } from './partners/partner.providers.js';
+import { exportProviders, type M1ExportsConfig } from './exports/export.providers.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 import { submissionProviders } from './submission/submission.providers.js';
 import type { M1SubmissionDeps } from './submission/submission.service.js';
@@ -46,6 +58,16 @@ export interface M1IcsrModuleConfig {
   intake?: M1IntakeConfig;
   /** Soumission E2B (lot M1-27) : messages, client de M6, dépôt du XML, lecture des ACK. */
   submission?: M1SubmissionDeps;
+  /** Connecteurs de réception (lot M1-16) : fichiers importés, index de l'extrait CV (doublures). */
+  connectors?: M1ConnectorsConfig;
+  /** Partenaires et concédants (lot M1-29) : annuaire, `TransferGuard`, fichiers, rapports. */
+  partners?: M1PartnersConfig;
+  /** Exports CIOMS I et listes linéaires (lot M1-30) : rendu par M0 documents. */
+  exports?: M1ExportsConfig;
+  /** Suivis (lot M1-25) : dépôt des demandes et dépôt documentaire des lettres. */
+  followUps?: M1FollowUpConfig;
+  /** Doublons (lot M1-18) : dépôt des candidats (en mémoire si absent). */
+  duplicates?: DuplicateStore;
   /** Lecture agrégée (lot M1-32) : substances d'un produit (référentiel de M0). */
   aggregate?: { substancesOf?: ProductSubstanceResolver };
 }
@@ -97,6 +119,14 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...exportProviders(config.exports),
+      ...partnerProviders(config.partners),
+      ...connectorProviders(config.connectors),
+      ...followUpProviders(config.followUps),
+      ...duplicateProviders(config.duplicates),
+      ...M4_BRIDGE_PROVIDERS,
+      ...NULLIFICATION_PROVIDERS,
+      ...LITERATURE_PROVIDERS,
       ...aggregateProviders(config.aggregate?.substancesOf),
       ...(config.submission ? submissionProviders(config.submission) : []),
     ];

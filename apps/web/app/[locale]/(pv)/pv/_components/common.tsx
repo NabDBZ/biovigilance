@@ -68,6 +68,7 @@ const KNOWN_ERRORS = [
   'LOCKED',
   'NETWORK',
   'CONTRACT',
+  'TRANSFER_NOT_AUTHORIZED',
 ];
 
 /** Message d'erreur traduit. */
@@ -149,6 +150,11 @@ export function PvPage({ title, children }: { title: string; children: ReactNode
     ['/pv/intake', 'intake'],
     ['/pv/cases', 'cases'],
     ['/pv/acks', 'acks'],
+    ['/pv/literature', 'literature'],
+    ['/pv/duplicates', 'duplicates'],
+    ['/pv/imports', 'imports'],
+    ['/pv/partners', 'partners'],
+    ['/pv/exports', 'exports'],
   ];
   return (
     <div className="mx-auto max-w-6xl">

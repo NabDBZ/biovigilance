@@ -32,6 +32,7 @@ import {
 } from '@biovigil/contracts';
 import {
   icsrCaseSubmitted,
+  icsrCaseNullified,
   icsrMessageAcknowledged,
   icsrMessageGenerated,
   icsrMessageRejected,
@@ -216,14 +217,26 @@ export class IcsrSubmissionService {
       fail('VALIDATION', 'destination_not_supported', { destination: input.destination });
     const st = await this.cases.state(caseId, versionNo);
     if (!st.version.lockedAt) fail('INVALID_STATE', 'version_not_locked', { versionNo });
-    if (!['submission_pending', 'submission_rejected'].includes(st.case.status)) {
+    // Annulation (lot M1-28) : la version `nullification` se génère en `nullification_pending`,
+    // la décision de déclaration étant celle du cas déjà soumis.
+    const nullification = st.version.kind === 'nullification';
+    const allowed = nullification
+      ? ['nullification_pending']
+      : ['submission_pending', 'submission_rejected'];
+    if (!allowed.includes(st.case.status)) {
       fail('INVALID_STATE', 'case_not_submission_pending', { status: st.case.status });
     }
-    if (!st.sections.decisions.some((d) => d.required && d.destination === 'HC_CV')) {
+    if (
+      !nullification &&
+      !st.sections.decisions.some((d) => d.required && d.destination === 'HC_CV')
+    ) {
       fail('INVALID_STATE', 'not_reportable');
     }
     const previous = (await this.deps.messages.listForCase(caseId)).filter(
-      (m) => !m.supersededById && m.destination === 'HC_CV',
+      (m) =>
+        !m.supersededById &&
+        m.destination === 'HC_CV' &&
+        (m.reportKind === 'nullification') === nullification,
     );
     const blocking = previous.find((m) => !REPLACEABLE.includes(m.status));
     if (blocking)
@@ -674,6 +687,18 @@ export class IcsrSubmissionService {
             'acknowledged',
             `ACK ${batchCode}`,
           );
+        }
+        if (caseSt.case.status === 'nullification_pending' && m.reportKind === 'nullification') {
+          await this.cases.applySystemTransition(
+            tctx,
+            m.caseId,
+            'nullified',
+            `ACK ${batchCode} (annulation)`,
+          );
+          await publish(this.p, tctx, icsrCaseNullified, {
+            caseId: m.caseId,
+            reasonCode: 'nullification',
+          });
         }
         await publish(this.p, tctx, icsrMessageAcknowledged, {
           messageId: m.id,

@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 import type { RequestContext, UUID } from '@biovigil/contracts';
-import { M1_DEADLINE_RULES, M1_MANIFEST } from '@biovigil/contracts/m1';
+import { M1_DEADLINE_RULES, M1_MANIFEST, M1_NOTIFICATION_TEMPLATES } from '@biovigil/contracts/m1';
 import { FakeClock, createInMemoryCore, type InMemoryCore } from '@biovigil/testing';
 import { createInMemoryBusiness, type InMemoryBusiness } from '@biovigil/testing/business';
 import { InMemoryM1FlagSource, M1Flags } from '../common/flags.js';
@@ -46,6 +46,8 @@ export interface M1TestBed {
   scheduler: M1DeadlineScheduler;
   /** Contexte d'un acteur synthétique ayant ces rôles. */
   as(...roles: string[]): RequestContext;
+  /** Compte de service synthétique (permissions techniques attribuées, sans rôle humain). */
+  asService(...permissions: string[]): RequestContext;
 }
 
 /** Crée le banc d'essai (horloge fixée à `now`). */
@@ -56,7 +58,11 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
     manifests: [M1_MANIFEST],
     actor: { roles: ['pv_head'] },
   });
-  const biz = createInMemoryBusiness({ core, rules: M1_DEADLINE_RULES });
+  const biz = createInMemoryBusiness({
+    core,
+    rules: M1_DEADLINE_RULES,
+    notificationTemplates: M1_NOTIFICATION_TEMPLATES,
+  });
   const platform: M1Platform = {
     clock,
     transactions: core.transactions,
@@ -67,6 +73,7 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
     esign: biz.esign,
     deadlines: biz.deadlines.forModule('m1'),
     tasks: biz.tasks,
+    notifications: biz.notifications,
   };
   const onRollback = (tx: Parameters<typeof core.transactions.onRollback>[0], fn: () => void) =>
     core.transactions.onRollback(tx, fn);
@@ -98,11 +105,21 @@ export function createM1TestBed(now = '2027-03-04T15:00:00Z'): M1TestBed {
     rsi,
     triage,
     scheduler,
+    asService: (...permissions: string[]) => {
+      const ctx = core.context({ actor: { roles: [] } });
+      for (const perm of permissions) (ctx.actor.permissions as Set<string>).add(perm);
+      return ctx;
+    },
     as: (...roles: string[]) => {
       const key = roles.sort().join(',');
       let ctx = users.get(key);
       if (!ctx) {
-        ctx = core.context({ actor: { roles } });
+        ctx = core.context({
+          actor: {
+            roles,
+            id: `0190a000-0000-7000-8000-${(0xb000 + users.size).toString(16).padStart(12, '0')}` as UUID,
+          },
+        });
         core.authz.registerUser({
           userId: ctx.actor.id,
           displayName: `SYNTH ${key}`,

@@ -21,6 +21,7 @@ import {
   type EventBus,
   type EventDef,
   type JsonValue,
+  type NotificationService,
   type PiiCrypto,
   type RequestContext,
   type TaskService,
@@ -49,6 +50,8 @@ export interface M1Platform {
   deadlines: DeadlineService;
   /** Tâches (suivi d'un intake incomplet, tâches critiques). */
   tasks: TaskService;
+  /** Notifications (repli de l'alerte à M4, lot M1-33) ; facultatif. */
+  notifications?: NotificationService;
 }
 
 /** UUID v7 (horodatage ms + aléa), généré côté application (QO-69). */
