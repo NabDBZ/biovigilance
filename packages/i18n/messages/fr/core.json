@@ -412,7 +412,7 @@
       "product": "Produit rattaché (facultatif)",
       "productNone": "Aucun",
       "plan": {
-        "legend": "Plan de signature",
+        "legend": "3. Circuit de signature",
         "hint": "Étapes signées dans l’ordre après la soumission en revue. Le rédacteur ne peut pas réviser ni approuver son propre document.",
         "step": "Étape {order}",
         "meaning": "Signification de l’étape {order}",
@@ -422,7 +422,16 @@
       },
       "submit": "Créer le brouillon",
       "creating": "Création…",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "sections": {
+        "start": "1. Point de départ",
+        "startHint": "Partez d'un gabarit signé (recommandé) ou d'une page blanche.",
+        "identity": "2. Identification",
+        "identityHint": "Ces informations permettent de retrouver et de classer le document."
+      },
+      "required": "obligatoire",
+      "classificationHelpLabel": "Qu'est-ce que le code de classement ?",
+      "classificationHelp": "Le code du plan de classement de Biomed (par exemple « CORE-SOP ») : il détermine où le document est rangé et combien de temps il est conservé."
     },
     "detail": {
       "title": "{number} — {title}",
@@ -602,7 +611,8 @@
         "reason": "Motif du rejet",
         "reasonHint": "Le document revient à l’état de brouillon et ses signatures sont invalidées.",
         "submit": "Rejeter la version",
-        "done": "Version rejetée et renvoyée en brouillon."
+        "done": "Version rejetée et renvoyée en brouillon.",
+        "intro": "Si le document ne peut pas être signé tel quel, renvoyez-le à son auteur en expliquant pourquoi."
       },
       "callback": {
         "title": "Retour de la réauthentification",
@@ -614,7 +624,14 @@
         "signedBy": "Signé par {name} le {date}",
         "hash": "Hachage signé : {hash}",
         "failed": "La signature n’a pas été appliquée."
-      }
+      },
+      "steps": {
+        "label": "Étapes de la signature",
+        "check": "Vérifier ce que vous signez",
+        "reauth": "Confirmer votre identité",
+        "done": "Signature apposée"
+      },
+      "declarationTitle": "Votre signature vous engage"
     },
     "compare": {
       "title": "Comparaison des versions : {title}",
@@ -1020,7 +1037,8 @@
       "emptyHint": "Choisissez un autre état dans le filtre pour voir d'autres échéances.",
       "emptyOpenHint": "Aucune échéance ouverte : tout est à jour.",
       "day0HelpLabel": "Qu'est-ce que le jour 0 ?",
-      "day0Help": "Le jour 0 est la date où Biomed (ou son mandataire) a eu connaissance de l'information. Il ne compte pas : le délai commence le lendemain et se termine à 23 h 59, heure de l'Est."
+      "day0Help": "Le jour 0 est la date où Biomed (ou son mandataire) a eu connaissance de l'information. Il ne compte pas : le délai commence le lendemain et se termine à 23 h 59, heure de l'Est.",
+      "genericRule": "Échéance réglementaire — {module}"
     },
     "notifications": {
       "title": "Notifications",
@@ -1251,7 +1269,11 @@
     "global": {
       "label": "Recherche globale",
       "placeholder": "Rechercher (Ctrl+K)"
-    }
+    },
+    "placeholder": "Un mot, un numéro de document ou de cas, un DIN…",
+    "refine": "Affiner la recherche (DIN, langue, tri)",
+    "emptyHint": "Tapez un mot dans la barre ci-dessus, puis appuyez sur Entrée. Les résultats tiennent compte de vos droits d'accès.",
+    "noResultsHint": "Essayez un mot plus court ou plus général, ou décochez des filtres à gauche."
   },
   "referentials": {
     "title": "Référentiels",

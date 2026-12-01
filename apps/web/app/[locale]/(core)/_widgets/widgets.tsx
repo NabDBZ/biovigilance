@@ -348,6 +348,8 @@ function Indicator({
 }) {
   const shown: Tone = failed ? 'danger' : tone;
   const Icon = TONE_ICONS[shown];
+  // Les chiffres s'affichent en grand ; une phrase (« Jamais effectuée », une date) reste lisible.
+  const numeric = /^[\d\s\u00a0\u202f%,.]+$/.test(value);
   return (
     <div
       className={cn(
@@ -358,7 +360,7 @@ function Indicator({
       <dt className="text-sm font-semibold text-muted-foreground">{label}</dt>
       <dd
         className={cn(
-          'font-display text-2xl font-semibold tabular-nums',
+          numeric ? 'font-display text-3xl font-semibold tabular-nums' : 'text-lg font-semibold',
           shown === 'neutral' ? 'text-primary-strong' : TONE_STRONG[shown],
         )}
         data-testid={testId}

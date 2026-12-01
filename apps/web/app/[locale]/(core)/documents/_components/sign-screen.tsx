@@ -1,6 +1,21 @@
 'use client';
 
-import { Button, Card, CardContent, CardHeader, CardTitle } from '@biovigil/ui';
+import {
+  Button,
+  buttonClasses,
+  Callout,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  FormField,
+  ICON_PROPS,
+  LoadingState,
+  PageHeader,
+  StepIndicator,
+} from '@biovigil/ui';
+import { ArrowLeft, ShieldCheck, Signature, Undo2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { Link, useRouter } from '../../../../../i18n/navigation';
@@ -8,7 +23,7 @@ import { documentsApi, findVersion } from '../_lib/api-client';
 import { canSignStep, nextPendingStep, shortHash } from '../_lib/progress';
 import { saveSignContext } from '../_lib/sign-context';
 import { ErrorAlert, Loading, useApi, useDateTime } from './common';
-import { fieldClass, hintClass, labelClass } from './form';
+import { fieldClass, hintClass } from './form';
 
 /**
  * Écran E9 « Signature » (manifestation, REQ-M0-031 ; réauthentification, REQ-M0-032) :
@@ -80,44 +95,54 @@ export function SignScreen({ documentId, versionId }: { documentId: string; vers
   const c = challenge.data;
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <Link href={`/documents/${d.id}`} className="text-sm">
-          {t('common.backToDocument')}
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">{t('sign.title')}</h1>
-        <p className="text-muted-foreground">{t('sign.intro')}</p>
-      </div>
+      <Link
+        href={`/documents/${d.id}`}
+        className={buttonClasses('ghost', 'sm', '-ml-3 self-start')}
+      >
+        <ArrowLeft {...ICON_PROPS} />
+        {t('common.backToDocument')}
+      </Link>
+      <PageHeader title={t('sign.title')} description={t('sign.intro')} />
+      <StepIndicator
+        label={t('sign.steps.label')}
+        steps={[
+          { id: 'check', label: t('sign.steps.check') },
+          { id: 'reauth', label: t('sign.steps.reauth') },
+          { id: 'done', label: t('sign.steps.done') },
+        ]}
+        current={0}
+        srCompleted={t('detail.progress.srCompleted')}
+        srCurrent={t('detail.progress.srCurrent')}
+      />
 
-      {!signable ? (
-        <p className="rounded-md border border-border bg-muted px-4 py-3 text-sm">
-          {t('sign.notSignable')}
-        </p>
-      ) : null}
+      {!signable ? <Callout tone="info">{t('sign.notSignable')}</Callout> : null}
       {challenge.error ? <ErrorAlert error={challenge.error} /> : null}
       {signable && challenge.loading ? (
-        <p role="status" className="text-sm text-muted-foreground">
-          {t('sign.preparing')}
-        </p>
+        <LoadingState label={t('sign.preparing')} size="block" />
       ) : null}
 
       {c && version ? (
         <Card aria-labelledby={`${id}-manifestation`} data-testid="signature-manifestation">
-          <CardHeader>
+          <CardHeader icon={<Signature {...ICON_PROPS} />}>
             <CardTitle id={`${id}-manifestation`}>{t('sign.manifestation')}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <dl className="grid grid-cols-1 gap-x-4 gap-y-3 text-sm sm:grid-cols-[minmax(10rem,auto)_1fr]">
-              <dt className="font-medium text-muted-foreground">{t('sign.meaning')}</dt>
-              <dd data-testid="sign-meaning" data-meaning={c.meaning}>
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[minmax(11rem,auto)_1fr] [&>dt]:text-sm [&>dt]:font-semibold [&>dd]:border-b [&>dd]:border-border [&>dd]:pb-3 sm:[&>dt]:border-b sm:[&>dt]:border-border sm:[&>dt]:pb-3">
+              <dt className="text-muted-foreground">{t('sign.meaning')}</dt>
+              <dd
+                data-testid="sign-meaning"
+                data-meaning={c.meaning}
+                className="font-semibold text-primary-strong"
+              >
                 {t(`common.meanings.${c.meaning}`)}
               </dd>
-              <dt className="font-medium text-muted-foreground">{t('sign.statement')}</dt>
+              <dt className="text-muted-foreground">{t('sign.statement')}</dt>
               <dd data-testid="sign-statement">
                 {locale === 'en' ? c.statement.en : c.statement.fr}
               </dd>
-              <dt className="font-medium text-muted-foreground">{t('sign.printedName')}</dt>
+              <dt className="text-muted-foreground">{t('sign.printedName')}</dt>
               <dd data-testid="sign-printed-name">{me.data.displayName}</dd>
-              <dt className="font-medium text-muted-foreground">{t('sign.target')}</dt>
+              <dt className="text-muted-foreground">{t('sign.target')}</dt>
               <dd data-testid="sign-target">
                 {t('sign.targetValue', {
                   number: d.number,
@@ -125,22 +150,25 @@ export function SignScreen({ documentId, versionId }: { documentId: string; vers
                   title: d.title,
                 })}
               </dd>
-              <dt className="font-medium text-muted-foreground">{t('sign.hash')}</dt>
+              <dt className="text-muted-foreground">{t('sign.hash')}</dt>
               <dd className="flex flex-col gap-1">
-                <code data-testid="sign-hash" className="break-all font-mono">
+                <code data-testid="sign-hash" className="break-all font-mono text-sm">
                   {c.targetHash}
                 </code>
-                <span className="text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {t('sign.hashShort', { hash: shortHash(c.targetHash) })}
                 </span>
               </dd>
-              <dt className="font-medium text-muted-foreground">{t('sign.expires')}</dt>
+              <dt className="text-muted-foreground">{t('sign.expires')}</dt>
               <dd>{format(c.expiresAt)}</dd>
             </dl>
-            <p className="rounded-md bg-muted px-4 py-3 text-sm">{t('sign.declaration')}</p>
+            <Callout tone="warning" title={t('sign.declarationTitle')}>
+              {t('sign.declaration')}
+            </Callout>
             <div className="flex flex-col gap-2">
               <div>
-                <Button onClick={reauthenticate} aria-describedby={`${id}-reauth-hint`}>
+                <Button size="lg" onClick={reauthenticate} aria-describedby={`${id}-reauth-hint`}>
+                  <ShieldCheck {...ICON_PROPS} />
                   {t('sign.reauth')}
                 </Button>
               </div>
@@ -154,8 +182,9 @@ export function SignScreen({ documentId, versionId }: { documentId: string; vers
 
       {canReject ? (
         <Card aria-labelledby={`${id}-reject`}>
-          <CardHeader>
+          <CardHeader icon={<Undo2 {...ICON_PROPS} />}>
             <CardTitle id={`${id}-reject`}>{t('sign.reject.legend')}</CardTitle>
+            <CardDescription>{t('sign.reject.intro')}</CardDescription>
           </CardHeader>
           <CardContent>
             <form
@@ -166,21 +195,21 @@ export function SignScreen({ documentId, versionId }: { documentId: string; vers
               }}
             >
               {rejectError ? <ErrorAlert error={rejectError} /> : null}
-              <label htmlFor={`${id}-reason`} className={labelClass}>
-                {t('sign.reject.reason')}
-              </label>
-              <textarea
+              <FormField
                 id={`${id}-reason`}
-                className={fieldClass}
-                rows={3}
-                required
-                aria-describedby={`${id}-reason-hint`}
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-              />
-              <p id={`${id}-reason-hint`} className={hintClass}>
-                {t('sign.reject.reasonHint')}
-              </p>
+                label={t('sign.reject.reason')}
+                hint={t('sign.reject.reasonHint')}
+              >
+                <textarea
+                  id={`${id}-reason`}
+                  className={fieldClass}
+                  rows={3}
+                  required
+                  aria-describedby={`${id}-reason-hint`}
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                />
+              </FormField>
               <div>
                 <Button type="submit" variant="danger" disabled={rejecting || !reason.trim()}>
                   {t('sign.reject.submit')}

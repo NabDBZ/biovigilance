@@ -412,7 +412,7 @@
       "product": "Linked product (optional)",
       "productNone": "None",
       "plan": {
-        "legend": "Signature plan",
+        "legend": "3. Signature route",
         "hint": "Steps signed in order after submission for review. The author cannot review or approve their own document.",
         "step": "Step {order}",
         "meaning": "Meaning of step {order}",
@@ -422,7 +422,16 @@
       },
       "submit": "Create the draft",
       "creating": "Creating…",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "sections": {
+        "start": "1. Starting point",
+        "startHint": "Start from a signed template (recommended) or a blank page.",
+        "identity": "2. Identification",
+        "identityHint": "This information is used to find and file the document."
+      },
+      "required": "required",
+      "classificationHelpLabel": "What is the classification code?",
+      "classificationHelp": "The code from Biomed's filing plan (for example “CORE-SOP”): it decides where the document is filed and how long it is kept."
     },
     "detail": {
       "title": "{number} — {title}",
@@ -602,7 +611,8 @@
         "reason": "Reason for rejection",
         "reasonHint": "The document returns to draft and its signatures are invalidated.",
         "submit": "Reject the version",
-        "done": "Version rejected and returned to draft."
+        "done": "Version rejected and returned to draft.",
+        "intro": "If the document cannot be signed as is, send it back to its author and explain why."
       },
       "callback": {
         "title": "Back from re-authentication",
@@ -614,7 +624,14 @@
         "signedBy": "Signed by {name} on {date}",
         "hash": "Signed hash: {hash}",
         "failed": "The signature was not applied."
-      }
+      },
+      "steps": {
+        "label": "Signature steps",
+        "check": "Check what you sign",
+        "reauth": "Confirm your identity",
+        "done": "Signature applied"
+      },
+      "declarationTitle": "Your signature is binding"
     },
     "compare": {
       "title": "Version comparison: {title}",
@@ -1020,7 +1037,8 @@
       "emptyHint": "Choose another status in the filter to see other deadlines.",
       "emptyOpenHint": "No open deadline: everything is up to date.",
       "day0HelpLabel": "What is day 0?",
-      "day0Help": "Day 0 is the date Biomed (or its agent) became aware of the information. It does not count: the period starts the next day and ends at 11:59 p.m. Eastern time."
+      "day0Help": "Day 0 is the date Biomed (or its agent) became aware of the information. It does not count: the period starts the next day and ends at 11:59 p.m. Eastern time.",
+      "genericRule": "Regulatory deadline — {module}"
     },
     "notifications": {
       "title": "Notifications",
@@ -1251,7 +1269,11 @@
     "global": {
       "label": "Global search",
       "placeholder": "Search (Ctrl+K)"
-    }
+    },
+    "placeholder": "A word, a document or case number, a DIN…",
+    "refine": "Refine the search (DIN, language, sort)",
+    "emptyHint": "Type a word in the bar above, then press Enter. Results respect your access rights.",
+    "noResultsHint": "Try a shorter or more general word, or clear filters on the left."
   },
   "referentials": {
     "title": "Reference data",

@@ -34,14 +34,24 @@ import {
   type DeadlineRule,
   type DeadlineView,
 } from '../../tasks/_lib/work-api';
+import { moduleOfRule } from '../../_widgets/indicators';
 
-/** Titre traduit d'une règle (clé `titleKey` du manifeste), sinon son code. */
+/**
+ * Titre en clair d'une règle : clé `titleKey` du manifeste, sinon libellé du module propriétaire
+ * (`m2.rules.M2_…`), sinon « Échéance réglementaire (module) » — jamais le code brut.
+ */
 function useRuleTitle(rules: readonly DeadlineRule[] | undefined) {
   const t = useTranslations();
+  const td = useTranslations('core.work.deadlines');
+  const moduleName = useModuleName();
   const byCode = useMemo(() => new Map((rules ?? []).map((r) => [r.code, r])), [rules]);
   return (code: string) => {
     const key = byCode.get(code)?.titleKey;
-    return key && t.has(key as never) ? t(key as never) : code;
+    if (key && t.has(key as never)) return t(key as never);
+    const owner = moduleOfRule(code);
+    const moduleKey = owner && owner !== 'm0' ? `${owner}.rules.${code}` : undefined;
+    if (moduleKey && t.has(moduleKey as never)) return t(moduleKey as never);
+    return td('genericRule', { module: moduleName(owner ?? 'm0') });
   };
 }
 

@@ -8,6 +8,8 @@ export interface FilterBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   label: string;
   /** Actions des filtres (« Réinitialiser », « Rechercher »), alignées en bas à droite. */
   actions?: ReactNode;
+  /** Champ de recherche principal, sur toute la largeur au-dessus des filtres. */
+  search?: ReactNode;
   /** Résumé du résultat (« 12 tâches »), annoncé poliment aux lecteurs d'écran. */
   summary?: ReactNode;
 }
@@ -19,6 +21,7 @@ export interface FilterBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
 export function FilterBar({
   label,
   actions,
+  search,
   summary,
   className,
   children,
@@ -41,10 +44,11 @@ export function FilterBar({
         <SlidersHorizontal {...ICON_PROPS} className="size-4" />
         {label}
       </p>
-      <div className="flex flex-wrap items-end gap-x-4 gap-y-3 [&>*]:min-w-48 [&>*]:flex-1 sm:[&>*]:max-w-72">
-        {children}
+      {search}
+      <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+        <div className="contents [&>*]:min-w-48 [&>*]:flex-1 sm:[&>*]:max-w-72">{children}</div>
         {actions ? (
-          <div className="flex !max-w-none flex-none flex-wrap items-center gap-2">{actions}</div>
+          <div className="flex flex-none flex-wrap items-center gap-2">{actions}</div>
         ) : null}
       </div>
       {summary !== undefined ? (

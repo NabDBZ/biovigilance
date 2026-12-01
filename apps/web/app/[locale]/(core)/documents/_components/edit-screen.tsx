@@ -7,12 +7,11 @@ import {
   type EditorLabels,
   type ToolbarIcons,
 } from '@biovigil/documents/editor/react';
-import { Badge, Button, buttonClasses, Dialog, ICON_PROPS, PageHeader } from '@biovigil/ui';
+import { Button, buttonClasses, Dialog, ICON_PROPS, PageHeader } from '@biovigil/ui';
 import {
   ArrowLeft,
   Bold,
   Columns3,
-  FilePen,
   Heading1,
   Heading2,
   Heading3,
@@ -40,7 +39,7 @@ import { Link, useRouter } from '../../../../../i18n/navigation';
 import { ApiError, documentsApi, type DocumentView, type VersionContent } from '../_lib/api-client';
 import { isEditable, isLocked } from '../_lib/progress';
 import { useSession } from '../../_shell/session';
-import { ErrorAlert, Loading, useApi, useDateTime } from './common';
+import { ErrorAlert, Loading, useApi, useDateTime, VersionStatusBadge } from './common';
 import { LockedNotice, PlanTable } from './document-detail';
 
 /** Icônes de la barre d'outils de l'éditeur (regroupée et iconifiée, info-bulles). */
@@ -218,12 +217,9 @@ function EditorView({
             <span>{t('edit.metadata', { number: doc.number, version: version.version })}</span>
             <span className="flex items-center gap-2">
               <span>{t('edit.statusLabel')}</span>
-              <Badge
-                tone={editable ? 'neutral' : 'info'}
-                icon={<FilePen {...ICON_PROPS} className="size-4" />}
-              >
-                <strong data-testid="version-status">{status}</strong>
-              </Badge>
+              <span data-testid="version-status">
+                <VersionStatusBadge status={version.status} />
+              </span>
             </span>
           </span>
         }

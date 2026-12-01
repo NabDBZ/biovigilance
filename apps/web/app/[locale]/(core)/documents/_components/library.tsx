@@ -96,6 +96,24 @@ export function Library() {
           summary={
             <span data-testid="library-count">{t('library.results', { count: shown.length })}</span>
           }
+          search={
+            <FormField id={`${id}-q`} label={t('library.filters.search')}>
+              <span className="relative flex items-center">
+                <Search
+                  {...ICON_PROPS}
+                  className="pointer-events-none absolute left-3 size-5 text-muted-foreground"
+                />
+                <input
+                  id={`${id}-q`}
+                  type="search"
+                  className={`${fieldClass} pl-10`}
+                  placeholder={t('library.filters.searchPlaceholder')}
+                  value={filters.q}
+                  onChange={(e) => set('q', e.target.value)}
+                />
+              </span>
+            </FormField>
+          }
           actions={
             <Button variant="ghost" onClick={() => setFilters(EMPTY_FILTERS)}>
               <RotateCcw {...ICON_PROPS} />
@@ -103,26 +121,6 @@ export function Library() {
             </Button>
           }
         >
-          <FormField
-            id={`${id}-q`}
-            label={t('library.filters.search')}
-            className="!max-w-none basis-full"
-          >
-            <span className="relative flex items-center">
-              <Search
-                {...ICON_PROPS}
-                className="pointer-events-none absolute left-3 size-5 text-muted-foreground"
-              />
-              <input
-                id={`${id}-q`}
-                type="search"
-                className={`${fieldClass} pl-10`}
-                placeholder={t('library.filters.searchPlaceholder')}
-                value={filters.q}
-                onChange={(e) => set('q', e.target.value)}
-              />
-            </span>
-          </FormField>
           <FilterSelect
             id={`${id}-type`}
             label={t('library.filters.type')}
