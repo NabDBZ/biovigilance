@@ -2,8 +2,10 @@
 
 import type { DocumentVersionStatus } from '@biovigil/contracts';
 import {
+  Callout,
   Countdown,
   DISPLAY_TIME_ZONE,
+  LoadingState,
   StatusBadge,
   type CountdownInfo,
   type DossierStatus,
@@ -82,25 +84,16 @@ export function ErrorAlert({ error, children }: { error: unknown; children?: Rea
     ? t(code as KnownError)
     : t('generic', { code });
   return (
-    <div
-      role="alert"
-      data-error-code={code}
-      className="rounded-md border border-danger bg-danger-soft px-4 py-3 text-sm text-foreground"
-    >
-      <p>{message}</p>
+    <Callout tone="danger" role="alert" data-error-code={code} title={message}>
       {children}
-    </div>
+    </Callout>
   );
 }
 
 /** Indicateur de chargement (région vivante polie). */
 export function Loading() {
   const t = useTranslations('core.documents.common');
-  return (
-    <p role="status" className="text-sm text-muted-foreground">
-      {t('loading')}
-    </p>
-  );
+  return <LoadingState label={t('loading')} />;
 }
 
 const STATUS_TO_DOSSIER: Record<DocumentVersionStatus, DossierStatus> = {
@@ -157,4 +150,19 @@ export function DeadlineCountdown({ dueAt }: { dueAt: string }) {
     };
   };
   return <Countdown dueAt={dueAt} labels={labels} />;
+}
+
+/**
+ * Confirmation d'une action réussie (région vivante polie, masquée tant qu'elle est vide) :
+ * encadré vert avec icône, texte en clair.
+ */
+export function SuccessNotice({ children }: { children?: React.ReactNode }) {
+  return (
+    <p
+      role="status"
+      className="flex items-center gap-2 rounded-md border border-success/30 border-l-4 border-l-success bg-success-soft px-4 py-2.5 font-semibold text-success empty:hidden"
+    >
+      {children}
+    </p>
+  );
 }

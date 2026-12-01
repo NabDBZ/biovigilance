@@ -133,28 +133,41 @@
     },
     "deadlines": {
       "title": "Upcoming deadlines",
-      "description": "Open deadlines due within 5 days, overdue included",
-      "empty": "No deadline in the next 5 days."
+      "description": "What falls due within the next 5 days, overdue items included.",
+      "empty": "No deadline in the next 5 days.",
+      "emptyHint": "You are up to date: nothing falls due this week.",
+      "signatureStep": "A document signature is expected",
+      "dueOn": "Due {date}"
     },
     "toSign": {
       "title": "Documents to review or sign",
-      "description": "Signature steps assigned to you",
+      "description": "Documents waiting for your review or signature.",
       "empty": "No document awaiting your signature.",
-      "item": "{number} — {title}"
+      "item": "{number} — {title}",
+      "emptyHint": "When someone asks for your signature, the document will appear here.",
+      "itemDetail": "Document {number}",
+      "open": "All documents"
     },
     "notifications": {
       "title": "Notifications",
       "unread": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}",
-      "open": "Open the inbox"
+      "open": "Open my notifications",
+      "description": "Messages you have not read yet.",
+      "emptyTitle": "You have read everything.",
+      "emptyHint": "New messages will appear here."
     },
     "recent": {
       "title": "Recent documents",
       "empty": "No documents.",
-      "item": "{number} — {title}"
+      "item": "{number} — {title}",
+      "description": "The latest documents created or changed.",
+      "emptyHint": "Create a first document from the library.",
+      "itemDetail": "Document {number}",
+      "open": "Open the library"
     },
     "qa": {
       "title": "Quality assurance indicators",
-      "description": "Deadline compliance and control points",
+      "description": "Deadline compliance and data safety checks.",
       "compliance30": "Compliance rate (30 days)",
       "compliance90": "Compliance rate (90 days)",
       "pendingSignatures": "Signatures pending for more than 3 days",
@@ -172,8 +185,8 @@
     }
   },
   "countdown": {
-    "remaining": "D-{days}",
-    "dueToday": "D0",
+    "remaining": "In {days, plural, one {# day} other {# days}}",
+    "dueToday": "Today",
     "overdue": "Overdue",
     "srRemaining": "{days, plural, one {# day} other {# days}} left before the {date} deadline",
     "srDueToday": "Due today, {date}",
@@ -349,7 +362,7 @@
     },
     "library": {
       "title": "Document library",
-      "intro": "Native and imported documents, with their status and current version.",
+      "intro": "All Biomed procedures, letters and templates. Find a document by its title or number, or create a new one.",
       "newDocument": "New document",
       "filters": {
         "legend": "Filter documents",
@@ -360,7 +373,9 @@
         "din": "DIN",
         "language": "Language",
         "all": "All",
-        "reset": "Reset filters"
+        "reset": "Reset filters",
+        "searchPlaceholder": "Title or number, for example “procedure”",
+        "dinHint": "Choose a product first."
       },
       "results": "{count, plural, =0 {No documents} one {# document} other {# documents}}",
       "table": {
@@ -373,7 +388,10 @@
         "language": "Language"
       },
       "empty": "No document matches the filters.",
-      "dinOption": "{din} — {strength}"
+      "dinOption": "{din} — {strength}",
+      "resultsLabel": "Library results",
+      "emptyHint": "The library is empty. Create a first document to get started.",
+      "emptyFilteredHint": "Check the spelling or clear the filters to see all documents."
     },
     "create": {
       "title": "New document",
@@ -436,7 +454,14 @@
           "sign": "“{meaning}” signature",
           "render": "PDF/A rendering and locking",
           "none": "None: version locked"
-        }
+        },
+        "steps": {
+          "draft": "Drafting",
+          "locked": "Locked"
+        },
+        "stepsLabel": "Version progress",
+        "srCompleted": "completed",
+        "srCurrent": "current step"
       },
       "actions": {
         "edit": "Edit the draft",
@@ -552,7 +577,8 @@
         "intro": "The content will be frozen: merge fields are resolved and frozen, the SHA-256 hash is computed and the signature steps below are created.",
         "confirm": "Confirm submission",
         "cancel": "Cancel"
-      }
+      },
+      "hint": "Write your text, save often, then submit the document for review when it is ready."
     },
     "sign": {
       "title": "Electronic signature",
@@ -777,6 +803,14 @@
       "meta": "by {author}, {at}",
       "modeOn": "Track changes: on",
       "modeOff": "Track changes: off"
+    },
+    "toolbarGroups": {
+      "text": "Text formatting",
+      "blocks": "Headings and paragraphs",
+      "lists": "Lists and quotes",
+      "table": "Table",
+      "insert": "Insert",
+      "history": "Undo and redo"
     }
   },
   "deadlines": {
@@ -898,7 +932,7 @@
     },
     "tasks": {
       "title": "Work queue",
-      "intro": "Your tasks and your roles' queues, sorted by regulatory due date (Eastern time).",
+      "intro": "Everything expected from you, most urgent first. Take a task to work on it, then mark it done.",
       "tabsLabel": "Work queue views",
       "tabs": {
         "mine": "My tasks",
@@ -908,7 +942,21 @@
       "filterModule": "Module",
       "filterPriority": "Priority",
       "caption": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
-      "empty": "No tasks in this view."
+      "empty": "Nothing to do in this view.",
+      "filtersLabel": "Filter tasks",
+      "resetFilters": "Clear filters",
+      "emptyFiltered": "No task matches these filters.",
+      "emptyFilteredHint": "Try “All” for the module or priority, or clear the filters.",
+      "tabHints": {
+        "mine": "Tasks assigned to you personally.",
+        "roles": "Your teams' tasks that nobody has taken yet: take one to handle it.",
+        "overdue": "Tasks past their due date: handle these first."
+      },
+      "emptyHints": {
+        "mine": "You are up to date. Check “My role queues” to help your team.",
+        "roles": "Nobody in your teams is waiting for help right now.",
+        "overdue": "Good news: no task is overdue."
+      }
     },
     "today": {
       "overdueCount": "{count, plural, =0 {No overdue tasks} one {# overdue task} other {# overdue tasks}}",
@@ -917,7 +965,7 @@
     },
     "deadlines": {
       "title": "Deadlines",
-      "intro": "Deadlines computed by the deadline engine (day 0 not counted, end of day, Eastern time).",
+      "intro": "Regulatory due dates, the nearest first. Click a deadline to see where it comes from.",
       "filterStatus": "Status",
       "statuses": {
         "open": "Open",
@@ -927,9 +975,9 @@
         "superseded": "Superseded"
       },
       "caption": "{count, plural, =0 {No deadlines} one {# deadline} other {# deadlines}}",
-      "empty": "No deadlines for this filter.",
+      "empty": "No deadline for this filter.",
       "rule": "Rule",
-      "entity": "Entity",
+      "entity": "Related record",
       "day0": "Day 0",
       "dueAt": "Due",
       "escalation": "Escalation",
@@ -964,11 +1012,19 @@
         "result": "Computed due date: {date}",
         "reminders": "Reminders"
       },
-      "versionShort": "v{version}"
+      "versionShort": "v{version}",
+      "filtersLabel": "Filter deadlines",
+      "what": "What is expected",
+      "reference": "Ref. …{id}",
+      "technicalCode": "Technical code (for support)",
+      "emptyHint": "Choose another status in the filter to see other deadlines.",
+      "emptyOpenHint": "No open deadline: everything is up to date.",
+      "day0HelpLabel": "What is day 0?",
+      "day0Help": "Day 0 is the date Biomed (or its agent) became aware of the information. It does not count: the period starts the next day and ends at 11:59 p.m. Eastern time."
     },
     "notifications": {
       "title": "Notifications",
-      "intro": "Internal notifications (no personal information).",
+      "intro": "Messages BioVigil sends you: deadline reminders, escalations and digests. Choose below how to receive them.",
       "inbox": "Inbox",
       "caption": "{count, plural, =0 {No notifications} one {# notification} other {# notifications}}",
       "empty": "No notifications.",
@@ -995,7 +1051,10 @@
         "core_deadline_reminder": "Deadline reminder",
         "core_deadline_escalated": "Deadline escalation",
         "core_daily_digest": "Daily digest"
-      }
+      },
+      "inboxHint": "Unread messages are in bold. Mark them as read once handled.",
+      "emptyHint": "Deadline reminders and messages from your teams will arrive here.",
+      "preferencesHint": "For each kind of message, choose to receive it right away or in a daily digest."
     }
   },
   "admin": {

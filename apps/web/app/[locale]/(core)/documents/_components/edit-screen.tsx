@@ -2,8 +2,38 @@
 
 import type { JsonValue } from '@biovigil/contracts';
 import type { EditorContentJson } from '@biovigil/documents/editor';
-import { DocumentEditor, type EditorLabels } from '@biovigil/documents/editor/react';
-import { Button, Dialog } from '@biovigil/ui';
+import {
+  DocumentEditor,
+  type EditorLabels,
+  type ToolbarIcons,
+} from '@biovigil/documents/editor/react';
+import { Badge, Button, buttonClasses, Dialog, ICON_PROPS, PageHeader } from '@biovigil/ui';
+import {
+  ArrowLeft,
+  Bold,
+  Columns3,
+  FilePen,
+  Heading1,
+  Heading2,
+  Heading3,
+  Italic,
+  List,
+  ListOrdered,
+  Pilcrow,
+  Redo2,
+  Rows3,
+  Save,
+  Send,
+  SeparatorHorizontal,
+  Strikethrough,
+  Table,
+  TableColumnsSplit,
+  TableRowsSplit,
+  Trash2,
+  Underline,
+  Undo2,
+  TextQuote,
+} from 'lucide-react';
 import { useMessages, useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { Link, useRouter } from '../../../../../i18n/navigation';
@@ -12,6 +42,30 @@ import { isEditable, isLocked } from '../_lib/progress';
 import { useSession } from '../../_shell/session';
 import { ErrorAlert, Loading, useApi, useDateTime } from './common';
 import { LockedNotice, PlanTable } from './document-detail';
+
+/** Icônes de la barre d'outils de l'éditeur (regroupée et iconifiée, info-bulles). */
+const TOOLBAR_ICONS: ToolbarIcons = {
+  bold: <Bold {...ICON_PROPS} />,
+  italic: <Italic {...ICON_PROPS} />,
+  underline: <Underline {...ICON_PROPS} />,
+  strike: <Strikethrough {...ICON_PROPS} />,
+  paragraph: <Pilcrow {...ICON_PROPS} />,
+  heading1: <Heading1 {...ICON_PROPS} />,
+  heading2: <Heading2 {...ICON_PROPS} />,
+  heading3: <Heading3 {...ICON_PROPS} />,
+  bulletList: <List {...ICON_PROPS} />,
+  orderedList: <ListOrdered {...ICON_PROPS} />,
+  blockquote: <TextQuote {...ICON_PROPS} />,
+  insertTable: <Table {...ICON_PROPS} />,
+  addRow: <Rows3 {...ICON_PROPS} />,
+  addColumn: <Columns3 {...ICON_PROPS} />,
+  deleteRow: <TableRowsSplit {...ICON_PROPS} />,
+  deleteColumn: <TableColumnsSplit {...ICON_PROPS} />,
+  deleteTable: <Trash2 {...ICON_PROPS} />,
+  pageBreak: <SeparatorHorizontal {...ICON_PROPS} />,
+  undo: <Undo2 {...ICON_PROPS} />,
+  redo: <Redo2 {...ICON_PROPS} />,
+};
 
 /** Valeur d'un message par chemin pointé (`core.mergeFields.labels.product.brand_name`). */
 function messageAt(messages: unknown, key: string): string {
@@ -101,7 +155,7 @@ function EditorView({
   const labels: EditorLabels = {
     content: core.editor.content,
     readOnly: tEditor('readOnly', { version: version.version, status }),
-    toolbar: core.editor.toolbar,
+    toolbar: { ...core.editor.toolbar, groups: core.editor.toolbarGroups },
     mergeField: core.editor.mergeField,
     namespaces: core.mergeFields.namespaces,
   };
@@ -150,21 +204,39 @@ function EditorView({
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <Link href={`/documents/${doc.id}`} className="text-sm">
-          {t('common.backToDocument')}
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">
-          {t('edit.title', { title: doc.title })}
-        </h1>
-        <p className="flex flex-wrap gap-x-4 text-sm">
-          <span>{t('edit.metadata', { number: doc.number, version: version.version })}</span>
-          <span className="flex gap-1">
-            <span>{t('edit.statusLabel')}</span>
-            <strong data-testid="version-status">{status}</strong>
+      <Link
+        href={`/documents/${doc.id}`}
+        className={buttonClasses('ghost', 'sm', '-ml-3 self-start')}
+      >
+        <ArrowLeft {...ICON_PROPS} />
+        {t('common.backToDocument')}
+      </Link>
+      <PageHeader
+        title={t('edit.title', { title: doc.title })}
+        description={
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
+            <span>{t('edit.metadata', { number: doc.number, version: version.version })}</span>
+            <span className="flex items-center gap-2">
+              <span>{t('edit.statusLabel')}</span>
+              <Badge
+                tone={editable ? 'neutral' : 'info'}
+                icon={<FilePen {...ICON_PROPS} className="size-4" />}
+              >
+                <strong data-testid="version-status">{status}</strong>
+              </Badge>
+            </span>
           </span>
-        </p>
-      </div>
+        }
+        actions={
+          editable ? (
+            <Button size="lg" disabled={saving || submitting} onClick={() => setConfirmOpen(true)}>
+              <Send {...ICON_PROPS} />
+              {t('edit.submit')}
+            </Button>
+          ) : undefined
+        }
+      />
+      {editable ? <p className="-mt-2 text-muted-foreground">{t('edit.hint')}</p> : null}
 
       {isLocked(version) ? <LockedNotice version={version} /> : null}
 
@@ -179,8 +251,13 @@ function EditorView({
       ) : null}
 
       {editable ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3">
-          <p role="status" aria-live="polite" className="text-sm" data-testid="save-state">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-sunken/60 px-4 py-3">
+          <p
+            role="status"
+            aria-live="polite"
+            className={dirty ? 'font-semibold text-warning' : 'font-semibold text-muted-foreground'}
+            data-testid="save-state"
+          >
             {saving
               ? t('edit.saving')
               : dirty
@@ -199,10 +276,8 @@ function EditorView({
               {trackMode ? tEditor('suggestions.modeOn') : tEditor('suggestions.modeOff')}
             </Button>
             <Button variant="secondary" disabled={saving || !dirty} onClick={() => void save()}>
+              <Save {...ICON_PROPS} />
               {t('edit.save')}
-            </Button>
-            <Button disabled={saving || submitting} onClick={() => setConfirmOpen(true)}>
-              {t('edit.submit')}
             </Button>
           </div>
         </div>
@@ -214,6 +289,7 @@ function EditorView({
         fields={editorFields}
         values={{}}
         labels={labels}
+        toolbarIcons={TOOLBAR_ICONS}
         suggestions={{
           author: me,
           enabled: trackMode,

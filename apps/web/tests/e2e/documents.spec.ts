@@ -98,7 +98,8 @@ test.describe('parcours D1 : créer, éditer, soumettre, signer, PDF/A', () => {
     );
     await expect(progress.getByTestId('progress-deadline').locator('time')).toBeVisible();
     await expect(progress.getByTestId('progress-deadline')).toContainText(
-      fill(fr.countdown.remaining, { days: '3' }),
+      // Compte à rebours en clair (« Dans 3 jours »), forme plurielle du message ICU.
+      'Dans 3 jours',
     );
     await expect(progress.getByTestId('progress-responsible')).toHaveText(fr.roles.qa);
     await expect(progress.getByTestId('progress-next')).toHaveText(

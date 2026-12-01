@@ -2,12 +2,17 @@
 
 import { DEADLINE_STATUSES } from '@biovigil/contracts';
 import {
+  Badge,
   Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+  DeadlineChip,
+  DescriptionList,
+  EmptyState,
+  FilterBar,
+  FormField,
+  HelpHint,
+  ICON_PROPS,
+  PageHeader,
+  Section,
   Table,
   TableBody,
   TableCaption,
@@ -15,17 +20,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  type BadgeTone,
 } from '@biovigil/ui';
-import { useTranslations } from 'next-intl';
+import { Calculator, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { useId, useMemo, useState, type FormEvent } from 'react';
-import {
-  DeadlineCountdown,
-  ErrorAlert,
-  Loading,
-  useApi,
-  useDateTime,
-} from '../../documents/_components/common';
-import { fieldClass, labelClass } from '../../documents/_components/form';
+import { useDeadlineText } from '../../_home/deadline-label';
+import { ErrorAlert, Loading, useApi, useDateTime } from '../../documents/_components/common';
+import { fieldClass } from '../../documents/_components/form';
 import {
   workApi,
   type DeadlinePreview,
@@ -41,6 +43,16 @@ function useRuleTitle(rules: readonly DeadlineRule[] | undefined) {
     const key = byCode.get(code)?.titleKey;
     return key && t.has(key as never) ? t(key as never) : code;
   };
+}
+
+/** Nom en clair du module propriétaire (jamais son code). */
+function useModuleName() {
+  const t = useTranslations();
+  const tp = useTranslations('core.home.priorities');
+  return (module: string) =>
+    module === 'm0'
+      ? tp('platform')
+      : (t as unknown as (k: string) => string)(`${module}.nav.main`);
 }
 
 /** Description du calcul d'une règle. */
@@ -79,6 +91,27 @@ function torontoToday(): string {
   }).format(new Date());
 }
 
+const STATUS_TONE: Record<string, BadgeTone> = {
+  open: 'info',
+  met: 'success',
+  missed: 'danger',
+  waived: 'neutral',
+  superseded: 'neutral',
+};
+
+/** Date civile (`AAAA-MM-JJ`) lisible, sans conversion de fuseau. */
+function useCivilDate() {
+  const locale = useLocale();
+  return (day: string) => {
+    const [y, m, d] = day.split('-').map(Number);
+    if (!y || !m || !d) return day;
+    return new Intl.DateTimeFormat(locale === 'fr' ? 'fr-CA' : 'en-CA', {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }).format(new Date(Date.UTC(y, m - 1, d)));
+  };
+}
+
 function DeadlineDetails({
   deadline,
   rule,
@@ -90,84 +123,73 @@ function DeadlineDetails({
 }) {
   const t = useTranslations('core.work.deadlines');
   const format = useDateTime();
+  const civil = useCivilDate();
   const computation = useComputation();
+  const items = [
+    { term: t('legalBasis'), description: rule?.legalBasis ?? '—' },
+    { term: t('computation'), description: rule ? computation(rule) : '—' },
+    { term: t('day0'), description: civil(deadline.day0) },
+    { term: t('dueAt'), description: format(deadline.dueAt) },
+    {
+      term: t('escalation'),
+      description:
+        deadline.escalationLevel > 0
+          ? t('escalationLevel', { level: deadline.escalationLevel })
+          : t('noEscalation'),
+    },
+    ...(deadline.metAt
+      ? [
+          {
+            term: t('statuses.met'),
+            description: `${t('metAt', { date: format(deadline.metAt) })}${
+              deadline.lateByMinutes ? ` — ${t('lateBy', { minutes: deadline.lateByMinutes })}` : ''
+            }`,
+          },
+        ]
+      : []),
+    {
+      term: t('reminders'),
+      wide: true,
+      description: rule?.reminders?.length ? (
+        <ul className="flex flex-wrap gap-2">
+          {rule.reminders.map((r, i) => (
+            <li key={i}>
+              <Badge tone="neutral">
+                {'offset' in r ? r.offset : 'afterDay0' in r ? r.afterDay0 : r.atFraction}
+              </Badge>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        t('noReminders')
+      ),
+    },
+    {
+      term: t('technicalCode'),
+      wide: true,
+      description: (
+        <span className="font-mono text-sm">
+          {deadline.rule} — {t('ruleVersion', { version: deadline.ruleVersion })}
+        </span>
+      ),
+    },
+  ];
   return (
-    <section
-      aria-labelledby="deadline-details-title"
-      className="rounded-lg border border-border bg-surface p-4"
+    <Section
+      id="deadline-details"
+      title={`${t('details')} : ${title}`}
+      icon={<Info {...ICON_PROPS} />}
       data-testid="deadline-details"
+      footer={<p className="text-sm text-muted-foreground">{t('waiveHint')}</p>}
     >
-      <h2 id="deadline-details-title" className="text-lg font-semibold">
-        {t('details')} : {title}
-      </h2>
-      <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-        <div>
-          <dt className="font-medium">{t('rule')}</dt>
-          <dd>
-            <code>{deadline.rule}</code> — {t('ruleVersion', { version: deadline.ruleVersion })}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-medium">{t('legalBasis')}</dt>
-          <dd>{rule?.legalBasis ?? '—'}</dd>
-        </div>
-        <div>
-          <dt className="font-medium">{t('computation')}</dt>
-          <dd>{rule ? computation(rule) : '—'}</dd>
-        </div>
-        <div>
-          <dt className="font-medium">{t('day0')}</dt>
-          <dd>{deadline.day0}</dd>
-        </div>
-        <div>
-          <dt className="font-medium">{t('dueAt')}</dt>
-          <dd>{format(deadline.dueAt)}</dd>
-        </div>
-        <div>
-          <dt className="font-medium">{t('escalation')}</dt>
-          <dd>
-            {deadline.escalationLevel > 0
-              ? t('escalationLevel', { level: deadline.escalationLevel })
-              : t('noEscalation')}
-          </dd>
-        </div>
-        {deadline.metAt ? (
-          <div>
-            <dt className="font-medium">{t('statuses.met')}</dt>
-            <dd>
-              {t('metAt', { date: format(deadline.metAt) })}
-              {deadline.lateByMinutes
-                ? ` — ${t('lateBy', { minutes: deadline.lateByMinutes })}`
-                : ''}
-            </dd>
-          </div>
-        ) : null}
-        <div className="sm:col-span-2">
-          <dt className="font-medium">{t('reminders')}</dt>
-          <dd>
-            {rule?.reminders?.length ? (
-              <ul className="flex flex-wrap gap-2">
-                {rule.reminders.map((r, i) => (
-                  <li key={i}>
-                    <code>
-                      {'offset' in r ? r.offset : 'afterDay0' in r ? r.afterDay0 : r.atFraction}
-                    </code>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              t('noReminders')
-            )}
-          </dd>
-        </div>
-      </dl>
-      <p className="mt-3 text-sm text-muted-foreground">{t('waiveHint')}</p>
-    </section>
+      <DescriptionList items={items} />
+    </Section>
   );
 }
 
 function PreviewForm({ rules }: { rules: readonly DeadlineRule[] }) {
   const t = useTranslations('core.work.deadlines.preview');
+  const td = useTranslations('core.work.deadlines');
   const format = useDateTime();
   const title = useRuleTitle(rules);
   const id = useId();
@@ -189,69 +211,69 @@ function PreviewForm({ rules }: { rules: readonly DeadlineRule[] }) {
   };
 
   return (
-    <Card aria-labelledby={`${id}-title`}>
-      <CardHeader>
-        <CardTitle id={`${id}-title`}>{t('title')}</CardTitle>
-        <CardDescription>{t('intro')}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={(e) => void submit(e)} className="flex flex-wrap items-end gap-4">
-          <div className="flex min-w-64 flex-col gap-1">
-            <label htmlFor={`${id}-rule`} className={labelClass}>
-              {t('rule')}
-            </label>
-            <select
-              id={`${id}-rule`}
-              className={fieldClass}
-              value={rule}
-              onChange={(e) => setRule(e.target.value)}
-            >
-              {usable.map((r) => (
-                <option key={r.code} value={r.code}>
-                  {title(r.code)} ({r.code})
-                </option>
-              ))}
-            </select>
+    <Section
+      id={`${id}-preview`}
+      title={t('title')}
+      description={t('intro')}
+      icon={<Calculator {...ICON_PROPS} />}
+    >
+      <form onSubmit={(e) => void submit(e)} className="flex flex-wrap items-end gap-4">
+        <FormField id={`${id}-rule`} label={t('rule')} className="min-w-64 flex-1">
+          <select
+            id={`${id}-rule`}
+            className={fieldClass}
+            value={rule}
+            onChange={(e) => setRule(e.target.value)}
+          >
+            {usable.map((r) => (
+              <option key={r.code} value={r.code}>
+                {title(r.code)}
+              </option>
+            ))}
+          </select>
+        </FormField>
+        <FormField
+          id={`${id}-day0`}
+          label={t('day0')}
+          help={<HelpHint label={td('day0HelpLabel')}>{td('day0Help')}</HelpHint>}
+        >
+          <input
+            id={`${id}-day0`}
+            type="date"
+            required
+            className={fieldClass}
+            value={day0}
+            onChange={(e) => setDay0(e.target.value)}
+          />
+        </FormField>
+        <Button type="submit" variant="secondary" disabled={!rule}>
+          <Calculator {...ICON_PROPS} />
+          {t('submit')}
+        </Button>
+      </form>
+      <div role="status" data-testid="deadline-preview-result">
+        {result ? (
+          <div className="flex flex-col gap-2 rounded-md border border-primary/25 bg-primary-soft/50 p-4">
+            <p className="text-lg font-semibold text-primary-strong">
+              {t('result', { date: format(result.dueAt) })}
+            </p>
+            {result.reminders.length > 0 ? (
+              <>
+                <p className="font-semibold">{t('reminders')}</p>
+                <ul className="flex flex-col gap-1">
+                  {result.reminders.map((r) => (
+                    <li key={`${r.label}-${r.at}`} className="flex flex-wrap items-center gap-2">
+                      <Badge tone="neutral">{r.label}</Badge> {format(r.at)}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-day0`} className={labelClass}>
-              {t('day0')}
-            </label>
-            <input
-              id={`${id}-day0`}
-              type="date"
-              required
-              className={fieldClass}
-              value={day0}
-              onChange={(e) => setDay0(e.target.value)}
-            />
-          </div>
-          <Button type="submit" disabled={!rule}>
-            {t('submit')}
-          </Button>
-        </form>
-        <div role="status" className="mt-4 text-sm" data-testid="deadline-preview-result">
-          {result ? (
-            <>
-              <p className="font-semibold">{t('result', { date: format(result.dueAt) })}</p>
-              {result.reminders.length > 0 ? (
-                <>
-                  <p className="mt-2 font-medium">{t('reminders')}</p>
-                  <ul className="list-disc pl-5">
-                    {result.reminders.map((r) => (
-                      <li key={`${r.label}-${r.at}`}>
-                        <code>{r.label}</code> — {format(r.at)}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-            </>
-          ) : null}
-        </div>
-        {error ? <ErrorAlert error={error} /> : null}
-      </CardContent>
-    </Card>
+        ) : null}
+      </div>
+      {error ? <ErrorAlert error={error} /> : null}
+    </Section>
   );
 }
 
@@ -267,47 +289,59 @@ export function DeadlinesScreen() {
   const title = useRuleTitle(rules.data);
   const items = [...(deadlines.data?.items ?? [])].sort((a, b) => a.dueAt.localeCompare(b.dueAt));
   const current = items.find((d) => d.id === selected);
+  const describe = useDeadlineText();
+  const civil = useCivilDate();
+  const moduleName = useModuleName();
+  const now = new Date();
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="text-muted-foreground">{t('intro')}</p>
-      </div>
-      <div className="flex min-w-48 max-w-xs flex-col gap-1">
-        <label htmlFor={`${id}-status`} className={labelClass}>
-          {t('filterStatus')}
-        </label>
-        <select
-          id={`${id}-status`}
-          className={fieldClass}
-          value={status}
-          onChange={(e) => {
-            setStatus(e.target.value);
-            setSelected(undefined);
-          }}
-        >
-          {DEADLINE_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {t(`statuses.${s}`)}
-            </option>
-          ))}
-        </select>
-      </div>
+      <PageHeader
+        title={t('title')}
+        description={
+          <>
+            {t('intro')} <HelpHint label={t('day0HelpLabel')}>{t('day0Help')}</HelpHint>
+          </>
+        }
+      />
+      <FilterBar
+        label={t('filtersLabel')}
+        summary={deadlines.data ? t('caption', { count: items.length }) : undefined}
+      >
+        <FormField id={`${id}-status`} label={t('filterStatus')}>
+          <select
+            id={`${id}-status`}
+            className={fieldClass}
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value);
+              setSelected(undefined);
+            }}
+          >
+            {DEADLINE_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {t(`statuses.${s}`)}
+              </option>
+            ))}
+          </select>
+        </FormField>
+      </FilterBar>
       {deadlines.loading && !deadlines.data ? <Loading /> : null}
       {deadlines.error ? <ErrorAlert error={deadlines.error} /> : null}
       {deadlines.data ? (
         items.length === 0 ? (
-          <p className="rounded-md border border-dashed border-border-strong bg-muted px-4 py-6 text-center">
-            {t('empty')}
-          </p>
+          <EmptyState
+            illustration={status === 'open' ? 'done' : 'search'}
+            title={t('empty')}
+            description={t(status === 'open' ? 'emptyOpenHint' : 'emptyHint')}
+          />
         ) : (
           <Table>
             <TableCaption>{t('caption', { count: items.length })}</TableCaption>
             <TableHeader>
               <TableRow>
                 <TableHead scope="col">{t('dueAt')}</TableHead>
-                <TableHead scope="col">{t('rule')}</TableHead>
+                <TableHead scope="col">{t('what')}</TableHead>
                 <TableHead scope="col">{t('entity')}</TableHead>
                 <TableHead scope="col">{t('day0')}</TableHead>
                 <TableHead scope="col">{t('filterStatus')}</TableHead>
@@ -315,42 +349,63 @@ export function DeadlinesScreen() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {items.map((d) => (
-                <TableRow key={d.id} data-testid="deadline-row">
-                  <TableCell>
-                    <div className="flex flex-col gap-1">
-                      {d.status === 'open' ? <DeadlineCountdown dueAt={d.dueAt} /> : null}
-                      <span className="text-xs text-muted-foreground">{format(d.dueAt)}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      aria-expanded={selected === d.id}
-                      aria-label={t('showDetails', { rule: title(d.rule) })}
-                      onClick={() => setSelected(selected === d.id ? undefined : d.id)}
-                    >
-                      {title(d.rule)}
-                    </Button>
-                    <span className="block text-xs text-muted-foreground">
-                      <code>{d.rule}</code> {t('versionShort', { version: d.ruleVersion })}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <code className="text-xs">
-                      {d.entity.module}:{d.entity.type}:{d.entity.id.slice(-12)}
-                    </code>
-                  </TableCell>
-                  <TableCell>{d.day0}</TableCell>
-                  <TableCell>{t(`statuses.${d.status}`)}</TableCell>
-                  <TableCell>
-                    {d.escalationLevel > 0
-                      ? t('escalationLevel', { level: d.escalationLevel })
-                      : t('noEscalation')}
-                  </TableCell>
-                </TableRow>
-              ))}
+              {items.map((d) => {
+                const text = describe(d.dueAt, now);
+                const open = selected === d.id;
+                return (
+                  <TableRow key={d.id} data-testid="deadline-row">
+                    <TableCell>
+                      <div className="flex flex-col items-start gap-1">
+                        {d.status === 'open' ? (
+                          <DeadlineChip
+                            urgency={text.urgency}
+                            label={text.label}
+                            dateTime={d.dueAt}
+                            srLabel={text.sr}
+                          />
+                        ) : null}
+                        <span className="text-sm text-muted-foreground">{format(d.dueAt)}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="-ml-3 text-left"
+                        aria-expanded={open}
+                        aria-label={t('showDetails', { rule: title(d.rule) })}
+                        onClick={() => setSelected(open ? undefined : d.id)}
+                      >
+                        {title(d.rule)}
+                        {open ? <ChevronUp {...ICON_PROPS} /> : <ChevronDown {...ICON_PROPS} />}
+                      </Button>
+                    </TableCell>
+                    <TableCell>
+                      <span className="flex flex-col">
+                        <span>{moduleName(d.entity.module)}</span>
+                        <span className="font-mono text-sm text-muted-foreground">
+                          {t('reference', { id: d.entity.id.slice(-8) })}
+                        </span>
+                      </span>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">{civil(d.day0)}</TableCell>
+                    <TableCell>
+                      <Badge tone={STATUS_TONE[d.status] ?? 'neutral'} icon>
+                        {t(`statuses.${d.status}`)}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {d.escalationLevel > 0 ? (
+                        <Badge tone="warning" icon>
+                          {t('escalationLevel', { level: d.escalationLevel })}
+                        </Badge>
+                      ) : (
+                        <span className="text-muted-foreground">{t('noEscalation')}</span>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         )

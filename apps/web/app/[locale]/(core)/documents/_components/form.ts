@@ -1,8 +1,8 @@
-/** Classes partagées des champs de formulaire des écrans documentaires (focus visible, ≥ 40 px). */
-export const fieldClass =
-  'min-h-10 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground ' +
-  'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus';
+import { controlClasses } from '@biovigil/ui';
 
-export const labelClass = 'text-sm font-medium';
+/** Classes partagées des champs de formulaire (`controlClasses` du système : 44 px, focus visible). */
+export const fieldClass = controlClasses;
+
+export const labelClass = 'font-semibold text-foreground';
 
 export const hintClass = 'text-sm text-muted-foreground';

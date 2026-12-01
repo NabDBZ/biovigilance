@@ -1,12 +1,22 @@
 'use client';
 
 import { MODULE_CODES, TASK_PRIORITIES, type ModuleCode } from '@biovigil/contracts';
-import { cn } from '@biovigil/ui';
+import {
+  Button,
+  controlClasses,
+  EmptyState,
+  FilterBar,
+  FormField,
+  ICON_PROPS,
+  PageHeader,
+  TabPanel,
+  Tabs,
+} from '@biovigil/ui';
+import { AlarmClock, RotateCcw, UserRound, UsersRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useId, useState } from 'react';
 import { useSession } from '../../_shell/session';
 import { ErrorAlert, Loading, useApi } from '../../documents/_components/common';
-import { fieldClass, labelClass } from '../../documents/_components/form';
 import { sortByDue } from '../_lib/queue';
 import { workApi, type TaskView } from '../_lib/work-api';
 import { TaskTable } from './task-table';
@@ -34,115 +44,95 @@ export function WorkQueue() {
   const [tab, setTab] = useState<Tab>('mine');
   const [module, setModule] = useState<ModuleCode | ''>('');
   const [priority, setPriority] = useState('');
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tasks = useApi(() => load(tab, module), [tab, module]);
   const shown = sortByDue((tasks.data ?? []).filter((x) => !priority || x.priority === priority));
-
-  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (delta === 0) return;
-    event.preventDefault();
-    const next = (index + delta + TABS.length) % TABS.length;
-    setTab(TABS[next] as Tab);
-    tabRefs.current[next]?.focus();
-  };
+  const filtered = module !== '' || priority !== '';
+  const icons = { mine: UserRound, roles: UsersRound, overdue: AlarmClock } as const;
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('tasks.title')}</h1>
-        <p className="text-muted-foreground">{t('tasks.intro')}</p>
-      </div>
-      <div
-        role="tablist"
-        aria-label={t('tasks.tabsLabel')}
-        className="flex gap-1 border-b border-border"
-      >
-        {TABS.map((key, index) => (
-          <button
-            key={key}
-            ref={(el) => {
-              tabRefs.current[index] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${key}`}
-            aria-selected={tab === key}
-            aria-controls={`${id}-panel`}
-            tabIndex={tab === key ? 0 : -1}
-            onKeyDown={(e) => onTabKey(e, index)}
-            onClick={() => setTab(key)}
-            className={cn(
-              '-mb-px border-b-2 px-4 py-2 text-sm font-medium',
-              tab === key
-                ? 'border-primary text-primary-strong'
-                : 'border-transparent text-muted-foreground hover:text-foreground',
-            )}
+      <PageHeader title={t('tasks.title')} description={t('tasks.intro')} />
+      <div>
+        <Tabs
+          label={t('tasks.tabsLabel')}
+          idBase={`${id}-tasks`}
+          value={tab}
+          onValueChange={setTab}
+          items={TABS.map((key) => {
+            const Icon = icons[key];
+            return { id: key, label: t(`tasks.tabs.${key}`), icon: <Icon {...ICON_PROPS} /> };
+          })}
+        />
+        <TabPanel idBase={`${id}-tasks`} value={tab} className="flex flex-col gap-4">
+          <p className="text-muted-foreground">{t(`tasks.tabHints.${tab}`)}</p>
+          <FilterBar
+            label={t('tasks.filtersLabel')}
+            summary={tasks.data ? t('tasks.caption', { count: shown.length }) : undefined}
+            actions={
+              filtered ? (
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setModule('');
+                    setPriority('');
+                  }}
+                >
+                  <RotateCcw {...ICON_PROPS} />
+                  {t('tasks.resetFilters')}
+                </Button>
+              ) : undefined
+            }
           >
-            {t(`tasks.tabs.${key}`)}
-          </button>
-        ))}
-      </div>
-      <div
-        role="tabpanel"
-        id={`${id}-panel`}
-        aria-labelledby={`${id}-tab-${tab}`}
-        className="flex flex-col gap-4"
-      >
-        <div className="flex flex-wrap gap-4">
-          <div className="flex min-w-48 flex-col gap-1">
-            <label htmlFor={`${id}-module`} className={labelClass}>
-              {t('tasks.filterModule')}
-            </label>
-            <select
-              id={`${id}-module`}
-              className={fieldClass}
-              value={module}
-              onChange={(e) => setModule(e.target.value as ModuleCode | '')}
-            >
-              <option value="">{t('common.all')}</option>
-              {MODULE_CODES.map((m) => (
-                <option key={m} value={m}>
-                  {t(`modules.${m}`)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex min-w-48 flex-col gap-1">
-            <label htmlFor={`${id}-priority`} className={labelClass}>
-              {t('tasks.filterPriority')}
-            </label>
-            <select
-              id={`${id}-priority`}
-              className={fieldClass}
-              value={priority}
-              onChange={(e) => setPriority(e.target.value)}
-            >
-              <option value="">{t('common.all')}</option>
-              {TASK_PRIORITIES.map((p) => (
-                <option key={p} value={p}>
-                  {t(`priority.${p}`)}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        {tasks.loading && !tasks.data ? <Loading /> : null}
-        {tasks.error ? <ErrorAlert error={tasks.error} /> : null}
-        {tasks.data ? (
-          shown.length === 0 ? (
-            <p className="rounded-md border border-dashed border-border-strong bg-muted px-4 py-6 text-center">
-              {t('tasks.empty')}
-            </p>
-          ) : (
-            <TaskTable
-              tasks={shown}
-              meId={meId}
-              caption={t('tasks.caption', { count: shown.length })}
-              onChanged={tasks.reload}
-            />
-          )
-        ) : null}
+            <FormField id={`${id}-module`} label={t('tasks.filterModule')}>
+              <select
+                id={`${id}-module`}
+                className={controlClasses}
+                value={module}
+                onChange={(e) => setModule(e.target.value as ModuleCode | '')}
+              >
+                <option value="">{t('common.all')}</option>
+                {MODULE_CODES.map((m) => (
+                  <option key={m} value={m}>
+                    {t(`modules.${m}`)}
+                  </option>
+                ))}
+              </select>
+            </FormField>
+            <FormField id={`${id}-priority`} label={t('tasks.filterPriority')}>
+              <select
+                id={`${id}-priority`}
+                className={controlClasses}
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+              >
+                <option value="">{t('common.all')}</option>
+                {TASK_PRIORITIES.map((p) => (
+                  <option key={p} value={p}>
+                    {t(`priority.${p}`)}
+                  </option>
+                ))}
+              </select>
+            </FormField>
+          </FilterBar>
+          {tasks.loading && !tasks.data ? <Loading /> : null}
+          {tasks.error ? <ErrorAlert error={tasks.error} /> : null}
+          {tasks.data ? (
+            shown.length === 0 ? (
+              <EmptyState
+                illustration={filtered ? 'search' : 'done'}
+                title={filtered ? t('tasks.emptyFiltered') : t('tasks.empty')}
+                description={filtered ? t('tasks.emptyFilteredHint') : t(`tasks.emptyHints.${tab}`)}
+              />
+            ) : (
+              <TaskTable
+                tasks={shown}
+                meId={meId}
+                caption={t('tasks.caption', { count: shown.length })}
+                onChanged={tasks.reload}
+              />
+            )
+          ) : null}
+        </TabPanel>
       </div>
     </div>
   );
