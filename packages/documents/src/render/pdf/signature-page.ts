@@ -1,0 +1,108 @@
+/**
+ * Page de signatures (manifestation, M0 §10.4 ; gabarit `TPL-CORE-SIGPAGE` ; REQ-M0-031) : pour
+ * chaque signature valide, nom imprimé et titre, signification (énoncé dans la langue du
+ * document), date et heure en heure de l'Est avec le décalage UTC, identifiant de signature ; en
+ * bas, le hachage SHA-256 de la version. Le PDF n'est pas une signature en soi : le lien probant
+ * est l'enregistrement `Signature` et le hachage (REQ-M0-027 ; QO-77 : PAdES désactivé).
+ *
+ * La page est ajoutée au contenu TipTap figé **avant** la conversion : elle est rendue dans le
+ * même DOCX puis dans le même PDF/A (polices incorporées), sans retouche du PDF produit.
+ *
+ * @packageDocumentation
+ */
+import type { Locale, SignatureView } from '@biovigil/contracts';
+import { messages } from '@biovigil/i18n';
+import { formatMessage } from '../docx/labels.js';
+import type { TiptapDoc, TiptapNode } from '../docx/tiptap-json.js';
+
+/** Fuseau d'affichage des dates de signature. */
+export const SIGNATURE_TIME_ZONE = 'America/Toronto';
+
+/** Date et heure en heure de l'Est avec le décalage UTC (ex. `2026-12-01 10:15:30 HE (UTC−05:00)`). */
+export function formatEasternDateTime(instant: string | Date, locale: Locale): string {
+  const at = typeof instant === 'string' ? new Date(instant) : instant;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: SIGNATURE_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+    timeZoneName: 'longOffset',
+  }).formatToParts(at);
+  const get = (t: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === t)?.value ?? '';
+  const offset = get('timeZoneName').replace('GMT', 'UTC').replace('-', '−') || 'UTC';
+  const zone = messages[locale].core.timezone.eastern;
+  return `${get('year')}-${get('month')}-${get('day')} ${get('hour')}:${get('minute')}:${get('second')} ${zone} (${offset})`;
+}
+
+const text = (value: string, marks?: TiptapNode['marks']): TiptapNode => ({
+  type: 'text',
+  text: value,
+  ...(marks ? { marks } : {}),
+});
+const paragraph = (...content: TiptapNode[]): TiptapNode => ({ type: 'paragraph', content });
+const cell = (header: boolean, ...lines: string[]): TiptapNode => ({
+  type: header ? 'tableHeader' : 'tableCell',
+  content: lines.filter((l) => l.length > 0).map((l) => paragraph(text(l))),
+});
+
+/** Entrée de la page de signatures. */
+export interface SignaturePageInput {
+  number: string;
+  version: string;
+  title: string;
+  /** Hachage SHA-256 de la version (`document_versions.hash_sha256`). */
+  hashSha256: string;
+  /** Signatures de la version (les signatures invalidées sont exclues). */
+  signatures: readonly SignatureView[];
+  locale: Locale;
+}
+
+/** Nœuds TipTap de la page de signatures (saut de page compris). */
+export function signaturePageNodes(input: SignaturePageInput): TiptapNode[] {
+  const m = messages[input.locale].core.documents.signaturePage;
+  const valid = input.signatures.filter((s) => !s.invalidatedAt);
+  const header: TiptapNode = {
+    type: 'tableRow',
+    content: [
+      cell(true, m.columns.signer),
+      cell(true, m.columns.meaning),
+      cell(true, m.columns.signedAt),
+      cell(true, m.columns.signatureId),
+    ],
+  };
+  const rows: TiptapNode[] = valid.map((s) => ({
+    type: 'tableRow',
+    content: [
+      cell(false, s.signerPrintedName, s.signerTitle ?? ''),
+      cell(false, m.meanings[s.meaning], s.statement[input.locale]),
+      cell(false, formatEasternDateTime(s.signedAt, input.locale)),
+      cell(false, s.id),
+    ],
+  }));
+  return [
+    { type: 'pageBreak' },
+    { type: 'heading', attrs: { level: 1 }, content: [text(m.title)] },
+    paragraph(
+      text(
+        formatMessage(m.intro, {
+          number: input.number,
+          version: input.version,
+          title: input.title,
+        }),
+      ),
+    ),
+    { type: 'table', content: [header, ...rows] },
+    paragraph(text(m.hashLabel, [{ type: 'bold' }])),
+    paragraph(text(input.hashSha256, [{ type: 'code' }])),
+    paragraph(text(m.notice, [{ type: 'italic' }])),
+  ];
+}
+
+/** Contenu figé suivi de la page de signatures. */
+export function withSignaturePage(content: TiptapDoc, input: SignaturePageInput): TiptapDoc {
+  return { ...content, content: [...content.content, ...signaturePageNodes(input)] };
+}

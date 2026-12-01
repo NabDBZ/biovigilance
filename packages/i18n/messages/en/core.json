@@ -1,0 +1,1528 @@
+{
+  "app": {
+    "name": "BioVigil",
+    "tagline": "Pharmacovigilance and regulatory affairs",
+    "metaTitle": "BioVigil — Pharmacovigilance and regulatory affairs",
+    "metaDescription": "Biomed's pharmacovigilance and regulatory affairs platform"
+  },
+  "skipLink": "Skip to main content",
+  "localeSwitcher": {
+    "label": "Interface language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "userMenu": {
+    "button": "User menu: {name}",
+    "profile": "My profile",
+    "preferences": "Preferences",
+    "signOut": "Sign out",
+    "rolesLabel": "Roles",
+    "loading": "Loading session…",
+    "sessionError": "Session unavailable",
+    "signIn": "Sign in",
+    "noRole": "No role assigned"
+  },
+  "roles": {
+    "admin_system": "System administration",
+    "pv_head": "Head of pharmacovigilance",
+    "pv_specialist": "Pharmacovigilance specialist",
+    "qp_rsd": "Qualified person (CDSR)",
+    "qa": "Quality assurance",
+    "regulatory_affairs": "Regulatory affairs",
+    "medical_reviewer": "Medical reviewer",
+    "read_only_auditor": "Inspector (read only)",
+    "employee": "Employee",
+    "privacy_officer": "Privacy officer",
+    "executive_reader": "Executive (read only)"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "sections": {
+      "workspace": "Workspace",
+      "modules": "Modules",
+      "admin": "Administration"
+    },
+    "home": "Home",
+    "tasks": "Work queue",
+    "deadlines": "Deadlines",
+    "documents": "Documents",
+    "search": "Search",
+    "referentials": "Reference data",
+    "audit": "Audit trail",
+    "adminUsers": "Users and roles",
+    "adminConfig": "Settings and flags",
+    "adminSystem": "System",
+    "inspection": "Inspector workspace",
+    "adminRetention": "Retention",
+    "adminTemplates": "Templates",
+    "imports": "Legacy import",
+    "privacy": "Privacy"
+  },
+  "home": {
+    "title": "Home",
+    "intro": "Your tasks, deadlines and documents to sign, sorted by due date."
+  },
+  "session": {
+    "expired": {
+      "metaTitle": "Session expired — BioVigil",
+      "title": "Your session has expired",
+      "body": "For security reasons, the session closes after a period of inactivity. Unsaved changes are lost.",
+      "resume": "To continue, sign in again with your Biomed account and your authentication factor (MFA).",
+      "locked": "After several failed sign-in attempts, access is locked for 15 minutes.",
+      "signIn": "Sign in again",
+      "continuityTitle": "Degraded mode: business continuity",
+      "continuityBody": "If sign-in is unavailable, do not delay a regulatory obligation: record the information on the numbered paper form from the offline kit, keep the actual date of awareness, then enter it retroactively in BioVigil once the service is back.",
+      "continuityKit": "Get the paper form (offline kit)"
+    }
+  },
+  "widgets": {
+    "today": {
+      "title": "To do today",
+      "description": "Tasks sorted by regulatory due date",
+      "empty": "No tasks for today.",
+      "emptyHint": "Tasks assigned to you or to your queues will appear here."
+    },
+    "deadlines": {
+      "title": "Upcoming deadlines",
+      "description": "Open deadlines due within 5 days, overdue included",
+      "empty": "No deadline in the next 5 days."
+    },
+    "toSign": {
+      "title": "Documents to review or sign",
+      "description": "Signature steps assigned to you",
+      "empty": "No document awaiting your signature.",
+      "item": "{number} — {title}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "unread": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}",
+      "open": "Open the inbox"
+    },
+    "recent": {
+      "title": "Recent documents",
+      "empty": "No documents.",
+      "item": "{number} — {title}"
+    },
+    "qa": {
+      "title": "Quality assurance indicators",
+      "description": "Deadline compliance and control points",
+      "compliance30": "Compliance rate (30 days)",
+      "compliance90": "Compliance rate (90 days)",
+      "pendingSignatures": "Signatures pending for more than 3 days",
+      "chain": "Last audit chain verification",
+      "restore": "Days since the last restore test",
+      "imports": "Pending import items",
+      "unavailable": "Not available",
+      "unavailableHint": "“Not available”: indicator provided by an upcoming core work package (chain verification M0-22, restore M0-52, imports M0-39).",
+      "noData": "No deadline came due",
+      "overdueByModule": "Overdue deadlines by module",
+      "noOverdue": "No overdue deadline.",
+      "moduleCount": "{module}: {count}"
+    }
+  },
+  "countdown": {
+    "remaining": "D-{days}",
+    "dueToday": "D0",
+    "overdue": "Overdue",
+    "srRemaining": "{days, plural, one {# day} other {# days}} left before the {date} deadline",
+    "srDueToday": "Due today, {date}",
+    "srOverdue": "Overdue by {days, plural, one {# day} other {# days}} since the {date} deadline"
+  },
+  "status": {
+    "draft": "Draft",
+    "in_progress": "In progress",
+    "in_review": "In review",
+    "approved": "Approved",
+    "signed": "Signed",
+    "submitted": "Submitted",
+    "acknowledged": "Acknowledged",
+    "closed": "Closed",
+    "cancelled": "Cancelled",
+    "overdue": "Overdue"
+  },
+  "dialog": {
+    "close": "Close"
+  },
+  "timezone": {
+    "eastern": "ET"
+  },
+  "documents": {
+    "versionStatus": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "approved": "Approved",
+      "signed": "Signed",
+      "submitted": "Submitted",
+      "superseded": "Superseded",
+      "obsolete": "Obsolete"
+    },
+    "docx": {
+      "header": "{number} — version {version} — {status}",
+      "page": "Page",
+      "of": "of",
+      "watermark": "DRAFT — NOT APPROVED"
+    },
+    "errors": {
+      "invalidContent": "The document content is not a valid TipTap document.",
+      "unsupportedNode": "The document contains an element that the DOCX export cannot render.",
+      "unresolvedMergeField": "A merge field is not resolved in the version snapshot.",
+      "unknownMergeField": "No provider declares this merge field.",
+      "piiMergeField": "A field containing personal information requires a “restricted_pii” document.",
+      "badEntity": "Invalid entity reference.",
+      "binaryContent": "The content of an uploaded file cannot be edited in the editor.",
+      "changeReason": "A reason for change is required.",
+      "classificationUnknown": "Unknown or inactive classification node.",
+      "confidentialityBelowNode": "Confidentiality cannot be lower than that of the classification node.",
+      "fileNotFound": "File not found.",
+      "hashMismatch": "The signed hash does not match the version.",
+      "humanSignerRequired": "Only a user may sign, in their own name.",
+      "invalidSignaturePolicy": "The signature plan of the document type is invalid.",
+      "linkNotFound": "Link not found.",
+      "linkRole": "Invalid link role.",
+      "noEffectiveVersion": "No effective version to revise.",
+      "noVersion": "The document has no version.",
+      "notAssignedSigner": "No signature step is assigned to you for this meaning.",
+      "notFound": "Document not found.",
+      "notImplemented": "Feature not yet delivered.",
+      "notInReview": "The version is not in review.",
+      "numberingPattern": "Invalid numbering pattern.",
+      "planMeaning": "Meaning not allowed in a signature plan.",
+      "previousStepsPending": "Previous signature steps are not complete.",
+      "rejectReason": "A rejection reason is required.",
+      "renderReason": "A rendering failure reason is required.",
+      "retentionClassUnknown": "Unknown retention class.",
+      "retireNeedsQa": "Retirement requires an “approved” signature from QA.",
+      "retireReason": "A retirement reason is required.",
+      "retireSignatureStale": "The retirement approval signature must postdate the version signature.",
+      "serviceAccountRequired": "Action reserved to the service account.",
+      "signatureInvalidated": "This signature has been invalidated.",
+      "signatureNotFound": "Signature not found for this version.",
+      "signaturePlanIncomplete": "The signature plan is incomplete.",
+      "signerMismatch": "The signature does not belong to the current user.",
+      "staleRevision": "The version was changed in the meantime; reload it.",
+      "templateNotSigned": "The template must be signed before use.",
+      "transition": "State transition not allowed.",
+      "unlinkReason": "A reason is required to remove the link.",
+      "unresolvedMergeFields": "Some merge fields are not resolved.",
+      "unresolvedSuggestions": "Some suggestions are not resolved.",
+      "versionInProgress": "A version is already being drafted or reviewed.",
+      "versionLocked": "The version is locked: create a new version to change it.",
+      "versionNotFound": "Version not found.",
+      "renditionMissing": "No PDF/A rendition for this version.",
+      "pdfaNonConformant": "The PDF/A rendition is not conformant.",
+      "renderFailed": "PDF/A rendering failed.",
+      "unresolvedComments": "Some comment threads are not resolved.",
+      "compareDifferentDocuments": "Both versions must belong to the same document."
+    },
+    "signaturePage": {
+      "title": "Signature page",
+      "intro": "Document {number}, version {version} — {title}",
+      "columns": {
+        "signer": "Signer",
+        "meaning": "Meaning",
+        "signedAt": "Date and time",
+        "signatureId": "Signature identifier"
+      },
+      "meanings": {
+        "authored": "Authored",
+        "reviewed": "Reviewed",
+        "approved": "Approved",
+        "submitted": "Submitted",
+        "acknowledged": "Read and understood",
+        "witnessed": "Witnessed"
+      },
+      "hashLabel": "SHA-256 hash of the signed version:",
+      "notice": "This PDF is not a signature in itself: the evidentiary link is the record of each electronic signature and the version hash, verifiable in BioVigil."
+    },
+    "common": {
+      "loading": "Loading…",
+      "retry": "Try again",
+      "notFound": "Document not found.",
+      "backToLibrary": "Back to the library",
+      "backToDocument": "Back to the document record",
+      "dateTime": "{date} {zone}",
+      "none": "—",
+      "types": {
+        "template": "Template",
+        "sop": "Standard operating procedure (SOP)",
+        "policy": "Policy",
+        "form": "Form",
+        "report": "Report",
+        "correspondence": "Correspondence",
+        "evidence": "Supporting evidence",
+        "publication": "Publication",
+        "agreement": "Agreement",
+        "submission_package": "Submission package",
+        "validation_record": "Validation record",
+        "certificate": "Certificate",
+        "legacy": "Legacy document",
+        "other": "Other"
+      },
+      "languages": {
+        "fr": "French",
+        "en": "English",
+        "bilingual": "Bilingual"
+      },
+      "confidentialities": {
+        "internal": "Internal",
+        "confidential": "Confidential",
+        "restricted_pii": "Restricted (personal information)"
+      },
+      "meanings": {
+        "authored": "Authoring",
+        "reviewed": "Review",
+        "approved": "Approval",
+        "submitted": "Submission",
+        "acknowledged": "Read and understood",
+        "witnessed": "Witness"
+      },
+      "stepStatus": {
+        "pending": "Pending",
+        "signed": "Signed"
+      },
+      "errors": {
+        "CONFLICT": "The document was changed in the meantime (stale revision). Reload it before continuing; your unsaved changes would be lost.",
+        "FORBIDDEN": "You are not allowed to perform this action.",
+        "NOT_FOUND": "Item not found.",
+        "VALIDATION": "The data entered is invalid or incomplete.",
+        "REASON_REQUIRED": "A reason is required.",
+        "INVALID_STATE": "This action is not possible in the document’s current state.",
+        "LOCKED": "This version is locked.",
+        "HASH_MISMATCH": "The content changed since the signature challenge: start again.",
+        "REAUTH_REQUIRED": "Re-authentication failed or expired: start the signature again.",
+        "REAUTH_FAILED": "Re-authentication failed: start the signature again.",
+        "NETWORK": "The service cannot be reached. Check your connection and try again.",
+        "CONTRACT": "Unexpected response from the service (contract mismatch).",
+        "generic": "An error occurred ({code})."
+      }
+    },
+    "library": {
+      "title": "Document library",
+      "intro": "Native and imported documents, with their status and current version.",
+      "newDocument": "New document",
+      "filters": {
+        "legend": "Filter documents",
+        "search": "Search (number or title)",
+        "type": "Type",
+        "status": "Status",
+        "product": "Product",
+        "din": "DIN",
+        "language": "Language",
+        "all": "All",
+        "reset": "Reset filters"
+      },
+      "results": "{count, plural, =0 {No documents} one {# document} other {# documents}}",
+      "table": {
+        "caption": "Documents matching the filters",
+        "number": "Number",
+        "title": "Title",
+        "type": "Type",
+        "status": "Status",
+        "version": "Version",
+        "language": "Language"
+      },
+      "empty": "No document matches the filters.",
+      "dinOption": "{din} — {strength}"
+    },
+    "create": {
+      "title": "New document",
+      "intro": "Create a document from a signed template or from a blank document. It is created as a draft.",
+      "source": {
+        "legend": "Starting point",
+        "template": "From a template",
+        "blank": "Blank document"
+      },
+      "template": "Template",
+      "templateNone": "No signed template is available.",
+      "docType": "Document type",
+      "docTitle": "Title",
+      "language": "Document language",
+      "confidentiality": "Confidentiality",
+      "classification": "File plan code",
+      "classificationHint": "File plan node (the retention class derives from it), for example CORE-SOP.",
+      "product": "Linked product (optional)",
+      "productNone": "None",
+      "plan": {
+        "legend": "Signature plan",
+        "hint": "Steps signed in order after submission for review. The author cannot review or approve their own document.",
+        "step": "Step {order}",
+        "meaning": "Meaning of step {order}",
+        "role": "Signing role of step {order}",
+        "add": "Add a step",
+        "remove": "Remove step {order}"
+      },
+      "submit": "Create the draft",
+      "creating": "Creating…",
+      "cancel": "Cancel"
+    },
+    "detail": {
+      "title": "{number} — {title}",
+      "metadata": {
+        "title": "Metadata",
+        "number": "Number",
+        "type": "Type",
+        "language": "Language",
+        "confidentiality": "Confidentiality",
+        "classification": "File plan",
+        "retention": "Retention class",
+        "retentionUntil": "Retain until",
+        "legalHold": "Legal hold",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "progress": {
+        "title": "Progress tracking",
+        "status": "Status",
+        "deadline": "Signature deadline",
+        "noDeadline": "No open deadline",
+        "responsible": "Responsible",
+        "nextAction": "Next action",
+        "responsibleAuthors": "Document authors",
+        "responsibleSystem": "System (rendering and locking)",
+        "responsibleUser": "Designated signer",
+        "next": {
+          "edit": "Write, then submit for review",
+          "sign": "“{meaning}” signature",
+          "render": "PDF/A rendering and locking",
+          "none": "None: version locked"
+        }
+      },
+      "actions": {
+        "edit": "Edit the draft",
+        "view": "View the content",
+        "sign": "Sign: {meaning}"
+      },
+      "locked": "Version {version} signed and locked on {date}: it can no longer be changed. To change it, create a new version.",
+      "versions": {
+        "title": "Versions",
+        "caption": "Document versions",
+        "version": "Version",
+        "status": "Status",
+        "hash": "SHA-256 hash",
+        "lockedAt": "Locked on",
+        "role": "Role",
+        "current": "Current version",
+        "effective": "Effective version",
+        "currentAndEffective": "Current and effective version"
+      },
+      "plan": {
+        "title": "Signature plan",
+        "caption": "Signature steps of version {version}",
+        "order": "Order",
+        "meaning": "Meaning",
+        "assignee": "Signer",
+        "status": "Status",
+        "empty": "No signature step."
+      },
+      "signatures": {
+        "title": "Signatures",
+        "caption": "Signatures applied to version {version}",
+        "signer": "Printed name",
+        "meaning": "Meaning",
+        "signedAt": "Date and time",
+        "hash": "Signed hash",
+        "state": "Validity",
+        "valid": "Valid",
+        "invalidated": "Invalidated on {date}",
+        "empty": "No signature on this version."
+      },
+      "links": {
+        "title": "Links",
+        "caption": "Entities linked to the document",
+        "entity": "Entity",
+        "role": "Role",
+        "roles": {
+          "subject": "Subject",
+          "evidence": "Supporting evidence",
+          "reference": "Reference"
+        },
+        "product": "Product {name}",
+        "presentation": "DIN {din} ({strength})",
+        "other": "{module} · {type}",
+        "empty": "No links."
+      },
+      "renditions": {
+        "title": "Renditions",
+        "intro": "The DOCX of an unsigned version carries the “DRAFT — NOT APPROVED” watermark. The PDF/A is produced at the final signature, with the signature page.",
+        "docx": "Download the DOCX",
+        "pdfa": "Download the PDF/A",
+        "pdfaPending": "The PDF/A will be available after the approval signature.",
+        "preparing": "Preparing the file…",
+        "fileHash": "{format} ({conformance}) — SHA-256 {hash}"
+      },
+      "audit": {
+        "title": "Audit history",
+        "caption": "Audit events of the document (read only)",
+        "at": "Date and time",
+        "actor": "Actor",
+        "action": "Action",
+        "detail": "Detail",
+        "empty": "No audit event.",
+        "changes": "{count, plural, =0 {—} one {# field changed} other {# fields changed}}",
+        "actions": {
+          "create": "Creation",
+          "update": "Update",
+          "soft_delete": "Soft deletion",
+          "restore": "Restoration",
+          "status_change": "Status change",
+          "sign": "Signature",
+          "signature_invalidated": "Signature invalidated",
+          "export": "Export",
+          "submit": "Submission",
+          "view_pii": "Personal information viewed",
+          "grant": "Grant",
+          "revoke": "Revocation",
+          "config_change": "Configuration change",
+          "dispose": "Disposal",
+          "import": "Import",
+          "link": "Link",
+          "unlink": "Link removed",
+          "legal_hold": "Legal hold",
+          "login": "Login",
+          "reauth": "Re-authentication",
+          "verify_second_person": "Second-person verification",
+          "verify_chain": "Audit chain verification"
+        }
+      }
+    },
+    "edit": {
+      "title": "Edit: {title}",
+      "metadata": "Document {number}, version {version}",
+      "statusLabel": "Status:",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved (revision {revision}).",
+      "unsaved": "Unsaved changes.",
+      "upToDate": "No changes since the last save.",
+      "reload": "Reload the document",
+      "submit": "Submit for review",
+      "submitDialog": {
+        "title": "Submit for review",
+        "intro": "The content will be frozen: merge fields are resolved and frozen, the SHA-256 hash is computed and the signature steps below are created.",
+        "confirm": "Confirm submission",
+        "cancel": "Cancel"
+      }
+    },
+    "sign": {
+      "title": "Electronic signature",
+      "intro": "Check what you are signing. The signature is inseparably linked to this version through its hash; it requires re-authentication with MFA.",
+      "manifestation": "Signature manifestation",
+      "meaning": "Meaning",
+      "statement": "Statement",
+      "printedName": "Printed name",
+      "target": "Signed document",
+      "targetValue": "{number}, version {version} — {title}",
+      "hash": "SHA-256 hash of the version",
+      "hashShort": "Short hash: {hash}",
+      "expires": "Challenge valid until",
+      "declaration": "By signing electronically, I acknowledge that my signature has the same value as my handwritten signature.",
+      "reauth": "Re-authenticate and sign",
+      "reauthHint": "You will be redirected to the identity provider (sign-in and MFA), then brought back here.",
+      "preparing": "Preparing the signature challenge…",
+      "notSignable": "No signature step is assigned to you on this version.",
+      "reject": {
+        "legend": "Decline to sign",
+        "reason": "Reason for rejection",
+        "reasonHint": "The document returns to draft and its signatures are invalidated.",
+        "submit": "Reject the version",
+        "done": "Version rejected and returned to draft."
+      },
+      "callback": {
+        "title": "Back from re-authentication",
+        "working": "Checking the re-authentication and applying the signature…",
+        "missing": "Return parameters missing or invalid: start the signature again from the document record."
+      },
+      "result": {
+        "success": "“{meaning}” signature applied.",
+        "signedBy": "Signed by {name} on {date}",
+        "hash": "Signed hash: {hash}",
+        "failed": "The signature was not applied."
+      }
+    },
+    "compare": {
+      "title": "Version comparison: {title}",
+      "breadcrumb": "Breadcrumb",
+      "back": "Back to the document record",
+      "modeLabel": "Display mode",
+      "side": "Side by side",
+      "unified": "Unified",
+      "noPair": "No pair of versions to compare.",
+      "blocks": "Blocks",
+      "fields": "Merge fields",
+      "noFieldChanges": "No merge field changed.",
+      "fieldChange": "{key}: {before} → {after}",
+      "ops": {
+        "equal": "Unchanged",
+        "insert": "Added",
+        "delete": "Deleted",
+        "modify": "Modified"
+      }
+    }
+  },
+  "mergeFields": {
+    "namespaces": {
+      "org": "Organization",
+      "product": "Product",
+      "presentation": "Presentation (DIN)",
+      "authorization": "Authorization",
+      "person": "Designated persons",
+      "doc": "Document",
+      "sys": "System"
+    },
+    "labels": {
+      "org": {
+        "legal_name": "Legal name",
+        "name_on_rsd_licence": "Name on the licence",
+        "neq": "NEQ",
+        "del_number": "DEL number",
+        "address": {
+          "full": "Full address"
+        }
+      },
+      "product": {
+        "brand_name": "Brand name",
+        "substances": "Substances (INN)",
+        "dosage_form": "Dosage form",
+        "route": "Route of administration",
+        "rsd_schedule_label": "CDSA schedule",
+        "rsd_symbol": "CDSA symbol",
+        "sterile": "Sterile",
+        "storage_condition": "Storage condition"
+      },
+      "presentation": {
+        "strength": "Strength",
+        "din": "DIN",
+        "din_status_label": "DIN status",
+        "market_date": "Market date"
+      },
+      "authorization": {
+        "type_label": "Authorization type",
+        "number": "Authorization number",
+        "issued_at": "Issue date",
+        "expires_at": "Expiry date"
+      },
+      "person": {
+        "rp": {
+          "full_name": "Responsible person (RP): name",
+          "title": "Responsible person (RP): title"
+        },
+        "qp": {
+          "full_name": "Qualified person (QP): name",
+          "title": "Qualified person (QP): title"
+        },
+        "pv_head": {
+          "full_name": "Head of pharmacovigilance: name",
+          "title": "Head of pharmacovigilance: title"
+        },
+        "privacy_officer": {
+          "full_name": "Privacy officer: name",
+          "title": "Privacy officer: title"
+        }
+      },
+      "doc": {
+        "number": "Document number",
+        "version": "Document version",
+        "title": "Document title",
+        "effective_at": "Effective date"
+      },
+      "sys": {
+        "today": "Today's date",
+        "user": {
+          "display_name": "User name"
+        }
+      }
+    },
+    "values": {
+      "boolean": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "dinStatus": {
+        "pending": "Pending",
+        "assigned": "Assigned",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "cancelled": "Cancelled"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Schedule 1 — narcotic",
+        "annex2_part1_controlled": "Schedule 2, part 1 — controlled drug",
+        "annex2_part3_anabolic": "Schedule 2, part 3 — anabolic steroid",
+        "targeted": "Targeted substance",
+        "restricted": "Restricted drug",
+        "none": "None"
+      },
+      "rsdSymbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "None"
+      },
+      "authorizationType": {
+        "din": "Drug identification number (DIN)",
+        "noc": "Notice of compliance (NOC)",
+        "admin_submission": "Administrative submission",
+        "rsd_dealer_licence": "Licensed dealer licence (CDSA)",
+        "del": "Drug establishment licence (DEL)",
+        "import_permit": "Import permit",
+        "export_permit": "Export permit",
+        "ramq_listing": "RAMQ listing",
+        "ramq_manufacturer_recognition": "Manufacturer recognition (RAMQ)",
+        "del_amendment": "DEL amendment",
+        "pcpa_tpf": "pCPA / TPF",
+        "inesss_evaluation": "INESSS evaluation",
+        "market_notification": "Market notification",
+        "right_to_sell": "Right to sell",
+        "small_business_status": "Small business status"
+      }
+    }
+  },
+  "editor": {
+    "content": "Document content",
+    "readOnly": "Version {version} {status}: read-only. To change it, create a new version.",
+    "toolbar": {
+      "label": "Document formatting",
+      "hint": "Press Alt+F10 in the text to reach the toolbar; use the arrow keys to move within it.",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strike": "Strikethrough",
+      "paragraph": "Paragraph",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "blockquote": "Quote",
+      "insertTable": "Insert a table",
+      "addRow": "Add a row",
+      "addColumn": "Add a column",
+      "deleteRow": "Delete the row",
+      "deleteColumn": "Delete the column",
+      "deleteTable": "Delete the table",
+      "pageBreak": "Page break",
+      "undo": "Undo",
+      "redo": "Redo"
+    },
+    "mergeField": {
+      "picker": "Merge fields",
+      "select": "Field to insert",
+      "lock": "Lock the field (it cannot be deleted)",
+      "insert": "Insert the field",
+      "aria": "Merge field “{label}”: {value}",
+      "ariaLocked": "Locked merge field “{label}”: {value}",
+      "unresolved": "unresolved",
+      "preview": "Value preview",
+      "previewEmpty": "No merge field in the document.",
+      "frozen": "Values frozen at submission for review"
+    },
+    "suggestions": {
+      "title": "Suggestions (track changes)",
+      "empty": "No pending suggestions.",
+      "insertion": "Insertion",
+      "deletion": "Deletion",
+      "accept": "Accept",
+      "reject": "Reject",
+      "meta": "by {author}, {at}",
+      "modeOn": "Track changes: on",
+      "modeOff": "Track changes: off"
+    }
+  },
+  "deadlines": {
+    "rules": {
+      "archive_readability_check": {
+        "title": "Archive readability check",
+        "day0": "Last check or major change"
+      },
+      "doc_periodic_review": {
+        "title": "Periodic document review",
+        "day0": "Effective date of the current version"
+      },
+      "signature_step": {
+        "title": "Pending signature step",
+        "day0": "Creation of the signature step"
+      },
+      "inspector_access_expiry": {
+        "title": "Inspector account access expiry",
+        "day0": "Access opening date"
+      },
+      "disposal_review": {
+        "title": "Review of documents eligible for disposal",
+        "day0": "Eligibility date"
+      },
+      "import_review": {
+        "title": "Review of import items to confirm",
+        "day0": "End of batch ingestion"
+      }
+    }
+  },
+  "notifications": {
+    "templates": {
+      "deadline_reminder": {
+        "subject": "Deadline reminder: {rule}",
+        "body": "The deadline “{rule}” is due on {dueAt} (Eastern Time)."
+      },
+      "deadline_escalated": {
+        "subject": "Level {level} escalation: {rule}",
+        "body": "The deadline “{rule}” due on {dueAt} (Eastern Time) is escalated to level {level}."
+      },
+      "daily_digest": {
+        "subject": "BioVigil: {count} notification(s)",
+        "body": "Daily digest: {count} pending notification(s)."
+      },
+      "privacy_signal": {
+        "subject": "Privacy signal",
+        "body": "A privacy signal \"{signal}\" was detected ({count} occurrence(s) in {window} min). Open the assessment task."
+      }
+    },
+    "email": {
+      "link": "Open the inbox:"
+    },
+    "rule_untitled": "Regulatory deadline"
+  },
+  "work": {
+    "common": {
+      "due": "Due",
+      "task": "Task",
+      "module": "Module",
+      "responsible": "Responsible",
+      "status": "Status",
+      "nextAction": "Next action",
+      "priority": "Priority",
+      "me": "Me",
+      "role": "Queue: {role}",
+      "otherUser": "Another person",
+      "unassigned": "Unassigned",
+      "noDue": "No due date",
+      "reload": "Refresh",
+      "all": "All",
+      "close": "Close",
+      "cancel": "Cancel"
+    },
+    "modules": {
+      "m0": "Core",
+      "m1": "M1",
+      "m2": "M2",
+      "m3": "M3",
+      "m4": "M4",
+      "m5": "M5",
+      "m6": "M6",
+      "m7": "M7",
+      "m8": "M8"
+    },
+    "taskStatus": {
+      "open": "To do",
+      "in_progress": "In progress",
+      "blocked": "Blocked",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "taskTypes": {
+      "second_person_check": "Second-person verification",
+      "deadline_late_justification": "Justify a late deadline",
+      "signature_step": "Sign a document",
+      "import_review": "Review import items"
+    },
+    "actions": {
+      "claim": "Take",
+      "complete": "Complete",
+      "block": "Block",
+      "claimLabel": "Take task {number}",
+      "completeLabel": "Complete task {number}",
+      "waitBlocked": "Blocked: lift the block",
+      "waitOther": "In progress by another person",
+      "none": "None",
+      "claimed": "Task {number} taken.",
+      "completed": "Task {number} completed.",
+      "completeTitle": "Complete task {number}",
+      "completeDescription": "The outcome is recorded in the audit trail.",
+      "outcome": "Outcome (optional)",
+      "confirm": "Complete the task"
+    },
+    "tasks": {
+      "title": "Work queue",
+      "intro": "Your tasks and your roles' queues, sorted by regulatory due date (Eastern time).",
+      "tabsLabel": "Work queue views",
+      "tabs": {
+        "mine": "My tasks",
+        "roles": "My role queues",
+        "overdue": "Overdue"
+      },
+      "filterModule": "Module",
+      "filterPriority": "Priority",
+      "caption": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
+      "empty": "No tasks in this view."
+    },
+    "today": {
+      "overdueCount": "{count, plural, =0 {No overdue tasks} one {# overdue task} other {# overdue tasks}}",
+      "seeAll": "See the whole work queue",
+      "caption": "Tasks due today at the latest, {date}"
+    },
+    "deadlines": {
+      "title": "Deadlines",
+      "intro": "Deadlines computed by the deadline engine (day 0 not counted, end of day, Eastern time).",
+      "filterStatus": "Status",
+      "statuses": {
+        "open": "Open",
+        "met": "Met",
+        "missed": "Missed",
+        "waived": "Waived",
+        "superseded": "Superseded"
+      },
+      "caption": "{count, plural, =0 {No deadlines} one {# deadline} other {# deadlines}}",
+      "empty": "No deadlines for this filter.",
+      "rule": "Rule",
+      "entity": "Entity",
+      "day0": "Day 0",
+      "dueAt": "Due",
+      "escalation": "Escalation",
+      "escalationLevel": "Level {level}",
+      "noEscalation": "None",
+      "details": "Deadline details",
+      "showDetails": "Details of {rule}",
+      "legalBasis": "Legal basis",
+      "ruleVersion": "Rule version: {version}",
+      "computation": "Computation",
+      "reminders": "Planned reminders",
+      "noReminders": "No reminder declared",
+      "metAt": "Met on {date}",
+      "lateBy": "Late by: {minutes, plural, one {# minute} other {# minutes}}",
+      "waiveHint": "A waiver requires a justification and an electronic signature; it is done from the related record.",
+      "computationKinds": {
+        "hours": "{value} h",
+        "calendar_days": "{value} calendar days",
+        "business_days": "{value} business days (counted as calendar days until the flag is approved)",
+        "months": "{value} months",
+        "explicit": "Fixed date (authority or agreement)",
+        "anchor": "Anchor date",
+        "offset_before_days": "At least {value} calendar days before the target date",
+        "offset_before_months": "At least {value} months before the target date"
+      },
+      "preview": {
+        "title": "Deadline computation preview",
+        "intro": "Choose a rule and a day 0: the server computes the due date without saving anything.",
+        "rule": "Rule",
+        "day0": "Day 0",
+        "submit": "Compute",
+        "result": "Computed due date: {date}",
+        "reminders": "Reminders"
+      },
+      "versionShort": "v{version}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "Internal notifications (no personal information).",
+      "inbox": "Inbox",
+      "caption": "{count, plural, =0 {No notifications} one {# notification} other {# notifications}}",
+      "empty": "No notifications.",
+      "unread": "Unread",
+      "read": "Read",
+      "receivedAt": "Received",
+      "message": "Message",
+      "state": "Status",
+      "markRead": "Mark as read",
+      "markReadLabel": "Mark the notification of {date} as read",
+      "markAllRead": "Mark all as read",
+      "allRead": "Notifications marked as read.",
+      "preferences": "Preferences",
+      "template": "Notification",
+      "email": "Email",
+      "emailDisabled": "Email disabled (QO-52): internal notifications only.",
+      "digest": "Frequency",
+      "digestImmediate": "Immediate",
+      "digestDaily": "Daily digest",
+      "save": "Save preferences",
+      "saved": "Preferences saved.",
+      "noPreferences": "No saved preference: defaults apply (immediate, no email).",
+      "templates": {
+        "core_deadline_reminder": "Deadline reminder",
+        "core_deadline_escalated": "Deadline escalation",
+        "core_daily_digest": "Daily digest"
+      }
+    }
+  },
+  "admin": {
+    "config": {
+      "title": "Settings and flags",
+      "intro": "Every change follows change control: a justified proposal, approval by a second person, audit trail (REQ-M0-005).",
+      "settingsTitle": "Current settings",
+      "flagsTitle": "Configuration indicators (flags)",
+      "flagsIntro": "Without approval, a flag takes its prudent default (declared in the module manifest or by the core).",
+      "flagsCaption": "{count, plural, one {# flag} other {# flags}}",
+      "module": "Module",
+      "effective": "Effective value",
+      "prudentDefault": "Prudent default",
+      "on": "On",
+      "off": "Off",
+      "proposeTitle": "Propose a change",
+      "proposeIntro": "The value is applied only after another person approves it.",
+      "kind": "Kind",
+      "kinds": {
+        "setting": "Setting",
+        "flag": "Flag",
+        "role": "Role",
+        "retention_class": "Retention class",
+        "holiday": "Holiday",
+        "template_policy": "Template policy"
+      },
+      "key": "Key",
+      "value": "Proposed value",
+      "valueHint": "JSON (e.g. 10, true, [\"P-5D\"]) or text.",
+      "reason": "Reason",
+      "submit": "Propose",
+      "proposed": "Request recorded: awaiting approval.",
+      "changesTitle": "Change requests",
+      "changesCaption": "{count, plural, one {# request} other {# requests}}",
+      "noChanges": "No requests.",
+      "createdAt": "Proposed on",
+      "current": "Current value",
+      "status": "Status",
+      "actions": "Decision",
+      "statuses": {
+        "proposed": "Pending",
+        "approved": "Approved",
+        "applied": "Applied",
+        "rejected": "Rejected"
+      },
+      "decisionReason": "Reason for the decision",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveLabel": "Approve the change to {key}",
+      "rejectLabel": "Reject the change to {key}",
+      "ownRequest": "Your request: another person must decide",
+      "approved": "Change to {key} approved and applied.",
+      "rejected": "Change to {key} rejected."
+    },
+    "system": {
+      "title": "System",
+      "intro": "Installation inventory (REQ-M0-003): versions, applied migrations, configuration fingerprint; no secrets.",
+      "version": "Application version",
+      "validatedRelease": "Validated release",
+      "notValidated": "No validated release declared",
+      "contracts": "Contracts version",
+      "region": "Data region",
+      "configHash": "Configuration fingerprint",
+      "lastRestoreTest": "Last restore test",
+      "noRestoreTest": "No test recorded (work package M0-52)",
+      "components": "Components",
+      "migrations": "{count, plural, =0 {No applied migrations} one {# applied migration} other {# applied migrations}}",
+      "export": "Export the inventory (JSON)"
+    },
+    "users": {
+      "title": "Users and roles",
+      "intro": "Accounts, statuses, roles and validity; privileged roles require a second person's approval.",
+      "reportTitle": "Authorized users report",
+      "reportIntro": "Dated list of authorized users (REQ-M0-012), exported and recorded in the audit trail. The PDF/A format will come with the signed template.",
+      "reportCsv": "Download the report (CSV)",
+      "noAccess": "The account list is reserved to system administration.",
+      "pendingTitle": "Roles awaiting approval",
+      "pendingItem": "{user}: {role}",
+      "reason": "Approval reason",
+      "approve": "Approve",
+      "approved": "Role {role} approved.",
+      "caption": "{count, plural, one {# account} other {# accounts}}",
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "roles": "Roles",
+      "lastLogin": "Last sign-in",
+      "serviceAccount": "Service account",
+      "maskedEmail": "Masked email (personal information)",
+      "never": "Never",
+      "until": "until {date}",
+      "statuses": {
+        "pending_activation": "Pending activation",
+        "active": "Active",
+        "suspended": "Suspended",
+        "deactivated": "Deactivated"
+      },
+      "roleStates": {
+        "pending_approval": "pending approval",
+        "active": "active",
+        "revoked": "revoked",
+        "expired": "expired"
+      }
+    }
+  },
+  "flags": {
+    "sod_author_cannot_review": "Authors cannot review their own document",
+    "sod_author_cannot_approve": "Authors cannot approve their own document",
+    "sod_admin_cannot_sign": "System administrators do not sign",
+    "sod_requester_cannot_approve": "Requesters cannot approve their own request",
+    "notifications_email_enabled": "Email sending (QO-52)"
+  },
+  "search": {
+    "title": "Search",
+    "intro": "Full-text search across the documentation and records you can access (French and English, accents ignored).",
+    "formLabel": "Search BioVigil",
+    "query": "Search terms",
+    "syntaxHint": "Quotes for an exact phrase, OR for an alternative, - to exclude a term.",
+    "din": "DIN (8 digits, comma-separated)",
+    "language": "Language",
+    "languages": {
+      "auto": "French and English",
+      "fr": "French",
+      "en": "English"
+    },
+    "sort": "Sort",
+    "sorts": {
+      "relevance": "Relevance",
+      "date_desc": "Newest first",
+      "date_asc": "Oldest first"
+    },
+    "submit": "Search",
+    "facetsLabel": "Filters and saved searches",
+    "facets": {
+      "docType": "Type",
+      "status": "Status",
+      "module": "Module",
+      "language": "Language"
+    },
+    "facetValues": {
+      "language": {
+        "fr": "French",
+        "en": "English",
+        "bilingual": "Bilingual",
+        "other": "Other"
+      },
+      "status": {
+        "draft": "Draft",
+        "in_review": "In review",
+        "approved": "Approved",
+        "signed": "Signed",
+        "superseded": "Superseded",
+        "retired": "Retired",
+        "submitted": "Submitted"
+      },
+      "docType": {
+        "sop": "Procedure (SOP)",
+        "policy": "Policy",
+        "report": "Report",
+        "form": "Form",
+        "template": "Template",
+        "memo": "Memo",
+        "import_item": "Import item"
+      }
+    },
+    "modules": {
+      "m0": "Core",
+      "m1": "Pharmacovigilance",
+      "m2": "Signals",
+      "m3": "Literature",
+      "m4": "Supply",
+      "m5": "Registration",
+      "m6": "Submissions",
+      "m7": "Quality",
+      "m8": "Statistics"
+    },
+    "results": "Results",
+    "resultsCount": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "empty": "Enter search terms or choose a filter to start a search.",
+    "noResults": "No accessible result matches this search.",
+    "more": "Show more results",
+    "saved": {
+      "title": "Saved searches",
+      "empty": "No saved searches.",
+      "name": "Search name",
+      "shared": "Share with my colleagues",
+      "save": "Save this search",
+      "done": "Search “{name}” saved.",
+      "removed": "Search “{name}” deleted.",
+      "sharedBadge": "(shared)",
+      "remove": "Delete search “{name}”",
+      "removeShort": "Delete"
+    },
+    "global": {
+      "label": "Global search",
+      "placeholder": "Search (Ctrl+K)"
+    }
+  },
+  "referentials": {
+    "title": "Reference data",
+    "intro": "Products, strengths and DINs, substances, organizations, partners, persons and designations, authorizations. Every change requires a reason and is audited.",
+    "kindsLabel": "Reference data types",
+    "kinds": {
+      "product": "Products",
+      "presentation": "Strengths and DINs",
+      "substance": "Substances",
+      "organization": "Organizations",
+      "partner": "Partners",
+      "person": "Persons",
+      "authorization": "Authorizations"
+    },
+    "caption": "{count, plural, one {# item} other {# items}}",
+    "empty": "No items.",
+    "createTitle": "Add: {kind}",
+    "create": "Create",
+    "created": "Item created (audited).",
+    "updated": "Change saved (audited).",
+    "editTitle": "Edit",
+    "reason": "Reason for the change (required)",
+    "save": "Save",
+    "detailsTitle": "Current values",
+    "breadcrumb": "Breadcrumb",
+    "backTo": "Back to the list: {kind}",
+    "presentations": "Strengths and DINs",
+    "dinLine": "— DIN {din}, {status}",
+    "history": "History",
+    "historyCaption": "Audit history of the item (before, after, reason)",
+    "requiredMark": "(required)",
+    "yes": "Yes",
+    "no": "No",
+    "pii": {
+      "show": "Show personal information",
+      "hide": "Hide personal information"
+    },
+    "designations": {
+      "title": "Regulatory designations",
+      "empty": "No designations.",
+      "line": "{role}: from {from} to {to}",
+      "open": "ongoing",
+      "role": "Designation",
+      "validFrom": "Effective date",
+      "add": "Add the designation",
+      "added": "Designation added (audited)."
+    },
+    "fields": {
+      "brandName": "Brand name",
+      "dosageForm": "Dosage form",
+      "route": "Route of administration",
+      "sterile": "Sterile",
+      "storageCondition": "Storage",
+      "status": "Status",
+      "productId": "Product",
+      "strength": "Strength",
+      "din": "DIN",
+      "dinStatus": "DIN status",
+      "marketDate": "Market date",
+      "upcGtin": "UPC/GTIN",
+      "unitsPerPack": "Units per pack",
+      "innFr": "INN (French)",
+      "innEn": "INN (English)",
+      "rsdSchedule": "CSR schedule",
+      "symbol": "Symbol",
+      "atcCode": "ATC code",
+      "legalName": "Legal name",
+      "neq": "NEQ",
+      "delNumber": "DEL number",
+      "countryCode": "Country",
+      "provinceCode": "Province",
+      "organizationId": "Organization",
+      "partnerType": "Partner type",
+      "active": "Active",
+      "fullName": "Name",
+      "title": "Title",
+      "workEmail": "Work email",
+      "type": "Type",
+      "number": "Number",
+      "holderOrganizationId": "Holder",
+      "issuedAt": "Issued on",
+      "expiresAt": "Expires on",
+      "conditions": "Conditions"
+    },
+    "values": {
+      "status": {
+        "development": "In development",
+        "submitted": "Submitted",
+        "authorized": "Authorized",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "discontinued": "Discontinued",
+        "draft": "Draft",
+        "pending": "Pending",
+        "active": "Active",
+        "suspended": "Suspended",
+        "expired": "Expired",
+        "cancelled": "Cancelled"
+      },
+      "dinStatus": {
+        "pending": "Pending",
+        "assigned": "Assigned",
+        "marketed": "Marketed",
+        "dormant": "Dormant",
+        "cancelled": "Cancelled"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Schedule 1 (narcotic)",
+        "annex2_part1_controlled": "Schedule 2, part 1 (controlled)",
+        "annex2_part3_anabolic": "Schedule 2, part 3 (anabolic)",
+        "targeted": "Targeted",
+        "restricted": "Restricted",
+        "none": "Not scheduled"
+      },
+      "symbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "None"
+      },
+      "partnerType": {
+        "licensor": "Licensor",
+        "cmo": "Contract manufacturer",
+        "three_pl": "Third-party logistics (3PL)",
+        "cro": "Contract research organization",
+        "distributor": "Distributor",
+        "pv_vendor": "PV vendor",
+        "hosting_provider": "Hosting provider",
+        "it_vendor": "IT vendor"
+      },
+      "role": {
+        "rp": "Senior person in charge (SPIC)",
+        "qp": "Qualified person in charge (QPIC)",
+        "aqp": "Alternate qualified person in charge",
+        "pv_head": "PV head",
+        "pv_head_alternate": "Alternate PV head",
+        "qa_head": "QA head",
+        "privacy_officer": "Privacy officer",
+        "qhp": "Qualified health professional"
+      },
+      "type": {
+        "din": "DIN",
+        "noc": "Notice of compliance",
+        "del": "Drug establishment licence (DEL)",
+        "rsd_dealer_licence": "Licensed dealer licence (CSR)",
+        "import_permit": "Import permit",
+        "export_permit": "Export permit"
+      }
+    }
+  },
+  "audit": {
+    "title": "Audit trail",
+    "intro": "Multi-criteria search of the chained audit trail, chain verification, exports and risk-based review. Read-only.",
+    "noAccess": "You do not have access to the audit trail.",
+    "filters": {
+      "label": "Audit trail filters",
+      "module": "Module",
+      "entityType": "Entity type",
+      "entityId": "Entity identifier",
+      "actorId": "Actor identifier",
+      "action": "Action",
+      "from": "From (ET)",
+      "to": "To (ET)",
+      "any": "All",
+      "submit": "Search"
+    },
+    "chain": {
+      "title": "Chain integrity",
+      "intro": "Recomputes the chained hashes and compares them with the anchors.",
+      "verify": "Verify the chain",
+      "ok": "Chain intact: events {from} to {to}, {anchors} matching anchor(s).",
+      "broken": "Chain broken at number {seq}."
+    },
+    "search": {
+      "title": "Events",
+      "caption": "Audit events, oldest first",
+      "more": "Show more events"
+    },
+    "export": {
+      "button": "Export as {format}",
+      "done": "{format} export created ({id}) and audited."
+    },
+    "review": {
+      "title": "Audit trail review",
+      "intro": "Reproducible random sample (recorded seed) and counts of risk actions for the period.",
+      "size": "Sample size",
+      "draw": "Draw a sample",
+      "summary": "{population} event(s) in the period; seed {seed}.",
+      "targeted": "{action}: {count}",
+      "caption": "Review sample"
+    },
+    "timeline": {
+      "seq": "No.",
+      "at": "Date and time (ET)",
+      "actor": "Actor",
+      "action": "Action",
+      "changes": "Before → after",
+      "reason": "Reason",
+      "beforeAfter": "{before} → {after}",
+      "empty": "No audit events."
+    }
+  },
+  "inspection": {
+    "title": "Inspector workspace",
+    "introManage": "Inspection sessions: read-only inspector accounts, items provided, closure.",
+    "introInspector": "Your inspection sessions. Everything is read-only; your exports are added to the items provided.",
+    "sessions": "Inspection sessions",
+    "mySessions": "My sessions",
+    "empty": "No sessions.",
+    "window": "From {from} to {to}",
+    "open": "open",
+    "closed": "closed",
+    "itemsCount": "{count, plural, =0 {no items provided} one {# item provided} other {# items provided}}",
+    "openTitle": "Open a session",
+    "openButton": "Open the session",
+    "opened": "Session opened (audited).",
+    "form": {
+      "authority": "Authority (e.g. Health Canada)",
+      "inspectors": "Inspector account identifiers (comma-separated)",
+      "from": "Start",
+      "to": "End"
+    },
+    "breadcrumb": "Breadcrumb",
+    "back": "Back to sessions",
+    "readOnly": "Read-only access.",
+    "items": "Items provided",
+    "noItems": "No items provided.",
+    "itemExport": "Audit trail export {id} — {at}",
+    "itemVersion": "Document version {id} — {at}",
+    "auditTitle": "Audit trail",
+    "auditCaption": "Audit events (preview)",
+    "exportButton": "Export as {format} and provide",
+    "exported": "Export {id} provided and audited.",
+    "close": "Close the session",
+    "closedNotice": "Session closed (audited)."
+  },
+  "retention": {
+    "title": "Retention and disposal",
+    "intro": "Current retention rules, eligible documents, legal holds and disposal requests (two signatures, including QA).",
+    "classes": {
+      "title": "Retention rules",
+      "export": "Export the current rules (CSV)",
+      "caption": "Retention classes (version and approval)",
+      "code": "Code",
+      "label": "Class",
+      "duration": "Duration",
+      "basis": "Legal basis",
+      "version": "Version",
+      "permanent": "Permanent",
+      "years": "{count, plural, one {# year} other {# years}}",
+      "versionLine": "v{version} — approved: {approved}",
+      "notApproved": "not approved"
+    },
+    "eligible": {
+      "title": "Documents eligible for disposal",
+      "empty": "No eligible documents (retention not elapsed or legal hold).",
+      "line": "{number} — {title} (retention ended on {until})"
+    },
+    "reason": "Reason or justification (required)",
+    "requestDisposal": "Propose disposal",
+    "requested": "Request {number} created (audited).",
+    "placeHold": "Place a legal hold",
+    "holdPlaced": "Legal hold placed (audited).",
+    "releaseHold": "Release the hold",
+    "holdReleased": "Legal hold released (audited).",
+    "holds": {
+      "title": "Legal holds",
+      "empty": "No legal holds.",
+      "line": "{reason} — placed on {at} ({count, plural, one {# document} other {# documents}})",
+      "released": "released on {at}"
+    },
+    "disposals": {
+      "title": "Disposal requests",
+      "empty": "No requests.",
+      "signatureNote": "Approval and execution require an electronic signature (re-authentication) by two different people, including QA.",
+      "line": "{number} — {status} ({count, plural, one {# document} other {# documents}})",
+      "statuses": {
+        "proposed": "proposed",
+        "under_review": "under approval",
+        "approved": "approved",
+        "executed": "executed",
+        "rejected": "rejected"
+      }
+    }
+  },
+  "templates": {
+    "title": "Templates",
+    "intro": "Templates provided by M0 (French and English) and their signature plans. A created template is a draft to be signed before use.",
+    "language": "Template language",
+    "languages": {
+      "fr": "French",
+      "en": "English"
+    },
+    "classification": "Classification code",
+    "caption": "M0 template catalogue",
+    "code": "Code",
+    "name": "Template",
+    "plan": "Signature plan",
+    "action": "Action",
+    "generated": "Generated (no signature)",
+    "stepWithRole": "{meaning} ({role})",
+    "create": "Create",
+    "createFor": "Create template {code}",
+    "created": "Template {number} created as a draft (audited).",
+    "existing": "Existing templates",
+    "none": "No templates.",
+    "templateLine": "— {title} ({status})",
+    "meanings": {
+      "authored": "authored",
+      "reviewed": "reviewed",
+      "approved": "approved",
+      "acknowledged": "acknowledged",
+      "witnessed": "witnessed",
+      "submitted": "submitted"
+    }
+  },
+  "imports": {
+    "title": "Legacy documentation import",
+    "intro": "Import batches: originals kept intact with their SHA-256, duplicates, OCR, suspected personal information, linking suggestions, human review and transfer record.",
+    "createLabel": "New batch",
+    "source": "Source (description)",
+    "create": "Create the batch",
+    "batchLine": "— {source} ({status}, {at})",
+    "batchStatus": {
+      "draft": "draft",
+      "ingesting": "ingesting",
+      "review": "in review",
+      "completed": "completed",
+      "cancelled": "cancelled"
+    },
+    "itemStatus": {
+      "received": "received",
+      "extracted": "extracted",
+      "needs_review": "needs review",
+      "confirmed": "confirmed",
+      "excluded": "excluded",
+      "failed": "failed",
+      "duplicate": "duplicate"
+    },
+    "pii": "Suspected personal information",
+    "ocr": "OCR ({confidence} %)",
+    "language": "language: {language}",
+    "duplicate": "duplicate of an already imported item",
+    "child": "child item",
+    "suggestions": "Suggestions: {list}",
+    "confirm": "Confirm and create the document",
+    "confirmSubmit": "Confirm",
+    "exclude": "Exclude",
+    "excludeReason": "Exclusion reason",
+    "form": {
+      "title": "Title",
+      "type": "Document type",
+      "classification": "Classification code",
+      "confidentiality": "Confidentiality"
+    },
+    "conf": {
+      "internal": "Internal",
+      "confidential": "Confidential",
+      "restricted_pii": "Restricted (personal information)"
+    },
+    "breadcrumb": "Breadcrumb",
+    "back": "Back to batches",
+    "upload": "Upload files (PDF, DOCX, EML, ZIP…)",
+    "uploadHint": "Each original is kept as is; a ZIP is safely extracted and an email yields its attachments as child items.",
+    "close": "Close the batch (transfer record)",
+    "closed": "Batch closed; transfer record {id} created for QA signature.",
+    "transferRecord": "Open the transfer record"
+  },
+  "privacy": {
+    "metaTitle": "Privacy — BioVigil",
+    "title": "Privacy",
+    "officerTitle": "Person in charge of the protection of personal information",
+    "name": "Name",
+    "contact": "Contact",
+    "notConfigured": "The person in charge of the protection of personal information has not yet been designated in BioVigil. Contact the system administration.",
+    "intro": "Personal information is encrypted at rest, masked by default and kept in Canada. Any access or rectification request goes to the person below.",
+    "signals": {
+      "mass_unmask": "Mass unmasking",
+      "mass_export": "Mass export",
+      "failed_logins": "Repeated failed sign-ins",
+      "off_hours_access": "Off-hours access"
+    }
+  }
+}

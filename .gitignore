@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+/coverage/
+apps/*/coverage/
+packages/*/coverage/
+tools/*/coverage/
+.turbo/
+*.log
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Arbres de travail des sous-agents
+.claude/
+tools/dev/demo/shots/
+dump.rdb

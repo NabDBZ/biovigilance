@@ -1,0 +1,104 @@
+// packages/db/schema/m4_complaints.prisma — propriété de M4 (lots M4-05 puis M4-06, dans cet ordre).
+// Transcription de M4_rappels_penuries_rsd.md §5 (« m4_complaints.prisma »). Conventions : voir
+// m4_imports.prisma. Champs `/// PII` : chiffré PiiCrypto (base64), jamais journalisé.
+
+enum M4ComplaintStatus {
+  received
+  triaged
+  investigating
+  licensor_responded
+  under_hha
+  capa
+  closed
+  cancelled
+}
+
+enum M4ComplaintCategory {
+  quality_defect
+  packaging
+  labelling
+  foreign_matter
+  stability
+  lack_of_effect
+  counterfeit_suspected
+  tampering_suspected
+  missing_or_short_shipment
+  temperature_excursion
+  other
+}
+
+model M4Complaint {
+  id                    String              @id @default(uuid(7)) @db.Uuid
+  number                String              @unique
+  receivedAt            DateTime            @map("received_at") @db.Timestamptz(6)
+  channel               String
+  reporterType          String              @map("reporter_type")
+  /// PII
+  reporterName          String?             @map("reporter_name")
+  /// PII
+  reporterContact       String?             @map("reporter_contact")
+  productPresentationId String              @map("product_presentation_id") @db.Uuid
+  lotId                 String?             @map("lot_id") @db.Uuid
+  category              M4ComplaintCategory
+  /// PII
+  description           String
+  hasAdverseEvent       Boolean             @map("has_adverse_event")
+  m1CaseId              String?             @map("m1_case_id") @db.Uuid
+  rsdRelevant           Boolean             @default(false) @map("rsd_relevant")
+  rsdIncidentId         String?             @map("rsd_incident_id") @db.Uuid
+  critical              Boolean             @default(false)
+  licensorPartnerId     String?             @map("licensor_partner_id") @db.Uuid
+  licensorNotifiedAt    DateTime?           @map("licensor_notified_at") @db.Timestamptz(6)
+  licensorReference     String?             @map("licensor_reference")
+  qcResponsiblePersonId String?             @map("qc_responsible_person_id") @db.Uuid
+  qcForwardedAt         DateTime?           @map("qc_forwarded_at") @db.Timestamptz(6)
+  rootCause             String?             @map("root_cause")
+  capaRef               String?             @map("capa_ref")
+  hhaId                 String?             @map("hha_id") @db.Uuid
+  status                M4ComplaintStatus   @default(received)
+  closedAt              DateTime?           @map("closed_at") @db.Timestamptz(6)
+  closureDocVersionId   String?             @map("closure_doc_version_id") @db.Uuid
+  retentionUntil        DateTime?           @map("retention_until") @db.Date
+  aeHandoffAt           DateTime?           @map("ae_handoff_at") @db.Timestamptz(6)
+  createdAt             DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt             DateTime?           @map("deleted_at") @db.Timestamptz(6)
+  deletedReason         String?             @map("deleted_reason")
+
+  @@index([productPresentationId, lotId])
+  @@map("m4_complaint")
+}
+
+// ═════════════════════════ ERS (lot M4-06, ajouté après M4-05) ═════════════════════════
+
+enum M4HhaDecision {
+  recall
+  no_recall
+  monitor
+}
+
+enum M4RecallClass {
+  I
+  II
+  III
+}
+
+model M4HealthHazardAssessment {
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  number              String         @unique
+  sourceType          String         @map("source_type")
+  sourceId            String?        @map("source_id") @db.Uuid
+  hazard              String
+  exposedPopulation   String         @map("exposed_population")
+  probability         String
+  severity            String
+  proposedClass       M4RecallClass? @map("proposed_class")
+  medicalNecessity    Json           @map("medical_necessity")
+  shortageRisk        Boolean        @map("shortage_risk")
+  decision            M4HhaDecision?
+  decidedAt           DateTime?      @map("decided_at") @db.Timestamptz(6)
+  decisionSignatureId String?        @map("decision_signature_id") @db.Uuid
+  documentVersionId   String?        @map("document_version_id") @db.Uuid
+  createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m4_health_hazard_assessment")
+}

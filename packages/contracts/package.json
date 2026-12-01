@@ -1,0 +1,84 @@
+{
+  "name": "@biovigil/contracts",
+  "version": "0.3.0",
+  "description": "Contrats partagés de BioVigil : types, schémas Zod, manifestes, événements et registres (propriété de M0).",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./openapi": {
+      "types": "./dist/openapi.d.ts",
+      "default": "./dist/openapi.js"
+    },
+    "./m6": {
+      "types": "./dist/m6/index.d.ts",
+      "default": "./dist/m6/index.js"
+    },
+    "./m4": {
+      "types": "./dist/m4/index.d.ts",
+      "default": "./dist/m4/index.js"
+    },
+    "./m1": {
+      "types": "./dist/m1/index.d.ts",
+      "default": "./dist/m1/index.js"
+    },
+    "./m2": {
+      "types": "./dist/m2/index.d.ts",
+      "default": "./dist/m2/index.js"
+    },
+    "./m3": {
+      "types": "./dist/m3/index.d.ts",
+      "default": "./dist/m3/index.js"
+    },
+    "./m5": {
+      "types": "./dist/m5/index.d.ts",
+      "default": "./dist/m5/index.js"
+    },
+    "./m7": {
+      "types": "./dist/m7/index.d.ts",
+      "default": "./dist/m7/index.js"
+    },
+    "./m8": {
+      "types": "./dist/m8/index.d.ts",
+      "default": "./dist/m8/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/openapi.js"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@asteasolutions/zod-to-openapi": "9.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@asteasolutions/zod-to-openapi": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@asteasolutions/zod-to-openapi": "9.1.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

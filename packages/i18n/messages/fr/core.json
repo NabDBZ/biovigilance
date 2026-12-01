@@ -1,0 +1,1528 @@
+{
+  "app": {
+    "name": "BioVigil",
+    "tagline": "Pharmacovigilance et affaires réglementaires",
+    "metaTitle": "BioVigil — Pharmacovigilance et affaires réglementaires",
+    "metaDescription": "Plateforme de pharmacovigilance et d'affaires réglementaires de Biomed"
+  },
+  "skipLink": "Aller au contenu principal",
+  "localeSwitcher": {
+    "label": "Langue de l'interface",
+    "fr": "Français",
+    "en": "English"
+  },
+  "userMenu": {
+    "button": "Menu utilisateur : {name}",
+    "profile": "Mon profil",
+    "preferences": "Préférences",
+    "signOut": "Se déconnecter",
+    "rolesLabel": "Rôles",
+    "loading": "Chargement de la session…",
+    "sessionError": "Session indisponible",
+    "signIn": "Se connecter",
+    "noRole": "Aucun rôle attribué"
+  },
+  "roles": {
+    "admin_system": "Administration du système",
+    "pv_head": "Responsable de la pharmacovigilance",
+    "pv_specialist": "Spécialiste en pharmacovigilance",
+    "qp_rsd": "Responsable qualifié(e) RSD",
+    "qa": "Assurance qualité",
+    "regulatory_affairs": "Affaires réglementaires",
+    "medical_reviewer": "Réviseur(e) médical(e)",
+    "read_only_auditor": "Inspecteur ou inspectrice (lecture seule)",
+    "employee": "Employé(e)",
+    "privacy_officer": "Responsable de la protection des renseignements personnels",
+    "executive_reader": "Direction (lecture seule)"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "sections": {
+      "workspace": "Espace de travail",
+      "modules": "Modules",
+      "admin": "Administration"
+    },
+    "home": "Accueil",
+    "tasks": "File de travail",
+    "deadlines": "Échéances",
+    "documents": "Documents",
+    "search": "Recherche",
+    "referentials": "Référentiels",
+    "audit": "Piste d'audit",
+    "adminUsers": "Utilisateurs et rôles",
+    "adminConfig": "Paramètres et indicateurs",
+    "adminSystem": "Système",
+    "inspection": "Espace inspecteur",
+    "adminRetention": "Conservation",
+    "adminTemplates": "Gabarits",
+    "imports": "Import antérieur",
+    "privacy": "Confidentialité"
+  },
+  "home": {
+    "title": "Accueil",
+    "intro": "Vos tâches, vos échéances et les documents à signer, triés par échéance."
+  },
+  "session": {
+    "expired": {
+      "metaTitle": "Session expirée — BioVigil",
+      "title": "Votre session a expiré",
+      "body": "Par mesure de sécurité, la session se ferme après une période d'inactivité. Les modifications non enregistrées sont perdues.",
+      "resume": "Pour reprendre, reconnectez-vous avec votre compte Biomed et votre facteur d'authentification (MFA).",
+      "locked": "Après plusieurs tentatives de connexion échouées, l'accès est verrouillé pendant 15 minutes.",
+      "signIn": "Se reconnecter",
+      "continuityTitle": "Mode dégradé : continuité des activités",
+      "continuityBody": "Si l’authentification est indisponible, ne retardez pas une obligation réglementaire : consignez l’information sur le formulaire papier numéroté de la trousse hors ligne, conservez la date de connaissance réelle, puis saisissez-la rétroactivement dans BioVigil dès le retour du service.",
+      "continuityKit": "Obtenir le formulaire papier (trousse hors ligne)"
+    }
+  },
+  "widgets": {
+    "today": {
+      "title": "À faire aujourd'hui",
+      "description": "Tâches triées par échéance réglementaire",
+      "empty": "Aucune tâche pour aujourd'hui.",
+      "emptyHint": "Les tâches assignées à vous ou à vos files apparaîtront ici."
+    },
+    "deadlines": {
+      "title": "Échéances proches",
+      "description": "Échéances ouvertes à J-5 ou moins, retards compris",
+      "empty": "Aucune échéance dans les 5 prochains jours."
+    },
+    "toSign": {
+      "title": "Documents à réviser ou signer",
+      "description": "Étapes de signature qui vous reviennent",
+      "empty": "Aucun document en attente de votre signature.",
+      "item": "{number} — {title}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "unread": "{count, plural, =0 {Aucune notification non lue} one {# notification non lue} other {# notifications non lues}}",
+      "open": "Ouvrir la boîte de réception"
+    },
+    "recent": {
+      "title": "Documents récents",
+      "empty": "Aucun document.",
+      "item": "{number} — {title}"
+    },
+    "qa": {
+      "title": "Indicateurs de l'assurance qualité",
+      "description": "Respect des échéances et points de contrôle",
+      "compliance30": "Taux de respect (30 jours)",
+      "compliance90": "Taux de respect (90 jours)",
+      "pendingSignatures": "Signatures en attente depuis plus de 3 jours",
+      "chain": "Dernière vérification de la chaîne d'audit",
+      "restore": "Jours depuis le dernier test de restauration",
+      "imports": "Items d'import en attente",
+      "unavailable": "Non disponible",
+      "unavailableHint": "« Non disponible » : indicateur fourni par un lot du socle à venir (vérification de la chaîne M0-22, restauration M0-52, imports M0-39).",
+      "noData": "Aucune échéance arrivée à terme",
+      "overdueByModule": "Échéances en retard par module",
+      "noOverdue": "Aucune échéance en retard.",
+      "moduleCount": "{module} : {count}"
+    }
+  },
+  "countdown": {
+    "remaining": "J-{days}",
+    "dueToday": "J0",
+    "overdue": "En retard",
+    "srRemaining": "{days, plural, one {# jour restant} other {# jours restants}} avant l'échéance du {date}",
+    "srDueToday": "Échéance aujourd'hui, le {date}",
+    "srOverdue": "En retard de {days, plural, one {# jour} other {# jours}} depuis l'échéance du {date}"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "in_progress": "En cours",
+    "in_review": "En révision",
+    "approved": "Approuvé",
+    "signed": "Signé",
+    "submitted": "Soumis",
+    "acknowledged": "Accusé reçu",
+    "closed": "Fermé",
+    "cancelled": "Annulé",
+    "overdue": "En retard"
+  },
+  "dialog": {
+    "close": "Fermer"
+  },
+  "timezone": {
+    "eastern": "HE"
+  },
+  "documents": {
+    "versionStatus": {
+      "draft": "Brouillon",
+      "in_review": "En révision",
+      "approved": "Approuvé",
+      "signed": "Signé",
+      "submitted": "Soumis",
+      "superseded": "Remplacé",
+      "obsolete": "Obsolète"
+    },
+    "docx": {
+      "header": "{number} — version {version} — {status}",
+      "page": "Page",
+      "of": "de",
+      "watermark": "BROUILLON — NON APPROUVÉ"
+    },
+    "errors": {
+      "invalidContent": "Le contenu du document n'est pas un document TipTap valide.",
+      "unsupportedNode": "Le document contient un élément que l'export DOCX ne sait pas rendre.",
+      "unresolvedMergeField": "Un champ fusionné n'est pas résolu dans l'instantané de la version.",
+      "unknownMergeField": "Ce champ fusionné n'est déclaré par aucun fournisseur.",
+      "piiMergeField": "Un champ contenant des renseignements personnels exige un document « restricted_pii ».",
+      "badEntity": "Référence d’entité invalide.",
+      "binaryContent": "Le contenu d’un fichier déposé ne se modifie pas dans l’éditeur.",
+      "changeReason": "Le motif du changement est obligatoire.",
+      "classificationUnknown": "Nœud du plan de classement inconnu ou inactif.",
+      "confidentialityBelowNode": "La confidentialité ne peut pas être inférieure à celle du nœud de classement.",
+      "fileNotFound": "Fichier introuvable.",
+      "hashMismatch": "Le hachage signé ne correspond pas à la version.",
+      "humanSignerRequired": "Seul un utilisateur peut signer, en son propre nom.",
+      "invalidSignaturePolicy": "Le plan de signatures du type de document est invalide.",
+      "linkNotFound": "Rattachement introuvable.",
+      "linkRole": "Rôle de rattachement invalide.",
+      "noEffectiveVersion": "Aucune version en vigueur à réviser.",
+      "noVersion": "Le document n’a pas de version.",
+      "notAssignedSigner": "Aucune étape de signature ne vous est assignée pour cette signification.",
+      "notFound": "Document introuvable.",
+      "notImplemented": "Fonction pas encore livrée.",
+      "notInReview": "La version n’est pas en revue.",
+      "numberingPattern": "Motif de numérotation invalide.",
+      "planMeaning": "Signification non permise dans un plan de signatures.",
+      "previousStepsPending": "Les étapes de signature précédentes ne sont pas terminées.",
+      "rejectReason": "Le motif du rejet est obligatoire.",
+      "renderReason": "Le motif de l’échec de rendu est obligatoire.",
+      "retentionClassUnknown": "Classe de conservation inconnue.",
+      "retireNeedsQa": "Le retrait exige la signature « approuvé » d’un membre de l’AQ.",
+      "retireReason": "Le motif du retrait est obligatoire.",
+      "retireSignatureStale": "La signature d’approbation du retrait doit être postérieure à la signature de la version.",
+      "serviceAccountRequired": "Action réservée au compte de service.",
+      "signatureInvalidated": "Cette signature a été invalidée.",
+      "signatureNotFound": "Signature introuvable pour cette version.",
+      "signaturePlanIncomplete": "Le plan de signatures est incomplet.",
+      "signerMismatch": "La signature n’est pas celle de l’utilisateur courant.",
+      "staleRevision": "La version a été modifiée entre-temps ; rechargez-la.",
+      "templateNotSigned": "Le gabarit doit être signé avant usage.",
+      "transition": "Transition d’état non permise.",
+      "unlinkReason": "Le motif du retrait du rattachement est obligatoire.",
+      "unresolvedMergeFields": "Des champs fusionnés ne sont pas résolus.",
+      "unresolvedSuggestions": "Des suggestions ne sont pas résolues.",
+      "versionInProgress": "Une version est déjà en cours de rédaction ou de revue.",
+      "versionLocked": "La version est verrouillée : créez une nouvelle version pour la modifier.",
+      "versionNotFound": "Version introuvable.",
+      "renditionMissing": "Aucun rendu PDF/A pour cette version.",
+      "pdfaNonConformant": "Le rendu PDF/A n’est pas conforme.",
+      "renderFailed": "Le rendu PDF/A a échoué.",
+      "unresolvedComments": "Des fils de commentaires ne sont pas résolus.",
+      "compareDifferentDocuments": "Les deux versions doivent appartenir au même document."
+    },
+    "signaturePage": {
+      "title": "Page de signatures",
+      "intro": "Document {number}, version {version} — {title}",
+      "columns": {
+        "signer": "Signataire",
+        "meaning": "Signification",
+        "signedAt": "Date et heure",
+        "signatureId": "Identifiant de signature"
+      },
+      "meanings": {
+        "authored": "Rédigé",
+        "reviewed": "Revu",
+        "approved": "Approuvé",
+        "submitted": "Soumis",
+        "acknowledged": "Lu et compris",
+        "witnessed": "Témoin"
+      },
+      "hashLabel": "Hachage SHA-256 de la version signée :",
+      "notice": "Ce PDF n'est pas une signature en soi : le lien probant est l'enregistrement de chaque signature électronique et le hachage de la version, vérifiables dans BioVigil."
+    },
+    "common": {
+      "loading": "Chargement…",
+      "retry": "Réessayer",
+      "notFound": "Document introuvable.",
+      "backToLibrary": "Retour à la bibliothèque",
+      "backToDocument": "Retour à la fiche du document",
+      "dateTime": "{date} {zone}",
+      "none": "—",
+      "types": {
+        "template": "Gabarit",
+        "sop": "Procédure normalisée (SOP)",
+        "policy": "Politique",
+        "form": "Formulaire",
+        "report": "Rapport",
+        "correspondence": "Correspondance",
+        "evidence": "Pièce justificative",
+        "publication": "Publication",
+        "agreement": "Entente",
+        "submission_package": "Paquet de soumission",
+        "validation_record": "Dossier de validation",
+        "certificate": "Certificat",
+        "legacy": "Document antérieur",
+        "other": "Autre"
+      },
+      "languages": {
+        "fr": "Français",
+        "en": "Anglais",
+        "bilingual": "Bilingue"
+      },
+      "confidentialities": {
+        "internal": "Interne",
+        "confidential": "Confidentiel",
+        "restricted_pii": "Restreint (renseignements personnels)"
+      },
+      "meanings": {
+        "authored": "Rédaction",
+        "reviewed": "Revue",
+        "approved": "Approbation",
+        "submitted": "Soumission",
+        "acknowledged": "Lu et compris",
+        "witnessed": "Témoin"
+      },
+      "stepStatus": {
+        "pending": "En attente",
+        "signed": "Signée"
+      },
+      "errors": {
+        "CONFLICT": "Le document a été modifié entre-temps (révision périmée). Rechargez-le avant de continuer ; vos modifications non enregistrées seraient perdues.",
+        "FORBIDDEN": "Vous n’avez pas l’autorisation d’effectuer cette action.",
+        "NOT_FOUND": "Élément introuvable.",
+        "VALIDATION": "Les données saisies sont invalides ou incomplètes.",
+        "REASON_REQUIRED": "Un motif est obligatoire.",
+        "INVALID_STATE": "Cette action n’est pas possible dans l’état actuel du document.",
+        "LOCKED": "Cette version est verrouillée.",
+        "HASH_MISMATCH": "Le contenu a changé depuis le défi de signature : recommencez.",
+        "REAUTH_REQUIRED": "La réauthentification a échoué ou a expiré : recommencez la signature.",
+        "REAUTH_FAILED": "La réauthentification a échoué : recommencez la signature.",
+        "NETWORK": "Le service est injoignable. Vérifiez votre connexion puis réessayez.",
+        "CONTRACT": "Réponse inattendue du service (écart de contrat).",
+        "generic": "Une erreur est survenue ({code})."
+      }
+    },
+    "library": {
+      "title": "Bibliothèque documentaire",
+      "intro": "Documents natifs et importés, avec leur état et leur version en cours.",
+      "newDocument": "Nouveau document",
+      "filters": {
+        "legend": "Filtrer les documents",
+        "search": "Rechercher (numéro ou titre)",
+        "type": "Type",
+        "status": "Statut",
+        "product": "Produit",
+        "din": "DIN",
+        "language": "Langue",
+        "all": "Tous",
+        "reset": "Réinitialiser les filtres"
+      },
+      "results": "{count, plural, =0 {Aucun document} one {# document} other {# documents}}",
+      "table": {
+        "caption": "Documents correspondant aux filtres",
+        "number": "Numéro",
+        "title": "Titre",
+        "type": "Type",
+        "status": "Statut",
+        "version": "Version",
+        "language": "Langue"
+      },
+      "empty": "Aucun document ne correspond aux filtres.",
+      "dinOption": "{din} — {strength}"
+    },
+    "create": {
+      "title": "Nouveau document",
+      "intro": "Créez un document à partir d’un gabarit signé ou d’un document vide. Il est créé à l’état de brouillon.",
+      "source": {
+        "legend": "Point de départ",
+        "template": "À partir d’un gabarit",
+        "blank": "Document vide"
+      },
+      "template": "Gabarit",
+      "templateNone": "Aucun gabarit signé n’est disponible.",
+      "docType": "Type de document",
+      "docTitle": "Titre",
+      "language": "Langue du document",
+      "confidentiality": "Confidentialité",
+      "classification": "Code du plan de classement",
+      "classificationHint": "Nœud du plan de classement (la classe de conservation en découle), par exemple CORE-SOP.",
+      "product": "Produit rattaché (facultatif)",
+      "productNone": "Aucun",
+      "plan": {
+        "legend": "Plan de signature",
+        "hint": "Étapes signées dans l’ordre après la soumission en revue. Le rédacteur ne peut pas réviser ni approuver son propre document.",
+        "step": "Étape {order}",
+        "meaning": "Signification de l’étape {order}",
+        "role": "Rôle signataire de l’étape {order}",
+        "add": "Ajouter une étape",
+        "remove": "Retirer l’étape {order}"
+      },
+      "submit": "Créer le brouillon",
+      "creating": "Création…",
+      "cancel": "Annuler"
+    },
+    "detail": {
+      "title": "{number} — {title}",
+      "metadata": {
+        "title": "Métadonnées",
+        "number": "Numéro",
+        "type": "Type",
+        "language": "Langue",
+        "confidentiality": "Confidentialité",
+        "classification": "Plan de classement",
+        "retention": "Classe de conservation",
+        "retentionUntil": "Conserver jusqu’au",
+        "legalHold": "Gel juridique",
+        "yes": "Oui",
+        "no": "Non"
+      },
+      "progress": {
+        "title": "Suivi de la progression",
+        "status": "État",
+        "deadline": "Échéance de signature",
+        "noDeadline": "Aucune échéance ouverte",
+        "responsible": "Responsable",
+        "nextAction": "Prochaine action",
+        "responsibleAuthors": "Rédaction du document",
+        "responsibleSystem": "Système (rendu et verrouillage)",
+        "responsibleUser": "Signataire désigné",
+        "next": {
+          "edit": "Rédiger puis soumettre en revue",
+          "sign": "Signature « {meaning} »",
+          "render": "Rendu PDF/A et verrouillage",
+          "none": "Aucune : version verrouillée"
+        }
+      },
+      "actions": {
+        "edit": "Modifier le brouillon",
+        "view": "Afficher le contenu",
+        "sign": "Signer : {meaning}"
+      },
+      "locked": "Version {version} signée et verrouillée le {date} : elle ne peut plus être modifiée. Pour la changer, créez une nouvelle version.",
+      "versions": {
+        "title": "Versions",
+        "caption": "Versions du document",
+        "version": "Version",
+        "status": "Statut",
+        "hash": "Hachage SHA-256",
+        "lockedAt": "Verrouillée le",
+        "role": "Rôle",
+        "current": "Version courante",
+        "effective": "Version en vigueur",
+        "currentAndEffective": "Version courante et en vigueur"
+      },
+      "plan": {
+        "title": "Plan de signature",
+        "caption": "Étapes de signature de la version {version}",
+        "order": "Ordre",
+        "meaning": "Signification",
+        "assignee": "Signataire",
+        "status": "État",
+        "empty": "Aucune étape de signature."
+      },
+      "signatures": {
+        "title": "Signatures",
+        "caption": "Signatures apposées sur la version {version}",
+        "signer": "Nom imprimé",
+        "meaning": "Signification",
+        "signedAt": "Date et heure",
+        "hash": "Hachage signé",
+        "state": "Validité",
+        "valid": "Valide",
+        "invalidated": "Invalidée le {date}",
+        "empty": "Aucune signature sur cette version."
+      },
+      "links": {
+        "title": "Rattachements",
+        "caption": "Entités rattachées au document",
+        "entity": "Entité",
+        "role": "Rôle",
+        "roles": {
+          "subject": "Sujet",
+          "evidence": "Pièce justificative",
+          "reference": "Référence"
+        },
+        "product": "Produit {name}",
+        "presentation": "DIN {din} ({strength})",
+        "other": "{module} · {type}",
+        "empty": "Aucun rattachement."
+      },
+      "renditions": {
+        "title": "Rendus",
+        "intro": "Le DOCX d’une version non signée porte le filigrane « BROUILLON — NON APPROUVÉ ». Le PDF/A est produit à la signature finale, avec la page de signatures.",
+        "docx": "Télécharger le DOCX",
+        "pdfa": "Télécharger le PDF/A",
+        "pdfaPending": "Le PDF/A sera disponible après la signature d’approbation.",
+        "preparing": "Préparation du fichier…",
+        "fileHash": "{format} ({conformance}) — SHA-256 {hash}"
+      },
+      "audit": {
+        "title": "Historique d’audit",
+        "caption": "Événements d’audit du document (lecture seule)",
+        "at": "Date et heure",
+        "actor": "Acteur",
+        "action": "Action",
+        "detail": "Détail",
+        "empty": "Aucun événement d’audit.",
+        "changes": "{count, plural, =0 {—} one {# champ modifié} other {# champs modifiés}}",
+        "actions": {
+          "create": "Création",
+          "update": "Modification",
+          "soft_delete": "Suppression logique",
+          "restore": "Restauration",
+          "status_change": "Changement d’état",
+          "sign": "Signature",
+          "signature_invalidated": "Signature invalidée",
+          "export": "Export",
+          "submit": "Soumission",
+          "view_pii": "Consultation de renseignements personnels",
+          "grant": "Attribution",
+          "revoke": "Révocation",
+          "config_change": "Changement de configuration",
+          "dispose": "Destruction",
+          "import": "Import",
+          "link": "Rattachement",
+          "unlink": "Retrait d’un rattachement",
+          "legal_hold": "Gel juridique",
+          "login": "Connexion",
+          "reauth": "Réauthentification",
+          "verify_second_person": "Vérification par une deuxième personne",
+          "verify_chain": "Vérification de la chaîne d’audit"
+        }
+      }
+    },
+    "edit": {
+      "title": "Modifier : {title}",
+      "metadata": "Document {number}, version {version}",
+      "statusLabel": "Statut :",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré (révision {revision}).",
+      "unsaved": "Modifications non enregistrées.",
+      "upToDate": "Aucune modification depuis le dernier enregistrement.",
+      "reload": "Recharger le document",
+      "submit": "Soumettre en revue",
+      "submitDialog": {
+        "title": "Soumettre en revue",
+        "intro": "Le contenu sera figé : les champs fusionnés sont résolus et figés, le hachage SHA-256 est calculé et les étapes de signature ci-dessous sont créées.",
+        "confirm": "Confirmer la soumission",
+        "cancel": "Annuler"
+      }
+    },
+    "sign": {
+      "title": "Signature électronique",
+      "intro": "Vérifiez ce que vous signez. La signature est liée de façon indissociable à cette version par son hachage ; elle exige une réauthentification avec MFA.",
+      "manifestation": "Manifestation de la signature",
+      "meaning": "Signification",
+      "statement": "Énoncé",
+      "printedName": "Nom imprimé",
+      "target": "Document signé",
+      "targetValue": "{number}, version {version} — {title}",
+      "hash": "Hachage SHA-256 de la version",
+      "hashShort": "Hachage abrégé : {hash}",
+      "expires": "Défi valide jusqu’au",
+      "declaration": "En signant électroniquement, je reconnais que ma signature a la même valeur que ma signature manuscrite.",
+      "reauth": "Se réauthentifier et signer",
+      "reauthHint": "Vous serez redirigé vers le fournisseur d’identité (connexion et MFA), puis ramené ici.",
+      "preparing": "Préparation du défi de signature…",
+      "notSignable": "Aucune étape de signature ne vous est attribuée sur cette version.",
+      "reject": {
+        "legend": "Refuser de signer",
+        "reason": "Motif du rejet",
+        "reasonHint": "Le document revient à l’état de brouillon et ses signatures sont invalidées.",
+        "submit": "Rejeter la version",
+        "done": "Version rejetée et renvoyée en brouillon."
+      },
+      "callback": {
+        "title": "Retour de la réauthentification",
+        "working": "Vérification de la réauthentification et application de la signature…",
+        "missing": "Paramètres de retour absents ou invalides : recommencez la signature depuis la fiche du document."
+      },
+      "result": {
+        "success": "Signature « {meaning} » apposée.",
+        "signedBy": "Signé par {name} le {date}",
+        "hash": "Hachage signé : {hash}",
+        "failed": "La signature n’a pas été appliquée."
+      }
+    },
+    "compare": {
+      "title": "Comparaison des versions : {title}",
+      "breadcrumb": "Fil d’Ariane",
+      "back": "Retour à la fiche du document",
+      "modeLabel": "Mode d’affichage",
+      "side": "Côte à côte",
+      "unified": "Unifié",
+      "noPair": "Aucune paire de versions à comparer.",
+      "blocks": "Blocs",
+      "fields": "Champs fusionnés",
+      "noFieldChanges": "Aucun champ fusionné modifié.",
+      "fieldChange": "{key} : {before} → {after}",
+      "ops": {
+        "equal": "Inchangé",
+        "insert": "Ajouté",
+        "delete": "Supprimé",
+        "modify": "Modifié"
+      }
+    }
+  },
+  "mergeFields": {
+    "namespaces": {
+      "org": "Organisation",
+      "product": "Produit",
+      "presentation": "Présentation (DIN)",
+      "authorization": "Autorisation",
+      "person": "Personnes désignées",
+      "doc": "Document",
+      "sys": "Système"
+    },
+    "labels": {
+      "org": {
+        "legal_name": "Raison sociale",
+        "name_on_rsd_licence": "Nom figurant sur la licence",
+        "neq": "NEQ",
+        "del_number": "Numéro de LEPP",
+        "address": {
+          "full": "Adresse complète"
+        }
+      },
+      "product": {
+        "brand_name": "Nom de marque",
+        "substances": "Substances (DCI)",
+        "dosage_form": "Forme posologique",
+        "route": "Voie d'administration",
+        "rsd_schedule_label": "Classement RSD",
+        "rsd_symbol": "Symbole RSD",
+        "sterile": "Stérile",
+        "storage_condition": "Condition de conservation"
+      },
+      "presentation": {
+        "strength": "Teneur",
+        "din": "DIN",
+        "din_status_label": "Statut du DIN",
+        "market_date": "Date de commercialisation"
+      },
+      "authorization": {
+        "type_label": "Type d'autorisation",
+        "number": "Numéro d'autorisation",
+        "issued_at": "Date de délivrance",
+        "expires_at": "Date d'expiration"
+      },
+      "person": {
+        "rp": {
+          "full_name": "Personne responsable (RP) : nom",
+          "title": "Personne responsable (RP) : titre"
+        },
+        "qp": {
+          "full_name": "Personne qualifiée (RQ) : nom",
+          "title": "Personne qualifiée (RQ) : titre"
+        },
+        "pv_head": {
+          "full_name": "Responsable de la pharmacovigilance : nom",
+          "title": "Responsable de la pharmacovigilance : titre"
+        },
+        "privacy_officer": {
+          "full_name": "Responsable de la protection des RP : nom",
+          "title": "Responsable de la protection des RP : titre"
+        }
+      },
+      "doc": {
+        "number": "Numéro du document",
+        "version": "Version du document",
+        "title": "Titre du document",
+        "effective_at": "Date d'entrée en vigueur"
+      },
+      "sys": {
+        "today": "Date du jour",
+        "user": {
+          "display_name": "Nom de l'utilisateur"
+        }
+      }
+    },
+    "values": {
+      "boolean": {
+        "yes": "Oui",
+        "no": "Non"
+      },
+      "dinStatus": {
+        "pending": "En attente",
+        "assigned": "Attribué",
+        "marketed": "Commercialisé",
+        "dormant": "Dormant",
+        "cancelled": "Annulé"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Annexe 1 — stupéfiant",
+        "annex2_part1_controlled": "Annexe 2, partie 1 — drogue contrôlée",
+        "annex2_part3_anabolic": "Annexe 2, partie 3 — stéroïde anabolisant",
+        "targeted": "Substance ciblée",
+        "restricted": "Drogue d'usage restreint",
+        "none": "Aucun"
+      },
+      "rsdSymbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "Aucun"
+      },
+      "authorizationType": {
+        "din": "Identification numérique de drogue (DIN)",
+        "noc": "Avis de conformité (AC)",
+        "admin_submission": "Présentation administrative",
+        "rsd_dealer_licence": "Licence de distributeur autorisé (RSD)",
+        "del": "Licence d'établissement de produits pharmaceutiques (LEPP)",
+        "import_permit": "Permis d'importation",
+        "export_permit": "Permis d'exportation",
+        "ramq_listing": "Inscription à la liste de la RAMQ",
+        "ramq_manufacturer_recognition": "Reconnaissance du fabricant (RAMQ)",
+        "del_amendment": "Modification de la LEPP",
+        "pcpa_tpf": "pCPA / FTP",
+        "inesss_evaluation": "Évaluation de l'INESSS",
+        "market_notification": "Avis de commercialisation",
+        "right_to_sell": "Droit de vente",
+        "small_business_status": "Statut de petite entreprise"
+      }
+    }
+  },
+  "editor": {
+    "content": "Contenu du document",
+    "readOnly": "Version {version} {status} : lecture seule. Pour la modifier, créez une nouvelle version.",
+    "toolbar": {
+      "label": "Mise en forme du document",
+      "hint": "Alt+F10 depuis le texte pour atteindre la barre d’outils ; flèches pour s’y déplacer.",
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "strike": "Barré",
+      "paragraph": "Paragraphe",
+      "heading1": "Titre 1",
+      "heading2": "Titre 2",
+      "heading3": "Titre 3",
+      "bulletList": "Liste à puces",
+      "orderedList": "Liste numérotée",
+      "blockquote": "Citation",
+      "insertTable": "Insérer un tableau",
+      "addRow": "Ajouter une ligne",
+      "addColumn": "Ajouter une colonne",
+      "deleteRow": "Supprimer la ligne",
+      "deleteColumn": "Supprimer la colonne",
+      "deleteTable": "Supprimer le tableau",
+      "pageBreak": "Saut de page",
+      "undo": "Annuler",
+      "redo": "Rétablir"
+    },
+    "mergeField": {
+      "picker": "Champs fusionnés",
+      "select": "Champ à insérer",
+      "lock": "Verrouiller le champ (il ne pourra pas être supprimé)",
+      "insert": "Insérer le champ",
+      "aria": "Champ fusionné « {label} » : {value}",
+      "ariaLocked": "Champ fusionné verrouillé « {label} » : {value}",
+      "unresolved": "non résolu",
+      "preview": "Aperçu des valeurs",
+      "previewEmpty": "Aucun champ fusionné dans le document.",
+      "frozen": "Valeurs figées à la soumission en revue"
+    },
+    "suggestions": {
+      "title": "Suggestions (suivi des modifications)",
+      "empty": "Aucune suggestion en attente.",
+      "insertion": "Ajout",
+      "deletion": "Suppression",
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "meta": "par {author}, {at}",
+      "modeOn": "Mode suivi : activé",
+      "modeOff": "Mode suivi : désactivé"
+    }
+  },
+  "deadlines": {
+    "rules": {
+      "archive_readability_check": {
+        "title": "Vérification de la lisibilité des archives",
+        "day0": "Dernière vérification ou changement majeur"
+      },
+      "doc_periodic_review": {
+        "title": "Revue périodique d'un document",
+        "day0": "Date d'entrée en vigueur de la version en vigueur"
+      },
+      "signature_step": {
+        "title": "Étape de signature en attente",
+        "day0": "Création de l'étape de signature"
+      },
+      "inspector_access_expiry": {
+        "title": "Fin d'accès d'un compte inspecteur",
+        "day0": "Date d'ouverture de l'accès"
+      },
+      "disposal_review": {
+        "title": "Examen des documents admissibles à la destruction",
+        "day0": "Date d'admissibilité"
+      },
+      "import_review": {
+        "title": "Revue des items d'import à confirmer",
+        "day0": "Fin de l'ingestion du lot"
+      }
+    }
+  },
+  "notifications": {
+    "templates": {
+      "deadline_reminder": {
+        "subject": "Rappel d'échéance : {rule}",
+        "body": "L'échéance « {rule} » arrive le {dueAt} (heure de l'Est)."
+      },
+      "deadline_escalated": {
+        "subject": "Escalade de niveau {level} : {rule}",
+        "body": "L'échéance « {rule} » du {dueAt} (heure de l'Est) est escaladée au niveau {level}."
+      },
+      "daily_digest": {
+        "subject": "BioVigil : {count} notification(s)",
+        "body": "Résumé quotidien : {count} notification(s) en attente."
+      },
+      "privacy_signal": {
+        "subject": "Signal de confidentialité",
+        "body": "Un signal de confidentialité « {signal} » a été détecté ({count} occurrence(s) en {window} min). Ouvrez la tâche d'évaluation."
+      }
+    },
+    "email": {
+      "link": "Ouvrir la boîte de réception :"
+    },
+    "rule_untitled": "Échéance réglementaire"
+  },
+  "work": {
+    "common": {
+      "due": "Échéance",
+      "task": "Tâche",
+      "module": "Module",
+      "responsible": "Responsable",
+      "status": "État",
+      "nextAction": "Prochaine action",
+      "priority": "Priorité",
+      "me": "Moi",
+      "role": "File : {role}",
+      "otherUser": "Autre personne",
+      "unassigned": "Non attribuée",
+      "noDue": "Sans échéance",
+      "reload": "Actualiser",
+      "all": "Tous",
+      "close": "Fermer",
+      "cancel": "Annuler"
+    },
+    "modules": {
+      "m0": "Socle",
+      "m1": "M1",
+      "m2": "M2",
+      "m3": "M3",
+      "m4": "M4",
+      "m5": "M5",
+      "m6": "M6",
+      "m7": "M7",
+      "m8": "M8"
+    },
+    "taskStatus": {
+      "open": "À faire",
+      "in_progress": "En cours",
+      "blocked": "Bloquée",
+      "done": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "priority": {
+      "low": "Basse",
+      "normal": "Normale",
+      "high": "Haute",
+      "critical": "Critique"
+    },
+    "taskTypes": {
+      "second_person_check": "Double vérification par une seconde personne",
+      "deadline_late_justification": "Justifier un retard d'échéance",
+      "signature_step": "Signer un document",
+      "import_review": "Revoir les items d'un import"
+    },
+    "actions": {
+      "claim": "Prendre",
+      "complete": "Terminer",
+      "block": "Bloquer",
+      "claimLabel": "Prendre la tâche {number}",
+      "completeLabel": "Terminer la tâche {number}",
+      "waitBlocked": "Bloquée : lever le blocage",
+      "waitOther": "En cours par une autre personne",
+      "none": "Aucune",
+      "claimed": "Tâche {number} prise.",
+      "completed": "Tâche {number} terminée.",
+      "completeTitle": "Terminer la tâche {number}",
+      "completeDescription": "Le résultat est consigné dans la piste d'audit.",
+      "outcome": "Résultat (facultatif)",
+      "confirm": "Terminer la tâche"
+    },
+    "tasks": {
+      "title": "File de travail",
+      "intro": "Vos tâches et celles de vos rôles, triées par échéance réglementaire (heure de l'Est).",
+      "tabsLabel": "Vues de la file de travail",
+      "tabs": {
+        "mine": "Mes tâches",
+        "roles": "Files de mes rôles",
+        "overdue": "En retard"
+      },
+      "filterModule": "Module",
+      "filterPriority": "Priorité",
+      "caption": "{count, plural, =0 {Aucune tâche} one {# tâche} other {# tâches}}",
+      "empty": "Aucune tâche dans cette vue."
+    },
+    "today": {
+      "overdueCount": "{count, plural, =0 {Aucune tâche en retard} one {# tâche en retard} other {# tâches en retard}}",
+      "seeAll": "Voir toute la file de travail",
+      "caption": "Tâches à faire au plus tard aujourd'hui, {date}"
+    },
+    "deadlines": {
+      "title": "Échéances",
+      "intro": "Échéances calculées par le moteur d'échéances (jour 0 non compté, fin de journée, heure de l'Est).",
+      "filterStatus": "État",
+      "statuses": {
+        "open": "Ouverte",
+        "met": "Respectée",
+        "missed": "Manquée",
+        "waived": "Dispensée",
+        "superseded": "Remplacée"
+      },
+      "caption": "{count, plural, =0 {Aucune échéance} one {# échéance} other {# échéances}}",
+      "empty": "Aucune échéance pour ce filtre.",
+      "rule": "Règle",
+      "entity": "Entité",
+      "day0": "Jour 0",
+      "dueAt": "Échéance",
+      "escalation": "Escalade",
+      "escalationLevel": "Niveau {level}",
+      "noEscalation": "Aucune",
+      "details": "Détails de l'échéance",
+      "showDetails": "Détails de {rule}",
+      "legalBasis": "Base légale",
+      "ruleVersion": "Version de la règle : {version}",
+      "computation": "Calcul",
+      "reminders": "Rappels prévus",
+      "noReminders": "Aucun rappel déclaré",
+      "metAt": "Respectée le {date}",
+      "lateBy": "Retard : {minutes, plural, one {# minute} other {# minutes}}",
+      "waiveHint": "La dispense exige une justification et une signature électronique ; elle se fait depuis l'entité concernée.",
+      "computationKinds": {
+        "hours": "{value} h",
+        "calendar_days": "{value} jours civils",
+        "business_days": "{value} jours ouvrables (comptés en jours civils tant que le flag n'est pas approuvé)",
+        "months": "{value} mois",
+        "explicit": "Date fixée (autorité ou entente)",
+        "anchor": "Date d'ancrage",
+        "offset_before_days": "Au moins {value} jours civils avant la date cible",
+        "offset_before_months": "Au moins {value} mois avant la date cible"
+      },
+      "preview": {
+        "title": "Aperçu du calcul d'une échéance",
+        "intro": "Choisissez une règle et un jour 0 : l'échéance est calculée par le serveur, sans rien enregistrer.",
+        "rule": "Règle",
+        "day0": "Jour 0",
+        "submit": "Calculer",
+        "result": "Échéance calculée : {date}",
+        "reminders": "Rappels"
+      },
+      "versionShort": "v{version}"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "Notifications internes (sans renseignement personnel).",
+      "inbox": "Boîte de réception",
+      "caption": "{count, plural, =0 {Aucune notification} one {# notification} other {# notifications}}",
+      "empty": "Aucune notification.",
+      "unread": "Non lue",
+      "read": "Lue",
+      "receivedAt": "Reçue",
+      "message": "Message",
+      "state": "État",
+      "markRead": "Marquer comme lue",
+      "markReadLabel": "Marquer comme lue la notification du {date}",
+      "markAllRead": "Tout marquer comme lu",
+      "allRead": "Notifications marquées comme lues.",
+      "preferences": "Préférences",
+      "template": "Notification",
+      "email": "Courriel",
+      "emailDisabled": "Courriel désactivé (QO-52) : notifications internes seulement.",
+      "digest": "Fréquence",
+      "digestImmediate": "Immédiate",
+      "digestDaily": "Résumé quotidien",
+      "save": "Enregistrer les préférences",
+      "saved": "Préférences enregistrées.",
+      "noPreferences": "Aucune préférence enregistrée : valeurs par défaut (immédiate, sans courriel).",
+      "templates": {
+        "core_deadline_reminder": "Rappel d'échéance",
+        "core_deadline_escalated": "Escalade d'échéance",
+        "core_daily_digest": "Résumé quotidien"
+      }
+    }
+  },
+  "admin": {
+    "config": {
+      "title": "Paramètres et flags",
+      "intro": "Toute modification suit la maîtrise des changements : proposition motivée, approbation par une seconde personne, piste d'audit (REQ-M0-005).",
+      "settingsTitle": "Paramètres en vigueur",
+      "flagsTitle": "Indicateurs de configuration (flags)",
+      "flagsIntro": "Sans approbation, un flag vaut sa valeur prudente (déclarée au manifeste du module ou par le socle).",
+      "flagsCaption": "{count, plural, one {# flag} other {# flags}}",
+      "module": "Module",
+      "effective": "Valeur effective",
+      "prudentDefault": "Valeur prudente",
+      "on": "Activé",
+      "off": "Désactivé",
+      "proposeTitle": "Proposer un changement",
+      "proposeIntro": "La valeur n'est appliquée qu'après l'approbation d'une autre personne.",
+      "kind": "Nature",
+      "kinds": {
+        "setting": "Paramètre",
+        "flag": "Flag",
+        "role": "Rôle",
+        "retention_class": "Classe de conservation",
+        "holiday": "Jour férié",
+        "template_policy": "Politique de gabarit"
+      },
+      "key": "Clé",
+      "value": "Valeur proposée",
+      "valueHint": "JSON (ex. 10, true, [\"P-5D\"]) ou texte.",
+      "reason": "Motif",
+      "submit": "Proposer",
+      "proposed": "Demande enregistrée : en attente d'approbation.",
+      "changesTitle": "Demandes de changement",
+      "changesCaption": "{count, plural, one {# demande} other {# demandes}}",
+      "noChanges": "Aucune demande.",
+      "createdAt": "Proposée le",
+      "current": "Valeur actuelle",
+      "status": "État",
+      "actions": "Décision",
+      "statuses": {
+        "proposed": "En attente",
+        "approved": "Approuvée",
+        "applied": "Appliquée",
+        "rejected": "Rejetée"
+      },
+      "decisionReason": "Motif de la décision",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "approveLabel": "Approuver le changement de {key}",
+      "rejectLabel": "Rejeter le changement de {key}",
+      "ownRequest": "Votre demande : une autre personne doit décider",
+      "approved": "Changement de {key} approuvé et appliqué.",
+      "rejected": "Changement de {key} rejeté."
+    },
+    "system": {
+      "title": "Système",
+      "intro": "Inventaire de l'installation (REQ-M0-003) : versions, migrations appliquées, empreinte de configuration ; aucun secret.",
+      "version": "Version de l'application",
+      "validatedRelease": "Version validée",
+      "notValidated": "Aucune version validée déclarée",
+      "contracts": "Version des contrats",
+      "region": "Région des données",
+      "configHash": "Empreinte de la configuration",
+      "lastRestoreTest": "Dernier test de restauration",
+      "noRestoreTest": "Aucun test enregistré (lot M0-52)",
+      "components": "Composants",
+      "migrations": "{count, plural, =0 {Aucune migration appliquée} one {# migration appliquée} other {# migrations appliquées}}",
+      "export": "Exporter l'inventaire (JSON)"
+    },
+    "users": {
+      "title": "Utilisateurs et rôles",
+      "intro": "Comptes, statuts, rôles et validité ; les rôles privilégiés exigent l'approbation d'une seconde personne.",
+      "reportTitle": "Rapport des personnes autorisées",
+      "reportIntro": "Liste datée des personnes autorisées (REQ-M0-012), exportée et consignée dans la piste d'audit. Le format PDF/A arrivera avec le gabarit signé.",
+      "reportCsv": "Télécharger le rapport (CSV)",
+      "noAccess": "La liste des comptes est réservée à l'administration du système.",
+      "pendingTitle": "Rôles en attente d'approbation",
+      "pendingItem": "{user} : {role}",
+      "reason": "Motif de l'approbation",
+      "approve": "Approuver",
+      "approved": "Rôle {role} approuvé.",
+      "caption": "{count, plural, one {# compte} other {# comptes}}",
+      "name": "Nom",
+      "email": "Courriel",
+      "status": "Statut",
+      "roles": "Rôles",
+      "lastLogin": "Dernière connexion",
+      "serviceAccount": "Compte de service",
+      "maskedEmail": "Courriel masqué (renseignement personnel)",
+      "never": "Jamais",
+      "until": "jusqu'au {date}",
+      "statuses": {
+        "pending_activation": "En attente d'activation",
+        "active": "Actif",
+        "suspended": "Suspendu",
+        "deactivated": "Désactivé"
+      },
+      "roleStates": {
+        "pending_approval": "en attente d'approbation",
+        "active": "actif",
+        "revoked": "révoqué",
+        "expired": "expiré"
+      }
+    }
+  },
+  "flags": {
+    "sod_author_cannot_review": "L'auteur ne peut pas réviser son document",
+    "sod_author_cannot_approve": "L'auteur ne peut pas approuver son document",
+    "sod_admin_cannot_sign": "L'administration du système ne signe pas",
+    "sod_requester_cannot_approve": "Le demandeur ne peut pas approuver sa demande",
+    "notifications_email_enabled": "Envoi de courriels (QO-52)"
+  },
+  "search": {
+    "title": "Recherche",
+    "intro": "Recherche plein texte dans la documentation et les dossiers auxquels vous avez accès (français et anglais, accents ignorés).",
+    "formLabel": "Recherche dans BioVigil",
+    "query": "Termes recherchés",
+    "syntaxHint": "Guillemets pour une expression exacte, OR pour une alternative, - pour exclure un terme.",
+    "din": "DIN (8 chiffres, séparés par des virgules)",
+    "language": "Langue",
+    "languages": {
+      "auto": "Français et anglais",
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "sort": "Tri",
+    "sorts": {
+      "relevance": "Pertinence",
+      "date_desc": "Plus récents d’abord",
+      "date_asc": "Plus anciens d’abord"
+    },
+    "submit": "Rechercher",
+    "facetsLabel": "Filtres et recherches sauvegardées",
+    "facets": {
+      "docType": "Type",
+      "status": "État",
+      "module": "Module",
+      "language": "Langue"
+    },
+    "facetValues": {
+      "language": {
+        "fr": "Français",
+        "en": "Anglais",
+        "bilingual": "Bilingue",
+        "other": "Autre"
+      },
+      "status": {
+        "draft": "Brouillon",
+        "in_review": "En revue",
+        "approved": "Approuvé",
+        "signed": "Signé",
+        "superseded": "Remplacé",
+        "retired": "Retiré",
+        "submitted": "Soumis"
+      },
+      "docType": {
+        "sop": "Procédure (PNF)",
+        "policy": "Politique",
+        "report": "Rapport",
+        "form": "Formulaire",
+        "template": "Gabarit",
+        "memo": "Note",
+        "import_item": "Item d’import"
+      }
+    },
+    "modules": {
+      "m0": "Socle",
+      "m1": "Pharmacovigilance",
+      "m2": "Signaux",
+      "m3": "Littérature",
+      "m4": "Approvisionnement",
+      "m5": "Homologation",
+      "m6": "Soumissions",
+      "m7": "Qualité",
+      "m8": "Statistiques"
+    },
+    "results": "Résultats",
+    "resultsCount": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+    "empty": "Saisissez des termes ou choisissez un filtre pour lancer une recherche.",
+    "noResults": "Aucun résultat accessible ne correspond à cette recherche.",
+    "more": "Afficher plus de résultats",
+    "saved": {
+      "title": "Recherches sauvegardées",
+      "empty": "Aucune recherche sauvegardée.",
+      "name": "Nom de la recherche",
+      "shared": "Partager avec mes collègues",
+      "save": "Sauvegarder cette recherche",
+      "done": "Recherche « {name} » sauvegardée.",
+      "removed": "Recherche « {name} » supprimée.",
+      "sharedBadge": "(partagée)",
+      "remove": "Supprimer la recherche « {name} »",
+      "removeShort": "Supprimer"
+    },
+    "global": {
+      "label": "Recherche globale",
+      "placeholder": "Rechercher (Ctrl+K)"
+    }
+  },
+  "referentials": {
+    "title": "Référentiels",
+    "intro": "Produits, teneurs et DIN, substances, organisations, partenaires, personnes et désignations, autorisations. Toute modification exige un motif et est auditée.",
+    "kindsLabel": "Types de référentiels",
+    "kinds": {
+      "product": "Produits",
+      "presentation": "Teneurs et DIN",
+      "substance": "Substances",
+      "organization": "Organisations",
+      "partner": "Partenaires",
+      "person": "Personnes",
+      "authorization": "Autorisations"
+    },
+    "caption": "{count, plural, one {# élément} other {# éléments}}",
+    "empty": "Aucun élément.",
+    "createTitle": "Ajouter : {kind}",
+    "create": "Créer",
+    "created": "Élément créé (audité).",
+    "updated": "Modification enregistrée (auditée).",
+    "editTitle": "Modifier",
+    "reason": "Motif de la modification (obligatoire)",
+    "save": "Enregistrer",
+    "detailsTitle": "Valeurs en vigueur",
+    "breadcrumb": "Fil d’Ariane",
+    "backTo": "Retour à la liste : {kind}",
+    "presentations": "Teneurs et DIN",
+    "dinLine": "— DIN {din}, {status}",
+    "history": "Historique",
+    "historyCaption": "Historique d’audit de l’élément (avant, après, motif)",
+    "requiredMark": "(obligatoire)",
+    "yes": "Oui",
+    "no": "Non",
+    "pii": {
+      "show": "Afficher les renseignements personnels",
+      "hide": "Masquer les renseignements personnels"
+    },
+    "designations": {
+      "title": "Désignations réglementaires",
+      "empty": "Aucune désignation.",
+      "line": "{role} : du {from} au {to}",
+      "open": "en cours",
+      "role": "Désignation",
+      "validFrom": "Date d’effet",
+      "add": "Ajouter la désignation",
+      "added": "Désignation ajoutée (auditée)."
+    },
+    "fields": {
+      "brandName": "Nom de marque",
+      "dosageForm": "Forme posologique",
+      "route": "Voie d’administration",
+      "sterile": "Stérile",
+      "storageCondition": "Conservation",
+      "status": "Statut",
+      "productId": "Produit",
+      "strength": "Teneur",
+      "din": "DIN",
+      "dinStatus": "Statut du DIN",
+      "marketDate": "Date de commercialisation",
+      "upcGtin": "UPC/GTIN",
+      "unitsPerPack": "Unités par emballage",
+      "innFr": "DCI (français)",
+      "innEn": "DCI (anglais)",
+      "rsdSchedule": "Classement RSD",
+      "symbol": "Symbole",
+      "atcCode": "Code ATC",
+      "legalName": "Raison sociale",
+      "neq": "NEQ",
+      "delNumber": "Numéro de LEPP",
+      "countryCode": "Pays",
+      "provinceCode": "Province",
+      "organizationId": "Organisation",
+      "partnerType": "Type de partenaire",
+      "active": "Actif",
+      "fullName": "Nom",
+      "title": "Titre",
+      "workEmail": "Courriel professionnel",
+      "type": "Type",
+      "number": "Numéro",
+      "holderOrganizationId": "Titulaire",
+      "issuedAt": "Délivrée le",
+      "expiresAt": "Expire le",
+      "conditions": "Conditions"
+    },
+    "values": {
+      "status": {
+        "development": "En développement",
+        "submitted": "Soumis",
+        "authorized": "Autorisé",
+        "marketed": "Commercialisé",
+        "dormant": "Dormant",
+        "discontinued": "Abandonné",
+        "draft": "Brouillon",
+        "pending": "En attente",
+        "active": "Active",
+        "suspended": "Suspendue",
+        "expired": "Expirée",
+        "cancelled": "Annulée"
+      },
+      "dinStatus": {
+        "pending": "En attente",
+        "assigned": "Attribué",
+        "marketed": "Commercialisé",
+        "dormant": "Dormant",
+        "cancelled": "Annulé"
+      },
+      "rsdSchedule": {
+        "annex1_narcotic": "Annexe 1 (stupéfiant)",
+        "annex2_part1_controlled": "Annexe 2, partie 1 (contrôlée)",
+        "annex2_part3_anabolic": "Annexe 2, partie 3 (anabolisant)",
+        "targeted": "Ciblée",
+        "restricted": "D’usage restreint",
+        "none": "Non désignée"
+      },
+      "symbol": {
+        "N": "N",
+        "C": "C",
+        "T": "T",
+        "none": "Aucun"
+      },
+      "partnerType": {
+        "licensor": "Concédant de licence",
+        "cmo": "Fabricant à façon",
+        "three_pl": "Logisticien (3PL)",
+        "cro": "Organisation de recherche (CRO)",
+        "distributor": "Distributeur",
+        "pv_vendor": "Fournisseur de PV",
+        "hosting_provider": "Hébergeur",
+        "it_vendor": "Fournisseur informatique"
+      },
+      "role": {
+        "rp": "Responsable principal (RP)",
+        "qp": "Responsable qualifié (RQ)",
+        "aqp": "Responsable qualifié suppléant (RQS)",
+        "pv_head": "Responsable de la PV",
+        "pv_head_alternate": "Responsable suppléant de la PV",
+        "qa_head": "Responsable de l’AQ",
+        "privacy_officer": "Responsable de la protection des RP",
+        "qhp": "Professionnel de la santé qualifié (PSQ)"
+      },
+      "type": {
+        "din": "DIN",
+        "noc": "Avis de conformité",
+        "del": "Licence d’établissement (LEPP)",
+        "rsd_dealer_licence": "Licence de distributeur autorisé (RSD)",
+        "import_permit": "Permis d’importation",
+        "export_permit": "Permis d’exportation"
+      }
+    }
+  },
+  "audit": {
+    "title": "Piste d’audit",
+    "intro": "Recherche multicritère dans la piste d’audit chaînée, vérification de la chaîne, exports et revue fondée sur le risque. Lecture seule.",
+    "noAccess": "Vous n’avez pas accès à la piste d’audit.",
+    "filters": {
+      "label": "Filtres de la piste d’audit",
+      "module": "Module",
+      "entityType": "Type d’entité",
+      "entityId": "Identifiant de l’entité",
+      "actorId": "Identifiant de l’acteur",
+      "action": "Action",
+      "from": "Du (HE)",
+      "to": "Au (HE)",
+      "any": "Tous",
+      "submit": "Rechercher"
+    },
+    "chain": {
+      "title": "Intégrité de la chaîne",
+      "intro": "Recalcule les hachages chaînés et les compare aux ancrages.",
+      "verify": "Vérifier la chaîne",
+      "ok": "Chaîne intègre : événements {from} à {to}, {anchors} ancrage(s) concordant(s).",
+      "broken": "Chaîne rompue au numéro {seq}."
+    },
+    "search": {
+      "title": "Événements",
+      "caption": "Événements d’audit, du plus ancien au plus récent",
+      "more": "Afficher plus d’événements"
+    },
+    "export": {
+      "button": "Exporter en {format}",
+      "done": "Export {format} créé ({id}) et audité."
+    },
+    "review": {
+      "title": "Revue de la piste d’audit",
+      "intro": "Échantillon aléatoire reproductible (graine consignée) et comptes des actions à risque de la période.",
+      "size": "Taille de l’échantillon",
+      "draw": "Tirer un échantillon",
+      "summary": "{population} événement(s) dans la période ; graine {seed}.",
+      "targeted": "{action} : {count}",
+      "caption": "Échantillon de revue"
+    },
+    "timeline": {
+      "seq": "N°",
+      "at": "Date et heure (HE)",
+      "actor": "Acteur",
+      "action": "Action",
+      "changes": "Avant → après",
+      "reason": "Motif",
+      "beforeAfter": "{before} → {after}",
+      "empty": "Aucun événement d’audit."
+    }
+  },
+  "inspection": {
+    "title": "Espace inspecteur",
+    "introManage": "Sessions d’inspection : comptes d’inspecteurs en lecture seule, éléments remis, clôture.",
+    "introInspector": "Vos sessions d’inspection. Tout est en lecture seule ; vos exports sont ajoutés aux éléments remis.",
+    "sessions": "Sessions d’inspection",
+    "mySessions": "Mes sessions",
+    "empty": "Aucune session.",
+    "window": "Du {from} au {to}",
+    "open": "ouverte",
+    "closed": "close",
+    "itemsCount": "{count, plural, =0 {aucun élément remis} one {# élément remis} other {# éléments remis}}",
+    "openTitle": "Ouvrir une session",
+    "openButton": "Ouvrir la session",
+    "opened": "Session ouverte (auditée).",
+    "form": {
+      "authority": "Autorité (ex. Santé Canada)",
+      "inspectors": "Identifiants des comptes inspecteurs (séparés par des virgules)",
+      "from": "Début",
+      "to": "Fin"
+    },
+    "breadcrumb": "Fil d’Ariane",
+    "back": "Retour aux sessions",
+    "readOnly": "Accès en lecture seule.",
+    "items": "Éléments remis",
+    "noItems": "Aucun élément remis.",
+    "itemExport": "Export de la piste d’audit {id} — {at}",
+    "itemVersion": "Version de document {id} — {at}",
+    "auditTitle": "Piste d’audit",
+    "auditCaption": "Événements d’audit (aperçu)",
+    "exportButton": "Exporter en {format} et remettre",
+    "exported": "Export {id} remis et audité.",
+    "close": "Clore la session",
+    "closedNotice": "Session close (auditée)."
+  },
+  "retention": {
+    "title": "Conservation et destruction",
+    "intro": "Règles de conservation en vigueur, documents admissibles, gels juridiques et demandes de destruction (deux signatures, dont l’AQ).",
+    "classes": {
+      "title": "Règles de conservation",
+      "export": "Exporter les règles en vigueur (CSV)",
+      "caption": "Classes de conservation (version et approbation)",
+      "code": "Code",
+      "label": "Classe",
+      "duration": "Durée",
+      "basis": "Base légale",
+      "version": "Version",
+      "permanent": "Permanente",
+      "years": "{count, plural, one {# an} other {# ans}}",
+      "versionLine": "v{version} — approuvée : {approved}",
+      "notApproved": "non approuvée"
+    },
+    "eligible": {
+      "title": "Documents admissibles à la destruction",
+      "empty": "Aucun document admissible (conservation non échue ou gel juridique).",
+      "line": "{number} — {title} (conservation échue le {until})"
+    },
+    "reason": "Motif ou justification (obligatoire)",
+    "requestDisposal": "Proposer la destruction",
+    "requested": "Demande {number} créée (auditée).",
+    "placeHold": "Placer un gel juridique",
+    "holdPlaced": "Gel juridique placé (audité).",
+    "releaseHold": "Lever le gel",
+    "holdReleased": "Gel juridique levé (audité).",
+    "holds": {
+      "title": "Gels juridiques",
+      "empty": "Aucun gel juridique.",
+      "line": "{reason} — placé le {at} ({count, plural, one {# document} other {# documents}})",
+      "released": "levé le {at}"
+    },
+    "disposals": {
+      "title": "Demandes de destruction",
+      "empty": "Aucune demande.",
+      "signatureNote": "L’approbation et l’exécution exigent une signature électronique (réauthentification) de deux personnes distinctes, dont l’AQ.",
+      "line": "{number} — {status} ({count, plural, one {# document} other {# documents}})",
+      "statuses": {
+        "proposed": "proposée",
+        "under_review": "en approbation",
+        "approved": "approuvée",
+        "executed": "exécutée",
+        "rejected": "rejetée"
+      }
+    }
+  },
+  "templates": {
+    "title": "Gabarits",
+    "intro": "Gabarits fournis par M0 (FR et EN) et leurs plans de signature. Un gabarit créé est un brouillon à faire signer avant usage.",
+    "language": "Langue du gabarit",
+    "languages": {
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "classification": "Code du plan de classement",
+    "caption": "Catalogue des gabarits de M0",
+    "code": "Code",
+    "name": "Gabarit",
+    "plan": "Plan de signatures",
+    "action": "Action",
+    "generated": "Généré (aucune signature)",
+    "stepWithRole": "{meaning} ({role})",
+    "create": "Créer",
+    "createFor": "Créer le gabarit {code}",
+    "created": "Gabarit {number} créé en brouillon (audité).",
+    "existing": "Gabarits existants",
+    "none": "Aucun gabarit.",
+    "templateLine": "— {title} ({status})",
+    "meanings": {
+      "authored": "rédigé",
+      "reviewed": "revu",
+      "approved": "approuvé",
+      "acknowledged": "pris connaissance",
+      "witnessed": "témoin",
+      "submitted": "soumis"
+    }
+  },
+  "imports": {
+    "title": "Import de la documentation antérieure",
+    "intro": "Lots d’import : originaux conservés intacts avec leur SHA-256, doublons, OCR, PII suspectées, suggestions de rattachement, revue humaine et procès-verbal de transfert.",
+    "createLabel": "Nouveau lot",
+    "source": "Source (description)",
+    "create": "Créer le lot",
+    "batchLine": "— {source} ({status}, {at})",
+    "batchStatus": {
+      "draft": "brouillon",
+      "ingesting": "ingestion",
+      "review": "en revue",
+      "completed": "terminé",
+      "cancelled": "annulé"
+    },
+    "itemStatus": {
+      "received": "reçu",
+      "extracted": "extrait",
+      "needs_review": "à revoir",
+      "confirmed": "confirmé",
+      "excluded": "exclu",
+      "failed": "en échec",
+      "duplicate": "doublon"
+    },
+    "pii": "PII suspectées",
+    "ocr": "OCR ({confidence} %)",
+    "language": "langue : {language}",
+    "duplicate": "doublon d’un item déjà importé",
+    "child": "item enfant",
+    "suggestions": "Suggestions : {list}",
+    "confirm": "Confirmer et créer le document",
+    "confirmSubmit": "Confirmer",
+    "exclude": "Exclure",
+    "excludeReason": "Motif d’exclusion",
+    "form": {
+      "title": "Titre",
+      "type": "Type de document",
+      "classification": "Code du plan de classement",
+      "confidentiality": "Confidentialité"
+    },
+    "conf": {
+      "internal": "Interne",
+      "confidential": "Confidentiel",
+      "restricted_pii": "Restreint (PII)"
+    },
+    "breadcrumb": "Fil d’Ariane",
+    "back": "Retour aux lots",
+    "upload": "Déposer des fichiers (PDF, DOCX, EML, ZIP…)",
+    "uploadHint": "Chaque original est conservé tel quel ; un ZIP est décompressé de façon sûre et un courriel produit ses pièces jointes en items enfants.",
+    "close": "Clore le lot (procès-verbal de transfert)",
+    "closed": "Lot clos ; procès-verbal {id} créé pour signature par l’AQ.",
+    "transferRecord": "Ouvrir le procès-verbal de transfert"
+  },
+  "privacy": {
+    "metaTitle": "Confidentialité — BioVigil",
+    "title": "Confidentialité",
+    "officerTitle": "Responsable de la protection des renseignements personnels",
+    "name": "Nom",
+    "contact": "Coordonnées",
+    "notConfigured": "Le responsable de la protection des renseignements personnels n’est pas encore désigné dans BioVigil. Communiquez avec l’administration du système.",
+    "intro": "Les renseignements personnels sont chiffrés au repos, masqués par défaut et conservés au Canada. Toute demande d’accès ou de rectification s’adresse à la personne ci-dessous.",
+    "signals": {
+      "mass_unmask": "Démasquages massifs",
+      "mass_export": "Exports massifs",
+      "failed_logins": "Échecs de connexion répétés",
+      "off_hours_access": "Accès hors des heures de travail"
+    }
+  }
+}

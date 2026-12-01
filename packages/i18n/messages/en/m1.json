@@ -1,0 +1,752 @@
+{
+  "module": {
+    "name": "Individual cases (ICSR)",
+    "description": "Adverse reaction reports and E2B(R3)"
+  },
+  "nav": {
+    "main": "Individual cases (ICSR)",
+    "section": "Pharmacovigilance",
+    "intake": "Intake",
+    "cases": "Cases",
+    "acks": "Acknowledgements",
+    "dashboard": "Dashboard",
+    "literature": "Literature",
+    "duplicates": "Duplicates",
+    "imports": "Imports",
+    "partners": "Licensors",
+    "exports": "Exports",
+    "settings": "Settings",
+    "fallback": "Degraded mode"
+  },
+  "common": {
+    "loading": "Loading…",
+    "empty": "—",
+    "masked": "•••• (masked)",
+    "errors": {
+      "FORBIDDEN": "You do not have the required permission.",
+      "NOT_FOUND": "Item not found.",
+      "VALIDATION": "The data entered is invalid.",
+      "CONFLICT": "Conflict with the current state; reload the page.",
+      "INVALID_STATE": "Action not possible in the current case state.",
+      "LOCKED": "The version is locked (signed).",
+      "NETWORK": "Service unreachable.",
+      "CONTRACT": "Unexpected response from the service.",
+      "generic": "An error occurred.",
+      "TRANSFER_NOT_AUTHORIZED": "Sending refused: no valid transfer authorization (PIA and written agreement) for this organization outside Quebec. No information was disclosed."
+    },
+    "countdown": {
+      "none": "No deadline",
+      "remaining": "{days} d {hours} h {minutes} min left",
+      "overdue": "Overdue by {days} d {hours} h {minutes} min"
+    }
+  },
+  "intake": {
+    "title": "Adverse event intake",
+    "form": {
+      "title": "Report an adverse event",
+      "intro": "Any Biomed employee forwards here, without delay, any adverse event they learn of. The four minimum criteria guide the entry; do not try to assess the case.",
+      "awareAt": "Date and time of awareness",
+      "awareAtHint": "When you learned of the event (Eastern time).",
+      "criteria": {
+        "reporter": "Identifiable reporter",
+        "patient": "Identifiable patient",
+        "product": "Suspect product",
+        "event": "Adverse event"
+      },
+      "reporterName": "Reporter name or role",
+      "qualification": "Qualification",
+      "choose": "— Choose —",
+      "qualifications": {
+        "physician": "Physician",
+        "pharmacist": "Pharmacist",
+        "other_hcp": "Other health professional",
+        "lawyer": "Lawyer",
+        "consumer": "Consumer or patient"
+      },
+      "initials": "Initials",
+      "age": "Age",
+      "sex": "Sex",
+      "sexes": {
+        "female": "Female",
+        "male": "Male",
+        "unknown": "Unknown"
+      },
+      "product": "Product name",
+      "event": "Event description",
+      "submit": "Send to pharmacovigilance",
+      "ack": "Thank you. Your report is recorded under number {number}.",
+      "another": "Report another event"
+    },
+    "inbox": {
+      "title": "PV inbox",
+      "empty": "No intake.",
+      "caption": "Intakes, most recent first; countdown to day 0 + 15 days.",
+      "number": "Number",
+      "channel": "Channel",
+      "status": "Status",
+      "receivedAt": "Received",
+      "due": "Indicative deadline",
+      "case": "Case",
+      "openCase": "Open case",
+      "noCase": "No case"
+    }
+  },
+  "channels": {
+    "web_form": "Internal form",
+    "email": "Email",
+    "phone": "Phone",
+    "partner": "Partner",
+    "literature": "Literature",
+    "quality_complaint": "Quality complaint",
+    "canada_vigilance": "Canada Vigilance",
+    "hospital": "Hospital",
+    "social_media": "Social media",
+    "patient_support_program": "Patient support program",
+    "market_research": "Market research",
+    "regulatory_foreign": "Foreign authority",
+    "other": "Other"
+  },
+  "intakeStatuses": {
+    "received": "Received",
+    "incomplete": "Incomplete",
+    "valid": "Valid",
+    "non_case_information": "Non-case information",
+    "linked_new_case": "Linked to a new case",
+    "linked_followup": "Linked to a follow-up",
+    "duplicate": "Duplicate",
+    "out_of_scope": "Out of scope"
+  },
+  "statuses": {
+    "data_entry": "Data entry",
+    "coding": "Coding",
+    "triage": "Triage",
+    "medical_review": "Medical review",
+    "approval": "Approval",
+    "submission_pending": "To submit",
+    "submitted": "Submitted",
+    "submission_rejected": "Submission rejected",
+    "acknowledged": "Acknowledged",
+    "closed_pending_followup": "Closed, follow-up pending",
+    "nullification_pending": "Nullification pending",
+    "nullified": "Nullified",
+    "closed": "Closed"
+  },
+  "roles": {
+    "pv_specialist": "PV specialist",
+    "medical_reviewer": "Medical reviewer",
+    "pv_head": "Head of PV",
+    "none": "None"
+  },
+  "next": {
+    "complete_data_entry": "Complete data entry",
+    "code_meddra": "Code with MedDRA",
+    "confirm_triage": "Confirm triage",
+    "sign_review": "Sign the medical review",
+    "sign_approval": "Sign the approval",
+    "generate_and_submit": "Generate and submit the E2B",
+    "await_ack": "Await acknowledgement",
+    "correct_and_resubmit": "Correct and resubmit",
+    "followup_or_close": "Follow up or close",
+    "await_nullification_ack": "Await nullification acknowledgement",
+    "none": "None"
+  },
+  "rules": {
+    "M1_HC_SERIOUS_DOMESTIC_ADR_15D": "Serious domestic ADR: 15 days",
+    "M1_HC_SERIOUS_UNEXPECTED_FOREIGN_ADR_15D": "Serious unexpected foreign ADR: 15 days",
+    "M1_HC_DOMESTIC_UNUSUAL_LOE_15D": "Unusual domestic lack of efficacy: 15 days",
+    "M1_HC_SIGNIFICANT_FOLLOWUP_15D": "Significant follow-up: 15 days",
+    "M1_HC_NULLIFICATION_INTERNAL_15D": "Nullification (internal timeline)",
+    "M1_HC_AMENDMENT_INTERNAL_30D": "Amendment (internal timeline)",
+    "M1_HC_ACK_EXPECTED_2BD": "Acknowledgement expected",
+    "M1_HC_ACK_REJECT_RESUBMIT_1BD": "Resubmission after rejection",
+    "M1_PARTNER_OUTBOUND_SERIOUS": "Send to partner (serious)",
+    "M1_PARTNER_OUTBOUND_NONSERIOUS": "Send to partner (non-serious)",
+    "M1_PARTNER_INBOUND_TIMELINESS": "Partner timeliness",
+    "M1_PARTNER_RECONCILIATION": "Partner reconciliation",
+    "M1_INT_FOLLOWUP_ATTEMPTS": "Follow-up attempts",
+    "M1_INT_PREGNANCY_OUTCOME": "Pregnancy outcome",
+    "M1_RSD_ALERT_TO_M4": "Designated substance alert",
+    "M1_MEDDRA_UPVERSION": "MedDRA version change"
+  },
+  "sexes": {
+    "male": "Male",
+    "female": "Female",
+    "unknown": "Unknown",
+    "masked": "Masked"
+  },
+  "versionKinds": {
+    "initial": "initial",
+    "followup": "follow-up",
+    "amendment": "amendment",
+    "nullification": "nullification"
+  },
+  "messageStatuses": {
+    "generated": "Generated",
+    "validation_failed": "Validation failed",
+    "valid": "Valid",
+    "approved_for_submission": "Approved for submission",
+    "queued": "Queued",
+    "sent": "Sent",
+    "ack_accepted": "Accepted (AA)",
+    "ack_error": "Error (AE)",
+    "ack_rejected": "Rejected (AR)",
+    "superseded": "Superseded"
+  },
+  "ackCodes": {
+    "AA": "AA — accepted",
+    "AE": "AE — error",
+    "AR": "AR — rejected"
+  },
+  "cases": {
+    "title": "Individual cases",
+    "empty": "No case.",
+    "caption": "Cases, most recent first; nearest deadline, owner and next action.",
+    "number": "Number",
+    "status": "Status",
+    "seriousness": "Seriousness",
+    "due": "Deadline",
+    "owner": "Owner",
+    "nextAction": "Next action",
+    "serious": "Serious",
+    "nonSerious": "Non-serious"
+  },
+  "workspace": {
+    "title": "Case {number}",
+    "loadingTitle": "Case",
+    "banner": "Case summary",
+    "status": "Status",
+    "deadline": "Deadline",
+    "owner": "Owner",
+    "nextAction": "Next action",
+    "seriousness": "Seriousness",
+    "country": "Country of occurrence",
+    "tabs": {
+      "label": "Case sections",
+      "general": "General",
+      "coding": "MedDRA coding",
+      "triage": "Triage",
+      "narrative": "Narrative",
+      "causality": "Causality",
+      "review": "Review and signature",
+      "e2b": "E2B submission",
+      "acks": "Acknowledgements"
+    },
+    "general": {
+      "caseNumber": "Case number",
+      "day0": "Day 0",
+      "version": "Version",
+      "versionValue": "{no} ({kind})",
+      "meddra": "MedDRA version",
+      "reporters": "Reporters",
+      "patient": "Patient",
+      "fields": {
+        "givenName": "Given name",
+        "familyName": "Family name",
+        "phone": "Phone",
+        "email": "Email",
+        "initials": "Initials",
+        "birthDate": "Date of birth",
+        "sex": "Sex"
+      },
+      "unmaskedNotice": "Personal information displayed (reason: {reason}). This access is recorded in the audit trail.",
+      "mask": "Mask again",
+      "unmaskReason": "Reason for unmasking",
+      "unmaskHint": "Personal information is masked by default; unmasking requires a reason and is audited.",
+      "unmask": "Unmask",
+      "reasons": {
+        "medical_assessment": "Medical assessment",
+        "followup_contact": "Follow-up contact",
+        "duplicate_assessment": "Duplicate assessment",
+        "regulatory_request": "Authority or partner request",
+        "data_quality_check": "Data quality check"
+      }
+    },
+    "coding": {
+      "caption": "Reactions and MedDRA terms (version {version})",
+      "verbatim": "Reporter's term",
+      "llt": "LLT",
+      "pt": "PT",
+      "soc": "Primary SOC",
+      "notCoded": "Not coded",
+      "target": "Reaction to code",
+      "search": "Search an LLT",
+      "searchButton": "Search",
+      "noHit": "No term found.",
+      "hits": "Terms found",
+      "hit": "{llt} → PT {pt} ({soc})",
+      "nonCurrent": "Non-current LLT",
+      "use": "Use this term",
+      "coded": "Term saved."
+    },
+    "triage": {
+      "caption": "Seriousness by reaction (E.i.3.2 criteria)",
+      "reaction": "Reaction",
+      "criteria": "Seriousness criteria",
+      "source": "Source",
+      "serious": {
+        "seriousDeath": "Death",
+        "seriousLifeThreat": "Life-threatening",
+        "seriousHospital": "Hospitalisation",
+        "seriousDisability": "Disability",
+        "seriousCongenital": "Congenital anomaly",
+        "seriousOtherMedical": "Other medically important"
+      },
+      "nonSerious": "Non-serious",
+      "sources": {
+        "reporter": "Reporter",
+        "company": "Biomed",
+        "both": "Reporter and Biomed"
+      },
+      "hint": "The seriousness given by the reporter is never downgraded. Confirming schedules the regulatory deadlines.",
+      "decisions": "Reportability decisions",
+      "decision": "Reportable: {rule}",
+      "notReportable": "Not expedited",
+      "confirm": "Confirm triage",
+      "confirmed": "Triage confirmed."
+    },
+    "narrative": {
+      "hint": "H.1 narrative: do not enter any name, date of birth or record number.",
+      "en": "Narrative (English)",
+      "fr": "Narrative (French)",
+      "draft": "Propose a draft",
+      "save": "Save narrative",
+      "drafted": "Draft proposed from the structured fields.",
+      "saved": "Narrative saved.",
+      "language": "Narrative language"
+    },
+    "causality": {
+      "implicit": "Spontaneous case: implied causality.",
+      "explicit": "Solicited case: an assessment is required for each pair.",
+      "caption": "Suspect product × reaction matrix",
+      "pair": "Pair",
+      "current": "Reasonable possibility",
+      "whoUmc": "WHO-UMC assessment",
+      "pairValue": "Product {product} × reaction {reaction}",
+      "missing": "Assessment missing",
+      "possible": "Yes",
+      "notPossible": "No",
+      "whoUmcFor": "WHO-UMC assessment of product {product} and reaction {reaction}",
+      "none": "— None —",
+      "categories": {
+        "certain": "Certain",
+        "probable_likely": "Probable",
+        "possible": "Possible",
+        "unlikely": "Unlikely",
+        "conditional_unclassified": "Conditional",
+        "unassessable_unclassifiable": "Unassessable"
+      },
+      "save": "Save assessment",
+      "saved": "Assessment saved."
+    },
+    "review": {
+      "hint": "Move the case forward, then sign: signing requires re-authentication with multi-factor authentication.",
+      "toCoding": "Move to coding",
+      "toTriage": "Move to triage",
+      "toReview": "Send to medical review",
+      "signReviewed": "Sign the medical review",
+      "signApproved": "Sign the approval",
+      "statement": "By signing, you attest that you reviewed the displayed case version; the signature is bound to its snapshot.",
+      "moved": "Case status updated."
+    },
+    "e2b": {
+      "status": "Status:",
+      "errors": "Validation errors: {count}",
+      "generate": "Generate the E2B message",
+      "submit": "Submit to Health Canada (signature)",
+      "none": "No message.",
+      "generated": "Message generated and validated."
+    },
+    "acks": {
+      "title": "Acknowledgements",
+      "ack": "ACK {code} / {message} received on",
+      "none": "No message sent."
+    }
+  },
+  "acks": {
+    "title": "E2B acknowledgement tracking",
+    "empty": "No message.",
+    "caption": "E2B messages, most recent first, and their latest acknowledgement.",
+    "case": "Case",
+    "message": "Message",
+    "status": "Status",
+    "sentAt": "Sent",
+    "ack": "Acknowledgement",
+    "pending": "Pending"
+  },
+  "sign": {
+    "title": "Electronic signature",
+    "working": "Signing…",
+    "missing": "Invalid or expired re-authentication return; start again from the case.",
+    "doneCase": "Case version signed.",
+    "doneMessage": "E2B message signed and submitted.",
+    "back": "Back to the case",
+    "doneNullify": "Nullification signed: the nullification message is ready to be generated and sent.",
+    "doneReconciliation": "Reconciliation report signed."
+  },
+  "literature": {
+    "title": "Literature cases",
+    "intro": "Cases handed over by literature surveillance (M3). Day 0 is the date the article meeting the criteria became known.",
+    "caption": "Literature intakes",
+    "empty": "No literature intake.",
+    "intake": "Intake",
+    "day0": "Day 0",
+    "state": "State",
+    "case": "Case",
+    "openCase": "Open the case",
+    "validityPending": "Validity pending (descriptors missing)"
+  },
+  "caseActions": {
+    "label": "Case actions",
+    "nullify": "Nullify the case",
+    "flags": "Special situations",
+    "followUps": "Follow-ups",
+    "export": "Export CIOMS I"
+  },
+  "nullify": {
+    "title": "Nullify a case",
+    "intro": "A confirmed duplicate or erroneous case is nullified by a nullification version signed by the PV head and sent to Health Canada. The master case is left unchanged.",
+    "reasonCode": "Nullification reason",
+    "codes": {
+      "duplicate": "Duplicate",
+      "erroneous": "Erroneous case",
+      "not_biomed_product": "Not a Biomed product",
+      "other": "Other"
+    },
+    "master": "Master case identifier",
+    "masterHint": "Required for a duplicate: the case that keeps the information.",
+    "reason": "Justification",
+    "sign": "Sign the nullification",
+    "cancel": "Back to the case"
+  },
+  "situations": {
+    "overdose": "Overdose",
+    "medication_error": "Medication error",
+    "misuse": "Misuse",
+    "abuse": "Abuse",
+    "dependence": "Drug dependence",
+    "withdrawal": "Withdrawal",
+    "diversion": "Theft, loss or diversion",
+    "off_label": "Off-label use",
+    "occupational_exposure": "Occupational exposure",
+    "counterfeit": "Counterfeit",
+    "lack_of_efficacy": "Lack of efficacy",
+    "pregnancy_exposure": "Exposure during pregnancy",
+    "breastfeeding_exposure": "Exposure during breastfeeding",
+    "paternal_exposure": "Paternal exposure",
+    "expired_product": "Expired product",
+    "quality_defect": "Quality defect",
+    "accidental_exposure": "Accidental exposure"
+  },
+  "flags": {
+    "title": "Special situations and alerts to M4",
+    "intro": "A theft, loss, diversion or counterfeit is reported to M4 without delay (no personal information is sent); the RSD quality person is notified.",
+    "none": "No flag on this case.",
+    "situation": "Situation to add",
+    "add": "Add the flag",
+    "back": "Back to the case",
+    "m4At": "M4 alerted on",
+    "m4Not": "no alert to M4 required",
+    "notified": "M4 was alerted and the RSD officer notified.",
+    "alreadyNotified": "Situation already reported to M4: no new alert."
+  },
+  "notifications": {
+    "m4_safety_alert": {
+      "subject": "Pharmacovigilance alert for M4",
+      "body": "A special situation involving a controlled substance was reported to M4."
+    }
+  },
+  "duplicates": {
+    "title": "Duplicates",
+    "intro": "Candidates detected by score (identifiers, blind patient indexes, product, reaction, dates). No personal information is shown. A merge needs two distinct people, one of them a medical reviewer.",
+    "caption": "Duplicate candidates",
+    "empty": "No duplicate candidate.",
+    "score": "Score",
+    "rules": "Rules triggered",
+    "state": "Decision",
+    "compare": "Compare and decide",
+    "none": "—",
+    "newCase": "Screened case",
+    "existingCase": "Existing case",
+    "intake": "Intake",
+    "decide": "Decide",
+    "decision": "Decision",
+    "master": "Master case",
+    "rationale": "Justification",
+    "submit": "Record my decision",
+    "decisions": {
+      "pending": "Pending",
+      "duplicate": "Confirmed duplicate",
+      "followup_of": "Follow-up of the existing case",
+      "not_duplicate": "Not a duplicate"
+    },
+    "ruleNames": {
+      "id_aer": "Same AER number",
+      "id_worldwide": "Same worldwide identifier",
+      "id_partner": "Same partner case number",
+      "id_doi": "Same DOI",
+      "patient_initials": "Same initials",
+      "patient_birthdate": "Same birth date",
+      "reporter": "Same reporter",
+      "sex": "Same sex",
+      "age": "Compatible age",
+      "product": "Same product",
+      "pt": "Same reaction (PT)",
+      "onset": "Same onset date"
+    }
+  },
+  "followUps": {
+    "title": "Case follow-ups",
+    "intro": "Requests for additional information: first request at D+3, reminders at D+14 and D+28. Every attempt and the decision to stop are recorded; stopping requires a reason.",
+    "back": "Back to the case",
+    "priority": "Follow-up priority: {n} (1: serious and unexpected, 2: serious and expected, 3: non-serious and unexpected).",
+    "noPriority": "No active follow-up required (non-serious and expected case).",
+    "empty": "No follow-up request.",
+    "caption": "Follow-up attempts",
+    "attempt": "Attempt",
+    "channel": "Channel",
+    "due": "Due",
+    "state": "State",
+    "actions": "Actions",
+    "none": "—",
+    "plan": "Plan a request",
+    "template": "Letter template",
+    "language": "Letter language",
+    "questions": "Questions to ask",
+    "create": "Plan and generate the letter",
+    "markSent": "Mark as sent",
+    "answered": "Answer received",
+    "noAnswer": "No answer",
+    "stop": "Stop the follow-up",
+    "stopReason": "Reason for stopping",
+    "confirmStop": "Confirm the stop",
+    "significant": "New and significant information (new day 0)",
+    "changeSummary": "Change summary",
+    "recordAnswer": "Record the answer (new version)",
+    "channels": {
+      "email": "Email",
+      "phone": "Phone",
+      "mail": "Mail",
+      "partner": "Partner"
+    },
+    "templates": {
+      "standard": "Standard",
+      "pregnancy": "Pregnancy",
+      "death": "Fatal outcome"
+    },
+    "statuses": {
+      "planned": "Planned",
+      "sent": "Sent",
+      "answered": "Answer received",
+      "no_answer": "No answer",
+      "closed": "Stopped"
+    },
+    "questionLabels": {
+      "outcome": "Outcome of the event",
+      "dechallenge": "Product withdrawal",
+      "rechallenge": "Product rechallenge",
+      "dose_dates": "Dose, route and dates",
+      "lot_number": "Lot number",
+      "concomitant": "Concomitant medicines",
+      "medical_history": "Medical history",
+      "tests": "Tests and laboratory",
+      "hospital_records": "Hospital record",
+      "pregnancy_outcome": "Pregnancy outcome",
+      "causality": "Reporter's causality assessment"
+    },
+    "languageFr": "French",
+    "languageEn": "English"
+  },
+  "imports": {
+    "title": "Partner imports",
+    "intro": "Import an E2B file (R2 or R3) or a CIOMS I form received from a partner. Each case becomes an intake to validate; replaying the import creates no duplicate.",
+    "kind": "File type",
+    "kinds": {
+      "e2b": "E2B file (R2 or R3)",
+      "cioms": "CIOMS I form"
+    },
+    "fileId": "Uploaded file identifier",
+    "fileHint": "The file must first be stored in the document repository.",
+    "partnerId": "Partner identifier",
+    "externalRef": "Partner reference (optional)",
+    "import": "Import",
+    "created": "Intake created: {number}",
+    "report": "Import report",
+    "summary": "Format {format}: {messages} message(s), {intakes} intake(s) created or found.",
+    "issues": "Issues",
+    "toIntake": "Go to the intake inbox"
+  },
+  "partners": {
+    "title": "Licensors and partners",
+    "intro": "Agreement terms, case exchanges and periodic reconciliation. Biomed remains responsible for reporting to Health Canada. No case is disclosed outside Quebec without a transfer authorization.",
+    "partnerId": "Partner identifier",
+    "open": "Open",
+    "terms": "Agreement terms",
+    "noTerms": "No signed agreement terms.",
+    "termsLine": "Effective {from}: inbound serious {inS} d, outbound serious {outS} d, {freq} reconciliation.",
+    "frequencies": {
+      "monthly": "monthly",
+      "quarterly": "quarterly"
+    },
+    "exchanges": "Case exchanges",
+    "noExchanges": "No exchange.",
+    "exchangesCaption": "Case exchanges with the partner",
+    "direction": "Direction",
+    "directions": {
+      "inbound": "Inbound",
+      "outbound": "Outbound"
+    },
+    "partnerCaseNo": "Partner case no.",
+    "due": "Agreement due date",
+    "exchangedAt": "Exchanged on",
+    "late": "Delay",
+    "lateDays": "{n} d",
+    "none": "—",
+    "newExchange": "Record an exchange",
+    "caseId": "Case identifier",
+    "method": "Channel",
+    "methods": {
+      "e2b": "E2B",
+      "cioms": "CIOMS I",
+      "secure_email": "Secure email",
+      "portal": "Portal",
+      "sftp": "SFTP"
+    },
+    "record": "Record the exchange",
+    "recorded": "Exchange recorded.",
+    "reconciliations": "Reconciliations",
+    "reconciliationsCaption": "Periodic reconciliations",
+    "noReconciliations": "No reconciliation.",
+    "period": "Period",
+    "counts": "Biomed / partner cases",
+    "discrepancies": "Discrepancies",
+    "state": "Report",
+    "signed": "Signed",
+    "sign": "Sign the report",
+    "periodStart": "Period start",
+    "periodEnd": "Period end",
+    "listFile": "Partner list file identifier",
+    "reconcile": "Run the reconciliation",
+    "issues": {
+      "missing_at_biomed": "Missing at Biomed",
+      "missing_at_partner": "Missing at partner",
+      "late": "Late",
+      "data_mismatch": "Data mismatch"
+    }
+  },
+  "exports": {
+    "ciomsTitle": "CIOMS I export",
+    "ciomsIntro": "CIOMS I form of the case (paper mode, REQ-M1-022). Personal information stays masked; the export is audited.",
+    "listingTitle": "Line listings",
+    "listingIntro": "Case extraction for the annual summary or a summary report: case numbers and MedDRA codes only, no patient data. The export is audited.",
+    "language": "Language",
+    "languages": {
+      "fr": "French",
+      "en": "English"
+    },
+    "format": "Format",
+    "formats": {
+      "pdfa": "PDF/A",
+      "docx": "DOCX",
+      "csv": "CSV"
+    },
+    "from": "Period start (day 0)",
+    "to": "Period end (day 0)",
+    "seriousFilter": "Seriousness",
+    "all": "All cases",
+    "serious": "Serious cases",
+    "nonSerious": "Non-serious cases",
+    "export": "Export",
+    "back": "Back to the case",
+    "done": "Export complete",
+    "file": "File",
+    "sha256": "SHA-256 fingerprint"
+  },
+  "dashboard": {
+    "title": "Compliance dashboard",
+    "notReady": "Electronic reporting not configured: identifiers to obtain from the Canada Vigilance BGRPC ({missing}).",
+    "from": "Start (day 0)",
+    "to": "End (day 0)",
+    "groupBy": "Group by",
+    "apply": "Apply",
+    "groups": {
+      "month": "Month",
+      "product": "Product",
+      "din": "Presentation (DIN)",
+      "source": "Source",
+      "partner": "Partner",
+      "rule": "Rule"
+    },
+    "target": "Internal on-time target",
+    "dueJ5": "Due at D-5",
+    "dueJ2": "Due at D-2",
+    "openFollowUps": "Open follow-ups",
+    "pregnancies": "Pregnancies in follow-up",
+    "controlled": "Controlled-substance cases",
+    "caption": "15-day compliance by group",
+    "group": "Group",
+    "reportable": "Reportable",
+    "onTime": "On time",
+    "rate": "Rate",
+    "late": "Late",
+    "median": "Median day 0 → submission (d)",
+    "ackRejection": "ACK rejections",
+    "causes": "Delays by cause",
+    "noLate": "No delay.",
+    "lateDays": "{n} d late",
+    "causesNames": {
+      "partner": "Partner",
+      "internal": "Internal",
+      "technical": "Technical",
+      "ack_rejection": "ACK rejection"
+    },
+    "channels": "Volume by channel"
+  },
+  "settings": {
+    "title": "M1 settings",
+    "intro": "Configuration flags (prudent values until a change is approved). Read-only: any change goes through an approved change request.",
+    "caption": "M1 configuration flags",
+    "key": "Flag",
+    "value": "Current value",
+    "prudent": "Prudent value",
+    "state": "State",
+    "default": "Prudent value",
+    "changed": "Changed"
+  },
+  "fallback": {
+    "title": "Degraded mode",
+    "procedure": "Procedure",
+    "steps": {
+      "1": "The PV head opens an episode as soon as BioVigil or the electronic channel is unavailable.",
+      "2": "Log each paper report with its actual date and time of receipt; send the CIOMS I by fax, mail or secure email.",
+      "3": "When service resumes, enter after the fact: the actual date of receipt is kept, never the entry date.",
+      "4": "Log each CIOMS I sent (actual date, channel, confirmation reference): a reconciliation task is opened.",
+      "5": "Close the episode and review the recovery report."
+    },
+    "declare": "Open an episode",
+    "reason": "Reason for the outage",
+    "drill": "Simulated exercise (no real incident)",
+    "open": "Open the episode",
+    "openSince": "Episode open since",
+    "drillLabel": "exercise",
+    "paper": "Enter a report received on paper",
+    "receivedAt": "Actual date and time of receipt",
+    "receivedAtHint": "Eastern time; this date sets day 0 and the deadlines.",
+    "channel": "Receipt channel",
+    "channels": {
+      "fax": "Fax",
+      "mail": "Mail",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "summary": "Report content",
+    "record": "Enter after the fact",
+    "kinds": {
+      "paper_intake": "Paper report",
+      "cioms_sent": "CIOMS I sent"
+    },
+    "real": "actual date",
+    "entered": "entered on",
+    "close": "Close the episode",
+    "report": "Episode closed: {paper} paper entry(ies), {cioms} CIOMS sent, {pending} intake(s) still to validate."
+  }
+}

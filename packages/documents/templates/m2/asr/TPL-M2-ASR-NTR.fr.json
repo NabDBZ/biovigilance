@@ -1,0 +1,157 @@
+{
+  "code": "TPL-M2-ASR-NTR",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Note au réviseur — Rapport de synthèse annuel"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné. À remplacer par le formulaire ou le gabarit officiel de Santé Canada dès sa réception (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Substance : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "substance.inn"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Numéro : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "DIN : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "presentations.dins"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Motif de la soumission (lettre de Santé Canada) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hc_request.reference"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Date de signature du RSA : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.signed_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "DLP : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.dlp"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Période couverte : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.period"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Statut des examens étrangers : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.foreign_reviews_status"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

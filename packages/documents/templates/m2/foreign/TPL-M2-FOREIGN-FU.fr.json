@@ -1,0 +1,82 @@
+{
+  "code": "TPL-M2-FOREIGN-FU",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Suivi d’une mesure prise à l’étranger"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné. Le formulaire officiel de Santé Canada s’obtient par courriel : à remplacer par le formulaire officiel dès sa réception (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Avis initial : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mesures décidées : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.canadian_actions"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Calendrier : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "foreign_action.follow_up_schedule"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "module": {
+    "name": "Statistics",
+    "description": "Consolidated dashboards and statistics"
+  },
+  "nav": {
+    "main": "Statistics",
+    "stats": "Statistics",
+    "products": "Products, strengths and DINs",
+    "protocols": "Protocols",
+    "compliance": "Compliance",
+    "snapshots": "Snapshots and reports",
+    "definitions": "Definitions",
+    "label": "Statistics screens"
+  },
+  "widgets": {
+    "compliance_summary": "Deadline compliance"
+  },
+  "permissions": {
+    "dashboard": {
+      "read": "View statistics dashboards"
+    },
+    "drilldown": {
+      "read": "Drill down to the source module"
+    },
+    "export": {
+      "internal": "Export (internal use)",
+      "external": "Export (external, small numbers masked)"
+    },
+    "snapshot": {
+      "manage": "Create and freeze a snapshot",
+      "sign": "Sign a snapshot",
+      "supersede": "Supersede a snapshot"
+    },
+    "exec_report": {
+      "read": "Read the monthly executive report",
+      "sign": "Sign the monthly report",
+      "distribute": "Distribute the monthly report"
+    },
+    "definition": {
+      "read": "Read metric definitions",
+      "author": "Author a metric definition",
+      "approve": "Approve a metric definition"
+    },
+    "job": {
+      "run": "Run worker commands (service account)"
+    }
+  },
+  "flags": {
+    "small_cell_threshold": "Small-number threshold (“< N” masking)",
+    "small_cell_apply_to_executive": "Mask small numbers for executives",
+    "small_cell_apply_to_internal": "Mask small numbers for internal use",
+    "post_market_studies": "Post-marketing studies register",
+    "exec_report_consolidate_m5": "Consolidate the authorizations report (M5) in the monthly report"
+  },
+  "deadlines": {
+    "exec_monthly_report": {
+      "title": "Monthly executive report (statistics)",
+      "day0": "First day of the month following the report period"
+    }
+  },
+  "unavailable": {
+    "generic_share": "Not available: no market source for the generic segment share.",
+    "post_market_studies": "Not available: no module records post-marketing and bioequivalence studies yet (QO-M8-02)."
+  },
+  "references": {
+    "m5_monthly_report": "Monthly authorizations report (M5)"
+  },
+  "errors": {
+    "aggregate_issue": "Non-compliant aggregate response.",
+    "aggregate_query": "Invalid aggregate query.",
+    "aggregate_unknown": "Unknown aggregate endpoint.",
+    "platform_service_unavailable": "Platform service unavailable.",
+    "definition_draft_exists": "A draft version already exists for this metric.",
+    "definition_not_approved": "A definition is not approved: the snapshot cannot be frozen.",
+    "definition_not_draft": "The definition is not a draft.",
+    "definition_not_found": "Definition not found.",
+    "definition_not_in_review": "The definition is not in review.",
+    "exec_report_exists": "A monthly report already exists for this month.",
+    "exec_report_not_approved": "The monthly report is not approved yet.",
+    "exec_report_not_found": "Monthly report not found.",
+    "exec_report_not_signable": "The monthly report can no longer be signed.",
+    "exec_report_not_signed": "The monthly report is not signed.",
+    "exec_report_without_document": "Report without a document.",
+    "export_altered": "The exported file was altered (hash mismatch).",
+    "export_executive_internal": "Executives can only export for a masked external audience.",
+    "export_not_found": "Export not found.",
+    "invalid_input": "Invalid input.",
+    "metric_not_found": "Metric not found.",
+    "no_drilldown": "This metric has no drill-down.",
+    "pdfa_unavailable": "PDF/A export is unavailable.",
+    "self_approval": "The signer must differ from the author.",
+    "signature_incomplete": "The signature is not complete.",
+    "snapshot_creator_only": "Only the creator can freeze the snapshot.",
+    "snapshot_frozen": "The snapshot is frozen: create a replacement snapshot.",
+    "snapshot_not_found": "Snapshot not found.",
+    "snapshot_not_frozen": "The snapshot is not frozen.",
+    "snapshot_not_in_review": "The snapshot is not in review.",
+    "snapshot_not_signed": "The snapshot is not signed yet.",
+    "snapshot_not_supersedable": "This snapshot cannot be superseded.",
+    "wrong_signature_meaning": "Unexpected signature meaning."
+  },
+  "ui": {
+    "title": "Statistics and dashboards",
+    "asOf": "Data as of {asOf}",
+    "loading": "Loading…",
+    "error": "The statistics could not be loaded.",
+    "retry": "Retry",
+    "unavailable": "not available",
+    "noData": "No data for this period.",
+    "suppressedNote": "Small numbers masked (“< {threshold}”): values below the threshold and complementary cells.",
+    "readOnly": "Read-only: no personal data, no detail.",
+    "drilldown": "View detail in the module",
+    "comparison": "Comparison period",
+    "ignoredFilters": "Filters not applicable to this metric: {filters}"
+  },
+  "filters": {
+    "legend": "Common filters",
+    "from": "From",
+    "to": "To",
+    "compareFrom": "Compare from",
+    "compareTo": "Compare to",
+    "granularity": "Granularity",
+    "presentationId": "Strength / DIN (identifier)",
+    "substanceId": "Substance (identifier)",
+    "ruleCode": "Deadline rule",
+    "apply": "Apply"
+  },
+  "granularity": {
+    "week": "Week",
+    "month": "Month",
+    "quarter": "Quarter",
+    "year": "Year"
+  },
+  "chart": {
+    "dataTable": "Data table",
+    "legend": "Series legend",
+    "category": "Interval",
+    "keyboardHint": "Left and right arrows: change interval; Home and End: first and last.",
+    "ganttHint": "Up and down arrows: change row; Home and End: first and last."
+  },
+  "definition": {
+    "button": "Definition",
+    "formula": "Formula",
+    "source": "Source",
+    "period": "Period",
+    "exclusions": "Exclusions",
+    "version": "Version",
+    "hash": "Hash",
+    "status": {
+      "draft": "proposed",
+      "in_review": "in review",
+      "approved": "approved",
+      "retired": "retired"
+    }
+  },
+  "period": {
+    "month": "monthly",
+    "quarter": "quarterly",
+    "year": "yearly",
+    "at_date": "as of date",
+    "version": "per version"
+  },
+  "sections": {
+    "e1a": "Adverse event cases",
+    "e1b": "Signals and foreign actions",
+    "e1c": "Complaints, recalls, shortages and RSD",
+    "e1d": "Authorizations",
+    "e1e": "Market",
+    "e2a": "Procedures (SOPs) and training",
+    "e2b": "Literature surveillance",
+    "e2c": "RMP measures",
+    "e2c_studies": "Post-marketing and bioequivalence studies",
+    "e2d": "Validation",
+    "e3": "Compliance"
+  },
+  "screens": {
+    "products": {
+      "title": "Products, strengths and DINs",
+      "intro": "Cases, signals, complaints, recalls, shortages, authorizations and market by product."
+    },
+    "protocols": {
+      "title": "Protocols",
+      "intro": "Procedures, literature surveillance, RMP measures and validation."
+    },
+    "compliance": {
+      "title": "Compliance",
+      "intro": "Deadline compliance by rule, acknowledgements, pending signatures and inspection readiness."
+    }
+  },
+  "series": {
+    "value": "Value",
+    "serious": "Serious",
+    "non_serious": "Non-serious",
+    "open_validated": "Open (validated)",
+    "open_not_validated": "Open (not validated)",
+    "closed": "Closed",
+    "detected": "Detected",
+    "notified": "Notified",
+    "median_delay_days": "Median delay (days)",
+    "received": "Received",
+    "open_at_end": "Open at end of period",
+    "confirmed": "Confirmed",
+    "resolved": "Resolved",
+    "median_duration_days": "Median duration (days)",
+    "discontinuations": "Discontinuations",
+    "median": "Median",
+    "max": "Maximum",
+    "units_sold": "Units sold",
+    "ramq_listed": "RAMQ listed",
+    "generic_share": "Generic segment share",
+    "effective": "Effective",
+    "review_due_30d": "Review due within 30 days",
+    "review_overdue": "Review overdue",
+    "completion_rate": "Training completion rate",
+    "overdue": "Overdue",
+    "deviations": "Deviations",
+    "capa_implemented": "CAPA implemented",
+    "ratio": "Executed / expected",
+    "executed": "Executed runs",
+    "expected": "Expected runs",
+    "max_gap_days": "Maximum gap (days)",
+    "screened": "Articles screened",
+    "cases_created": "Cases created",
+    "completed": "Completed",
+    "tests_executed": "Tests executed",
+    "tests_failed": "Tests failed",
+    "req_coverage": "Requirement coverage",
+    "internal": "Internal rules",
+    "missed": "Missed",
+    "met_late": "Met late",
+    "open": "Open",
+    "median_age_days": "Median age (days)",
+    "regulatory": "Regulatory rules",
+    "source": "Source",
+    "country": "Country"
+  },
+  "snapshots": {
+    "title": "Snapshots and reports",
+    "intro": "Frozen, signed and immutable values; monthly executive report.",
+    "listCaption": "Statistics snapshots",
+    "empty": "No snapshots.",
+    "number": "Number",
+    "name": "Title",
+    "kind": "Type",
+    "audience": "Audience",
+    "status": "Status",
+    "period": "Period",
+    "asOf": "As of",
+    "hash": "SHA-256 hash",
+    "signature": "Signature",
+    "signed": "Signed",
+    "notSigned": "Not signed",
+    "threshold": "Small-number threshold",
+    "kinds": {
+      "committee": "Committee",
+      "exec_monthly": "Monthly report",
+      "adhoc": "Ad hoc"
+    },
+    "audiences": {
+      "internal": "Internal",
+      "external": "External"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "frozen": "Frozen",
+      "in_review": "In review",
+      "signed": "Signed",
+      "distributed": "Distributed",
+      "superseded": "Superseded"
+    },
+    "export": "Export",
+    "exportFormat": "Export format",
+    "exportAudience": "Export audience",
+    "exportDone": "Export ready: {name} (SHA-256 {sha})",
+    "exportMasked": "Small numbers masked.",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "XLSX",
+      "pdfa": "PDF/A"
+    },
+    "frozenValues": "Frozen values",
+    "definitionsManifest": "Definitions used (code, version, hash)",
+    "reportTitle": "Monthly executive report",
+    "reportCaption": "Monthly reports",
+    "reportEmpty": "No monthly report available.",
+    "reportMonth": "Month",
+    "reportSnapshot": "Snapshot",
+    "reportSignatures": "Signatures",
+    "reportDistributed": "Distributed on",
+    "reportM5": "Authorizations are in the M5 monthly report (not duplicated here).",
+    "meanings": {
+      "authored": "Authored",
+      "reviewed": "Reviewed",
+      "approved": "Approved"
+    }
+  },
+  "definitions": {
+    "title": "Metric definitions",
+    "intro": "Versioned catalogue: formula, source, period, exclusions and expected value on the fixed dataset.",
+    "caption": "Metric catalogue",
+    "code": "Code",
+    "metric": "Metric",
+    "version": "Version",
+    "status": "Status",
+    "owner": "Owner",
+    "unit": "Unit",
+    "fixture": "Fixed dataset",
+    "expected": "Expected value (fixed dataset)",
+    "expectedCaption": "Expected values per interval",
+    "proposedNote": "A “proposed” definition is not yet approved by QA: it cannot be frozen in a snapshot.",
+    "detail": "View the definition of {code}"
+  },
+  "units": {
+    "count": "count",
+    "ratio": "ratio",
+    "rate_per_1000": "rate per 1,000",
+    "days": "days",
+    "hours": "hours",
+    "cad": "CAD"
+  }
+}

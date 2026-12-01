@@ -1,0 +1,146 @@
+[
+  {
+    "code": "TPL-CORE-SOP",
+    "titleFr": "Procédure normalisée",
+    "titleEn": "Standard operating procedure",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "authored"
+      },
+      {
+        "order": 2,
+        "meaning": "reviewed",
+        "role": "qa"
+      },
+      {
+        "order": 3,
+        "meaning": "approved"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-MEMO",
+    "titleFr": "Note interne",
+    "titleEn": "Internal memo",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "authored"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-LETTER",
+    "titleFr": "Lettre à une autorité",
+    "titleEn": "Letter to an authority",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "authored"
+      },
+      {
+        "order": 2,
+        "meaning": "approved"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-SIGPAGE",
+    "titleFr": "Page de signatures",
+    "titleEn": "Signature page",
+    "signaturePlan": []
+  },
+  {
+    "code": "TPL-CORE-AUDIT-REPORT",
+    "titleFr": "Rapport d’extraction de la piste d’audit",
+    "titleEn": "Audit trail extraction report",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "authored"
+      },
+      {
+        "order": 2,
+        "meaning": "reviewed"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-ACCESS-REPORT",
+    "titleFr": "Liste des personnes autorisées",
+    "titleEn": "List of authorized persons",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "reviewed"
+      },
+      {
+        "order": 2,
+        "meaning": "approved"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-TRANSFER-RECORD",
+    "titleFr": "Procès-verbal de transfert",
+    "titleEn": "Transfer record",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "authored"
+      },
+      {
+        "order": 2,
+        "meaning": "reviewed",
+        "role": "qa"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-DISPOSAL-CERT",
+    "titleFr": "Certificat de destruction",
+    "titleEn": "Certificate of destruction",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "approved"
+      },
+      {
+        "order": 2,
+        "meaning": "approved"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-RESTORE-TEST",
+    "titleFr": "Rapport de test de restauration",
+    "titleEn": "Restore test report",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "authored"
+      },
+      {
+        "order": 2,
+        "meaning": "reviewed",
+        "role": "qa"
+      }
+    ]
+  },
+  {
+    "code": "TPL-CORE-AUDIT-REVIEW",
+    "titleFr": "Rapport de revue de la piste d’audit",
+    "titleEn": "Audit trail review report",
+    "signaturePlan": [
+      {
+        "order": 1,
+        "meaning": "reviewed"
+      },
+      {
+        "order": 2,
+        "meaning": "approved"
+      }
+    ]
+  }
+]

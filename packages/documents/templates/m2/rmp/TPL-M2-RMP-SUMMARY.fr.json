@@ -1,0 +1,110 @@
+{
+  "code": "TPL-M2-RMP-SUMMARY",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Résumé du plan de gestion des risques"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné (données synthétiques en test). À remplacer par le gabarit ou formulaire officiel de Santé Canada dès sa réception, le cas échéant (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "PGR : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.number"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — version "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.version"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Préoccupations de sécurité"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.concerns",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Plan de pharmacovigilance et mesures d’atténuation"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rmp.commitments",
+              "block": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

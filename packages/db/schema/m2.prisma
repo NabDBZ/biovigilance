@@ -1,0 +1,847 @@
+// packages/db/schema/m2.prisma — propriété exclusive de M2 (rapports périodiques et signaux, lot M2-01).
+// Transcription de M2_rapports_signaux.md §5. Conventions (CLAUDE.md §3, 03_plan_agents.md §8) :
+//   - aucune relation Prisma vers core.prisma : colonne `…_id` + clé étrangère SQL (suffixe _xfk)
+//     dans la migration m2 (substances, users, partners, documents, document_versions, deadlines,
+//     submissions, signatures, search_records, file_objects) ;
+//   - horodatages en timestamptz (UTC), dates civiles en date ; AUCUNE PII (§5) ;
+//   - suppression logique (`deleted_at`, `deleted_reason`) sur tous les modèles, y compris ceux
+//     pour lesquels la spec ne la montre pas (règle générale du §5) ; DELETE physique refusé par
+//     déclencheur sur toutes les tables m2_* ;
+//   - numéros lisibles par biovigil_number() de M0 (BIO-ASR-AAAA-NNNN, largeur 4).
+// Écarts à la spec §5 (voir packages/db/CHANGELOG.md) :
+//   - les colonnes « → Attachment » référencent file_objects (fichier WORM téléversé par
+//     POST /api/v1/m0/files) : aucune API d'Attachment n'est publiée par M0 ;
+//   - l'exclusion des chevauchements de périodes est un déclencheur (pas d'EXCLUDE USING gist :
+//     l'extension btree_gist n'est pas déclarée par core.prisma).
+
+// Énumérations
+enum M2IbdSource {
+  licensor
+  eurd
+  manual
+}
+
+enum M2ScheduleAnchor {
+  ibd
+  eurd
+  canadian_authorization
+  first_sale
+  custom
+}
+
+enum M2ReportType {
+  asr
+  irsr
+}
+
+enum M2ReportFormat {
+  pbrer
+  psur
+  non_standard
+  semiannual_pair
+  licensor_pbrer_with_ca_addendum
+}
+
+enum M2ReportStatus {
+  scheduled
+  data_locked
+  compiled
+  drafting
+  in_review
+  final
+  submission_pending
+  submitted
+  acknowledged
+  cancelled
+}
+
+enum M2SigChangeConclusion {
+  pending
+  none
+  significant_change
+}
+
+enum M2HcRequestType {
+  asr_request
+  case_report_forms_request
+  irsr_request
+  vanessa_21_1_information
+  vanessa_21_2_label
+  vanessa_21_31_assessment
+  vanessa_21_32_study
+  rmp_request
+  rmp_clarification
+  hprc_request
+  other
+}
+
+enum M2HcRequestStatus {
+  received
+  scoping
+  due_date_set
+  in_progress
+  ready_to_submit
+  submitted
+  closed
+}
+
+enum M2ExposureSource {
+  erp_sales
+  third_party_logistics
+  licensor
+  market_data
+  manual
+}
+
+enum M2ExposureMethod {
+  patients
+  patient_years_from_ddd
+  prescriptions
+  units_only
+}
+
+enum M2SignalSource {
+  aggregate_detection
+  icsr_case_series
+  literature
+  foreign_action
+  licensor_partner
+  hc_communication
+  canada_vigilance
+  quality_complaint
+  clinical_study
+  other
+}
+
+enum M2SignalStatus {
+  detected
+  in_validation
+  not_validated
+  validated
+  in_assessment
+  assessed
+  action_in_progress
+  closed
+}
+
+enum M2SignalConclusion {
+  refuted
+  identified_risk
+  potential_risk
+  missing_information
+  lack_of_efficacy
+  no_new_information
+}
+
+enum M2Priority {
+  high
+  medium
+  low
+}
+
+enum M2ActionType {
+  enhanced_monitoring
+  label_update
+  rmp_update
+  hprc
+  significant_change_notice
+  study
+  licensor_communication
+  foreign_regulator_info
+  other
+}
+
+enum M2ActionStatus {
+  planned
+  in_progress
+  completed
+  cancelled
+}
+
+enum M2DetectionMethod {
+  case_count_threshold
+  interval_rate_change
+  designated_medical_event
+  special_situation_review
+  disproportionality_prr
+  disproportionality_ror
+  manual_case_review
+}
+
+enum M2ForeignPart {
+  A
+  B
+  C
+}
+
+enum M2WatchMethod {
+  rss
+  api
+  email_alert
+  manual_web_review
+}
+
+enum M2ForeignActionType {
+  risk_communication
+  label_change
+  recall
+  reassessment
+  suspension
+  revocation
+}
+
+enum M2AwarenessSource {
+  watch_run
+  licensor
+  partner
+  email
+  hc
+  other
+}
+
+enum M2Applicability {
+  pending
+  in_scope
+  out_of_scope
+}
+
+enum M2OutOfScopeReason {
+  different_active_ingredient
+  class_effect_different_moa
+  not_serious_risk
+  not_safety_related
+  action_under_consideration
+  data_request_only
+  routine_surveillance
+  risk_removed_from_label
+  same_issue_already_notified
+  authority_not_listed
+  other
+}
+
+enum M2ForeignChannel {
+  esg_form
+  online_form_gmp_quality
+  email_fallback_then_esg
+}
+
+enum M2ForeignStatus {
+  detected
+  triaged
+  not_applicable
+  assessing
+  notice_drafting
+  notice_approved
+  submitted
+  follow_up_pending
+  closed
+}
+
+enum M2NoticeOrigin {
+  asr
+  signal
+  foreign_action
+  other
+}
+
+enum M2NoticeStatus {
+  draft
+  in_review
+  signed
+  submitted
+  acknowledged
+}
+
+enum M2RmpType {
+  standard
+  licensor_reference_with_csa
+  cso_trmp
+  joint_cso_trmp
+}
+
+enum M2RmpBasis {
+  hc_request
+  generic_reference_additional_measures
+  administrative_submission_carryover
+  din_terms_conditions
+  voluntary
+}
+
+enum M2RmpStatus {
+  draft
+  in_review
+  approved_internal
+  submitted
+  under_hc_review
+  clarification_requested
+  accepted
+  update_required
+  superseded
+  withdrawn
+}
+
+enum M2ConcernCategory {
+  important_identified_risk
+  important_potential_risk
+  missing_information
+}
+
+enum M2CommitmentKind {
+  routine_pv
+  additional_pv
+  routine_rmm
+  additional_rmm
+  retrospective_pass
+  prospective_pass
+  multi_surveillance_report
+  effectiveness_evaluation
+  annual_update
+  other
+}
+
+enum M2CommitmentStatus {
+  planned
+  in_progress
+  completed
+  overdue
+  waived
+}
+
+enum M2RiskCommType {
+  hprc_hcp
+  hprc_public
+  company_communication
+}
+
+enum M2RiskCommPriority {
+  standard
+  expedited
+  urgent
+}
+
+enum M2RiskCommStatus {
+  proposed
+  drafting
+  submitted_to_hc
+  hc_revisions
+  hc_approved
+  translating
+  translation_verified
+  signed
+  disseminated
+  distribution_reported
+  closed
+}
+
+// Référentiels et calendrier
+model M2ReferenceDate {
+  id                        String       @id @db.Uuid
+  substanceId               String       @unique @map("substance_id") @db.Uuid // → Substance
+  ibd                       DateTime?    @db.Date // date de naissance internationale
+  ibdSource                 M2IbdSource? @map("ibd_source")
+  eurdDlpFrequencyMonths    Int?         @map("eurd_dlp_frequency_months") // si EURD
+  evidenceAttachmentId      String?      @map("evidence_attachment_id") @db.Uuid // → Attachment (preuve IBD/EURD)
+  canadianAuthorizationDate DateTime?    @map("canadian_authorization_date") @db.Date // repli (à confirmer)
+  notes                     String?
+  createdAt                 DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                 DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt                 DateTime?    @map("deleted_at") @db.Timestamptz
+  deletedReason             String?      @map("deleted_reason")
+
+  @@map("m2_reference_date")
+}
+
+model M2ReportingSchedule {
+  id                        String             @id @db.Uuid
+  substanceId               String             @map("substance_id") @db.Uuid // → Substance
+  productIds                String[]           @map("product_ids") @db.Uuid // → Product
+  presentationIds           String[]           @map("presentation_ids") @db.Uuid // → ProductPresentation (DIN couverts)
+  anchor                    M2ScheduleAnchor
+  anchorDate                DateTime           @map("anchor_date") @db.Date // ex. IBD
+  periodMonths              Int                @default(12) @map("period_months") // 12 ; 6 si « semiannual_pair »
+  firstPeriodStart          DateTime           @map("first_period_start") @db.Date // = 1re vente au Canada
+  defaultFormat             M2ReportFormat     @default(pbrer) @map("default_format")
+  contractedPartnerId       String?            @map("contracted_partner_id") @db.Uuid // → Partner (préparation déléguée)
+  justification             String? // obligatoire si anchor ≠ ibd
+  approvedDocumentVersionId String?            @map("approved_document_version_id") @db.Uuid // → DocumentVersion signée
+  approvedAt                DateTime?          @map("approved_at") @db.Timestamptz // M2-03 : approbation signée (pv_head)
+  approvedSignatureId       String?            @map("approved_signature_id") @db.Uuid // M2-03 : → Signature `approved`
+  active                    Boolean            @default(true)
+  createdAt                 DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                 DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt                 DateTime?          @map("deleted_at") @db.Timestamptz
+  deletedReason             String?            @map("deleted_reason")
+  reports                   M2PeriodicReport[]
+
+  @@index([substanceId])
+  @@map("m2_reporting_schedule")
+}
+
+model M2ExposureDataset {
+  id                 String           @id @db.Uuid
+  substanceId        String           @map("substance_id") @db.Uuid
+  presentationIds    String[]         @map("presentation_ids") @db.Uuid
+  periodStart        DateTime         @map("period_start") @db.Date
+  periodEnd          DateTime         @map("period_end") @db.Date
+  region             String           @db.VarChar(8) // "CA" | "WW" | ISO 3166
+  source             M2ExposureSource
+  method             M2ExposureMethod
+  unitsSold          Decimal?         @map("units_sold") @db.Decimal(18, 3) // unités posologiques
+  dddValue           Decimal?         @map("ddd_value") @db.Decimal(12, 4) // DDD OMS
+  dddUnit            String?          @map("ddd_unit") @db.VarChar(16) // mg, µg...
+  strengthPerUnit    Decimal?         @map("strength_per_unit") @db.Decimal(12, 4)
+  patientYears       Decimal?         @map("patient_years") @db.Decimal(18, 3)
+  patients           Int?
+  prescriptions      Int?
+  assumptions        String // méthode et limites (REQ-M2-034)
+  sourceAttachmentId String           @map("source_attachment_id") @db.Uuid // → Attachment (CSV importé, haché)
+  validatedById      String?          @map("validated_by_id") @db.Uuid
+  validatedAt        DateTime?        @map("validated_at") @db.Timestamptz
+  createdAt          DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  deletedAt          DateTime?        @map("deleted_at") @db.Timestamptz
+  deletedReason      String?          @map("deleted_reason")
+
+  @@index([substanceId, periodStart, periodEnd])
+  @@map("m2_exposure_dataset")
+}
+
+// Rapports
+model M2PeriodicReport {
+  id                         String                  @id @db.Uuid
+  number                     String                  @unique // BIO-ASR-2027-0001 | BIO-IRSR-2027-0001
+  type                       M2ReportType
+  scheduleId                 String?                 @map("schedule_id") @db.Uuid
+  schedule                   M2ReportingSchedule?    @relation(fields: [scheduleId], references: [id])
+  substanceId                String                  @map("substance_id") @db.Uuid
+  presentationIds            String[]                @map("presentation_ids") @db.Uuid
+  format                     M2ReportFormat
+  periodStart                DateTime                @map("period_start") @db.Date
+  periodEnd                  DateTime                @map("period_end") @db.Date // = DLP
+  dataLockedAt               DateTime?               @map("data_locked_at") @db.Timestamptz
+  status                     M2ReportStatus          @default(scheduled)
+  documentId                 String?                 @map("document_id") @db.Uuid // → Document (TipTap)
+  finalVersionId             String?                 @map("final_version_id") @db.Uuid // → DocumentVersion signée
+  noteToReviewerVersionId    String?                 @map("note_to_reviewer_version_id") @db.Uuid // → DocumentVersion
+  rsiDocumentVersionId       String?                 @map("rsi_document_version_id") @db.Uuid // info de référence (monographie) en vigueur au début
+  licensorPbrerAttachmentId  String?                 @map("licensor_pbrer_attachment_id") @db.Uuid // → Attachment
+  foreignReviewAttachmentIds String[]                @map("foreign_review_attachment_ids") @db.Uuid // examens FDA/EMA (REQ-M2-006)
+  sigChangeConclusion        M2SigChangeConclusion   @default(pending) @map("sig_change_conclusion")
+  sigChangeRationale         String?                 @map("sig_change_rationale")
+  language                   String                  @db.VarChar(2) // "fr" | "en"
+  hcRequestId                String?                 @map("hc_request_id") @db.Uuid
+  hcRequest                  M2HcRequest?            @relation(fields: [hcRequestId], references: [id])
+  submissionId               String?                 @map("submission_id") @db.Uuid // → Submission (M6)
+  retentionUntil             DateTime?               @map("retention_until") @db.Date // création + 25 ans
+  createdAt                  DateTime                @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                  DateTime                @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt                  DateTime?               @map("deleted_at") @db.Timestamptz
+  deletedReason              String?                 @map("deleted_reason")
+  snapshots                  M2CompilationSnapshot[]
+
+  @@unique([scheduleId, periodStart])
+  @@index([substanceId, periodEnd])
+  @@map("m2_periodic_report")
+}
+
+model M2CompilationSnapshot {
+  id                    String           @id @db.Uuid
+  reportId              String           @map("report_id") @db.Uuid
+  report                M2PeriodicReport @relation(fields: [reportId], references: [id])
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  createdById           String           @map("created_by_id") @db.Uuid
+  m1Query               Json             @map("m1_query") // filtres exacts envoyés à M1
+  m1CaseIds             String[]         @map("m1_case_ids") @db.Uuid // cas inclus (aucune PII)
+  intervalCaseCount     Int              @map("interval_case_count")
+  cumulativeCaseCount   Int              @map("cumulative_case_count")
+  tabulations           Json // SOC/PT × gravité × attendu × pays × source
+  specialSituations     Json             @map("special_situations") // erreurs, surdoses, mésusage, grossesse, manque d'efficacité
+  exposureDatasetIds    String[]         @map("exposure_dataset_ids") @db.Uuid
+  literatureSummary     Json             @map("literature_summary") // fourni par M3
+  signalsSummary        Json             @map("signals_summary") // nouveaux / en cours / clos
+  foreignActionsSummary Json             @map("foreign_actions_summary")
+  rmpSummary            Json?            @map("rmp_summary")
+  meddraVersion         String           @map("meddra_version") @db.VarChar(8)
+  sha256                String           @db.Char(64) // hachage du JSON canonique
+  deletedAt             DateTime?        @map("deleted_at") @db.Timestamptz
+  deletedReason         String?          @map("deleted_reason")
+
+  @@map("m2_compilation_snapshot")
+}
+
+model M2HcRequest {
+  id                    String             @id @db.Uuid
+  number                String             @unique // BIO-HCR-2027-0001
+  type                  M2HcRequestType
+  legalBasis            String             @map("legal_basis") // ex. "C.01.019", "LAD 21.32"
+  letterAttachmentId    String             @map("letter_attachment_id") @db.Uuid
+  letterDate            DateTime           @map("letter_date") @db.Date
+  receivedAt            DateTime           @map("received_at") @db.Timestamptz // jour 0
+  substanceId           String?            @map("substance_id") @db.Uuid
+  presentationIds       String[]           @map("presentation_ids") @db.Uuid
+  scope                 String
+  requestedFormat       String?            @map("requested_format")
+  periodStart           DateTime?          @map("period_start") @db.Date
+  periodEnd             DateTime?          @map("period_end") @db.Date
+  dueAt                 DateTime?          @map("due_at") @db.Timestamptz // échéance de la lettre
+  dueIsProvisional      Boolean            @default(false) @map("due_is_provisional")
+  seriousImminentRisk   Boolean            @default(false) @map("serious_imminent_risk")
+  hearingCommentsSentAt DateTime?          @map("hearing_comments_sent_at") @db.Timestamptz
+  status                M2HcRequestStatus  @default(received)
+  deadlineId            String?            @map("deadline_id") @db.Uuid // → Deadline
+  submissionId          String?            @map("submission_id") @db.Uuid // → Submission
+  closedAt              DateTime?          @map("closed_at") @db.Timestamptz
+  createdAt             DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt             DateTime?          @map("deleted_at") @db.Timestamptz
+  deletedReason         String?            @map("deleted_reason")
+  reports               M2PeriodicReport[]
+
+  @@map("m2_hc_request")
+}
+
+// Signaux
+model M2Signal {
+  id                    String              @id @db.Uuid
+  number                String              @unique // BIO-SIG-2027-0001
+  substanceId           String              @map("substance_id") @db.Uuid
+  presentationIds       String[]            @map("presentation_ids") @db.Uuid
+  title                 String
+  meddraPtCode          Int?                @map("meddra_pt_code")
+  meddraPtName          String?             @map("meddra_pt_name")
+  meddraVersion         String?             @map("meddra_version") @db.VarChar(8)
+  sourceType            M2SignalSource      @map("source_type")
+  sourceRefs            Json                @map("source_refs") // [{module, entityType, entityId}]
+  detectedAt            DateTime            @map("detected_at") @db.Timestamptz
+  detectedById          String?             @map("detected_by_id") @db.Uuid
+  status                M2SignalStatus      @default(detected)
+  validationRationale   String?             @map("validation_rationale")
+  validatedAt           DateTime?           @map("validated_at") @db.Timestamptz
+  validationSignatureId String?             @map("validation_signature_id") @db.Uuid // → Signature
+  priority              M2Priority?
+  priorityScore         Int?                @map("priority_score")
+  priorityCriteria      Json?               @map("priority_criteria") // grille GVP IX
+  emergingIssue         Boolean             @default(false) @map("emerging_issue")
+  assessmentDocumentId  String?             @map("assessment_document_id") @db.Uuid
+  conclusion            M2SignalConclusion?
+  decisionRationale     String?             @map("decision_rationale")
+  decidedAt             DateTime?           @map("decided_at") @db.Timestamptz
+  decisionSignatureId   String?             @map("decision_signature_id") @db.Uuid
+  closedAt              DateTime?           @map("closed_at") @db.Timestamptz
+  reopenCount           Int                 @default(0) @map("reopen_count")
+  licensorInformedAt    DateTime?           @map("licensor_informed_at") @db.Timestamptz // REQ-M2-019
+  nextReviewAt          DateTime?           @map("next_review_at") @db.Timestamptz
+  createdAt             DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt             DateTime?           @map("deleted_at") @db.Timestamptz
+  deletedReason         String?             @map("deleted_reason")
+  actions               M2SignalAction[]
+
+  @@index([substanceId, status])
+  @@map("m2_signal")
+}
+
+model M2SignalAction {
+  id              String         @id @db.Uuid
+  signalId        String         @map("signal_id") @db.Uuid
+  signal          M2Signal       @relation(fields: [signalId], references: [id])
+  type            M2ActionType
+  description     String
+  ownerId         String         @map("owner_id") @db.Uuid
+  dueAt           DateTime?      @map("due_at") @db.Timestamptz
+  status          M2ActionStatus @default(planned)
+  completedAt     DateTime?      @map("completed_at") @db.Timestamptz
+  linkedEntityRef Json?          @map("linked_entity_ref") // {module:"M5", entityType, entityId}
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt       DateTime?      @map("deleted_at") @db.Timestamptz
+  deletedReason   String?        @map("deleted_reason")
+
+  @@map("m2_signal_action")
+}
+
+model M2DetectionRule {
+  id                String            @id @db.Uuid
+  substanceId       String?           @map("substance_id") @db.Uuid // null = toutes
+  method            M2DetectionMethod
+  params            Json // ex. {threshold:3, windowMonths:3}
+  cadenceDays       Int               @map("cadence_days") // périodicité (justifiée)
+  justification     String // REQ-M2-014
+  active            Boolean           @default(true)
+  approvedVersionId String?           @map("approved_version_id") @db.Uuid
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt         DateTime?         @map("deleted_at") @db.Timestamptz
+  deletedReason     String?           @map("deleted_reason")
+
+  @@map("m2_detection_rule")
+}
+
+model M2DetectionRun {
+  id                String    @id @db.Uuid
+  ruleId            String    @map("rule_id") @db.Uuid
+  substanceId       String    @map("substance_id") @db.Uuid
+  periodStart       DateTime  @map("period_start") @db.Date
+  periodEnd         DateTime  @map("period_end") @db.Date
+  runAt             DateTime  @map("run_at") @db.Timestamptz
+  inputHash         String    @map("input_hash") @db.Char(64)
+  results           Json // PT, n, attendu, score, dépassement
+  candidatesCreated Int       @default(0) @map("candidates_created")
+  reviewerId        String?   @map("reviewer_id") @db.Uuid
+  reviewedAt        DateTime? @map("reviewed_at") @db.Timestamptz
+  reviewConclusion  String?   @map("review_conclusion")
+  deletedAt         DateTime? @map("deleted_at") @db.Timestamptz
+  deletedReason     String?   @map("deleted_reason")
+
+  @@index([substanceId, runAt])
+  @@map("m2_detection_run")
+}
+
+model M2SafetyMeeting {
+  id                String    @id @db.Uuid
+  heldAt            DateTime  @map("held_at") @db.Timestamptz
+  attendeeIds       String[]  @map("attendee_ids") @db.Uuid
+  signalIds         String[]  @map("signal_ids") @db.Uuid
+  minutesDocumentId String?   @map("minutes_document_id") @db.Uuid
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  deletedAt         DateTime? @map("deleted_at") @db.Timestamptz
+  deletedReason     String?   @map("deleted_reason")
+
+  @@map("m2_safety_meeting")
+}
+
+// Mesures étrangères
+model M2ForeignAuthority {
+  id                    String        @id @db.Uuid
+  code                  String        @unique // FDA, EMA, TGA, MHRA, PMDA...
+  name                  String
+  country               String
+  partA                 Boolean       @default(true) @map("part_a")
+  partB                 Boolean       @default(true) @map("part_b")
+  partC                 Boolean       @default(true) @map("part_c")
+  humanDrugs            Boolean       @default(true) @map("human_drugs") // false pour autorités vétérinaires
+  method                M2WatchMethod
+  sourceUrls            String[]      @map("source_urls") // à confirmer par autorité
+  checkEveryHours       Int           @default(24) @map("check_every_hours")
+  hcListVersion         DateTime      @map("hc_list_version") @db.Date // 2026-10-01
+  active                Boolean       @default(true)
+  inactiveJustification String?       @map("inactive_justification")
+  updatedAt             DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt             DateTime?     @map("deleted_at") @db.Timestamptz
+  deletedReason         String?       @map("deleted_reason")
+
+  @@map("m2_foreign_authority")
+}
+
+model M2ForeignWatchRun {
+  id                   String        @id @db.Uuid
+  authorityId          String        @map("authority_id") @db.Uuid
+  runAt                DateTime      @map("run_at") @db.Timestamptz
+  windowFrom           DateTime      @map("window_from") @db.Timestamptz
+  windowTo             DateTime      @map("window_to") @db.Timestamptz
+  method               M2WatchMethod
+  itemsScanned         Int           @map("items_scanned")
+  itemsMatched         Int           @map("items_matched")
+  status               String        @db.VarChar(16) // ok | failed | manual_done
+  error                String?
+  reviewerId           String?       @map("reviewer_id") @db.Uuid
+  searchRecordId       String        @map("search_record_id") @db.Uuid // → SearchRecord (source "web")
+  evidenceAttachmentId String?       @map("evidence_attachment_id") @db.Uuid
+  deletedAt            DateTime?     @map("deleted_at") @db.Timestamptz
+  deletedReason        String?       @map("deleted_reason")
+
+  @@index([authorityId, runAt])
+  @@map("m2_foreign_watch_run")
+}
+
+/// Élément de veille étrangère retenu par le filtre des ingrédients (lot M2-15) : boîte de tri.
+model M2ForeignWatchItem {
+  id                  String    @id @db.Uuid
+  watchRunId          String    @map("watch_run_id") @db.Uuid
+  authorityId         String    @map("authority_id") @db.Uuid
+  title               String
+  sourceUrl           String?   @map("source_url")
+  publishedAt         DateTime? @map("published_at") @db.Timestamptz
+  matchedSubstanceIds String[]  @map("matched_substance_ids") @db.Uuid
+  /// Mesure étrangère créée à partir de l'élément (tri terminé).
+  foreignActionId     String?   @map("foreign_action_id") @db.Uuid
+  /// Écarté au tri (motif obligatoire, audité).
+  dismissedAt         DateTime? @map("dismissed_at") @db.Timestamptz
+  dismissReason       String?   @map("dismiss_reason")
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  deletedAt           DateTime? @map("deleted_at") @db.Timestamptz
+  deletedReason       String?   @map("deleted_reason")
+
+  @@index([authorityId, createdAt])
+  @@map("m2_foreign_watch_item")
+}
+
+model M2ForeignAction {
+  id                      String              @id @db.Uuid
+  number                  String              @unique // BIO-FA-2027-0001
+  authorityId             String              @map("authority_id") @db.Uuid
+  part                    M2ForeignPart
+  actionType              M2ForeignActionType @map("action_type")
+  actionDate              DateTime?           @map("action_date") @db.Date
+  title                   String
+  sourceUrl               String?             @map("source_url")
+  foreignProductName      String?             @map("foreign_product_name")
+  foreignHolder           String?             @map("foreign_holder")
+  country                 String
+  substanceId             String              @map("substance_id") @db.Uuid
+  affectedPresentationIds String[]            @map("affected_presentation_ids") @db.Uuid // DIN canadiens Biomed
+  awarenessAt             DateTime            @map("awareness_at") @db.Timestamptz // heure 0 (72 h)
+  awarenessSource         M2AwarenessSource   @map("awareness_source")
+  watchRunId              String?             @map("watch_run_id") @db.Uuid
+  applicability           M2Applicability     @default(pending)
+  outOfScopeReason        M2OutOfScopeReason? @map("out_of_scope_reason")
+  outOfScopeRationale     String?             @map("out_of_scope_rationale")
+  qhpUserId               String?             @map("qhp_user_id") @db.Uuid
+  qhpAssessment           String?             @map("qhp_assessment")
+  seriousRisk             Boolean?            @map("serious_risk")
+  safetyRelated           Boolean?            @map("safety_related")
+  gmpOrQuality            Boolean             @default(false) @map("gmp_or_quality") // → formulaire en ligne + M4
+  canadianActions         String?             @map("canadian_actions")
+  followUpDecisionPending Boolean             @default(false) @map("follow_up_decision_pending")
+  combinedWithSigChange   Boolean             @default(false) @map("combined_with_sig_change")
+  combinedWithC01A013     Boolean             @default(false) @map("combined_with_c01_a013")
+  noticeDocumentId        String?             @map("notice_document_id") @db.Uuid
+  channel                 M2ForeignChannel?
+  submissionId            String?             @map("submission_id") @db.Uuid
+  submittedAt             DateTime?           @map("submitted_at") @db.Timestamptz
+  lateJustification       String?             @map("late_justification")
+  deadlineId              String?             @map("deadline_id") @db.Uuid
+  relatedSignalId         String?             @map("related_signal_id") @db.Uuid
+  status                  M2ForeignStatus     @default(detected)
+  createdAt               DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt               DateTime            @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt               DateTime?           @map("deleted_at") @db.Timestamptz
+  deletedReason           String?             @map("deleted_reason")
+
+  @@index([status, awarenessAt])
+  @@map("m2_foreign_action")
+}
+
+model M2SignificantChangeNotice {
+  id              String         @id @db.Uuid
+  number          String         @unique // BIO-SCN-2027-0001
+  substanceId     String         @map("substance_id") @db.Uuid
+  presentationIds String[]       @map("presentation_ids") @db.Uuid
+  origin          M2NoticeOrigin
+  reportId        String?        @map("report_id") @db.Uuid
+  signalId        String?        @map("signal_id") @db.Uuid
+  foreignActionId String?        @map("foreign_action_id") @db.Uuid
+  conclusionAt    DateTime       @map("conclusion_at") @db.Timestamptz // jour 0
+  description     String
+  basis           String
+  clinicalImpact  String?        @map("clinical_impact")
+  plannedActions  Json?          @map("planned_actions") // [{action, dueDate}]
+  documentId      String?        @map("document_id") @db.Uuid
+  submissionId    String?        @map("submission_id") @db.Uuid
+  status          M2NoticeStatus @default(draft)
+  deadlineId      String?        @map("deadline_id") @db.Uuid
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt       DateTime?      @map("deleted_at") @db.Timestamptz
+  deletedReason   String?        @map("deleted_reason")
+
+  @@map("m2_significant_change_notice")
+}
+
+// PGR
+model M2RiskManagementPlan {
+  id                       String            @id @db.Uuid
+  number                   String            @unique // BIO-RMP-2027-0001
+  substanceId              String            @map("substance_id") @db.Uuid
+  presentationIds          String[]          @map("presentation_ids") @db.Uuid
+  type                     M2RmpType
+  basis                    M2RmpBasis
+  versionLabel             String            @map("version_label") // ex. "1.0", "CSA 2.1"
+  previousVersionId        String?           @map("previous_version_id") @db.Uuid
+  status                   M2RmpStatus       @default(draft)
+  referenceRmpAttachmentId String?           @map("reference_rmp_attachment_id") @db.Uuid // PGR du concédant
+  bodyDocumentId           String?           @map("body_document_id") @db.Uuid // PGR ou CSO-tRMP
+  csaDocumentId            String?           @map("csa_document_id") @db.Uuid // addenda canadien
+  summaryFrDocumentId      String?           @map("summary_fr_document_id") @db.Uuid
+  summaryEnDocumentId      String?           @map("summary_en_document_id") @db.Uuid
+  noteToReviewerDocumentId String?           @map("note_to_reviewer_document_id") @db.Uuid
+  collaborators            Json? // [{partnerId, responsibilities}]
+  proposedTcNoticeAt       DateTime?         @map("proposed_tc_notice_at") @db.Date // avis de conditions proposées
+  tcLetterDate             DateTime?         @map("tc_letter_date") @db.Date // lettre de conditions (jour 0, 90 j)
+  submissionId             String?           @map("submission_id") @db.Uuid
+  acceptedAt               DateTime?         @map("accepted_at") @db.Date
+  nextAnnualUpdateDue      DateTime?         @map("next_annual_update_due") @db.Date
+  createdAt                DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt                DateTime?         @map("deleted_at") @db.Timestamptz
+  deletedReason            String?           @map("deleted_reason")
+  concerns                 M2SafetyConcern[]
+  commitments              M2RmpCommitment[]
+
+  @@map("m2_risk_management_plan")
+}
+
+model M2SafetyConcern {
+  id            String               @id @db.Uuid
+  rmpId         String               @map("rmp_id") @db.Uuid
+  rmp           M2RiskManagementPlan @relation(fields: [rmpId], references: [id])
+  category      M2ConcernCategory
+  term          String
+  meddraPtCode  Int?                 @map("meddra_pt_code")
+  description   String?
+  signalId      String?              @map("signal_id") @db.Uuid
+  deletedAt     DateTime?            @map("deleted_at") @db.Timestamptz
+  deletedReason String?              @map("deleted_reason")
+
+  @@map("m2_safety_concern")
+}
+
+model M2RmpCommitment {
+  id                 String               @id @db.Uuid
+  rmpId              String               @map("rmp_id") @db.Uuid
+  rmp                M2RiskManagementPlan @relation(fields: [rmpId], references: [id])
+  kind               M2CommitmentKind
+  description        String
+  ruleCode           String?              @map("rule_code") // ex. M2_HC_CSO_RETRO_PASS_REPORT_30M
+  dueAt              DateTime?            @map("due_at") @db.Date
+  status             M2CommitmentStatus   @default(planned)
+  ownerId            String               @map("owner_id") @db.Uuid
+  delegatedPartnerId String?              @map("delegated_partner_id") @db.Uuid
+  evidenceDocumentId String?              @map("evidence_document_id") @db.Uuid
+  completedAt        DateTime?            @map("completed_at") @db.Timestamptz
+  deletedAt          DateTime?            @map("deleted_at") @db.Timestamptz
+  deletedReason      String?              @map("deleted_reason")
+
+  @@map("m2_rmp_commitment")
+}
+
+// Communications sur les risques
+model M2RiskCommunication {
+  id                       String             @id @db.Uuid
+  number                   String             @unique // BIO-HPRC-2027-0001
+  type                     M2RiskCommType
+  priority                 M2RiskCommPriority
+  substanceId              String             @map("substance_id") @db.Uuid
+  presentationIds          String[]           @map("presentation_ids") @db.Uuid
+  signalId                 String?            @map("signal_id") @db.Uuid
+  foreignActionId          String?            @map("foreign_action_id") @db.Uuid
+  rmpId                    String?            @map("rmp_id") @db.Uuid
+  agreedWithHcAt           DateTime           @map("agreed_with_hc_at") @db.Timestamptz // jour 0
+  status                   M2RiskCommStatus   @default(proposed)
+  draftDocumentId          String?            @map("draft_document_id") @db.Uuid
+  finalFrVersionId         String?            @map("final_fr_version_id") @db.Uuid
+  finalEnVersionId         String?            @map("final_en_version_id") @db.Uuid
+  hcApprovedAt             DateTime?          @map("hc_approved_at") @db.Timestamptz
+  translationVerifiedAt    DateTime?          @map("translation_verified_at") @db.Timestamptz
+  disseminatedAt           DateTime?          @map("disseminated_at") @db.Timestamptz
+  distributionPlan         Json?              @map("distribution_plan") // groupes ciblés, méthodes
+  recipientsReached        Int?               @map("recipients_reached")
+  distributionReportSentAt DateTime?          @map("distribution_report_sent_at") @db.Timestamptz
+  effectivenessPlan        String?            @map("effectiveness_plan")
+  effectivenessDocumentId  String?            @map("effectiveness_document_id") @db.Uuid
+  createdAt                DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  deletedAt                DateTime?          @map("deleted_at") @db.Timestamptz
+  deletedReason            String?            @map("deleted_reason")
+
+  @@map("m2_risk_communication")
+}

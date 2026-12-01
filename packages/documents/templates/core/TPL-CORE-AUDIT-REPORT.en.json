@@ -1,0 +1,113 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Audit trail extraction report"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Number: "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "doc.number",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Version: "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "doc.version",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Organization: "
+        },
+        {
+          "type": "mergeField",
+          "attrs": {
+            "key": "org.legal_name",
+            "fallback": null,
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Filters and period"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Chain verification"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Hash of the exported file"
+        }
+      ]
+    },
+    {
+      "type": "paragraph"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "code": "TPL-M7-TRAIN",
+  "version": "1.0",
+  "language": "fr",
+  "signatures": [
+    "acknowledged"
+  ],
+  "output": "pdfa",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Attestation et relevé de formation"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Attributions"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.training.assignments"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

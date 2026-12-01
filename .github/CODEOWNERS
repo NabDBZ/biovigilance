@@ -1,0 +1,11 @@
+# Dérivé des « fichiers possédés » des lots (03_plan_agents.md §7.2).
+*                                   @biovigil/orchestrateur
+/packages/contracts/                @biovigil/m0-socle
+/tools/contracts/                   @biovigil/m0-socle
+/packages/db/                       @biovigil/m0-socle
+/packages/i18n/                     @biovigil/m0-socle
+/packages/ui/                       @biovigil/m0-socle
+/packages/db/schema/core.prisma     @biovigil/m0-socle
+/docs/specs/04_registres_transverses.md @biovigil/orchestrateur
+/packages/e2b/                      @biovigil/m1-icsr
+/packages/gateway/                  @biovigil/m6-soumissions

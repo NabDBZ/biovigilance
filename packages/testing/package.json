@@ -1,0 +1,72 @@
+{
+  "name": "@biovigil/testing",
+  "version": "0.1.0",
+  "description": "Simulacres en mémoire des services de M0, suite de tests de contrat et module Nest de test (données synthétiques seulement).",
+  "private": true,
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./nest": {
+      "types": "./dist/src/core/nest.d.ts",
+      "default": "./dist/src/core/nest.js"
+    },
+    "./contract-tests/platform": {
+      "types": "./dist/contract-tests/platform/index.d.ts",
+      "default": "./dist/contract-tests/platform/index.js"
+    },
+    "./business": {
+      "types": "./dist/src/business.d.ts",
+      "default": "./dist/src/business.js"
+    },
+    "./contract-tests/business": {
+      "types": "./dist/contract-tests/business/index.d.ts",
+      "default": "./dist/contract-tests/business/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@biovigil/contracts": "workspace:*",
+    "@biovigil/deadlines": "workspace:*",
+    "msw": "2.12.14",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "vitest": "^3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/testing": "11.2.12",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

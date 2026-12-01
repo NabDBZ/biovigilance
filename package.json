@@ -1,0 +1,40 @@
+{
+  "name": "biovigil",
+  "private": true,
+  "version": "0.0.0",
+  "description": "BioVigil — plateforme de pharmacovigilance et d'affaires réglementaires de Biomed",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test --concurrency=${TURBO_TEST_CONCURRENCY:-4}",
+    "test:coverage": "turbo run test:coverage --concurrency=${TURBO_TEST_CONCURRENCY:-4}",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev:services": "docker compose -f docker/dev/docker-compose.yml up -d",
+    "dev:all": "pnpm --filter @biovigil/tools-dev dev:all",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@biovigil/config-eslint": "workspace:*",
+    "@changesets/cli": "2.29.7",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "prettier": "3.6.2",
+    "turbo": "2.11.13",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "^8.5.23",
+      "effect": "^3.22.1",
+      "deepmerge-ts": "^8.0.0"
+    }
+  }
+}

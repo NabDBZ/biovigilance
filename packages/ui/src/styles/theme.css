@@ -1,0 +1,74 @@
+/*
+ * Thème accessible de BioVigil (WCAG 2.1 AA), jetons Tailwind 4.
+ * Contrastes vérifiés (texte normal ≥ 4,5:1, composants ≥ 3:1) :
+ *  foreground/surface 17,9 · muted-foreground/muted 6,7 · primary-foreground/primary 6,7
+ *  info/info-soft 8,0 · success/success-soft 6,8 · warning/warning-soft 6,8 · danger/danger-soft 5,9
+ *  border-strong/surface 4,8 · focus/surface 6,7
+ * À importer après `@import "tailwindcss";` :
+ *   @import '@biovigil/ui/theme.css';
+ *   @source '<chemin vers packages/ui/src>';
+ */
+@theme {
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-foreground: #0f172a;
+  --color-muted: #eef1f5;
+  --color-muted-foreground: #475569;
+  --color-border: #d5dbe3;
+  --color-border-strong: #64748b;
+  --color-focus: #1d4ed8;
+  --color-overlay: rgb(15 23 42 / 0.55);
+
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #dbeafe;
+  --color-primary-strong: #1e3a8a;
+
+  --color-info: #1e40af;
+  --color-info-soft: #eff6ff;
+  --color-success: #166534;
+  --color-success-soft: #f0fdf4;
+  --color-warning: #92400e;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-soft: #fef2f2;
+  --color-danger-foreground: #ffffff;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  /* Focus toujours visible au clavier (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-underline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

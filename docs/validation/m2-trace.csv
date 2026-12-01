@@ -1,0 +1,63 @@
+req,status,test_file,test_title
+REQ-M2-001,covered,apps/api/tests/acceptance/m2/calendrier.acceptance.test.ts,"@REQ-M2-001 @REQ-M2-002 Scénario: Première période depuis la première vente, puis périodes sans écart"
+REQ-M2-001,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,"@REQ-M2-001 @REQ-M2-003 @REQ-M2-007 @REQ-M2-020 @REQ-M2-034 Scénario: RSA compilé depuis M1 et M3, conclusion sur le changement important, signé PSQ"
+REQ-M2-002,covered,apps/api/src/m2-safety/store/prisma-store.test.ts,traduit le chevauchement de périodes (REQ-M2-002) et annule la transaction
+REQ-M2-002,covered,apps/api/tests/acceptance/m2/calendrier.acceptance.test.ts,"@REQ-M2-001 @REQ-M2-002 Scénario: Première période depuis la première vente, puis périodes sans écart"
+REQ-M2-002,covered,apps/api/tests/acceptance/m2/calendrier.acceptance.test.ts,@REQ-M2-002 @REQ-M2-015 Scénario: Approbation signée du calendrier par le pv_head
+REQ-M2-002,covered,apps/api/tests/acceptance/m2/calendrier.acceptance.test.ts,@REQ-M2-002 Scénario: Calendrier refusé en cas d'écart
+REQ-M2-003,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,"@REQ-M2-001 @REQ-M2-003 @REQ-M2-007 @REQ-M2-020 @REQ-M2-034 Scénario: RSA compilé depuis M1 et M3, conclusion sur le changement important, signé PSQ"
+REQ-M2-003,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,"@REQ-M2-003 @REQ-M2-004 Scénario: Avis sans tarder, sans RSA joint"
+REQ-M2-004,covered,apps/api/src/m2-safety/significant-change/notice.test.ts,"REQ-M2-004 : avis signé déposé via M6 sans le RSA, échéance satisfaite à l’accusé"
+REQ-M2-004,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,"@REQ-M2-003 @REQ-M2-004 Scénario: Avis sans tarder, sans RSA joint"
+REQ-M2-005,covered,apps/api/tests/acceptance/m2/demandes.acceptance.test.ts,@REQ-M2-005 Scénario: Demande sans date dans la lettre
+REQ-M2-005,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,@REQ-M2-005 Scénario: Un RSA final n'est pas soumis sans demande
+REQ-M2-006,covered,apps/api/src/m2-safety/adapters/m6/m6.test.ts,"REQ-M2-006 : note au réviseur signée exigée, puis soumission en paquet par M6"
+REQ-M2-007,covered,apps/api/src/m2-safety/reports/merge-fields.test.ts,"REQ-M2-007 : sections PBRER 1 à 20, annexe canadienne, absences à justifier"
+REQ-M2-007,covered,apps/api/tests/acceptance/m2/compilation.acceptance.test.ts,@REQ-M2-007 @REQ-M2-013 Scénario: Compilation reproductible
+REQ-M2-007,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,"@REQ-M2-001 @REQ-M2-003 @REQ-M2-007 @REQ-M2-020 @REQ-M2-034 Scénario: RSA compilé depuis M1 et M3, conclusion sur le changement important, signé PSQ"
+REQ-M2-008,covered,apps/api/src/m2-safety/reports/merge-fields.test.ts,"REQ-M2-008 : charge les 5 gabarits en FR et en EN, marqués « à remplacer par le formulaire officiel »"
+REQ-M2-009,covered,apps/api/tests/acceptance/m2/planification.acceptance.test.ts,@REQ-M2-009 Scénario: Échéance de finalisation à 70 jours de la DLP
+REQ-M2-010,covered,apps/api/tests/acceptance/m2/planification.acceptance.test.ts,@REQ-M2-010 Scénario: Produit dormant
+REQ-M2-011,covered,apps/api/tests/acceptance/m2/demandes.acceptance.test.ts,@REQ-M2-011 Scénario: Avertissement pour un RSSP à moins de 30 jours
+REQ-M2-012,covered,apps/api/tests/acceptance/m2/planification.acceptance.test.ts,@REQ-M2-012 Scénario: Conservation de 25 ans
+REQ-M2-013,covered,apps/api/tests/acceptance/m2/compilation.acceptance.test.ts,@REQ-M2-007 @REQ-M2-013 Scénario: Compilation reproductible
+REQ-M2-014,covered,apps/api/tests/acceptance/m2/signaux.acceptance.test.ts,@REQ-M2-014 @REQ-M2-018 Scénario: Enjeu émergent validé sous 7 jours
+REQ-M2-015,covered,apps/api/tests/acceptance/m2/calendrier.acceptance.test.ts,@REQ-M2-002 @REQ-M2-015 Scénario: Approbation signée du calendrier par le pv_head
+REQ-M2-015,covered,apps/api/tests/acceptance/m2/pile-reelle.acceptance.test.ts,"@REQ-M2-015 @REQ-M2-016 Scénario: Signal validé par un PSQ avec une signature réelle, réunion et ordre du jour"
+REQ-M2-015,covered,apps/api/tests/acceptance/m2/signaux.acceptance.test.ts,@REQ-M2-015 @REQ-M2-016 Scénario: Validation datée et signée avec justification
+REQ-M2-016,covered,apps/api/tests/acceptance/m2/pile-reelle.acceptance.test.ts,"@REQ-M2-015 @REQ-M2-016 Scénario: Signal validé par un PSQ avec une signature réelle, réunion et ordre du jour"
+REQ-M2-016,covered,apps/api/tests/acceptance/m2/signaux.acceptance.test.ts,@REQ-M2-015 @REQ-M2-016 Scénario: Validation datée et signée avec justification
+REQ-M2-017,covered,apps/api/tests/acceptance/m2/compilation.acceptance.test.ts,@REQ-M2-017 Scénario: Signaux de la période dans le RSA
+REQ-M2-018,covered,apps/api/tests/acceptance/m2/signaux.acceptance.test.ts,@REQ-M2-014 @REQ-M2-018 Scénario: Enjeu émergent validé sous 7 jours
+REQ-M2-019,covered,apps/api/tests/acceptance/m2/signaux.acceptance.test.ts,@REQ-M2-019 Scénario: Information obligatoire du concédant
+REQ-M2-020,covered,apps/api/src/m2-safety/reports/workflow/report-workflow.test.ts,REQ-M2-020 : signataire non PSQ refusé ; séparation des tâches bloquante
+REQ-M2-020,covered,apps/api/tests/acceptance/m2/mesures-etrangeres.acceptance.test.ts,@REQ-M2-020 @REQ-M2-023 Scénario: Hors portée seulement avec motif et contre-signature
+REQ-M2-020,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,"@REQ-M2-001 @REQ-M2-003 @REQ-M2-007 @REQ-M2-020 @REQ-M2-034 Scénario: RSA compilé depuis M1 et M3, conclusion sur le changement important, signé PSQ"
+REQ-M2-021,covered,apps/api/tests/acceptance/m2/mesures-etrangeres.acceptance.test.ts,@REQ-M2-021 Scénario: Délai de 72 heures pendant le passage à l'heure d'été
+REQ-M2-022,not_covered,,
+REQ-M2-022,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,"@REQ-M2-022 Scénario: Chaque cycle de veille laisse une preuve, même vide"
+REQ-M2-023,covered,apps/api/tests/acceptance/m2/mesures-etrangeres.acceptance.test.ts,@REQ-M2-020 @REQ-M2-023 Scénario: Hors portée seulement avec motif et contre-signature
+REQ-M2-024,covered,apps/api/src/m2-safety/foreign-actions/foreign-action.test.ts,"REQ-M2-024 : courriel de secours : 72 h satisfaites par la preuve, dépôt ESG dû"
+REQ-M2-025,covered,apps/api/tests/acceptance/m2/mesures-etrangeres.acceptance.test.ts,@REQ-M2-025 Scénario: Avis transmis même sans décision de suivi
+REQ-M2-026,covered,apps/api/tests/acceptance/m2/mesures-etrangeres.acceptance.test.ts,@REQ-M2-026 Scénario: Avis combiné avec le changement important
+REQ-M2-027,not_covered,,
+REQ-M2-027,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,"@REQ-M2-027 @REQ-M2-036 Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6"
+REQ-M2-028,not_covered,,
+REQ-M2-028,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,@REQ-M2-028 Scénario: Mesures d'un PGR accepté suivies selon leur échéancier
+REQ-M2-029,not_covered,,
+REQ-M2-029,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,@REQ-M2-029 Scénario: PGR accepté avant le 1er avril 2027 marqué « PGR existant »
+REQ-M2-030,not_covered,,
+REQ-M2-030,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,@REQ-M2-030 Scénario: Échéance de 90 jours du CSO-tRMP
+REQ-M2-031,covered,apps/api/src/m2-safety/hc-requests/hc-request.test.ts,REQ-M2-031 : ordre de la loi de Vanessa : règle propre et escalade dès la réception
+REQ-M2-032,not_covered,,
+REQ-M2-032,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,@REQ-M2-032 Scénario: Rapport de diffusion de la CRPS à 14 jours
+REQ-M2-033,not_covered,,
+REQ-M2-033,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,@REQ-M2-033 Scénario: Mise à jour de l'étiquette suivie jusqu'à sa mise en œuvre
+REQ-M2-034,covered,apps/api/src/m2-safety/exposure/exposure.test.ts,"REQ-M2-034 : patients-années, cas 1 — 36 525 comprimés de 10 mg, DDD 30 mg"
+REQ-M2-034,covered,apps/api/src/m2-safety/exposure/exposure.test.ts,"REQ-M2-034 : patients-années, cas 2 — deux DIN sur plusieurs mois (séparateur ;)"
+REQ-M2-034,covered,apps/api/src/m2-safety/exposure/exposure.test.ts,"REQ-M2-034 : patients-années, cas 3 — teneur décimale (0,5 mg), DDD 1,5 mg"
+REQ-M2-034,covered,apps/api/tests/acceptance/m2/rsa.acceptance.test.ts,"@REQ-M2-001 @REQ-M2-003 @REQ-M2-007 @REQ-M2-020 @REQ-M2-034 Scénario: RSA compilé depuis M1 et M3, conclusion sur le changement important, signé PSQ"
+REQ-M2-035,not_covered,,
+REQ-M2-035,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,@REQ-M2-035 Scénario: Sous-traitance : Biomed reste responsable des délais
+REQ-M2-036,not_covered,,
+REQ-M2-036,covered,apps/api/tests/acceptance/m2/pgr-communications.acceptance.test.ts,"@REQ-M2-027 @REQ-M2-036 Scénario: PGR d'une présentation administrative, préoccupations ICH E2E et soumission via M6"

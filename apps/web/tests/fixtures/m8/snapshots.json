@@ -1,0 +1,433 @@
+{
+  "items": [
+    {
+      "id": "01a4019b-0180-7776-a8f8-3adf0bf7fb54",
+      "number": "BIO-STAT-2027-000001",
+      "title": "Comité de pharmacovigilance — février 2027",
+      "kind": "committee",
+      "audience": "internal",
+      "status": "signed",
+      "periodFrom": "2027-01-01",
+      "periodTo": "2027-02-28",
+      "asOf": "2027-03-01T05:00:00.000Z",
+      "smallCellThreshold": 5,
+      "metrics": ["KPI-M8-001", "KPI-M8-002", "KPI-M8-050", "KPI-M8-052"],
+      "hashSha256": "c971f55aa9cc0a0602cb08ed4c440db30124629a5e72bea1bf6648efb48f0b7b",
+      "signatureId": "01a4019b-0180-73e6-ac69-8b50f82dc12d",
+      "createdBy": "019acb00-0000-7000-9000-800000000003",
+      "createdAt": "2027-03-01T15:00:00.000Z",
+      "payload": [
+        {
+          "definition": {
+            "code": "KPI-M8-001",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "0f7ac7740597b75efb57ee1286816fcb24e4a64673f81a2e223711781834dd34",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "value",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-002",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "5853160d025ff85146169fe2300e97f122e0159a146d2a39e4bcb97da9139c64",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "serious",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "non_serious",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-050",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "0cc4e0bd0a3ea3359bb1ac5e8d2b603632526212b92ad779e47635af3fdb1a84",
+            "unit": "ratio"
+          },
+          "series": [
+            {
+              "key": "regulatory:M1_HC_SERIOUS_DOMESTIC_ADR_15D",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "regulatory:M4_RECALL_HC_INITIAL_24H",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": false
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                }
+              ]
+            },
+            {
+              "key": "internal",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": null,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-052",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "45cf4e27c2fb202e0b1ecad937dadb1a32fe39ad6d16aa7fc134019581d29dd8",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "missed",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "met_late",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": null,
+                  "suppressed": true,
+                  "display": "< 5"
+                },
+                {
+                  "bucket": "2027-02",
+                  "from": "2027-02-01",
+                  "to": "2027-02-28",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [true, true],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": true
+          }
+        }
+      ],
+      "definitionsManifest": [
+        {
+          "code": "KPI-M8-001",
+          "version": 1,
+          "hashSha256": "0f7ac7740597b75efb57ee1286816fcb24e4a64673f81a2e223711781834dd34"
+        },
+        {
+          "code": "KPI-M8-002",
+          "version": 1,
+          "hashSha256": "5853160d025ff85146169fe2300e97f122e0159a146d2a39e4bcb97da9139c64"
+        },
+        {
+          "code": "KPI-M8-050",
+          "version": 1,
+          "hashSha256": "0cc4e0bd0a3ea3359bb1ac5e8d2b603632526212b92ad779e47635af3fdb1a84"
+        },
+        {
+          "code": "KPI-M8-052",
+          "version": 1,
+          "hashSha256": "45cf4e27c2fb202e0b1ecad937dadb1a32fe39ad6d16aa7fc134019581d29dd8"
+        }
+      ]
+    },
+    {
+      "id": "01a4019b-0180-7010-94e0-75f94d220b57",
+      "number": "BIO-STAT-2027-000002",
+      "title": "Suivi des protocoles — janvier 2027",
+      "kind": "adhoc",
+      "audience": "internal",
+      "status": "frozen",
+      "periodFrom": "2027-01-01",
+      "periodTo": "2027-01-31",
+      "asOf": "2027-03-01T05:00:00.000Z",
+      "smallCellThreshold": 5,
+      "metrics": ["KPI-M8-040", "KPI-M8-043"],
+      "hashSha256": "b149c238622e7c7a24f7aeeffb9a3f4a7b6f9fa401dd951f27ff814987b7c0bd",
+      "createdBy": "019acb00-0000-7000-9000-800000000003",
+      "createdAt": "2027-03-01T15:00:00.000Z",
+      "payload": [
+        {
+          "definition": {
+            "code": "KPI-M8-040",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "05dd190b2bd49d7bacc368c61f35f9a987823ec812b713ae325927fdc43f819f",
+            "unit": "count"
+          },
+          "series": [
+            {
+              "key": "effective",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 3,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "review_due_30d",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 1,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "review_overdue",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 0,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, false, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        },
+        {
+          "definition": {
+            "code": "KPI-M8-043",
+            "version": 1,
+            "status": "approved",
+            "hashSha256": "98255ebe1dd6ba5c23d64ce35bba2dec6b695c7c753435fdd8d0132da7b5f778",
+            "unit": "ratio"
+          },
+          "series": [
+            {
+              "key": "ratio",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 1,
+                  "numerator": 6,
+                  "denominator": 6,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "executed",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 6,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "expected",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 6,
+                  "suppressed": false
+                }
+              ]
+            },
+            {
+              "key": "max_gap_days",
+              "points": [
+                {
+                  "bucket": "2027-01",
+                  "from": "2027-01-01",
+                  "to": "2027-01-31",
+                  "value": 14,
+                  "suppressed": false
+                }
+              ]
+            }
+          ],
+          "suppressed": [false, false, false, false],
+          "asOf": "2027-03-01T05:00:00.000Z",
+          "ignoredFilters": [],
+          "smallCell": {
+            "threshold": 5,
+            "applied": false
+          }
+        }
+      ],
+      "definitionsManifest": [
+        {
+          "code": "KPI-M8-040",
+          "version": 1,
+          "hashSha256": "05dd190b2bd49d7bacc368c61f35f9a987823ec812b713ae325927fdc43f819f"
+        },
+        {
+          "code": "KPI-M8-043",
+          "version": 1,
+          "hashSha256": "98255ebe1dd6ba5c23d64ce35bba2dec6b695c7c753435fdd8d0132da7b5f778"
+        }
+      ]
+    }
+  ]
+}

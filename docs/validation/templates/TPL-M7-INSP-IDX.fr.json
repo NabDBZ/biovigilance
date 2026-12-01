@@ -1,0 +1,67 @@
+{
+  "code": "TPL-M7-INSP-IDX",
+  "version": "1.0",
+  "language": "fr",
+  "signatures": [],
+  "output": "pdfa",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Dossier d’inspection (index de la salle documentaire)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Copie pour inspection — ",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.inspection.watermark"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Documents remis"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "m7.inspection.documents"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

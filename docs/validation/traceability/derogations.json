@@ -1,0 +1,4 @@
+{
+  "description": "Dérogations transitoires de la barrière CI (cliquet) : REQ confirmés encore sans test au rapport initial. Une dérogation devenue inutile fait échouer la CI (retrait : `generate --prune-derogations`) ; aucune nouvelle entrée sans accord de l’AQ (changement M7-13). La barrière de déploiement (mode strict) les ignore.",
+  "derogations": []
+}

@@ -1,0 +1,111 @@
+{
+  "code": "TPL-M2-INSPECTION-INDEX",
+  "version": "1.0",
+  "language": "fr",
+  "officialFormPending": true,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Index du paquet d’inspection — M2"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Gabarit Biomed versionné (données synthétiques en test). À remplacer par le gabarit ou formulaire officiel de Santé Canada dès sa réception, le cas échéant (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Période : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.from"
+            }
+          },
+          {
+            "type": "text",
+            "text": " au "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.to"
+            }
+          },
+          {
+            "type": "text",
+            "text": " ; substance : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.substance"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Généré le (HE) : "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.generated_at"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Pièces"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "package.items",
+              "block": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

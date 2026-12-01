@@ -1,0 +1,68 @@
+{
+  "name": "@biovigil/identity",
+  "version": "0.1.0",
+  "description": "Identité, sessions, RBAC et politiques ABAC de BioVigil (M0) : garde Nest, autorisation sur la base, OIDC.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./guard": {
+      "types": "./dist/guard/index.d.ts",
+      "default": "./dist/guard/index.js"
+    },
+    "./authz": {
+      "types": "./dist/authz/index.d.ts",
+      "default": "./dist/authz/index.js"
+    },
+    "./oidc": {
+      "types": "./dist/oidc/index.d.ts",
+      "default": "./dist/oidc/index.js"
+    },
+    "./session": {
+      "types": "./dist/session/index.d.ts",
+      "default": "./dist/session/index.js"
+    },
+    "./service-accounts": {
+      "types": "./dist/service-accounts/index.d.ts",
+      "default": "./dist/service-accounts/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@biovigil/config": "workspace:*",
+    "@biovigil/contracts": "workspace:*",
+    "@biovigil/db": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "jose": "6.2.14",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/testing": "11.2.12",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "ioredis": "5.11.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7",
+    "@biovigil/testing": "workspace:*",
+    "pg": "8.16.3",
+    "@types/pg": "8.15.6"
+  }
+}

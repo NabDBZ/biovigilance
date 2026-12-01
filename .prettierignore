@@ -1,0 +1,11 @@
+docs/specs/**
+pnpm-lock.yaml
+**/dist/**
+**/.next/**
+**/coverage/**
+**/migrations/**
+CLAUDE.md
+docs/**
+.claude/**
+tools/dev/.data/**
+tools/dev/demo/shots/**

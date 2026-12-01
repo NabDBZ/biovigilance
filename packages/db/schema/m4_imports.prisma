@@ -1,0 +1,227 @@
+// packages/db/schema/m4_imports.prisma (fichier à plat : test 03 §8.1 de M0) — propriété de M4 (lot M4-01).
+// Transcription de M4_rappels_penuries_rsd.md §5 (« m4_imports.prisma ») et du contrat d'import §11.3.
+// Conventions (CLAUDE.md §3, 03_plan_agents.md §8) :
+//   - aucune relation Prisma vers core.prisma : colonne `…_id` + clé étrangère SQL dans la migration M4 ;
+//   - champs `/// PII` chiffrés par l'application (PiiCrypto, texte base64), jamais journalisés ;
+//   - `m4_stock_movement` est immuable (déclencheur) : une correction est un mouvement inverse ;
+//   - `m4_import_batch` : seule la colonne `status` (et l'acceptation) change après l'insertion.
+
+enum M4ImportKind {
+  inventory_snapshot
+  stock_movements
+  sales
+  customers
+  licensor_supply
+  demand_forecast
+  backorders
+}
+
+enum M4ImportSource {
+  erp_api
+  sftp_file
+  manual_upload
+}
+
+enum M4ImportStatus {
+  received
+  validating
+  rejected
+  accepted
+  superseded
+}
+
+model M4ImportBatch {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  kind              M4ImportKind
+  source            M4ImportSource
+  schemaVersion     String          @map("schema_version")
+  fileRef           String?         @map("file_ref")
+  sha256            String          @unique
+  periodStart       DateTime        @map("period_start") @db.Timestamptz(6)
+  periodEnd         DateTime        @map("period_end") @db.Timestamptz(6)
+  periodClosed      Boolean         @default(false) @map("period_closed")
+  facilityLicenceId String?         @map("facility_licence_id") @db.Uuid
+  rowCount          Int             @map("row_count")
+  errorCount        Int             @default(0) @map("error_count")
+  warningCount      Int             @default(0) @map("warning_count")
+  status            M4ImportStatus  @default(received)
+  submittedById     String          @map("submitted_by_id") @db.Uuid
+  acceptedById      String?         @map("accepted_by_id") @db.Uuid
+  acceptedAt        DateTime?       @map("accepted_at") @db.Timestamptz(6)
+  supersedesId      String?         @map("supersedes_id") @db.Uuid
+  receivedAt        DateTime        @default(now()) @map("received_at") @db.Timestamptz(6)
+  errors            M4ImportError[]
+
+  @@index([kind, periodEnd])
+  @@map("m4_import_batch")
+}
+
+model M4ImportError {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  batchId   String        @map("batch_id") @db.Uuid
+  batch     M4ImportBatch @relation(fields: [batchId], references: [id])
+  rowNumber Int           @map("row_number")
+  field     String?
+  code      String
+  severity  String
+  message   String
+
+  @@index([batchId])
+  @@map("m4_import_error")
+}
+
+enum M4CustomerType {
+  wholesaler
+  licensed_dealer
+  pharmacy
+  hospital
+  practitioner
+  exempted_person
+  minister
+  public_lab
+  licensor
+  other
+}
+
+model M4Customer {
+  id                    String         @id @default(uuid(7)) @db.Uuid
+  externalId            String         @unique @map("external_id")
+  type                  M4CustomerType
+  legalName             String         @map("legal_name")
+  address               String
+  province              String         @db.Char(2)
+  rsdLicenceNumber      String?        @map("rsd_licence_number")
+  professionalLicenceNo String?        @map("professional_licence_no")
+  /// PII
+  contactName           String?        @map("contact_name")
+  /// PII
+  contactEmail          String?        @map("contact_email")
+  recallContactEmail    String?        @map("recall_contact_email")
+  ramqWholesaler        Boolean        @default(false) @map("ramq_wholesaler")
+  lastVerifiedAt        DateTime?      @map("last_verified_at") @db.Timestamptz(6)
+  active                Boolean        @default(true)
+  deletedAt             DateTime?      @map("deleted_at") @db.Timestamptz(6)
+  deletedReason         String?        @map("deleted_reason")
+
+  @@map("m4_customer")
+}
+
+model M4Lot {
+  id                        String    @id @default(uuid(7)) @db.Uuid
+  productPresentationId     String    @map("product_presentation_id") @db.Uuid
+  lotNumber                 String    @map("lot_number")
+  manufacturedAt            DateTime? @map("manufactured_at") @db.Date
+  expiresAt                 DateTime  @map("expires_at") @db.Date
+  licensorPartnerId         String?   @map("licensor_partner_id") @db.Uuid
+  qtyManufacturedOrImported Int?      @map("qty_manufactured_or_imported")
+
+  @@unique([productPresentationId, lotNumber])
+  @@map("m4_lot")
+}
+
+enum M4MovementType {
+  receipt
+  import
+  sale
+  export
+  return_in
+  return_out
+  destruction
+  loss_explained
+  loss_unexplained
+  theft
+  adjustment
+  sample
+  quarantine_in
+  quarantine_out
+  transfer_out
+  transfer_in
+}
+
+model M4StockMovement {
+  id                String         @id @default(uuid(7)) @db.Uuid
+  batchId           String         @map("batch_id") @db.Uuid
+  erpMovementId     String         @map("erp_movement_id")
+  type              M4MovementType
+  occurredAt        DateTime       @map("occurred_at") @db.Timestamptz(6)
+  facilityLicenceId String?        @map("facility_licence_id") @db.Uuid
+  lotId             String         @map("lot_id") @db.Uuid
+  location          String         @default("available")
+  qtyUnits          Int            @map("qty_units")
+  qtyBase           Decimal?       @map("qty_base") @db.Decimal(18, 6)
+  customerId        String?        @map("customer_id") @db.Uuid
+  isSample          Boolean        @default(false) @map("is_sample")
+  documentRef       String?        @map("document_ref")
+  writtenOrderRef   String?        @map("written_order_ref")
+  writtenOrderDate  DateTime?      @map("written_order_date") @db.Date
+  correctionOfId    String?        @map("correction_of_id") @db.Uuid
+
+  @@unique([erpMovementId, type])
+  @@index([lotId, occurredAt])
+  @@map("m4_stock_movement")
+}
+
+model M4InventorySnapshot {
+  id                 String            @id @default(uuid(7)) @db.Uuid
+  batchId            String?           @map("batch_id") @db.Uuid
+  facilityLicenceId  String?           @map("facility_licence_id") @db.Uuid
+  asOf               DateTime          @map("as_of") @db.Timestamptz(6)
+  isPhysicalCount    Boolean           @default(false) @map("is_physical_count")
+  countedById        String?           @map("counted_by_id") @db.Uuid
+  verifiedById       String?           @map("verified_by_id") @db.Uuid
+  signedDocVersionId String?           @map("signed_doc_version_id") @db.Uuid
+  lines              M4InventoryLine[]
+
+  @@map("m4_inventory_snapshot")
+}
+
+model M4InventoryLine {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  snapshotId     String              @map("snapshot_id") @db.Uuid
+  snapshot       M4InventorySnapshot @relation(fields: [snapshotId], references: [id])
+  lotId          String              @map("lot_id") @db.Uuid
+  location       String
+  qtyTheoretical Int?                @map("qty_theoretical")
+  qtyPhysical    Int?                @map("qty_physical")
+  qtyBase        Decimal?            @map("qty_base") @db.Decimal(18, 6)
+
+  @@unique([snapshotId, lotId, location])
+  @@map("m4_inventory_line")
+}
+
+model M4SupplyForecast {
+  id                    String   @id @default(uuid(7)) @db.Uuid
+  batchId               String   @map("batch_id") @db.Uuid
+  productPresentationId String   @map("product_presentation_id") @db.Uuid
+  licensorPartnerId     String   @map("licensor_partner_id") @db.Uuid
+  expectedReceiptWeek   DateTime @map("expected_receipt_week") @db.Date
+  qtyUnits              Int      @map("qty_units")
+  status                String
+  delayReason           String?  @map("delay_reason")
+
+  @@map("m4_supply_forecast")
+}
+
+model M4DemandForecast {
+  id                    String   @id @default(uuid(7)) @db.Uuid
+  batchId               String   @map("batch_id") @db.Uuid
+  productPresentationId String   @map("product_presentation_id") @db.Uuid
+  weekStart             DateTime @map("week_start") @db.Date
+  qtyUnits              Int      @map("qty_units")
+
+  @@unique([productPresentationId, weekStart, batchId])
+  @@map("m4_demand_forecast")
+}
+
+model M4Backorder {
+  id                    String   @id @default(uuid(7)) @db.Uuid
+  batchId               String   @map("batch_id") @db.Uuid
+  asOf                  DateTime @map("as_of") @db.Date
+  productPresentationId String   @map("product_presentation_id") @db.Uuid
+  customerId            String   @map("customer_id") @db.Uuid
+  qtyUnitsBackordered   Int      @map("qty_units_backordered")
+  orderDate             DateTime @map("order_date") @db.Date
+
+  @@index([productPresentationId, asOf])
+  @@map("m4_backorder")
+}

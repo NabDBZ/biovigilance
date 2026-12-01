@@ -1,0 +1,457 @@
+{
+  "module": {
+    "name": "Rappels, pénuries et RSD",
+    "description": "Plaintes qualité, rappels, pénuries et substances désignées"
+  },
+  "nav": {
+    "main": "Rappels, pénuries et RSD"
+  },
+  "common": {
+    "loading": "Chargement…"
+  },
+  "countdown": {
+    "hoursMinutes": "{hours} h {minutes} min restantes",
+    "days": "{days} j restants",
+    "overdueHoursMinutes": "Dépassée de {hours} h {minutes} min",
+    "overdueDays": "Dépassée de {days} j",
+    "due": "Échéance : {at} (HE)"
+  },
+  "errors": {
+    "UNKNOWN": "Une erreur est survenue.",
+    "FORBIDDEN": "Accès refusé.",
+    "NOT_FOUND": "Dossier introuvable.",
+    "NETWORK": "Service injoignable.",
+    "CONTRACT": "Réponse inattendue du service.",
+    "M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY": "Lancement bloqué : la copie des communications n’a pas été transmise à Santé Canada.",
+    "M4_SHORTAGE_IS_DISCONTINUATION": "Cette pénurie résulte d’une décision de cesser la vente : suivez le régime de la cessation.",
+    "M4_FINAL_REPORT_COUNT_REQUIRED": "Le rapport final exige l’inventaire physique à la date de fin de la licence."
+  },
+  "table": {
+    "dossier": "Dossier",
+    "status": "État",
+    "deadline": "Échéance",
+    "owner": "Responsable",
+    "nextAction": "Prochaine action",
+    "empty": "Aucun dossier ouvert."
+  },
+  "screens": {
+    "dashboard": {
+      "title": "Tableau de bord de conformité",
+      "intro": "Dossiers ouverts, triés par échéance (heure de l’Est).",
+      "indicators": "Indicateurs",
+      "queue": "File de travail"
+    },
+    "recall": {
+      "title": "Rappels"
+    },
+    "shortage": {
+      "title": "Pénuries"
+    },
+    "complaint": {
+      "title": "Plaintes qualité"
+    },
+    "rsd_incident": {
+      "title": "Incidents de substances désignées"
+    }
+  },
+  "recall": {
+    "title": "Rappel {number}",
+    "intro": "Classe {cls} — {status}",
+    "deadlines": "Échéances",
+    "reports": "Rapports à Santé Canada",
+    "launch": "Lancement",
+    "launchButton": "Lancer le rappel",
+    "owner": "Responsable",
+    "met": "Respectée le {at}",
+    "sent": "transmis le {at}",
+    "pending": "en attente d’envoi par M6"
+  },
+  "kinds": {
+    "recall": "Rappel",
+    "shortage": "Pénurie",
+    "complaint": "Plainte",
+    "rsd_incident": "Incident RSD"
+  },
+  "statuses": {
+    "received": "Reçue",
+    "triaged": "Triée",
+    "investigating": "En enquête",
+    "licensor_responded": "Réponse du concédant",
+    "under_hha": "En ERS",
+    "capa": "CAPA",
+    "closed": "Close",
+    "cancelled": "Annulée",
+    "decided": "Décidé",
+    "hc_notified": "Santé Canada avisé",
+    "ready_to_launch": "Prêt au lancement",
+    "in_progress": "En cours",
+    "ended": "Terminé",
+    "final_report_submitted": "Rapport final transmis",
+    "signal": "Signal",
+    "dismissed": "Rejetée",
+    "confirmed": "Confirmée",
+    "posted_anticipated": "Affichée (prévue)",
+    "posted_actual": "Affichée (réelle)",
+    "avoided": "Évitée",
+    "resolved": "Résolue",
+    "converted_to_discontinuation": "Convertie en cessation",
+    "detected": "Détecté",
+    "qualified": "Qualifié",
+    "police_reported": "Déclaré à la police",
+    "hc_reported": "Déclaré au ministre",
+    "recorded": "Consigné",
+    "investigated": "Enquête terminée",
+    "amendment_submitted": "Modification transmise",
+    "not_applicable": "Sans objet",
+    "planned": "Planifiée",
+    "request_drafted": "Demande rédigée",
+    "request_signed": "Demande signée",
+    "request_sent": "Demande transmise",
+    "authorized": "Autorisée",
+    "refused": "Refusée",
+    "scheduled": "Programmée",
+    "performed": "Exécutée",
+    "declaration_signed": "Déclaration signée",
+    "requested": "Demandé",
+    "in_transit": "En transit",
+    "quarantined": "En quarantaine",
+    "qa_decided": "Décidé par l’AQ",
+    "restocked": "Remis en stock",
+    "pending_destruction": "En attente de destruction",
+    "returned_to_licensor": "Renvoyé au concédant",
+    "draft_generated": "Brouillon généré",
+    "reconciling": "Rapprochement",
+    "ready_for_signature": "Prêt à signer",
+    "signed": "Signé",
+    "submitted": "Transmis",
+    "revision_required": "Révision requise",
+    "resubmitted": "Retransmis"
+  },
+  "rules": {
+    "M4_COMPLAINT_AE_HANDOFF_1D": "Transfert à M1 (1 j)",
+    "M4_COMPLAINT_INVESTIGATION_30D": "Enquête de la plainte (30 j)",
+    "M4_COMPLAINT_TRIAGE_1BD": "Triage de la plainte (1 j ouvr.)",
+    "M4_DISCONTINUATION_GT12M": "Affichage de la cessation (12 mois avant)",
+    "M4_DISCONTINUATION_LE12M_5D": "Affichage de la cessation (5 j)",
+    "M4_DISCONTINUATION_MINISTER_30D": "Avis de cessation au ministre (30 j)",
+    "M4_DISCONTINUATION_UPDATE_5D": "Mise à jour de la cessation (5 j)",
+    "M4_NO_SALE_12M_MINISTER_30D": "Avis d’absence de vente (30 j)",
+    "M4_RAMQ_STOCK_INFO_24H": "Réponse sur les stocks (24 h)",
+    "M4_RECALL_COMMS_PRELAUNCH": "Copie des communications avant le lancement",
+    "M4_RECALL_CUSTOMER_NOTICE_T1_24H": "Avis aux clients, type I (24 h)",
+    "M4_RECALL_CUSTOMER_NOTICE_T2_2BD": "Avis aux clients, type II (2 j ouvr.)",
+    "M4_RECALL_CUSTOMER_NOTICE_T3_3BD": "Avis aux clients, type III (3 j ouvr.)",
+    "M4_RECALL_FINAL_REPORT_30D": "Rapport final (30 j)",
+    "M4_RECALL_FOLLOWUP_NONRESPONDER": "Relance des non-répondants",
+    "M4_RECALL_HC_ADDITIONAL_COMMS": "Communications additionnelles demandées",
+    "M4_RECALL_HC_INITIAL_24H": "FRM-0356 initial à Santé Canada (24 h)",
+    "M4_RECALL_HC_STRATEGY_72H": "Stratégie du rappel (72 h)",
+    "M4_RECALL_MOCK_ANNUAL": "Rappel simulé annuel",
+    "M4_RECALL_ORDERED_END_24H": "Fin du rappel ordonné (24 h)",
+    "M4_RECALL_ORDERED_START_24H": "Début du rappel ordonné (24 h)",
+    "M4_RECALL_PRELIM_REPORT_T1_5BD": "Rapport préliminaire, type I (5 j ouvr.)",
+    "M4_RECALL_PRELIM_REPORT_T2_10BD": "Rapport préliminaire, type II (10 j ouvr.)",
+    "M4_RECALL_PRELIM_REPORT_T3_15BD": "Rapport préliminaire, type III (15 j ouvr.)",
+    "M4_RSD_DESTRUCTION_DECLARATION": "Déclaration de destruction",
+    "M4_RSD_FINAL_REPORT_3M": "Rapport final de licence (3 mois)",
+    "M4_RSD_LICENCE_PERMIT_LOSS_72H": "Perte de licence ou de permis (72 h)",
+    "M4_RSD_LOSS_MINISTER_72H": "Perte au ministre (72 h)",
+    "M4_RSD_MONTHLY_REPORT_15D": "Rapport mensuel (le 15)",
+    "M4_RSD_MONTHLY_RESUBMISSION": "Rapport mensuel révisé (5 j)",
+    "M4_RSD_MONTH_END_COUNT": "Inventaire physique de fin de mois",
+    "M4_RSD_PENDING_DESTRUCTION_AGE": "Stock en attente de destruction (90 j)",
+    "M4_RSD_RECEIPT_COUNT_24H": "Dénombrement d’une réception (24 h)",
+    "M4_RSD_SUSPICIOUS_TX_72H": "Transaction douteuse (72 h)",
+    "M4_RSD_THEFT_MINISTER_72H": "Vol au ministre (72 h)",
+    "M4_RSD_THEFT_POLICE_24H": "Vol à la police (24 h)",
+    "M4_SHORTAGE_ANTICIPATED_GT6M": "Affichage de la pénurie (6 mois avant)",
+    "M4_SHORTAGE_ANTICIPATED_LE6M_5D": "Affichage de la pénurie prévue (5 j)",
+    "M4_SHORTAGE_END_2D": "Fin de la pénurie (2 j)",
+    "M4_SHORTAGE_HC_INFO_REQUEST": "Demande du ministre (échéance fixée)",
+    "M4_SHORTAGE_UNANTICIPATED_5D": "Affichage de la pénurie non prévue (5 j)",
+    "M4_SHORTAGE_UPDATE_2D": "Mise à jour de la pénurie (2 j)"
+  },
+  "roles": {
+    "qa": "Assurance qualité",
+    "qp_rsd": "Responsable qualifié (RSD)",
+    "regulatory_affairs": "Affaires réglementaires"
+  },
+  "actions": {
+    "send_frm0356_initial": "Transmettre le FRM-0356 initial",
+    "send_strategy_and_comms_copy": "Transmettre la stratégie et la copie des communications",
+    "launch": "Lancer le rappel",
+    "track_consignees_and_end": "Suivre les destinataires et terminer",
+    "send_final_report": "Transmettre le rapport final",
+    "close": "Clore",
+    "none": "Aucune",
+    "triage": "Trier la plainte",
+    "notify_licensor": "Aviser le concédant",
+    "record_licensor_response": "Consigner la réponse du concédant",
+    "define_capa": "Définir la CAPA",
+    "confirm_or_dismiss": "Confirmer ou rejeter le signal",
+    "post_on_hps": "Afficher sur le site des pénuries",
+    "post_updates": "Afficher les mises à jour",
+    "qualify_or_report_police": "Qualifier ou déclarer à la police",
+    "qualify": "Qualifier l’incident",
+    "report_police": "Déclarer à la police",
+    "record_explained_loss": "Consigner la perte explicable",
+    "report_minister": "Déclarer au ministre",
+    "investigate": "Terminer l’enquête",
+    "waive_deadlines": "Déroger aux échéances",
+    "decide": "Décider (signature du responsable AQ)",
+    "reconcile": "Rattacher les écarts",
+    "sign_and_submit": "Signer et transmettre",
+    "request_authorization": "Demander l’autorisation de destruction",
+    "send_request": "Transmettre la demande par M6",
+    "record_authorization": "Consigner l’autorisation",
+    "perform": "Détruire en présence des témoins",
+    "sign_declaration": "Signer la déclaration commune",
+    "authorize": "Autoriser le retour",
+    "receive": "Recevoir en présence du RQ ou d’un RQS",
+    "qa_decide": "Décision de l’AQ"
+  },
+  "indicators": {
+    "deadlines": {
+      "missed": "Échéances manquées",
+      "due_24h": "Échéances dans 24 h"
+    },
+    "recalls": {
+      "open": "Rappels ouverts",
+      "consignees_notified_pct": "% destinataires avisés",
+      "consignees_responded_pct": "% destinataires répondants"
+    },
+    "shortages": {
+      "open": "Pénuries ouvertes"
+    },
+    "complaints": {
+      "open": "Plaintes ouvertes"
+    },
+    "rsd": {
+      "incidents_open": "Incidents RSD ouverts"
+    },
+    "returns": {
+      "quarantined": "Retours en quarantaine"
+    },
+    "imports": {
+      "stale": "Imports de plus de 24 h"
+    }
+  },
+  "reportTypes": {
+    "initial_24h": "FRM-0356 initial",
+    "additional_info": "Renseignements complémentaires",
+    "comms_prelaunch": "Copie des communications",
+    "additional_comms": "Communications additionnelles",
+    "strategy_72h": "Stratégie (72 h)",
+    "preliminary_effectiveness": "Rapport préliminaire",
+    "final_30d": "Rapport final",
+    "ordered_start": "Début du rappel ordonné",
+    "ordered_end": "Fin du rappel ordonné"
+  },
+  "retention": {
+    "supply_no_purge": {
+      "title": "Approvisionnement et substances désignées : au moins DLU + 1 an et 2 ans, sans purge automatique"
+    }
+  },
+  "tasks": {
+    "recall_follow_up": "Relancer le destinataire du rappel (relance n° {rank})",
+    "stakeholder_notify": "Aviser les clients ({audience}) de la pénurie, de la cessation ou du rappel"
+  },
+  "full": {
+    "save": "Enregistrer",
+    "noDeadline": "Aucune échéance ouverte",
+    "channels": {
+      "phone": "Téléphone",
+      "email": "Courriel",
+      "web": "Site Web",
+      "wholesaler": "Grossiste",
+      "licensor": "Concédant",
+      "hc": "Santé Canada"
+    },
+    "categories": {
+      "quality_defect": "Défaut de qualité",
+      "counterfeit_suspected": "Contrefaçon soupçonnée",
+      "packaging": "Emballage",
+      "other": "Autre"
+    },
+    "levels": {
+      "low": "Faible",
+      "medium": "Moyenne",
+      "high": "Élevée"
+    },
+    "severities": {
+      "minor": "Mineure",
+      "moderate": "Modérée",
+      "serious": "Grave",
+      "life_threatening": "Mettant la vie en danger"
+    },
+    "levelsDist": {
+      "importer": "Importateur",
+      "distributor": "Distributeur",
+      "wholesaler": "Grossiste",
+      "retail_pharmacy": "Pharmacie",
+      "hospital": "Hôpital",
+      "clinic": "Clinique",
+      "practitioner": "Praticien",
+      "consumer": "Consommateur",
+      "samples": "Échantillons",
+      "export": "Exportation"
+    },
+    "complaint": {
+      "title": "Nouvelle plainte qualité",
+      "intro": "Jour 0 = réception par Biomed. Les renseignements personnels sont chiffrés et masqués.",
+      "receivedAt": "Reçue le (heure de l’Est)",
+      "channel": "Canal",
+      "presentation": "Présentation (identifiant du DIN)",
+      "category": "Catégorie",
+      "description": "Description (sans renseignement de patient)",
+      "adverseEvent": "Un effet indésirable est signalé (transfert à M1)"
+    },
+    "hha": {
+      "title": "Évaluation des risques pour la santé",
+      "intro": "Danger, exposition, probabilité et gravité : la classe de rappel est proposée.",
+      "hazard": "Danger",
+      "exposure": "Population exposée",
+      "probability": "Probabilité",
+      "severity": "Gravité",
+      "annexA": "Nécessité médicale (11 rubriques de l’annexe A)",
+      "section": "Rubrique {code}",
+      "shortageRisk": "Risque de pénurie",
+      "proposed": "Classe proposée : {cls}"
+    },
+    "incident": {
+      "title": "Nouvel incident de substance désignée",
+      "intro": "Jour 0 = connaissance par Biomed, à la minute ; jamais dans le futur.",
+      "licence": "Licence RSD de l’installation",
+      "knowledgeAt": "Connaissance le (heure de l’Est)",
+      "description": "Circonstances (sans renseignement de patient)",
+      "substance": "Substance (identifiant)",
+      "qty": "Quantité (unités)",
+      "knowledge": "Connaissance : {at} (HE)",
+      "lines": "Substances visées",
+      "line": "{units} unités ({mg} mg)"
+    },
+    "consignees": {
+      "title": "Destinataires du rappel",
+      "intro": "Avis, accusés, quantités retournées et relances par destinataire.",
+      "level": "Niveau",
+      "shipped": "Expédié (unités)",
+      "notified": "Avisé le",
+      "ack": "Accusé",
+      "noAck": "Aucun accusé",
+      "returned": "Retourné (unités)",
+      "followUps": "Relances"
+    },
+    "forecast": {
+      "title": "Prévision des pénuries",
+      "intro": "Couverture en semaines et rupture projetée sur 26 semaines.",
+      "presentation": "Présentation",
+      "cover": "Couverture",
+      "stockout": "Rupture projetée",
+      "weeks": "{n} sem."
+    },
+    "noSale": {
+      "title": "DIN sans vente",
+      "intro": "Douze mois sans vente : avis au ministre dans les 30 jours (C.01.014.71).",
+      "lastSale": "Dernière vente",
+      "periodEnd": "Fin des 12 mois",
+      "din": "DIN"
+    },
+    "count": {
+      "title": "Inventaire physique",
+      "intro": "Feuille de dénombrement : écart en temps réel avec le théorique.",
+      "lot": "Lot",
+      "theoretical": "Théorique",
+      "physical": "Compté",
+      "variance": "Écart",
+      "addLine": "Ajouter une ligne",
+      "signNote": "La signature exige deux personnes distinctes (réauthentification) ; un écart crée un incident."
+    },
+    "monthly": {
+      "intro": "Rapport mensuel de {period}, en unités et en mg.",
+      "unit": "Unité",
+      "opening": "Ouverture",
+      "received": "Reçu",
+      "sold": "Vendu",
+      "closing": "Clôture théorique",
+      "physical": "Inventaire",
+      "variance": "Écart"
+    },
+    "destruction": {
+      "intro": "Destruction prévue le {at} (HE)."
+    },
+    "return": {
+      "controlled": "Retour d’une substance désignée (commande écrite exigée).",
+      "standard": "Retour de produit."
+    },
+    "registers": {
+      "title": "Registres RSD",
+      "intro": "Articles 75 à 84 : export CSV horodaté, consigné dans la piste d’audit.",
+      "from": "Du",
+      "to": "Au",
+      "kinds": {
+        "receipts": "Réceptions",
+        "sales": "Ventes",
+        "storage": "Entreposage",
+        "orders": "Commandes",
+        "shipments": "Livraisons",
+        "explained_losses": "Pertes explicables",
+        "destructions": "Destructions",
+        "returns": "Retours"
+      }
+    },
+    "imports": {
+      "title": "Imports",
+      "intro": "Lots reçus, erreurs par ligne et acceptation. Les lignes en attente sont conservées en WORM.",
+      "file": "Fichier (CSV ou JSONL)",
+      "manifest": "Manifeste (JSON)",
+      "upload": "Téléverser",
+      "kind": "Nature",
+      "rows": "Lignes",
+      "received": "Reçu le",
+      "accept": "Accepter",
+      "errors": "Erreurs et avertissements",
+      "errorLine": "Ligne {row}, champ {field}",
+      "counts": "{rows} lignes, {errors} erreurs, {warnings} avertissements",
+      "kinds": {
+        "inventory_snapshot": "Inventaire",
+        "stock_movements": "Mouvements de stock",
+        "sales": "Ventes",
+        "customers": "Clients",
+        "licensor_supply": "Approvisionnement du concédant",
+        "demand_forecast": "Prévision de la demande",
+        "backorders": "Commandes en souffrance"
+      },
+      "statuses": {
+        "received": "Reçu",
+        "validating": "Validé, à accepter",
+        "rejected": "Rejeté",
+        "accepted": "Accepté",
+        "superseded": "Remplacé"
+      }
+    },
+    "settings": {
+      "title": "Paramètres de M4",
+      "intro": "Seuils de perte explicable (rédigés par la personne qualifiée, approuvés par l’AQ).",
+      "thresholds": "Seuils de perte explicable",
+      "scope": "Portée",
+      "max": "Maximum",
+      "validity": "Validité",
+      "percent": "{n} %",
+      "approved": "Approuvé",
+      "pending": "En attente d’approbation",
+      "others": "Les autres paramètres (horizon de prévision, stock de sécurité, délais SOP, astreintes, destinations) se modifient dans les paramètres de M0, avec raison et audit."
+    },
+    "links": {
+      "title": "Écrans",
+      "complaintNew": "Nouvelle plainte",
+      "hhaNew": "Nouvelle ERS",
+      "incidentNew": "Nouvel incident RSD",
+      "forecast": "Prévision des pénuries",
+      "noSale": "DIN sans vente",
+      "counts": "Inventaire physique",
+      "registers": "Registres RSD",
+      "imports": "Imports",
+      "settings": "Paramètres"
+    }
+  }
+}

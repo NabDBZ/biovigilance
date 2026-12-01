@@ -1,0 +1,74 @@
+# INT-01 — harnais de bout en bout pour la CI : base, Redis, API, travailleur, web et simulateur M6.
+# Données 100 % synthétiques ; aucune transmission réelle (le simulateur n'écoute que le réseau
+# du composé et refuse toute URL hors bac à sable). Depuis la racine du dépôt :
+#   docker compose -f docker/e2e/docker-compose.yml up --build
+# Non exécuté dans l'environnement des agents (pas de Docker) : équivalent local
+#   node tests/e2e-cross/harness/start.mjs
+name: biovigil-e2e
+x-app: &app
+  build:
+    context: ../..
+    dockerfile: docker/e2e/Dockerfile
+  environment: &env
+    NODE_ENV: test
+    DATABASE_URL: postgresql://biovigil:biovigil@postgres:5432/biovigil_e2e
+    REDIS_URL: redis://redis:6379
+    STORAGE_DRIVER: local
+    STORAGE_LOCAL_DIR: /data/storage
+    PDF_RENDERER: libreoffice
+    M6_SANDBOX_CVP_URL: http://m6-simulator:4080/cvp/as2
+    M6_SANDBOX_AS2_CERT: /certs/biovigil.cert.pem
+    M6_SANDBOX_AS2_KEY: /certs/biovigil.key.pem
+  volumes:
+    - certs:/certs
+    - storage:/data/storage
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_started }
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: biovigil
+      POSTGRES_PASSWORD: biovigil
+      POSTGRES_DB: biovigil_e2e
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U biovigil'], interval: 5s, retries: 20 }
+  redis:
+    image: redis:7
+  prepare:
+    <<: *app
+    command: ['node', 'tests/e2e-cross/harness/prepare.mjs']
+    restart: 'no'
+  api:
+    <<: *app
+    command: ['pnpm', '--filter', '@biovigil/api', 'start']
+    ports: ['4000:4000']
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+  worker:
+    <<: *app
+    command: ['pnpm', '--filter', '@biovigil/worker', 'start']
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+  web:
+    <<: *app
+    command: ['pnpm', '--filter', '@biovigil/web', 'start', '-p', '3000']
+    environment:
+      <<: *env
+      API_BASE_URL: http://api:4000
+    ports: ['3000:3000']
+    depends_on:
+      api: { condition: service_started }
+  m6-simulator:
+    <<: *app
+    command: ['node', 'tools/m6-simulator/dist/main.js']
+    environment:
+      M6_SIM_PORT: '4080'
+      M6_SIM_PARTNER_CERT: /certs/biovigil.cert.pem
+      M6_SIM_CERT_DIR: /certs
+      M6_SIM_INBOUND_URL: http://api:4000/api/v1/m6/inbound/as2
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+volumes:
+  certs:
+  storage:

@@ -1,0 +1,36 @@
+{
+  "name": "@biovigil/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schéma Prisma commun (core.prisma), migrations et données d'amorçage synthétiques de BioVigil",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "db:validate": "prisma validate",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed:synthetic": "tsx seed/synthetic/index.ts",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3"
+  },
+  "devDependencies": {
+    "@types/pg": "8.15.6",
+    "pg": "8.16.3",
+    "prisma": "6.19.3",
+    "tsx": "4.20.6"
+  }
+}

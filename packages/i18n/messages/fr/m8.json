@@ -1,0 +1,322 @@
+{
+  "module": {
+    "name": "Statistiques",
+    "description": "Tableaux de bord et statistiques consolidés"
+  },
+  "nav": {
+    "main": "Statistiques",
+    "stats": "Statistiques",
+    "products": "Produits, teneurs et DIN",
+    "protocols": "Protocoles",
+    "compliance": "Conformité",
+    "snapshots": "Instantanés et rapports",
+    "definitions": "Définitions",
+    "label": "Écrans de statistiques"
+  },
+  "widgets": {
+    "compliance_summary": "Conformité des délais"
+  },
+  "permissions": {
+    "dashboard": {
+      "read": "Voir les tableaux de bord statistiques"
+    },
+    "drilldown": {
+      "read": "Passer au détail vers le module source"
+    },
+    "export": {
+      "internal": "Exporter (usage interne)",
+      "external": "Exporter (externe, petits nombres masqués)"
+    },
+    "snapshot": {
+      "manage": "Créer et figer un instantané",
+      "sign": "Signer un instantané",
+      "supersede": "Remplacer un instantané"
+    },
+    "exec_report": {
+      "read": "Lire le rapport mensuel à la direction",
+      "sign": "Signer le rapport mensuel",
+      "distribute": "Diffuser le rapport mensuel"
+    },
+    "definition": {
+      "read": "Lire les définitions d’indicateurs",
+      "author": "Rédiger une définition d’indicateur",
+      "approve": "Approuver une définition d’indicateur"
+    },
+    "job": {
+      "run": "Exécuter les commandes du travailleur (compte de service)"
+    }
+  },
+  "flags": {
+    "small_cell_threshold": "Seuil de petits nombres (masquage « < N »)",
+    "small_cell_apply_to_executive": "Masquer les petits nombres pour la direction",
+    "small_cell_apply_to_internal": "Masquer les petits nombres pour l’usage interne",
+    "post_market_studies": "Registre des études post-commercialisation",
+    "exec_report_consolidate_m5": "Consolider le rapport des homologations (M5) dans le rapport mensuel"
+  },
+  "deadlines": {
+    "exec_monthly_report": {
+      "title": "Rapport mensuel à la direction (statistiques)",
+      "day0": "Premier jour du mois qui suit la période du rapport"
+    }
+  },
+  "unavailable": {
+    "generic_share": "Non disponible : aucune source de marché pour la part du segment générique.",
+    "post_market_studies": "Non disponible : aucun module n’enregistre encore les études post-commercialisation et de bioéquivalence (QO-M8-02)."
+  },
+  "references": {
+    "m5_monthly_report": "Rapport mensuel des homologations (M5)"
+  },
+  "errors": {
+    "aggregate_issue": "Réponse d’agrégats non conforme.",
+    "aggregate_query": "Requête d’agrégats invalide.",
+    "aggregate_unknown": "Endpoint d’agrégats inconnu.",
+    "platform_service_unavailable": "Service de plateforme indisponible.",
+    "definition_draft_exists": "Une version brouillon existe déjà pour cet indicateur.",
+    "definition_not_approved": "Une définition n’est pas approuvée : l’instantané ne peut pas être figé.",
+    "definition_not_draft": "La définition n’est pas un brouillon.",
+    "definition_not_found": "Définition introuvable.",
+    "definition_not_in_review": "La définition n’est pas en revue.",
+    "exec_report_exists": "Un rapport mensuel existe déjà pour ce mois.",
+    "exec_report_not_approved": "Le rapport mensuel n’est pas encore approuvé.",
+    "exec_report_not_found": "Rapport mensuel introuvable.",
+    "exec_report_not_signable": "Le rapport mensuel ne peut plus être signé.",
+    "exec_report_not_signed": "Le rapport mensuel n’est pas signé.",
+    "exec_report_without_document": "Rapport sans document.",
+    "export_altered": "Le fichier exporté a été altéré (empreinte différente).",
+    "export_executive_internal": "La direction ne peut exporter que pour une audience externe masquée.",
+    "export_not_found": "Export introuvable.",
+    "invalid_input": "Entrée invalide.",
+    "metric_not_found": "Indicateur introuvable.",
+    "no_drilldown": "Cet indicateur n’a pas de passage au détail.",
+    "pdfa_unavailable": "L’export PDF/A est indisponible.",
+    "self_approval": "Le signataire doit être différent de l’auteur.",
+    "signature_incomplete": "La signature n’est pas complète.",
+    "snapshot_creator_only": "Seul le créateur peut figer l’instantané.",
+    "snapshot_frozen": "L’instantané est figé : créez un instantané de remplacement.",
+    "snapshot_not_found": "Instantané introuvable.",
+    "snapshot_not_frozen": "L’instantané n’est pas figé.",
+    "snapshot_not_in_review": "L’instantané n’est pas en revue.",
+    "snapshot_not_signed": "L’instantané n’est pas encore signé.",
+    "snapshot_not_supersedable": "Cet instantané ne peut pas être remplacé.",
+    "wrong_signature_meaning": "Signification de signature inattendue."
+  },
+  "ui": {
+    "title": "Statistiques et tableaux de bord",
+    "asOf": "Données arrêtées au {asOf}",
+    "loading": "Chargement…",
+    "error": "Les statistiques n’ont pas pu être chargées.",
+    "retry": "Réessayer",
+    "unavailable": "non disponible",
+    "noData": "Aucune donnée pour cette période.",
+    "suppressedNote": "Petits nombres masqués (« < {threshold} ») : valeurs inférieures au seuil et cellules complémentaires.",
+    "readOnly": "Lecture seule : aucune donnée personnelle, aucun détail.",
+    "drilldown": "Voir le détail dans le module",
+    "comparison": "Période de comparaison",
+    "ignoredFilters": "Filtres non applicables à cet indicateur : {filters}"
+  },
+  "filters": {
+    "legend": "Filtres communs",
+    "from": "Du",
+    "to": "Au",
+    "compareFrom": "Comparer du",
+    "compareTo": "Comparer au",
+    "granularity": "Granularité",
+    "presentationId": "Teneur / DIN (identifiant)",
+    "substanceId": "Substance (identifiant)",
+    "ruleCode": "Règle d’échéance",
+    "apply": "Appliquer"
+  },
+  "granularity": {
+    "week": "Semaine",
+    "month": "Mois",
+    "quarter": "Trimestre",
+    "year": "Année"
+  },
+  "chart": {
+    "dataTable": "Tableau de données",
+    "legend": "Légende des séries",
+    "category": "Intervalle",
+    "keyboardHint": "Flèches gauche et droite : changer d’intervalle ; Début et Fin : premier et dernier.",
+    "ganttHint": "Flèches haut et bas : changer de ligne ; Début et Fin : première et dernière."
+  },
+  "definition": {
+    "button": "Définition",
+    "formula": "Formule",
+    "source": "Source",
+    "period": "Période",
+    "exclusions": "Exclusions",
+    "version": "Version",
+    "hash": "Empreinte",
+    "status": {
+      "draft": "proposée",
+      "in_review": "en revue",
+      "approved": "approuvée",
+      "retired": "retirée"
+    }
+  },
+  "period": {
+    "month": "mensuelle",
+    "quarter": "trimestrielle",
+    "year": "annuelle",
+    "at_date": "à date",
+    "version": "par version"
+  },
+  "sections": {
+    "e1a": "Cas d’effets indésirables",
+    "e1b": "Signaux et mesures étrangères",
+    "e1c": "Plaintes, rappels, pénuries et RSD",
+    "e1d": "Homologations",
+    "e1e": "Marché",
+    "e2a": "Procédures (PNF) et formation",
+    "e2b": "Veille bibliographique",
+    "e2c": "Mesures de PGR",
+    "e2c_studies": "Études post-commercialisation et de bioéquivalence",
+    "e2d": "Validation",
+    "e3": "Conformité"
+  },
+  "screens": {
+    "products": {
+      "title": "Produits, teneurs et DIN",
+      "intro": "Cas d’EI, signaux, plaintes, rappels, pénuries, homologations et marché par produit."
+    },
+    "protocols": {
+      "title": "Protocoles",
+      "intro": "Procédures, veille bibliographique, mesures de PGR et validation."
+    },
+    "compliance": {
+      "title": "Conformité",
+      "intro": "Respect des délais par règle, accusés, signatures en attente et préparation à l’inspection."
+    }
+  },
+  "series": {
+    "value": "Valeur",
+    "serious": "Graves",
+    "non_serious": "Non graves",
+    "open_validated": "Ouverts (validés)",
+    "open_not_validated": "Ouverts (non validés)",
+    "closed": "Fermés",
+    "detected": "Détectées",
+    "notified": "Notifiées",
+    "median_delay_days": "Délai médian (jours)",
+    "received": "Reçues",
+    "open_at_end": "Ouvertes en fin de période",
+    "confirmed": "Confirmées",
+    "resolved": "Résolues",
+    "median_duration_days": "Durée médiane (jours)",
+    "discontinuations": "Cessations",
+    "median": "Médiane",
+    "max": "Maximum",
+    "units_sold": "Unités vendues",
+    "ramq_listed": "Inscrits à la RAMQ",
+    "generic_share": "Part du segment générique",
+    "effective": "En vigueur",
+    "review_due_30d": "Revue due dans 30 jours",
+    "review_overdue": "Revue en retard",
+    "completion_rate": "Taux de formation complétée",
+    "overdue": "En retard",
+    "deviations": "Déviations",
+    "capa_implemented": "CAPA mises en œuvre",
+    "ratio": "Réalisé / attendu",
+    "executed": "Exécutions réalisées",
+    "expected": "Exécutions attendues",
+    "max_gap_days": "Écart maximal (jours)",
+    "screened": "Articles triés",
+    "cases_created": "Cas créés",
+    "completed": "Complétés",
+    "tests_executed": "Tests exécutés",
+    "tests_failed": "Tests en échec",
+    "req_coverage": "Couverture des exigences",
+    "internal": "Règles internes",
+    "missed": "Manquées",
+    "met_late": "Respectées en retard",
+    "open": "Ouvertes",
+    "median_age_days": "Âge médian (jours)",
+    "regulatory": "Règles réglementaires",
+    "source": "Source",
+    "country": "Pays"
+  },
+  "snapshots": {
+    "title": "Instantanés et rapports",
+    "intro": "Valeurs figées, signées et immuables ; rapport mensuel à la direction.",
+    "listCaption": "Instantanés statistiques",
+    "empty": "Aucun instantané.",
+    "number": "Numéro",
+    "name": "Titre",
+    "kind": "Type",
+    "audience": "Audience",
+    "status": "État",
+    "period": "Période",
+    "asOf": "Arrêté au",
+    "hash": "Empreinte SHA-256",
+    "signature": "Signature",
+    "signed": "Signé",
+    "notSigned": "Non signé",
+    "threshold": "Seuil de petits nombres",
+    "kinds": {
+      "committee": "Comité",
+      "exec_monthly": "Rapport mensuel",
+      "adhoc": "Ponctuel"
+    },
+    "audiences": {
+      "internal": "Interne",
+      "external": "Externe"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "frozen": "Figé",
+      "in_review": "En revue",
+      "signed": "Signé",
+      "distributed": "Diffusé",
+      "superseded": "Remplacé"
+    },
+    "export": "Exporter",
+    "exportFormat": "Format d’export",
+    "exportAudience": "Audience de l’export",
+    "exportDone": "Export prêt : {name} (SHA-256 {sha})",
+    "exportMasked": "Petits nombres masqués.",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "XLSX",
+      "pdfa": "PDF/A"
+    },
+    "frozenValues": "Valeurs figées",
+    "definitionsManifest": "Définitions utilisées (code, version, empreinte)",
+    "reportTitle": "Rapport mensuel à la direction",
+    "reportCaption": "Rapports mensuels",
+    "reportEmpty": "Aucun rapport mensuel disponible.",
+    "reportMonth": "Mois",
+    "reportSnapshot": "Instantané",
+    "reportSignatures": "Signatures",
+    "reportDistributed": "Diffusé le",
+    "reportM5": "Les homologations sont dans le rapport mensuel de M5 (non dupliqué ici).",
+    "meanings": {
+      "authored": "Rédigé",
+      "reviewed": "Révisé",
+      "approved": "Approuvé"
+    }
+  },
+  "definitions": {
+    "title": "Définitions des indicateurs",
+    "intro": "Catalogue versionné : formule, source, période, exclusions et valeur attendue sur le jeu fixe.",
+    "caption": "Catalogue des indicateurs",
+    "code": "Code",
+    "metric": "Indicateur",
+    "version": "Version",
+    "status": "État",
+    "owner": "Propriétaire",
+    "unit": "Unité",
+    "fixture": "Jeu fixe",
+    "expected": "Valeur attendue (jeu fixe)",
+    "expectedCaption": "Valeurs attendues par intervalle",
+    "proposedNote": "Une définition « proposée » n’est pas encore approuvée par la QA : elle ne peut pas être figée dans un instantané.",
+    "detail": "Voir la définition de {code}"
+  },
+  "units": {
+    "count": "nombre",
+    "ratio": "rapport",
+    "rate_per_1000": "taux pour 1 000",
+    "days": "jours",
+    "hours": "heures",
+    "cad": "CAD"
+  }
+}

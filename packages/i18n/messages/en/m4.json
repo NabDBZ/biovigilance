@@ -1,0 +1,457 @@
+{
+  "module": {
+    "name": "Recalls, shortages and CDSR",
+    "description": "Quality complaints, recalls, shortages and designated substances"
+  },
+  "nav": {
+    "main": "Recalls, shortages and CDSR"
+  },
+  "common": {
+    "loading": "Loading…"
+  },
+  "countdown": {
+    "hoursMinutes": "{hours} h {minutes} min left",
+    "days": "{days} d left",
+    "overdueHoursMinutes": "Overdue by {hours} h {minutes} min",
+    "overdueDays": "Overdue by {days} d",
+    "due": "Due: {at} (ET)"
+  },
+  "errors": {
+    "UNKNOWN": "An error occurred.",
+    "FORBIDDEN": "Access denied.",
+    "NOT_FOUND": "Record not found.",
+    "NETWORK": "Service unreachable.",
+    "CONTRACT": "Unexpected service response.",
+    "M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY": "Launch blocked: the communications copy has not been sent to Health Canada.",
+    "M4_SHORTAGE_IS_DISCONTINUATION": "This shortage results from a decision to discontinue sale: follow the discontinuation process.",
+    "M4_FINAL_REPORT_COUNT_REQUIRED": "The final report requires the physical count at the licence end date."
+  },
+  "table": {
+    "dossier": "Record",
+    "status": "Status",
+    "deadline": "Deadline",
+    "owner": "Owner",
+    "nextAction": "Next action",
+    "empty": "No open record."
+  },
+  "screens": {
+    "dashboard": {
+      "title": "Compliance dashboard",
+      "intro": "Open records sorted by deadline (Eastern Time).",
+      "indicators": "Indicators",
+      "queue": "Work queue"
+    },
+    "recall": {
+      "title": "Recalls"
+    },
+    "shortage": {
+      "title": "Shortages"
+    },
+    "complaint": {
+      "title": "Quality complaints"
+    },
+    "rsd_incident": {
+      "title": "Designated substance incidents"
+    }
+  },
+  "recall": {
+    "title": "Recall {number}",
+    "intro": "Class {cls} — {status}",
+    "deadlines": "Deadlines",
+    "reports": "Reports to Health Canada",
+    "launch": "Launch",
+    "launchButton": "Launch the recall",
+    "owner": "Owner",
+    "met": "Met on {at}",
+    "sent": "sent on {at}",
+    "pending": "awaiting dispatch by M6"
+  },
+  "kinds": {
+    "recall": "Recall",
+    "shortage": "Shortage",
+    "complaint": "Complaint",
+    "rsd_incident": "CDSR incident"
+  },
+  "statuses": {
+    "received": "Received",
+    "triaged": "Triaged",
+    "investigating": "Investigating",
+    "licensor_responded": "Licensor responded",
+    "under_hha": "Under HHA",
+    "capa": "CAPA",
+    "closed": "Closed",
+    "cancelled": "Cancelled",
+    "decided": "Decided",
+    "hc_notified": "Health Canada notified",
+    "ready_to_launch": "Ready to launch",
+    "in_progress": "In progress",
+    "ended": "Ended",
+    "final_report_submitted": "Final report submitted",
+    "signal": "Signal",
+    "dismissed": "Dismissed",
+    "confirmed": "Confirmed",
+    "posted_anticipated": "Posted (anticipated)",
+    "posted_actual": "Posted (actual)",
+    "avoided": "Avoided",
+    "resolved": "Resolved",
+    "converted_to_discontinuation": "Converted to discontinuation",
+    "detected": "Detected",
+    "qualified": "Qualified",
+    "police_reported": "Reported to police",
+    "hc_reported": "Reported to the Minister",
+    "recorded": "Recorded",
+    "investigated": "Investigated",
+    "amendment_submitted": "Amendment submitted",
+    "not_applicable": "Not applicable",
+    "planned": "Planned",
+    "request_drafted": "Request drafted",
+    "request_signed": "Request signed",
+    "request_sent": "Request sent",
+    "authorized": "Authorized",
+    "refused": "Refused",
+    "scheduled": "Scheduled",
+    "performed": "Performed",
+    "declaration_signed": "Declaration signed",
+    "requested": "Requested",
+    "in_transit": "In transit",
+    "quarantined": "Quarantined",
+    "qa_decided": "QA decided",
+    "restocked": "Restocked",
+    "pending_destruction": "Pending destruction",
+    "returned_to_licensor": "Returned to licensor",
+    "draft_generated": "Draft generated",
+    "reconciling": "Reconciling",
+    "ready_for_signature": "Ready for signature",
+    "signed": "Signed",
+    "submitted": "Submitted",
+    "revision_required": "Revision required",
+    "resubmitted": "Resubmitted"
+  },
+  "rules": {
+    "M4_COMPLAINT_AE_HANDOFF_1D": "Handoff to M1 (1 d)",
+    "M4_COMPLAINT_INVESTIGATION_30D": "Complaint investigation (30 d)",
+    "M4_COMPLAINT_TRIAGE_1BD": "Complaint triage (1 bus. d)",
+    "M4_DISCONTINUATION_GT12M": "Discontinuation posting (12 months before)",
+    "M4_DISCONTINUATION_LE12M_5D": "Discontinuation posting (5 d)",
+    "M4_DISCONTINUATION_MINISTER_30D": "Discontinuation notice to the Minister (30 d)",
+    "M4_DISCONTINUATION_UPDATE_5D": "Discontinuation update (5 d)",
+    "M4_NO_SALE_12M_MINISTER_30D": "No-sale notice (30 d)",
+    "M4_RAMQ_STOCK_INFO_24H": "Stock information response (24 h)",
+    "M4_RECALL_COMMS_PRELAUNCH": "Communications copy before launch",
+    "M4_RECALL_CUSTOMER_NOTICE_T1_24H": "Customer notice, type I (24 h)",
+    "M4_RECALL_CUSTOMER_NOTICE_T2_2BD": "Customer notice, type II (2 bus. d)",
+    "M4_RECALL_CUSTOMER_NOTICE_T3_3BD": "Customer notice, type III (3 bus. d)",
+    "M4_RECALL_FINAL_REPORT_30D": "Final report (30 d)",
+    "M4_RECALL_FOLLOWUP_NONRESPONDER": "Non-responder follow-up",
+    "M4_RECALL_HC_ADDITIONAL_COMMS": "Requested additional communications",
+    "M4_RECALL_HC_INITIAL_24H": "Initial FRM-0356 to Health Canada (24 h)",
+    "M4_RECALL_HC_STRATEGY_72H": "Recall strategy (72 h)",
+    "M4_RECALL_MOCK_ANNUAL": "Annual mock recall",
+    "M4_RECALL_ORDERED_END_24H": "Ordered recall end (24 h)",
+    "M4_RECALL_ORDERED_START_24H": "Ordered recall start (24 h)",
+    "M4_RECALL_PRELIM_REPORT_T1_5BD": "Preliminary report, type I (5 bus. d)",
+    "M4_RECALL_PRELIM_REPORT_T2_10BD": "Preliminary report, type II (10 bus. d)",
+    "M4_RECALL_PRELIM_REPORT_T3_15BD": "Preliminary report, type III (15 bus. d)",
+    "M4_RSD_DESTRUCTION_DECLARATION": "Destruction declaration",
+    "M4_RSD_FINAL_REPORT_3M": "Final licence report (3 months)",
+    "M4_RSD_LICENCE_PERMIT_LOSS_72H": "Licence or permit loss (72 h)",
+    "M4_RSD_LOSS_MINISTER_72H": "Loss report to the Minister (72 h)",
+    "M4_RSD_MONTHLY_REPORT_15D": "Monthly report (by the 15th)",
+    "M4_RSD_MONTHLY_RESUBMISSION": "Revised monthly report (5 d)",
+    "M4_RSD_MONTH_END_COUNT": "Month-end physical count",
+    "M4_RSD_PENDING_DESTRUCTION_AGE": "Stock pending destruction (90 d)",
+    "M4_RSD_RECEIPT_COUNT_24H": "Receipt count (24 h)",
+    "M4_RSD_SUSPICIOUS_TX_72H": "Suspicious transaction (72 h)",
+    "M4_RSD_THEFT_MINISTER_72H": "Theft report to the Minister (72 h)",
+    "M4_RSD_THEFT_POLICE_24H": "Theft report to police (24 h)",
+    "M4_SHORTAGE_ANTICIPATED_GT6M": "Shortage posting (6 months before)",
+    "M4_SHORTAGE_ANTICIPATED_LE6M_5D": "Anticipated shortage posting (5 d)",
+    "M4_SHORTAGE_END_2D": "Shortage end (2 d)",
+    "M4_SHORTAGE_HC_INFO_REQUEST": "Minister request (set deadline)",
+    "M4_SHORTAGE_UNANTICIPATED_5D": "Unanticipated shortage posting (5 d)",
+    "M4_SHORTAGE_UPDATE_2D": "Shortage update (2 d)"
+  },
+  "roles": {
+    "qa": "Quality assurance",
+    "qp_rsd": "Qualified person (CDSR)",
+    "regulatory_affairs": "Regulatory affairs"
+  },
+  "actions": {
+    "send_frm0356_initial": "Send the initial FRM-0356",
+    "send_strategy_and_comms_copy": "Send the strategy and the communications copy",
+    "launch": "Launch the recall",
+    "track_consignees_and_end": "Track consignees and end",
+    "send_final_report": "Send the final report",
+    "close": "Close",
+    "none": "None",
+    "triage": "Triage the complaint",
+    "notify_licensor": "Notify the licensor",
+    "record_licensor_response": "Record the licensor response",
+    "define_capa": "Define the CAPA",
+    "confirm_or_dismiss": "Confirm or dismiss the signal",
+    "post_on_hps": "Post on the shortages website",
+    "post_updates": "Post updates",
+    "qualify_or_report_police": "Qualify or report to police",
+    "qualify": "Qualify the incident",
+    "report_police": "Report to police",
+    "record_explained_loss": "Record the explained loss",
+    "report_minister": "Report to the Minister",
+    "investigate": "Complete the investigation",
+    "waive_deadlines": "Waive the deadlines",
+    "decide": "Decide (QA head signature)",
+    "reconcile": "Link the variances",
+    "sign_and_submit": "Sign and submit",
+    "request_authorization": "Request destruction authorization",
+    "send_request": "Submit the request through M6",
+    "record_authorization": "Record the authorization",
+    "perform": "Destroy in the presence of witnesses",
+    "sign_declaration": "Sign the joint declaration",
+    "authorize": "Authorize the return",
+    "receive": "Receive in the presence of the QP or an AQP",
+    "qa_decide": "QA decision"
+  },
+  "indicators": {
+    "deadlines": {
+      "missed": "Missed deadlines",
+      "due_24h": "Deadlines within 24 h"
+    },
+    "recalls": {
+      "open": "Open recalls",
+      "consignees_notified_pct": "% consignees notified",
+      "consignees_responded_pct": "% consignees responded"
+    },
+    "shortages": {
+      "open": "Open shortages"
+    },
+    "complaints": {
+      "open": "Open complaints"
+    },
+    "rsd": {
+      "incidents_open": "Open CDSR incidents"
+    },
+    "returns": {
+      "quarantined": "Returns in quarantine"
+    },
+    "imports": {
+      "stale": "Imports older than 24 h"
+    }
+  },
+  "reportTypes": {
+    "initial_24h": "Initial FRM-0356",
+    "additional_info": "Additional information",
+    "comms_prelaunch": "Communications copy",
+    "additional_comms": "Additional communications",
+    "strategy_72h": "Strategy (72 h)",
+    "preliminary_effectiveness": "Preliminary report",
+    "final_30d": "Final report",
+    "ordered_start": "Ordered recall start",
+    "ordered_end": "Ordered recall end"
+  },
+  "retention": {
+    "supply_no_purge": {
+      "title": "Supply and controlled substances: at least expiry + 1 year and 2 years, no automatic purge"
+    }
+  },
+  "tasks": {
+    "recall_follow_up": "Follow up with the recall consignee (follow-up no. {rank})",
+    "stakeholder_notify": "Notify customers ({audience}) of the shortage, discontinuation or recall"
+  },
+  "full": {
+    "save": "Save",
+    "noDeadline": "No open deadline",
+    "channels": {
+      "phone": "Phone",
+      "email": "Email",
+      "web": "Website",
+      "wholesaler": "Wholesaler",
+      "licensor": "Licensor",
+      "hc": "Health Canada"
+    },
+    "categories": {
+      "quality_defect": "Quality defect",
+      "counterfeit_suspected": "Suspected counterfeit",
+      "packaging": "Packaging",
+      "other": "Other"
+    },
+    "levels": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "severities": {
+      "minor": "Minor",
+      "moderate": "Moderate",
+      "serious": "Serious",
+      "life_threatening": "Life-threatening"
+    },
+    "levelsDist": {
+      "importer": "Importer",
+      "distributor": "Distributor",
+      "wholesaler": "Wholesaler",
+      "retail_pharmacy": "Pharmacy",
+      "hospital": "Hospital",
+      "clinic": "Clinic",
+      "practitioner": "Practitioner",
+      "consumer": "Consumer",
+      "samples": "Samples",
+      "export": "Export"
+    },
+    "complaint": {
+      "title": "New quality complaint",
+      "intro": "Day 0 = receipt by Biomed. Personal information is encrypted and masked.",
+      "receivedAt": "Received on (Eastern time)",
+      "channel": "Channel",
+      "presentation": "Presentation (DIN identifier)",
+      "category": "Category",
+      "description": "Description (no patient information)",
+      "adverseEvent": "An adverse event is reported (handoff to M1)"
+    },
+    "hha": {
+      "title": "Health hazard evaluation",
+      "intro": "Hazard, exposure, probability and severity: the recall class is proposed.",
+      "hazard": "Hazard",
+      "exposure": "Exposed population",
+      "probability": "Probability",
+      "severity": "Severity",
+      "annexA": "Medical necessity (11 sections of Appendix A)",
+      "section": "Section {code}",
+      "shortageRisk": "Shortage risk",
+      "proposed": "Proposed class: {cls}"
+    },
+    "incident": {
+      "title": "New controlled substance incident",
+      "intro": "Day 0 = knowledge by Biomed, to the minute; never in the future.",
+      "licence": "Facility CDSR licence",
+      "knowledgeAt": "Known on (Eastern time)",
+      "description": "Circumstances (no patient information)",
+      "substance": "Substance (identifier)",
+      "qty": "Quantity (units)",
+      "knowledge": "Knowledge: {at} (ET)",
+      "lines": "Substances involved",
+      "line": "{units} units ({mg} mg)"
+    },
+    "consignees": {
+      "title": "Recall consignees",
+      "intro": "Notices, acknowledgements, returned quantities and follow-ups per consignee.",
+      "level": "Level",
+      "shipped": "Shipped (units)",
+      "notified": "Notified on",
+      "ack": "Acknowledgement",
+      "noAck": "No acknowledgement",
+      "returned": "Returned (units)",
+      "followUps": "Follow-ups"
+    },
+    "forecast": {
+      "title": "Shortage forecast",
+      "intro": "Weeks of cover and projected stockout over 26 weeks.",
+      "presentation": "Presentation",
+      "cover": "Cover",
+      "stockout": "Projected stockout",
+      "weeks": "{n} wk"
+    },
+    "noSale": {
+      "title": "DINs without sales",
+      "intro": "Twelve months without sales: notice to the Minister within 30 days (C.01.014.71).",
+      "lastSale": "Last sale",
+      "periodEnd": "End of the 12 months",
+      "din": "DIN"
+    },
+    "count": {
+      "title": "Physical count",
+      "intro": "Count sheet: real-time variance against the theoretical quantity.",
+      "lot": "Lot",
+      "theoretical": "Theoretical",
+      "physical": "Counted",
+      "variance": "Variance",
+      "addLine": "Add a line",
+      "signNote": "Signing requires two different people (re-authentication); a variance opens an incident."
+    },
+    "monthly": {
+      "intro": "Monthly report for {period}, in units and mg.",
+      "unit": "Unit",
+      "opening": "Opening",
+      "received": "Received",
+      "sold": "Sold",
+      "closing": "Theoretical closing",
+      "physical": "Count",
+      "variance": "Variance"
+    },
+    "destruction": {
+      "intro": "Destruction planned on {at} (ET)."
+    },
+    "return": {
+      "controlled": "Controlled substance return (written order required).",
+      "standard": "Product return."
+    },
+    "registers": {
+      "title": "CDSR registers",
+      "intro": "Sections 75 to 84: time-stamped CSV export, recorded in the audit trail.",
+      "from": "From",
+      "to": "To",
+      "kinds": {
+        "receipts": "Receipts",
+        "sales": "Sales",
+        "storage": "Storage",
+        "orders": "Orders",
+        "shipments": "Shipments",
+        "explained_losses": "Explained losses",
+        "destructions": "Destructions",
+        "returns": "Returns"
+      }
+    },
+    "imports": {
+      "title": "Imports",
+      "intro": "Received batches, row errors and acceptance. Pending rows are kept in WORM storage.",
+      "file": "File (CSV or JSONL)",
+      "manifest": "Manifest (JSON)",
+      "upload": "Upload",
+      "kind": "Kind",
+      "rows": "Rows",
+      "received": "Received on",
+      "accept": "Accept",
+      "errors": "Errors and warnings",
+      "errorLine": "Row {row}, field {field}",
+      "counts": "{rows} rows, {errors} errors, {warnings} warnings",
+      "kinds": {
+        "inventory_snapshot": "Inventory",
+        "stock_movements": "Stock movements",
+        "sales": "Sales",
+        "customers": "Customers",
+        "licensor_supply": "Licensor supply",
+        "demand_forecast": "Demand forecast",
+        "backorders": "Backorders"
+      },
+      "statuses": {
+        "received": "Received",
+        "validating": "Validated, to accept",
+        "rejected": "Rejected",
+        "accepted": "Accepted",
+        "superseded": "Superseded"
+      }
+    },
+    "settings": {
+      "title": "M4 settings",
+      "intro": "Explained loss thresholds (authored by the qualified person, approved by QA).",
+      "thresholds": "Explained loss thresholds",
+      "scope": "Scope",
+      "max": "Maximum",
+      "validity": "Validity",
+      "percent": "{n} %",
+      "approved": "Approved",
+      "pending": "Pending approval",
+      "others": "Other settings (forecast horizon, safety stock, SOP delays, on-call lists, destinations) are changed in the M0 settings, with a reason and audit."
+    },
+    "links": {
+      "title": "Screens",
+      "complaintNew": "New complaint",
+      "hhaNew": "New HHA",
+      "incidentNew": "New CDSR incident",
+      "forecast": "Shortage forecast",
+      "noSale": "DINs without sales",
+      "counts": "Physical count",
+      "registers": "CDSR registers",
+      "imports": "Imports",
+      "settings": "Settings"
+    }
+  }
+}

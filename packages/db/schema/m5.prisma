@@ -1,0 +1,916 @@
+// packages/db/schema/m5.prisma — propriété exclusive de M5 (veille et homologations, lot M5-01).
+// Transcription de M5_veille_homologations.md §5.1. Conventions (CLAUDE.md §3, 03_plan_agents.md §8) :
+//   - aucune relation Prisma vers core.prisma : colonne `…_id` + clé étrangère SQL (suffixe _xfk)
+//     dans la migration m5 (regulatory_authorizations, product_presentations, products, partners,
+//     substances, search_records, documents, document_versions, users, persons, tasks, submissions) ;
+//   - horodatages en timestamptz (UTC) ; identifiants UUID v7 générés par l'application ;
+//   - PII (§5.2) : M5DealContact.fullName, email, phone sont stockés **chiffrés** (enveloppe
+//     `PiiCrypto` de M0, chaîne `pii:v1:…`) ; contrôle SQL refusant une valeur en clair ;
+//   - suppression logique seulement (deletedAt + motif) pour les tables réglementées ; déclencheur
+//     interdisant DELETE ; aucune table d'un autre module modifiée.
+// Écarts à la spec §5.1 (CHANGELOG de M5) : relations inverses explicites (Prisma), deletedAt et
+// horodatages sur M5Milestone, M5LicensorDeal, M5RegulatoryItem, M5ReferenceFact ; M5Baseline
+// (supersededAt, changeReason) ; M5MonthlyReport.documentVersionId ; unicité (dealId, itemCode).
+// ---------- Énumérations ----------
+enum M5AuthSubtype {
+  admin_submission_loa
+  din_application_div1
+  ands
+  rsd_dealer_licence
+  rsd_licence_amendment
+  rsd_licence_renewal
+  rsd_personnel_change
+  del_amendment
+  del_foreign_building
+  del_annual_review
+  import_permit
+  export_permit
+  market_notification
+  right_to_sell
+  annual_drug_notification
+  sterile_activity_notice
+  ramq_manufacturer_recognition
+  pcpa_tpf
+  inesss_evaluation
+  ramq_listing
+  small_business_status
+}
+
+enum M5AuthStatus {
+  planned
+  in_preparation
+  submitted
+  screening
+  in_review
+  clock_stopped
+  issued
+  refused
+  withdrawn
+  active
+  renewal_due
+  suspended
+  expired
+  cancelled
+  not_required
+}
+
+enum M5Scenario {
+  A
+  B
+  C
+  D
+}
+
+enum M5MilestoneKind {
+  task
+  milestone
+  gate
+}
+
+enum M5MilestoneStatus {
+  not_started
+  in_progress
+  at_risk
+  late
+  done
+  cancelled
+  not_applicable
+}
+
+enum M5BaselineStatus {
+  draft
+  frozen
+  superseded
+}
+
+enum M5DealStage {
+  identified
+  screening
+  contacted
+  nda_signed
+  loi_signed
+  due_diligence
+  offer_received
+  negotiation
+  agreement_signed
+  loa_received
+  abandoned
+}
+
+enum M5DealProfile {
+  approved_never_marketed
+  mid_size
+  competitor_unlikely
+  existing_partner_ands
+  brand_holder
+  unknown
+}
+
+enum M5Verification {
+  confirmed
+  to_confirm
+  unverifiable
+  superseded
+}
+
+enum M5Severity {
+  critical
+  high
+  medium
+  low
+  info
+}
+
+enum M5AlertStatus {
+  new
+  actionable
+  watch
+  dismissed
+  task_created
+  closed
+}
+
+enum M5AlertType {
+  new_din
+  din_status_change
+  new_noc
+  gsur_added
+  gsur_removed
+  shortage
+  discontinuance
+  recall
+  patent_change
+  data_protection_change
+  label_update
+  regulatory_change
+  connector_failure
+  standard_exceeded
+  milestone_slip
+  npv_delta
+}
+
+enum M5ImpactLevel {
+  critical
+  high
+  medium
+  low
+  none
+  unassessed
+}
+
+enum M5RegItemStatus {
+  detected
+  screened
+  assessing
+  assessed
+  action_plan
+  implemented
+  closed
+  not_applicable
+}
+
+enum M5DocKind {
+  act
+  regulation_proposed
+  regulation_final
+  order
+  guidance
+  policy
+  notice
+  form
+  fee
+  service_standard
+  list_update
+  price_framework
+  consultation
+  other
+}
+
+enum M5Jurisdiction {
+  federal
+  quebec
+  pan_canadian
+}
+
+enum M5RunStatus {
+  running
+  success
+  partial
+  failed
+  skipped_unchanged
+  manual
+}
+
+enum M5ReportStatus {
+  draft
+  in_review
+  approved
+  distributed
+  superseded
+}
+
+enum M5QuestionStatus {
+  draft
+  sent
+  answered
+  closed
+}
+
+// ---------- (1) Homologations ----------
+// extension 1:1 de RegulatoryAuthorization (core)
+model M5AuthorizationDetail {
+  id                  String                        @id @default(uuid(7)) @db.Uuid
+  authorizationId     String                        @unique @map("authorization_id") @db.Uuid // -> RegulatoryAuthorization.id
+  subtype             M5AuthSubtype
+  status              M5AuthStatus                  @default(planned)
+  scenario            M5Scenario                    @default(D)
+  authority           String // HC_PDD | HC_OCS | HC_ROEB | RAMQ | INESSS | pCPA (valeurs de Submission.authority)
+  dossierNumber       String?                       @map("dossier_number") // n° de contrôle, de dossier ou de licence
+  installationLabel   String?                       @map("installation_label") // installation visée (licence RSD) : adresse à confirmer
+  licensorPartnerId   String?                       @map("licensor_partner_id") @db.Uuid // -> Partner
+  substanceIds        String[]                      @map("substance_ids") @db.Uuid // licence RSD : substances listées (al. 12(1)c))
+  serviceStandardCode String?                       @map("service_standard_code") // -> M5ServiceStandard.code
+  feeCode             String?                       @map("fee_code") // -> M5FeeSchedule.code
+  feeExpectedCad      Decimal?                      @map("fee_expected_cad") @db.Decimal(12, 2)
+  feeSmeApplied       Boolean                       @default(false) @map("fee_sme_applied")
+  feeCreditApplied    Boolean                       @default(false) @map("fee_credit_applied") // crédit ou remise de 25 % (norme non tenue)
+  feeInvoicedCad      Decimal?                      @map("fee_invoiced_cad") @db.Decimal(12, 2)
+  feePaidAt           DateTime?                     @map("fee_paid_at") @db.Timestamptz(6)
+  plannedSubmissionAt DateTime?                     @map("planned_submission_at") @db.Timestamptz(6)
+  submittedAt         DateTime?                     @map("submitted_at") @db.Timestamptz(6)
+  acknowledgedAt      DateTime?                     @map("acknowledged_at") @db.Timestamptz(6) // jour 0 de l'horloge de norme
+  clockStoppedDays    Int                           @default(0) @map("clock_stopped_days")
+  decisionAt          DateTime?                     @map("decision_at") @db.Timestamptz(6)
+  issuedAt            DateTime?                     @map("issued_at") @db.Timestamptz(6)
+  expiresAt           DateTime?                     @map("expires_at") @db.Timestamptz(6)
+  submissionId        String?                       @map("submission_id") @db.Uuid // -> Submission (M6)
+  conditions          String?
+  notes               String?
+  createdAt           DateTime                      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime                      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt           DateTime?                     @map("deleted_at") @db.Timestamptz(6)
+  deletedReason       String?                       @map("deleted_reason")
+  presentations       M5AuthorizationPresentation[]
+  clockEvents         M5ClockEvent[]
+
+  @@index([subtype, status])
+  @@map("m5_authorization_detail")
+}
+
+// autorisation <-> teneurs (DIN)
+model M5AuthorizationPresentation {
+  authorizationDetailId String                @map("authorization_detail_id") @db.Uuid
+  productPresentationId String                @map("product_presentation_id") @db.Uuid // -> ProductPresentation
+  authorizationDetail   M5AuthorizationDetail @relation(fields: [authorizationDetailId], references: [id])
+
+  @@id([authorizationDetailId, productPresentationId])
+  @@map("m5_authorization_presentation")
+}
+
+// arrêt et reprise de l'horloge de la norme
+model M5ClockEvent {
+  id                    String                @id @default(uuid(7)) @db.Uuid
+  authorizationDetailId String                @map("authorization_detail_id") @db.Uuid
+  kind                  String // stop | resume | info_request | response | anc | intent_to_refuse
+  at                    DateTime              @db.Timestamptz(6)
+  documentId            String?               @map("document_id") @db.Uuid
+  note                  String?
+  authorizationDetail   M5AuthorizationDetail @relation(fields: [authorizationDetailId], references: [id])
+
+  @@map("m5_clock_event")
+}
+
+model M5ServiceStandard {
+  id                   String         @id @default(uuid(7)) @db.Uuid
+  code                 String // ex. HC_ADMIN_45, OCS_NEW_LICENCE_270
+  version              Int
+  authority            String
+  labelFr              String         @map("label_fr")
+  labelEn              String         @map("label_en")
+  segments             Json // [{name:"EP1",days:45},{name:"Examen 1",days:180}]
+  totalDays            Int            @map("total_days")
+  startEvent           String         @map("start_event") // acknowledged | complete_application | submitted
+  clockStopAllowed     Boolean        @map("clock_stop_allowed")
+  performanceTargetPct Int?           @map("performance_target_pct")
+  lastPublishedPerf    String?        @map("last_published_perf") // ex. "87 % (2020-2021)"
+  effectiveFrom        DateTime       @map("effective_from") @db.Timestamptz(6)
+  effectiveTo          DateTime?      @map("effective_to") @db.Timestamptz(6)
+  sourceUrl            String         @map("source_url")
+  verification         M5Verification
+  searchRecordId       String?        @map("search_record_id") @db.Uuid
+  proposedById         String         @map("proposed_by_id") @db.Uuid
+  verifiedById         String?        @map("verified_by_id") @db.Uuid // 2e personne (REQ-M5-028)
+  verifiedAt           DateTime?      @map("verified_at") @db.Timestamptz(6)
+  status               String         @default("proposed") // proposed, active, superseded, rejected (M5-03)
+
+  @@unique([code, version])
+  @@map("m5_service_standard")
+}
+
+model M5FeeSchedule {
+  id                String         @id @default(uuid(7)) @db.Uuid
+  code              String // ex. HC_FEE_ADMIN_SUB
+  version           Int
+  labelFr           String         @map("label_fr")
+  labelEn           String         @map("label_en")
+  amountCad         Decimal        @map("amount_cad") @db.Decimal(12, 2)
+  unit              String // per_submission | per_din_year | per_installation | per_building_year | per_certificate
+  effectiveFrom     DateTime       @map("effective_from") @db.Timestamptz(6) // 1er avril en général
+  effectiveTo       DateTime?      @map("effective_to") @db.Timestamptz(6)
+  smeReductionPct   Int            @default(0) @map("sme_reduction_pct")
+  creditIfStdMissed Int            @default(0) @map("credit_if_std_missed") // 25
+  billingTrigger    String?        @map("billing_trigger") // decision | acceptance | oct1 | submission
+  payableDays       Int?           @map("payable_days")
+  sourceUrl         String         @map("source_url")
+  verification      M5Verification
+  searchRecordId    String?        @map("search_record_id") @db.Uuid
+  proposedById      String         @map("proposed_by_id") @db.Uuid
+  verifiedById      String?        @map("verified_by_id") @db.Uuid
+  verifiedAt        DateTime?      @map("verified_at") @db.Timestamptz(6)
+  status            String         @default("proposed") // proposed, active, superseded, rejected (M5-03)
+
+  @@unique([code, version])
+  @@map("m5_fee_schedule")
+}
+
+// délais réels de Biomed (confidentiel)
+model M5Benchmark {
+  id                  String        @id @default(uuid(7)) @db.Uuid
+  subtype             M5AuthSubtype
+  productLabel        String        @map("product_label") // ex. Doxycycline
+  year                Int
+  daysToFirstQuestion Int?          @map("days_to_first_question")
+  daysToDecision      Int?          @map("days_to_decision")
+  sourceRef           String        @map("source_ref") // NOTES-logique.md §3
+  confidential        Boolean       @default(true)
+
+  @@map("m5_benchmark")
+}
+
+model M5Baseline {
+  id                    String           @id @default(uuid(7)) @db.Uuid
+  scenario              M5Scenario
+  name                  String // ex. "B — timeline.json (27 nov. 2026)"
+  version               Int
+  status                M5BaselineStatus @default(draft)
+  day0                  DateTime         @db.Timestamptz(6) // 2026-12-01
+  importedFrom          String?          @map("imported_from") // chemin + section
+  importedSha256        String?          @map("imported_sha256")
+  frozenAt              DateTime?        @map("frozen_at") @db.Timestamptz(6)
+  signatureDocVersionId String?          @map("signature_doc_version_id") @db.Uuid // DocumentVersion signée (approved)
+  supersededAt          DateTime?        @map("superseded_at") @db.Timestamptz(6)
+  changeReason          String?          @map("change_reason") // motif du changement de référence
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  milestones            M5Milestone[]
+
+  @@unique([scenario, version])
+  @@map("m5_baseline")
+}
+
+model M5Milestone {
+  id                    String                  @id @default(uuid(7)) @db.Uuid
+  baselineId            String                  @map("baseline_id") @db.Uuid
+  planCode              String                  @map("plan_code") // B06, D05, G1…
+  kind                  M5MilestoneKind         @default(milestone)
+  name                  String
+  phase                 String?
+  wave                  String? // TDAH | dependance_sterile | douleur_hopital | semaglutide
+  productIds            String[]                @map("product_ids") @db.Uuid
+  authorizationDetailId String?                 @map("authorization_detail_id") @db.Uuid
+  critical              Boolean                 @default(false)
+  baseStartMonth        Decimal?                @map("base_start_month") @db.Decimal(5, 2)
+  baseEndMonth          Decimal                 @map("base_end_month") @db.Decimal(5, 2)
+  baseEndOptMonth       Decimal?                @map("base_end_opt_month") @db.Decimal(5, 2)
+  baseEndPessMonth      Decimal?                @map("base_end_pess_month") @db.Decimal(5, 2)
+  baseStartDate         DateTime?               @map("base_start_date") @db.Timestamptz(6)
+  baseEndDate           DateTime                @map("base_end_date") @db.Timestamptz(6)
+  forecastEndDate       DateTime?               @map("forecast_end_date") @db.Timestamptz(6)
+  forecastNote          String?                 @map("forecast_note")
+  forecastInputDate     DateTime?               @map("forecast_input_date") @db.Timestamptz(6) // prévision saisie (M5-28)
+  actualStartDate       DateTime?               @map("actual_start_date") @db.Timestamptz(6)
+  actualEndDate         DateTime?               @map("actual_end_date") @db.Timestamptz(6)
+  status                M5MilestoneStatus       @default(not_started)
+  officialDelayText     String?                 @map("official_delay_text")
+  industryDelayText     String?                 @map("industry_delay_text")
+  ownerPersonId         String?                 @map("owner_person_id") @db.Uuid
+  sourceRef             String                  @map("source_ref") // timeline.json#B06, NOTES §3, R2 §4…
+  deletedAt             DateTime?               @map("deleted_at") @db.Timestamptz(6)
+  deletedReason         String?                 @map("deleted_reason")
+  createdAt             DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+  baseline              M5Baseline              @relation(fields: [baselineId], references: [id])
+  preds                 M5MilestoneDependency[] @relation("pred")
+  deps                  M5MilestoneDependency[] @relation("succ")
+
+  @@unique([baselineId, planCode])
+  @@map("m5_milestone")
+}
+
+model M5MilestoneDependency {
+  milestoneId String      @map("milestone_id") @db.Uuid
+  dependsOnId String      @map("depends_on_id") @db.Uuid
+  lagDays     Int         @default(0) @map("lag_days")
+  soft        Boolean     @default(false) // dépendance de pratique, non réglementaire (ex. LEPP après RSD)
+  milestone   M5Milestone @relation("succ", fields: [milestoneId], references: [id])
+  dependsOn   M5Milestone @relation("pred", fields: [dependsOnId], references: [id])
+
+  @@id([milestoneId, dependsOnId])
+  @@map("m5_milestone_dependency")
+}
+
+// photo mensuelle pour le rapport
+model M5MilestoneSnapshot {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  milestoneId     String            @map("milestone_id") @db.Uuid
+  takenAt         DateTime          @map("taken_at") @db.Timestamptz(6)
+  forecastEndDate DateTime?         @map("forecast_end_date") @db.Timestamptz(6)
+  actualEndDate   DateTime?         @map("actual_end_date") @db.Timestamptz(6)
+  varianceDays    Int               @map("variance_days")
+  status          M5MilestoneStatus
+
+  @@map("m5_milestone_snapshot")
+}
+
+// obligations annuelles ou semestrielles
+model M5RecurringObligation {
+  id                    String  @id @default(uuid(7)) @db.Uuid
+  code                  String  @unique // RAMQ_STATS_H1, DEL_ANNUAL_REVIEW…
+  ruleCode              String  @map("rule_code") // règle d'échéance (§6)
+  rrule                 String // RFC 5545, ex. FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1
+  authorizationDetailId String? @map("authorization_detail_id") @db.Uuid
+  active                Boolean @default(true)
+
+  @@map("m5_recurring_obligation")
+}
+
+// ---------- Pipeline des concédants ----------
+model M5LicensorDeal {
+  id                   String            @id @default(uuid(7)) @db.Uuid
+  partnerId            String?           @map("partner_id") @db.Uuid // -> Partner (créé à l'entente de confidentialité)
+  candidateName        String            @map("candidate_name") // nom tel qu'il figure dans la BDPP
+  productId            String            @map("product_id") @db.Uuid // -> Product
+  profile              M5DealProfile     @default(unknown)
+  stage                M5DealStage       @default(identified)
+  priority             Int               @default(3)
+  licensorDrugCodes    Int[]             @map("licensor_drug_codes") // drug_code BDPP du concédant
+  licensorDins         String[]          @map("licensor_dins")
+  manufacturesInCanada Boolean?          @map("manufactures_in_canada")
+  mraCountry           Boolean?          @map("mra_country")
+  ndaSignedAt          DateTime?         @map("nda_signed_at") @db.Timestamptz(6)
+  loiSignedAt          DateTime?         @map("loi_signed_at") @db.Timestamptz(6)
+  offerSupplyPricePct  Decimal?          @map("offer_supply_price_pct") @db.Decimal(5, 2) // confidentiel
+  offerRoyaltyPct      Decimal?          @map("offer_royalty_pct") @db.Decimal(5, 2)
+  offerUpfrontCad      Decimal?          @map("offer_upfront_cad") @db.Decimal(14, 2)
+  offerMilestonesCad   Decimal?          @map("offer_milestones_cad") @db.Decimal(14, 2)
+  offerTermYears       Int?              @map("offer_term_years")
+  offerExclusivityQc   Boolean?          @map("offer_exclusivity_qc")
+  offerMinQty          String?           @map("offer_min_qty")
+  offerErosionClause   String?           @map("offer_erosion_clause")
+  agreementSignedAt    DateTime?         @map("agreement_signed_at") @db.Timestamptz(6)
+  agreementDocumentId  String?           @map("agreement_document_id") @db.Uuid
+  loaReceivedAt        DateTime?         @map("loa_received_at") @db.Timestamptz(6)
+  loaDocumentId        String?           @map("loa_document_id") @db.Uuid
+  nextStep             String?           @map("next_step")
+  nextStepDueAt        DateTime?         @map("next_step_due_at") @db.Timestamptz(6)
+  ownerUserId          String?           @map("owner_user_id") @db.Uuid
+  abandonReason        String?           @map("abandon_reason")
+  bdppVerifiedSearchId String?           @map("bdpp_verified_search_id") @db.Uuid // SearchRecord de la vérification BDPP
+  correctionNote       String?           @map("correction_note") // ex. R1 B-4 : Sterinova = concentré oral vendu depuis 2019
+  deletedAt            DateTime?         @map("deleted_at") @db.Timestamptz(6)
+  deletedReason        String?           @map("deleted_reason")
+  createdAt            DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  contacts             M5DealContact[]
+  diligence            M5DiligenceItem[]
+
+  @@map("m5_licensor_deal")
+}
+
+model M5DealContact {
+  id        String         @id @default(uuid(7)) @db.Uuid
+  dealId    String         @map("deal_id") @db.Uuid
+  fullName  String         @map("full_name") // PII (chiffré, masqué)
+  email     String? // PII
+  phone     String? // PII
+  roleTitle String?        @map("role_title")
+  deal      M5LicensorDeal @relation(fields: [dealId], references: [id])
+
+  @@map("m5_deal_contact")
+}
+
+model M5DiligenceItem {
+  id                 String         @id @default(uuid(7)) @db.Uuid
+  dealId             String         @map("deal_id") @db.Uuid
+  itemCode           String         @map("item_code") // BDPP_STATUS, PATENT_DATA_PROT, FTO_OPINION, SITE_LOCATION, QA_AUDIT, QUALITY_AGREEMENT, PV_AGREEMENT, SUPPLY_AGREEMENT, PRICING, TERM_EXCLUSIVITY
+  status             String // todo | in_progress | ok | issue | n_a
+  dueAt              DateTime?      @map("due_at") @db.Timestamptz(6)
+  evidenceDocumentId String?        @map("evidence_document_id") @db.Uuid
+  note               String?
+  deal               M5LicensorDeal @relation(fields: [dealId], references: [id])
+
+  @@unique([dealId, itemCode])
+  @@map("m5_diligence_item")
+}
+
+// ---------- (2) Veille : sources, exécutions, observations ----------
+model M5Source {
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  code                String         @unique // S01…S19 (§11)
+  connectorKey        String         @map("connector_key") // dpd_api, dpd_extract…
+  name                String
+  baseUrl             String         @map("base_url")
+  format              String
+  publisherFrequency  String         @map("publisher_frequency")
+  pollCron            String         @map("poll_cron")
+  licence             String // OGL-Canada-2.0 | Canada.ca terms | à confirmer
+  attribution         String?
+  enabled             Boolean        @default(true)
+  config              Json // URL, mots-clés, sélecteurs
+  lastSuccessAt       DateTime?      @map("last_success_at") @db.Timestamptz(6)
+  lastFailureAt       DateTime?      @map("last_failure_at") @db.Timestamptz(6)
+  consecutiveFailures Int            @default(0) @map("consecutive_failures")
+  verification        M5Verification
+
+  @@map("m5_source")
+}
+
+model M5IngestionRun {
+  id               String      @id @default(uuid(7)) @db.Uuid
+  sourceId         String      @map("source_id") @db.Uuid
+  startedAt        DateTime    @map("started_at") @db.Timestamptz(6)
+  finishedAt       DateTime?   @map("finished_at") @db.Timestamptz(6)
+  status           M5RunStatus
+  trigger          String // schedule | manual | upload | backfill
+  cursor           Json?
+  itemsFetched     Int         @default(0) @map("items_fetched")
+  itemsNew         Int         @default(0) @map("items_new")
+  itemsChanged     Int         @default(0) @map("items_changed")
+  rawObjectKeys    String[]    @map("raw_object_keys") // stockage objet (réponses brutes)
+  rawSha256        String[]    @map("raw_sha256")
+  httpEtag         String?     @map("http_etag")
+  httpLastModified String?     @map("http_last_modified")
+  error            String? // jamais de PII
+  searchRecordId   String      @map("search_record_id") @db.Uuid // -> SearchRecord (un par exécution)
+
+  @@map("m5_ingestion_run")
+}
+
+// instantané BDPP (concurrents, concédants, Biomed)
+model M5ExternalDrugProduct {
+  drugCode              Int                @id @map("drug_code")
+  din                   String?
+  brandName             String             @map("brand_name")
+  companyCode           Int?               @map("company_code")
+  companyName           String             @map("company_name")
+  productCategorization String?            @map("product_categorization")
+  className             String?            @map("class_name") // Human | Veterinary…
+  status                String // Approved | Marketed | Cancelled Post Market…
+  statusDate            DateTime?          @map("status_date") @db.Timestamptz(6)
+  originalMarketDate    DateTime?          @map("original_market_date") @db.Timestamptz(6)
+  schedules             String[] // ex. "Narcotics (CDSA I)"
+  ingredients           Json // [{name, strength, unit}]
+  forms                 String[]
+  routes                String[]
+  atc                   String?
+  lastUpdateDate        DateTime?          @map("last_update_date") @db.Timestamptz(6)
+  firstSeenAt           DateTime           @map("first_seen_at") @db.Timestamptz(6)
+  lastSeenAt            DateTime           @map("last_seen_at") @db.Timestamptz(6)
+  contentHash           String             @map("content_hash")
+  history               M5ExternalChange[]
+
+  @@map("m5_external_drug_product")
+}
+
+model M5ExternalChange {
+  id         String                @id @default(uuid(7)) @db.Uuid
+  drugCode   Int                   @map("drug_code")
+  field      String
+  oldValue   String?               @map("old_value")
+  newValue   String?               @map("new_value")
+  detectedAt DateTime              @map("detected_at") @db.Timestamptz(6)
+  runId      String                @map("run_id") @db.Uuid
+  drug       M5ExternalDrugProduct @relation(fields: [drugCode], references: [drugCode])
+
+  @@map("m5_external_change")
+}
+
+model M5NocRecord {
+  nocNumber        Int      @id @map("noc_number")
+  nocDate          DateTime @map("noc_date") @db.Timestamptz(6)
+  manufacturerName String   @map("manufacturer_name")
+  submissionType   String?  @map("submission_type")
+  submissionClass  String?  @map("submission_class")
+  isSupplement     Boolean? @map("is_supplement")
+  reasonSubmission String?  @map("reason_submission")
+  productType      String?  @map("product_type")
+  crpProductName   String?  @map("crp_product_name")
+  crpCompanyName   String?  @map("crp_company_name")
+  dins             String[]
+  ingredients      Json
+  therapeuticClass String?  @map("therapeutic_class")
+  firstSeenAt      DateTime @map("first_seen_at") @db.Timestamptz(6)
+  contentHash      String   @map("content_hash")
+
+  @@map("m5_noc_record")
+}
+
+model M5GenericUnderReview {
+  id                  String    @id @default(uuid(7)) @db.Uuid
+  ingredients         String
+  companyName         String?   @map("company_name") // "Not available" avant le 1er avril 2024
+  therapeuticArea     String    @map("therapeutic_area")
+  acceptedYearMonth   String    @map("accepted_year_month") // AAAA-MM
+  rowHash             String    @unique @map("row_hash")
+  firstListAsOf       DateTime  @map("first_list_as_of") @db.Timestamptz(6) // ex. 2026-09-30
+  lastListAsOf        DateTime  @map("last_list_as_of") @db.Timestamptz(6)
+  removedFromListAsOf DateTime? @map("removed_from_list_as_of") @db.Timestamptz(6) // disparition : AC délivré, retrait ou refus
+
+  @@map("m5_generic_under_review")
+}
+
+model M5ShortageReport {
+  reportId            String    @id @default(uuid(7)) @map("report_id") // id du site Pénuries
+  kind                String // shortage | discontinuance
+  din                 String?
+  brandName           String?   @map("brand_name")
+  companyName         String?   @map("company_name")
+  ingredients         String?
+  status              String
+  reason              String?
+  anticipatedStart    DateTime? @map("anticipated_start") @db.Timestamptz(6)
+  actualStart         DateTime? @map("actual_start") @db.Timestamptz(6)
+  estimatedEnd        DateTime? @map("estimated_end") @db.Timestamptz(6)
+  discontinuationDate DateTime? @map("discontinuation_date") @db.Timestamptz(6)
+  updatedAt           DateTime  @map("updated_at") @db.Timestamptz(6)
+  contentHash         String    @map("content_hash")
+
+  @@map("m5_shortage_report")
+}
+
+model M5Recall {
+  nid          String   @id @default(uuid(7))
+  title        String
+  url          String
+  organization String
+  product      String?
+  issue        String?
+  category     String?
+  recallClass  String?  @map("recall_class") // Type I | II | III
+  lastUpdated  DateTime @map("last_updated") @db.Timestamptz(6)
+  archived     Boolean
+  lang         String // fr | en
+  contentHash  String   @map("content_hash")
+
+  @@map("m5_recall")
+}
+
+// champs à confirmer avec dataTypes.txt
+model M5PatentListing {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  drugId       String    @map("drug_id") // Drugs.Drug_ID
+  formId       String?   @map("form_id") // Patent_Service.Form_ID
+  patentNumber String?   @map("patent_number")
+  din          String?
+  ingredient   String?
+  brandName    String?   @map("brand_name")
+  firstPerson  String?   @map("first_person")
+  filingDate   DateTime? @map("filing_date") @db.Timestamptz(6)
+  grantDate    DateTime? @map("grant_date") @db.Timestamptz(6)
+  expiryDate   DateTime? @map("expiry_date") @db.Timestamptz(6)
+  raw          Json
+  contentHash  String    @map("content_hash")
+
+  @@unique([drugId, formId, patentNumber])
+  @@map("m5_patent_listing")
+}
+
+model M5DataProtectionEntry {
+  id                  String   @id @default(uuid(7)) @db.Uuid
+  medicinalIngredient String   @map("medicinal_ingredient")
+  submissionNumber    String   @map("submission_number")
+  innovativeDrug      String   @map("innovative_drug")
+  manufacturer        String
+  nocDate             DateTime @map("noc_date") @db.Timestamptz(6)
+  noFileDate          DateTime @map("no_file_date") @db.Timestamptz(6) // 6 ans
+  pediatricExtension  Boolean  @map("pediatric_extension")
+  protectionEndDate   DateTime @map("protection_end_date") @db.Timestamptz(6)
+  section             String // human_active | human_expired
+  registerUpdatedAt   DateTime @map("register_updated_at") @db.Timestamptz(6) // ex. 2026-11-19
+
+  @@unique([submissionNumber, innovativeDrug])
+  @@map("m5_data_protection_entry")
+}
+
+model M5WatchlistEntry {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  kind        String // ingredient | company | din | atc | keyword
+  value       String // ex. "methylphenidate", "TARO", "02513889"
+  label       String
+  productId   String?  @map("product_id") @db.Uuid
+  substanceId String?  @map("substance_id") @db.Uuid
+  role        String // our_molecule | licensor | competitor | biomed_din
+  sourceCodes String[] @map("source_codes")
+  active      Boolean  @default(true)
+
+  @@map("m5_watchlist_entry")
+}
+
+model M5Alert {
+  id               String        @id @default(uuid(7)) @db.Uuid
+  type             M5AlertType
+  severity         M5Severity
+  status           M5AlertStatus @default(new)
+  dedupKey         String        @unique @map("dedup_key")
+  title            String
+  summary          String
+  entityType       String        @map("entity_type") // M5ExternalDrugProduct | M5Recall | M5RegulatoryItem…
+  entityId         String        @map("entity_id")
+  watchlistEntryId String?       @map("watchlist_entry_id") @db.Uuid
+  productId        String?       @map("product_id") @db.Uuid
+  dealId           String?       @map("deal_id") @db.Uuid
+  runId            String?       @map("run_id") @db.Uuid
+  triagedById      String?       @map("triaged_by_id") @db.Uuid
+  triagedAt        DateTime?     @map("triaged_at") @db.Timestamptz(6)
+  decisionReason   String?       @map("decision_reason")
+  taskId           String?       @map("task_id") @db.Uuid // -> Task
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("m5_alert")
+}
+
+// ---------- (3) Veille réglementaire ----------
+model M5RegulatoryItem {
+  id                       String          @id @default(uuid(7)) @db.Uuid
+  sourceId                 String          @map("source_id") @db.Uuid
+  externalId               String          @map("external_id") // guid RSS, URL canonique, n° DORS
+  title                    String
+  url                      String
+  jurisdiction             M5Jurisdiction
+  docKind                  M5DocKind       @map("doc_kind")
+  publishedAt              DateTime?       @map("published_at") @db.Timestamptz(6)
+  effectiveDate            DateTime?       @map("effective_date") @db.Timestamptz(6)
+  commentDeadline          DateTime?       @map("comment_deadline") @db.Timestamptz(6)
+  detectedAt               DateTime        @map("detected_at") @db.Timestamptz(6)
+  contentHash              String          @map("content_hash")
+  diffObjectKey            String?         @map("diff_object_key") // diff de page (stockage objet)
+  matchedKeywords          String[]        @map("matched_keywords")
+  scope                    Int?
+  nature                   Int?
+  urgency                  Int?
+  score                    Int?
+  impact                   M5ImpactLevel   @default(unassessed)
+  impactRationale          String?         @map("impact_rationale")
+  affectedAreas            String[]        @map("affected_areas") // rsd, del, pv, din, fees, labelling, quebec_pricing…
+  affectedModules          String[]        @map("affected_modules") // M1…M7
+  affectedAuthorizationIds String[]        @map("affected_authorization_ids") @db.Uuid
+  status                   M5RegItemStatus @default(detected)
+  assessedById             String?         @map("assessed_by_id") @db.Uuid
+  assessedAt               DateTime?       @map("assessed_at") @db.Timestamptz(6)
+  reviewDocVersionId       String?         @map("review_doc_version_id") @db.Uuid // fiche d'évaluation signée (critical)
+  deletedAt                DateTime?       @map("deleted_at") @db.Timestamptz(6)
+  deletedReason            String?         @map("deleted_reason")
+
+  @@unique([sourceId, externalId, contentHash])
+  @@map("m5_regulatory_item")
+}
+
+model M5RegulatoryItemTask {
+  regulatoryItemId String @map("regulatory_item_id") @db.Uuid
+  taskId           String @map("task_id") @db.Uuid
+
+  @@id([regulatoryItemId, taskId])
+  @@map("m5_regulatory_item_task")
+}
+
+// « faits de référence » versionnés (revision.md E, R1)
+model M5ReferenceFact {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  code           String // ex. E1-LICENCE-FRAIS, R1-B3-ADMIN-PME
+  version        Int
+  domain         String
+  statementFr    String         @map("statement_fr")
+  legalBasis     String?        @map("legal_basis")
+  sourceUrl      String?        @map("source_url")
+  verifiedAt     DateTime       @map("verified_at") @db.Timestamptz(6)
+  verification   M5Verification
+  supersedesId   String?        @map("supersedes_id") @db.Uuid
+  searchRecordId String?        @map("search_record_id") @db.Uuid
+  importedFrom   String?        @map("imported_from") // revision.md#E-1, R1_exactitude.md#B-3
+  deletedAt      DateTime?      @map("deleted_at") @db.Timestamptz(6)
+  deletedReason  String?        @map("deleted_reason")
+
+  @@unique([code, version])
+  @@map("m5_reference_fact")
+}
+
+model M5AuthorityQuestion {
+  id                   String           @id @default(uuid(7)) @db.Uuid
+  code                 String           @unique // R1-D-1 … R1-D-13, M5-Q-…
+  authority            String // HC_ROEB (LEPP) | HC_PDD | HC_OCS | pCPA | RAMQ
+  contact              String? // adresse générique de l'autorité (pas de PII)
+  question             String
+  status               M5QuestionStatus @default(draft)
+  sentAt               DateTime?        @map("sent_at") @db.Timestamptz(6)
+  answeredAt           DateTime?        @map("answered_at") @db.Timestamptz(6)
+  answerSummary        String?          @map("answer_summary")
+  answerDocumentId     String?          @map("answer_document_id") @db.Uuid
+  blockingMilestoneIds String[]         @map("blocking_milestone_ids") @db.Uuid
+
+  @@map("m5_authority_question")
+}
+
+// ---------- (4) Registre des recherches ----------
+// extension 1:1 de SearchRecord (core)
+model M5SearchRecordDetail {
+  id                String               @id @default(uuid(7)) @db.Uuid
+  searchRecordId    String               @unique @map("search_record_id") @db.Uuid
+  sourceDetail      String               @map("source_detail") // bdpp_api | bdpp_web | noc | gsur | patent | rdi | shortages | recalls | gazette | hc_web | justice | ramq | inesss | pcpa | legisquebec | web_search | third_party_db | internal_file
+  queryText         String               @map("query_text")
+  queryParams       Json?                @map("query_params")
+  endpointUrl       String?              @map("endpoint_url")
+  performedBy       String               @map("performed_by") // user | connector:<key> | legacy_import
+  performedAt       DateTime             @map("performed_at") @db.Timestamptz(6)
+  responseSha256    String?              @map("response_sha256")
+  responseObjectKey String?              @map("response_object_key")
+  resultSummary     String               @map("result_summary")
+  conclusion        String?
+  legacy            Boolean              @default(false)
+  importedFrom      String?              @map("imported_from") // fichier#section
+  importedSha256    String?              @map("imported_sha256")
+  verification      M5Verification       @default(to_confirm)
+  items             M5SearchResultItem[]
+
+  @@map("m5_search_record_detail")
+}
+
+model M5SearchResultItem {
+  id          String               @id @default(uuid(7)) @db.Uuid
+  detailId    String               @map("detail_id") @db.Uuid
+  rank        Int
+  externalRef String               @map("external_ref") // drug_code, DIN, n° AC, URL
+  title       String
+  facts       Json // {statut:"Approved", date:"2021-03-18", annexe:"CDSA I"}
+  verdict     String? // CONFIRMÉ | À CORRIGER | NON VÉRIFIABLE
+  detail      M5SearchRecordDetail @relation(fields: [detailId], references: [id])
+
+  @@map("m5_search_result_item")
+}
+
+model M5LegacyImport {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  filePath       String    @map("file_path")
+  sha256         String
+  mappingVersion String    @map("mapping_version")
+  importBatchId  String?   @map("import_batch_id") @db.Uuid // ImportBatch (M0, P4)
+  startedAt      DateTime  @map("started_at") @db.Timestamptz(6)
+  finishedAt     DateTime? @map("finished_at") @db.Timestamptz(6)
+  counts         Json // {milestones:53, searchRecords:…}
+  anomalies      Json
+
+  @@unique([filePath, sha256, mappingVersion])
+  @@map("m5_legacy_import")
+}
+
+// ---------- (5) Indicateurs, VAN, rapport ----------
+model M5NpvRun {
+  id                 String   @id @default(uuid(7)) @db.Uuid
+  modelVersion       String   @map("model_version") // "model_d.py@sha256:…" | "r2_variant@…"
+  isReference        Boolean  @default(false) @map("is_reference")
+  triggerMilestoneId String?  @map("trigger_milestone_id") @db.Uuid
+  inputs             Json // produits (rev, lancement), scénarios, glissements
+  outputs            Json // par scénario : rows, van, creux, recuperation, baiia2033…
+  baseNpv            Decimal  @map("base_npv") @db.Decimal(8, 2)
+  deltaVsReference   Decimal  @map("delta_vs_reference") @db.Decimal(8, 2)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdBy          String   @map("created_by") // user | system
+
+  @@map("m5_npv_run")
+}
+
+model M5KpiSnapshot {
+  id      String   @id @default(uuid(7)) @db.Uuid
+  takenAt DateTime @map("taken_at") @db.Timestamptz(6)
+  kpiCode String   @map("kpi_code")
+  value   Decimal  @db.Decimal(14, 4)
+  unit    String
+  details Json?
+
+  @@unique([takenAt, kpiCode])
+  @@map("m5_kpi_snapshot")
+}
+
+model M5MonthlyReport {
+  id                String         @id @default(uuid(7)) @db.Uuid
+  period            String         @unique // AAAA-MM
+  status            M5ReportStatus @default(draft)
+  documentId        String         @map("document_id") @db.Uuid // -> Document (M0)
+  npvRunId          String         @map("npv_run_id") @db.Uuid
+  snapshotAt        DateTime       @map("snapshot_at") @db.Timestamptz(6)
+  documentVersionId String?        @map("document_version_id") @db.Uuid // version signée (M0)
+  contentFileId     String?        @map("content_file_id") @db.Uuid // contenu généré (WORM, M5-32)
+  contentSha256     String?        @map("content_sha256") // SHA-256 du contenu généré
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("m5_monthly_report")
+}

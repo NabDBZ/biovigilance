@@ -1,0 +1,253 @@
+{
+  "module": {
+    "name": "Literature monitoring",
+    "description": "Literature searches and screening"
+  },
+  "nav": {
+    "main": "Literature monitoring",
+    "section": "Literature monitoring",
+    "dashboard": "Dashboard",
+    "strategies": "Strategies",
+    "runs": "Runs",
+    "screening": "Screening",
+    "screeningL1": "Level 1 screening",
+    "cases": "Cases created",
+    "periodSummary": "Period summary"
+  },
+  "common": {
+    "loading": "Loading…",
+    "none": "—",
+    "yes": "Yes",
+    "no": "No",
+    "ncbiNotice": "Bibliographic data from PubMed (NCBI, National Library of Medicine). NCBI disclaims any responsibility for their use; abstracts may be protected by their publishers’ copyright (internal pharmacovigilance use only).",
+    "errors": {
+      "FORBIDDEN": "Access denied.",
+      "NOT_FOUND": "Item not found.",
+      "VALIDATION": "Data rejected: check the fields.",
+      "CONFLICT": "Conflict: the item has changed.",
+      "INVALID_STATE": "Action not allowed in the current state.",
+      "NETWORK": "Service unavailable.",
+      "CONTRACT": "Unexpected service response.",
+      "generic": "An error occurred."
+    },
+    "countdown": {
+      "none": "No deadline",
+      "upcoming": {
+        "short": "D-{days}",
+        "full": "{days, plural, one {# day left} other {# days left}}"
+      },
+      "due_today": {
+        "short": "D0",
+        "full": "Due today"
+      },
+      "overdue": {
+        "short": "Overdue",
+        "full": "Overdue by {days, plural, one {# day} other {# days}}"
+      }
+    }
+  },
+  "dossiers": {
+    "kind": "Item",
+    "label": "Label",
+    "state": "Status",
+    "due": "Due",
+    "owner": "Owner",
+    "nextAction": "Next action"
+  },
+  "kinds": {
+    "strategy": "Strategy",
+    "run": "Run",
+    "screening_l1": "L1 screening",
+    "screening_l2": "L2 screening",
+    "case": "Outcome or case",
+    "period_summary": "Period summary",
+    "local_source": "Local source"
+  },
+  "states": {
+    "draft": "Draft",
+    "in_review": "In review",
+    "approved": "Approved",
+    "active": "Active",
+    "retired": "Retired",
+    "scheduled": "Scheduled",
+    "running": "Running",
+    "completed": "Completed",
+    "failed": "Failed",
+    "manual_pending": "Manual import pending",
+    "cancelled": "Cancelled",
+    "to_screen_l1": "To screen (L1)",
+    "to_screen_l2": "To screen (L2)",
+    "outcomes_pending_qhp": "Awaiting QHP",
+    "confirmed": "Confirmed",
+    "pending": "Hand-off pending",
+    "sent": "Sent to M1",
+    "linked_existing": "Linked to an existing case",
+    "ready": "Ready",
+    "coverage_gap": "Coverage gap",
+    "reviewed": "Reviewed",
+    "never_reviewed": "Never reviewed"
+  },
+  "roles": {
+    "pv_head": "Head of PV",
+    "pv_specialist": "PV specialist",
+    "medical_reviewer": "Medical reviewer (QHP)",
+    "qa": "Quality assurance"
+  },
+  "actions": {
+    "submit_strategy": "Submit the strategy",
+    "approve_strategy": "Approve the strategy",
+    "await_effective_date": "Await the effective date",
+    "review_strategy": "Review the strategy",
+    "import_results": "Import the results",
+    "retry_run": "Retry the run",
+    "monitor_run": "Monitor the run",
+    "screen_l1": "Screen (L1)",
+    "screen_l2": "Screen (L2)",
+    "confirm_outcome": "Confirm the outcome (QHP)",
+    "retry_handoff": "Retry the hand-off",
+    "await_m1_case": "Await the M1 case",
+    "fix_coverage": "Fix the coverage",
+    "review_issue": "Review the issue",
+    "none": "None"
+  },
+  "dashboard": {
+    "title": "Literature monitoring",
+    "dossiers": "Tracked items",
+    "calendar": "Coverage calendar",
+    "substance": "Substance",
+    "source": "Source",
+    "performed": "Runs performed",
+    "gaps": "Gaps",
+    "nextExpected": "Next expected",
+    "runsCount": "{count, plural, one {# run} other {# runs}}",
+    "noGap": "No gap",
+    "gapCount": "{count, plural, one {# gap} other {# gaps}} (from {from})"
+  },
+  "strategies": {
+    "title": "Search strategies",
+    "caption": "Strategies by substance",
+    "substance": "Substance",
+    "version": "Version",
+    "versionLabel": "Version {version}",
+    "frequency": "Frequency",
+    "effective": "Effective from",
+    "completeness": "Term completeness",
+    "days": "{days, plural, one {# day} other {# days}}",
+    "complete": "Complete",
+    "missing": "{count, plural, one {# missing category} other {# missing categories}}",
+    "missingList": "Missing mandatory categories: {list}",
+    "detailTitle": "Strategy, version {version}",
+    "terms": "Terms by category",
+    "queries": "Queries by source",
+    "hash": "hash {hash}…"
+  },
+  "termCategories": {
+    "inn": "INN",
+    "indexed_term": "Indexed term",
+    "synonym": "Synonym",
+    "chemical_name": "Chemical name",
+    "metabolite": "Metabolite",
+    "brand_name": "Brand name",
+    "alternative_name": "Alternative name",
+    "drug_class": "Drug class",
+    "special_situation": "Special situation"
+  },
+  "runs": {
+    "title": "Run calendar",
+    "expected": "Expected runs",
+    "performed": "Runs performed",
+    "window": "Window",
+    "counts": "Counts",
+    "searchRecord": "Search record",
+    "countValues": "reported {reported}, retrieved {retrieved}, new {fresh}"
+  },
+  "l1": {
+    "title": "Level 1 screening (title and abstract)",
+    "shortcuts": "Shortcuts: N not relevant, A aggregate, C potential case, F full text.",
+    "empty": "No record to screen.",
+    "position": "Record {position} of {total}",
+    "reason": "Reason (not relevant)",
+    "next": "Next record",
+    "recorded": "Decision recorded: {decision}",
+    "keys": {
+      "not_relevant": "N",
+      "relevant_aggregate": "A",
+      "potential_icsr": "C",
+      "needs_full_text": "F"
+    },
+    "rationale": {
+      "not_relevant": "Not relevant (L1 screening)",
+      "relevant_aggregate": "Aggregate information (L1 screening)",
+      "potential_icsr": "Potential case (L1 screening)",
+      "needs_full_text": "Full text required (L1 screening)"
+    }
+  },
+  "l1Decisions": {
+    "not_relevant": "Not relevant",
+    "relevant_aggregate": "Aggregate",
+    "potential_icsr": "Potential case",
+    "needs_full_text": "Full text"
+  },
+  "notRelevantReasons": {
+    "no_drug_mention": "No drug mention",
+    "no_safety_content": "No safety content",
+    "animal_or_in_vitro_only": "Animal or in vitro only",
+    "other_substance": "Other substance",
+    "editorial_no_data": "Editorial without data",
+    "duplicate_content": "Duplicate content",
+    "other": "Other"
+  },
+  "dedupe": {
+    "new": "New",
+    "duplicate_in_run": "Duplicate in run",
+    "duplicate_prior": "Seen before",
+    "updated_prior": "Updated"
+  },
+  "l2": {
+    "title": "Level 2 screening (full text)",
+    "criteria": "Minimum criteria by patient",
+    "patient": "Patient",
+    "patientNo": "patient {n}",
+    "outcomes": "Outcomes",
+    "day0": "Day 0",
+    "copyNotice": "Internal pharmacovigilance copy: watermarked display, full text not indexed."
+  },
+  "criteria": {
+    "reporter": "Identifiable reporter",
+    "patient": "Identifiable patient",
+    "product": "Suspect product",
+    "reaction": "Adverse reaction"
+  },
+  "outcomeTypes": {
+    "valid_case": "Valid case",
+    "invalid_case": "Invalid case",
+    "excluded_not_own_product": "Excluded (not our product)",
+    "other_mah_product_suspected": "Other MAH product suspected",
+    "secondary_data_study": "Secondary data study",
+    "signal_candidate": "Signal candidate",
+    "asr_relevant": "ASR finding",
+    "not_applicable": "Not applicable"
+  },
+  "day0Bases": {
+    "notice_retrieval": "record retrieval",
+    "full_text_receipt": "full text receipt",
+    "contractor_receipt": "contractor receipt",
+    "author_followup": "author response",
+    "conference_abstract": "conference abstract",
+    "followup_information": "follow-up information"
+  },
+  "cases": {
+    "title": "Literature cases created",
+    "caption": "Valid cases and hand-off to M1",
+    "case": "Case",
+    "m1": "M1 case",
+    "label": "Outcome {id}, patient {patient}"
+  },
+  "periodSummary": {
+    "title": "Literature summary for the period",
+    "caption": "Summaries sent to M2",
+    "period": "Period",
+    "coverage": "Coverage",
+    "ready": "Ready on"
+  }
+}
