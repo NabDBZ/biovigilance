@@ -28,7 +28,7 @@ export function AcksScreen() {
       <Status loading={list.loading} error={list.error} />
       {list.data ? (
         list.data.items.length === 0 ? (
-          <EmptyState size="compact" title={t('acks.empty')} />
+          <EmptyState headingLevel={2} illustration="inbox" title={t('acks.empty')} />
         ) : (
           <Table>
             <TableCaption>{t('acks.caption')}</TableCaption>

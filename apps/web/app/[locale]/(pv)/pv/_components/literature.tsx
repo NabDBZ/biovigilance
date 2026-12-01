@@ -30,7 +30,7 @@ export function LiteratureScreen() {
       <Status loading={list.loading} error={list.error} />
       {list.data ? (
         items.length === 0 ? (
-          <EmptyState size="compact" title={t('literature.empty')} />
+          <EmptyState headingLevel={2} illustration="search" title={t('literature.empty')} />
         ) : (
           <Table>
             <TableCaption>{t('literature.caption')}</TableCaption>

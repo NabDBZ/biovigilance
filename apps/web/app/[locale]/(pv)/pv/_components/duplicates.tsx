@@ -106,7 +106,7 @@ export function DuplicatesScreen() {
       <Status loading={list.loading && !list.data} error={list.error} />
       {list.data ? (
         list.data.items.length === 0 ? (
-          <EmptyState size="compact" title={t('empty')} />
+          <EmptyState headingLevel={2} illustration="done" title={t('empty')} />
         ) : (
           <Table>
             <TableCaption>{t('caption')}</TableCaption>

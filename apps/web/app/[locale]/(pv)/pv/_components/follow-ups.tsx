@@ -263,7 +263,7 @@ export function FollowUpsScreen({ caseId }: { caseId: string }) {
               : t('priority', { n: list.data.priority })}
           </p>
           {list.data.items.length === 0 ? (
-            <EmptyState size="compact" title={t('empty')} />
+            <EmptyState headingLevel={2} size="compact" title={t('empty')} />
           ) : (
             <Table>
               <TableCaption>{t('caption')}</TableCaption>

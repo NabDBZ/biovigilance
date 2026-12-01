@@ -202,7 +202,9 @@ for (const locale of ['fr', 'en'] as const) {
       await expect(
         table.getByTestId('countdown').filter({ hasText: /^6[45] h \d+ min/ }),
       ).toHaveCount(1);
-      await expect(table.getByTestId('countdown').filter({ hasText: /^(39|40) / })).toHaveCount(1);
+      await expect(
+        table.getByTestId('countdown').filter({ hasText: /\b(39|40) (jours|days)\b/ }),
+      ).toHaveCount(1);
       await expect(page.getByTestId('kpis')).toContainText(m.kpis.schedule_gaps);
       await expectNoAxeViolations(page);
     });
