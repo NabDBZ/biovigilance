@@ -65,6 +65,10 @@ export class M6DeadlineService implements M6DeadlineHooks {
     const upstream = await this.p.deadlines.get(tctx, s.deadlineId);
     if (!upstream) return;
     const day0 = torontoDate(new Date(upstream.dueAt));
+    // `offset_before` : échéance = veille 23:59:59 HE. Déjà passée (échéance amont dans moins de
+    // 24 h), le moteur escaladerait aussitôt dans la transaction de M6 : ce cas relève de
+    // `M6_FALLBACK_SWITCH` (échéance amont < 24 h) et des alertes de l'échéance amont.
+    if (this.p.clock.now().getTime() >= torontoMidnightOf(day0).getTime()) return;
     await this.p.deadlines.schedule(tctx, {
       rule: M6_CUTOFF_RISK.code,
       entity: m6Ref('submission', s.id),
