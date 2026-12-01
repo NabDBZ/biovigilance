@@ -1166,7 +1166,8 @@
       "rejectLabel": "Reject the change to {key}",
       "ownRequest": "Your request: another person must decide",
       "approved": "Change to {key} approved and applied.",
-      "rejected": "Change to {key} rejected."
+      "rejected": "Change to {key} rejected.",
+      "flag": "Flag"
     },
     "system": {
       "title": "System",

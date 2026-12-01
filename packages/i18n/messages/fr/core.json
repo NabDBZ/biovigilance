@@ -1166,7 +1166,8 @@
       "rejectLabel": "Rejeter le changement de {key}",
       "ownRequest": "Votre demande : une autre personne doit décider",
       "approved": "Changement de {key} approuvé et appliqué.",
-      "rejected": "Changement de {key} rejeté."
+      "rejected": "Changement de {key} rejeté.",
+      "flag": "Indicateur"
     },
     "system": {
       "title": "Système",

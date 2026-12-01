@@ -23,8 +23,7 @@ export function SettingsScreen() {
   const t = useM1T('m1.settings');
   const flags = useApi(() => m1Api.flags(), []);
   return (
-    <PvPage title={t('title')}>
-      <p className="mb-3 max-w-prose">{t('intro')}</p>
+    <PvPage title={t('title')} description={t('intro')}>
       <Status loading={flags.loading && !flags.data} error={flags.error} />
       {flags.data ? (
         <Table>

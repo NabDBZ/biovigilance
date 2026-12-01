@@ -372,7 +372,7 @@ export function ConfigScreen() {
             <TableCaption>{t('flagsCaption', { count: flags.data.length })}</TableCaption>
             <TableHeader>
               <TableRow>
-                <TableHead scope="col">{t('key')}</TableHead>
+                <TableHead scope="col">{t('flag')}</TableHead>
                 <TableHead scope="col">{t('module')}</TableHead>
                 <TableHead scope="col">{t('effective')}</TableHead>
                 <TableHead scope="col">{t('prudentDefault')}</TableHead>
@@ -382,10 +382,8 @@ export function ConfigScreen() {
               {flags.data.map((f) => (
                 <TableRow key={f.key} data-testid="flag-row" data-key={f.key}>
                   <TableCell>
-                    <code>{f.key}</code>
-                    <span className="block text-xs text-muted-foreground">
-                      {describe(f.descriptionKey)}
-                    </span>
+                    <span className="block font-semibold">{describe(f.descriptionKey)}</span>
+                    <code className="block font-mono text-sm text-muted-foreground">{f.key}</code>
                   </TableCell>
                   <TableCell>{tm(f.ownerModule)}</TableCell>
                   <TableCell>

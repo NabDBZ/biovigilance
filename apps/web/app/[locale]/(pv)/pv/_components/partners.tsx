@@ -9,6 +9,7 @@
 import {
   Badge,
   Button,
+  EmptyState,
   Table,
   TableBody,
   TableCaption,
@@ -46,13 +47,13 @@ function Exchanges({ partnerId }: { partnerId: string }) {
   };
   return (
     <section aria-labelledby={`${id}-h`} className="mt-6">
-      <h2 id={`${id}-h`} className="mb-2 text-lg font-semibold">
+      <h2 id={`${id}-h`} className="font-display text-xl font-semibold text-primary-strong">
         {t('exchanges')}
       </h2>
       <Status loading={list.loading && !list.data} error={list.error} />
       {list.data ? (
         list.data.items.length === 0 ? (
-          <p>{t('noExchanges')}</p>
+          <EmptyState size="compact" title={t('noExchanges')} />
         ) : (
           <Table>
             <TableCaption>{t('exchangesCaption')}</TableCaption>
@@ -169,7 +170,7 @@ function Reconciliations({ partnerId }: { partnerId: string }) {
   };
   return (
     <section aria-labelledby={`${id}-h`} className="mt-6">
-      <h2 id={`${id}-h`} className="mb-2 text-lg font-semibold">
+      <h2 id={`${id}-h`} className="font-display text-xl font-semibold text-primary-strong">
         {t('reconciliations')}
       </h2>
       <Status loading={list.loading && !list.data} error={list.error} />
@@ -217,7 +218,7 @@ function Reconciliations({ partnerId }: { partnerId: string }) {
           </TableBody>
         </Table>
       ) : (
-        <p>{t('noReconciliations')}</p>
+        <EmptyState size="compact" title={t('noReconciliations')} />
       )}
       <form onSubmit={(e) => void run(e)} className="mt-4 max-w-xl">
         <Field id={`${id}-s`} label={t('periodStart')}>
@@ -267,8 +268,7 @@ export function PartnersScreen() {
     [partnerId],
   );
   return (
-    <PvPage title={t('title')}>
-      <p className="mb-3 max-w-prose">{t('intro')}</p>
+    <PvPage title={t('title')} description={t('intro')}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -290,13 +290,13 @@ export function PartnersScreen() {
       {partnerId ? (
         <>
           <section aria-labelledby={`${id}-t`} className="mt-6">
-            <h2 id={`${id}-t`} className="mb-2 text-lg font-semibold">
+            <h2 id={`${id}-t`} className="font-display text-xl font-semibold text-primary-strong">
               {t('terms')}
             </h2>
             <Status loading={terms.loading && !terms.data} error={terms.error} />
             {terms.data ? (
               terms.data.items.length === 0 ? (
-                <p>{t('noTerms')}</p>
+                <EmptyState size="compact" title={t('noTerms')} />
               ) : (
                 <ul data-testid="terms-list">
                   {terms.data.items.map((x) => (

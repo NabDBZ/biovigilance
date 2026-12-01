@@ -43,8 +43,7 @@ export function FlagsScreen({ caseId }: { caseId: string }) {
     }
   };
   return (
-    <PvPage title={t('title')}>
-      <p className="mb-3 max-w-prose">{t('intro')}</p>
+    <PvPage title={t('title')} description={t('intro')}>
       <Status loading={data.loading && !data.data} error={data.error} />
       {data.data ? (
         flags.length === 0 ? (
@@ -66,7 +65,10 @@ export function FlagsScreen({ caseId }: { caseId: string }) {
           </ul>
         )
       ) : null}
-      <form onSubmit={(e) => void add(e)} className="max-w-xl">
+      <form
+        onSubmit={(e) => void add(e)}
+        className="flex max-w-2xl flex-col rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+      >
         <Field id={`${id}-s`} label={t('situation')}>
           <select
             id={`${id}-s`}

@@ -8,6 +8,7 @@
 import {
   Badge,
   Button,
+  EmptyState,
   Table,
   TableBody,
   TableCaption,
@@ -65,7 +66,7 @@ function Plan({ caseId, onDone }: { caseId: string; onDone: () => void }) {
   };
   return (
     <form onSubmit={(e) => void submit(e)} className="mt-6 max-w-xl">
-      <h2 className="mb-2 text-lg font-semibold">{t('plan')}</h2>
+      <h2 className="font-display text-xl font-semibold text-primary-strong">{t('plan')}</h2>
       <Field id={`${id}-c`} label={t('channel')}>
         <select
           id={`${id}-c`}
@@ -247,10 +248,9 @@ export function FollowUpsScreen({ caseId }: { caseId: string }) {
   const t = useM1T('m1.followUps');
   const list = useApi(() => m1Api.followUps(caseId), [caseId]);
   return (
-    <PvPage title={t('title')}>
-      <p className="mb-3 max-w-prose">{t('intro')}</p>
+    <PvPage title={t('title')} description={t('intro')}>
       <p>
-        <Link href={`/pv/cases/${caseId}`} className="underline">
+        <Link href={`/pv/cases/${caseId}`} className="font-semibold text-primary-strong underline">
           {t('back')}
         </Link>
       </p>
@@ -263,7 +263,7 @@ export function FollowUpsScreen({ caseId }: { caseId: string }) {
               : t('priority', { n: list.data.priority })}
           </p>
           {list.data.items.length === 0 ? (
-            <p>{t('empty')}</p>
+            <EmptyState size="compact" title={t('empty')} />
           ) : (
             <Table>
               <TableCaption>{t('caption')}</TableCaption>
