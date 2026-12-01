@@ -87,6 +87,7 @@ test('capture de la navigation mobile (FR)', async ({ page, baseURL }) => {
   await mockM1Api(page, baseURL ?? '');
   await page.goto('/fr');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await capture(page, 'accueil-mobile', false);
   const toggle = page.getByTestId('nav-toggle');
   if ((await toggle.count()) > 0) await toggle.click();
   await capture(page, 'navigation-mobile', false);

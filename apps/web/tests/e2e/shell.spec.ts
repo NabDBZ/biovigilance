@@ -121,7 +121,10 @@ for (const locale of ['fr', 'en'] as const) {
     page,
   }) => {
     await page.goto(`/${locale}`);
-    await page.getByRole('button', { expanded: false }).click();
+    const name = 'Camille Rédactrice (synthétique)';
+    await page
+      .getByRole('button', { name: messages[locale].core.userMenu.button.replace('{name}', name) })
+      .click();
     await expectNoAxeViolations(page);
   });
 }
@@ -130,4 +133,37 @@ test('axe-core : aucune violation en affichage étroit (mobile)', async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/fr');
   await expectNoAxeViolations(page);
+});
+
+test('navigation mobile : tiroir ouvert au clavier, fermé par Échap, sans violation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/fr');
+  const toggle = page.getByRole('button', { name: fr.core.shell.menuOpen });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const nav = page.getByRole('navigation', { name: fr.core.nav.label });
+  await expect(nav.getByRole('link', { name: fr.core.nav.home })).toBeVisible();
+  await expect(page.getByRole('button', { name: fr.core.shell.menuClose })).toBeFocused();
+  await expectNoAxeViolations(page);
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+  await expect(nav).toBeHidden();
+});
+
+test('barre latérale repliable : libellés conservés pour les lecteurs d’écran', async ({
+  page,
+}) => {
+  await page.goto('/fr');
+  await page.getByRole('button', { name: fr.core.shell.collapse }).click();
+  const nav = page.getByRole('navigation', { name: fr.core.nav.label });
+  await expect(nav.getByRole('link', { name: fr.core.nav.home })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await page.getByRole('button', { name: fr.core.shell.expand }).click();
+  await expect(page.getByRole('button', { name: fr.core.shell.collapse })).toBeVisible();
 });

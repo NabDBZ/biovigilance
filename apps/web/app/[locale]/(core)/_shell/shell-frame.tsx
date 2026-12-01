@@ -144,7 +144,10 @@ export function ShellFrame({
             <MoleculePattern className="absolute -bottom-6 -left-10 h-44 w-64 text-nav-muted opacity-[0.12]" />
             {drawerOpen ? (
               <div className="flex items-center justify-between border-b border-nav-raised px-4 py-3 md:hidden">
-                <span className="font-display text-xl font-semibold">{labels.appName}</span>
+                <span className="flex items-center gap-2 font-display text-xl font-semibold">
+                  <BrandMark className="h-8 w-6 text-nav-foreground" />
+                  {labels.appName}
+                </span>
                 <button
                   ref={closeRef}
                   type="button"

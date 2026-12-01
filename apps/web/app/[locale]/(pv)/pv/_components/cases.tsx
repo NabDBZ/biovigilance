@@ -100,7 +100,7 @@ export function CaseListScreen() {
                     <TableCell className="text-muted-foreground">
                       {t(`roles.${c.ownerRole}`)}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-72">
                       <span className="flex items-center justify-between gap-3">
                         <span className="font-semibold">{t(`next.${c.nextAction}`)}</span>
                         <Link

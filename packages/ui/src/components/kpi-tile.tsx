@@ -69,7 +69,7 @@ export function KpiTile({
     </>
   );
   const classes = cn(
-    'group relative flex min-h-36 flex-col gap-2 overflow-hidden rounded-lg border border-border bg-surface p-5 text-foreground no-underline shadow-card',
+    'group relative flex min-h-36 flex-col gap-2 overflow-hidden rounded-lg border border-border bg-surface p-4 text-foreground no-underline shadow-card sm:p-5',
     'before:absolute before:inset-x-0 before:top-0 before:h-1',
     tone === 'danger' && 'before:bg-danger',
     tone === 'warning' && 'before:bg-warning',

@@ -138,7 +138,7 @@ Auto-hébergement : `next/font/local` sur les fichiers `woff2` des paquets épin
 ## 7. Micro-interactions
 
 - Transitions de 150–200 ms (`ease-out`) sur couleur, ombre et `translate` de 1 px au survol des cartes cliquables.
-- Ouverture de menu/dialogue : fondu + légère montée (8 px).
+- Ouverture de menu/dialogue : légère montée (8 px), sans fondu (contrastes exacts dès le premier instant).
 - `prefers-reduced-motion: reduce` : toutes les durées ramenées à ~0 (règle globale du thème).
 - Aucune animation porteuse d'information ; aucun clignotement.
 

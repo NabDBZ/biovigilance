@@ -95,12 +95,11 @@
   --animate-rise: rise 180ms ease-out both;
 
   @keyframes rise {
+    /* Translation seule : l'opacité reste à 1 (contrastes exacts dès l'ouverture). */
     from {
-      opacity: 0;
       transform: translateY(8px);
     }
     to {
-      opacity: 1;
       transform: none;
     }
   }

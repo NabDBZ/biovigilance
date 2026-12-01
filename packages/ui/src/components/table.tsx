@@ -12,7 +12,11 @@ import { cn } from '../lib/cn.js';
  */
 export function Table({ className, ...props }: TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
+    // Conteneur défilant atteignable au clavier (WCAG 2.1.1, règle axe « scrollable-region-focusable »).
+    <div
+      tabIndex={0}
+      className="w-full overflow-x-auto rounded-lg border border-border bg-surface shadow-card focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
       <table
         className={cn('w-full caption-bottom border-collapse text-left text-base', className)}
         {...props}

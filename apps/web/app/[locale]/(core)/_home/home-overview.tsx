@@ -123,7 +123,7 @@ function Overview({ canDeadlines, canTasks }: { canDeadlines: boolean; canTasks:
         <h2 id="home-kpi-title" className="sr-only">
           {t('kpi.label')}
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {canDeadlines ? (
             <>
               <KpiTile
