@@ -88,7 +88,14 @@ export function EmptyState({
       )}
     >
       {size === 'compact' ? null : <Illustration kind={illustration} />}
-      <Heading className="text-lg font-semibold text-foreground">{title}</Heading>
+      <Heading
+        className={cn(
+          'font-semibold text-foreground',
+          size === 'compact' ? 'text-base' : 'text-lg',
+        )}
+      >
+        {title}
+      </Heading>
       {description ? <p className="max-w-md text-muted-foreground">{description}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>

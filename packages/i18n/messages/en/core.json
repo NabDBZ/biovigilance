@@ -9,7 +9,11 @@
   "localeSwitcher": {
     "label": "Interface language",
     "fr": "Français",
-    "en": "English"
+    "en": "English",
+    "short": {
+      "fr": "FR",
+      "en": "EN"
+    }
   },
   "userMenu": {
     "button": "User menu: {name}",
@@ -20,7 +24,9 @@
     "loading": "Loading session…",
     "sessionError": "Session unavailable",
     "signIn": "Sign in",
-    "noRole": "No role assigned"
+    "noRole": "No role assigned",
+    "roleHeading": "Your role",
+    "accountHeading": "Your account"
   },
   "roles": {
     "admin_system": "System administration",
@@ -38,16 +44,16 @@
   "nav": {
     "label": "Main navigation",
     "sections": {
-      "workspace": "Workspace",
-      "modules": "Modules",
-      "admin": "Administration"
+      "workspace": "My work",
+      "modules": "Regulatory files",
+      "admin": "Oversight and administration"
     },
     "home": "Home",
-    "tasks": "Work queue",
+    "tasks": "My tasks",
     "deadlines": "Deadlines",
     "documents": "Documents",
     "search": "Search",
-    "referentials": "Reference data",
+    "referentials": "Reference lists",
     "audit": "Audit trail",
     "adminUsers": "Users and roles",
     "adminConfig": "Settings and flags",
@@ -55,12 +61,55 @@
     "inspection": "Inspector workspace",
     "adminRetention": "Retention",
     "adminTemplates": "Templates",
-    "imports": "Legacy import",
+    "imports": "Historical data import",
     "privacy": "Privacy"
   },
   "home": {
-    "title": "Home",
-    "intro": "Your tasks, deadlines and documents to sign, sorted by due date."
+    "title": "What should I do now?",
+    "intro": "Start with what is overdue, then what is due today.",
+    "greeting": "Hello, {name}",
+    "greetingAnonymous": "Hello",
+    "today": "Today is {date}.",
+    "primaryAction": "Open my tasks",
+    "kpi": {
+      "label": "Your deadlines at a glance",
+      "overdue": "Overdue",
+      "overdueHint": "Handle these first",
+      "today": "Today",
+      "todayHint": "To finish before tonight",
+      "week": "This week",
+      "weekHint": "In the next 7 days",
+      "tasks": "Today's tasks",
+      "tasksHint": "Assigned to you or your team",
+      "unknown": "—"
+    },
+    "priorities": {
+      "title": "Where to start",
+      "description": "Your open deadlines, most urgent first.",
+      "overdue": "Overdue",
+      "today": "Today",
+      "week": "This week",
+      "emptyOverdue": "Nothing overdue. Everything is under control.",
+      "emptyToday": "Nothing is due today.",
+      "emptyWeek": "Nothing else planned this week.",
+      "more": "{count, plural, one {# more deadline} other {# more deadlines}}",
+      "seeAll": "See all deadlines",
+      "platform": "Documents and signatures",
+      "dueOn": "Due {date}"
+    },
+    "quick": {
+      "title": "Shortcuts",
+      "description": "The most common tasks, one click away.",
+      "tasks": "See my tasks",
+      "tasksHint": "Today's work queue",
+      "cases": "Handle an adverse reaction",
+      "casesHint": "Individual pharmacovigilance cases",
+      "documents": "Review and sign",
+      "documentsHint": "Documents waiting for you",
+      "search": "Find a file",
+      "searchHint": "By number, product or keyword"
+    },
+    "details": "Your day in detail"
   },
   "session": {
     "expired": {
@@ -1524,5 +1573,22 @@
       "failed_logins": "Repeated failed sign-ins",
       "off_hours_access": "Off-hours access"
     }
+  },
+  "shell": {
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "breadcrumb": "Breadcrumb",
+    "detail": "Details",
+    "brandHome": "BioVigil — home"
+  },
+  "deadline": {
+    "overdue": "Overdue by {days, plural, one {# day} other {# days}}",
+    "overdueToday": "Overdue",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays": "In {days, plural, one {# day} other {# days}}",
+    "sr": "{label}. Due {date}."
   }
 }

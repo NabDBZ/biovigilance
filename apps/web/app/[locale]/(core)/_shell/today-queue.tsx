@@ -1,6 +1,16 @@
 'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@biovigil/ui';
+import {
+  buttonClasses,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  EmptyState,
+  ICON_PROPS,
+} from '@biovigil/ui';
+import { ArrowRight, ListTodo } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ErrorAlert, Loading, useApi } from '../documents/_components/common';
 import { TaskTable } from '../tasks/_components/task-table';
@@ -17,6 +27,7 @@ import type { WidgetProps } from './widget-registry';
 export function TodayQueue(_props: WidgetProps) {
   const t = useTranslations('core.widgets.today');
   const tw = useTranslations('core.work');
+  // Lien simple (pas `i18n/navigation`) : la file est aussi chargée par les tests unitaires du registre.
   const locale = useLocale();
   const { state } = useSession();
   const meId = state.status === 'ready' ? state.me.id : undefined;
@@ -25,7 +36,15 @@ export function TodayQueue(_props: WidgetProps) {
 
   return (
     <Card aria-labelledby="widget-core-today-title" data-widget="core.today">
-      <CardHeader>
+      <CardHeader
+        icon={<ListTodo {...ICON_PROPS} />}
+        actions={
+          <a href={`/${locale}/tasks`} className={buttonClasses('ghost', 'sm')}>
+            {tw('today.seeAll')}
+            <ArrowRight {...ICON_PROPS} />
+          </a>
+        }
+      >
         <CardTitle id="widget-core-today-title">{t('title')}</CardTitle>
         <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
@@ -34,13 +53,22 @@ export function TodayQueue(_props: WidgetProps) {
         {today.error ? <ErrorAlert error={today.error} /> : null}
         {today.data ? (
           tasks.length === 0 ? (
-            <div className="rounded-md border border-dashed border-border-strong bg-muted px-4 py-6 text-center">
-              <p className="font-medium">{t('empty')}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{t('emptyHint')}</p>
-            </div>
+            <EmptyState
+              size="compact"
+              illustration="done"
+              title={t('empty')}
+              description={t('emptyHint')}
+            />
           ) : (
             <>
-              <p className="text-sm font-medium" data-testid="today-overdue-count">
+              <p
+                className={
+                  today.data.overdueCount > 0
+                    ? 'font-semibold text-danger'
+                    : 'text-muted-foreground'
+                }
+                data-testid="today-overdue-count"
+              >
                 {tw('today.overdueCount', { count: today.data.overdueCount })}
               </p>
               <TaskTable
@@ -53,9 +81,6 @@ export function TodayQueue(_props: WidgetProps) {
             </>
           )
         ) : null}
-        <a href={`/${locale}/tasks`} className="text-sm font-medium text-primary-strong underline">
-          {tw('today.seeAll')}
-        </a>
       </CardContent>
     </Card>
   );

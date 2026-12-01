@@ -9,7 +9,11 @@
   "localeSwitcher": {
     "label": "Langue de l'interface",
     "fr": "Français",
-    "en": "English"
+    "en": "English",
+    "short": {
+      "fr": "FR",
+      "en": "EN"
+    }
   },
   "userMenu": {
     "button": "Menu utilisateur : {name}",
@@ -20,7 +24,9 @@
     "loading": "Chargement de la session…",
     "sessionError": "Session indisponible",
     "signIn": "Se connecter",
-    "noRole": "Aucun rôle attribué"
+    "noRole": "Aucun rôle attribué",
+    "roleHeading": "Votre rôle",
+    "accountHeading": "Votre compte"
   },
   "roles": {
     "admin_system": "Administration du système",
@@ -38,16 +44,16 @@
   "nav": {
     "label": "Navigation principale",
     "sections": {
-      "workspace": "Espace de travail",
-      "modules": "Modules",
-      "admin": "Administration"
+      "workspace": "Mon travail",
+      "modules": "Dossiers réglementaires",
+      "admin": "Contrôle et administration"
     },
     "home": "Accueil",
-    "tasks": "File de travail",
+    "tasks": "Mes tâches",
     "deadlines": "Échéances",
     "documents": "Documents",
     "search": "Recherche",
-    "referentials": "Référentiels",
+    "referentials": "Listes de référence",
     "audit": "Piste d'audit",
     "adminUsers": "Utilisateurs et rôles",
     "adminConfig": "Paramètres et indicateurs",
@@ -55,12 +61,55 @@
     "inspection": "Espace inspecteur",
     "adminRetention": "Conservation",
     "adminTemplates": "Gabarits",
-    "imports": "Import antérieur",
+    "imports": "Reprise de l'historique",
     "privacy": "Confidentialité"
   },
   "home": {
-    "title": "Accueil",
-    "intro": "Vos tâches, vos échéances et les documents à signer, triés par échéance."
+    "title": "Que dois-je faire maintenant ?",
+    "intro": "Commencez par ce qui est en retard, puis ce qui arrive aujourd'hui.",
+    "greeting": "Bonjour, {name}",
+    "greetingAnonymous": "Bonjour",
+    "today": "Nous sommes le {date}.",
+    "primaryAction": "Ouvrir mes tâches",
+    "kpi": {
+      "label": "Vos échéances en un coup d’œil",
+      "overdue": "En retard",
+      "overdueHint": "À traiter en premier",
+      "today": "Aujourd'hui",
+      "todayHint": "À terminer avant ce soir",
+      "week": "Cette semaine",
+      "weekHint": "Dans les 7 prochains jours",
+      "tasks": "Tâches du jour",
+      "tasksHint": "Assignées à vous ou à votre équipe",
+      "unknown": "—"
+    },
+    "priorities": {
+      "title": "Par où commencer",
+      "description": "Vos échéances ouvertes, de la plus urgente à la moins urgente.",
+      "overdue": "En retard",
+      "today": "Aujourd'hui",
+      "week": "Cette semaine",
+      "emptyOverdue": "Aucun retard. Tout est sous contrôle.",
+      "emptyToday": "Rien n'arrive à échéance aujourd'hui.",
+      "emptyWeek": "Rien d’autre de prévu cette semaine.",
+      "more": "{count, plural, one {# autre échéance} other {# autres échéances}}",
+      "seeAll": "Voir toutes les échéances",
+      "platform": "Documents et signatures",
+      "dueOn": "Échéance le {date}"
+    },
+    "quick": {
+      "title": "Accès rapides",
+      "description": "Les tâches les plus courantes, en un clic.",
+      "tasks": "Voir mes tâches",
+      "tasksHint": "Votre file de travail du jour",
+      "cases": "Traiter un effet indésirable",
+      "casesHint": "Cas individuels de pharmacovigilance",
+      "documents": "Relire et signer",
+      "documentsHint": "Documents qui attendent votre avis",
+      "search": "Retrouver un dossier",
+      "searchHint": "Par numéro, produit ou mot-clé"
+    },
+    "details": "Le détail de votre journée"
   },
   "session": {
     "expired": {
@@ -1524,5 +1573,22 @@
       "failed_logins": "Échecs de connexion répétés",
       "off_hours_access": "Accès hors des heures de travail"
     }
+  },
+  "shell": {
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "collapse": "Réduire le menu",
+    "expand": "Agrandir le menu",
+    "breadcrumb": "Fil d'Ariane",
+    "detail": "Détail",
+    "brandHome": "BioVigil — accueil"
+  },
+  "deadline": {
+    "overdue": "En retard de {days, plural, one {# jour} other {# jours}}",
+    "overdueToday": "En retard",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "inDays": "Dans {days, plural, one {# jour} other {# jours}}",
+    "sr": "{label}. Échéance le {date}."
   }
 }

@@ -29,7 +29,10 @@ export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {
 
 export function CardHeader({ className, icon, actions, children, ...props }: CardHeaderProps) {
   return (
-    <div className={cn('flex items-start gap-3 p-5 pb-3 sm:p-6 sm:pb-3', className)} {...props}>
+    <div
+      className={cn('flex flex-wrap items-start gap-3 p-5 pb-3 sm:p-6 sm:pb-3', className)}
+      {...props}
+    >
       {icon ? (
         <span
           aria-hidden="true"
@@ -38,7 +41,7 @@ export function CardHeader({ className, icon, actions, children, ...props }: Car
           {icon}
         </span>
       ) : null}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">{children}</div>
+      <div className="flex min-w-[12rem] flex-1 flex-col gap-1">{children}</div>
       {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
     </div>
   );

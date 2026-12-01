@@ -7,8 +7,9 @@ import { Link, usePathname } from '../../../../i18n/navigation';
 import { routing } from '../../../../i18n/routing';
 
 /**
- * Sélecteur de langue : un lien par langue vers la même page, chaque nom de langue écrit dans
- * sa propre langue (attribut `lang`, WCAG 3.1.2) ; la langue courante porte `aria-current`.
+ * Sélecteur de langue en pastille segmentée : abréviation visible (FR / EN), nom complet de la
+ * langue, écrit dans sa propre langue, comme nom accessible (attribut `lang`, WCAG 3.1.2) ; la
+ * langue courante porte `aria-current`.
  */
 export function LocaleSwitcher() {
   const t = useTranslations('core.localeSwitcher');
@@ -16,7 +17,7 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
   return (
     <nav aria-label={t('label')}>
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center rounded-full border border-border bg-canvas p-0.5">
         {routing.locales.map((locale: Locale) => {
           const active = locale === current;
           return (
@@ -29,13 +30,14 @@ export function LocaleSwitcher() {
                 aria-current={active ? 'true' : undefined}
                 data-locale={locale}
                 className={cn(
-                  'inline-flex min-h-8 items-center rounded-md px-2.5 text-sm no-underline',
+                  'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-sm font-semibold no-underline transition-colors',
                   active
-                    ? 'bg-primary-soft font-semibold text-primary-strong'
-                    : 'text-foreground hover:bg-muted',
+                    ? 'bg-primary text-primary-foreground shadow-card'
+                    : 'text-primary-strong hover:bg-primary-soft',
                 )}
               >
-                {t(locale)}
+                <span aria-hidden="true">{t(`short.${locale}`)}</span>
+                <span className="sr-only">{t(locale)}</span>
               </Link>
             </li>
           );

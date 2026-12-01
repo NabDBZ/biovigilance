@@ -55,14 +55,14 @@ async function richCaseList(page: Page) {
   });
 }
 
-async function capture(page: Page, name: string) {
+async function capture(page: Page, name: string, fullPage = true) {
   await expect(page.getByRole('status').filter({ hasText: fr.m1.common.loading })).toHaveCount(0);
   await page.waitForTimeout(400);
   await page.screenshot({
     path: fileURLToPath(
       new URL(`../../../../docs/design/captures/${PREFIX}-${name}.png`, import.meta.url),
     ),
-    fullPage: true,
+    fullPage,
   });
 }
 
@@ -89,5 +89,5 @@ test('capture de la navigation mobile (FR)', async ({ page, baseURL }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const toggle = page.getByTestId('nav-toggle');
   if ((await toggle.count()) > 0) await toggle.click();
-  await capture(page, 'navigation-mobile');
+  await capture(page, 'navigation-mobile', false);
 });
