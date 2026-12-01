@@ -52,6 +52,8 @@ import {
   ImportsApiModule,
   type ImportAdapters,
 } from './m0-core/imports/index.js';
+import { applySecurityHardening, type HardeningOptions } from './m0-core/security/index.js';
+import { PrivacyNoticeModule, type PrivacyMonitor } from './m0-core/platform/privacy-security.js';
 import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
 import { PrismaSearchRecordService } from './m0-core/search-records/index.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
@@ -121,6 +123,10 @@ export interface ApiAppOptions {
    * `false` pour ne pas la monter.
    */
   search?: boolean;
+  /** Surveillance des signaux Loi 25 (liée au bus et aux notifications). */
+  privacy?: PrivacyMonitor;
+  /** Durcissement HTTP : en-têtes, CSRF, limites de débit (`applySecurityHardening`). */
+  hardening?: HardeningOptions;
   /** Adaptateurs de l'import (antivirus, extraction, OCR, MSG) ; doublures par défaut. */
   importAdapters?: ImportAdapters;
 }
@@ -171,6 +177,10 @@ export class AppModule {
             ...(options.now ? { now: options.now } : {}),
           })
         : undefined;
+    options.privacy?.bind({
+      ...(platform ? { platform } : {}),
+      ...(deadlineServices ? { notifications: deadlineServices.notifications } : {}),
+    });
     const deadlineService = options.deadlines ? deadlineServices?.deadlines : undefined;
     const notificationService = options.notifications ? deadlineServices?.notifications : undefined;
     // Signatures : le dépôt lit et invalide les signatures par `EsignService` (lié à la
@@ -301,6 +311,7 @@ export class AppModule {
             ]
           : []),
         ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
+        ...(options.db && services.settings ? [PrivacyNoticeModule.forRoot(options.db)] : []),
         ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
         ...(platform && options.db && options.search !== false ? [SearchApiModule.forRoot()] : []),
         ...(platform && options.db
@@ -344,6 +355,28 @@ export async function createApiApplication(
     { logger: apiLogger(logLevels(options.config)), abortOnError: false },
   );
   app.enableShutdownHooks();
+  if (options.privacy) {
+    // Échecs de connexion : réponses 401/403 des routes d'authentification (aucune valeur lue).
+    const privacy = options.privacy;
+    app
+      .getHttpAdapter()
+      .getInstance()
+      .addHook('onResponse', async (req, reply) => {
+        const path = req.url.split('?')[0] ?? '';
+        if (
+          /\/api\/v1\/m0\/auth\//.test(path) &&
+          (reply.statusCode === 401 || reply.statusCode === 403)
+        ) {
+          privacy.failedLogin();
+        }
+      });
+  }
+  if (options.hardening) {
+    applySecurityHardening(
+      app.getHttpAdapter().getInstance() as unknown as Parameters<typeof applySecurityHardening>[0],
+      options.hardening,
+    );
+  }
   // CORS avec témoins pour les seules origines admises (application web sur une autre origine).
   const origins = new Set(corsOrigins(options.config));
   if (origins.size > 0) {

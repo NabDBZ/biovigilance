@@ -38,13 +38,16 @@ import {
   type ApiModuleRegistration,
 } from '../../app.module.js';
 import { identityProviderFromConfig } from '../auth/index.js';
-import { loadApiConfig, type ApiConfig } from '../core.module/index.js';
+import { corsOrigins, loadApiConfig, type ApiConfig } from '../core.module/index.js';
 import { ManifestRegistry } from '../manifest-loader/index.js';
 import { createPlatformServices } from './index.js';
 import { M0_MANIFEST } from './m0-manifest.js';
 import { businessModules } from '../../modules/index.js';
 import { connectionFromUrl, createModuleConsumers } from '@biovigil/events';
 import type { PlatformServices } from './index.js';
+import { PrivacyMonitor, reportingRenderer } from './privacy-security.js';
+import { seedPrivacyRetentionClasses } from '../privacy/seed.js';
+import type { HardeningOptions } from '../security/hardening.js';
 
 /** API assemblée. */
 export interface ApiRuntime {
@@ -64,6 +67,27 @@ export interface AssembleApiOptions {
   /** `false` : ne monte pas les modules métier du registre (tests de la coquille). */
   businessModules?: boolean;
   logger?: Pick<Logger, 'log' | 'warn'>;
+}
+
+/**
+ * Durcissement HTTP (`API_HARDENING=on|off`, défaut : actif en production seulement). Le secret
+ * CSRF (`API_CSRF_SECRET`, 32 caractères minimum) est exigé lorsqu'il est actif.
+ * Écart connu : le jeton CSRF des sessions à témoin n'a pas encore de route d'émission côté
+ * contrat (`2026-12-01-m0-confidentialite-montage`, suite) : hors production, le durcissement
+ * reste désactivé par défaut pour ne pas refuser les écritures de l'application web.
+ */
+export function hardeningFromEnv(
+  config: ApiConfig,
+  env: Record<string, string | undefined>,
+): HardeningOptions | undefined {
+  const on = (env.API_HARDENING ?? (config.NODE_ENV === 'production' ? 'on' : 'off')) === 'on';
+  if (!on) return undefined;
+  const secret = env.API_CSRF_SECRET ?? '';
+  if (secret.length < 32) throw new Error('API_CSRF_SECRET (32 caractères minimum) requis');
+  return {
+    allowedOrigins: [new URL(config.WEB_BASE_URL).origin, ...corsOrigins(config)],
+    csrfSecret: new TextEncoder().encode(secret),
+  };
 }
 
 /** Page de retour de la réauthentification de signature. */
@@ -170,6 +194,8 @@ export async function assembleApi(
     // local WORM simulé possible (`STORAGE_DRIVER=local`). En production, le fournisseur de KEK
     // du coffre de clés n'est pas encore livré : services non montés (valeur prudente).
     const created: { platform?: PlatformServices } = {};
+    const privacy = new PrivacyMonitor();
+    await seedPrivacyRetentionClasses(db);
     const platform = production
       ? undefined
       : (() => {
@@ -183,13 +209,17 @@ export async function assembleApi(
               keyProvider: security.keyProvider,
               blindIndexKey: security.blindIndexKey,
               objectBackend: createObjectBackend(storage),
+              onAudit: privacy.onAudit,
             }));
         })();
     if (!platform) logger.warn('services de plateforme non montés (coffre de clés à livrer)');
     // Moteur PDF/A : `PDF_RENDERER=libreoffice` en développement, Gotenberg ailleurs.
     let renderer: PdfRenderer | undefined;
     try {
-      renderer = createPdfRenderer(loadPdfRendererConfig(env));
+      renderer = reportingRenderer(
+        createPdfRenderer(loadPdfRendererConfig(env)),
+        () => created.platform,
+      );
     } catch (error) {
       if (!(error instanceof ConfigError)) throw error;
       logger.warn('moteur PDF/A non configuré : aucun passage à « signed »');
@@ -198,10 +228,13 @@ export async function assembleApi(
       options.identityProvider ?? devIdentityProvider(config) ?? identityProviderFromConfig(config);
     const esign = platform ? esignOptions(config, provider, redis) : undefined;
     if (platform && !esign) logger.warn('signatures électroniques non montées (OIDC à configurer)');
+    const hardening = hardeningFromEnv(config, env);
     const app = await createApiApplication({
       config,
       modules,
       db,
+      privacy,
+      ...(hardening ? { hardening } : {}),
       ...(platform ? { platform } : {}),
       ...(renderer ? { documents: { renderer } } : {}),
       ...(esign ? { esign } : {}),

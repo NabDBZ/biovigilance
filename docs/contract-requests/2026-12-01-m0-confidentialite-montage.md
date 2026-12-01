@@ -22,5 +22,5 @@ Ajouts seulement ; aucune route existante modifiée.
 
 ## Décision (rempli par l'arbitre M0)
 
-- **Décision** :
+- **Décision** : acceptée par l'orchestrateur (2026-12-01) ; montée par INT-04 (`platform/privacy-security.ts`). Durcissement HTTP : actif en production ; jeton CSRF des sessions à témoin sans route d'émission (suite).
 - **Version publiée** :

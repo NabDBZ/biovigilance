@@ -55,7 +55,8 @@
     "inspection": "Inspector workspace",
     "adminRetention": "Retention",
     "adminTemplates": "Templates",
-    "imports": "Legacy import"
+    "imports": "Legacy import",
+    "privacy": "Privacy"
   },
   "home": {
     "title": "Home",
@@ -768,6 +769,10 @@
       "daily_digest": {
         "subject": "BioVigil: {count} notification(s)",
         "body": "Daily digest: {count} pending notification(s)."
+      },
+      "privacy_signal": {
+        "subject": "Privacy signal",
+        "body": "A privacy signal \"{signal}\" was detected ({count} occurrence(s) in {window} min). Open the assessment task."
       }
     },
     "email": {
@@ -1512,6 +1517,12 @@
     "name": "Name",
     "contact": "Contact",
     "notConfigured": "The person in charge of the protection of personal information has not yet been designated in BioVigil. Contact the system administration.",
-    "intro": "Personal information is encrypted at rest, masked by default and kept in Canada. Any access or rectification request goes to the person below."
+    "intro": "Personal information is encrypted at rest, masked by default and kept in Canada. Any access or rectification request goes to the person below.",
+    "signals": {
+      "mass_unmask": "Mass unmasking",
+      "mass_export": "Mass export",
+      "failed_logins": "Repeated failed sign-ins",
+      "off_hours_access": "Off-hours access"
+    }
   }
 }

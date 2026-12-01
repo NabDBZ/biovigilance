@@ -55,7 +55,8 @@
     "inspection": "Espace inspecteur",
     "adminRetention": "Conservation",
     "adminTemplates": "Gabarits",
-    "imports": "Import antérieur"
+    "imports": "Import antérieur",
+    "privacy": "Confidentialité"
   },
   "home": {
     "title": "Accueil",
@@ -768,6 +769,10 @@
       "daily_digest": {
         "subject": "BioVigil : {count} notification(s)",
         "body": "Résumé quotidien : {count} notification(s) en attente."
+      },
+      "privacy_signal": {
+        "subject": "Signal de confidentialité",
+        "body": "Un signal de confidentialité « {signal} » a été détecté ({count} occurrence(s) en {window} min). Ouvrez la tâche d'évaluation."
       }
     },
     "email": {
@@ -1512,6 +1517,12 @@
     "name": "Nom",
     "contact": "Coordonnées",
     "notConfigured": "Le responsable de la protection des renseignements personnels n’est pas encore désigné dans BioVigil. Communiquez avec l’administration du système.",
-    "intro": "Les renseignements personnels sont chiffrés au repos, masqués par défaut et conservés au Canada. Toute demande d’accès ou de rectification s’adresse à la personne ci-dessous."
+    "intro": "Les renseignements personnels sont chiffrés au repos, masqués par défaut et conservés au Canada. Toute demande d’accès ou de rectification s’adresse à la personne ci-dessous.",
+    "signals": {
+      "mass_unmask": "Démasquages massifs",
+      "mass_export": "Exports massifs",
+      "failed_logins": "Échecs de connexion répétés",
+      "off_hours_access": "Accès hors des heures de travail"
+    }
   }
 }

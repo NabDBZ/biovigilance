@@ -18,6 +18,7 @@ import {
   defineManifest,
   type BiovigilModuleManifest,
   type EntityTypeDef,
+  type NotificationTemplateDef,
   type UUID,
 } from '@biovigil/contracts';
 import { STORED_FILE_ENTITY_TYPE } from '@biovigil/documents/storage';
@@ -117,6 +118,16 @@ export const M0_DEADLINE_RULES: readonly DeadlineRuleDef[] = CORE_DEADLINE_RULES
     : rule,
 );
 
+/** Signal Loi 25 au responsable de la protection des RP (aucune PII : code du signal et comptes). */
+export const CORE_PRIVACY_SIGNAL: NotificationTemplateDef = {
+  code: 'core.privacy_signal',
+  module: 'm0',
+  channels: ['in_app', 'email'],
+  params: { signal: 'enum', count: 'count', window: 'count' },
+  subjectKey: 'core.notifications.templates.privacy_signal.subject',
+  bodyKey: 'core.notifications.templates.privacy_signal.body',
+};
+
 /** Manifeste de M0. */
 export const M0_MANIFEST: BiovigilModuleManifest = defineManifest({
   module: 'm0',
@@ -126,5 +137,5 @@ export const M0_MANIFEST: BiovigilModuleManifest = defineManifest({
   deadlineRules: [...M0_DEADLINE_RULES],
   events: [...CORE_EVENTS],
   taskTypes: [...CORE_TASK_TYPES],
-  notificationTemplates: [...CORE_NOTIFICATION_TEMPLATES],
+  notificationTemplates: [...CORE_NOTIFICATION_TEMPLATES, CORE_PRIVACY_SIGNAL],
 });
