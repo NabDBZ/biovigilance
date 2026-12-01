@@ -1,5 +1,20 @@
 # Changelog — @biovigil/web
 
+## Non publié — Refonte visuelle (phase 1) « L'Officine lumineuse »
+
+- Polices auto-hébergées (`app/fonts.ts`, next/font/local, OFL) ; thème de `@biovigil/ui`.
+- Coquille : en-tête de marque (pictogramme « goutte vigilante »), barre latérale sombre par tâches
+  avec icônes, repliable (bureau) et en tiroir (mobile, Échap), recherche, langue FR/EN segmentée,
+  menu utilisateur avec rôle en clair, fil d'Ariane (`_shell/shell-frame.tsx`,
+  `shell-breadcrumb.tsx`, `nav-icons.tsx`). Permissions et routes inchangées.
+- Accueil « Que dois-je faire maintenant ? » (`_home/home-overview.tsx`) : salutation, tuiles
+  d'indicateurs, bloc « En retard / Aujourd'hui / Cette semaine », accès rapides ; grille des
+  widgets conservée (`_widgets/widgets.tsx` non modifié).
+- M1 : sous-navigation à onglets, liste des cas et poste de travail redessinés (puces d'état et
+  d'échéance, avancement en étapes, bulles « ? »), état vide illustré.
+- Tests : `shell.spec.ts` (tiroir mobile, menu replié, menu utilisateur ciblé par son nom),
+  `design-captures.spec.ts` (captures à la demande).
+
 ## Non publié — M8-12 à M8-14 Écrans de statistiques
 
 - Groupe `(stats)/stats` : E1 produits, E2 protocoles, E3 conformité (bandeau de filtres commun,
