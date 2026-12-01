@@ -233,6 +233,18 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/m0/tracabilite.acceptance.test.ts::it::@REQ-M0-002 Scénario: Traçabilité des exigences",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/tracabilite.feature::Scénario: Traçabilité des exigences",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "tools/contracts/test/contract-diff.test.ts::it::@REQ-M0-002 un changement incompatible simulé fait échouer la barrière sans version majeure",
           "type": "unit",
           "executable": true,
@@ -19492,6 +19504,24 @@
       "filePath": "apps/api/tests/acceptance/m0/securite.feature",
       "title": "Scénario: Tests d'autorisation négatifs automatisés",
       "reqCodes": ["REQ-M0-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/tracabilite.acceptance.test.ts::it::@REQ-M0-002 Scénario: Traçabilité des exigences",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/tracabilite.acceptance.test.ts",
+      "title": "@REQ-M0-002 Scénario: Traçabilité des exigences",
+      "reqCodes": ["REQ-M0-002"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/tracabilite.feature::Scénario: Traçabilité des exigences",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/tracabilite.feature",
+      "title": "Scénario: Traçabilité des exigences",
+      "reqCodes": ["REQ-M0-002"]
     },
     {
       "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-015 @REQ-M1-040 Scénario: un amendement n’ouvre pas de nouveau jour 0",
