@@ -59,13 +59,13 @@ export function deemedReceiptPreview(now: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Condensé abrégé (16 premiers caractères). */
+const shortHash = (h: string) => `${h.slice(0, 16)}…`;
+
 /** Longueur du chemin et du nom, avec les plafonds de Santé Canada (200 et 64). */
 function PathLength({ path, name }: { path: string; name: string }) {
-  return (
-    <span className="tabular-nums">
-      {path.length}/200 · {name.length}/64
-    </span>
-  );
+  const lengths = `${path.length}/200 · ${name.length}/64`;
+  return <span className="tabular-nums">{lengths}</span>;
 }
 
 /** Écran « Paquet » : assembleur, rapport de validation, signature et envoi. */
@@ -230,7 +230,7 @@ export function PackageScreen({ id }: { id: string }) {
                   </TableCell>
                   <TableCell>{f.bytes}</TableCell>
                   <TableCell className="break-all font-mono text-xs">
-                    {f.sha256.slice(0, 16)}…
+                    {shortHash(f.sha256)}
                   </TableCell>
                   <TableCell>
                     {f.pdfVersion

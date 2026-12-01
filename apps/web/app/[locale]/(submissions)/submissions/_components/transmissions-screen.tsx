@@ -3,7 +3,6 @@
 import { SUBMISSION_AUTHORITIES, SUBMISSION_CHANNELS } from '@biovigil/contracts';
 import { M6_TRANSMISSION_STATUSES } from '@biovigil/contracts/m6';
 import {
-  Button,
   Table,
   TableBody,
   TableCaption,
