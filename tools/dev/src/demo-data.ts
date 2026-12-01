@@ -118,6 +118,17 @@ const SUPPLY_ROLES = ['qa', 'regulatory_affairs', 'qp_rsd', 'pv_head'];
 export const DEMO_STEPS: readonly DemoStep[] = [
   {
     module: 'M0',
+    label: 'vérification de la chaîne d’audit',
+    // Alimente l'indicateur « dernière vérification » de l'accueil de l'AQ (résultat réel, calculé).
+    present: (db) => any(db.auditEvent.count({ where: { action: 'verify_chain' } })),
+    async run(api) {
+      const role = await api.who('core.audit.verify_chain', ['qa', 'admin_system']);
+      await api.ok(role, 'POST', '/m0/audit-chain/verify', {});
+      return 1;
+    },
+  },
+  {
+    module: 'M0',
     label: 'documents',
     present: (db) => any(db.document.count({ where: { title: { startsWith: DEMO_MARK } } })),
     async run(api) {

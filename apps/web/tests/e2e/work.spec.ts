@@ -161,7 +161,11 @@ test('accueil par rôle : indicateurs AQ et documents à signer pour l’AQ, pas
   const qa = page.getByRole('region', { name: fr.widgets.qa.title });
   await expect(qa).toBeVisible();
   await expect(qa.getByTestId('qa-pending-signatures')).toHaveText(/^\d+$/);
-  await expect(qa.getByTestId('qa-chain')).toHaveText(fr.widgets.qa.unavailable);
+  await expect(qa.getByTestId('qa-chain')).not.toHaveText(fr.widgets.qa.unavailable);
+  await expect(qa.getByTestId('qa-chain')).not.toHaveText(fr.widgets.qa.never);
+  await expect(qa.getByTestId('qa-restore')).toHaveText(/^\d+ jours?$/);
+  await expect(qa.getByTestId('qa-imports')).toHaveText(/^\d+$/);
+  await expect(qa.getByTestId('qa-chain-failed')).toHaveCount(0);
   const toSign = page.getByRole('region', { name: fr.widgets.toSign.title });
   await expect(toSign.getByTestId('to-sign-list')).toContainText('Synthetic internal memo');
   await expect(page.getByRole('region', { name: fr.widgets.notifications.title })).toBeVisible();
@@ -171,3 +175,25 @@ test('accueil par rôle : indicateurs AQ et documents à signer pour l’AQ, pas
   await expect(page.getByRole('region', { name: fr.widgets.recent.title })).toBeVisible();
   await expect(page.getByRole('region', { name: fr.widgets.qa.title })).toHaveCount(0);
 });
+
+for (const locale of ['fr', 'en'] as const) {
+  test(`indicateurs AQ : « jamais effectuée » et échec visible (${locale})`, async ({ page }) => {
+    const msg = locale === 'fr' ? fr : en;
+    await page.route('**/api/v1/m0/qa-indicators', (route) =>
+      route.fulfill({
+        json: {
+          lastChainVerification: { at: '2026-11-30T07:00:00.000Z', ok: false },
+          lastRestoreTest: null,
+          pendingImportItems: 3,
+        },
+      }),
+    );
+    await actAs(page.context(), 'reviewer');
+    await page.goto(`/${locale}`);
+    const qa = page.getByRole('region', { name: msg.widgets.qa.title });
+    await expect(qa.getByTestId('qa-chain-failed')).toHaveText(msg.widgets.qa.failed);
+    await expect(qa.getByTestId('qa-restore')).toHaveText(msg.widgets.qa.never);
+    await expect(qa.getByTestId('qa-imports')).toHaveText('3');
+    await expectNoAxeViolations(page);
+  });
+}

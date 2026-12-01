@@ -19,6 +19,7 @@ import {
   complianceRate,
   dueWithin,
   overdueByModule,
+  daysSince,
   pendingSignaturesOlderThan,
 } from './indicators';
 
@@ -186,13 +187,29 @@ export function RecentDocumentsWidget(_props: WidgetProps) {
   );
 }
 
-function Indicator({ label, value, testId }: { label: string; value: string; testId: string }) {
+function Indicator({
+  label,
+  value,
+  testId,
+  failed,
+}: {
+  label: string;
+  value: string;
+  testId: string;
+  /** Libellé d'échec : rendu visible (texte, pas seulement la couleur) quand le contrôle a échoué. */
+  failed?: string | undefined;
+}) {
   return (
-    <div className="rounded-md border border-border p-3">
+    <div className={`rounded-md border p-3 ${failed ? 'border-danger' : 'border-border'}`}>
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="mt-1 text-xl font-semibold" data-testid={testId}>
         {value}
       </dd>
+      {failed ? (
+        <dd className="mt-1 text-sm font-semibold text-danger" data-testid={`${testId}-failed`}>
+          {failed}
+        </dd>
+      ) : null}
     </div>
   );
 }
@@ -203,6 +220,8 @@ export function QaIndicatorsWidget({ now }: WidgetProps) {
   const tm = useTranslations('core.work.modules');
   const locale = useLocale();
   const deadlines = useApi(() => workApi.deadlines({ status: ['open', 'met', 'missed'] }), []);
+  const qa = useApi(() => workApi.qaIndicators(), []);
+  const formatDateTime = useDateTime();
   const items = deadlines.data?.items ?? [];
   const percent = (r: ReturnType<typeof complianceRate>) =>
     r
@@ -234,10 +253,37 @@ export function QaIndicatorsWidget({ now }: WidgetProps) {
               value={String(pendingSignaturesOlderThan(items, now, 3))}
               testId="qa-pending-signatures"
             />
-            <Indicator label={t('chain')} value={t('unavailable')} testId="qa-chain" />
-            <Indicator label={t('restore')} value={t('unavailable')} testId="qa-restore" />
-            <Indicator label={t('imports')} value={t('unavailable')} testId="qa-imports" />
+            <Indicator
+              label={t('chain')}
+              value={
+                qa.data
+                  ? qa.data.lastChainVerification
+                    ? formatDateTime(qa.data.lastChainVerification.at)
+                    : t('never')
+                  : t('unavailable')
+              }
+              failed={qa.data?.lastChainVerification?.ok === false ? t('failed') : undefined}
+              testId="qa-chain"
+            />
+            <Indicator
+              label={t('restore')}
+              value={
+                qa.data
+                  ? qa.data.lastRestoreTest
+                    ? t('restoreDays', { days: daysSince(qa.data.lastRestoreTest.at, now) })
+                    : t('never')
+                  : t('unavailable')
+              }
+              failed={qa.data?.lastRestoreTest?.ok === false ? t('failed') : undefined}
+              testId="qa-restore"
+            />
+            <Indicator
+              label={t('imports')}
+              value={qa.data ? String(qa.data.pendingImportItems) : t('unavailable')}
+              testId="qa-imports"
+            />
           </dl>
+          {qa.error ? <ErrorAlert error={qa.error} /> : null}
           <div>
             <h3 className="text-sm font-semibold">{t('overdueByModule')}</h3>
             {overdue.length === 0 ? (
@@ -252,7 +298,6 @@ export function QaIndicatorsWidget({ now }: WidgetProps) {
               </ul>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">{t('unavailableHint')}</p>
         </>
       ) : null}
     </WidgetCard>

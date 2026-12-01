@@ -17,7 +17,12 @@ describe('API REST M0 — endpoints ajoutés (M0-25, M0-42, M0-46)', () => {
       for (const e of r.events ?? []) expect(events.has(e), e).toBe(true);
     }
     expect(added.map((r) => r.operationId)).toEqual(
-      expect.arrayContaining(['todayTasks', 'createTask', 'completeEsignReauth']),
+      expect.arrayContaining([
+        'todayTasks',
+        'createTask',
+        'completeEsignReauth',
+        'getQaIndicators',
+      ]),
     );
   });
 
@@ -27,6 +32,7 @@ describe('API REST M0 — endpoints ajoutés (M0-25, M0-42, M0-46)', () => {
       version: '0.0.0',
     }) as unknown as { paths: Record<string, unknown> };
     expect(doc.paths['/api/v1/m0/tasks/today']).toBeDefined();
+    expect(doc.paths['/api/v1/m0/qa-indicators']).toBeDefined();
     expect(doc.paths['/api/v1/m0/esign/reauth/complete']).toBeDefined();
   });
 

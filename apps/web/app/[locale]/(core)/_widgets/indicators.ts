@@ -99,3 +99,9 @@ export function pendingSignaturesOlderThan(
       (today - Date.parse(`${d.day0}T00:00:00Z`)) / DAY_MS > days,
   ).length;
 }
+
+/** Jours entiers écoulés entre `iso` et `now` (0 si dans le futur ou illisible). */
+export function daysSince(iso: string, now: Date): number {
+  const ms = now.getTime() - Date.parse(iso);
+  return Number.isFinite(ms) && ms > 0 ? Math.floor(ms / DAY_MS) : 0;
+}
