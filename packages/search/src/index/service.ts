@@ -98,6 +98,23 @@ export interface CompiledQuery {
   headlineQuery: string | null;
 }
 
+/**
+ * Requête par préfixe (`to_tsquery`) d'un texte sans opérateur de recherche : chaque mot devient
+ * `mot:*`, reliés par `&`. « SYNTH » trouve alors « SYNTHÉTIQUE » (la saisie au fil de l'eau de
+ * la recherche globale), en plus de la correspondance par mots entiers de `websearch_to_tsquery`.
+ * La casse et les accents sont traités par les configurations `biovigil_fr`/`biovigil_en`
+ * (`unaccent`, minuscules). Seuls des lettres et des chiffres sont gardés : la chaîne produite
+ * ne peut pas contenir de syntaxe `tsquery`. `null` si le texte utilise la syntaxe avancée
+ * (guillemets, `OR`, exclusion) ou ne contient aucun mot.
+ */
+export function prefixTsQuery(q: string): string | null {
+  if (/["]/.test(q) || /(^|\s)-\S/.test(q) || /(^|\s)OR(\s|$)/.test(q)) return null;
+  // Un mot d'une lettre (« l' », « d' ») ne sert pas de préfixe : il couvrirait tout l'index.
+  const words = (q.match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length >= 2);
+  if (words.length === 0) return null;
+  return words.map((w) => `${w}:*`).join(' & ');
+}
+
 /** Compile les filtres d'une {@link SearchQuery} et l'ACL en SQL paramétré. */
 export function compileQuery(query: SearchQuery, groups: readonly AllowedGroup[]): CompiledQuery {
   const params: unknown[] = [];
@@ -125,8 +142,15 @@ export function compileQuery(query: SearchQuery, groups: readonly AllowedGroup[]
   const q = query.q?.trim();
   if (!q) return { where: where.join(' AND '), params, rank: '0::float8', headlineQuery: null };
   const qp = p(q);
-  const fr = `websearch_to_tsquery('biovigil_fr'::regconfig, ${qp})`;
-  const en = `websearch_to_tsquery('biovigil_en'::regconfig, ${qp})`;
+  const prefix = prefixTsQuery(q);
+  const pp = prefix === null ? null : p(prefix);
+  // Mots entiers (syntaxe `websearch`) ou, sans syntaxe avancée, préfixes de chaque mot.
+  const tsq = (cfg: string) =>
+    pp === null
+      ? `websearch_to_tsquery('${cfg}'::regconfig, ${qp})`
+      : `(websearch_to_tsquery('${cfg}'::regconfig, ${qp}) || to_tsquery('${cfg}'::regconfig, ${pp}))`;
+  const fr = tsq('biovigil_fr');
+  const en = tsq('biovigil_en');
   if (lang === 'fr') {
     where.push(`e.tsv_fr @@ ${fr}`);
     return {
