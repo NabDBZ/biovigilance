@@ -1,5 +1,9 @@
 # Changelog — @biovigil/worker
 
+## Non publié — M0-52 : sauvegarde et restauration
+
+- `src/m0-core/restore-test/` (test de restauration, rapport `TPL-CORE-RESTORE-TEST`, RPO/RTO) et `src/m0-core/archive-readability/` (REQ-M0-046) ; scripts `infra/backup/*.sh`.
+
 ## Non publié — INT-FINAL : M6 dans `WORKER_MODULES`
 
 - `modules/m6.ts` : repli (5 min), rapprochement de la veille (dès 06 h HE), veille des versions

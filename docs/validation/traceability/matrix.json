@@ -72,30 +72,30 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 327,
+    "covered": 330,
     "failing": 0,
-    "uncovered": 21,
+    "uncovered": 18,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 15,
-    "confirmedWithAnyTest": 305,
-    "confirmedWithExecutableTest": 305
+    "derogated": 12,
+    "confirmedWithAnyTest": 308,
+    "confirmedWithExecutableTest": 308
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 50,
+      "covered": 53,
       "failing": 0,
-      "uncovered": 16,
+      "uncovered": 13,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 15,
-      "confirmedWithAnyTest": 47,
-      "confirmedWithExecutableTest": 47
+      "derogated": 12,
+      "confirmedWithAnyTest": 50,
+      "confirmedWithExecutableTest": 50
     },
     "m1": {
       "reqTotal": 43,
@@ -2290,9 +2290,16 @@
       "sourceUrl": "[A11] ; [BPV-R]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-045",
@@ -2305,9 +2312,22 @@
       "sourceUrl": "[PICS]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-045 une archive altérée ou une base cible hors périmètre est refusée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-046",
@@ -2320,9 +2340,22 @@
       "sourceUrl": "[A11]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 hachage divergent, lecture impossible ou PDF/A invalide : échec signalé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 échantillon de PDF/A de plus de 12 mois : rouvert, revalidé, comparé au hachage",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-047",
@@ -24811,6 +24844,24 @@
       "reqCodes": ["REQ-M3-007"]
     },
     {
+      "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 hachage divergent, lecture impossible ou PDF/A invalide : échec signalé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/archive-readability.test.ts",
+      "title": "@REQ-M0-046 hachage divergent, lecture impossible ou PDF/A invalide : échec signalé",
+      "reqCodes": ["REQ-M0-046"]
+    },
+    {
+      "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 échantillon de PDF/A de plus de 12 mois : rouvert, revalidé, comparé au hachage",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/archive-readability.test.ts",
+      "title": "@REQ-M0-046 échantillon de PDF/A de plus de 12 mois : rouvert, revalidé, comparé au hachage",
+      "reqCodes": ["REQ-M0-046"]
+    },
+    {
       "key": "apps/worker/test/audit.test.ts::it::REQ-M0-022 : AUDIT_JOBS enregistrées ; manquement audité ; ancrage WORM puis vérification",
       "type": "unit",
       "executable": true,
@@ -25160,6 +25211,24 @@
       "filePath": "apps/worker/test/m8-pull.test.ts",
       "title": "REQ-M8-012 : même asOf, même lecture réussie : pas de rejeu",
       "reqCodes": ["REQ-M8-012"]
+    },
+    {
+      "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/restore-test.test.ts",
+      "title": "@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+      "reqCodes": ["REQ-M0-044", "REQ-M0-045"]
+    },
+    {
+      "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-045 une archive altérée ou une base cible hors périmètre est refusée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/restore-test.test.ts",
+      "title": "@REQ-M0-045 une archive altérée ou une base cible hors périmètre est refusée",
+      "reqCodes": ["REQ-M0-045"]
     },
     {
       "key": "apps/worker/test/worker.test.ts::it::REQ-M0-064 : manquement détecté, événement relayé, arrêt propre sur SIGTERM",
