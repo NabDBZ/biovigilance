@@ -131,6 +131,19 @@ export const SERVICE_ACCOUNTS = [
 ] as const;
 /** Nœud de classement des messages E2B déposés par M1. */
 export const E2B_CLASSIFICATION_CODE = 'PV-04-E2B';
+
+/** Nœuds de classement des documents générés par les modules (code, titre FR, titre EN). */
+export const MODULE_CLASSIFICATIONS: readonly (readonly [string, string, string])[] = [
+  ['PV-M2-REPORTS', 'Rapports périodiques (RSA, RSSP)', 'Periodic reports (ASR, PSUR)'],
+  ['PV-M2-NOTICES', 'Avis de changement important', 'Significant change notices'],
+  ['PV-M2-MEETINGS', 'Réunions d’innocuité', 'Safety meetings'],
+  ['PV-M2-RMP', 'Plans de gestion des risques', 'Risk management plans'],
+  ['PV-M2-HPRC', 'Communications aux professionnels', 'Health professional communications'],
+  ['PV-M2-INSPECTION', 'Dossiers d’inspection de M2', 'M2 inspection files'],
+  ['PV-M3-LITERATURE', 'Veille bibliographique', 'Literature monitoring'],
+  ['RA-M5-LEGACY', 'Documents réglementaires antérieurs', 'Legacy regulatory documents'],
+  ['M5-REPORT-MONTHLY', 'Rapports mensuels d’homologation', 'Monthly registration reports'],
+];
 const ISSUER = 'urn:biovigil:internal';
 
 /** Amorce le jeu commun (idempotent). */
@@ -215,6 +228,22 @@ export async function seedSyntheticCross(prisma: PrismaClient): Promise<void> {
         defaultConfidentiality: 'confidential',
       },
     });
+    // INT-FINAL : nœuds de classement des documents générés par M2, M3 et M5 (sans eux, le dépôt
+    // documentaire refuse `classificationUnknown` sur la pile réelle). Conservation la plus longue
+    // (25 ans, valeur prudente) tant que leur classe n'est pas fixée par le plan de classement.
+    for (const [code, titleFr, titleEn] of MODULE_CLASSIFICATIONS) {
+      await tx.classificationNode.upsert({
+        where: { code },
+        update: {},
+        create: {
+          code,
+          titleFr,
+          titleEn,
+          defaultRetentionClass: 'PV_RECORDS_25Y',
+          defaultConfidentiality: 'confidential',
+        },
+      });
+    }
     // M4 (INT-03) : classe de conservation, nœud de classement et licence RSD d'installation.
     await tx.retentionClass.upsert({
       where: { code: M4_RETENTION_CLASS },

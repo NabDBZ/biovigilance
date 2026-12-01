@@ -39,11 +39,36 @@ Variante complète (copie prélancement transmise → `ready_to_launch` → lanc
 (INT-05) ; la création automatique de l'incident depuis le cas M1 est couverte en mémoire
 (`rsd-incidents.acceptance.test.ts`, jalon D4) et reste `todo` sur la pile réelle.
 
-## D5 — RSA compilé depuis M1 et M3, signé PSQ (⚠️ bloqué)
+## D5 — RSA compilé depuis M1 et M3, signé PSQ (✅ pile réelle, INT-FINAL 2026-11-30)
 
-M3 est monté dans l'API réelle. La compilation du RSA par M2 est refusée au montage (« API agrégée
-de M1 non servie (`M2_M1_BASE_URL` absent) ») : M1 ne sert pas `GET /api/v1/m1/aggregate/cases`.
-Aucune démonstration contournée ; `todo` dans le test.
+Cause du blocage : M2 n'était pas relié à l'API agrégée de M1 (`M2_M1_BASE_URL` absent), alors que
+M1 la sert désormais (`GET /api/v1/m1/aggregate/cases`). Débloqué sans contournement :
+
+| # | Étape | Acteur | Résultat |
+|---|---|---|---|
+| 1 | Date de référence (IBD, pièce téléversée) et calendrier annuel (DLP passée) | `pv_specialist` | ✅ |
+| 2 | Approbation signée du calendrier (OIDC frais) | `pv_head` | ✅ rapport `BIO-ASR` créé |
+| 3 | Cycle `asr_tick` (compte de service `svc_m2_safety`) | M2 | ✅ `data_locked`, échéance 70 j programmée |
+| 4 | Activation signée du MedDRA fictif 29.1 ; `icsr.meddra_version.activated` → M2 | `pv_head` | ✅ |
+| 5 | Compilation : API agrégée de M1 **par HTTP** (`M2_M1_BASE_URL`, jeton `svc_m2_safety`, `asOf`) et synthèse de M3 en processus | `pv_specialist` | ✅ instantané haché (`m1Query`, `literatureSummary`) |
+| 6 | Document `TPL-M2-ASR-CA` (classement `PV-M2-REPORTS`), conclusion « aucun changement important » | `pv_specialist` | ✅ |
+| 7 | Signatures `authored`, `reviewed` (PSQ `medical_reviewer`), `approved` (PSQ `pv_head`) | 3 rôles | ✅ |
+| 8 | Rendu PDF/A (LibreOffice) → `signed` → consommateur `m2.document_status` | M0 → M2 | ✅ RSA `final`, `M2_HC_ASR_FINALIZE_70D` `met` |
+
+Écarts corrigés pour y parvenir (pile réelle seulement) :
+
+- `dev:all` et le banc injectent `M2_M1_BASE_URL` et `M2_SERVICE_TOKEN` ;
+- nœuds de classement des documents de M2, M3 et M5 ajoutés au jeu `synthetic-cross` ;
+- `@biovigil/documents` : un rôle non privilégié n'attend pas de seconde approbation pour signer
+  (l'auteur `pv_specialist` était refusé `notAssignedSigner`) ;
+- M2 : le consommateur déclaré `m2.document_status` n'existait pas ; le RSA restait `in_review`
+  quand le PDF/A est signé de façon asynchrone ;
+- M6 (D3, D4) : échéance `M6_PORTAL_PROOF` sans preuve du jour 0 et jour 0 en UTC
+  (`day0_mismatch` entre 0 h et 5 h UTC) ; corrigés.
+
+Limite : le RSA de la démo compile 0 cas (aucun cas M1 verrouillé dans la période) ; la lecture par
+l'API de M1 est prouvée par `m1Query`. La transmission du RSA à M6 exige une demande de Santé
+Canada (REQ-M2-005) : hors du scénario.
 
 ## Écarts constatés et corrigés par ce lot (pile réelle seulement)
 

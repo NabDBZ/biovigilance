@@ -4939,6 +4939,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/contracts/test/m2/deadlines.test.ts::describe::REQ-M2-001 REQ-M2-002 computePeriods : périodes sans écart",
           "type": "unit",
           "executable": true,
@@ -4954,6 +4960,12 @@
           "key": "packages/contracts/test/m2/events.test.ts::it::REQ-M2-001 calendrier : justification obligatoire si l’ancre n’est pas l’IBD",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d5.feature::Scénario: D5 — RSA compilé et signé par le PSQ",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         }
       ]
@@ -5210,6 +5222,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m2/rsa.feature::Scénario: RSA compilé depuis M1 et M3, conclusion sur le changement important, signé PSQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d5.feature::Scénario: D5 — RSA compilé et signé par le PSQ",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -5640,6 +5664,18 @@
         },
         {
           "key": "apps/api/tests/acceptance/m2/rsa.feature::Scénario: RSA compilé depuis M1 et M3, conclusion sur le changement important, signé PSQ",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tests/e2e-cross/d3-d5/d5.feature::Scénario: D5 — RSA compilé et signé par le PSQ",
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
@@ -18546,6 +18582,15 @@
       "reqCodes": ["REQ-M4-015"]
     },
     {
+      "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts",
+      "title": "@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle",
+      "reqCodes": ["REQ-M2-001", "REQ-M2-007", "REQ-M2-020"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M4-001 @REQ-M4-002 @REQ-M4-003 @REQ-M4-006 @REQ-M4-014 Scénario: D3 — rappel de type I sur la pile réelle : FRM-0356 24 h et stratégie 72 h par M6, échéances met, lancement bloqué",
       "type": "acceptance",
       "executable": true,
@@ -23491,7 +23536,7 @@
       "result": "not_run",
       "filePath": "tests/e2e-cross/d3-d5/d5.feature",
       "title": "Scénario: D5 — RSA compilé et signé par le PSQ",
-      "reqCodes": []
+      "reqCodes": ["REQ-M2-001", "REQ-M2-007", "REQ-M2-020"]
     },
     {
       "key": "tests/e2e-cross/smoke-all/smoke-all.spec.ts::test::${account.hint} : écrans principaux sans erreur (REQ-M0-013)",

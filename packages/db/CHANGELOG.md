@@ -1,10 +1,17 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — INT-FINAL
+
+- `seed/synthetic-cross` : nœuds de classement des documents générés par M2 (`PV-M2-*`), M3
+  (`PV-M3-LITERATURE`) et M5 (`RA-M5-LEGACY`, `M5-REPORT-MONTHLY`), conservation 25 ans (valeur
+  prudente) ; sans eux, la création du document d'un RSA échoue (`classificationUnknown`).
+
 ## Non publié — [M4-25] Jeu commun pour D3 et D4
 
 - `seed/synthetic-cross` : licence de distributeur autorisé RSD fictive de Biomed
   (`M4_FACILITY_LICENCE_ID`, `SYNTH-RSD-0001`), nœud de classement `QA-M4-SUPPLY` et classe de
   conservation `M4_SUPPLY_RETENTION_NO_PURGE` ; `m4.job.run` pour `svc_m4_supply`.
+
 ## Non publié — [INT-APP] Jeu commun de l'application complète
 
 - `seed/synthetic-cross` : comptes de service `svc_m2_safety`, `svc_m3_literature`,

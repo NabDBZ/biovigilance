@@ -616,6 +616,7 @@ export class AuthorizationService {
           rule: 'M5_RSD_RENEWAL_PREP',
           entity: m5Ref('authorization', r.id),
           day0: torontoDay(next.expiresAt),
+          day0Evidence: { note: `jour 0 : expiration de la licence RSD ${r.id}` },
         });
       }
       return this.toView(next);

@@ -310,6 +310,7 @@ export class MonthlyReportService {
         rule: 'M5_MONTHLY_REPORT',
         entity: m5Ref('monthly_report', row.id),
         day0,
+        day0Evidence: { note: `jour 0 : rapport mensuel ${row.id}` },
       });
       return this.view(row);
     });

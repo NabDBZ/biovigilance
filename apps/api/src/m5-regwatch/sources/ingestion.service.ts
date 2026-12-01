@@ -527,6 +527,7 @@ export class IngestionService {
         rule: 'M5_REGCHANGE_COMMENT',
         entity: m5Ref('regulatory_item', row.id),
         day0: String(n.commentDeadline),
+        day0Evidence: { note: `jour 0 : date limite de commentaires de ${row.id}` },
       });
     }
     if (['critical', 'high'].includes(row.impact)) {
