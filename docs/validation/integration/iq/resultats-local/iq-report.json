@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0-rc.1",
+  "commitSha": "f3d69d49dbbaf358c0032b83e24a69c3c1c290db",
+  "collectedAt": "2026-12-01T04:23:15.387Z",
+  "passed": false,
+  "checks": [
+    {
+      "code": "IQ-01",
+      "title": "Version de l’application",
+      "ok": true,
+      "expected": "1.0.0-rc.1",
+      "actual": "1.0.0-rc.1"
+    },
+    {
+      "code": "IQ-02",
+      "title": "Commit déployé",
+      "ok": true,
+      "expected": "f3d69d49dbbaf358c0032b83e24a69c3c1c290db",
+      "actual": "f3d69d49dbbaf358c0032b83e24a69c3c1c290db"
+    },
+    {
+      "code": "IQ-04",
+      "title": "Migrations appliquées (aucune manquante, aucune inattendue)",
+      "ok": true,
+      "expected": "37 migration(s)",
+      "actual": "37 migration(s)"
+    },
+    {
+      "code": "IQ-05",
+      "title": "Empreinte de configuration",
+      "ok": true,
+      "expected": "158ea33c1a8a984c16339ec5859e6f6f53069bd846e785e631f058fa7fd75507",
+      "actual": "158ea33c1a8a984c16339ec5859e6f6f53069bd846e785e631f058fa7fd75507"
+    },
+    {
+      "code": "IQ-06",
+      "title": "Région canadienne (Québec) de tous les services",
+      "ok": false,
+      "expected": "canadaeast | canadacentral",
+      "actual": "api=canada-east-dev, database=canada-east-dev"
+    },
+    {
+      "code": "IQ-07",
+      "title": "Chiffrement au repos (base, objets) et TLS ≥ 1.2",
+      "ok": false,
+      "expected": "base=oui ; objets=oui ; TLS ≥ 1.2",
+      "actual": "base=non ; objets=non ; TLS none"
+    },
+    {
+      "code": "IQ-08",
+      "title": "Sauvegardes actives (dernière sauvegarde < 24 h)",
+      "ok": false,
+      "expected": "actives ; < 24 h",
+      "actual": "inactives ; aucune"
+    },
+    {
+      "code": "IQ-09",
+      "title": "Test de restauration de moins de 90 jours",
+      "ok": false,
+      "expected": "≤ 90 j",
+      "actual": "aucun"
+    },
+    {
+      "code": "IQ-10",
+      "title": "Horloge synchronisée (NTP)",
+      "ok": false,
+      "expected": "|écart| ≤ 1000 ms",
+      "actual": "2147483647 ms"
+    }
+  ],
+  "sha256": "e5bb0ae7d77e0fa2bee6dd0f823323974947f8aa160d7cb8e45ec41558d44b62"
+}

@@ -28,6 +28,7 @@ export const MAIN_SCREENS: readonly { module: string; href: string }[] = [
   { module: 'm0', href: '/admin/templates' },
   { module: 'm0', href: '/admin/retention' },
   { module: 'm0', href: '/admin/system' },
+  { module: 'm0', href: '/privacy' },
   { module: 'm1', href: '/pv/cases' },
   { module: 'm2', href: '/m2' },
   { module: 'm3', href: '/m3' },
