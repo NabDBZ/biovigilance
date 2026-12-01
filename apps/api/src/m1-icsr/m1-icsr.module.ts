@@ -36,6 +36,8 @@ import {
 import { partnerProviders, type M1PartnersConfig } from './partners/partner.providers.js';
 import { exportProviders, type M1ExportsConfig } from './exports/export.providers.js';
 import { DASHBOARD_PROVIDERS } from './dashboards/dashboard.providers.js';
+import { fallbackProviders } from './fallback/fallback.providers.js';
+import type { FallbackStore } from './fallback/store.js';
 import { CAUSALITY_PROVIDERS } from './causality/causality.providers.js';
 import { submissionProviders } from './submission/submission.providers.js';
 import type { M1SubmissionDeps } from './submission/submission.service.js';
@@ -65,6 +67,8 @@ export interface M1IcsrModuleConfig {
   partners?: M1PartnersConfig;
   /** Exports CIOMS I et listes linéaires (lot M1-30) : rendu par M0 documents. */
   exports?: M1ExportsConfig;
+  /** Mode dégradé (lot M1-37) : dépôt des épisodes (en mémoire si absent). */
+  fallback?: FallbackStore;
   /** Suivis (lot M1-25) : dépôt des demandes et dépôt documentaire des lettres. */
   followUps?: M1FollowUpConfig;
   /** Doublons (lot M1-18) : dépôt des candidats (en mémoire si absent). */
@@ -120,6 +124,7 @@ export class M1IcsrModule {
       ...(config.intake ? intakeProviders(config.intake) : []),
       ...narrativeProviders(Boolean(config.meddra)),
       ...CAUSALITY_PROVIDERS,
+      ...fallbackProviders(config.fallback),
       ...DASHBOARD_PROVIDERS,
       ...exportProviders(config.exports),
       ...partnerProviders(config.partners),

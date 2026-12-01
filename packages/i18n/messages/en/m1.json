@@ -15,7 +15,8 @@
     "imports": "Imports",
     "partners": "Licensors",
     "exports": "Exports",
-    "settings": "Settings"
+    "settings": "Settings",
+    "fallback": "Degraded mode"
   },
   "common": {
     "loading": "Loading…",
@@ -709,5 +710,42 @@
     "state": "State",
     "default": "Prudent value",
     "changed": "Changed"
+  },
+  "fallback": {
+    "title": "Degraded mode",
+    "procedure": "Procedure",
+    "steps": {
+      "1": "The PV head opens an episode as soon as BioVigil or the electronic channel is unavailable.",
+      "2": "Log each paper report with its actual date and time of receipt; send the CIOMS I by fax, mail or secure email.",
+      "3": "When service resumes, enter after the fact: the actual date of receipt is kept, never the entry date.",
+      "4": "Log each CIOMS I sent (actual date, channel, confirmation reference): a reconciliation task is opened.",
+      "5": "Close the episode and review the recovery report."
+    },
+    "declare": "Open an episode",
+    "reason": "Reason for the outage",
+    "drill": "Simulated exercise (no real incident)",
+    "open": "Open the episode",
+    "openSince": "Episode open since",
+    "drillLabel": "exercise",
+    "paper": "Enter a report received on paper",
+    "receivedAt": "Actual date and time of receipt",
+    "receivedAtHint": "Eastern time; this date sets day 0 and the deadlines.",
+    "channel": "Receipt channel",
+    "channels": {
+      "fax": "Fax",
+      "mail": "Mail",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "summary": "Report content",
+    "record": "Enter after the fact",
+    "kinds": {
+      "paper_intake": "Paper report",
+      "cioms_sent": "CIOMS I sent"
+    },
+    "real": "actual date",
+    "entered": "entered on",
+    "close": "Close the episode",
+    "report": "Episode closed: {paper} paper entry(ies), {cioms} CIOMS sent, {pending} intake(s) still to validate."
   }
 }

@@ -141,6 +141,58 @@ const flagResultSchema = z
     alreadyNotified: z.array(z.string()),
   })
   .strict();
+const fallbackReportSchema = z
+  .object({
+    episodeId: z.string().uuid(),
+    paperIntakes: z.number(),
+    ciomsSent: z.number(),
+    pendingValidation: z.number(),
+    maxEntryDelayHours: z.number(),
+  })
+  .strict();
+const fallbackEntrySchema = z.union([
+  z
+    .object({
+      id: z.string(),
+      episodeId: z.string(),
+      kind: z.literal('paper_intake'),
+      intakeId: z.string(),
+      receivedAt: z.string(),
+      enteredAt: z.string(),
+      channel: z.string(),
+    })
+    .strict(),
+  z
+    .object({
+      id: z.string(),
+      episodeId: z.string(),
+      kind: z.literal('cioms_sent'),
+      caseId: z.string(),
+      sentAt: z.string(),
+      enteredAt: z.string(),
+      channel: z.string(),
+      trackingRef: z.string().optional(),
+      taskId: z.string().optional(),
+    })
+    .strict(),
+]);
+const fallbackStateSchema = z
+  .object({
+    open: z
+      .object({
+        id: z.string().uuid(),
+        startedAt: z.string(),
+        endedAt: z.string().optional(),
+        reason: z.string(),
+        drill: z.boolean(),
+        declaredById: z.string(),
+      })
+      .nullable(),
+    entries: z.array(fallbackEntrySchema),
+    report: fallbackReportSchema.nullable(),
+    episodeId: z.string().nullable(),
+  })
+  .strict();
 const changedSchema = z.object({ caseId: z.string().uuid(), versionNo: z.number() }).passthrough();
 const anyObject = z.record(z.unknown());
 
@@ -310,6 +362,16 @@ export const m1Api = {
       z.object({ ready: z.boolean(), missing: z.array(z.string()), format: z.string() }),
     ),
   flags: () => request('GET', '/config/flags', m1FlagsResponseSchema),
+  /** Mode dégradé (hors catalogue `M1_ROUTES`, lot M1-37). */
+  fallbackState: () => request('GET', '/fallback', fallbackStateSchema),
+  fallbackDeclare: async (body: { reason: string; drill?: boolean }) =>
+    request('POST', '/fallback/episodes', anyObject, { body }),
+  fallbackPaper: async (
+    id: string,
+    body: { receivedAt: string; channel: 'fax' | 'mail' | 'phone' | 'email'; summary: string },
+  ) => request('POST', `/fallback/episodes/${id}/paper-intakes`, anyObject, { body }),
+  fallbackClose: (id: string) =>
+    request('POST', `/fallback/episodes/${id}/close`, fallbackReportSchema),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
       base: '/api/v1/m0',

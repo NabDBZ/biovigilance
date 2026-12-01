@@ -390,4 +390,43 @@ for (const locale of ['fr', 'en'] as const) {
     await expect(page.getByRole('main').getByRole('button')).toHaveCount(0);
     await expectNoAxeViolations(page);
   });
+
+  test(`@REQ-M1-022 mode dégradé (${locale}) : saisie a posteriori avec la date réelle`, async ({
+    page,
+  }) => {
+    const episode = {
+      id: FIN_IDS.exchange,
+      startedAt: '2027-03-05T14:00:00.000Z',
+      reason: 'SYNTH exercice',
+      drill: true,
+      declaredById: FIN_IDS.org,
+    };
+    const calls = await mockFin(page, [
+      ['GET', '/fallback', { open: episode, entries: [], report: null, episodeId: episode.id }],
+      ['POST', `/episodes/${FIN_IDS.exchange}/paper-intakes`, { id: FIN_IDS.intake }, 201],
+      [
+        'POST',
+        `/episodes/${FIN_IDS.exchange}/close`,
+        {
+          episodeId: episode.id,
+          paperIntakes: 1,
+          ciomsSent: 0,
+          pendingValidation: 1,
+          maxEntryDelayHours: 49,
+        },
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/fallback`);
+    await expect(page.getByRole('heading', { level: 1, name: t.fallback.title })).toBeVisible();
+    await expect(page.getByTestId('episode-open')).toBeVisible();
+    await page.getByLabel(t.fallback.receivedAt).fill('2027-03-06T10:30');
+    await page.getByLabel(t.fallback.summary).fill('SYNTH télécopie');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: t.fallback.record }).click();
+    await expect
+      .poll(() => calls.some((c) => c.includes('paper-intakes') && c.includes('2027-03-06T')))
+      .toBe(true);
+    await page.getByRole('button', { name: t.fallback.close }).click();
+    await expect(page.getByTestId('episode-report')).toContainText('1');
+  });
 }
