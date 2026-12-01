@@ -14,7 +14,9 @@
     "duplicates": "Doublons",
     "imports": "Imports",
     "partners": "Concédants",
-    "exports": "Exports"
+    "exports": "Exports",
+    "settings": "Paramètres",
+    "fallback": "Mode dégradé"
   },
   "common": {
     "loading": "Chargement…",
@@ -309,7 +311,8 @@
       "draft": "Proposer un brouillon",
       "save": "Enregistrer le récit",
       "drafted": "Brouillon proposé à partir des champs structurés.",
-      "saved": "Récit enregistré."
+      "saved": "Récit enregistré.",
+      "language": "Langue du récit"
     },
     "causality": {
       "implicit": "Cas spontané : causalité implicite.",
@@ -657,5 +660,93 @@
     "done": "Export terminé",
     "file": "Fichier",
     "sha256": "Empreinte SHA-256"
+  },
+  "dashboard": {
+    "title": "Tableau de bord de conformité",
+    "notReady": "Déclaration électronique non configurée : identifiants à obtenir du BGRPC de Canada Vigilance ({missing}).",
+    "from": "Début (jour 0)",
+    "to": "Fin (jour 0)",
+    "groupBy": "Regrouper par",
+    "apply": "Appliquer",
+    "groups": {
+      "month": "Mois",
+      "product": "Produit",
+      "din": "Présentation (DIN)",
+      "source": "Source",
+      "partner": "Partenaire",
+      "rule": "Règle"
+    },
+    "target": "Cible interne de déclaration à temps",
+    "dueJ5": "Échéances à J-5",
+    "dueJ2": "Échéances à J-2",
+    "openFollowUps": "Suivis ouverts",
+    "pregnancies": "Grossesses en suivi",
+    "controlled": "Cas de substances désignées",
+    "caption": "Respect des 15 jours par groupe",
+    "group": "Groupe",
+    "reportable": "Déclarables",
+    "onTime": "À temps",
+    "rate": "Taux",
+    "late": "En retard",
+    "median": "Délai médian jour 0 → soumission (j)",
+    "ackRejection": "Rejets d'ACK",
+    "causes": "Retards par cause",
+    "noLate": "Aucun retard.",
+    "lateDays": "{n} j de retard",
+    "causesNames": {
+      "partner": "Partenaire",
+      "internal": "Interne",
+      "technical": "Technique",
+      "ack_rejection": "Rejet d'ACK"
+    },
+    "channels": "Volume par canal"
+  },
+  "settings": {
+    "title": "Paramètres de M1",
+    "intro": "Indicateurs de configuration (valeurs prudentes tant qu'aucun changement n'est approuvé). Lecture seule : toute modification passe par une demande de changement approuvée.",
+    "caption": "Indicateurs de configuration de M1",
+    "key": "Indicateur",
+    "value": "Valeur en vigueur",
+    "prudent": "Valeur prudente",
+    "state": "État",
+    "default": "Valeur prudente",
+    "changed": "Modifié"
+  },
+  "fallback": {
+    "title": "Mode dégradé",
+    "procedure": "Procédure",
+    "steps": {
+      "1": "Le responsable PV ouvre un épisode dès que BioVigil ou le canal électronique est indisponible.",
+      "2": "Consignez chaque signalement papier avec sa date et son heure réelles de réception ; envoyez le CIOMS I par télécopie, poste ou courriel sécurisé.",
+      "3": "À la reprise, saisissez a posteriori : la date réelle de réception est conservée, jamais la date de saisie.",
+      "4": "Consignez chaque envoi de CIOMS I (date réelle, canal, référence de confirmation) : une tâche de rapprochement est ouverte.",
+      "5": "Clôturez l'épisode et consultez le rapport de reprise."
+    },
+    "declare": "Ouvrir un épisode",
+    "reason": "Motif de l'indisponibilité",
+    "drill": "Exercice simulé (aucun incident réel)",
+    "open": "Ouvrir l'épisode",
+    "openSince": "Épisode ouvert depuis le",
+    "drillLabel": "exercice",
+    "paper": "Saisir un signalement reçu sur papier",
+    "receivedAt": "Date et heure réelles de réception",
+    "receivedAtHint": "Heure de l'Est ; cette date détermine le jour 0 et les échéances.",
+    "channel": "Canal de réception",
+    "channels": {
+      "fax": "Télécopie",
+      "mail": "Poste",
+      "phone": "Téléphone",
+      "email": "Courriel"
+    },
+    "summary": "Contenu du signalement",
+    "record": "Saisir a posteriori",
+    "kinds": {
+      "paper_intake": "Signalement papier",
+      "cioms_sent": "CIOMS I envoyé"
+    },
+    "real": "date réelle",
+    "entered": "saisi le",
+    "close": "Clôturer l'épisode",
+    "report": "Épisode clôturé : {paper} saisie(s) papier, {cioms} envoi(s) CIOMS, {pending} réception(s) encore à valider."
   }
 }

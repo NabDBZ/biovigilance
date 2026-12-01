@@ -22,6 +22,7 @@ import { InMemoryPartnerStore, type PartnerStore } from './store.js';
 /** Jetons des partenaires. */
 export const M1_PARTNER_TOKENS = {
   config: 'biovigil:m1:PartnersConfig',
+  store: 'biovigil:m1:PartnerStore',
   service: 'biovigil:m1:PartnerService',
 } as const;
 
@@ -38,12 +39,25 @@ export interface M1PartnersConfig {
 export function partnerProviders(config: M1PartnersConfig = {}): Provider[] {
   return [
     { provide: M1_PARTNER_TOKENS.config, useValue: config },
+    { provide: M1_PARTNER_TOKENS.store, useValue: config.store ?? new InMemoryPartnerStore() },
     {
       provide: M1_PARTNER_TOKENS.service,
-      inject: [M1_TOKENS.platform, M1_TOKENS.repository, M1_TOKENS.cases, M1_PARTNER_TOKENS.config],
-      useFactory: (p: M1Platform, repo: IcsrRepository, cases: CaseService, c: M1PartnersConfig) =>
+      inject: [
+        M1_TOKENS.platform,
+        M1_TOKENS.repository,
+        M1_TOKENS.cases,
+        M1_PARTNER_TOKENS.config,
+        M1_PARTNER_TOKENS.store,
+      ],
+      useFactory: (
+        p: M1Platform,
+        repo: IcsrRepository,
+        cases: CaseService,
+        c: M1PartnersConfig,
+        store: PartnerStore,
+      ) =>
         new PartnerService(p, repo, cases, {
-          store: c.store ?? new InMemoryPartnerStore(),
+          store,
           directory: c.directory ?? { organizationOf: async () => undefined },
           ...(c.transferGuard ? { transferGuard: c.transferGuard } : {}),
           ...(c.files ? { files: c.files } : {}),

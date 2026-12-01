@@ -555,18 +555,18 @@ model M6ExternalEnrollment {
 }
 
 model M6Reconciliation {
-  id           String    @id @default(uuid(7)) @db.Uuid
-  runAt        DateTime  @map("run_at") @db.Timestamptz(6)
-  periodFrom   DateTime  @map("period_from") @db.Timestamptz(6)
-  periodTo     DateTime  @map("period_to") @db.Timestamptz(6)
-  checkedCount Int       @map("checked_count")
+  id                String    @id @default(uuid(7)) @db.Uuid
+  runAt             DateTime  @map("run_at") @db.Timestamptz(6)
+  periodFrom        DateTime  @map("period_from") @db.Timestamptz(6)
+  periodTo          DateTime  @map("period_to") @db.Timestamptz(6)
+  checkedCount      Int       @map("checked_count")
   /// [{transmissionId, code}]
-  anomalies    Json
+  anomalies         Json
   /// → users
-  reviewedById String?   @map("reviewed_by_id") @db.Uuid
-  reviewedAt   DateTime? @map("reviewed_at") @db.Timestamptz(6)
+  reviewedById      String?   @map("reviewed_by_id") @db.Uuid
+  reviewedAt        DateTime? @map("reviewed_at") @db.Timestamptz(6)
   /// → signatures (signification « reviewed », complément M6-27)
-  reviewSignatureId String? @map("review_signature_id") @db.Uuid
+  reviewSignatureId String?   @map("review_signature_id") @db.Uuid
 
   @@map("m6_reconciliation")
 }

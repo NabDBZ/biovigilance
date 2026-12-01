@@ -309,4 +309,142 @@ for (const locale of ['fr', 'en'] as const) {
     expect(calls.some((c) => c.includes('line-listing') && c.includes('serious=true'))).toBe(true);
     await expectNoAxeViolations(page);
   });
+
+  test(`@REQ-M1-035 @REQ-M1-018 tableau de bord (${locale}) : taux, causes, J-5 et J-2`, async ({
+    page,
+  }) => {
+    const calls = await mockFin(page, [
+      [
+        'GET',
+        '/dashboards/readiness',
+        { ready: false, missing: ['HC_CV_SENDER_ID'], format: 'R2' },
+      ],
+      [
+        'GET',
+        '/dashboards/compliance',
+        {
+          from: '2027-01-01',
+          to: '2027-03-31',
+          groupBy: 'month',
+          targetOnTimeRate: 1,
+          groups: [
+            {
+              key: '2027-03',
+              reportable: 4,
+              submittedOnTime: 3,
+              onTimeRate: 0.75,
+              late: 1,
+              medianDay0ToSubmissionDays: 8.5,
+              ackRejectionRate: 0.25,
+            },
+          ],
+          lateCauses: [{ cause: 'ack_rejection', count: 1, lateDays: 2 }],
+          dueSoon: { atJ5: 2, atJ2: 1 },
+          partnerTimeliness: [],
+          openFollowUps: 3,
+          pregnanciesInFollowUp: 1,
+          volumeByChannel: [{ channel: 'email', count: 5 }],
+          controlledSubstanceCases: 1,
+          specialSituations: [],
+          byRule: [],
+        },
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/dashboard`);
+    await expect(page.getByRole('heading', { level: 1, name: t.dashboard.title })).toBeVisible();
+    await expect(page.getByTestId('group-row')).toContainText('75 %');
+    await expect(page.getByTestId('due-j5')).toHaveText('2');
+    await expect(page.getByTestId('due-j2')).toHaveText('1');
+    await expect(page.getByTestId('causes')).toContainText('2');
+    await expect(page.getByTestId('readiness-warning')).toContainText('HC_CV_SENDER_ID');
+    await expectNoAxeViolations(page);
+    await page.getByRole('main').getByLabel(t.dashboard.groupBy).selectOption('rule');
+    await page.getByRole('button', { name: t.dashboard.apply }).click();
+    await expect.poll(() => calls.some((c) => c.includes('groupBy=rule'))).toBe(true);
+  });
+
+  test(`@REQ-M1-032 @REQ-M1-034 paramètres (${locale}) : indicateurs en lecture seule`, async ({
+    page,
+  }) => {
+    await mockFin(page, [
+      [
+        'GET',
+        '/config/flags',
+        {
+          flags: [
+            { key: 'm1.hc_cv_format', value: 'R2', prudentDefault: 'R2', isDefault: true },
+            {
+              key: 'm1.cv_db_import_enabled',
+              value: false,
+              prudentDefault: true,
+              isDefault: false,
+            },
+          ],
+        },
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/settings`);
+    await expect(page.getByRole('heading', { level: 1, name: t.settings.title })).toBeVisible();
+    await expect(page.getByTestId('flag-row')).toHaveCount(2);
+    await expect(page.getByTestId('flag-row').nth(1)).toContainText(t.settings.changed);
+    await expect(page.getByRole('main').getByRole('button')).toHaveCount(0);
+    await expectNoAxeViolations(page);
+  });
+
+  test(`@REQ-M1-022 mode dégradé (${locale}) : saisie a posteriori avec la date réelle`, async ({
+    page,
+  }) => {
+    const episode = {
+      id: FIN_IDS.exchange,
+      startedAt: '2027-03-05T14:00:00.000Z',
+      reason: 'SYNTH exercice',
+      drill: true,
+      declaredById: FIN_IDS.org,
+    };
+    const calls = await mockFin(page, [
+      ['GET', '/fallback', { open: episode, entries: [], report: null, episodeId: episode.id }],
+      ['POST', `/episodes/${FIN_IDS.exchange}/paper-intakes`, { id: FIN_IDS.intake }, 201],
+      [
+        'POST',
+        `/episodes/${FIN_IDS.exchange}/close`,
+        {
+          episodeId: episode.id,
+          paperIntakes: 1,
+          ciomsSent: 0,
+          pendingValidation: 1,
+          maxEntryDelayHours: 49,
+        },
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/fallback`);
+    await expect(page.getByRole('heading', { level: 1, name: t.fallback.title })).toBeVisible();
+    await expect(page.getByTestId('episode-open')).toBeVisible();
+    await page.getByLabel(t.fallback.receivedAt).fill('2027-03-06T10:30');
+    await page.getByLabel(t.fallback.summary).fill('SYNTH télécopie');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: t.fallback.record }).click();
+    await expect
+      .poll(() => calls.some((c) => c.includes('paper-intakes') && c.includes('2027-03-06T')))
+      .toBe(true);
+    await page.getByRole('button', { name: t.fallback.close }).click();
+    await expect(page.getByTestId('episode-report')).toContainText('1');
+  });
+
+  test(`@REQ-M1-020 @REQ-M1-021 récit (${locale}) : éditeur TipTap et enregistrement`, async ({
+    page,
+    baseURL,
+  }) => {
+    await mockM1Api(page, baseURL ?? '');
+    const calls = await mockFin(page, [['PUT', '/narrative', { ok: true }]]);
+    await page.goto(`/${locale}/pv/cases/${M1_IDS.case}?tab=narrative`);
+    const en = page.getByTestId('narrative-en').locator('.ProseMirror');
+    await expect(en).toBeVisible();
+    await en.click();
+    await page.keyboard.type('SYNTH somnolence reported after the first dose.');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: t.workspace.narrative.save }).click();
+    await expect
+      .poll(() => calls.some((c) => c.startsWith('PUT') && c.includes('somnolence reported')))
+      .toBe(true);
+  });
 }

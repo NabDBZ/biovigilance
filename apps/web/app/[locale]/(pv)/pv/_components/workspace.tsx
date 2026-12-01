@@ -29,6 +29,7 @@ import {
 } from '../_lib/api-client';
 import { startM1Signature } from '../_lib/sign';
 import { CaseActions } from './case-actions';
+import { NarrativeEditor } from './narrative-editor';
 import {
   DateTime,
   Due,
@@ -487,16 +488,18 @@ function TriageTab({ w, reload }: { w: CaseWorkspace; reload: () => void }) {
 /** Onglet Récit (éditeur FR/EN). */
 function NarrativeTab({ w, reload }: { w: CaseWorkspace; reload: () => void }) {
   const t = useM1T('m1.workspace.narrative');
-  const id = useId();
   const s = w.sections as Sections;
   const [en, setEn] = useState(s.narrative?.narrativeEn ?? '');
   const [fr, setFr] = useState(s.narrative?.narrativeFr ?? '');
+  const [rev, setRev] = useState(0);
+  const [lang, setLang] = useState<'en' | 'fr'>('en');
   const a = useAction();
   const draft = () =>
     a.run(async () => {
       const d = await m1Api.draftNarrative(w.case.id, w.version.versionNo);
       setEn(d.narrativeEn);
       setFr(d.narrativeFr ?? '');
+      setRev((n) => n + 1);
     }, t('drafted'));
   const save = () =>
     a.run(async () => {
@@ -509,26 +512,27 @@ function NarrativeTab({ w, reload }: { w: CaseWorkspace; reload: () => void }) {
   return (
     <div>
       <p className="mb-2 text-sm text-slate-700">{t('hint')}</p>
-      <Field id={`${id}-en`} label={t('en')}>
-        <textarea
-          id={`${id}-en`}
-          lang="en"
-          rows={8}
-          className={inputClass}
-          value={en}
-          onChange={(e) => setEn(e.target.value)}
+      <div className="mb-2 flex gap-2" role="group" aria-label={t('language')}>
+        {(['en', 'fr'] as const).map((l) => (
+          <Button
+            key={l}
+            variant={lang === l ? 'primary' : 'secondary'}
+            aria-pressed={lang === l}
+            onClick={() => setLang(l)}
+          >
+            {t(l)}
+          </Button>
+        ))}
+      </div>
+      <div className="mb-3">
+        <NarrativeEditor
+          key={`${lang}-${rev}`}
+          lang={lang}
+          label={t(lang)}
+          value={lang === 'en' ? en : fr}
+          onChange={lang === 'en' ? setEn : setFr}
         />
-      </Field>
-      <Field id={`${id}-fr`} label={t('fr')}>
-        <textarea
-          id={`${id}-fr`}
-          lang="fr"
-          rows={8}
-          className={inputClass}
-          value={fr}
-          onChange={(e) => setFr(e.target.value)}
-        />
-      </Field>
+      </div>
       <div className="flex gap-2">
         <Button variant="secondary" onClick={() => void draft()} disabled={a.busy}>
           {t('draft')}

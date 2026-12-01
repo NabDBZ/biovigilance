@@ -919,23 +919,26 @@ model IcsrLinkedReport {
 
 /// Candidat doublon (score sur index aveugles ; décision à deux personnes, REQ-M1-016).
 model IcsrDuplicateCandidate {
-  id           String            @id @default(uuid(7)) @db.Uuid
-  intakeId     String?           @map("intake_id") @db.Uuid
-  intake       IcsrIntake?       @relation(fields: [intakeId], references: [id], onDelete: Restrict)
-  caseAId      String?           @map("case_a_id") @db.Uuid
-  caseA        IcsrCase?         @relation("IcsrDuplicateA", fields: [caseAId], references: [id], onDelete: Restrict)
-  caseBId      String            @map("case_b_id") @db.Uuid
-  caseB        IcsrCase          @relation("IcsrDuplicateB", fields: [caseBId], references: [id], onDelete: Restrict)
-  score        Decimal           @db.Decimal(5, 2)
+  id            String            @id @default(uuid(7)) @db.Uuid
+  intakeId      String?           @map("intake_id") @db.Uuid
+  intake        IcsrIntake?       @relation(fields: [intakeId], references: [id], onDelete: Restrict)
+  caseAId       String?           @map("case_a_id") @db.Uuid
+  caseA         IcsrCase?         @relation("IcsrDuplicateA", fields: [caseAId], references: [id], onDelete: Restrict)
+  caseBId       String            @map("case_b_id") @db.Uuid
+  caseB         IcsrCase          @relation("IcsrDuplicateB", fields: [caseBId], references: [id], onDelete: Restrict)
+  score         Decimal           @db.Decimal(5, 2)
   /// Détail des règles déclenchées (sans PII)
-  ruleHits     Json              @map("rule_hits")
-  decision     DuplicateDecision @default(pending)
-  masterCaseId String?           @map("master_case_id") @db.Uuid
-  masterCase   IcsrCase?         @relation("IcsrDuplicateMaster", fields: [masterCaseId], references: [id], onDelete: Restrict)
+  ruleHits      Json              @map("rule_hits")
+  decision      DuplicateDecision @default(pending)
+  masterCaseId  String?           @map("master_case_id") @db.Uuid
+  masterCase    IcsrCase?         @relation("IcsrDuplicateMaster", fields: [masterCaseId], references: [id], onDelete: Restrict)
   /// → users
-  decidedById  String?           @map("decided_by_id") @db.Uuid
-  decidedAt    DateTime?         @map("decided_at") @db.Timestamptz(6)
-  rationale    String?
+  decidedById   String?           @map("decided_by_id") @db.Uuid
+  decidedAt     DateTime?         @map("decided_at") @db.Timestamptz(6)
+  rationale     String?
+  /// Première approbation d'une fusion (décision à deux personnes, REQ-M1-016)
+  firstApproval Json?             @map("first_approval")
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@index([decision])
   @@map("icsr_duplicate_candidate")
@@ -986,6 +989,9 @@ model IcsrFollowUpRequest {
   status            FollowUpStatus @default(planned)
   /// REQ-M1-014
   stopReason        String?        @map("stop_reason")
+  /// Gabarit et langue de la lettre (M1-25)
+  templateKey       String         @default("standard") @map("template_key")
+  language          String         @default("fr")
 
   @@unique([caseId, attemptNo])
   @@map("icsr_follow_up_request")
@@ -1104,25 +1110,27 @@ model IcsrSdeaTerms {
 
 /// Échange de cas avec un partenaire (entrant ou sortant).
 model IcsrPartnerExchange {
-  id             String            @id @default(uuid(7)) @db.Uuid
+  id                      String            @id @default(uuid(7)) @db.Uuid
   /// → partners
-  partnerId      String            @map("partner_id") @db.Uuid
-  caseId         String            @map("case_id") @db.Uuid
-  case           IcsrCase          @relation(fields: [caseId], references: [id], onDelete: Restrict)
-  caseVersionId  String?           @map("case_version_id") @db.Uuid
-  caseVersion    IcsrCaseVersion?  @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
-  direction      ExchangeDirection
-  partnerCaseNo  String?           @map("partner_case_no")
+  partnerId               String            @map("partner_id") @db.Uuid
+  caseId                  String            @map("case_id") @db.Uuid
+  case                    IcsrCase          @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  caseVersionId           String?           @map("case_version_id") @db.Uuid
+  caseVersion             IcsrCaseVersion?  @relation(fields: [caseVersionId], references: [id], onDelete: Restrict)
+  direction               ExchangeDirection
+  partnerCaseNo           String?           @map("partner_case_no")
   /// Date de connaissance par le partenaire (jour 0)
-  partnerAwareAt DateTime?         @map("partner_aware_at") @db.Timestamptz(6)
-  dueAt          DateTime?         @map("due_at") @db.Timestamptz(6)
-  exchangedAt    DateTime?         @map("exchanged_at") @db.Timestamptz(6)
+  partnerAwareAt          DateTime?         @map("partner_aware_at") @db.Timestamptz(6)
+  dueAt                   DateTime?         @map("due_at") @db.Timestamptz(6)
+  exchangedAt             DateTime?         @map("exchanged_at") @db.Timestamptz(6)
   /// e2b|cioms|secure_email|portal|sftp
-  method         String
-  messageId      String?           @map("message_id") @db.Uuid
-  message        IcsrE2bMessage?   @relation(fields: [messageId], references: [id], onDelete: Restrict)
-  acknowledgedAt DateTime?         @map("acknowledged_at") @db.Timestamptz(6)
-  lateDays       Int?              @map("late_days")
+  method                  String
+  messageId               String?           @map("message_id") @db.Uuid
+  message                 IcsrE2bMessage?   @relation(fields: [messageId], references: [id], onDelete: Restrict)
+  acknowledgedAt          DateTime?         @map("acknowledged_at") @db.Timestamptz(6)
+  lateDays                Int?              @map("late_days")
+  /// Autorisation de transfert (TransferGuard) utilisée pour un envoi sortant
+  transferAuthorizationId String?           @map("transfer_authorization_id") @db.Uuid
 
   @@index([partnerId, direction])
   @@map("icsr_partner_exchange")
@@ -1130,19 +1138,22 @@ model IcsrPartnerExchange {
 
 /// Réconciliation périodique avec un partenaire.
 model IcsrPartnerReconciliation {
-  id                String   @id @default(uuid(7)) @db.Uuid
+  id                String    @id @default(uuid(7)) @db.Uuid
   /// → partners
-  partnerId         String   @map("partner_id") @db.Uuid
-  periodStart       DateTime @map("period_start") @db.Timestamptz(6)
-  periodEnd         DateTime @map("period_end") @db.Timestamptz(6)
-  biomedCount       Int      @map("biomed_count")
-  partnerCount      Int      @map("partner_count")
+  partnerId         String    @map("partner_id") @db.Uuid
+  periodStart       DateTime  @map("period_start") @db.Timestamptz(6)
+  periodEnd         DateTime  @map("period_end") @db.Timestamptz(6)
+  biomedCount       Int       @map("biomed_count")
+  partnerCount      Int       @map("partner_count")
   /// [{partnerCaseNo, caseNumber, issue}]
   discrepancies     Json
   /// open|resolved
   status            String
   /// → document_versions (rapport signé)
-  documentVersionId String?  @map("document_version_id") @db.Uuid
+  documentVersionId String?   @map("document_version_id") @db.Uuid
+  /// Signature `approved` du rapport par pv_head (M1-29)
+  signatureId       String?   @map("signature_id") @db.Uuid
+  signedAt          DateTime? @map("signed_at") @db.Timestamptz(6)
 
   @@map("icsr_partner_reconciliation")
 }
@@ -1230,4 +1241,47 @@ model MeddraSmqContent {
 
   @@id([version, smqCode, termCode])
   @@map("meddra_smq_content")
+}
+
+/// Épisode de mode dégradé (M1-37, REQ-M1-022).
+model IcsrDegradedEpisode {
+  id           String              @id @default(uuid(7)) @db.Uuid
+  startedAt    DateTime            @map("started_at") @db.Timestamptz(6)
+  endedAt      DateTime?           @map("ended_at") @db.Timestamptz(6)
+  reason       String
+  drill        Boolean             @default(false)
+  /// → users
+  declaredById String              @map("declared_by_id") @db.Uuid
+  entries      IcsrDegradedEntry[]
+
+  @@map("icsr_degraded_episode")
+}
+
+/// Saisie a posteriori ou envoi CIOMS consigné pendant un épisode (date réelle conservée).
+model IcsrDegradedEntry {
+  id          String              @id @default(uuid(7)) @db.Uuid
+  episodeId   String              @map("episode_id") @db.Uuid
+  episode     IcsrDegradedEpisode @relation(fields: [episodeId], references: [id], onDelete: Restrict)
+  /// paper_intake|cioms_sent
+  kind        String
+  intakeId    String?             @map("intake_id") @db.Uuid
+  caseId      String?             @map("case_id") @db.Uuid
+  /// Date réelle de réception ou d'envoi
+  realAt      DateTime            @map("real_at") @db.Timestamptz(6)
+  enteredAt   DateTime            @map("entered_at") @db.Timestamptz(6)
+  channel     String
+  trackingRef String?             @map("tracking_ref")
+  taskId      String?             @map("task_id") @db.Uuid
+
+  @@index([episodeId])
+  @@map("icsr_degraded_entry")
+}
+
+/// Numéros AER de l'extrait Canada Vigilance (détection de doublons, REQ-M1-012, REQ-M1-013).
+model IcsrCvAer {
+  aerNumber String @id @map("aer_number")
+  /// → exécution de M5 qui a chargé l'extrait
+  runId     String @map("run_id") @db.Uuid
+
+  @@map("icsr_cv_aer")
 }
