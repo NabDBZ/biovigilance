@@ -2,6 +2,42 @@
 
 Module M1 : `apps/api/src/m1-icsr/**`, `packages/db/schema/m1-icsr.prisma` et migrations `*_m1_*`.
 
+## [M1 fin 2] Lots M1-38, 28, 33, 18, 25, 16, 29, 30, 31, 34, 37, 35 — 2026-12-01
+
+### Ajouté
+
+- **M1-38** `intake/literature/` : `POST /cases/from-literature` (idempotent sur `m3OutcomeId`, jour 0
+  imposé, sans descripteurs : intake `incomplete` + tâche, `validity_pending`).
+- **M1-28** `nullification/` : défi et signature `approved` de `pv_head`, version `nullification`
+  verrouillée, message C.1.11.1 = 1 par le circuit normal, ACK AA → `nullified` ; amendement sans jour 0.
+- **M1-33** `m4-bridge/` : `special_situation_flagged` et `quality_issue_flagged` sans PII, `m4NotifiedAt`,
+  notification du `qp_rsd` (repli : tâche critique) ; `POST /cases/{id}/flags`.
+- **M1-18** `duplicates/` : blocage et score (index aveugles), seuil de revue 50, décision à deux
+  personnes dont un `medical_reviewer`, rattachement de l'intake, proposition d'annulation.
+- **M1-25** `followup/` : tentatives J+3, J+14, J+28, lettres FR/EN, priorités, arrêt justifié,
+  réponse → `followup` ou `amendment`.
+- **M1-16** `intake/connectors/` : plainte M4, incident RSD, import E2B (R2/R3) et CIOMS partenaire,
+  extrait Canada Vigilance désactivé par défaut (doublure).
+- **M1-29** `partners/` : conditions d'entente signées, échanges (retard), `TransferGuard` (aucune PII
+  hors Québec sans autorisation), réconciliation et rapport signé.
+- **M1-30** `exports/` : CIOMS I (PDF/A, DOCX) et listes linéaires (CSV, PDF/A) par M0 documents, audités.
+- **M1-31** `dashboards/` : indicateurs §9.10, prérequis d'inscription BGRPC (REQ-M1-018).
+- **M1-34** `auth/`, `rsi/rsi.controller.ts`, `cases/lifecycle.controller.ts` : matrice des rôles,
+  garde de chaque endpoint, routes du catalogue manquantes (RSI, indicateurs, exclusion, versions, XML).
+- **M1-37** `fallback/` : mode dégradé (épisodes, saisie a posteriori à la date réelle, CIOMS consigné),
+  procédure `docs/specs/m1-mode-degrade.md`.
+- **M1-35** `common/regulatory-basis.ts` et acceptation `recette` : couverture des REQ, E2D(R1).
+- Dépôts PostgreSQL (`store/prisma-fin-stores.ts`, migration `20261201100000_m1_39_fin2_stores`).
+- Écrans `/pv/{literature,duplicates,imports,partners,exports,dashboard,settings,fallback}`,
+  `/pv/cases/{id}/{nullify,flags,follow-ups,export}` ; récit par l'éditeur TipTap de M0.
+
+### Écarts
+
+- Routes hors catalogue : demande `2026-12-01-m1-fin2-routes.md`.
+- CIOMS : PII masquée (prudence) ; veraPDF non exécuté (contrôle pdf-lib seulement).
+- Vues SQL matérialisées du tableau de bord non livrées ; envoi E2B vers un concédant non livré.
+- Extrait Canada Vigilance non lu depuis l'objet de M5 (aucune API par clé d'objet).
+
 ## [M1-32] API agrégée et métriques — 2026-11-29
 
 ### Ajouté

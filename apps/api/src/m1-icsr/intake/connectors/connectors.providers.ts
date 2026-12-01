@@ -47,7 +47,7 @@ export async function handleConnectorEvent(
   ctx: RequestContext,
   name: string,
   payload: unknown,
-  readCvAer: (objectKey: string) => Promise<string[]> = async () => [],
+  readCvAer: (objectKey: string) => Promise<string[] | undefined> = async () => undefined,
 ): Promise<boolean> {
   if (name === supplyComplaintAdverseEventDetected.name) {
     const p = supplyComplaintAdverseEventDetected.payload.parse(payload);

@@ -3749,6 +3749,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-012 index AER : cumulatif",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/connecteurs.acceptance.test.ts::it::@REQ-M1-012 Scénario: extrait Canada Vigilance facultatif — désactivé sans index, jamais de cas créé",
           "type": "acceptance",
           "executable": true,
@@ -3860,6 +3866,12 @@
         },
         {
           "key": "apps/api/src/m1-icsr/rules/rules.test.ts::it::@REQ-M1-014 suivi important d’un cas déclarable ou devenu grave ; suivi mineur sans échéance",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-014 suivis : tentatives, arrêt justifié",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -4023,6 +4035,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-016 doublons : candidat, première approbation et décision à deux personnes",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-016 @REQ-M1-040 Scénario: un doublon confirmé est annulé par une version nullification signée",
           "type": "acceptance",
           "executable": true,
@@ -4124,6 +4142,12 @@
         },
         {
           "key": "apps/api/src/m1-icsr/rules/rules.test.ts::it::@REQ-M1-002 @REQ-M1-003 @REQ-M1-008 @REQ-M1-017 grave=%s imprévu=%s canadien=%s source=%s licence=%s",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-017 échanges et réconciliation signée",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -4454,6 +4478,12 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-022 mode dégradé : épisode, saisie a posteriori à la date réelle, rapport",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/m1/exports.acceptance.test.ts::it::@REQ-M1-022 Scénario: CIOMS I en DOCX FR et EN, PII masquée, export audité",
           "type": "acceptance",
@@ -16357,6 +16387,51 @@
       "filePath": "apps/api/src/m1-icsr/rules/rules.test.ts",
       "title": "@REQ-M1-025 QO-23 manque d’efficacité inhabituel au Canada : règle active pour tous les DIN",
       "reqCodes": ["REQ-M1-025"]
+    },
+    {
+      "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-012 index AER : cumulatif",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts",
+      "title": "@REQ-M1-012 index AER : cumulatif",
+      "reqCodes": ["REQ-M1-012"]
+    },
+    {
+      "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-014 suivis : tentatives, arrêt justifié",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts",
+      "title": "@REQ-M1-014 suivis : tentatives, arrêt justifié",
+      "reqCodes": ["REQ-M1-014"]
+    },
+    {
+      "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-016 doublons : candidat, première approbation et décision à deux personnes",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts",
+      "title": "@REQ-M1-016 doublons : candidat, première approbation et décision à deux personnes",
+      "reqCodes": ["REQ-M1-016"]
+    },
+    {
+      "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-017 échanges et réconciliation signée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts",
+      "title": "@REQ-M1-017 échanges et réconciliation signée",
+      "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts::it::@REQ-M1-022 mode dégradé : épisode, saisie a posteriori à la date réelle, rapport",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m1-icsr/store/prisma-fin-stores.db.test.ts",
+      "title": "@REQ-M1-022 mode dégradé : épisode, saisie a posteriori à la date réelle, rapport",
+      "reqCodes": ["REQ-M1-022"]
     },
     {
       "key": "apps/api/src/m1-icsr/triage/triage.test.ts::it::@REQ-M1-002 cas grave canadien : décision déclarable, échéance de 15 jours, icsr.case.triaged",

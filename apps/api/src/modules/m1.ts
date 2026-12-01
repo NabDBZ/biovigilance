@@ -23,6 +23,9 @@ import {
   type AuthzService,
   type Clock,
   type DocumentService,
+  type ExportService as M0ExportService,
+  type NotificationService,
+  type TransferGuard,
   type EsignService,
   type IsoInstant,
   type ObjectStore,
@@ -43,6 +46,24 @@ import type { M1Platform } from '../m1-icsr/common/platform.js';
 import type { IntakeIngestLedger, MailboxReader } from '../m1-icsr/intake/mailbox.js';
 import { InMemoryIntakeIngestLedger } from '../m1-icsr/intake/mailbox.js';
 import { M1_CONTROLLERS } from '../m1-icsr/m1-icsr.controllers.js';
+import {
+  M1_CONNECTOR_TOKENS,
+  handleConnectorEvent,
+} from '../m1-icsr/intake/connectors/connectors.providers.js';
+import type { IntakeConnectors } from '../m1-icsr/intake/connectors/connectors.service.js';
+import {
+  PrismaCvExtractIndex,
+  PrismaDuplicateStore,
+  PrismaFallbackStore,
+  PrismaFollowUpStore,
+  PrismaPartnerStore,
+} from '../m1-icsr/store/prisma-fin-stores.js';
+import type { ExportRenderer } from '../m1-icsr/exports/export.service.js';
+import {
+  supplyComplaintAdverseEventDetected,
+  supplyRsdIncidentDetected,
+} from '@biovigil/contracts/m4';
+import { regwatchCvExtractLoaded } from '@biovigil/contracts/m5';
 import { M1IcsrModule } from '../m1-icsr/m1-icsr.module.js';
 import { PrismaMeddraStore } from '../m1-icsr/meddra/prisma-store.js';
 import { RepositoryMeddraUsageSource } from '../m1-icsr/meddra/upversion/usage.js';
@@ -95,6 +116,9 @@ interface LateServices {
   m6Submissions?: SubmissionService;
   cvp?: CvpChannelService;
   acks?: AckService;
+  transferGuard?: TransferGuard;
+  exportService?: M0ExportService;
+  notifications?: NotificationService;
 }
 
 /** Boîte PV désactivée (Microsoft Graph non configuré, P-05). */
@@ -117,6 +141,7 @@ class M1MountInit implements OnModuleInit {
     @Inject(CORE_SERVICE_TOKENS.events) private readonly events: PrismaEventBus,
     @Inject(M1_SUBMISSION_TOKENS.submission) private readonly submission: IcsrSubmissionService,
     @Inject('biovigil:m1:mount:ServiceAccount') private readonly accountId: string,
+    @Inject(M1_CONNECTOR_TOKENS.connectors) private readonly connectors: IntakeConnectors,
   ) {}
 
   onModuleInit(): void {
@@ -133,6 +158,9 @@ class M1MountInit implements OnModuleInit {
     this.late.m6Submissions = get<SubmissionService>(M6_TOKENS.submissions);
     this.late.cvp = get<CvpChannelService>(M6_TOKENS.cvp);
     this.late.acks = get<AckService>(M6_TOKENS.acks);
+    this.late.transferGuard = get<TransferGuard>(CORE_SERVICE_TOKENS.transferGuard);
+    this.late.exportService = get<M0ExportService>(CORE_SERVICE_TOKENS.exports);
+    this.late.notifications = get<NotificationService>(CORE_SERVICE_TOKENS.notifications);
     // Règles de signature des instantanés de M1 (déclarées par le module propriétaire).
     const esign = get<{ rules?: SigningRuleRegistry }>(CORE_SERVICE_TOKENS.esign);
     for (const rule of M1_SIGNING_RULES) {
@@ -146,7 +174,90 @@ class M1MountInit implements OnModuleInit {
     registerM1SubmissionSubscriptions(this.events.forModule('m1'), this.submission, () =>
       m1ServiceContext(this.accountId, 'events'),
     );
+    // Connecteurs de réception : M4 (plainte avec EI, incident RSD) et M5 (extrait Canada Vigilance).
+    const bus = this.events.forModule('m1');
+    const ctx = () => m1ServiceContext(this.accountId, 'connectors');
+    const onEvent = async (evt: { name: string; payload: unknown }) => {
+      await handleConnectorEvent(this.connectors, ctx(), evt.name, evt.payload);
+    };
+    bus.subscribe('m1.quality_complaint_intake', supplyComplaintAdverseEventDetected, onEvent);
+    bus.subscribe('m1.rsd_incident_ack', supplyRsdIncidentDetected, onEvent);
+    bus.subscribe('m1.cv_extract_import', regwatchCvExtractLoaded, onEvent);
   }
+}
+
+/** Lecture d'un fichier téléversé (stockage de M0) pour les imports et réconciliations. */
+function fileSource(late: LateServices) {
+  return {
+    async read(ctx: RequestContext, fileId: UUID): Promise<Uint8Array> {
+      if (!late.storage) throw new Error('m1: stockage non monté');
+      const f = await late.storage.get(ctx, fileId);
+      return new Uint8Array(await new Response(f.stream).arrayBuffer());
+    },
+  };
+}
+
+/** Dépôt d'un texte (lettre de suivi, rapport de réconciliation) dans le dépôt documentaire de M0. */
+function textDeposit(
+  late: LateServices,
+  type: 'correspondence' | 'report',
+  classification: string,
+) {
+  return async (
+    ctx: RequestContext,
+    input: { bytes: Uint8Array; filename: string; title: string },
+    link?: { module: 'm1'; type: string; id: UUID },
+  ): Promise<{ documentVersionId: UUID }> => {
+    if (!late.storage || !late.documents) throw new Error('m1: documents non montés');
+    const stored = await late.storage.put(ctx, {
+      bytes: input.bytes,
+      mime: 'text/plain',
+      filename: input.filename,
+    });
+    const doc = await late.documents.create(ctx, {
+      type,
+      title: input.title,
+      module: 'm1',
+      language: 'fr',
+      confidentiality: 'confidential',
+      classificationCode: classification,
+      ...(link ? { links: [{ entity: link }] } : {}),
+      source: { kind: 'upload', fileId: stored.fileId },
+    });
+    return { documentVersionId: doc.currentVersion.id };
+  };
+}
+
+/** Rendu des exports par M0 documents (document généré puis PDF/A ou DOCX). */
+function exportRenderer(late: LateServices): ExportRenderer {
+  return {
+    async renderDocument(ctx, input) {
+      if (!late.documents || !late.exportService) throw new Error('m1: documents non montés');
+      const doc = await late.documents.create(ctx, {
+        type: 'report',
+        title: input.title,
+        module: 'm1',
+        language: input.language,
+        confidentiality: 'confidential',
+        classificationCode: 'PV-04-EXPORT',
+        links: input.links,
+        source: { kind: 'generated', tiptapJson: input.tiptapJson as never },
+      });
+      const versionId = doc.currentVersion.id;
+      return input.format === 'docx'
+        ? late.exportService.renderDocx(ctx, versionId, { language: input.language })
+        : late.exportService.renderPdfA(ctx, versionId, { language: input.language });
+    },
+    async putFile(ctx, input) {
+      if (!late.storage) throw new Error('m1: stockage non monté');
+      const f = await late.storage.put(ctx, {
+        bytes: input.bytes,
+        mime: input.mime,
+        filename: input.filename,
+      });
+      return { fileId: f.fileId, sha256: f.sha256 };
+    },
+  };
 }
 
 /** Dépendances de la soumission E2B en production. */
@@ -265,6 +376,19 @@ export class M1MountModule {
           esign,
           deadlines: deadlines.forModule('m1'),
           tasks,
+          // Notifications résolues à l'initialisation (repli de l'alerte à M4 : tâche si absentes).
+          notifications: {
+            notify: (c, i) => {
+              if (!late.notifications) throw new Error('m1: notifications non montées');
+              return late.notifications.notify(c, i);
+            },
+            markRead: (c, ids) =>
+              late.notifications ? late.notifications.markRead(c, ids) : Promise.resolve(),
+            inbox: (c, p) => {
+              if (!late.notifications) throw new Error('m1: notifications non montées');
+              return late.notifications.inbox(c, p);
+            },
+          },
         })) as never,
       },
       repository,
@@ -316,6 +440,34 @@ export class M1MountModule {
         ledger: new InMemoryIntakeIngestLedger() as IntakeIngestLedger,
       },
       submission: submissionDeps(db, late, input.env, input.serviceAccountId),
+      // Lots « M1 fin 2 » : dépôts PostgreSQL et services de M0 (résolus tardivement).
+      duplicates: new PrismaDuplicateStore(db),
+      followUps: {
+        store: new PrismaFollowUpStore(db),
+        letters: {
+          deposit: (ctx, i) => textDeposit(late, 'correspondence', 'PV-04-FOLLOWUP')(ctx, i),
+        },
+      },
+      partners: {
+        store: new PrismaPartnerStore(db),
+        directory: {
+          organizationOf: async (partnerId) =>
+            (await db.partner.findUnique({ where: { id: partnerId } }))?.organizationId as
+              | UUID
+              | undefined,
+        },
+        transferGuard: {
+          assertAllowed: (ctx, i) => {
+            if (!late.transferGuard) throw new Error('m1: TransferGuard non monté');
+            return late.transferGuard.assertAllowed(ctx, i);
+          },
+        },
+        files: fileSource(late),
+        reports: { deposit: (ctx, i) => textDeposit(late, 'report', 'PV-04-RECON')(ctx, i) },
+      },
+      exports: { renderer: exportRenderer(late) },
+      connectors: { files: fileSource(late), cvIndex: new PrismaCvExtractIndex(db) },
+      fallback: new PrismaFallbackStore(db),
       // API agrégée (M1-32) : substances d'un produit lues dans le référentiel de M0.
       aggregate: {
         substancesOf: async (productId) => {
