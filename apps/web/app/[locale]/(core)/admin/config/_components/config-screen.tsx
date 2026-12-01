@@ -1,7 +1,9 @@
 'use client';
 
 import {
+  Badge,
   Button,
+  PageHeader,
   Table,
   TableBody,
   TableCaption,
@@ -13,7 +15,13 @@ import {
 import { useTranslations } from 'next-intl';
 import { useId, useState, type FormEvent } from 'react';
 import { useSession } from '../../../_shell/session';
-import { ErrorAlert, Loading, useApi, useDateTime } from '../../../documents/_components/common';
+import {
+  ErrorAlert,
+  Loading,
+  SuccessNotice,
+  useApi,
+  useDateTime,
+} from '../../../documents/_components/common';
 import { fieldClass, labelClass } from '../../../documents/_components/form';
 import { configApi, formatValue, parseValue, type ConfigChange } from '../../_lib/config-api';
 
@@ -57,8 +65,11 @@ function ProposeForm({
   };
 
   return (
-    <section aria-labelledby={`${id}-title`} className="rounded-lg border border-border p-4">
-      <h2 id={`${id}-title`} className="text-lg font-semibold">
+    <section
+      aria-labelledby={`${id}-title`}
+      className="rounded-lg border border-border bg-surface p-5 shadow-card sm:p-6"
+    >
+      <h2 id={`${id}-title`} className="font-display text-xl font-semibold text-primary-strong">
         {t('proposeTitle')}
       </h2>
       <p className="text-sm text-muted-foreground">{t('proposeIntro')}</p>
@@ -110,7 +121,7 @@ function ProposeForm({
             value={value}
             onChange={(e) => setValue(e.target.value)}
           />
-          <p id={`${id}-value-hint`} className="text-xs text-muted-foreground">
+          <p id={`${id}-value-hint`} className="text-sm text-muted-foreground">
             {t('valueHint')}
           </p>
         </div>
@@ -175,7 +186,7 @@ function Changes({
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-3">
-      <h2 id={`${id}-title`} className="text-lg font-semibold">
+      <h2 id={`${id}-title`} className="font-display text-xl font-semibold text-primary-strong">
         {t('changesTitle')}
       </h2>
       {canApprove ? (
@@ -191,9 +202,7 @@ function Changes({
           />
         </div>
       ) : null}
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
       {changes.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t('noChanges')}</p>
@@ -230,7 +239,22 @@ function Changes({
                     <code>{formatValue(c.proposed)}</code>
                   </TableCell>
                   <TableCell>{c.reason}</TableCell>
-                  <TableCell>{t(`statuses.${c.status}`)}</TableCell>
+                  <TableCell>
+                    <Badge
+                      tone={
+                        c.status === 'proposed'
+                          ? 'warning'
+                          : c.status === 'rejected'
+                            ? 'danger'
+                            : c.status === 'applied' || c.status === 'approved'
+                              ? 'success'
+                              : 'neutral'
+                      }
+                      icon
+                    >
+                      {t(`statuses.${c.status}`)}
+                    </Badge>
+                  </TableCell>
                   <TableCell>
                     {c.status === 'proposed' && canApprove ? (
                       own ? (
@@ -301,14 +325,14 @@ export function ConfigScreen() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="text-muted-foreground">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} description={t('intro')} />
 
       {settings.data ? (
         <section aria-labelledby="settings-title" className="flex flex-col gap-2">
-          <h2 id="settings-title" className="text-lg font-semibold">
+          <h2
+            id="settings-title"
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
             {t('settingsTitle')}
           </h2>
           <Table>
@@ -337,7 +361,7 @@ export function ConfigScreen() {
       {settings.error ? <ErrorAlert error={settings.error} /> : null}
 
       <section aria-labelledby="flags-title" className="flex flex-col gap-2">
-        <h2 id="flags-title" className="text-lg font-semibold">
+        <h2 id="flags-title" className="font-display text-xl font-semibold text-primary-strong">
           {t('flagsTitle')}
         </h2>
         <p className="text-sm text-muted-foreground">{t('flagsIntro')}</p>
@@ -364,7 +388,11 @@ export function ConfigScreen() {
                     </span>
                   </TableCell>
                   <TableCell>{tm(f.ownerModule)}</TableCell>
-                  <TableCell>{f.enabled ? t('on') : t('off')}</TableCell>
+                  <TableCell>
+                    <Badge tone={f.enabled ? 'success' : 'neutral'} icon>
+                      {f.enabled ? t('on') : t('off')}
+                    </Badge>
+                  </TableCell>
                   <TableCell>
                     <code>{formatValue(f.prudentDefault)}</code>
                   </TableCell>

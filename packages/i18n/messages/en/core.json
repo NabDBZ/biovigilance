@@ -1140,7 +1140,10 @@
       "noRestoreTest": "No test recorded (work package M0-52)",
       "components": "Components",
       "migrations": "{count, plural, =0 {No applied migrations} one {# applied migration} other {# applied migrations}}",
-      "export": "Export the inventory (JSON)"
+      "export": "Export the inventory (JSON)",
+      "installTitle": "Installation",
+      "migrationsHint": "Database changes already applied, in order. Useful for technical support and validation.",
+      "showMigrations": "Show the list of migrations"
     },
     "users": {
       "title": "Users and roles",
@@ -1277,7 +1280,7 @@
   },
   "referentials": {
     "title": "Reference data",
-    "intro": "Products, strengths and DINs, substances, organizations, partners, persons and designations, authorizations. Every change requires a reason and is audited.",
+    "intro": "Lists shared by every module: products, DINs, substances, organizations, partners, people and authorizations. Choose a list, then open a record to view or change it.",
     "kindsLabel": "Reference data types",
     "kinds": {
       "product": "Products",
@@ -1422,11 +1425,17 @@
         "import_permit": "Import permit",
         "export_permit": "Export permit"
       }
-    }
+    },
+    "createHint": "Fill in at least the fields marked “required”. Each addition is recorded in the audit trail.",
+    "emptyHint": "This list has no record yet.",
+    "detailHintWrite": "Check the current values; to correct them, use the “Edit” form below.",
+    "detailHintRead": "Current values of this record and the history of its changes.",
+    "editHint": "Change the values you need, explain why, then save. The former value stays visible in the history.",
+    "reasonHint": "One sentence is enough, for example “Strength corrected per the monograph”."
   },
   "audit": {
     "title": "Audit trail",
-    "intro": "Multi-criteria search of the chained audit trail, chain verification, exports and risk-based review. Read-only.",
+    "intro": "Who did what, and when: every action on a regulated record is recorded here and cannot be changed. Filter events, verify the chain's integrity or draw a sample for review.",
     "noAccess": "You do not have access to the audit trail.",
     "filters": {
       "label": "Audit trail filters",
@@ -1450,7 +1459,8 @@
     "search": {
       "title": "Events",
       "caption": "Audit events, oldest first",
-      "more": "Show more events"
+      "more": "Show more events",
+      "emptyHint": "Widen the period or remove a filter, then search again."
     },
     "export": {
       "button": "Export as {format}",
@@ -1508,7 +1518,10 @@
     "exportButton": "Export as {format} and provide",
     "exported": "Export {id} provided and audited.",
     "close": "Close the session",
-    "closedNotice": "Session closed (audited)."
+    "closedNotice": "Session closed (audited).",
+    "emptyHint": "Open a session when an authority announces an inspection: inspectors consult, read-only, what you provide to them.",
+    "openHint": "Give the authority, the inspectors' accounts and the period during which they will have access.",
+    "sessionEyebrow": "Inspection session"
   },
   "retention": {
     "title": "Retention and disposal",
@@ -1588,11 +1601,13 @@
       "acknowledged": "acknowledged",
       "witnessed": "witnessed",
       "submitted": "submitted"
-    }
+    },
+    "optionsLabel": "New template options",
+    "noneHint": "Choose a model in the catalogue above and click “Create”."
   },
   "imports": {
-    "title": "Legacy documentation import",
-    "intro": "Import batches: originals kept intact with their SHA-256, duplicates, OCR, suspected personal information, linking suggestions, human review and transfer record.",
+    "title": "Legacy records import",
+    "intro": "Bring documents from the former system into BioVigil (PDF, Word, emails, ZIP archives). Each original is kept intact, then checked by a person before it becomes a document.",
     "createLabel": "New batch",
     "source": "Source (description)",
     "create": "Create the batch",
@@ -1640,7 +1655,33 @@
     "uploadHint": "Each original is kept as is; a ZIP is safely extracted and an email yields its attachments as child items.",
     "close": "Close the batch (transfer record)",
     "closed": "Batch closed; transfer record {id} created for QA signature.",
-    "transferRecord": "Open the transfer record"
+    "transferRecord": "Open the transfer record",
+    "createHint": "A batch groups files from one source, for example a shared folder or a mailbox.",
+    "sourceHint": "Describe where the files come from, for example “QA network drive, 2019 folder”.",
+    "batchesCaption": "{count, plural, =0 {No batch} one {# import batch} other {# import batches}}, newest first",
+    "columns": {
+      "number": "Batch",
+      "source": "Source",
+      "status": "Status",
+      "createdAt": "Created"
+    },
+    "emptyBatches": "No import batch yet.",
+    "emptyBatchesHint": "Create a first batch above to start the import.",
+    "fingerprint": "SHA-256 fingerprint: {hash}",
+    "uploadLabel": "Files to add",
+    "itemsTitle": "{count, plural, =0 {Batch files} one {# file in the batch} other {# files in the batch}}",
+    "emptyItems": "This batch is still empty.",
+    "emptyItemsHint": "Drop files above: they will appear here for review.",
+    "steps": {
+      "label": "Import steps",
+      "create": "Create the batch",
+      "upload": "Add the files",
+      "review": "Check each file",
+      "close": "Close: transfer record",
+      "pending": "{count, plural, one {# file to check} other {# files to check}}",
+      "srCompleted": "completed",
+      "srCurrent": "current step"
+    }
   },
   "privacy": {
     "metaTitle": "Privacy — BioVigil",
@@ -1655,7 +1696,8 @@
       "mass_export": "Mass export",
       "failed_logins": "Repeated failed sign-ins",
       "off_hours_access": "Off-hours access"
-    }
+    },
+    "officerHint": "The person to contact for any question about your personal information, or an access or correction request."
   },
   "shell": {
     "menuOpen": "Open menu",

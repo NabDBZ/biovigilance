@@ -30,17 +30,17 @@ export function FieldInputs({
   const t = useTranslations('core.referentials');
   const valueLabel = useValueLabel();
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
       {fields.map((f) => {
         const id = `${idPrefix}-${f.key}`;
         const label = `${t(`fields.${f.key}` as never)}${f.required ? ` ${t('requiredMark')}` : ''}`;
         if (f.type === 'boolean') {
           return (
-            <label key={f.key} className="flex items-center gap-2 text-sm">
+            <label key={f.key} className="flex min-h-11 items-center gap-2.5 font-semibold">
               <input
                 id={id}
                 type="checkbox"
-                className="size-4"
+                className="size-5 accent-[var(--color-primary)]"
                 checked={values[f.key] === 'true'}
                 onChange={(e) => onChange(f.key, e.target.checked ? 'true' : 'false')}
               />

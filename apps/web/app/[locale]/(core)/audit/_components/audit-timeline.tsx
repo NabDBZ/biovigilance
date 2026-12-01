@@ -2,6 +2,7 @@
 
 import type { AuditAction, EntityRef } from '@biovigil/contracts';
 import {
+  EmptyState,
   Table,
   TableBody,
   TableCaption,
@@ -89,7 +90,7 @@ export function AuditTimeline({ entity, caption }: { entity: EntityRef; caption:
   if (history.error) return <ErrorAlert error={history.error} />;
   if (history.loading && !history.data) return <Loading />;
   if (!history.data || history.data.length === 0) {
-    return <p className="text-sm text-muted-foreground">{t('empty')}</p>;
+    return <EmptyState size="compact" title={t('empty')} />;
   }
   return <AuditEventsTable events={history.data} caption={caption} />;
 }

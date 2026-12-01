@@ -2,7 +2,12 @@
 
 import { m0Api, pageSchema } from '@biovigil/contracts';
 import {
+  Badge,
   Button,
+  buttonClasses,
+  EmptyState,
+  ICON_PROPS,
+  PageHeader,
   Table,
   TableBody,
   TableCaption,
@@ -11,11 +16,18 @@ import {
   TableHeader,
   TableRow,
 } from '@biovigil/ui';
+import { Download } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { z } from 'zod';
 import { useSession } from '../../../_shell/session';
-import { ErrorAlert, Loading, useApi, useDateTime } from '../../../documents/_components/common';
+import {
+  ErrorAlert,
+  Loading,
+  SuccessNotice,
+  useApi,
+  useDateTime,
+} from '../../../documents/_components/common';
 import { fieldClass, labelClass } from '../../../documents/_components/form';
 import { apiBaseUrl, parseInput, request } from '../../../documents/_lib/api-client';
 
@@ -114,26 +126,27 @@ export function RetentionScreen() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        <p className="text-muted-foreground">{t('intro')}</p>
-      </div>
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <PageHeader title={t('title')} description={t('intro')} />
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
 
-      <section aria-labelledby={`${id}-classes`} className="flex flex-col gap-2">
-        <h2 id={`${id}-classes`} className="text-lg font-semibold">
-          {t('classes.title')}
-        </h2>
-        <a
-          className="text-sm font-medium text-primary-strong underline"
-          href={`${apiBaseUrl()}/api/v1/m0/retention-classes?format=csv`}
-          data-testid="retention-csv"
-        >
-          {t('classes.export')}
-        </a>
+      <section aria-labelledby={`${id}-classes`} className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2
+            id={`${id}-classes`}
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
+            {t('classes.title')}
+          </h2>
+          <a
+            className={buttonClasses('secondary', 'sm')}
+            href={`${apiBaseUrl()}/api/v1/m0/retention-classes?format=csv`}
+            data-testid="retention-csv"
+          >
+            <Download {...ICON_PROPS} />
+            {t('classes.export')}
+          </a>
+        </div>
         {classes.loading && !classes.data ? <Loading /> : null}
         {classes.error ? <ErrorAlert error={classes.error} /> : null}
         {classes.data ? (
@@ -151,8 +164,10 @@ export function RetentionScreen() {
             <TableBody>
               {classes.data.map((c) => (
                 <TableRow key={c.code}>
-                  <TableCell>{c.code}</TableCell>
-                  <TableCell>{locale === 'en' ? c.titleEn : c.titleFr}</TableCell>
+                  <TableCell className="font-mono text-sm">{c.code}</TableCell>
+                  <TableCell className="font-semibold">
+                    {locale === 'en' ? c.titleEn : c.titleFr}
+                  </TableCell>
                   <TableCell>
                     {c.durationYears === null
                       ? t('classes.permanent')
@@ -160,10 +175,12 @@ export function RetentionScreen() {
                   </TableCell>
                   <TableCell>{c.legalBasis}</TableCell>
                   <TableCell>
-                    {t('classes.versionLine', {
-                      version: c.version,
-                      approved: c.approvedAt ? format(c.approvedAt) : t('classes.notApproved'),
-                    })}
+                    <Badge tone={c.approvedAt ? 'success' : 'warning'} icon>
+                      {t('classes.versionLine', {
+                        version: c.version,
+                        approved: c.approvedAt ? format(c.approvedAt) : t('classes.notApproved'),
+                      })}
+                    </Badge>
                   </TableCell>
                 </TableRow>
               ))}
@@ -174,11 +191,14 @@ export function RetentionScreen() {
 
       {canRequest ? (
         <section aria-labelledby={`${id}-eligible`} className="flex flex-col gap-2">
-          <h2 id={`${id}-eligible`} className="text-lg font-semibold">
+          <h2
+            id={`${id}-eligible`}
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
             {t('eligible.title')}
           </h2>
           {eligible.data && eligible.data.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('eligible.empty')}</p>
+            <EmptyState size="compact" title={t('eligible.empty')} />
           ) : null}
           <ul className="flex flex-col gap-1 text-sm" data-testid="eligible-documents">
             {(eligible.data ?? []).map((d) => (
@@ -250,12 +270,10 @@ export function RetentionScreen() {
 
       {canHold && holds.data ? (
         <section aria-labelledby={`${id}-holds`} className="flex flex-col gap-2">
-          <h2 id={`${id}-holds`} className="text-lg font-semibold">
+          <h2 id={`${id}-holds`} className="font-display text-xl font-semibold text-primary-strong">
             {t('holds.title')}
           </h2>
-          {holds.data.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('holds.empty')}</p>
-          ) : null}
+          {holds.data.length === 0 ? <EmptyState size="compact" title={t('holds.empty')} /> : null}
           <ul className="flex flex-col gap-2 text-sm" data-testid="legal-holds">
             {holds.data.map((h) => (
               <li key={h.id} className="flex flex-wrap items-center gap-2">
@@ -295,12 +313,15 @@ export function RetentionScreen() {
 
       {canRequest && disposals.data ? (
         <section aria-labelledby={`${id}-disposals`} className="flex flex-col gap-2">
-          <h2 id={`${id}-disposals`} className="text-lg font-semibold">
+          <h2
+            id={`${id}-disposals`}
+            className="font-display text-xl font-semibold text-primary-strong"
+          >
             {t('disposals.title')}
           </h2>
           <p className="text-sm text-muted-foreground">{t('disposals.signatureNote')}</p>
           {disposals.data.items.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('disposals.empty')}</p>
+            <EmptyState size="compact" title={t('disposals.empty')} />
           ) : null}
           <ul className="flex flex-col gap-1 text-sm" data-testid="disposals">
             {disposals.data.items.map((d) => (

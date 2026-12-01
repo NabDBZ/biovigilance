@@ -1140,7 +1140,10 @@
       "noRestoreTest": "Aucun test enregistré (lot M0-52)",
       "components": "Composants",
       "migrations": "{count, plural, =0 {Aucune migration appliquée} one {# migration appliquée} other {# migrations appliquées}}",
-      "export": "Exporter l'inventaire (JSON)"
+      "export": "Exporter l'inventaire (JSON)",
+      "installTitle": "Installation",
+      "migrationsHint": "Évolutions de la base de données déjà appliquées, dans l'ordre. Utile pour le soutien technique et la validation.",
+      "showMigrations": "Afficher la liste des migrations"
     },
     "users": {
       "title": "Utilisateurs et rôles",
@@ -1277,7 +1280,7 @@
   },
   "referentials": {
     "title": "Référentiels",
-    "intro": "Produits, teneurs et DIN, substances, organisations, partenaires, personnes et désignations, autorisations. Toute modification exige un motif et est auditée.",
+    "intro": "Les listes communes à tous les modules : produits, DIN, substances, organisations, partenaires, personnes et autorisations. Choisissez une liste, puis ouvrez une fiche pour la consulter ou la modifier.",
     "kindsLabel": "Types de référentiels",
     "kinds": {
       "product": "Produits",
@@ -1422,11 +1425,17 @@
         "import_permit": "Permis d’importation",
         "export_permit": "Permis d’exportation"
       }
-    }
+    },
+    "createHint": "Remplissez au moins les champs marqués « obligatoire ». Chaque ajout est consigné dans la piste d'audit.",
+    "emptyHint": "Cette liste ne contient encore aucune fiche.",
+    "detailHintWrite": "Vérifiez les valeurs en vigueur ; pour les corriger, utilisez le formulaire « Modifier » plus bas.",
+    "detailHintRead": "Valeurs en vigueur de cette fiche et historique de ses modifications.",
+    "editHint": "Changez les valeurs nécessaires, expliquez pourquoi, puis enregistrez. L'ancienne valeur reste visible dans l'historique.",
+    "reasonHint": "Une phrase suffit, par exemple « Correction de la teneur selon la monographie »."
   },
   "audit": {
     "title": "Piste d’audit",
-    "intro": "Recherche multicritère dans la piste d’audit chaînée, vérification de la chaîne, exports et revue fondée sur le risque. Lecture seule.",
+    "intro": "Qui a fait quoi, et quand : chaque action sur un dossier réglementé est consignée ici, sans possibilité de modification. Filtrez les événements, vérifiez l'intégrité de la chaîne ou tirez un échantillon pour la revue.",
     "noAccess": "Vous n’avez pas accès à la piste d’audit.",
     "filters": {
       "label": "Filtres de la piste d’audit",
@@ -1450,7 +1459,8 @@
     "search": {
       "title": "Événements",
       "caption": "Événements d’audit, du plus ancien au plus récent",
-      "more": "Afficher plus d’événements"
+      "more": "Afficher plus d’événements",
+      "emptyHint": "Élargissez la période ou retirez un filtre, puis relancez la recherche."
     },
     "export": {
       "button": "Exporter en {format}",
@@ -1508,7 +1518,10 @@
     "exportButton": "Exporter en {format} et remettre",
     "exported": "Export {id} remis et audité.",
     "close": "Clore la session",
-    "closedNotice": "Session close (auditée)."
+    "closedNotice": "Session close (auditée).",
+    "emptyHint": "Ouvrez une session quand une autorité annonce une inspection : les inspecteurs y consultent, en lecture seule, ce que vous leur remettez.",
+    "openHint": "Indiquez l'autorité, les comptes des inspecteurs et la période pendant laquelle ils auront accès.",
+    "sessionEyebrow": "Session d'inspection"
   },
   "retention": {
     "title": "Conservation et destruction",
@@ -1588,11 +1601,13 @@
       "acknowledged": "pris connaissance",
       "witnessed": "témoin",
       "submitted": "soumis"
-    }
+    },
+    "optionsLabel": "Options du nouveau gabarit",
+    "noneHint": "Choisissez un modèle dans le catalogue ci-dessus et cliquez sur « Créer »."
   },
   "imports": {
-    "title": "Import de la documentation antérieure",
-    "intro": "Lots d’import : originaux conservés intacts avec leur SHA-256, doublons, OCR, PII suspectées, suggestions de rattachement, revue humaine et procès-verbal de transfert.",
+    "title": "Reprise de l'historique",
+    "intro": "Versez dans BioVigil les documents de l'ancien système (PDF, Word, courriels, archives ZIP). Chaque original est conservé intact, puis vérifié par une personne avant de devenir un document.",
     "createLabel": "Nouveau lot",
     "source": "Source (description)",
     "create": "Créer le lot",
@@ -1640,7 +1655,33 @@
     "uploadHint": "Chaque original est conservé tel quel ; un ZIP est décompressé de façon sûre et un courriel produit ses pièces jointes en items enfants.",
     "close": "Clore le lot (procès-verbal de transfert)",
     "closed": "Lot clos ; procès-verbal {id} créé pour signature par l’AQ.",
-    "transferRecord": "Ouvrir le procès-verbal de transfert"
+    "transferRecord": "Ouvrir le procès-verbal de transfert",
+    "createHint": "Un lot regroupe les fichiers d'une même source, par exemple un dossier partagé ou une boîte courriel.",
+    "sourceHint": "Décrivez d'où viennent les fichiers, par exemple « Lecteur réseau AQ, dossier 2019 ».",
+    "batchesCaption": "{count, plural, =0 {Aucun lot} one {# lot d'import} other {# lots d'import}}, du plus récent au plus ancien",
+    "columns": {
+      "number": "Lot",
+      "source": "Source",
+      "status": "État",
+      "createdAt": "Créé le"
+    },
+    "emptyBatches": "Aucun lot d'import pour l'instant.",
+    "emptyBatchesHint": "Créez un premier lot ci-dessus pour commencer la reprise.",
+    "fingerprint": "Empreinte SHA-256 : {hash}",
+    "uploadLabel": "Fichiers à verser",
+    "itemsTitle": "{count, plural, =0 {Fichiers du lot} one {# fichier dans le lot} other {# fichiers dans le lot}}",
+    "emptyItems": "Ce lot est encore vide.",
+    "emptyItemsHint": "Déposez des fichiers ci-dessus : ils apparaîtront ici pour vérification.",
+    "steps": {
+      "label": "Étapes de la reprise",
+      "create": "Créer le lot",
+      "upload": "Déposer les fichiers",
+      "review": "Vérifier chaque fichier",
+      "close": "Clore : procès-verbal",
+      "pending": "{count, plural, one {# fichier à vérifier} other {# fichiers à vérifier}}",
+      "srCompleted": "terminée",
+      "srCurrent": "étape en cours"
+    }
   },
   "privacy": {
     "metaTitle": "Confidentialité — BioVigil",
@@ -1655,7 +1696,8 @@
       "mass_export": "Exports massifs",
       "failed_logins": "Échecs de connexion répétés",
       "off_hours_access": "Accès hors des heures de travail"
-    }
+    },
+    "officerHint": "La personne à joindre pour toute question sur vos renseignements personnels, une demande d'accès ou de rectification."
   },
   "shell": {
     "menuOpen": "Ouvrir le menu",

@@ -1,12 +1,31 @@
 'use client';
 
-import { Button } from '@biovigil/ui';
+import {
+  Button,
+  buttonClasses,
+  EmptyState,
+  FormField,
+  ICON_PROPS,
+  PageHeader,
+  Section,
+} from '@biovigil/ui';
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Eye,
+  EyeOff,
+  History,
+  Info,
+  Package,
+  PencilLine,
+  Save,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Link } from '../../../../../i18n/navigation';
 import { useSession } from '../../_shell/session';
 import { AuditTimeline } from '../../audit/_components/audit-timeline';
-import { ErrorAlert, Loading, useApi } from '../../documents/_components/common';
+import { ErrorAlert, Loading, SuccessNotice, useApi } from '../../documents/_components/common';
 import { fieldClass, labelClass } from '../../documents/_components/form';
 import {
   REFERENTIAL_FIELDS,
@@ -99,53 +118,50 @@ export function ReferentialDetail({ kind, id }: { kind: ReferentialKind; id: str
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6">
       <nav aria-label={t('breadcrumb')}>
-        <Link href={`/referentials/${kind}`} className="text-sm text-primary-strong underline">
+        <Link href={`/referentials/${kind}`} className={buttonClasses('ghost', 'sm', '-ml-3')}>
+          <ArrowLeft {...ICON_PROPS} />
           {t('backTo', { kind: t(`kinds.${kind}`) })}
         </Link>
       </nav>
-      <div className="flex flex-col gap-1">
-        <p className="text-sm text-muted-foreground">{t(`kinds.${kind}`)}</p>
-        <h1 className="text-2xl font-bold tracking-tight" data-testid="referential-title">
-          {title}
-        </h1>
-      </div>
-      <p role="status" className="text-sm text-success empty:hidden">
-        {notice}
-      </p>
+      <PageHeader
+        eyebrow={t(`kinds.${kind}`)}
+        title={<span data-testid="referential-title">{title}</span>}
+        description={canWrite ? t('detailHintWrite') : t('detailHintRead')}
+      />
+      <SuccessNotice>{notice}</SuccessNotice>
       {error ? <ErrorAlert error={error} /> : null}
-      <section aria-labelledby={`${uid}-values`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-values`} className="text-lg font-semibold">
-          {t('detailsTitle')}
-        </h2>
-        {hasPii ? (
-          <div>
+      <Section
+        id={`${uid}-values`}
+        title={t('detailsTitle')}
+        icon={<Info {...ICON_PROPS} />}
+        actions={
+          hasPii ? (
             <Button size="sm" variant="secondary" onClick={() => setReveal((r) => !r)}>
+              {reveal ? <EyeOff {...ICON_PROPS} /> : <Eye {...ICON_PROPS} />}
               {reveal ? t('pii.hide') : t('pii.show')}
             </Button>
-          </div>
-        ) : null}
-        <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[12rem_1fr]">
+          ) : undefined
+        }
+      >
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
           {fields.map((f) => (
-            <div key={f.key} className="contents">
-              <dt className="text-sm font-medium">{t(`fields.${f.key}` as never)}</dt>
-              <dd className="text-sm" data-field={f.key}>
-                {display(f.key, f.pii)}
-              </dd>
+            <div key={f.key} className="flex flex-col gap-1 border-b border-border pb-3">
+              <dt className="text-sm font-semibold text-muted-foreground">
+                {t(`fields.${f.key}` as never)}
+              </dt>
+              <dd data-field={f.key}>{display(f.key, f.pii)}</dd>
             </div>
           ))}
         </dl>
-      </section>
+      </Section>
       {kind === 'product' ? (
-        <section aria-labelledby={`${uid}-pres`} className="flex flex-col gap-2">
-          <h2 id={`${uid}-pres`} className="text-lg font-semibold">
-            {t('presentations')}
-          </h2>
-          <ul className="flex flex-col gap-1 text-sm">
+        <Section id={`${uid}-pres`} title={t('presentations')} icon={<Package {...ICON_PROPS} />}>
+          <ul className="flex flex-col divide-y divide-border">
             {presentations.map((p) => (
-              <li key={p.id}>
+              <li key={p.id} className="py-2">
                 <Link
                   href={`/referentials/presentation/${p.id}`}
-                  className="text-primary-strong underline"
+                  className="font-semibold text-primary-strong underline"
                 >
                   {p.strength}
                 </Link>{' '}
@@ -156,15 +172,16 @@ export function ReferentialDetail({ kind, id }: { kind: ReferentialKind; id: str
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       ) : null}
       {kind === 'person' ? (
-        <section aria-labelledby={`${uid}-desig`} className="flex flex-col gap-2">
-          <h2 id={`${uid}-desig`} className="text-lg font-semibold">
-            {t('designations.title')}
-          </h2>
+        <Section
+          id={`${uid}-desig`}
+          title={t('designations.title')}
+          icon={<BadgeCheck {...ICON_PROPS} />}
+        >
           {designations.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('designations.empty')}</p>
+            <EmptyState size="compact" title={t('designations.empty')} />
           ) : (
             <ul className="flex flex-col gap-1 text-sm" data-testid="designations">
               {designations.map((d) => (
@@ -214,50 +231,53 @@ export function ReferentialDetail({ kind, id }: { kind: ReferentialKind; id: str
               </Button>
             </form>
           ) : null}
-        </section>
+        </Section>
       ) : null}
       {canWrite ? (
-        <section aria-labelledby={`${uid}-edit`} className="rounded-lg border border-border p-4">
-          <h2 id={`${uid}-edit`} className="text-lg font-semibold">
-            {t('editTitle')}
-          </h2>
-          <form onSubmit={save} className="mt-3 flex flex-col gap-3">
+        <Section
+          id={`${uid}-edit`}
+          title={t('editTitle')}
+          description={t('editHint')}
+          icon={<PencilLine {...ICON_PROPS} />}
+        >
+          <form onSubmit={save} className="flex flex-col gap-4">
             <FieldInputs
               idPrefix={`${uid}-edit`}
               fields={fields.filter((f) => !f.readOnly && (!f.pii || reveal))}
               values={values}
               onChange={(k, v) => setValues((s) => ({ ...s, [k]: v }))}
             />
-            <div className="flex max-w-xl flex-col gap-1">
-              <label htmlFor={`${uid}-reason`} className={labelClass}>
-                {t('reason')}
-              </label>
+            <FormField
+              id={`${uid}-reason`}
+              label={t('reason')}
+              hint={t('reasonHint')}
+              className="max-w-xl"
+            >
               <input
+                aria-describedby={`${uid}-reason-hint`}
                 id={`${uid}-reason`}
                 className={fieldClass}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 data-testid="referential-reason"
               />
-            </div>
+            </FormField>
             <div>
               <Button type="submit" data-testid="referential-save">
+                <Save {...ICON_PROPS} />
                 {t('save')}
               </Button>
             </div>
           </form>
-        </section>
+        </Section>
       ) : null}
-      <section aria-labelledby={`${uid}-history`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-history`} className="text-lg font-semibold">
-          {t('history')}
-        </h2>
+      <Section id={`${uid}-history`} title={t('history')} icon={<History {...ICON_PROPS} />}>
         <AuditTimeline
           key={historyTick}
           entity={{ module: 'm0', type: kind, id: id as never }}
           caption={t('historyCaption')}
         />
-      </section>
+      </Section>
     </div>
   );
 }
