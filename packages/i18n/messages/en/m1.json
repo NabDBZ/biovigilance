@@ -14,7 +14,9 @@
     "duplicates": "Duplicates",
     "imports": "Imports",
     "partners": "Licensors",
-    "exports": "Exports"
+    "exports": "Exports",
+    "settings": "Settings",
+    "fallback": "Degraded mode"
   },
   "common": {
     "loading": "Loading…",
@@ -309,7 +311,8 @@
       "draft": "Propose a draft",
       "save": "Save narrative",
       "drafted": "Draft proposed from the structured fields.",
-      "saved": "Narrative saved."
+      "saved": "Narrative saved.",
+      "language": "Narrative language"
     },
     "causality": {
       "implicit": "Spontaneous case: implied causality.",
@@ -657,5 +660,93 @@
     "done": "Export complete",
     "file": "File",
     "sha256": "SHA-256 fingerprint"
+  },
+  "dashboard": {
+    "title": "Compliance dashboard",
+    "notReady": "Electronic reporting not configured: identifiers to obtain from the Canada Vigilance BGRPC ({missing}).",
+    "from": "Start (day 0)",
+    "to": "End (day 0)",
+    "groupBy": "Group by",
+    "apply": "Apply",
+    "groups": {
+      "month": "Month",
+      "product": "Product",
+      "din": "Presentation (DIN)",
+      "source": "Source",
+      "partner": "Partner",
+      "rule": "Rule"
+    },
+    "target": "Internal on-time target",
+    "dueJ5": "Due at D-5",
+    "dueJ2": "Due at D-2",
+    "openFollowUps": "Open follow-ups",
+    "pregnancies": "Pregnancies in follow-up",
+    "controlled": "Controlled-substance cases",
+    "caption": "15-day compliance by group",
+    "group": "Group",
+    "reportable": "Reportable",
+    "onTime": "On time",
+    "rate": "Rate",
+    "late": "Late",
+    "median": "Median day 0 → submission (d)",
+    "ackRejection": "ACK rejections",
+    "causes": "Delays by cause",
+    "noLate": "No delay.",
+    "lateDays": "{n} d late",
+    "causesNames": {
+      "partner": "Partner",
+      "internal": "Internal",
+      "technical": "Technical",
+      "ack_rejection": "ACK rejection"
+    },
+    "channels": "Volume by channel"
+  },
+  "settings": {
+    "title": "M1 settings",
+    "intro": "Configuration flags (prudent values until a change is approved). Read-only: any change goes through an approved change request.",
+    "caption": "M1 configuration flags",
+    "key": "Flag",
+    "value": "Current value",
+    "prudent": "Prudent value",
+    "state": "State",
+    "default": "Prudent value",
+    "changed": "Changed"
+  },
+  "fallback": {
+    "title": "Degraded mode",
+    "procedure": "Procedure",
+    "steps": {
+      "1": "The PV head opens an episode as soon as BioVigil or the electronic channel is unavailable.",
+      "2": "Log each paper report with its actual date and time of receipt; send the CIOMS I by fax, mail or secure email.",
+      "3": "When service resumes, enter after the fact: the actual date of receipt is kept, never the entry date.",
+      "4": "Log each CIOMS I sent (actual date, channel, confirmation reference): a reconciliation task is opened.",
+      "5": "Close the episode and review the recovery report."
+    },
+    "declare": "Open an episode",
+    "reason": "Reason for the outage",
+    "drill": "Simulated exercise (no real incident)",
+    "open": "Open the episode",
+    "openSince": "Episode open since",
+    "drillLabel": "exercise",
+    "paper": "Enter a report received on paper",
+    "receivedAt": "Actual date and time of receipt",
+    "receivedAtHint": "Eastern time; this date sets day 0 and the deadlines.",
+    "channel": "Receipt channel",
+    "channels": {
+      "fax": "Fax",
+      "mail": "Mail",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "summary": "Report content",
+    "record": "Enter after the fact",
+    "kinds": {
+      "paper_intake": "Paper report",
+      "cioms_sent": "CIOMS I sent"
+    },
+    "real": "actual date",
+    "entered": "entered on",
+    "close": "Close the episode",
+    "report": "Episode closed: {paper} paper entry(ies), {cioms} CIOMS sent, {pending} intake(s) still to validate."
   }
 }

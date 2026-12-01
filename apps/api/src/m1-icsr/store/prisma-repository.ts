@@ -46,7 +46,7 @@ type Db = Tx | PrismaClient;
 export const m1TxScope = new AsyncLocalStorage<Tx>();
 
 /** Vrai si `tx` est un client Prisma (et non une transaction simulée des tests). */
-function isPrismaTx(tx: unknown): tx is Tx {
+export function isPrismaTx(tx: unknown): tx is Tx {
   return Boolean(tx && typeof (tx as { $executeRaw?: unknown }).$executeRaw === 'function');
 }
 

@@ -38,7 +38,8 @@ export interface ImportFileSource {
 
 /** Index des numéros AER connus de l'extrait Canada Vigilance (doublons, REQ-M1-013). */
 export interface CvExtractIndex {
-  replace(tctx: TxRequestContext, runId: UUID, aerNumbers: readonly string[]): Promise<void>;
+  /** Ajoute les numéros AER de l'extrait (cumulatif : un numéro déjà déclaré le reste). */
+  merge(tctx: TxRequestContext, runId: UUID, aerNumbers: readonly string[]): Promise<void>;
   has(aerNumber: string): Promise<boolean>;
   count(): Promise<number>;
 }
@@ -47,8 +48,8 @@ export interface CvExtractIndex {
 export class InMemoryCvExtractIndex implements CvExtractIndex {
   private aer = new Set<string>();
   runId?: UUID;
-  async replace(_tctx: TxRequestContext, runId: UUID, aerNumbers: readonly string[]) {
-    this.aer = new Set(aerNumbers);
+  async merge(_tctx: TxRequestContext, runId: UUID, aerNumbers: readonly string[]) {
+    this.aer = new Set([...this.aer, ...aerNumbers]);
     this.runId = runId;
   }
   async has(aerNumber: string) {
@@ -244,20 +245,25 @@ export class IntakeConnectors {
   async onCvExtract(
     ctx: RequestContext,
     payload: { runId: UUID; coverageTo: string },
-    aerNumbers: readonly string[],
+    aerNumbers: readonly string[] | undefined,
   ): Promise<{ status: 'imported' | 'disabled'; count: number }> {
     const enabled = await this.deps.flags.bool('CV_DB_IMPORT_ENABLED');
     return write(this.p, ctx, null, undefined, async (tctx) => {
-      if (!enabled || !this.deps.cvIndex) {
+      if (!enabled || !this.deps.cvIndex || aerNumbers === undefined) {
         await audit(this.p, tctx, {
           action: 'import',
           entity: m1Ref('icsr_intake', payload.runId),
           reason: 'cv_extract_skipped',
-          metadata: { runId: payload.runId, enabled, configured: Boolean(this.deps.cvIndex) },
+          metadata: {
+            runId: payload.runId,
+            enabled,
+            configured: Boolean(this.deps.cvIndex),
+            readable: aerNumbers !== undefined,
+          },
         });
         return { status: 'disabled' as const, count: 0 };
       }
-      await this.deps.cvIndex.replace(tctx, payload.runId, aerNumbers);
+      await this.deps.cvIndex.merge(tctx, payload.runId, aerNumbers);
       await audit(this.p, tctx, {
         action: 'import',
         entity: m1Ref('icsr_intake', payload.runId),
