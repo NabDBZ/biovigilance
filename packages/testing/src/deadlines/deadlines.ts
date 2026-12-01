@@ -355,7 +355,8 @@ export class InMemoryDeadlineService implements DeadlineService {
     if (existing) return { ...existing.view };
     const rec = await this.kit.run(ctx, (tctx) => this.create(tctx, parsed, rule));
     // `offset_before` déjà passée : escalade immédiate (M0 §6.1).
-    if (rec.detail.overdueAtPlanning) await this.tick();
+    // Dans la transaction de l'appelant (sinon l'escalade attend le verrou qu'elle détient).
+    if (rec.detail.overdueAtPlanning) await this.tick(ctx.tx);
     return { ...rec.view };
   }
 
@@ -529,8 +530,10 @@ export class InMemoryDeadlineService implements DeadlineService {
    * encore envoyés, passe à `missed` les échéances ouvertes dépassées (tâche de justification de
    * retard si le simulacre de tâches est branché). Idempotent.
    */
-  async tick(): Promise<DeadlineDelivery[]> {
-    const ctx = makeContext({ actor: systemActor() }, this.kit.core.permissions);
+  async tick(tx?: TxClient): Promise<DeadlineDelivery[]> {
+    const base = makeContext({ actor: systemActor() }, this.kit.core.permissions);
+    // `tx` : se joint à la transaction ouverte de l'appelant (aucune transaction imbriquée).
+    const ctx = tx ? { ...base, tx } : base;
     const sent: DeadlineDelivery[] = [];
     await this.kit.run(ctx, async (tctx) => {
       const nowMs = this.kit.clock.now().getTime();
