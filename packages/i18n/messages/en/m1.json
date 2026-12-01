@@ -208,7 +208,13 @@
     "owner": "Owner",
     "nextAction": "Next action",
     "serious": "Serious",
-    "nonSerious": "Non-serious"
+    "nonSerious": "Non-serious",
+    "description": "Adverse reaction reports to handle, most urgent first.",
+    "newCase": "Record a report",
+    "emptyTitle": "No cases yet",
+    "emptyHint": "Received reports will appear here. To enter one, use “Record a report”.",
+    "count": "{count, plural, =0 {No cases} one {# case} other {# cases}}",
+    "open": "Open"
   },
   "workspace": {
     "title": "Case {number}",
@@ -360,6 +366,21 @@
       "title": "Acknowledgements",
       "ack": "ACK {code} / {message} received on",
       "none": "No message sent."
+    },
+    "progress": "Case progress",
+    "stepDone": "completed",
+    "stepCurrent": "current step",
+    "nextStepTitle": "Next step",
+    "by": "By: {role}",
+    "rule": "Rule: {rule}",
+    "steps": {
+      "data_entry": "Data entry",
+      "coding": "Coding",
+      "triage": "Triage",
+      "medical_review": "Medical review",
+      "approval": "Approval",
+      "submission": "Submission",
+      "acknowledged": "Acknowledged"
     }
   },
   "acks": {
@@ -748,5 +769,13 @@
     "entered": "entered on",
     "close": "Close the episode",
     "report": "Episode closed: {paper} paper entry(ies), {cioms} CIOMS sent, {pending} intake(s) still to validate."
+  },
+  "help": {
+    "icsrLabel": "What is an individual case (ICSR)?",
+    "icsr": "An ICSR (Individual Case Safety Report) reports an adverse reaction in one person. Health Canada requires it to be sent within strict timelines.",
+    "seriousLabel": "What is a serious case?",
+    "serious": "A case is serious if it results in death, is life-threatening, causes hospitalization, disability, a congenital anomaly or another medically important event.",
+    "day0Label": "What is day 0?",
+    "day0": "Day 0 is the date Biomed (or its agent) became aware of the case. Regulatory timelines are counted from that day."
   }
 }

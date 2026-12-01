@@ -1,5 +1,21 @@
 # Changelog — @biovigil/ui
 
+## Non publié — Refonte visuelle (phase 1) « L'Officine lumineuse »
+
+- Thème (`styles/theme.css`) : palette signature (encre de pharmacopée `#0E5C55`, ambre
+  `#B5651D`, neutres papier teintés, 5 états), polices `--font-display` (Fraunces),
+  `--font-sans` (Atkinson Hyperlegible Next), `--font-mono`, échelle typographique, rayons, ombres,
+  focus double anneau ambre. Contrastes vérifiés : `docs/design/DIRECTION_VISUELLE.md`.
+- Refonte : `Button` (variante `link`, taille `lg`, cibles ≥ 44 px), `Card` (`interactive`,
+  `CardHeader` avec icône et actions, `CardFooter`), `Badge` (icône du ton), `StatusBadge` (icône
+  par état), `Table`, `Dialog` (ton `danger`/`warning`, fermeture par icône), `Countdown`,
+  `SkipLink`, palette des graphiques.
+- Nouveaux : `PageHeader`, `EmptyState` (illustrations SVG), `KpiTile`, `StepIndicator`,
+  `HelpHint`, `Callout`, `FormField` (+ `controlClasses`, `fieldDescribedBy`), `DeadlineChip`
+  (+ `deadlineUrgency`), `Avatar`, `Tabs`/`TabPanel`, `SubNav`, `Breadcrumb`, `BrandMark`,
+  `MoleculePattern`. Icônes `lucide-react` 1.72.0 (épinglé).
+- Tests : `test/design-system.test.tsx` (rendu, sémantique, axe-core sous jsdom).
+
 ## Non publié — M8-11 Graphiques accessibles
 
 - `src/charts/**` : `BarChart`, `LineChart`, `GanttChart`, `DefinitionTooltip` (infobulle

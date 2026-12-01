@@ -10,6 +10,11 @@ import { M1_UNMASK_REASONS, WHO_UMC_CATEGORIES, type M1UnmaskReason } from '@bio
 import {
   Badge,
   Button,
+  HelpHint,
+  ICON_PROPS,
+  StepIndicator,
+  TabPanel,
+  Tabs,
   Table,
   TableBody,
   TableCaption,
@@ -18,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from '@biovigil/ui';
+import { Globe, UserRound } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import {
@@ -29,6 +35,7 @@ import {
 } from '../_lib/api-client';
 import { startM1Signature } from '../_lib/sign';
 import { CaseActions } from './case-actions';
+import { CaseStatusBadge, SeriousnessBadge } from './case-status';
 import { NarrativeEditor } from './narrative-editor';
 import {
   DateTime,
@@ -86,7 +93,10 @@ const SERIOUS = [
 /** Action réussie : message traduit. */
 function Done({ text }: { text?: string }) {
   return text ? (
-    <p role="status" className="text-green-800">
+    <p
+      role="status"
+      className="rounded-md border border-success/30 border-l-4 border-l-success bg-success-soft px-4 py-3 font-semibold text-success"
+    >
       {text}
     </p>
   ) : null;
@@ -113,45 +123,91 @@ function useAction() {
   return { busy, error, done, run };
 }
 
-/** Bandeau du cas. */
+const STEPS = [
+  'data_entry',
+  'coding',
+  'triage',
+  'medical_review',
+  'approval',
+  'submission',
+  'acknowledged',
+] as const;
+
+/** Étape d'avancement d'un état du cas (tout terminé pour un cas clos ou annulé). */
+function stepOf(status: string): number {
+  if (status.startsWith('submission') || status === 'submitted') return 5;
+  const i = (STEPS as readonly string[]).indexOf(status);
+  return i >= 0 ? i : STEPS.length;
+}
+
+/** Bandeau du cas : état, gravité, avancement en étapes, prochaine étape, responsable, échéance. */
 function Banner({ w }: { w: CaseWorkspace }) {
   const t = useM1T('m1');
   const c = w.case;
   return (
     <section
       aria-label={t('workspace.banner')}
-      className="mb-4 grid gap-2 rounded border border-slate-300 p-4 md:grid-cols-3"
+      className="overflow-hidden rounded-xl border border-border bg-surface shadow-card"
       data-testid="case-banner"
     >
-      <div>
-        <p className="text-sm text-slate-700">{t('workspace.status')}</p>
-        <p data-testid="case-status">
-          <Badge tone="info">{t(`statuses.${c.status}`)}</Badge>
-        </p>
+      <div className="flex flex-col gap-5 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">{t('workspace.status')}</span>
+            <span data-testid="case-status">
+              <CaseStatusBadge status={c.status} />
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">{t('workspace.seriousness')}</span>
+            <SeriousnessBadge serious={c.isSerious} />
+            <HelpHint label={t('help.seriousLabel')}>{t('help.serious')}</HelpHint>
+          </div>
+          <div className="flex items-center gap-2">
+            <Globe {...ICON_PROPS} className="size-4 text-muted-foreground" />
+            <span className="text-sm text-muted-foreground">{t('workspace.country')}</span>
+            <span className="font-semibold">{c.occurrenceCountry ?? t('common.empty')}</span>
+          </div>
+        </div>
+        <StepIndicator
+          label={t('workspace.progress')}
+          steps={STEPS.map((id) => ({ id, label: t(`workspace.steps.${id}`) }))}
+          current={stepOf(c.status)}
+          srCompleted={t('workspace.stepDone')}
+          srCurrent={t('workspace.stepCurrent')}
+        />
       </div>
-      <div>
-        <p className="text-sm text-slate-700">{t('workspace.deadline')}</p>
-        <Due dueAt={w.nearestDeadline?.dueAt} />
-        {w.nearestDeadline ? (
-          <p className="text-sm">{t(`rules.${w.nearestDeadline.rule}`)}</p>
-        ) : null}
-      </div>
-      <div>
-        <p className="text-sm text-slate-700">{t('workspace.owner')}</p>
-        <p data-testid="case-owner">{t(`roles.${c.ownerRole}`)}</p>
-      </div>
-      <div>
-        <p className="text-sm text-slate-700">{t('workspace.nextAction')}</p>
-        <p data-testid="case-next">{t(`next.${c.nextAction}`)}</p>
-      </div>
-      <div>
-        <p className="text-sm text-slate-700">{t('workspace.seriousness')}</p>
-        <p>{t(c.isSerious ? 'cases.serious' : 'cases.nonSerious')}</p>
-      </div>
-      <div>
-        <p className="text-sm text-slate-700">{t('workspace.country')}</p>
-        <p>{c.occurrenceCountry ?? t('common.empty')}</p>
-      </div>
+      <dl className="grid gap-px border-t border-border bg-border md:grid-cols-3">
+        <div className="flex flex-col gap-1 bg-accent-soft/60 p-5 sm:px-6">
+          <dt className="text-sm font-semibold tracking-wide text-accent-strong uppercase">
+            {t('workspace.nextAction')}
+          </dt>
+          <dd
+            className="font-display text-xl font-semibold text-primary-strong"
+            data-testid="case-next"
+          >
+            {t(`next.${c.nextAction}`)}
+          </dd>
+        </div>
+        <div className="flex flex-col gap-1 bg-surface p-5 sm:px-6">
+          <dt className="text-sm text-muted-foreground">{t('workspace.owner')}</dt>
+          <dd className="flex items-center gap-2 font-semibold">
+            <UserRound {...ICON_PROPS} className="size-5 text-primary" />
+            <span data-testid="case-owner">{t(`roles.${c.ownerRole}`)}</span>
+          </dd>
+        </div>
+        <div className="flex flex-col gap-1.5 bg-surface p-5 sm:px-6">
+          <dt className="text-sm text-muted-foreground">{t('workspace.deadline')}</dt>
+          <dd className="flex flex-col gap-1">
+            <Due dueAt={w.nearestDeadline?.dueAt} />
+            {w.nearestDeadline ? (
+              <span className="text-sm text-muted-foreground">
+                {t(`rules.${w.nearestDeadline.rule}`)}
+              </span>
+            ) : null}
+          </dd>
+        </div>
+      </dl>
     </section>
   );
 }
@@ -175,17 +231,20 @@ function GeneralTab({
     <div>
       <dl className="mb-4 grid gap-2 md:grid-cols-2">
         <div>
-          <dt className="text-sm text-slate-700">{t('caseNumber')}</dt>
+          <dt className="text-sm text-muted-foreground">{t('caseNumber')}</dt>
           <dd className="font-mono">{w.case.caseNumber}</dd>
         </div>
         <div>
-          <dt className="text-sm text-slate-700">{t('day0')}</dt>
+          <dt className="flex items-center gap-2 text-sm text-muted-foreground">
+            {t('day0')}
+            <HelpHint label={tm('help.day0Label')}>{tm('help.day0')}</HelpHint>
+          </dt>
           <dd>
             <DateTime iso={w.case.day0At} />
           </dd>
         </div>
         <div>
-          <dt className="text-sm text-slate-700">{t('version')}</dt>
+          <dt className="text-sm text-muted-foreground">{t('version')}</dt>
           <dd>
             {t('versionValue', {
               no: w.version.versionNo,
@@ -194,16 +253,18 @@ function GeneralTab({
           </dd>
         </div>
         <div>
-          <dt className="text-sm text-slate-700">{t('meddra')}</dt>
+          <dt className="text-sm text-muted-foreground">{t('meddra')}</dt>
           <dd>{w.version.meddraVersion}</dd>
         </div>
       </dl>
-      <h2 className="mb-2 text-lg font-semibold">{t('reporters')}</h2>
+      <h2 className="mb-3 font-display text-xl font-semibold text-primary-strong">
+        {t('reporters')}
+      </h2>
       {(s.reporters ?? []).map((r, i) => (
         <dl key={i} className="mb-2 grid gap-1 md:grid-cols-4" data-testid="reporter">
           {reporterFields.map((f) => (
             <div key={f}>
-              <dt className="text-sm text-slate-700">{t(`fields.${f}`)}</dt>
+              <dt className="text-sm text-muted-foreground">{t(`fields.${f}`)}</dt>
               <dd>
                 <PiiValue value={r[f]} />
               </dd>
@@ -211,19 +272,21 @@ function GeneralTab({
           ))}
         </dl>
       ))}
-      <h2 className="mb-2 text-lg font-semibold">{t('patient')}</h2>
+      <h2 className="mb-3 font-display text-xl font-semibold text-primary-strong">
+        {t('patient')}
+      </h2>
       {s.patient ? (
         <dl className="mb-4 grid gap-1 md:grid-cols-4" data-testid="patient">
           {patientFields.map((f) => (
             <div key={f}>
-              <dt className="text-sm text-slate-700">{t(`fields.${f}`)}</dt>
+              <dt className="text-sm text-muted-foreground">{t(`fields.${f}`)}</dt>
               <dd>
                 <PiiValue value={s.patient?.[f]} />
               </dd>
             </div>
           ))}
           <div>
-            <dt className="text-sm text-slate-700">{t('fields.sex')}</dt>
+            <dt className="text-sm text-muted-foreground">{t('fields.sex')}</dt>
             <dd>{tm(`sexes.${String(s.patient.sex ?? 'unknown')}`)}</dd>
           </div>
         </dl>
@@ -231,7 +294,10 @@ function GeneralTab({
         <p>{tm('common.empty')}</p>
       )}
       {w.unmasked ? (
-        <div className="rounded border border-amber-700 p-3" data-testid="unmasked-notice">
+        <div
+          className="rounded-lg border border-warning bg-warning-soft p-3"
+          data-testid="unmasked-notice"
+        >
           <p>
             {t('unmaskedNotice', {
               reason: t(`reasons.${w.unmaskReason ?? 'data_quality_check'}`),
@@ -243,7 +309,7 @@ function GeneralTab({
         </div>
       ) : (
         <form
-          className="flex flex-wrap items-end gap-2 rounded border border-slate-300 p-3"
+          className="flex flex-wrap items-end gap-2 rounded-lg border border-border bg-surface p-3"
           onSubmit={(e) => {
             e.preventDefault();
             if (reason) onUnmask(reason);
@@ -468,7 +534,7 @@ function TriageTab({ w, reload }: { w: CaseWorkspace; reload: () => void }) {
           ))}
         </TableBody>
       </Table>
-      <p className="my-2 text-sm text-slate-700">{t('hint')}</p>
+      <p className="my-2 text-sm text-muted-foreground">{t('hint')}</p>
       <ul className="mb-2" aria-label={t('decisions')}>
         {(s.decisions ?? []).map((d, i) => (
           <li key={i} data-testid="decision">
@@ -511,7 +577,7 @@ function NarrativeTab({ w, reload }: { w: CaseWorkspace; reload: () => void }) {
     }, t('saved'));
   return (
     <div>
-      <p className="mb-2 text-sm text-slate-700">{t('hint')}</p>
+      <p className="mb-2 text-sm text-muted-foreground">{t('hint')}</p>
       <div className="mb-2 flex gap-2" role="group" aria-label={t('language')}>
         {(['en', 'fr'] as const).map((l) => (
           <Button
@@ -663,7 +729,7 @@ function ReviewTab({ w, reload }: { w: CaseWorkspace; reload: () => void }) {
     });
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-slate-700">{t('hint')}</p>
+      <p className="text-sm text-muted-foreground">{t('hint')}</p>
       <div className="flex flex-wrap gap-2">
         {status === 'data_entry' ? (
           <Button onClick={() => void move('coding')}>{t('toCoding')}</Button>
@@ -696,7 +762,7 @@ function ReviewTab({ w, reload }: { w: CaseWorkspace; reload: () => void }) {
 function MessageCard({ m, children }: { m: MessageView; children?: ReactNode }) {
   const t = useM1T('m1');
   return (
-    <div className="rounded border border-slate-300 p-3" data-testid="message-card">
+    <div className="rounded-lg border border-border bg-surface p-3" data-testid="message-card">
       <p className="font-mono">{m.messageNumber}</p>
       <p>
         {t('workspace.e2b.status')} <Badge tone="info">{t(`messageStatuses.${m.status}`)}</Badge>
@@ -813,14 +879,6 @@ export function CaseWorkspaceScreen({
         return <AcksTab w={data} />;
     }
   };
-  const onKey = (e: React.KeyboardEvent, i: number) => {
-    const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : undefined;
-    if (next === undefined) return;
-    e.preventDefault();
-    const n = TABS[(next + TABS.length) % TABS.length] as Tab;
-    setTab(n);
-    document.getElementById(`${id}-tab-${n}`)?.focus();
-  };
   return (
     <PvPage title={title}>
       <Status loading={w.loading && !w.data} error={w.error} />
@@ -828,32 +886,18 @@ export function CaseWorkspaceScreen({
         <>
           <Banner w={w.data} />
           <CaseActions caseId={w.data.case.id} status={w.data.case.status} />
-          <div role="tablist" aria-label={t('tabs.label')} className="mb-4 flex flex-wrap gap-1">
-            {TABS.map((k, i) => (
-              <button
-                key={k}
-                id={`${id}-tab-${k}`}
-                role="tab"
-                type="button"
-                aria-selected={tab === k}
-                aria-controls={`${id}-panel`}
-                tabIndex={tab === k ? 0 : -1}
-                className={`rounded-t border px-3 py-1 ${tab === k ? 'border-slate-800 bg-slate-100 font-semibold' : 'border-slate-300'}`}
-                onClick={() => setTab(k)}
-                onKeyDown={(e) => onKey(e, i)}
-              >
-                {t(`tabs.${k}`)}
-              </button>
-            ))}
-          </div>
-          <div
-            id={`${id}-panel`}
-            role="tabpanel"
-            aria-labelledby={`${id}-tab-${tab}`}
-            tabIndex={0}
-            className="rounded border border-slate-300 p-4"
-          >
-            {panel(w.data)}
+          <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-card">
+            <Tabs
+              label={t('tabs.label')}
+              idBase={id}
+              value={tab}
+              onValueChange={setTab}
+              items={TABS.map((k) => ({ id: k, label: t(`tabs.${k}`) }))}
+              className="bg-canvas/60 px-2 pt-2"
+            />
+            <TabPanel idBase={id} value={tab} className="p-5 sm:p-6">
+              {panel(w.data)}
+            </TabPanel>
           </div>
         </>
       ) : null}

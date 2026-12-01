@@ -1,5 +1,8 @@
+import { AlarmClock, CalendarCheck, CalendarClock, Hourglass } from 'lucide-react';
 import { cn } from '../lib/cn.js';
-import { Badge, type BadgeTone } from './badge.js';
+import { ICON_PROPS, TONE_SOFT } from '../lib/tones.js';
+import type { BadgeTone } from './badge.js';
+import { deadlineUrgency } from './deadline-chip.js';
 
 /** Fuseau d'affichage de BioVigil (CLAUDE.md §2 « Horodatage »). */
 export const DISPLAY_TIME_ZONE = 'America/Toronto';
@@ -72,20 +75,38 @@ export interface CountdownProps {
   className?: string;
 }
 
-/** Badge d'échéance accessible : texte court visible, phrase complète pour les lecteurs d'écran. */
+const ICONS = {
+  overdue: AlarmClock,
+  today: AlarmClock,
+  soon: Hourglass,
+  upcoming: CalendarClock,
+  later: CalendarCheck,
+};
+
+/**
+ * Puce d'échéance accessible (style `DeadlineChip`) : icône, texte court visible, phrase
+ * complète pour les lecteurs d'écran.
+ */
 export function Countdown({ dueAt, now, timeZone, labels, className }: CountdownProps) {
   const info = computeCountdown(dueAt, now, timeZone);
   const { short, full } = labels(info);
+  const urgency = deadlineUrgency(info.state, info.days);
+  const Icon = ICONS[urgency];
   return (
-    <Badge
-      tone={countdownTone(info)}
-      className={cn('tabular-nums', className)}
+    <span
       data-state={info.state}
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-sm font-semibold leading-5 tabular-nums whitespace-nowrap',
+        TONE_SOFT[countdownTone(info)],
+        info.state === 'overdue' && 'border-danger bg-danger text-danger-foreground',
+        className,
+      )}
     >
+      <Icon {...ICON_PROPS} className="size-4 shrink-0" />
       <time dateTime={info.dueAtIso}>
         <span aria-hidden="true">{short}</span>
         <span className="sr-only">{full}</span>
       </time>
-    </Badge>
+    </span>
   );
 }

@@ -12,8 +12,9 @@ export function SkipLink({ targetId, className, ...props }: SkipLinkProps) {
     <a
       href={`#${targetId}`}
       className={cn(
-        'sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50',
-        'focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg',
+        'sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]',
+        'focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-5',
+        'focus:font-semibold focus:text-primary-foreground focus:no-underline focus:shadow-overlay',
         'focus:outline-3 focus:outline-offset-2 focus:outline-focus',
         className,
       )}

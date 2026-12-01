@@ -1,0 +1,58 @@
+import {
+  Activity,
+  Archive,
+  BookOpen,
+  CalendarClock,
+  ChartColumn,
+  Circle,
+  ClipboardCheck,
+  FileStack,
+  FileText,
+  HeartPulse,
+  House,
+  Library,
+  ListTodo,
+  ScrollText,
+  Search,
+  SearchCheck,
+  Send,
+  Server,
+  Settings2,
+  ShieldCheck,
+  Stamp,
+  Truck,
+  Upload,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
+
+/** Icône (lucide, trait 1,75 px) de chaque entrée de navigation, par route. */
+const NAV_ICONS: Record<string, LucideIcon> = {
+  '/': House,
+  '/tasks': ListTodo,
+  '/deadlines': CalendarClock,
+  '/documents': FileText,
+  '/search': Search,
+  '/imports': Upload,
+  '/referentials': Library,
+  '/privacy': ShieldCheck,
+  '/pv/cases': HeartPulse,
+  '/m2': Activity,
+  '/m3': BookOpen,
+  '/m4': Truck,
+  '/registration': Stamp,
+  '/quality': ClipboardCheck,
+  '/submissions': Send,
+  '/stats': ChartColumn,
+  '/audit': ScrollText,
+  '/inspection': SearchCheck,
+  '/admin/users': Users,
+  '/admin/config': Settings2,
+  '/admin/templates': FileStack,
+  '/admin/retention': Archive,
+  '/admin/system': Server,
+};
+
+export function navIcon(href: string): LucideIcon {
+  return NAV_ICONS[href] ?? Circle;
+}

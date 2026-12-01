@@ -208,7 +208,13 @@
     "owner": "Responsable",
     "nextAction": "Prochaine action",
     "serious": "Grave",
-    "nonSerious": "Non grave"
+    "nonSerious": "Non grave",
+    "description": "Les déclarations d'effets indésirables à traiter, les plus urgentes en premier.",
+    "newCase": "Enregistrer une déclaration",
+    "emptyTitle": "Aucun cas pour le moment",
+    "emptyHint": "Les déclarations reçues apparaîtront ici. Pour en saisir une, utilisez « Enregistrer une déclaration ».",
+    "count": "{count, plural, =0 {Aucun cas} one {# cas} other {# cas}}",
+    "open": "Ouvrir"
   },
   "workspace": {
     "title": "Cas {number}",
@@ -360,6 +366,21 @@
       "title": "Accusés de réception",
       "ack": "ACK {code} / {message} reçu le",
       "none": "Aucun message envoyé."
+    },
+    "progress": "Avancement du cas",
+    "stepDone": "terminée",
+    "stepCurrent": "étape en cours",
+    "nextStepTitle": "Prochaine étape",
+    "by": "Par : {role}",
+    "rule": "Règle : {rule}",
+    "steps": {
+      "data_entry": "Saisie",
+      "coding": "Codage",
+      "triage": "Triage",
+      "medical_review": "Revue médicale",
+      "approval": "Approbation",
+      "submission": "Envoi",
+      "acknowledged": "Accusé"
     }
   },
   "acks": {
@@ -748,5 +769,13 @@
     "entered": "saisi le",
     "close": "Clôturer l'épisode",
     "report": "Épisode clôturé : {paper} saisie(s) papier, {cioms} envoi(s) CIOMS, {pending} réception(s) encore à valider."
+  },
+  "help": {
+    "icsrLabel": "Qu'est-ce qu'un cas individuel (ICSR) ?",
+    "icsr": "Un ICSR (Individual Case Safety Report) est la déclaration d'un effet indésirable chez une personne. Santé Canada exige sa transmission dans des délais précis.",
+    "seriousLabel": "Qu'est-ce qu'un cas grave ?",
+    "serious": "Un cas est grave s'il entraîne un décès, met la vie en danger, cause une hospitalisation, une invalidité, une anomalie congénitale ou un autre événement médicalement important.",
+    "day0Label": "Qu'est-ce que le jour 0 ?",
+    "day0": "Le jour 0 est la date où Biomed (ou son mandataire) a appris l'existence du cas. Les délais réglementaires sont comptés à partir de ce jour."
   }
 }

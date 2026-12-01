@@ -1,3 +1,17 @@
+import {
+  AlarmClock,
+  Archive,
+  Ban,
+  CircleCheck,
+  CircleDashed,
+  Eye,
+  MailCheck,
+  PencilLine,
+  Send,
+  Signature,
+  type LucideIcon,
+} from 'lucide-react';
+import { ICON_PROPS } from '../lib/tones.js';
 import { Badge, type BadgeTone } from './badge.js';
 
 /**
@@ -32,6 +46,20 @@ export const STATUS_TONES: Record<DossierStatus, BadgeTone> = {
   overdue: 'danger',
 };
 
+/** Icône propre à chaque état (forme distincte, en plus de la couleur et du texte). */
+export const STATUS_ICONS: Record<DossierStatus, LucideIcon> = {
+  draft: PencilLine,
+  in_progress: CircleDashed,
+  in_review: Eye,
+  approved: CircleCheck,
+  signed: Signature,
+  submitted: Send,
+  acknowledged: MailCheck,
+  closed: Archive,
+  cancelled: Ban,
+  overdue: AlarmClock,
+};
+
 export interface StatusBadgeProps {
   status: DossierStatus;
   /** Libellé traduit de l'état (ex. `t('core.status.in_review')`). */
@@ -39,10 +67,16 @@ export interface StatusBadgeProps {
   className?: string;
 }
 
-/** Badge d'état : le libellé textuel porte le sens, la couleur ne fait que le renforcer. */
+/** Badge d'état : le libellé textuel porte le sens ; icône et couleur le renforcent. */
 export function StatusBadge({ status, label, className }: StatusBadgeProps) {
+  const Icon = STATUS_ICONS[status];
   return (
-    <Badge tone={STATUS_TONES[status]} data-status={status} className={className}>
+    <Badge
+      tone={STATUS_TONES[status]}
+      data-status={status}
+      className={className}
+      icon={<Icon {...ICON_PROPS} className="size-4 shrink-0" />}
+    >
       {label}
     </Badge>
   );

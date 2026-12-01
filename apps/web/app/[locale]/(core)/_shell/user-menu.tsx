@@ -1,6 +1,7 @@
 'use client';
 
-import { buttonClasses } from '@biovigil/ui';
+import { Avatar, buttonClasses, cn, ICON_PROPS } from '@biovigil/ui';
+import { BadgeCheck, Bell, ChevronDown, LogIn, LogOut, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, usePathname } from '../../../../i18n/navigation';
@@ -42,8 +43,9 @@ export function UserMenu() {
 
   if (state.status === 'loading') {
     return (
-      <p role="status" className="text-sm text-muted-foreground">
-        {t('loading')}
+      <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+        <span aria-hidden="true" className="size-10 animate-pulse rounded-full bg-sunken" />
+        <span className="sr-only">{t('loading')}</span>
       </p>
     );
   }
@@ -51,11 +53,12 @@ export function UserMenu() {
     return (
       <div className="flex items-center gap-2">
         {state.status === 'error' ? (
-          <p role="status" className="text-sm text-danger">
+          <p role="status" className="hidden text-sm font-semibold text-danger sm:block">
             {t('sessionError')}
           </p>
         ) : null}
-        <a href={loginUrl(pathname)} className={buttonClasses('secondary', 'sm')}>
+        <a href={loginUrl(pathname)} className={buttonClasses('primary', 'sm')}>
+          <LogIn {...ICON_PROPS} />
           {t('signIn')}
         </a>
       </div>
@@ -64,12 +67,8 @@ export function UserMenu() {
 
   const name = state.me.displayName;
   const roles = state.me.roles.filter(isRole).map((role) => tRoles(role));
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join('');
+  const itemClass =
+    'flex min-h-11 items-center gap-3 rounded-md px-3 text-base text-foreground no-underline hover:bg-primary-soft';
 
   return (
     <div ref={rootRef} className="relative">
@@ -79,58 +78,76 @@ export function UserMenu() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={buttonClasses('ghost', 'md', 'gap-2 px-2')}
+        className="flex min-h-11 items-center gap-2 rounded-full py-1 pr-2 pl-1 text-foreground hover:bg-primary-soft"
       >
+        <Avatar name={name} />
+        <span className="sr-only">{t('button', { name })}</span>
         <span
           aria-hidden="true"
-          className="inline-flex size-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
+          className="hidden max-w-60 truncate text-sm font-semibold lg:inline"
         >
-          {initials}
-        </span>
-        <span className="sr-only">{t('button', { name })}</span>
-        <span aria-hidden="true" className="hidden text-sm font-medium sm:inline">
           {name}
         </span>
+        <ChevronDown
+          {...ICON_PROPS}
+          className={cn('size-4 text-muted-foreground transition-transform', open && 'rotate-180')}
+        />
       </button>
       <div
         id={panelId}
         hidden={!open}
-        className="absolute right-0 z-40 mt-2 w-72 rounded-lg border border-border bg-surface p-4 shadow-lg"
+        className="absolute right-0 z-40 mt-2 w-80 max-w-[calc(100vw-1.5rem)] animate-rise overflow-hidden rounded-lg border border-border bg-surface shadow-raised"
       >
-        <p className="font-semibold">{name}</p>
-        <p className="text-sm text-muted-foreground">{state.me.email}</p>
-        <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          {t('rolesLabel')}
-        </p>
-        {roles.length > 0 ? (
-          <ul className="mt-1 text-sm">
-            {roles.map((role) => (
-              <li key={role}>{role}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-1 text-sm">{t('noRole')}</p>
-        )}
-        <ul className="mt-3 flex flex-col gap-1 border-t border-border pt-3 text-sm">
+        <div className="flex items-center gap-3 bg-primary-soft/60 p-4">
+          <Avatar name={name} size="lg" />
+          <div className="min-w-0">
+            <p className="truncate font-semibold">{name}</p>
+            <p className="truncate text-sm text-muted-foreground">{state.me.email}</p>
+          </div>
+        </div>
+        <div className="p-4 pb-2">
+          <p className="text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            {t('roleHeading')}
+          </p>
+          {roles.length > 0 ? (
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {roles.map((role) => (
+                <li
+                  key={role}
+                  className="flex items-start gap-2 text-sm font-semibold text-primary-strong"
+                >
+                  <BadgeCheck {...ICON_PROPS} className="mt-0.5 size-4 shrink-0 text-primary" />
+                  {role}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-sm">{t('noRole')}</p>
+          )}
+        </div>
+        <ul className="flex flex-col gap-0.5 border-t border-border p-2">
           <li>
-            <Link href="/profile" className="block rounded-md px-2 py-1.5 hover:bg-muted">
+            <Link href="/profile" className={itemClass}>
+              <UserRound {...ICON_PROPS} className="size-5 text-primary" />
               {t('profile')}
             </Link>
           </li>
           <li>
-            <Link href="/notifications" className="block rounded-md px-2 py-1.5 hover:bg-muted">
+            <Link href="/notifications" className={itemClass}>
+              <Bell {...ICON_PROPS} className="size-5 text-primary" />
               {t('preferences')}
             </Link>
           </li>
-          <li>
+          <li className="mt-1 border-t border-border pt-2">
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 void signOut();
               }}
-              className={buttonClasses('secondary', 'sm', 'mt-1 w-full')}
+              className={cn(itemClass, 'w-full text-left')}
             >
+              <LogOut {...ICON_PROPS} className="size-5 text-primary" />
               {t('signOut')}
             </button>
           </li>

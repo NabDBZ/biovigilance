@@ -114,10 +114,10 @@ export function LineChart({
               x2={W - M.right}
               y1={y(t)}
               y2={y(t)}
-              stroke="#d5dbe3"
+              stroke="#dcd8cd"
               strokeWidth="1"
             />
-            <text x={M.left - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#475569">
+            <text x={M.left - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#4a5552">
               {t}
             </text>
           </g>
@@ -130,11 +130,11 @@ export function LineChart({
                 x2={x(i)}
                 y1={M.top}
                 y2={M.top + innerH}
-                stroke="#1d4ed8"
+                stroke="#0e5c55"
                 strokeDasharray="3 3"
               />
             ) : null}
-            <text x={x(i)} y={height - 12} textAnchor="middle" fontSize="11" fill="#0f172a">
+            <text x={x(i)} y={height - 12} textAnchor="middle" fontSize="11" fill="#16211f">
               {c}
             </text>
           </g>
