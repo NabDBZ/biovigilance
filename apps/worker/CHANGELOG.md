@@ -8,6 +8,7 @@
   échec), file BullMQ `m8-pull` (`m8.pull.cron`, défaut 02 h 00 HE).
 - Écart : le contrat de M1 n'expose ni doublon confirmé ni source « littérature » ; `duplicate` est
   toujours faux (exclusion par `nullified`) et `sourceType` est celui de M1.
+
 ## Non publié — M6 (M6-20, M6-21, M6-27)
 
 - `src/m6/scheduler.ts` : ordonnanceur léger des tâches périodiques de M6 (ports étroits vers
