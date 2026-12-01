@@ -125,7 +125,7 @@ describe('Fonctionnalité: Statistiques et tableaux de bord consolidés', () => 
     });
     const csv = text((await t.exports.download(ra, { id: r.exportId })).bytes);
     const rows = csv
-      .replace(/^﻿/, '')
+      .replace(/^\uFEFF/, '')
       .trim()
       .split('\r\n')
       .map((l) => l.split(','));
