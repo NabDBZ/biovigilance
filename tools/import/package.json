@@ -1,0 +1,21 @@
+{
+  "name": "@biovigil/tools-import",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Outillage de l'import initial de la documentation antérieure de Biomed (lot M0-54) : plan de lot, rattachement aux 10 produits, procès-verbal de transfert. Aucune donnée réelle dans le dépôt.",
+  "type": "module",
+  "scripts": {
+    "plan": "tsx biomed-legacy/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "eslint": "9.39.5",
+    "prettier": "3.6.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
