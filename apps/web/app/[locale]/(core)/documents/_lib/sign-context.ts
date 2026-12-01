@@ -23,7 +23,7 @@ export interface SignContext {
  * Préfixes internes autorisés pour `returnTo` (liste blanche, décision 2026-11-29b). Un module
  * dont un écran signe ajoute ici le préfixe de son groupe d'écrans.
  */
-export const RETURN_TO_PREFIXES: readonly string[] = ['/pv/', '/documents/'];
+export const RETURN_TO_PREFIXES: readonly string[] = ['/pv/', '/documents/', '/submissions/'];
 
 /** Langues de l'interface acceptées en tête de l'adresse de retour. */
 const LOCALES = ['fr', 'en'] as const;
