@@ -7,6 +7,7 @@
   "scripts": {
     "gen:registry": "tsx generate-registry.ts",
     "lint:registry": "tsx lint-registry.ts",
+    "diff:contracts": "tsx diff-contracts.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

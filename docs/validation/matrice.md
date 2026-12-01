@@ -6,16 +6,16 @@
 ## Synthèse
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
-- **REQ confirmés couverts par au moins un test : 304 / 320 (95.0 %)** ; par un test exécutable : 304 / 320 (95.0 %).
-- Tous REQ : couverts 326, en échec 0, Gherkin seul 0, non couverts 22 (dont 16 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1267.
+- **REQ confirmés couverts par au moins un test : 305 / 320 (95.3 %)** ; par un test exécutable : 305 / 320 (95.3 %).
+- Tous REQ : couverts 327, en échec 0, Gherkin seul 0, non couverts 21 (dont 15 sous dérogation transitoire).
+- Tests citant au moins un REQ : 1268.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
 
 | Module | REQ | Confirmés | À confirmer | Couverts | Gherkin seul | Non couverts | Dérogations | Confirmés avec test |
 | ------ | --- | --------- | ----------- | -------- | ------------ | ------------ | ----------- | ------------------- |
-| M0     | 66  | 62        | 4           | 49       | 0            | 17           | 16          | 74.2 %              |
+| M0     | 66  | 62        | 4           | 50       | 0            | 16           | 15          | 75.8 %              |
 | M1     | 43  | 41        | 2           | 43       | 0            | 0            | 0           | 100.0 %             |
 | M2     | 36  | 36        | 0           | 36       | 0            | 0            | 0           | 100.0 %             |
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
@@ -27,14 +27,14 @@
 
 ## REQ confirmés sans test
 
-- **M0** (16) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
+- **M0** (15) : REQ-M0-001, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
 
 ## Matrice
 
 | REQ        | Statut      | Couverture                   | Tests         | Types                 | Spec (blob)                               |
 | ---------- | ----------- | ---------------------------- | ------------- | --------------------- | ----------------------------------------- |
 | REQ-M0-001 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-002 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-002 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-003 | confirmé    | couvert                      | 6 (6 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-004 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-005 | confirmé    | couvert                      | 5 (5 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
