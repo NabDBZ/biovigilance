@@ -39,8 +39,10 @@ export async function seedM8(prisma: PrismaClient): Promise<void> {
   if (process.env.NODE_ENV === 'production')
     throw new Error('jeu synthétique refusé en production');
   await prisma.$transaction(async (tx) => {
-    await tx.user.upsert({
-      where: { id: SYSTEM_USER_ID },
+    // Utilisateur système partagé avec `seed/synthetic-cross` (même émetteur et sujet `system`,
+    // identifiant d'origine conservé) : clé unique (émetteur, sujet), jamais un second compte.
+    const system = await tx.user.upsert({
+      where: { oidcIssuer_oidcSubject: { oidcIssuer: ISSUER, oidcSubject: 'system' } },
       update: {},
       create: {
         id: SYSTEM_USER_ID,
@@ -83,7 +85,7 @@ export async function seedM8(prisma: PrismaClient): Promise<void> {
         data: {
           userId: M8_SERVICE_ACCOUNT_ID,
           roleCode: M8_SERVICE_ROLE,
-          requestedBy: SYSTEM_USER_ID,
+          requestedBy: system.id,
           validFrom: new Date('2026-01-01T00:00:00Z'),
         },
       });

@@ -271,7 +271,7 @@ export const DEMO_STEPS: readonly DemoStep[] = [
   {
     module: 'M5',
     label: 'autorisation',
-    present: (db) => any(db.regulatoryAuthorization.count()),
+    present: (db) => any(db.m5AuthorizationDetail.count()),
     async run(api, refs) {
       const role = await api.who('m5.authorization.write', ['regulatory_affairs', 'qa', 'pv_head']);
       await api.ok(role, 'POST', '/m5/authorizations', {

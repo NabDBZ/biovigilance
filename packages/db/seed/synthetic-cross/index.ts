@@ -22,6 +22,7 @@ import pg from 'pg';
 import { seedM2 } from '../m2/index.js';
 import { seedM3Sources } from '../m3/index.js';
 import { seedM5Sources } from './m5-sources.js';
+import { seedM8 } from '../m8/index.js';
 
 /** Acteur système (bus, travailleur, récepteurs : `SYSTEM_ACTOR_ID` de `@biovigil/events`). */
 export const SYSTEM_USER_ID = '00000000-0000-7000-8000-000000000001';
@@ -297,6 +298,8 @@ async function main(): Promise<void> {
     // Référentiels des modules (autorités étrangères de M2, sources bibliographiques de M3).
     await seedM2(prisma);
     await seedM5Sources(prisma);
+    // M8 : compte de service `svc_m8_stats` et nœud de classement `M8-STATS`.
+    await seedM8(prisma);
     const sql = new pg.Client({ connectionString: process.env.DATABASE_URL });
     await sql.connect();
     try {

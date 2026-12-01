@@ -5,6 +5,9 @@
 - `seed/synthetic-cross` : nœuds de classement des documents générés par M2 (`PV-M2-*`), M3
   (`PV-M3-LITERATURE`) et M5 (`RA-M5-LEGACY`, `M5-REPORT-MONTHLY`), conservation 25 ans (valeur
   prudente) ; sans eux, la création du document d'un RSA échoue (`classificationUnknown`).
+- `seed/synthetic-cross` appelle `seedM8` ; `seedM8` réutilise l'utilisateur système existant
+  (clé unique émetteur et sujet) au lieu d'en créer un second (échec d'unicité).
+
 ## Non publié — Montage de M8
 
 - `seed/m8/index.ts` : amorçage idempotent du compte de service `svc_m8_stats` (permissions
@@ -25,6 +28,7 @@
   instantané gelé immuables, exports et lectures en ajout seulement, un rapport actif par mois,
   idempotence des faits par événement (écarts à la spec §5 : voir §17 de M8).
 - Test `test/m8/m8-02-stats.test.ts` (REQ-M8-001, 003, 005, 009, 010).
+
 ## Non publié — [M6-27] Versions REP
 
 - Migration `20261201010000_m6_27_rep_versions` : table `m6_rep_version_observation` (ajout

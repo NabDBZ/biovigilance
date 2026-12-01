@@ -35,20 +35,23 @@ export const MAIN_SCREENS: readonly { module: string; href: string }[] = [
   { module: 'm5', href: '/registration' },
   { module: 'm6', href: '/submissions' },
   { module: 'm7', href: '/quality' },
-  { module: 'm8', href: '/statistics' },
+  { module: 'm8', href: '/stats' },
 ];
 
 /** Comptes synthétiques (un par rôle) et écrans qu'ils doivent au moins voir. */
 const ACCOUNTS: readonly { hint: string; expects: string[] }[] = [
   { hint: 'pv_specialist', expects: ['/documents', '/pv/cases', '/m2', '/m3'] },
   { hint: 'qa', expects: ['/documents', '/m4', '/quality'] },
-  { hint: 'pv_head', expects: ['/documents', '/pv/cases', '/m2'] },
-  { hint: 'regulatory_affairs', expects: ['/referentials', '/registration', '/m4'] },
+  { hint: 'pv_head', expects: ['/documents', '/pv/cases', '/m2', '/submissions', '/stats'] },
+  {
+    hint: 'regulatory_affairs',
+    expects: ['/referentials', '/registration', '/m4', '/submissions'],
+  },
   { hint: 'qp_rsd', expects: ['/m4'] },
   { hint: 'medical_reviewer', expects: ['/pv/cases'] },
   { hint: 'privacy_officer', expects: [] },
   { hint: 'read_only_auditor', expects: ['/audit'] },
-  { hint: 'executive_reader', expects: [] },
+  { hint: 'executive_reader', expects: ['/stats'] },
   { hint: 'admin_system', expects: ['/admin/users', '/admin/system'] },
 ];
 
