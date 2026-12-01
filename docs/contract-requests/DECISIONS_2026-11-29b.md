@@ -28,3 +28,11 @@ Demande : `2026-11-29-int-api-montage-m1-m6.md` et `2026-11-29-m1-m6-ack-payload
 |---|---|---|
 | `2026-11-29-m1-esign-retour-module.md` (retour de réauthentification vers l'écran métier) | **A** | Champ facultatif `returnTo` (chemin relatif interne seulement, liste blanche de préfixes `/{locale}/…`, jamais d'URL absolue) dans le contexte de signature M0. |
 | `2026-11-29-m1-literature-descripteurs.md` (descripteurs structurés pour `POST /cases/from-literature`) | **AM** | Descripteurs structurés **facultatifs** ajoutés au corps (patient identifiable, déclarant, produit, réaction). S'ils manquent, le cas est créé en `validity_pending` avec une tâche de revue (aucune validité présumée) : valeur prudente. |
+
+## INT-FINAL (2026-12-01)
+
+| Demande | Décision | Détail |
+|---|---|---|
+| `2026-12-01-int-m6-preuve-envoi-manuel.md` §1 | **A (option A)** | `entity_state` ajouté aux `evidenceKinds` de `M6_PORTAL_PROOF` ; référence `transmission:<id>:delivery_proof:<fileId>` (preuve WORM consignée et auditée par M6). |
+| idem §2 (`M6_CUTOFF_RISK`) | **A** | Forme `offset_before` (« au moins N avant » l'échéance amont) au registre 04 §2 et dans `deadlines/m6.ts` ; le correctif provisoire qui ignorait l'erreur dans `onReceipt` est retiré. |
+| Jour 0 en heure de l'Est (`M6_PORTAL_PROOF`, `M6_FALLBACK_SWITCH`) | **A** | Correctif d'INT confirmé. |
