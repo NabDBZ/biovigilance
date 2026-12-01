@@ -72,16 +72,16 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 325,
+    "covered": 326,
     "failing": 0,
-    "uncovered": 23,
+    "uncovered": 22,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 17,
-    "confirmedWithAnyTest": 303,
-    "confirmedWithExecutableTest": 303
+    "derogated": 16,
+    "confirmedWithAnyTest": 304,
+    "confirmedWithExecutableTest": 304
   },
   "byModule": {
     "m0": {
@@ -138,16 +138,16 @@
     },
     "m4": {
       "reqTotal": 61,
-      "covered": 60,
+      "covered": 61,
       "failing": 0,
-      "uncovered": 1,
+      "uncovered": 0,
       "toConfirm": 2,
       "confirmed": 59,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 1,
-      "confirmedWithAnyTest": 58,
-      "confirmedWithExecutableTest": 58
+      "derogated": 0,
+      "confirmedWithAnyTest": 59,
+      "confirmedWithExecutableTest": 59
     },
     "m5": {
       "reqTotal": 28,
@@ -10673,9 +10673,22 @@
       "sourceUrl": "[S9], [S21]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/conservation.acceptance.test.ts::it::@REQ-M4-071 Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/conservation.feature::Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-001",
@@ -21594,6 +21607,24 @@
       "filePath": "apps/api/tests/acceptance/m4/complements.feature",
       "title": "Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
       "reqCodes": ["REQ-M4-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/conservation.acceptance.test.ts::it::@REQ-M4-071 Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/conservation.acceptance.test.ts",
+      "title": "@REQ-M4-071 Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "reqCodes": ["REQ-M4-071"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/conservation.feature::Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/conservation.feature",
+      "title": "Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "reqCodes": ["REQ-M4-071"]
     },
     {
       "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle",

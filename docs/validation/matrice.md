@@ -6,9 +6,9 @@
 ## Synthèse
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
-- **REQ confirmés couverts par au moins un test : 303 / 320 (94.7 %)** ; par un test exécutable : 303 / 320 (94.7 %).
-- Tous REQ : couverts 325, en échec 0, Gherkin seul 0, non couverts 23 (dont 17 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1265.
+- **REQ confirmés couverts par au moins un test : 304 / 320 (95.0 %)** ; par un test exécutable : 304 / 320 (95.0 %).
+- Tous REQ : couverts 326, en échec 0, Gherkin seul 0, non couverts 22 (dont 16 sous dérogation transitoire).
+- Tests citant au moins un REQ : 1267.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -19,7 +19,7 @@
 | M1     | 43  | 41        | 2           | 43       | 0            | 0            | 0           | 100.0 %             |
 | M2     | 36  | 36        | 0           | 36       | 0            | 0            | 0           | 100.0 %             |
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
-| M4     | 61  | 59        | 2           | 60       | 0            | 1            | 1           | 98.3 %              |
+| M4     | 61  | 59        | 2           | 61       | 0            | 0            | 0           | 100.0 %             |
 | M5     | 28  | 26        | 2           | 26       | 0            | 2            | 0           | 100.0 %             |
 | M6     | 37  | 32        | 5           | 34       | 0            | 3            | 0           | 100.0 %             |
 | M7     | 42  | 42        | 0           | 42       | 0            | 0            | 0           | 100.0 %             |
@@ -28,7 +28,6 @@
 ## REQ confirmés sans test
 
 - **M0** (16) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
-- **M4** (1) : REQ-M4-071
 
 ## Matrice
 
@@ -262,7 +261,7 @@
 | REQ-M4-062 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-063 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M4-070 | confirmé    | couvert                      | 4 (2 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
-| REQ-M4-071 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
+| REQ-M4-071 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M4_rappels_penuries_rsd.md` (86c52bcb)   |
 | REQ-M5-001 | confirmé    | couvert                      | 8 (6 exéc.)   | acceptance, unit      | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-002 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M5_veille_homologations.md` (8cf5311e)   |
 | REQ-M5-003 | confirmé    | couvert                      | 4 (4 exéc.)   | unit                  | `M5_veille_homologations.md` (8cf5311e)   |
