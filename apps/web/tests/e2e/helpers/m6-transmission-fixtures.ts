@@ -76,14 +76,17 @@ const boardItem = (
   href: `/submissions/transmissions/${t.id}`,
 });
 
+const [viewCesg, viewManual, viewFailed] = views;
+if (!viewCesg || !viewManual || !viewFailed) throw new Error('fixtures');
+
 const board = [
-  boardItem(views[0]!, 'HC_MHPD', 'wait_hc_ack', 'regulatory_affairs'),
-  boardItem(views[1]!, 'HC_OCS', 'record_proof', 'qp_rsd'),
-  boardItem(views[2]!, 'HC_ROEB', 'start_fallback', 'regulatory_affairs'),
+  boardItem(viewCesg, 'HC_MHPD', 'wait_hc_ack', 'regulatory_affairs'),
+  boardItem(viewManual, 'HC_OCS', 'record_proof', 'qp_rsd'),
+  boardItem(viewFailed, 'HC_ROEB', 'start_fallback', 'regulatory_affairs'),
 ];
 
 const detailOf = (id: string) => {
-  const t = views.find((v) => v.id === id)!;
+  const t = views.find((v) => v.id === id) ?? viewCesg;
   if (id === T_CESG) {
     return m6TransmissionDetailSchema.parse({
       transmission: t,
@@ -248,7 +251,7 @@ export async function mockM6TransmissionApi(page: Page): Promise<M6TransmissionC
     }
     const m = /^\/transmissions\/([^/]+)(\/[a-z-]+)?$/.exec(p);
     if (m) {
-      const id = m[1]!;
+      const id = m[1] ?? '';
       const sub = m[2];
       if (!sub) return json(r, detailOf(id));
       if (sub === '/assistance') return json(r, assistance);
