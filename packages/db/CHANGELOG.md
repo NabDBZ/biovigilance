@@ -20,6 +20,7 @@
   instantané gelé immuables, exports et lectures en ajout seulement, un rapport actif par mois,
   idempotence des faits par événement (écarts à la spec §5 : voir §17 de M8).
 - Test `test/m8/m8-02-stats.test.ts` (REQ-M8-001, 003, 005, 009, 010).
+
 ## Non publié — [M6-27] Versions REP
 
 - Migration `20261201010000_m6_27_rep_versions` : table `m6_rep_version_observation` (ajout
