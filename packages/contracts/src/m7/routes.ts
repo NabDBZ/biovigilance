@@ -8,6 +8,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '../common.js';
 import { z } from 'zod';
 import { pageSchema } from '../common.js';
 import type { ApiResponseDef, ApiRouteDef, HttpMethod } from '../api/route.js';
@@ -21,10 +22,10 @@ interface RouteSpec {
   op: string;
   summary: string;
   access: M7PermissionCode;
-  params?: z.AnyZodObject;
-  query?: z.AnyZodObject;
-  body?: z.ZodTypeAny;
-  ok?: z.ZodTypeAny;
+  params?: z.ZodObject;
+  query?: z.ZodObject;
+  body?: z.ZodType;
+  ok?: z.ZodType;
   status?: number;
   okContentType?: string;
   events?: M7EventName[];
@@ -66,9 +67,9 @@ function crud(
   name: string,
   tag: string,
   access: { read: M7PermissionCode; write: M7PermissionCode },
-  body: z.ZodTypeAny,
-  view: z.ZodTypeAny,
-  opts: { patch?: z.ZodTypeAny; createEvents?: M7EventName[]; parent?: z.AnyZodObject } = {},
+  body: z.ZodType,
+  view: z.ZodType,
+  opts: { patch?: z.ZodType; createEvents?: M7EventName[]; parent?: z.ZodObject } = {},
 ): ApiRouteDef[] {
   const params = opts.parent;
   return [
@@ -136,7 +137,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     s.m7SystemBodySchema,
     s.m7SystemSchema,
     {
-      patch: s.m7SystemBodySchema.partial().strict(),
+      patch: partialNoDefaults(s.m7SystemBodySchema).strict(),
       createEvents: ['validation.system.updated'],
     },
   ),
@@ -245,7 +246,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     summary: 'Compléter une exécution (preuves, résultat)',
     access: 'm7.test.execute',
     params: id,
-    body: s.m7ManualExecutionBodySchema.partial().strict(),
+    body: partialNoDefaults(s.m7ManualExecutionBodySchema).strict(),
     ok: s.m7TestExecutionSchema,
     tag: 'validation',
   }),
@@ -319,7 +320,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     s.m7SopBodySchema,
     s.m7SopSchema,
     {
-      patch: s.m7SopBodySchema.partial().strict(),
+      patch: partialNoDefaults(s.m7SopBodySchema).strict(),
     },
   ),
   route('post', '/sops/catalogue', {
@@ -380,7 +381,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     { read, write: 'm7.supplier.manage' },
     s.m7QualificationBodySchema,
     s.m7QualificationSchema,
-    { patch: s.m7QualificationBodySchema.partial().strict() },
+    { patch: partialNoDefaults(s.m7QualificationBodySchema).strict() },
   ),
   ...crud(
     '/suppliers',
@@ -390,7 +391,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     s.m7SupplierBodySchema,
     s.m7SupplierSchema,
     {
-      patch: s.m7SupplierBodySchema.partial().strict(),
+      patch: partialNoDefaults(s.m7SupplierBodySchema).strict(),
     },
   ),
   ...crud(
@@ -401,7 +402,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     s.m7AuditBodySchema,
     s.m7AuditSchema,
     {
-      patch: s.m7AuditBodySchema.partial().strict(),
+      patch: partialNoDefaults(s.m7AuditBodySchema).strict(),
     },
   ),
   ...crud(
@@ -441,7 +442,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     { read: 'm7.inspection.manage', write: 'm7.inspection.manage' },
     s.m7InspectionBodySchema,
     s.m7InspectionSchema,
-    { patch: s.m7InspectionBodySchema.partial().strict() },
+    { patch: partialNoDefaults(s.m7InspectionBodySchema).strict() },
   ),
   ...crud(
     '/inspections/{id}/requests',
@@ -524,7 +525,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     s.m7EfvpBodySchema,
     s.m7EfvpSchema,
     {
-      patch: s.m7EfvpBodySchema.partial().strict(),
+      patch: partialNoDefaults(s.m7EfvpBodySchema).strict(),
     },
   ),
   route('post', '/privacy/efvp/{id}/approve', {
@@ -544,7 +545,7 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     { read: 'm7.efvp.manage', write: 'm7.efvp.manage' },
     s.m7TransferBodySchema,
     s.m7TransferSchema,
-    { patch: s.m7TransferBodySchema.partial().strict() },
+    { patch: partialNoDefaults(s.m7TransferBodySchema).strict() },
   ),
   route('get', '/privacy/incidents', {
     op: 'm7ListPrivacyIncidents',

@@ -26,7 +26,7 @@ BioVigil : plateforme de pharmacovigilance et d'affaires réglementaires de Biom
 - Redis local : `redis://localhost:6379`.
 - **Pas de Docker** : MinIO, Gotenberg et Tika ne tournent pas. LibreOffice (`soffice`) est installé : utilisable comme moteur PDF/A de dev derrière une interface. Tout adaptateur externe a une interface et une doublure de test.
 - Chromium préinstallé ; `@playwright/test` 1.65.1 ; `executablePath` via `/opt/pw-browsers/chromium-*/chrome-linux64/chrome` (voir `apps/web/playwright.config.ts`) ; jamais `playwright install` ; `--trace off`.
-- Versions épinglées : TypeScript 5.9.3, zod 3.25.76, vitest 3.2.7, Prisma 6.19.3, Next 15.5.x, NestJS 11, React 19.1.
+- Versions épinglées : TypeScript 5.9.3, zod 4.6.7 (zod-to-openapi 9.1.0 ; `.partial()` des PATCH via `partialNoDefaults` de contracts), vitest 3.2.7, Prisma 6.19.3, Next 15.5.x, NestJS 11, React 19.1.
 
 
 ## Économie de tokens (obligatoire)

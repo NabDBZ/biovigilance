@@ -25,10 +25,10 @@ interface RouteSpec {
   op: string;
   summary: string;
   access: M1PermissionCode;
-  params?: z.AnyZodObject;
-  query?: z.AnyZodObject;
-  body?: z.ZodTypeAny;
-  ok?: z.ZodTypeAny;
+  params?: z.ZodObject;
+  query?: z.ZodObject;
+  body?: z.ZodType;
+  ok?: z.ZodType;
   status?: number;
   okDescription?: string;
   okContentType?: string;

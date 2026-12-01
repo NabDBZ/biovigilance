@@ -11,6 +11,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { RequestContext } from '@biovigil/contracts';
 import { m7ManualExecutionBodySchema } from '@biovigil/contracts/m7';
 import type { DeviationsService } from '../deviations/deviations.service.js';
@@ -151,7 +152,7 @@ export class ManualTestsService {
 
   /** Revue d'une exécution (aucun autre champ ne change ; réviseur ≠ exécutant). */
   async patch(ctx: RequestContext, id: string, raw: unknown) {
-    const body = parseM7Input(m7ManualExecutionBodySchema.partial().strict(), raw ?? {});
+    const body = parseM7Input(partialNoDefaults(m7ManualExecutionBodySchema).strict(), raw ?? {});
     if (
       Object.keys(body).some(
         (k) => k !== 'evidenceFileIds' || (body.evidenceFileIds ?? []).length > 0,

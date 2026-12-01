@@ -26,7 +26,7 @@
     "@biovigil/security": "workspace:*",
     "@prisma/client": "6.19.3",
     "bullmq": "5.81.5",
-    "zod": "3.25.76"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@biovigil/testing": "workspace:*",

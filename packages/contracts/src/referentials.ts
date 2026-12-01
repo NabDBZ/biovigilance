@@ -208,7 +208,7 @@ export const referentialViewSchemas = {
   partner: partnerSchema,
   person: personSchema,
   authorization: authorizationSchema,
-} as const satisfies Record<ReferentialKind, z.AnyZodObject>;
+} as const satisfies Record<ReferentialKind, z.ZodObject>;
 
 /**
  * Schéma de l'entrée d'`upsert`, par type : la vue sans `id` (création) ou avec `id` (mise à
@@ -223,7 +223,7 @@ export const referentialUpsertSchemas = {
   partner: partnerSchema.partial({ id: true }),
   person: personSchema.omit({ regulatoryRoles: true }).partial({ id: true }),
   authorization: authorizationSchema.partial({ id: true }),
-} as const satisfies Record<ReferentialKind, z.AnyZodObject>;
+} as const satisfies Record<ReferentialKind, z.ZodObject>;
 
 /** Service des référentiels. */
 export interface ReferentialService {

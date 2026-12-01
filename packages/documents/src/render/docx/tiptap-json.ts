@@ -66,14 +66,14 @@ export const MARK_TYPES = [
 ] as const;
 
 const markSchema: z.ZodType<TiptapMark> = z
-  .object({ type: z.string().min(1), attrs: z.record(z.unknown()).optional() })
+  .object({ type: z.string().min(1), attrs: z.record(z.string(), z.unknown()).optional() })
   .passthrough();
 
 const nodeSchema: z.ZodType<TiptapNode> = z.lazy(() =>
   z
     .object({
       type: z.string().min(1),
-      attrs: z.record(z.unknown()).optional(),
+      attrs: z.record(z.string(), z.unknown()).optional(),
       content: z.array(nodeSchema).optional(),
       text: z.string().optional(),
       marks: z.array(markSchema).optional(),

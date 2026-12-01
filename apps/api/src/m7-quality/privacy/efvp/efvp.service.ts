@@ -13,6 +13,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { IsoInstant, RequestContext, UUID } from '@biovigil/contracts';
 import {
   m7EfvpBodySchema,
@@ -200,7 +201,7 @@ export class EfvpService {
   }
 
   async patch(ctx: RequestContext, id: string, raw: unknown) {
-    const body = parseM7Input(m7EfvpBodySchema.partial().strict(), raw);
+    const body = parseM7Input(partialNoDefaults(m7EfvpBodySchema).strict(), raw);
     const cur = await this.require(id);
     this.assertScope(ctx, body.trigger ?? cur.trigger);
     if (cur.status === 'approved' || cur.status === 'superseded') {
@@ -337,7 +338,7 @@ export class EfvpService {
   }
 
   async patchTransfer(ctx: RequestContext, id: string, raw: unknown) {
-    const body = parseM7Input(m7TransferBodySchema.partial().strict(), raw);
+    const body = parseM7Input(partialNoDefaults(m7TransferBodySchema).strict(), raw);
     const cur = await this.store.get<TransferRow>('m7CrossBorderTransfer', id);
     if (!cur) m7Fail('not_found', { entity: 'transfer' });
     await this.assertArt17(

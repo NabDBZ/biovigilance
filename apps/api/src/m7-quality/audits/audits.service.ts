@@ -10,6 +10,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { IsoInstant, RequestContext, UUID } from '@biovigil/contracts';
 import {
   m7AuditBodySchema,
@@ -55,8 +56,7 @@ interface FindingRow extends Record<string, unknown> {
   capaId: string | null;
 }
 
-const patchSchema = m7AuditBodySchema
-  .partial()
+const patchSchema = partialNoDefaults(m7AuditBodySchema)
   .extend({ managementReviewedAt: z.string().datetime().optional() })
   .strict();
 

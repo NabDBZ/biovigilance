@@ -32,7 +32,7 @@ export const m8FactSchema = z
     kind: z.string().regex(/^[a-z0-9]+(?:\.[a-z0-9_]+)+$/),
     at: isoDateSchema,
     until: isoDateSchema.nullable().optional(),
-    dims: z.record(aggregateDimValueSchema),
+    dims: z.record(z.string(), aggregateDimValueSchema),
     count: z.number().int().nonnegative(),
     sum: z.number().optional(),
     pulledDay: isoDateSchema.optional(),
@@ -108,7 +108,7 @@ const conditionSchema: z.ZodType<M8Condition> = z.union([
   z.object({ nonEmpty: z.literal(true) }).strict(),
   z.object({ notNull: z.literal(true) }).strict(),
 ]);
-const whereSchema = z.record(conditionSchema);
+const whereSchema = z.record(z.string(), conditionSchema);
 const factRef = z.union([z.string(), z.array(z.string()).min(1)]);
 
 function statSchema<O extends 'median' | 'max'>(op: O) {

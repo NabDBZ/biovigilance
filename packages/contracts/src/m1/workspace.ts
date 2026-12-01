@@ -112,7 +112,7 @@ export const caseWorkspaceSchema = z
     case: caseListItemSchema.omit({ deadline: true }),
     version: caseWorkspaceVersionSchema,
     /** Sections de la version (formes de stockage, index aveugles retirés). */
-    sections: z.record(z.unknown()),
+    sections: z.record(z.string(), z.unknown()),
     deadlines: z.array(caseDeadlineSummarySchema),
     nearestDeadline: caseDeadlineSummarySchema.nullable(),
     /** Vrai si les PII sont en clair dans cette réponse (audit `view_pii`). */

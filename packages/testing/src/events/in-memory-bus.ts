@@ -134,8 +134,7 @@ export class InMemoryEventBus implements EventBus {
     try {
       envelope = parseEventEnvelope(def as EventDef<unknown>, raw);
     } catch (error) {
-      const issues =
-        (error as { issues?: { path: (string | number)[]; code: string }[] }).issues ?? [];
+      const issues = (error as { issues?: { path: PropertyKey[]; code: string }[] }).issues ?? [];
       // Chemins et codes seulement : la valeur refusée pourrait être une PII.
       throw new BiovigilError('VALIDATION', 'errors.events.invalid_payload', {
         event: def.name,

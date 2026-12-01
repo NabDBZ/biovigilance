@@ -107,7 +107,7 @@ export const m8MetricDefinitionViewSchema = z
     method: bilingual.optional(),
     hashSha256: sha256HexSchema,
     fixtureRef: z.string(),
-    expected: z.record(z.array(z.number().nullable())),
+    expected: z.record(z.string(), z.array(z.number().nullable())),
     approvedAt: isoInstantSchema.optional(),
     hasDrilldown: z.boolean(),
   })

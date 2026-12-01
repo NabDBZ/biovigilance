@@ -36,7 +36,7 @@ function route(
   method: ApiRouteDef['method'],
   path: string,
   spec: Omit<ApiRouteDef, 'module' | 'method' | 'path' | 'responses'> & {
-    ok?: z.ZodTypeAny;
+    ok?: z.ZodType;
     status?: number;
   },
 ): ApiRouteDef {

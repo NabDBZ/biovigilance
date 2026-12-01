@@ -100,7 +100,7 @@ export function parseInput<T>(
       v: unknown,
     ):
       | { success: true; data: T }
-      | { success: false; error: { issues: { path: (string | number)[]; code: string }[] } };
+      | { success: false; error: { issues: { path: PropertyKey[]; code: string }[] } };
   },
   value: unknown,
 ): T {

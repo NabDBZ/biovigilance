@@ -47,7 +47,7 @@ function session(ctx: RequestContext): RequestContext {
   return ctx;
 }
 
-function invalid(issues: { path: (string | number)[]; code: string }[]): BiovigilError {
+function invalid(issues: { path: PropertyKey[]; code: string }[]): BiovigilError {
   return new BiovigilError('VALIDATION', 'errors.validation.invalid_request', {
     issues: issues.map((i) => `${i.path.join('.')}:${i.code}`),
   });

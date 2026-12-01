@@ -8,6 +8,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '../common.js';
 import { z } from 'zod';
 import {
   entityRefSchema,
@@ -180,9 +181,7 @@ export const m6CreateContactBodySchema = z
   .strict();
 
 /** Corps de `PATCH /company-profile/contacts/{id}` (au moins un champ modifié). */
-export const m6UpdateContactBodySchema = z
-  .object(contactFields)
-  .partial()
+export const m6UpdateContactBodySchema = partialNoDefaults(z.object(contactFields))
   .extend({ reason: reasonSchema })
   .strict()
   .refine((b) => Object.keys(b).some((k) => k !== 'reason'), {

@@ -47,7 +47,7 @@ export type AggregateQuery = z.infer<typeof aggregateQuerySchema>;
 /** Ligne d'agrégat : valeurs des dimensions, compte, somme facultative (unités, CAD, années). */
 export const aggregateRowSchema = z
   .object({
-    dims: z.record(aggregateDimValueSchema),
+    dims: z.record(z.string(), aggregateDimValueSchema),
     count: z.number().int().nonnegative(),
     sum: z.number().optional(),
   })

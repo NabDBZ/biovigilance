@@ -139,7 +139,7 @@ function changedKeys(before: object | null, after: object): string[] {
     .sort();
 }
 
-function invalid(kind: string, issues: { path: (string | number)[]; code: string }[]): never {
+function invalid(kind: string, issues: { path: PropertyKey[]; code: string }[]): never {
   fail('VALIDATION', 'errors.referentials.invalid', {
     kind,
     issues: issues.map((i) => `${i.path.join('.')}:${i.code}`),
