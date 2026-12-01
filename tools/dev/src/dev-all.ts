@@ -20,7 +20,6 @@
  * @packageDocumentation
  */
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { DevOidcIssuer } from '@biovigil/identity/oidc';
 import { seedDemoData } from './demo-data.js';
