@@ -72,6 +72,8 @@ const MATRIX: Record<string, string> = {
   'core.system.info': '            Y - - - Y - - Y  - - -',
   'core.inspection.manage': '      - Y - Y Y - - -  - - -',
   'core.transfer_authorization.manage': '- C - - Y - - -  - Y -',
+  // Permission technique du compte de service M8 (agrégats sans PII) : aucun rôle humain.
+  'core.aggregate.read': '            - - - - - - - -  - - -',
 };
 
 function expected(permission: string, role: RoleCode): 'Y' | 'C' | '-' {
