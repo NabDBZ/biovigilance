@@ -15,6 +15,15 @@ describe('données de démonstration (SYNTHÉTIQUE)', () => {
 
   it('une étape par module M0 à M7 (sauf M6, alimenté par les autres modules)', () => {
     expect(DEMO_MARK).toBe('SYNTHÉTIQUE');
-    expect(DEMO_STEPS.map((s) => s.module)).toEqual(['M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M7']);
+    expect(DEMO_STEPS.map((s) => s.module)).toEqual([
+      'M0',
+      'M0',
+      'M1',
+      'M2',
+      'M3',
+      'M4',
+      'M5',
+      'M7',
+    ]);
   });
 });

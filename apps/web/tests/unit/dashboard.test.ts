@@ -2,6 +2,7 @@ import type { UUID } from '@biovigil/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   complianceRate,
+  daysSince,
   dueWithin,
   isLate,
   moduleOfRule,
@@ -89,6 +90,18 @@ describe('indicateurs de l’accueil', () => {
         3,
       ),
     ).toBe(0);
+  });
+});
+
+describe('jours depuis un contrôle (indicateurs de l’AQ)', () => {
+  const now = new Date('2026-12-01T12:00:00Z');
+  it('compte les jours entiers écoulés', () => {
+    expect(daysSince('2026-11-19T12:00:00Z', now)).toBe(12);
+    expect(daysSince('2026-11-30T13:00:00Z', now)).toBe(0);
+  });
+  it('0 si la date est dans le futur ou illisible', () => {
+    expect(daysSince('2026-12-05T00:00:00Z', now)).toBe(0);
+    expect(daysSince('pas une date', now)).toBe(0);
   });
 });
 

@@ -43,6 +43,23 @@ export function createImportHandlers(
     throw new BiovigilError('NOT_FOUND', 'errors.import.item_not_found');
   };
   return [
+    // Indicateurs de l'AQ (valeurs synthétiques : vérification de la nuit, test il y a 12 jours).
+    http.get(`*${API}/qa-indicators`, ({ request }) =>
+      guardedResponse(request, async () => {
+        if (!contextOf(request).actor.permissions.has('core.audit.read'))
+          throw new BiovigilError('FORBIDDEN', 'errors.forbidden', {
+            permission: 'core.audit.read',
+          });
+        const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+        return HttpResponse.json({
+          lastChainVerification: { at: ago(8 * 3_600_000), ok: true },
+          lastRestoreTest: { at: ago(12 * 86_400_000), ok: true },
+          pendingImportItems: [...batches.values()]
+            .flatMap((b) => b.items)
+            .filter((i) => i.status === 'needs_review').length,
+        });
+      }),
+    ),
     http.get(`*${API}/imports`, ({ request }) =>
       guardedResponse(request, async () =>
         HttpResponse.json(

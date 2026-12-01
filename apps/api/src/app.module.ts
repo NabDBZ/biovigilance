@@ -44,6 +44,7 @@ import { ConfigApiModule, PrismaSettingsService } from './m0-core/config/index.j
 import { AccessReportModule } from './m0-core/access-report/index.js';
 import { SearchApiModule } from './m0-core/search/index.js';
 import { apiLogger } from './m0-core/health/index.js';
+import { QaIndicatorsModule } from './m0-core/qa-indicators/index.js';
 import { INSPECTION_EXTRA_ROUTES, InspectionApiModule } from './m0-core/inspection/index.js';
 import { RETENTION_EXTRA_ROUTES, RetentionApiModule } from './m0-core/retention/index.js';
 import { CommentsApiModule } from './m0-core/comments/index.js';
@@ -271,6 +272,7 @@ export class AppModule {
             ...(tasks ? TASK_ROUTES : []),
             ...(documents ? m0Api.M0_VERSION_CONTENT_ROUTES : []),
             ...(platform && options.db ? INSPECTION_EXTRA_ROUTES : []),
+            ...(platform && options.db ? m0Api.M0_QA_INDICATORS_ROUTES : []),
             ...(documents ? RETENTION_EXTRA_ROUTES : []),
             ...(documents ? TEMPLATE_CATALOGUE_ROUTES : []),
             ...(documents ? IMPORT_EXTRA_ROUTES : []),
@@ -313,6 +315,7 @@ export class AppModule {
         ...(realSettings ? [ConfigApiModule.forRoot(realSettings)] : []),
         ...(options.db && services.settings ? [PrivacyNoticeModule.forRoot(options.db)] : []),
         ...(platform && options.db ? [AccessReportModule.forRoot(options.db)] : []),
+        ...(platform && options.db ? [QaIndicatorsModule.forRoot(options.db)] : []),
         ...(platform && options.db && options.search !== false ? [SearchApiModule.forRoot()] : []),
         ...(platform && options.db
           ? [

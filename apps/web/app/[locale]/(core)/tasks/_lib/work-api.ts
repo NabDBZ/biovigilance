@@ -37,7 +37,11 @@ export interface TaskFilter {
   module?: ModuleCode;
 }
 
+export type QaIndicators = z.infer<typeof m0Api.qaIndicatorsSchema>;
+
 export const workApi = {
+  qaIndicators: async () => request('GET', '/qa-indicators', { schema: m0Api.qaIndicatorsSchema }),
+
   today: async () =>
     request('GET', '/tasks/today', {
       query: { includeRoleQueues: 'true', limit: 100 },

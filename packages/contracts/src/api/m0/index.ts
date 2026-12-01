@@ -11,6 +11,8 @@ export * from './esign-reauth.js';
 export * from './tasks.js';
 /** Contenu d'une version : endpoint ajouté pour l'éditeur (M0-35). */
 export * from './version-content.js';
+/** Indicateurs de l'AQ : `GET /qa-indicators` (widget `core.qa`). */
+export * from './qa-indicators.js';
 /**
  * Endpoints ajoutés au catalogue de M0 (référentiels, tâches, réauthentification), hors de
  * `M0_ROUTES` : à servir dans l'OpenAPI de l'API.
