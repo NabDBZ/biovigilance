@@ -249,5 +249,14 @@
     "period": "Period",
     "coverage": "Coverage",
     "ready": "Ready on"
+  },
+  "flags": {
+    "day0_policy": "Day 0 rule for a literature article",
+    "fulltext_indexing": "Index the full text of articles (otherwise title and abstract)",
+    "qhp_roles": "Roles acting as qualified health professional",
+    "search_default_frequency_days": "Default search frequency (days)",
+    "qc_sample_rate": "Screening quality-control sampling rate",
+    "attribution_licensor_brand_presumed_own": "Presume Biomed for the licensor’s brand of an identical product",
+    "fulltext_late_request_requires_justification": "Require a justification for a late full-text request"
   }
 }

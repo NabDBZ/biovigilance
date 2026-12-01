@@ -453,5 +453,27 @@
       "imports": "Imports",
       "settings": "Settings"
     }
+  },
+  "flags": {
+    "rsd": {
+      "day0_from_agent_discovery": "Day 0 of a designated substance incident: discovery by the agent if earlier",
+      "treat_undetermined_as_theft": "Treat a designated substance incident of undetermined nature as theft",
+      "wet_ink_destruction": "Require a scanned handwritten signature for destructions",
+      "written_order_required": "Require a written order for any designated substance return",
+      "monthly_report_formats": "Designated substances monthly report formats",
+      "monthly_report_units": "Quantity units of the designated substances monthly report",
+      "explained_loss_threshold_zero": "Zero explained-loss threshold (every loss is treated as unexplained)"
+    },
+    "shortage": {
+      "day0_from_signal": "Day 0 of an anticipated shortage: internal signal date"
+    },
+    "recall": {
+      "frm0356_biomed_template": "Produce FRM-0356 from the Biomed template",
+      "type1_phone_notice": "Record the phone call to Health Canada for a type I recall"
+    },
+    "destinations": {
+      "both_known_addresses": "Send to both known OCS addresses",
+      "real_send_enabled": "Real sending to recipients (otherwise package mode through submissions)"
+    }
   }
 }

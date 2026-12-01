@@ -209,5 +209,10 @@
   },
   "gvp": {
     "indicative_only": "Indicative only; does not predict the Health Canada rating."
+  },
+  "flags": {
+    "training_block_function": "Block the function if training is not completed before the effective date",
+    "privacy_officer_fallback_qa": "Quality assurance acts as privacy officer",
+    "continuity_propose_on_outage": "Propose the continuity plan when an outage is declared"
   }
 }

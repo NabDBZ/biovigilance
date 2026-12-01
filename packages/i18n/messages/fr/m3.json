@@ -249,5 +249,14 @@
     "period": "Période",
     "coverage": "Couverture",
     "ready": "Prête le"
+  },
+  "flags": {
+    "day0_policy": "Règle du jour 0 d’un article de littérature",
+    "fulltext_indexing": "Indexer le texte intégral des articles (sinon titre et résumé)",
+    "qhp_roles": "Rôles qui tiennent lieu de professionnel de la santé qualifié",
+    "search_default_frequency_days": "Fréquence par défaut des recherches (jours)",
+    "qc_sample_rate": "Taux d’échantillonnage du contrôle qualité du tri",
+    "attribution_licensor_brand_presumed_own": "Présumer Biomed pour la marque du concédant d’un produit identique",
+    "fulltext_late_request_requires_justification": "Exiger une justification pour une demande tardive de texte intégral"
   }
 }
