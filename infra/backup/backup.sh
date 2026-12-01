@@ -10,6 +10,8 @@
 # La PITR (archivage WAL continu) est configurée par l'hébergeur ; ce script couvre la sauvegarde
 # logique chiffrée, copiée sur le second site et vérifiée par hachage SHA-256.
 set -euo pipefail
+# Client PostgreSQL de même version majeure que le serveur (ex. /usr/lib/postgresql/16/bin).
+if [ -n "${PG_BIN:-}" ]; then PATH="$PG_BIN:$PATH"; fi
 
 : "${DATABASE_URL:?DATABASE_URL requis}"
 : "${BACKUP_DIR_PRIMARY:?BACKUP_DIR_PRIMARY requis}"

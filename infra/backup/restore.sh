@@ -6,6 +6,8 @@
 # Refuse de restaurer sur une base existante ou sur une base dont le nom ne commence pas par
 # « biovigil_restore_ » (jamais sur la production). Sortie : URL de la base restaurée.
 set -euo pipefail
+# Client PostgreSQL de même version majeure que le serveur (ex. /usr/lib/postgresql/16/bin).
+if [ -n "${PG_BIN:-}" ]; then PATH="$PG_BIN:$PATH"; fi
 
 archive="${1:?archive requise}"
 target="${2:?nom de base cible requis}"
