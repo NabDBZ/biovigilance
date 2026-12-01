@@ -11,7 +11,7 @@
   },
   "countdown": {
     "hoursMinutes": "{hours} h {minutes} min restantes",
-    "days": "{days} j restants",
+    "days": "{days, plural, =0 {Moins d'un jour} one {Il reste # jour} other {Il reste # jours}}",
     "overdueHoursMinutes": "Dépassée de {hours} h {minutes} min",
     "overdueDays": "Dépassée de {days} j",
     "due": "Échéance : {at} (HE)"
