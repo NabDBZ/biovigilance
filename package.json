@@ -29,5 +29,12 @@
     "turbo": "2.11.13",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "^8.5.23",
+      "effect": "^3.22.1",
+      "deepmerge-ts": "^8.0.0"
+    }
   }
 }

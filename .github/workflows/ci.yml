@@ -29,8 +29,13 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      - name: LibreOffice (moteur PDF/A de dev, tests de rendu)
-        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-writer-nogui postgresql-client-16
+      - name: LibreOffice et client PostgreSQL 16
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libreoffice-writer-nogui postgresql-common
+          # Client PostgreSQL 16 (même version majeure que le serveur) depuis le dépôt PGDG.
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -q --no-install-recommends postgresql-client-16
       - run: pnpm install --frozen-lockfile
       - name: Formatage
         run: pnpm format:check

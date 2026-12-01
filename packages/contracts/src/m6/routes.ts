@@ -37,11 +37,11 @@ interface RouteSpec {
   op: string;
   summary: string;
   access: M6PermissionCode | 'public';
-  params?: z.AnyZodObject;
-  query?: z.AnyZodObject;
-  body?: z.ZodTypeAny;
+  params?: z.ZodObject;
+  query?: z.ZodObject;
+  body?: z.ZodType;
   bodyContentType?: string;
-  ok?: z.ZodTypeAny;
+  ok?: z.ZodType;
   status?: number;
   okDescription?: string;
   okContentType?: string;

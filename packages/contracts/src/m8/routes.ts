@@ -15,10 +15,10 @@ interface RouteSpec {
   op: string;
   summary: string;
   access: M8PermissionCode | 'session';
-  params?: z.AnyZodObject;
-  query?: z.AnyZodObject;
-  body?: z.ZodTypeAny;
-  ok?: z.ZodTypeAny;
+  params?: z.ZodObject;
+  query?: z.ZodObject;
+  body?: z.ZodType;
+  ok?: z.ZodType;
   status?: number;
   okContentType?: string;
   events?: M8EventName[];

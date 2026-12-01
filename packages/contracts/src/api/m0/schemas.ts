@@ -45,7 +45,7 @@ import { configChangeTargetKindSchema, configKeySchema } from '../../settings.js
 import { countryCodeSchema, referentialKindSchema } from '../../referentials.js';
 
 /** Liste séparée par des virgules dans une chaîne de requête (`a,b,c`). */
-export function csvQuery<T extends z.ZodTypeAny>(item: T) {
+export function csvQuery<T extends z.ZodType>(item: T) {
   return z.preprocess(
     (v) => (typeof v === 'string' ? v.split(',').filter((s) => s.length > 0) : v),
     z.array(item),
@@ -435,7 +435,7 @@ export const importBatchViewSchema = z
     number: z.string(),
     sourceDescription: z.string(),
     status: importBatchStatusSchema,
-    counts: z.record(importItemStatusSchema, z.number().int().nonnegative()),
+    counts: z.partialRecord(importItemStatusSchema, z.number().int().nonnegative()),
     transferRecordDocumentId: uuidSchema.optional(),
     createdAt: isoInstantSchema,
     completedAt: isoInstantSchema.optional(),

@@ -27,7 +27,7 @@ import { m4FacilityLicenceNumberSchema, m4ImportTimestampSchema } from './manife
 const blankToUndefined = (v: unknown) => (v === '' || v === null ? undefined : v);
 
 /** Colonne facultative : vide ou absente ⇒ `undefined`. */
-function opt<T extends z.ZodTypeAny>(schema: T) {
+function opt<T extends z.ZodType>(schema: T) {
   return z.preprocess(blankToUndefined, schema.optional());
 }
 
@@ -222,7 +222,7 @@ export const M4_IMPORT_ROW_SCHEMAS = {
   customers: m4CustomerRowSchema,
   licensor_supply: m4LicensorSupplyRowSchema,
   demand_forecast: m4DemandForecastRowSchema,
-} as const satisfies Record<M4ImportKind, z.ZodTypeAny>;
+} as const satisfies Record<M4ImportKind, z.ZodType>;
 
 /** Ligne validée d'un fichier, par type. */
 export type M4ImportRow<K extends M4ImportKind> = z.infer<(typeof M4_IMPORT_ROW_SCHEMAS)[K]>;
@@ -244,16 +244,12 @@ export const M4_IMPORT_COLUMNS: Readonly<Record<M4ImportKind, readonly M4ImportC
   Object.fromEntries(
     (Object.keys(M4_IMPORT_ROW_SCHEMAS) as M4ImportKind[]).map((kind) => {
       const schema = M4_IMPORT_ROW_SCHEMAS[kind];
-      const object = (
-        schema instanceof z.ZodEffects ? schema.innerType() : schema
-      ) as z.AnyZodObject;
-      const cols = Object.entries(object.shape as Record<string, z.ZodTypeAny>).map(
-        ([name, s]) => ({
-          name,
-          required: !s.isOptional(),
-          ...(M4_IMPORT_PII_COLUMNS.includes(name) ? { pii: true } : {}),
-        }),
-      );
+      const object = schema as unknown as z.ZodObject;
+      const cols = Object.entries(object.shape as Record<string, z.ZodType>).map(([name, s]) => ({
+        name,
+        required: !s.isOptional(),
+        ...(M4_IMPORT_PII_COLUMNS.includes(name) ? { pii: true } : {}),
+      }));
       return [kind, cols];
     }),
   ) as Record<M4ImportKind, M4ImportColumnDef[]>;

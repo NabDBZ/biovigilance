@@ -117,7 +117,10 @@ function queryObject(url: URL, route: ApiRouteDef): Record<string, unknown> {
     const field = shape?.[key];
     const inner =
       field && 'unwrap' in field ? (field as z.ZodOptional<z.ZodTypeAny>).unwrap() : field;
-    out[key] = all.length > 1 || inner?._def?.typeName === 'ZodArray' ? all : all[0];
+    out[key] =
+      all.length > 1 || (inner?.def as { type?: string } | undefined)?.type === 'array'
+        ? all
+        : all[0];
   }
   return out;
 }

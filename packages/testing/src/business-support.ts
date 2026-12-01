@@ -167,7 +167,7 @@ export function requireReason(reason: string | undefined, field = 'reason'): str
 }
 
 /** Valide une entrée avec un schéma Zod (`VALIDATION` sinon ; chemins seulement, jamais de valeur). */
-export function parseOrFail<T>(schema: z.ZodType<T, z.ZodTypeDef, unknown>, value: unknown): T {
+export function parseOrFail<T>(schema: z.ZodType<T, unknown>, value: unknown): T {
   const r = schema.safeParse(value);
   if (!r.success) {
     fail('VALIDATION', 'errors.validation', {

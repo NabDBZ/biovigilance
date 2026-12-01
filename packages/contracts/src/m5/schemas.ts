@@ -10,6 +10,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '../common.js';
 import { z } from 'zod';
 import {
   isoDateSchema,
@@ -461,7 +462,7 @@ export const m5LicensorDealPatchBodySchema = z
     nextStep: text.optional(),
     nextStepDueAt: isoInstantSchema.optional(),
     contacts: z.array(m5DealContactInputSchema).optional(),
-    financials: m5DealFinancialsSchema.partial().strict().optional(),
+    financials: partialNoDefaults(m5DealFinancialsSchema).strict().optional(),
     reason: reasonSchema.optional(),
   })
   .strict()

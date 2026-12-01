@@ -147,7 +147,7 @@ export function parseM6Input<T>(
       | { success: true; data: T }
       | {
           success: false;
-          error: { issues: { path: (string | number)[]; code: string; message: string }[] };
+          error: { issues: { path: PropertyKey[]; code: string; message: string }[] };
         };
   },
   value: unknown,

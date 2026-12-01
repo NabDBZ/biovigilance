@@ -13,6 +13,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { RequestContext, UUID } from '@biovigil/contracts';
 import {
   M7_INSPECTION_RESPONSE_DEFAULT_DAYS,
@@ -96,8 +97,7 @@ interface ObservationRow extends Record<string, unknown> {
   capaIds: string[];
 }
 
-const patchSchema = m7InspectionBodySchema
-  .partial()
+const patchSchema = partialNoDefaults(m7InspectionBodySchema)
   .extend({
     status: z
       .enum(['announced', 'in_progress', 'exit_notice_received', 'responded', 'closed'])

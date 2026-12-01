@@ -177,7 +177,7 @@ export const auditEventViewSchema = z
     ),
     reason: z.string().optional(),
     approvedBy: uuidSchema.optional(),
-    metadata: z.record(jsonValueSchema).optional(),
+    metadata: z.record(z.string(), jsonValueSchema).optional(),
     hash: z.string().regex(/^[0-9a-f]{64}$/),
     prevHash: z.string().regex(/^[0-9a-f]{64}$/),
   })

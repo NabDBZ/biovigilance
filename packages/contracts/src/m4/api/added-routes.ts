@@ -22,10 +22,10 @@ interface AddedSpec {
   op: string;
   summary: string;
   access: string;
-  params?: z.AnyZodObject;
-  query?: z.AnyZodObject;
-  body?: z.ZodTypeAny;
-  ok?: z.ZodTypeAny;
+  params?: z.ZodObject;
+  query?: z.ZodObject;
+  body?: z.ZodType;
+  ok?: z.ZodType;
   status?: number;
   tag: string;
 }
@@ -57,7 +57,7 @@ function route(method: HttpMethod, path: string, spec: AddedSpec): ApiRouteDef {
 
 const id = s.m4IdParamsSchema;
 const action = s.m4ActionChallengeParamsSchema;
-const items = <T extends z.ZodTypeAny>(item: T) => z.object({ items: z.array(item) }).strict();
+const items = <T extends z.ZodType>(item: T) => z.object({ items: z.array(item) }).strict();
 
 /** Défi de signature : corps de l'action sans `esign`, réponse `SignatureChallenge`. */
 function challenge(path: string, op: string, summary: string, access: string, tag: string) {

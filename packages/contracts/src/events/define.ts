@@ -74,15 +74,26 @@ export interface PayloadSchemaIssue {
 }
 
 /** Retire les enveloppes Zod (optionnel, nullable, défaut, effets, marque, lecture seule). */
-function unwrap(schema: z.ZodTypeAny): z.ZodTypeAny {
+function unwrap(schema: z.ZodType): z.ZodType {
   let s = schema;
   for (;;) {
-    if (s instanceof z.ZodOptional || s instanceof z.ZodNullable) s = s.unwrap();
-    else if (s instanceof z.ZodDefault) s = s._def.innerType;
-    else if (s instanceof z.ZodEffects) s = s.innerType();
-    else if (s instanceof z.ZodBranded) s = s.unwrap();
-    else if (s instanceof z.ZodReadonly) s = s._def.innerType;
-    else if (s instanceof z.ZodCatch) s = s._def.innerType;
+    const def = s.def as unknown as {
+      type: string;
+      innerType?: z.ZodType;
+      in?: z.ZodType;
+    };
+    if (
+      (def.type === 'optional' ||
+        def.type === 'nullable' ||
+        def.type === 'default' ||
+        def.type === 'prefault' ||
+        def.type === 'nonoptional' ||
+        def.type === 'readonly' ||
+        def.type === 'catch') &&
+      def.innerType
+    ) {
+      s = def.innerType;
+    } else if (def.type === 'pipe' && def.in) s = def.in;
     else return s;
   }
 }
@@ -92,28 +103,29 @@ function unwrap(schema: z.ZodTypeAny): z.ZodTypeAny {
  * stricts (un champ hors schéma doit être refusé) et les types ouverts (`any`, `unknown`,
  * `record` à clés libres) qui pourraient transporter une PII.
  */
-export function inspectEventPayloadSchema(schema: z.ZodTypeAny, path = '$'): PayloadSchemaIssue[] {
+export function inspectEventPayloadSchema(schema: z.ZodType, path = '$'): PayloadSchemaIssue[] {
   const s = unwrap(schema);
   const issues: PayloadSchemaIssue[] = [];
   if (s instanceof z.ZodObject) {
-    if (s._def.unknownKeys !== 'strict') issues.push({ path, problem: 'non_strict_object' });
-    for (const [key, value] of Object.entries(s.shape as Record<string, z.ZodTypeAny>)) {
+    if ((s.def as unknown as { catchall?: z.ZodType }).catchall?.def.type !== 'never')
+      issues.push({ path, problem: 'non_strict_object' });
+    for (const [key, value] of Object.entries(s.shape as Record<string, z.ZodType>)) {
       const p = `${path}.${key}`;
       if (isForbiddenPayloadField(key)) issues.push({ path: p, problem: 'forbidden_field' });
       issues.push(...inspectEventPayloadSchema(value, p));
     }
   } else if (s instanceof z.ZodArray) {
-    issues.push(...inspectEventPayloadSchema(s.element as z.ZodTypeAny, `${path}[]`));
+    issues.push(...inspectEventPayloadSchema(s.element as z.ZodType, `${path}[]`));
   } else if (s instanceof z.ZodUnion || s instanceof z.ZodDiscriminatedUnion) {
-    (s.options as z.ZodTypeAny[]).forEach((o, i) =>
+    (s.options as z.ZodType[]).forEach((o, i) =>
       issues.push(...inspectEventPayloadSchema(o, `${path}|${i}`)),
     );
   } else if (s instanceof z.ZodRecord) {
-    const keyType = unwrap(s._def.keyType as z.ZodTypeAny);
+    const keyType = unwrap(s.keyType as z.ZodType);
     if (!(keyType instanceof z.ZodEnum)) issues.push({ path, problem: 'unsupported_type' });
-    issues.push(...inspectEventPayloadSchema(s._def.valueType as z.ZodTypeAny, `${path}{}`));
+    issues.push(...inspectEventPayloadSchema(s.valueType as z.ZodType, `${path}{}`));
   } else if (s instanceof z.ZodTuple) {
-    (s.items as z.ZodTypeAny[]).forEach((o, i) =>
+    (s.def as unknown as { items: z.ZodType[] }).items.forEach((o, i) =>
       issues.push(...inspectEventPayloadSchema(o, `${path}[${i}]`)),
     );
   } else if (
@@ -143,7 +155,7 @@ export class EventDefinitionError extends Error {
  * appartenant au module émetteur (04 §3.1), version entière ≥ 1, charge utile objet strict, sans
  * champ PII ni type ouvert. L'inscription au registre 04 §3.3 est vérifiée par le lint CI.
  */
-export function defineEvent<const N extends string, S extends z.AnyZodObject>(def: {
+export function defineEvent<const N extends string, S extends z.ZodObject>(def: {
   name: N;
   schemaVersion: number;
   owner: ModuleCode;
@@ -162,11 +174,11 @@ export function defineEvent<const N extends string, S extends z.AnyZodObject>(de
     problems.push(`${issue.path} : ${issue.problem}`);
   }
   if (problems.length > 0) throw new EventDefinitionError(def.name, problems);
-  return Object.freeze({ ...def });
+  return Object.freeze({ ...def }) as unknown as EventDef<z.infer<S>, N> & { payload: S };
 }
 
 /** Schéma de l'enveloppe d'un événement, pour un schéma de charge utile donné. */
-export function eventEnvelopeSchema<S extends z.ZodTypeAny>(payload: S) {
+export function eventEnvelopeSchema<S extends z.ZodType>(payload: S) {
   return z
     .object({
       id: uuidSchema,
@@ -188,7 +200,7 @@ export function parseEventEnvelope<T, N extends string>(
   def: EventDef<T, N>,
   raw: unknown,
 ): EventEnvelope<N, T> {
-  const env = eventEnvelopeSchema(def.payload as z.ZodTypeAny)
+  const env = eventEnvelopeSchema(def.payload as z.ZodType)
     .refine((e) => e.name === def.name, { message: `nom attendu ${def.name}`, path: ['name'] })
     .refine((e) => e.schemaVersion === def.schemaVersion, {
       message: `schemaVersion attendue ${def.schemaVersion}`,

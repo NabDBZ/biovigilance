@@ -283,7 +283,7 @@ export const coreImportBatchCompleted = defineEvent({
   payload: z
     .object({
       batchId: uuidSchema,
-      counts: z.record(importItemStatusSchema, z.number().int().nonnegative()),
+      counts: z.partialRecord(importItemStatusSchema, z.number().int().nonnegative()),
       transferRecordDocumentId: uuidSchema,
     })
     .strict(),

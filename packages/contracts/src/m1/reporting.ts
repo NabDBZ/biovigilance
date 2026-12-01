@@ -99,7 +99,7 @@ export const annualSummaryQuerySchema = z.object({
   to: isoDateSchema,
 });
 
-const countBy = <K extends z.ZodTypeAny>(key: K) =>
+const countBy = <K extends z.ZodType>(key: K) =>
   z.array(z.object({ key, count: z.number().int().nonnegative() }).strict());
 
 /** Métriques agrégées (comptes, calculés depuis `/aggregate/cases`). */
