@@ -41,12 +41,12 @@ export interface ChartLabels {
 
 /** Couleurs de séries (contraste ≥ 3:1 sur #fff ; ≥ 4,5:1 pour le texte). */
 export const SERIES_COLORS = [
-  '#1d4ed8',
-  '#166534',
-  '#92400e',
-  '#b91c1c',
-  '#6d28d9',
-  '#0f766e',
+  '#0e5c55',
+  '#8a4a10',
+  '#1d5a9e',
+  '#b3261e',
+  '#6a3f8c',
+  '#2f6b34',
 ] as const;
 
 /** Motifs de remplissage associés (en plus de la couleur). */
@@ -67,7 +67,7 @@ export const SERIES_DASHES = ['', '6 3', '2 3', '8 3 2 3', '1 4', '10 4'] as con
 export const SERIES_MARKERS = ['circle', 'square', 'triangle', 'diamond', 'cross', 'star'] as const;
 
 /** Couleur d'une série. */
-export const colorOf = (i: number): string => SERIES_COLORS[i % SERIES_COLORS.length] ?? '#1d4ed8';
+export const colorOf = (i: number): string => SERIES_COLORS[i % SERIES_COLORS.length] ?? '#0e5c55';
 /** Motif d'une série. */
 export const patternOf = (i: number): SeriesPattern =>
   SERIES_PATTERNS[i % SERIES_PATTERNS.length] ?? 'solid';

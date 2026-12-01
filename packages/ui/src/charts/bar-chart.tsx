@@ -100,10 +100,10 @@ export function BarChart({
               x2={W - M.right}
               y1={y(t)}
               y2={y(t)}
-              stroke="#d5dbe3"
+              stroke="#dcd8cd"
               strokeWidth="1"
             />
-            <text x={M.left - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#475569">
+            <text x={M.left - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#4a5552">
               {t}
             </text>
           </g>
@@ -116,7 +116,7 @@ export function BarChart({
                 y={M.top}
                 width={band}
                 height={innerH}
-                fill="#dbeafe"
+                fill="#dcefea"
                 opacity="0.6"
               />
             ) : null}
@@ -150,7 +150,7 @@ export function BarChart({
                   y={M.top + innerH - 4}
                   textAnchor="middle"
                   fontSize="10"
-                  fill="#0f172a"
+                  fill="#16211f"
                 >
                   {p.display ?? '< N'}
                 </text>
@@ -161,7 +161,7 @@ export function BarChart({
               y={height - 12}
               textAnchor="middle"
               fontSize="11"
-              fill="#0f172a"
+              fill="#16211f"
             >
               {c}
             </text>
@@ -172,7 +172,7 @@ export function BarChart({
           x2={W - M.right}
           y1={y(0)}
           y2={y(0)}
-          stroke="#64748b"
+          stroke="#7a817c"
           strokeWidth="1.5"
           aria-hidden="true"
         />

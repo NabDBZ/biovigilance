@@ -155,14 +155,14 @@ export function GanttChart({ title, description, tasks, labels, className }: Gan
           return (
             <g key={t.key} aria-hidden="true">
               {i === active ? (
-                <rect x="0" y={top} width={W} height={ROW} fill="#dbeafe" opacity="0.6" />
+                <rect x="0" y={top} width={W} height={ROW} fill="#dcefea" opacity="0.6" />
               ) : null}
               <text
                 x={M.left - 8}
                 y={top + ROW / 2 + 4}
                 textAnchor="end"
                 fontSize="11"
-                fill="#0f172a"
+                fill="#16211f"
               >
                 {t.label.length > 24 ? `${t.label.slice(0, 23)}…` : t.label}
               </text>
@@ -179,7 +179,7 @@ export function GanttChart({ title, description, tasks, labels, className }: Gan
               {t.baselineEnd ? (
                 <path
                   d={`M${x(t.baselineEnd)} ${top + 3} V${top + ROW - 3}`}
-                  stroke="#0f172a"
+                  stroke="#16211f"
                   strokeWidth="2.5"
                 />
               ) : null}
@@ -191,10 +191,10 @@ export function GanttChart({ title, description, tasks, labels, className }: Gan
           x2={W - M.right}
           y1={height - M.bottom + 2}
           y2={height - M.bottom + 2}
-          stroke="#64748b"
+          stroke="#7a817c"
           aria-hidden="true"
         />
-        <text x={M.left} y={height - 8} fontSize="11" fill="#475569" aria-hidden="true">
+        <text x={M.left} y={height - 8} fontSize="11" fill="#4a5552" aria-hidden="true">
           {new Date(min).toISOString().slice(0, 10)}
         </text>
         <text
@@ -202,7 +202,7 @@ export function GanttChart({ title, description, tasks, labels, className }: Gan
           y={height - 8}
           textAnchor="end"
           fontSize="11"
-          fill="#475569"
+          fill="#4a5552"
           aria-hidden="true"
         >
           {new Date(max).toISOString().slice(0, 10)}

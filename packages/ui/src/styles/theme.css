@@ -1,66 +1,148 @@
 /*
- * Thème accessible de BioVigil (WCAG 2.1 AA), jetons Tailwind 4.
- * Contrastes vérifiés (texte normal ≥ 4,5:1, composants ≥ 3:1) :
- *  foreground/surface 17,9 · muted-foreground/muted 6,7 · primary-foreground/primary 6,7
- *  info/info-soft 8,0 · success/success-soft 6,8 · warning/warning-soft 6,8 · danger/danger-soft 5,9
- *  border-strong/surface 4,8 · focus/surface 6,7
+ * Thème « L'Officine lumineuse » de BioVigil (docs/design/DIRECTION_VISUELLE.md), jetons Tailwind 4.
+ * WCAG 2.1 AA — contrastes vérifiés (texte ≥ 4,5:1, composants ≥ 3:1) :
+ *  foreground/surface 16,5 · muted-foreground/canvas 6,9 · blanc/primary 7,8 · primary/canvas 7,0
+ *  primary-strong/primary-soft 10,5 · nav-foreground/nav 11,9 · nav-muted/nav 7,2
+ *  info 6,0 · success 5,5 · warning 5,7 · danger 5,5 (sur leur fond doux)
+ *  border-strong/surface 4,0 · focus/surface 4,2 · focus/nav 3,3 · accent/nav 3,1 (non textuel)
  * À importer après `@import "tailwindcss";` :
  *   @import '@biovigil/ui/theme.css';
  *   @source '<chemin vers packages/ui/src>';
+ * Les polices sont fournies par l'application (next/font) via `--font-brand-*`.
  */
 @theme {
   --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    var(--font-brand-text, 'Atkinson Hyperlegible Next'), system-ui, -apple-system, 'Segoe UI',
+    Roboto, Arial, sans-serif;
+  --font-display: var(--font-brand-display, 'Fraunces'), Georgia, 'Times New Roman', serif;
+  --font-mono:
+    var(--font-brand-mono, 'Atkinson Hyperlegible Mono'), ui-monospace, 'SFMono-Regular', Menlo,
+    monospace;
 
-  --color-background: #f6f7f9;
+  /* Échelle typographique (≈ 1,2 ; corps 16 px ; jamais sous 13 px). */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.375rem;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.875rem;
+
+  /* Rayons. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Ombres chaudes teintées d'encre. */
+  --shadow-card: 0 1px 2px rgb(22 33 31 / 0.06), 0 1px 1px rgb(22 33 31 / 0.04);
+  --shadow-raised: 0 8px 20px -6px rgb(22 33 31 / 0.16), 0 2px 4px rgb(22 33 31 / 0.06);
+  --shadow-overlay: 0 24px 48px -12px rgb(22 33 31 / 0.32);
+
+  /* Neutres teintés (papier chaud). */
+  --color-background: #f4f2ec;
+  --color-canvas: #f4f2ec;
   --color-surface: #ffffff;
-  --color-foreground: #0f172a;
-  --color-muted: #eef1f5;
-  --color-muted-foreground: #475569;
-  --color-border: #d5dbe3;
-  --color-border-strong: #64748b;
-  --color-focus: #1d4ed8;
-  --color-overlay: rgb(15 23 42 / 0.55);
+  --color-sunken: #ece9e1;
+  --color-foreground: #16211f;
+  --color-muted: #ece9e1;
+  --color-muted-foreground: #4a5552;
+  --color-border: #dcd8cd;
+  --color-border-strong: #7a817c;
+  --color-overlay: rgb(11 52 49 / 0.55);
 
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
+  /* Encre de pharmacopée (primaire). */
+  --color-primary: #0e5c55;
+  --color-primary-hover: #0a4a44;
+  --color-primary-strong: #073a36;
+  --color-primary-soft: #dcefea;
   --color-primary-foreground: #ffffff;
-  --color-primary-soft: #dbeafe;
-  --color-primary-strong: #1e3a8a;
 
-  --color-info: #1e40af;
-  --color-info-soft: #eff6ff;
-  --color-success: #166534;
-  --color-success-soft: #f0fdf4;
-  --color-warning: #92400e;
-  --color-warning-soft: #fffbeb;
-  --color-danger: #b91c1c;
-  --color-danger-hover: #991b1b;
-  --color-danger-soft: #fef2f2;
+  /* Flacon d'ambre (accent). */
+  --color-accent: #b5651d;
+  --color-accent-strong: #8a4a10;
+  --color-accent-soft: #fbebd8;
+
+  /* Barre latérale. */
+  --color-nav: #0b3431;
+  --color-nav-raised: #12423e;
+  --color-nav-foreground: #e9f2ef;
+  --color-nav-muted: #a9c2bc;
+
+  --color-focus: #c4610f;
+
+  /* États sémantiques (toujours avec icône + texte). */
+  --color-info: #1d5a9e;
+  --color-info-soft: #e6eff9;
+  --color-success: #2f6b34;
+  --color-success-soft: #e5f2e3;
+  --color-warning: #8a5100;
+  --color-warning-soft: #fcf0d9;
+  --color-danger: #b3261e;
+  --color-danger-hover: #8f1e18;
+  --color-danger-soft: #fbe7e4;
   --color-danger-foreground: #ffffff;
+
+  --animate-rise: rise 180ms ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @layer base {
   html {
     color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-background);
+    background-color: var(--color-canvas);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    line-height: 1.5;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Focus toujours visible au clavier (WCAG 2.4.7). */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Focus toujours visible au clavier (WCAG 2.4.7) : double anneau blanc + ambre. */
   :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-surface);
   }
 
   a {
     color: var(--color-primary);
-    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-foreground);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -68,7 +150,9 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }
