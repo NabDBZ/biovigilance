@@ -24,10 +24,17 @@ import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { DevOidcIssuer } from '@biovigil/identity/oidc';
 import { seedDemoData } from './demo-data.js';
-import { buildDevEnv, devPorts, loadOrCreateSecrets, saveSecrets } from './env.js';
+import {
+  buildDevEnv,
+  devPorts,
+  disabledIntegrations,
+  loadOrCreateSecrets,
+  saveSecrets,
+} from './env.js';
 import {
   REPO_ROOT,
   ensureDatabase,
+  loadSyntheticMeddra,
   migrate,
   prepareDevData,
   seedSynthetic,
@@ -114,6 +121,7 @@ async function main(): Promise<void> {
   await seedSyntheticCross(env);
   const prisma = new PrismaClient({ datasourceUrl: env.DATABASE_URL });
   const accounts = await prepareDevData(prisma, { issuer: env.DEV_OIDC_ISSUER_URL as string });
+  if (await loadSyntheticMeddra(prisma)) log('MedDRA fictif 29.1 chargé (codes 19999xxx)');
   // Comptes de service : jetons de développement (bouchon dev-stub) et variables des modules.
   const services = serviceAccountEnv(await loadServiceAccounts(prisma), apiUrl, process.env);
   await prisma.$disconnect();
@@ -124,6 +132,8 @@ async function main(): Promise<void> {
   out('\nComptes de test (synthétiques, MFA simulée) :');
   for (const a of accounts) out(`  ${a.hint.padEnd(20)} ${a.roles.join(', ')}`);
   out(`Comptes de service : ${Object.keys(services.tokens).sort().join(', ')}`);
+  out('Intégrations externes désactivées (volontaire, aucun appel sortant) :');
+  for (const i of disabledIntegrations({ ...process.env, ...env })) out(`  - ${i}`);
   if (args.has('--prepare-only')) return;
 
   const issuer = await new DevOidcIssuer({

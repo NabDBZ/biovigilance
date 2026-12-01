@@ -97,7 +97,11 @@ export function scheduleRule(
     day0At: day0At.toISOString() as IsoInstant,
     ...(opts.dueAt ? { dueAt: opts.dueAt.toISOString() as IsoInstant } : {}),
     ...(opts.owner ? { owner: opts.owner } : {}),
-    ...(opts.note ? { day0Evidence: { note: opts.note } } : {}),
+    // Preuve du jour 0 exigée par le moteur (`day0_evidence_required`) : note sans PII par défaut
+    // (même correctif que M4 sur la pile réelle, INT-FINAL).
+    day0Evidence: {
+      note: opts.note ?? `jour 0 : ${entity.type} ${entity.id} à ${day0At.toISOString()}`,
+    },
   });
 }
 

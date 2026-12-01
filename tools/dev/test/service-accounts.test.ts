@@ -31,6 +31,8 @@ describe('comptes de service du démarrage local', () => {
     expect(env.M2_SERVICE_ACCOUNT_ID).toBe(m2.id);
     expect(env.M2_WORKER_SERVICE_TOKEN).toBe(tokens.svc_m2_safety);
     expect(env.M2_INTERNAL_API_URL).toBe('http://localhost:3601');
+    expect(env.M2_SERVICE_TOKEN).toBe(tokens.svc_m2_safety);
+    expect(env.M2_M1_BASE_URL).toBe('http://localhost:3601');
     expect(env.M4_SERVICE_TOKEN).toBe(tokens.svc_m4_supply);
     expect(env.M4_WORKER_TOKEN).toBe(tokens.svc_m4_supply);
     expect(env.M4_M6_BASE_URL).toBe('http://localhost:3601');

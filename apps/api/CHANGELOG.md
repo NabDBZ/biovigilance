@@ -1,5 +1,15 @@
 # Changelog — @biovigil/api
 
+## Non publié — INT-FINAL Intégration finale (2026-11-30)
+
+- **Correctifs de la pile réelle** relevés par les données de démonstration :
+  - M7 : `scheduleRule` fournit une note de jour 0 sans PII par défaut (`day0_evidence_required`
+    bloquait toute création de déviation, de changement, de revue et d'activation de continuité) ;
+  - M4 : la vue d'une plainte reste masquée si `core.pii.unmask` (motif exigé, M0 §4.1) n'est pas
+    accordé, au lieu d'échouer en 403 à la création et à la lecture ;
+  - M0 : `GET /users` ne renvoie que les rôles RBAC du contrat (les rôles techniques `svc_*` des
+    comptes de service faisaient échouer la réponse en 400, écran E15).
+
 ## Non publié — M0-21 Santé et journaux (2026-11-29)
 
 - `m0-core/health` : `readiness` et `databaseProbe` (`GET /m0/health/ready` vérifie la base) ;

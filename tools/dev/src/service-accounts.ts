@@ -55,8 +55,10 @@ export const SERVICE_ACCOUNT_ENV: Readonly<
   svc_m1_icsr: { id: ['M1_SERVICE_ACCOUNT_ID'] },
   svc_m2_safety: {
     id: ['M2_SERVICE_ACCOUNT_ID'],
-    token: ['M2_WORKER_SERVICE_TOKEN'],
-    apiUrl: ['M2_INTERNAL_API_URL'],
+    // `M2_M1_BASE_URL` : API agrégée de M1 (`GET /m1/aggregate/cases`, DC-M2-03) servie par la
+    // même API ; sans elle, la compilation des RSA est refusée au montage de M2.
+    token: ['M2_WORKER_SERVICE_TOKEN', 'M2_SERVICE_TOKEN'],
+    apiUrl: ['M2_INTERNAL_API_URL', 'M2_M1_BASE_URL'],
   },
   svc_m3_literature: { id: ['M3_SERVICE_ACCOUNT_ID'] },
   svc_m4_supply: {

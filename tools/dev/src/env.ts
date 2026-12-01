@@ -140,3 +140,20 @@ export function buildDevEnv(
   for (const [k, v] of Object.entries(defaults)) out[k] = base[k] ?? v;
   return out;
 }
+
+/**
+ * Intégrations externes volontairement désactivées en développement (aucun appel réseau sortant,
+ * aucune transmission réelle) : seuls écarts admis au montage complet. `dev:all` les affiche en
+ * information, jamais comme montage dégradé.
+ */
+export function disabledIntegrations(env: Record<string, string | undefined>): string[] {
+  const out: string[] = [];
+  if (env.M3_PUBMED_ENABLED !== 'true') out.push('PubMed (M3 : import manuel)');
+  out.push('Embase (M3 : exécution manuelle)');
+  out.push('connecteurs de M5 (sources désactivées : téléversement manuel)');
+  out.push('canaux réels de M6 (ESG FDA, Santé Canada) : bac à sable vers le simulateur local');
+  out.push('Microsoft Graph (M1 : boîte PV désactivée, P-05)');
+  out.push('courriel des notifications (QO-52 : notifications internes seulement)');
+  if (!env.HC_ICH_XSD_ENTRY) out.push('XSD ICH officielle (M1 : XSD de test du bac à sable)');
+  return out;
+}

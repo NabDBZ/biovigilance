@@ -46,6 +46,18 @@
   `/submissions/enrollments`. Client typé `_lib/api-client.ts` (contrats `@biovigil/contracts/m6`),
   libellés `packages/i18n/messages/{fr,en}/m6.json`.
 - Playwright `tests/e2e/m6-profil-dossiers.spec.ts` : axe-core sans violation en FR et en EN.
+## Non publié — INT-FINAL Navigation alignée sur les permissions de l'API (2026-11-30)
+
+- La session ne reprend plus de permission réelle de la table provisoire des rôles : seules les
+  permissions d'affichage (`DISPLAY_ONLY_PERMISSIONS` : `core.task.read`, `core.qa.dashboard`)
+  s'ajoutent à celles de `GET /me`. Accès sans condition ABAC calculé (`<permission>:all`, à
+  partir de `CORE_PERMISSIONS`) : `/audit` exige `core.audit.read:all`, `/search`
+  `core.search.use:all`.
+- Entrées principales des modules sur leurs permissions réelles (`m1.case.read`,
+  `m2.dashboard.read`, `m3.source.read`, `m4.dashboard.read`, `m5.dashboard.read`,
+  `m7.validation.read`) ; entrées `/submissions` (M6) et `/statistics` (M8) retirées tant que ces
+  modules n'ont pas d'écran (404).
+- Relevé par le test de fumée `tests/e2e-cross/smoke-all` (403 sur les écrans visibles).
 
 ## Non publié — M2-21 Écrans de M2 (2026-11-29)
 

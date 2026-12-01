@@ -10,7 +10,7 @@ import {
 } from '../../app/[locale]/(core)/_widgets/indicators';
 import { SHELL_WIDGETS, registerShellEntries } from '../../app/[locale]/(core)/_shell/entries';
 import { NavRegistry } from '../../app/[locale]/(core)/_shell/nav-registry';
-import { permissionsForRoles } from '../../app/[locale]/(core)/_shell/roles';
+import { isRole, permissionsForRoles } from '../../app/[locale]/(core)/_shell/roles';
 import { allows, effectivePermissions } from '../../app/[locale]/(core)/_shell/session';
 import { WidgetRegistry } from '../../app/[locale]/(core)/_shell/widget-registry';
 import type { DeadlineView } from '../../app/[locale]/(core)/tasks/_lib/work-api';
@@ -96,7 +96,15 @@ describe('accueil par rôle', () => {
   const widgets = new WidgetRegistry();
   registerShellEntries(new NavRegistry(), widgets);
   const visible = (roles: string[]) =>
-    widgets.visibleFor(effectivePermissions({ roles, permissions: [] })).map((w) => w.id);
+    widgets
+      .visibleFor(
+        // Permissions de l'API simulées par la table des rôles (lecture de `GET /me`).
+        effectivePermissions({
+          roles,
+          permissions: [...permissionsForRoles(roles.filter(isRole))],
+        }),
+      )
+      .map((w) => w.id);
 
   it('chaque widget de la coquille est déclaré une fois', () => {
     expect(new Set(SHELL_WIDGETS.map((w) => w.id)).size).toBe(SHELL_WIDGETS.length);
@@ -111,10 +119,25 @@ describe('accueil par rôle', () => {
     expect(visible(['employee'])).toEqual(['core.today', 'core.notifications']);
   });
 
-  it('permissions effectives : celles de l’API plus celles des rôles connus', () => {
+  it('permissions effectives : celles de l’API plus les permissions d’affichage des rôles', () => {
     const p = effectivePermissions({ roles: ['employee', 'inconnu'], permissions: ['m9.x'] });
     expect(p.has('m9.x')).toBe(true);
+    // INT-FINAL : la table des rôles n'accorde plus que des permissions d'affichage.
     expect(p.has('core.task.read')).toBe(true);
+    expect(p.has('core.search.use')).toBe(false);
+    expect(
+      effectivePermissions({ roles: ['qp_rsd'], permissions: ['core.audit.read'] }).has(
+        'core.audit.read:all',
+      ),
+    ).toBe(false);
+    expect(
+      effectivePermissions({ roles: ['qa'], permissions: ['core.audit.read'] }).has(
+        'core.audit.read:all',
+      ),
+    ).toBe(true);
+    expect(effectivePermissions({ roles: ['qa'], permissions: [] }).has('core.qa.dashboard')).toBe(
+      true,
+    );
     expect(allows(p, [])).toBe(true);
     expect(allows(p, ['core.user.manage'])).toBe(false);
     expect(permissionsForRoles(['qa']).has('core.qa.dashboard')).toBe(true);

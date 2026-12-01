@@ -615,6 +615,12 @@
           "result": "not_run"
         },
         {
+          "key": "tests/e2e-cross/smoke-all/smoke-all.spec.ts::test::${account.hint} : écrans principaux sans erreur (REQ-M0-013)",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "tools/dev/e2e/documents-real-api.spec.ts::test::REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",
           "type": "e2e",
           "executable": true,
@@ -26801,6 +26807,15 @@
       "filePath": "tests/e2e-cross/d3-d5/d5.feature",
       "title": "Scénario: D5 — RSA compilé et signé par le PSQ",
       "reqCodes": []
+    },
+    {
+      "key": "tests/e2e-cross/smoke-all/smoke-all.spec.ts::test::${account.hint} : écrans principaux sans erreur (REQ-M0-013)",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tests/e2e-cross/smoke-all/smoke-all.spec.ts",
+      "title": "${account.hint} : écrans principaux sans erreur (REQ-M0-013)",
+      "reqCodes": ["REQ-M0-013"]
     },
     {
       "key": "tools/dev/e2e/documents-real-api.spec.ts::test::REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",
