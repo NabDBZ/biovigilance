@@ -68,7 +68,10 @@
       "body": "For security reasons, the session closes after a period of inactivity. Unsaved changes are lost.",
       "resume": "To continue, sign in again with your Biomed account and your authentication factor (MFA).",
       "locked": "After several failed sign-in attempts, access is locked for 15 minutes.",
-      "signIn": "Sign in again"
+      "signIn": "Sign in again",
+      "continuityTitle": "Degraded mode: business continuity",
+      "continuityBody": "If sign-in is unavailable, do not delay a regulatory obligation: record the information on the numbered paper form from the offline kit, keep the actual date of awareness, then enter it retroactively in BioVigil once the service is back.",
+      "continuityKit": "Get the paper form (offline kit)"
     }
   },
   "widgets": {

@@ -68,7 +68,10 @@
       "body": "Par mesure de sécurité, la session se ferme après une période d'inactivité. Les modifications non enregistrées sont perdues.",
       "resume": "Pour reprendre, reconnectez-vous avec votre compte Biomed et votre facteur d'authentification (MFA).",
       "locked": "Après plusieurs tentatives de connexion échouées, l'accès est verrouillé pendant 15 minutes.",
-      "signIn": "Se reconnecter"
+      "signIn": "Se reconnecter",
+      "continuityTitle": "Mode dégradé : continuité des activités",
+      "continuityBody": "Si l’authentification est indisponible, ne retardez pas une obligation réglementaire : consignez l’information sur le formulaire papier numéroté de la trousse hors ligne, conservez la date de connaissance réelle, puis saisissez-la rétroactivement dans BioVigil dès le retour du service.",
+      "continuityKit": "Obtenir le formulaire papier (trousse hors ligne)"
     }
   },
   "widgets": {

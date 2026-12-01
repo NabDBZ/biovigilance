@@ -72,30 +72,30 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 335,
+    "covered": 336,
     "failing": 0,
-    "uncovered": 13,
+    "uncovered": 12,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 7,
-    "confirmedWithAnyTest": 313,
-    "confirmedWithExecutableTest": 313
+    "derogated": 6,
+    "confirmedWithAnyTest": 314,
+    "confirmedWithExecutableTest": 314
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 58,
+      "covered": 59,
       "failing": 0,
-      "uncovered": 8,
+      "uncovered": 7,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 7,
-      "confirmedWithAnyTest": 55,
-      "confirmedWithExecutableTest": 55
+      "derogated": 6,
+      "confirmedWithAnyTest": 56,
+      "confirmedWithExecutableTest": 56
     },
     "m1": {
       "reqTotal": 43,
@@ -2490,9 +2490,16 @@
       "sourceUrl": "[A11] ; [BPV-S]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/web/tests/a11y/continuity.test.ts::it::@REQ-M0-049 la page affiche la procédure de continuité et le lien vers le formulaire papier (FR et EN)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-050",
@@ -24451,6 +24458,15 @@
       "filePath": "apps/api/tests/acceptance/m8/m8.feature",
       "title": "Scénario: Une définition non approuvée ne peut pas être figée",
       "reqCodes": ["REQ-M8-003"]
+    },
+    {
+      "key": "apps/web/tests/a11y/continuity.test.ts::it::@REQ-M0-049 la page affiche la procédure de continuité et le lien vers le formulaire papier (FR et EN)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/a11y/continuity.test.ts",
+      "title": "@REQ-M0-049 la page affiche la procédure de continuité et le lien vers le formulaire papier (FR et EN)",
+      "reqCodes": ["REQ-M0-049"]
     },
     {
       "key": "apps/web/tests/e2e/admin.spec.ts::test::@REQ-M0-003 inventaire du système",
