@@ -104,12 +104,14 @@ export class AuditAnchorer {
   /** Ancrages consignés, par `up_to_seq` croissant (bornes incluses). */
   async list(range: { fromSeq?: bigint; toSeq?: bigint } = {}): Promise<AuditAnchorRecord[]> {
     const rows = await this.deps.db.$queryRawUnsafe<AnchorRow[]>(
-      `SELECT id::text AS id, up_to_seq::text AS up_to_seq, last_hash::text AS last_hash, object_key,
-              file_id::text AS file_id,
-              to_char(anchored_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS anchored_at
-         FROM audit_anchors
-        WHERE up_to_seq >= $1::bigint AND ($2::bigint IS NULL OR up_to_seq <= $2::bigint)
-        ORDER BY up_to_seq, anchored_at`,
+      // Tri sur les colonnes de la table (`x.`) : un `ORDER BY up_to_seq` nu désignerait l'alias
+      // texte de la liste de sélection (tri lexicographique : « 9 » après « 10 »).
+      `SELECT x.id::text AS id, x.up_to_seq::text AS up_to_seq, x.last_hash::text AS last_hash,
+              x.object_key, x.file_id::text AS file_id,
+              to_char(x.anchored_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS anchored_at
+         FROM audit_anchors x
+        WHERE x.up_to_seq >= $1::bigint AND ($2::bigint IS NULL OR x.up_to_seq <= $2::bigint)
+        ORDER BY x.up_to_seq, x.anchored_at`,
       (range.fromSeq ?? 0n).toString(),
       range.toSeq === undefined ? null : range.toSeq.toString(),
     );
@@ -137,7 +139,9 @@ export class AuditAnchorer {
   /** Tête de la chaîne validée (`null` si vide). */
   async head(): Promise<{ seq: bigint; hash: string } | null> {
     const rows = await this.deps.db.$queryRawUnsafe<{ seq: string; hash: string }[]>(
-      'SELECT seq::text AS seq, hash::text AS hash FROM audit_events ORDER BY seq DESC LIMIT 1',
+      // `ORDER BY e.seq` (bigint) et non l'alias texte `seq` : sinon « 9 » passe devant « 88 » et
+      // l'ancrage porte sur un événement ancien, puis cesse d'avancer.
+      'SELECT e.seq::text AS seq, e.hash::text AS hash FROM audit_events e ORDER BY e.seq DESC LIMIT 1',
     );
     const r = rows[0];
     return r ? { seq: BigInt(r.seq), hash: r.hash } : null;

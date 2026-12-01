@@ -9,8 +9,33 @@ import {
   devPorts,
   disabledIntegrations,
   loadOrCreateSecrets,
+  resolveDevDataDir,
   saveSecrets,
 } from '../src/env.js';
+
+describe('dossier des données locales (base de démo partagée)', () => {
+  it('suit l’extraction principale depuis un arbre de travail git', () => {
+    expect(
+      resolveDevDataDir({
+        repoRoot: '/r/.claude/worktrees/x',
+        gitCommonDir: '/r/.git',
+      }),
+    ).toBe(path.join('/r', 'tools/dev/.data'));
+  });
+  it('reste dans l’extraction hors git ou si le dossier commun est inattendu', () => {
+    expect(resolveDevDataDir({ repoRoot: '/r', gitCommonDir: null })).toBe(
+      path.join('/r', 'tools/dev/.data'),
+    );
+    expect(resolveDevDataDir({ repoRoot: '/r', gitCommonDir: 'relatif/.git' })).toBe(
+      path.join('/r', 'tools/dev/.data'),
+    );
+  });
+  it('DEV_DATA_DIR l’emporte', () => {
+    expect(
+      resolveDevDataDir({ repoRoot: '/r', gitCommonDir: '/m/.git', env: { DEV_DATA_DIR: '/d' } }),
+    ).toBe('/d');
+  });
+});
 
 describe('environnement de pnpm dev:all', () => {
   let dir = '';

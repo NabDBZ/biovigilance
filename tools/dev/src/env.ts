@@ -43,6 +43,32 @@ export function devPorts(base: Record<string, string | undefined> = {}): DevPort
 /** Licence RSD d'installation synthétique (`seed/synthetic-cross`). */
 export const DEV_FACILITY_LICENCE_ID = '019acb00-0000-7000-9000-0000000a4f01';
 
+/**
+ * Dossier des données locales (`secrets.json`, stockage objet, identités AS2).
+ *
+ * La base `biovigil_dev` est partagée par toutes les extractions du dépôt (arbres de travail
+ * git) : ses PII sont chiffrées avec la KEK de `secrets.json` et les ancrages WORM de la piste
+ * d'audit vivent dans le stockage objet local. Un dossier propre à chaque extraction rendait ces
+ * objets introuvables depuis une autre extraction (vérification de la chaîne en échec au seq 1,
+ * PII indéchiffrables). Le dossier suit donc l'extraction principale (`git --git-common-dir`),
+ * sauf `DEV_DATA_DIR` explicite.
+ */
+export function resolveDevDataDir(input: {
+  repoRoot: string;
+  /** Résultat de `git rev-parse --path-format=absolute --git-common-dir` (absent hors git). */
+  gitCommonDir?: string | null;
+  env?: Record<string, string | undefined>;
+}): string {
+  const explicit = input.env?.DEV_DATA_DIR?.trim();
+  if (explicit) return path.resolve(explicit);
+  const common = input.gitCommonDir?.trim();
+  const root =
+    common && path.isAbsolute(common) && path.basename(common) === '.git'
+      ? path.dirname(common)
+      : input.repoRoot;
+  return path.join(root, 'tools/dev/.data');
+}
+
 /** Clés locales générées (développement seulement). */
 export interface DevSecrets {
   kek: string;

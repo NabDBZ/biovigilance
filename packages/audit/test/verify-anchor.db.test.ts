@@ -171,6 +171,44 @@ describe.skipIf(!hasDatabase)('Audit : vérification et ancrage (PostgreSQL)', (
     });
   });
 
+  it('REQ-M0-022 : l’ancrage porte sur la vraie tête au-delà de 9 événements (tri numérique de seq)', async () => {
+    // Régression : `ORDER BY seq` désignait l'alias texte `seq::text` ; la « tête » d'une chaîne
+    // de 10 à 89 événements était alors « 9 » et l'ancrage cessait d'avancer.
+    await write(env, 9, ctx);
+    expect((await env.service.anchorHead(auditSystemContext('t'))).anchor).toMatchObject({
+      upToSeq: 9n,
+    });
+    await write(env, 3, ctx);
+    const second = await env.service.anchorHead(auditSystemContext('t'));
+    expect(second.anchor).toMatchObject({ upToSeq: 12n });
+    const rows = await readChain(env.db.pg);
+    expect(second.anchor!.lastHash).toBe(rows[11]!.hash);
+    expect(await env.service.verifyChain()).toEqual({
+      ok: true,
+      checkedFrom: '1',
+      checkedTo: '12',
+      anchorsMatched: 2,
+    });
+  });
+
+  it('REQ-M0-022 : un document d’ancrage introuvable fait échouer la vérification (fermeture prudente)', async () => {
+    // Cas de la base de démo partagée entre arbres de travail : la chaîne est intègre, mais le
+    // document WORM de l'ancrage vit dans le stockage objet d'une autre extraction. La
+    // vérification ne peut pas garantir les événements couverts : elle échoue au premier seq.
+    await write(env, 4, ctx);
+    await env.service.anchorHead(auditSystemContext('t'));
+    await env.db.pg.query('UPDATE audit_anchors SET object_key = $1', [
+      '019acb00-0000-7000-8000-00000000dead',
+    ]);
+    // Hors de l'intervalle ancré, la chaîne elle-même est intègre.
+    expect(await env.service.verifier.verify({ toSeq: 3n })).toMatchObject({ ok: true });
+    expect(await env.service.verifyChain()).toMatchObject({
+      ok: false,
+      firstBrokenSeq: '1',
+      anchorsMatched: 0,
+    });
+  });
+
   it('REQ-M0-022 : une réécriture cohérente de la chaîne est détectée par l’ancrage WORM', async () => {
     await write(env, 6, ctx);
     await env.service.anchorHead(auditSystemContext('t')); // ancre seq 6
