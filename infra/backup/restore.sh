@@ -31,5 +31,9 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass "file:$BACKUP_PASSPHRASE_
 
 psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 -q -c "CREATE DATABASE \"$target\""
 restored="$(node -e 'const u=new URL(process.argv[1]);u.pathname="/"+process.argv[2];process.stdout.write(u.toString())' "$ADMIN_DATABASE_URL" "$target")"
-pg_restore --no-owner --no-privileges --exit-on-error --dbname="$restored" "$tmp/dump"
+# Restauration via un script SQL : on retire les paramètres de session que le serveur cible ne
+# connaît pas (ex. transaction_timeout, émis par des clients pg_dump plus récents que le serveur).
+pg_restore --no-owner --no-privileges --file=- "$tmp/dump" \
+  | grep -v -E '^SET transaction_timeout' \
+  | psql "$restored" -v ON_ERROR_STOP=1 -q --single-transaction >/dev/null
 echo "$restored"
