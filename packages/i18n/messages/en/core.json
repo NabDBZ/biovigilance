@@ -945,7 +945,9 @@
       "filterModule": "Module",
       "filterPriority": "Priority",
       "caption": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
-      "empty": "No tasks in this view."
+      "empty": "No tasks in this view.",
+      "emptyMineRoles": "No task is assigned to you. {count, plural, one {# task is waiting} other {# tasks are waiting}} in your role queues: claim one to see it here.",
+      "openRoleQueues": "View my role queues"
     },
     "today": {
       "overdueCount": "{count, plural, =0 {No overdue tasks} one {# overdue task} other {# overdue tasks}}",

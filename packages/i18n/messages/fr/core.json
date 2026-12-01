@@ -945,7 +945,9 @@
       "filterModule": "Module",
       "filterPriority": "Priorité",
       "caption": "{count, plural, =0 {Aucune tâche} one {# tâche} other {# tâches}}",
-      "empty": "Aucune tâche dans cette vue."
+      "empty": "Aucune tâche dans cette vue.",
+      "emptyMineRoles": "Aucune tâche ne vous est attribuée. {count, plural, one {# tâche attend} other {# tâches attendent}} dans les files de vos rôles : prenez-en une pour qu’elle apparaisse ici.",
+      "openRoleQueues": "Voir les files de mes rôles"
     },
     "today": {
       "overdueCount": "{count, plural, =0 {Aucune tâche en retard} one {# tâche en retard} other {# tâches en retard}}",
