@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "module": "m0",
+  "pieces": [
+    {
+      "id": "validation_plan",
+      "title": "Plan de validation (risque, GAMP)",
+      "reqs": [
+        "REQ-M0-001",
+        "REQ-M0-004"
+      ],
+      "file": "plan-de-validation.md",
+      "sha256": "8cb423b8a9ecb3a7e9f8860e8a7e573a1fe361d7a7c661893376e674b800b024",
+      "kind": "repository",
+      "state": "drafted",
+      "required": true
+    },
+    {
+      "id": "oq_controls",
+      "title": "Contrôles OQ du §12.2",
+      "reqs": [
+        "REQ-M0-002",
+        "REQ-M0-004"
+      ],
+      "file": "controles-oq.md",
+      "sha256": "be354373f4a9cfb4536c847aa6aa84abb25f7a466d00200cbafebfdc7e30fa14",
+      "kind": "repository",
+      "state": "drafted",
+      "required": true
+    },
+    {
+      "id": "periodic_evaluation",
+      "title": "Calendrier d'évaluation périodique",
+      "reqs": [
+        "REQ-M0-006"
+      ],
+      "file": "evaluation-periodique.md",
+      "sha256": "6a93222b0207b0682b27e4b28bf4752193cb1762ffbf682b0d2cb161524dd535",
+      "kind": "repository",
+      "state": "drafted",
+      "required": true
+    },
+    {
+      "id": "pii_inventory",
+      "title": "Inventaire des PII et des flux",
+      "reqs": [
+        "REQ-M0-055"
+      ],
+      "file": "inventaire-pii-flux.md",
+      "sha256": "3d12c8206dae40c182ca86f9cd9c3740b969a5ba2bf7fe2a818009d121cc4c7a",
+      "kind": "repository",
+      "state": "drafted",
+      "required": true
+    },
+    {
+      "id": "third_party_agreements_checklist",
+      "title": "Contenu exigé des ententes avec les tiers",
+      "reqs": [
+        "REQ-M0-007",
+        "REQ-M0-059"
+      ],
+      "file": "ententes-tiers.md",
+      "sha256": "84007f4123bb693230afc1674cfe3cf00652f6643b5ab94d52261b8622afadda",
+      "kind": "repository",
+      "state": "drafted",
+      "required": true
+    },
+    {
+      "id": "validation_report_approved",
+      "title": "Rapport de validation approuvé par l'AQ",
+      "reqs": [
+        "REQ-M0-004"
+      ],
+      "kind": "signed_in_biovigil",
+      "state": "missing",
+      "required": true
+    },
+    {
+      "id": "hosting_agreement_signed",
+      "title": "Entente d'hébergement signée",
+      "reqs": [
+        "REQ-M0-007",
+        "REQ-M0-059"
+      ],
+      "kind": "signed_in_biovigil",
+      "state": "missing",
+      "required": true
+    },
+    {
+      "id": "pv_subcontractor_agreement_signed",
+      "title": "Entente avec le sous-traitant PV signée",
+      "reqs": [
+        "REQ-M0-007",
+        "REQ-M0-059"
+      ],
+      "kind": "signed_in_biovigil",
+      "state": "missing",
+      "required": true
+    },
+    {
+      "id": "efvp_approved",
+      "title": "EFVP approuvée par le responsable de la protection des RP",
+      "reqs": [
+        "REQ-M0-055"
+      ],
+      "kind": "signed_in_biovigil",
+      "state": "missing",
+      "required": true
+    },
+    {
+      "id": "restore_test_report_signed",
+      "title": "Rapport de test de restauration signé",
+      "reqs": [
+        "REQ-M0-044",
+        "REQ-M0-045"
+      ],
+      "kind": "signed_in_biovigil",
+      "state": "missing",
+      "required": true
+    },
+    {
+      "id": "periodic_evaluation_scheduled",
+      "title": "Évaluation périodique planifiée par M7",
+      "reqs": [
+        "REQ-M0-006"
+      ],
+      "kind": "signed_in_biovigil",
+      "state": "missing",
+      "required": true
+    }
+  ]
+}

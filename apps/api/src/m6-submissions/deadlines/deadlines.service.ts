@@ -3,8 +3,8 @@
  * manifeste (`packages/contracts/src/deadlines/m6.ts`) ; ce service les **planifie** et les
  * **clôt** au bon moment :
  *
- * - `M6_CUTOFF_RISK` : planifiée dès `POST /submissions` à partir de l'échéance amont (jour 0 =
- *   date HE de `dueAt`, `day0At` = minuit HE : échéance à 16 h HE, rappels J-1 16 h et J0 12 h).
+ * - `M6_CUTOFF_RISK` : planifiée dès `POST /submissions` à partir de l'échéance amont (forme
+ *   `offset_before` : jour 0 = date HE de `dueAt`, échéance = veille 23:59:59 HE).
  *   Réévaluée à chaque rappel ou escalade de l'échéance amont (`core.deadline.reminder_sent`,
  *   `core.deadline.escalated`) : une soumission pas encore en file déclenche une tâche
  *   `m6.fallback.switch` (une par niveau). Respectée quand le jour réputé de réception
@@ -15,12 +15,7 @@
  *
  * @packageDocumentation
  */
-import {
-  BiovigilError,
-  type RequestContext,
-  type TxRequestContext,
-  type UUID,
-} from '@biovigil/contracts';
+import { type RequestContext, type TxRequestContext, type UUID } from '@biovigil/contracts';
 import { M6_CUTOFF_RISK, M6_PORTAL_PROOF, M6_SHORTAGES_PASSWORD } from '@biovigil/contracts/m6';
 import { audit, m6Fail, m6Ref, write, type M6Platform } from '../common/platform.js';
 import type { SubmissionRow } from '../store/model.js';
@@ -47,13 +42,6 @@ export function torontoMidnightOf(date: string): Date {
   return new Date(`${date}T05:00:00Z`);
 }
 
-/** Heure limite d'alerte (16 h HE le jour de l'échéance amont ; valeur prudente > 5 Go aussi). */
-export function cutoffInstant(upstreamDueAt: string): Date {
-  return new Date(
-    torontoMidnightOf(torontoDate(new Date(upstreamDueAt))).getTime() + 16 * 3600_000,
-  );
-}
-
 /** Crochets appelés par les autres services de M6 dans leur transaction. */
 export interface M6DeadlineHooks {
   scheduleCutoffRisk(tctx: TxRequestContext, s: SubmissionRow): Promise<void>;
@@ -77,11 +65,14 @@ export class M6DeadlineService implements M6DeadlineHooks {
     const upstream = await this.p.deadlines.get(tctx, s.deadlineId);
     if (!upstream) return;
     const day0 = torontoDate(new Date(upstream.dueAt));
+    // `offset_before` : échéance = veille 23:59:59 HE. Déjà passée (échéance amont dans moins de
+    // 24 h), le moteur escaladerait aussitôt dans la transaction de M6 : ce cas relève de
+    // `M6_FALLBACK_SWITCH` (échéance amont < 24 h) et des alertes de l'échéance amont.
+    if (this.p.clock.now().getTime() >= torontoMidnightOf(day0).getTime()) return;
     await this.p.deadlines.schedule(tctx, {
       rule: M6_CUTOFF_RISK.code,
       entity: m6Ref('submission', s.id),
       day0,
-      day0At: torontoMidnightOf(day0).toISOString(),
       owner: { role: 'pv_head' },
     });
   }
@@ -99,22 +90,10 @@ export class M6DeadlineService implements M6DeadlineHooks {
     const open = await this.openCutoff(s);
     // Jour 0 de la règle = date HE de l'échéance amont : pas de lecture de l'échéance d'un autre module.
     if (!open || deemed > open.day0) return;
-    try {
-      await this.p.deadlines.markMet(tctx, open.id, {
-        kind: 'entity_state',
-        ref: `submission:${s.id}:deemed_receipt:${deemed}`,
-      });
-    } catch (error) {
-      // Le moteur de M0 refuse un respect antérieur au jour 0 (date de l'échéance amont) : la
-      // réception de l'accusé ne doit pas échouer pour autant (pile réelle, INT-FINAL ; demande de
-      // contrat `2026-12-01-int-m6-preuve-envoi-manuel` §2). L'échéance reste ouverte.
-      if (
-        !(error instanceof BiovigilError) ||
-        error.i18nKey !== 'errors.deadlines.met_at_before_day0'
-      ) {
-        throw error;
-      }
-    }
+    await this.p.deadlines.markMet(tctx, open.id, {
+      kind: 'entity_state',
+      ref: `submission:${s.id}:deemed_receipt:${deemed}`,
+    });
   }
 
   /** Respect de `M6_PORTAL_PROOF` au dépôt de la preuve. */
@@ -129,9 +108,8 @@ export class M6DeadlineService implements M6DeadlineHooks {
     )?.find((d) => d.rule === M6_PORTAL_PROOF.code && d.status === 'open');
     if (!open) return;
     await this.p.deadlines.markMet(tctx, open.id, {
-      kind: 'manual_with_document',
-      ref: `delivery_proof:${proofFileId}`,
-      documentId: proofFileId as UUID,
+      kind: 'entity_state',
+      ref: `transmission:${transmissionId}:delivery_proof:${proofFileId}`,
     });
   }
 

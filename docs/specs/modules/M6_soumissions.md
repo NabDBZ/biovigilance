@@ -454,7 +454,7 @@ Les échéances réglementaires (15 jours ICSR, 24 h rappel, 72 h BSC, délai de
 | `M6_CESG_HC_ACK_OVERDUE` | Réception du MDN | 4 h ouvrables (param.) | +2 h | `regulatory_affairs`, puis `pv_head` à +24 h ; tâche « écrire à hc.cesg-pcde.sc@canada.ca » | `M6Acknowledgement` `hc_ack_receipt` |
 | `M6_MDN_OVERDUE` | `sentAt` | 1 h (param. ; plusieurs heures si > 1 Go) | — | Tâche « ESGHelpDesk » ; pas de renvoi | MDN rapproché |
 | `M6_E2B_ACK_OVERDUE` | MDN de CVP | 24 h (à confirmer, TPMO) | +12 h | `pv_head` | ACK E2B |
-| `M6_CUTOFF_RISK` | `Deadline.due_at` amont | Alerte si pas en file à J (due) 16 h HE, ou à 16 h 30 si > 5 Go | J-1 16 h, J0 12 h | `pv_head` / `qp_rsd` | `deemedReceiptDate` ≤ échéance |
+| `M6_CUTOFF_RISK` | `Deadline.due_at` amont | Alerte si pas en file au moins 1 jour civil avant l’échéance amont (`offset_before`, INT-FINAL) | 24 h et 4 h avant l’échéance | `pv_head` / `qp_rsd` | `deemedReceiptDate` ≤ échéance |
 | `M6_DOSSIER_ID_WINDOW` | `plannedFilingDate` | Ouvre à J-56 ; alerte si pas de numéro à J-10 | J-56, J-21, J-10 | `regulatory_affairs` | `M6DossierIdRequest.status=assigned` |
 | `M6_CERT_EXPIRY` | `M6Certificate.notAfter` | J-90 | J-90, J-60, J-30, J-7 | `admin_system` + `regulatory_affairs` ; à J-7, le mode `direct` est bloqué | Nouveau certificat `active` enregistré à la FDA |
 | `M6_SHORTAGES_PASSWORD` | Dernière réinitialisation | 90 jours (REQ-M6-032) | J-10, J-2 | `regulatory_affairs` | Date consignée |

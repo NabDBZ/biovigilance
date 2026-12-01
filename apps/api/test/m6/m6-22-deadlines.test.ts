@@ -7,14 +7,11 @@ import type { UUID } from '@biovigil/contracts';
 import { deemedReceiptDate } from '@biovigil/gateway';
 import { InMemoryHolidayProvider } from '@biovigil/deadlines';
 import { describe, expect, it } from 'vitest';
-import {
-  cutoffInstant,
-  torontoMidnightOf,
-} from '../../src/m6-submissions/deadlines/deadlines.service.js';
+import { torontoMidnightOf } from '../../src/m6-submissions/deadlines/deadlines.service.js';
 import { queueOffCesg } from '../../src/m6-submissions/test-support/fixtures.js';
 import { createM6TestBed, type M6TestBed } from '../../src/m6-submissions/test-support/setup.js';
 
-async function bed(now = '2026-12-04T15:00:00Z') {
+async function bed(now = '2026-12-01T15:00:00Z') {
   const t = createM6TestBed(now);
   await t.enrollments.seedDefaults(t.system());
   return t;
@@ -35,9 +32,7 @@ async function upstream(t: M6TestBed, dueAtIso: string): Promise<UUID> {
 }
 
 describe('M6-22 — règles d’échéance', () => {
-  it('heure limite : 16 h HE le jour de l’échéance amont (heure d’hiver et d’été)', () => {
-    expect(cutoffInstant('2026-12-05T04:00:00Z').toISOString()).toBe('2026-12-04T21:00:00.000Z');
-    expect(cutoffInstant('2026-07-10T20:00:00Z').toISOString()).toBe('2026-07-10T20:00:00.000Z');
+  it('minuit HE (heure d’hiver et d’été)', () => {
     expect(torontoMidnightOf('2026-07-10').toISOString()).toBe('2026-07-10T04:00:00.000Z');
     expect(torontoMidnightOf('2026-12-10').toISOString()).toBe('2026-12-10T05:00:00.000Z');
   });
@@ -67,7 +62,10 @@ describe('M6-22 — règles d’échéance', () => {
     const entity = { module: 'm6' as const, type: 'submission', id: q.submissionId };
     const [d] = await t.biz.deadlines.listForEntity(entity);
     expect(d).toMatchObject({ rule: 'M6_CUTOFF_RISK', status: 'open' });
-    expect(Date.parse(d?.dueAt ?? '')).toBe(Date.parse('2026-12-04T21:00:00Z')); // 16 h HE
+    // offset_before : veille de l'échéance amont (4 déc. HE), 23:59:59 HE
+    expect(Math.abs(Date.parse(d?.dueAt ?? '') - Date.parse('2026-12-04T04:59:59Z'))).toBeLessThan(
+      1000,
+    );
     const s = (await t.store.getSubmission(q.submissionId))!;
     // Jour réputé après l'échéance amont : non respectée ; jour même : respectée.
     await t.platform.transactions.run(t.system(), (tctx) =>

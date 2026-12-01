@@ -83,12 +83,13 @@ export const M6_E2B_ACK_OVERDUE = m6Rule('M6_E2B_ACK_OVERDUE', {
 });
 
 /**
- * Risque d'heure limite. Jour 0 : date (HE) de `Deadline.dueAt` amont, `day0At` = 00:00 HE ce
- * jour-là ; échéance = +16 h, soit 16 h HE (valeur prudente retenue aussi pour les envois de
- * plus de 5 Go, dont le seuil publié est 16 h 30). Rappels J-1 16 h et J0 12 h.
+ * Risque d'heure limite. Forme `offset_before` (registre 04 §2, INT-FINAL) : jour 0 = date (HE) de
+ * `Deadline.dueAt` amont ; échéance = 23:59:59 HE de la veille (« en file au moins 1 jour civil
+ * avant », valeur prudente, plus stricte que l'ancien 16 h HE / 16 h 30 pour plus de 5 Go).
+ * Rappels : 24 h puis 4 h avant l'échéance.
  */
 export const M6_CUTOFF_RISK = m6Rule('M6_CUTOFF_RISK', {
-  computation: { kind: 'hours', hours: 16 },
+  computation: { kind: 'offset_before', amount: 1, unit: 'calendar_days' },
   reminders: [
     { offset: 'P-1D', to: [{ role: 'pv_head' }, { role: 'qp_rsd' }] },
     { offset: 'PT-4H', to: [{ role: 'pv_head' }, { role: 'qp_rsd' }] },
@@ -151,7 +152,7 @@ export const M6_PORTAL_PROOF = m6Rule('M6_PORTAL_PROOF', {
   computation: { kind: 'business_days', days: 1 },
   reminders: [{ atFraction: 0.5, to: [{ owner: true }] }],
   escalation: [{ at: 'P0D', to: [{ owner: true }, { role: 'regulatory_affairs' }] }],
-  evidenceKinds: ['manual_with_document'],
+  evidenceKinds: ['manual_with_document', 'entity_state'],
   taskType: 'm6.portal.record_proof',
 });
 

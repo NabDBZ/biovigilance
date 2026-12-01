@@ -50,7 +50,7 @@
     },
     {
       "path": "docs/specs/modules/M6_soumissions.md",
-      "gitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "gitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "module": "m6",
       "inScope": true,
       "requirements": 37
@@ -72,30 +72,30 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 325,
+    "covered": 342,
     "failing": 0,
-    "uncovered": 23,
+    "uncovered": 6,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 17,
-    "confirmedWithAnyTest": 303,
-    "confirmedWithExecutableTest": 303
+    "derogated": 0,
+    "confirmedWithAnyTest": 320,
+    "confirmedWithExecutableTest": 320
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 49,
+      "covered": 65,
       "failing": 0,
-      "uncovered": 17,
+      "uncovered": 1,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 16,
-      "confirmedWithAnyTest": 46,
-      "confirmedWithExecutableTest": 46
+      "derogated": 0,
+      "confirmedWithAnyTest": 62,
+      "confirmedWithExecutableTest": 62
     },
     "m1": {
       "reqTotal": 43,
@@ -138,16 +138,16 @@
     },
     "m4": {
       "reqTotal": 61,
-      "covered": 60,
+      "covered": 61,
       "failing": 0,
-      "uncovered": 1,
+      "uncovered": 0,
       "toConfirm": 2,
       "confirmed": 59,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 1,
-      "confirmedWithAnyTest": 58,
-      "confirmedWithExecutableTest": 58
+      "derogated": 0,
+      "confirmedWithAnyTest": 59,
+      "confirmedWithExecutableTest": 59
     },
     "m5": {
       "reqTotal": 28,
@@ -214,9 +214,22 @@
       "sourceUrl": "[A11] ; [GAMP]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-002",
@@ -229,9 +242,28 @@
       "sourceUrl": "[A11]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/tracabilite.acceptance.test.ts::it::@REQ-M0-002 Scénario: Traçabilité des exigences",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/tracabilite.feature::Scénario: Traçabilité des exigences",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/contracts/test/contract-diff.test.ts::it::@REQ-M0-002 un changement incompatible simulé fait échouer la barrière sans version majeure",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-003",
@@ -296,9 +328,22 @@
       "sourceUrl": "[BPV-R] ; [BPV-S]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-005",
@@ -357,9 +402,22 @@
       "sourceUrl": "[A11]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-007",
@@ -372,9 +430,22 @@
       "sourceUrl": "[A11] ; [BPV-R]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-008",
@@ -446,6 +517,18 @@
           "key": "apps/api/test/sessions.test.ts::it::@REQ-M0-009 @REQ-M0-015 MFA obligatoire ; cinq échecs en 15 min verrouillent le compte",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/securite.acceptance.test.ts::it::@REQ-M0-009 Scénario: Tests d'autorisation négatifs automatisés",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/securite.feature::Scénario: Tests d'autorisation négatifs automatisés",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -2283,9 +2366,16 @@
       "sourceUrl": "[A11] ; [BPV-R]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-045",
@@ -2298,9 +2388,22 @@
       "sourceUrl": "[PICS]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-045 une archive altérée ou une base cible hors périmètre est refusée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-046",
@@ -2313,9 +2416,22 @@
       "sourceUrl": "[A11]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 hachage divergent, lecture impossible ou PDF/A invalide : échec signalé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 échantillon de PDF/A de plus de 12 mois : rouvert, revalidé, comparé au hachage",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-047",
@@ -2450,9 +2566,16 @@
       "sourceUrl": "[A11] ; [BPV-S]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/web/tests/a11y/continuity.test.ts::it::@REQ-M0-049 la page affiche la procédure de continuité et le lien vers le formulaire papier (FR et EN)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-050",
@@ -2499,9 +2622,22 @@
       "sourceUrl": "[A11]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/securite.acceptance.test.ts::it::@REQ-M0-051 Scénario: Incident technique transmis à la qualité",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/securite.feature::Scénario: Incident technique transmis à la qualité",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-052",
@@ -2529,9 +2665,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-053 Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-054",
@@ -2544,9 +2693,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-054 Scénario: Règles de conservation versionnées et approuvées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Règles de conservation versionnées et approuvées",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-055",
@@ -2559,9 +2721,34 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-055 Scénario: Inventaire des PII et des flux",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Inventaire des PII et des flux",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-056",
@@ -2574,9 +2761,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-056 Scénario: Signal d'incident de confidentialité potentiel",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Signal d'incident de confidentialité potentiel",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-057",
@@ -2589,9 +2789,22 @@
       "sourceUrl": "[P39] ; [RIC]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-057 Scénario: Classe de conservation du registre des incidents",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Classe de conservation du registre des incidents",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-058",
@@ -2644,9 +2857,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-060",
@@ -2868,6 +3094,18 @@
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-062 Scénario: Recherche par index aveugle pour une demande d’accès",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Recherche par index aveugle pour une demande d'accès",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
         {
           "key": "packages/security/test/pii-crypto.test.ts::it::REQ-M0-062 : index aveugle déterministe, normalisé, propre au champ et à la clé",
           "type": "unit",
@@ -10673,9 +10911,22 @@
       "sourceUrl": "[S9], [S21]",
       "specPath": "docs/specs/modules/M4_rappels_penuries_rsd.md",
       "specGitBlob": "86c52bcbb3297e4f462e9dc6ae14ea1de9105f6d",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M4 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m4/conservation.acceptance.test.ts::it::@REQ-M4-071 Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m4/conservation.feature::Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M5-001",
@@ -11727,7 +11978,7 @@
       "timing": "Permanent",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/regulatory-enrolment-process/notice.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11755,7 +12006,7 @@
       "timing": "Avant le 1er envoi",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway/instructions-benefits-common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11789,7 +12040,7 @@
       "timing": null,
       "sourceUrl": "https://www.fda.gov/esg",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11811,7 +12062,7 @@
       "timing": "Avant l'activation du compte",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway/frequently-asked-questions.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11839,7 +12090,7 @@
       "timing": "Renouvellement avant expiration",
       "sourceUrl": "https://www.fda.gov/industry/create-esg-account/frequently-asked-questions-process",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11891,7 +12142,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11919,7 +12170,7 @@
       "timing": "Avant la production",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -11953,7 +12204,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12089,7 +12340,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12165,7 +12416,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.fda.gov/industry/about-esg/esg-chapter-5-as2-gateway-gateway-electronic-submissions",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12253,7 +12504,7 @@
       "timing": "Sur incident",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12353,7 +12604,7 @@
       "timing": "Chaque envoi",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12381,7 +12632,7 @@
       "timing": "Chaque paquet",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12463,7 +12714,7 @@
       "timing": "Sur rejet",
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/annonces/avis-regles-validation-electronique-format-autre-ectd.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12497,7 +12748,7 @@
       "timing": "Chaque transaction",
       "sourceUrl": "https://health-products.canada.ca/rep-pir/index.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12615,7 +12866,7 @@
       "timing": "≤ 8 semaines avant le dépôt",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/filing-submissions-electronically.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12661,7 +12912,7 @@
       "timing": "Chaque paquet non-eCTD",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/filing-submissions-electronically.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12863,7 +13114,7 @@
       "timing": "Chaque séquence eCTD",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/ectd/notice-validation-rules-regulatory-transactions-submitted-health-canada-electronic-common-technical-document-format-2016-12-1.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12915,7 +13166,7 @@
       "timing": null,
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -12930,7 +13181,7 @@
       "timing": "Avant le lot M6-07",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12958,7 +13209,7 @@
       "timing": "Chaque document signé",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/announcements/notice-mandatory-requirements-using-common-electronic-submissions-gateway-technical-document-format.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -12986,7 +13237,7 @@
       "timing": "Avant le 1er envoi E2B",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/reporting-adverse-reactions-marketed-health-products-guidance-industry/guidance-document.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13062,7 +13313,7 @@
       "timing": null,
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/guidelines.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -13077,7 +13328,7 @@
       "timing": "15 jours civils (règle M1)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/guidelines.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13171,7 +13422,7 @@
       "timing": "15 j",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/guidelines.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13217,7 +13468,7 @@
       "timing": "Délai de la lettre",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/submitting-annual-summary-reports.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13245,7 +13496,7 @@
       "timing": "« Sans délai » (règle M2)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/reports-publications/medeffect-canada/preparing-submitting-summary-reports-marketed-drugs-natural-health-products/preparing-annual-summary-reports-fdr.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13273,7 +13524,7 @@
       "timing": "Selon l'événement (M5)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/applications-controlled-drugs-substances-dealers-licences.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13337,7 +13588,7 @@
       "timing": "24 h (police) / 72 h (ministre), règle M4",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/compliance-monitoring/loss-theft.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13401,7 +13652,7 @@
       "timing": "Mensuel",
       "sourceUrl": "voir /home/claude/revision.md (A-31, A-32)",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "uncovered",
       "derogation": null,
       "tests": []
@@ -13416,7 +13667,7 @@
       "timing": "24 h / 72 h (règle M4)",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/recalls/guidance-drug-natural-health-products/guidance.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13444,7 +13695,7 @@
       "timing": "Délais : règle M4",
       "sourceUrl": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/establishment-licences/drug-establishment-licensing-bulletin/new-website-health-product-shortages.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13484,7 +13735,7 @@
       "timing": "Selon le calendrier INESSS",
       "sourceUrl": "https://www.inesss.qc.ca/en/themes/medicaments/manufacturer-information-centre/sign-up-for-electronic-submission-of-a-registration-application-checklist-6.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13512,7 +13763,7 @@
       "timing": "Annuel, 1er mars",
       "sourceUrl": "https://www.ramq.gouv.qc.ca/fr/professionnels/fabricants-medicaments/formulaires/Pages/4081.aspx",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13540,7 +13791,7 @@
       "timing": "Avant l'INESSS",
       "sourceUrl": "https://www.ramq.gouv.qc.ca/SiteCollectionDocuments/professionnels/infolettres/2023/info242-23.pdf",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13568,7 +13819,7 @@
       "timing": "25 ans",
       "sourceUrl": "https://www.ramq.gouv.qc.ca/SiteCollectionDocuments/professionnels/infolettres/2023/info242-23.pdf",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -13632,7 +13883,7 @@
       "timing": "Chaque échange",
       "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/bonnes-pratiques-fabrication/documents-orientation/annexe-11-lignes-directrices-systemes-informatises-gui-0050.html",
       "specPath": "docs/specs/modules/M6_soumissions.md",
-      "specGitBlob": "860f7e3a5cf6aa432c94ce4f8febaeba918460e6",
+      "specGitBlob": "3fdcaf27927feefff27f6fa50403f6a26f59f029",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -18927,6 +19178,114 @@
       "reqCodes": ["REQ-M0-024"]
     },
     {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-053 Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-053 Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "reqCodes": ["REQ-M0-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-054 Scénario: Règles de conservation versionnées et approuvées",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-054 Scénario: Règles de conservation versionnées et approuvées",
+      "reqCodes": ["REQ-M0-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-055 Scénario: Inventaire des PII et des flux",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-055 Scénario: Inventaire des PII et des flux",
+      "reqCodes": ["REQ-M0-055"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-056 Scénario: Signal d'incident de confidentialité potentiel",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-056 Scénario: Signal d'incident de confidentialité potentiel",
+      "reqCodes": ["REQ-M0-056"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-057 Scénario: Classe de conservation du registre des incidents",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-057 Scénario: Classe de conservation du registre des incidents",
+      "reqCodes": ["REQ-M0-057"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts::it::@REQ-M0-062 Scénario: Recherche par index aveugle pour une demande d’accès",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.acceptance.test.ts",
+      "title": "@REQ-M0-062 Scénario: Recherche par index aveugle pour une demande d’accès",
+      "reqCodes": ["REQ-M0-062"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Classe de conservation du registre des incidents",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Classe de conservation du registre des incidents",
+      "reqCodes": ["REQ-M0-057"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Inventaire des PII et des flux",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Inventaire des PII et des flux",
+      "reqCodes": ["REQ-M0-055"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Le responsable de la protection des RP est publié à partir d'un paramètre",
+      "reqCodes": ["REQ-M0-053"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Recherche par index aveugle pour une demande d'accès",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Recherche par index aveugle pour une demande d'accès",
+      "reqCodes": ["REQ-M0-062"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Règles de conservation versionnées et approuvées",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Règles de conservation versionnées et approuvées",
+      "reqCodes": ["REQ-M0-054"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/confidentialite.feature::Scénario: Signal d'incident de confidentialité potentiel",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/confidentialite.feature",
+      "title": "Scénario: Signal d'incident de confidentialité potentiel",
+      "reqCodes": ["REQ-M0-056"]
+    },
+    {
       "key": "apps/api/tests/acceptance/m0/conservation.acceptance.test.ts::it::@REQ-M0-042 @REQ-M0-048 Scénario: Destruction refusée avant l'échéance",
       "type": "acceptance",
       "executable": true,
@@ -19015,6 +19374,38 @@
       "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
       "title": "Scénario: Un gel juridique bloque la destruction",
       "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts",
+      "title": "@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "reqCodes": [
+        "REQ-M0-001",
+        "REQ-M0-004",
+        "REQ-M0-006",
+        "REQ-M0-007",
+        "REQ-M0-055",
+        "REQ-M0-059"
+      ]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/dossier-oq.feature",
+      "title": "Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "reqCodes": [
+        "REQ-M0-001",
+        "REQ-M0-004",
+        "REQ-M0-006",
+        "REQ-M0-007",
+        "REQ-M0-055",
+        "REQ-M0-059"
+      ]
     },
     {
       "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-036 Scénario: Doublon détecté à l'import",
@@ -19177,6 +19568,69 @@
       "filePath": "apps/api/tests/acceptance/m0/redaction.feature",
       "title": "Scénario: Un commentaire non résolu bloque la revue",
       "reqCodes": ["REQ-M0-025"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/securite.acceptance.test.ts::it::@REQ-M0-009 Scénario: Tests d'autorisation négatifs automatisés",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/securite.acceptance.test.ts",
+      "title": "@REQ-M0-009 Scénario: Tests d'autorisation négatifs automatisés",
+      "reqCodes": ["REQ-M0-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/securite.acceptance.test.ts::it::@REQ-M0-051 Scénario: Incident technique transmis à la qualité",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/securite.acceptance.test.ts",
+      "title": "@REQ-M0-051 Scénario: Incident technique transmis à la qualité",
+      "reqCodes": ["REQ-M0-051"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/securite.feature::Scénario: En-têtes, CSRF et limites de débit",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/securite.feature",
+      "title": "Scénario: En-têtes, CSRF et limites de débit",
+      "reqCodes": []
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/securite.feature::Scénario: Incident technique transmis à la qualité",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/securite.feature",
+      "title": "Scénario: Incident technique transmis à la qualité",
+      "reqCodes": ["REQ-M0-051"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/securite.feature::Scénario: Tests d'autorisation négatifs automatisés",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/securite.feature",
+      "title": "Scénario: Tests d'autorisation négatifs automatisés",
+      "reqCodes": ["REQ-M0-009"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/tracabilite.acceptance.test.ts::it::@REQ-M0-002 Scénario: Traçabilité des exigences",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/tracabilite.acceptance.test.ts",
+      "title": "@REQ-M0-002 Scénario: Traçabilité des exigences",
+      "reqCodes": ["REQ-M0-002"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/tracabilite.feature::Scénario: Traçabilité des exigences",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/tracabilite.feature",
+      "title": "Scénario: Traçabilité des exigences",
+      "reqCodes": ["REQ-M0-002"]
     },
     {
       "key": "apps/api/tests/acceptance/m1/annulation.acceptance.test.ts::it::@REQ-M1-015 @REQ-M1-040 Scénario: un amendement n’ouvre pas de nouveau jour 0",
@@ -21594,6 +22048,24 @@
       "filePath": "apps/api/tests/acceptance/m4/complements.feature",
       "title": "Scénario: Rappel ordonné par le ministre : avis écrit du début en 24 h",
       "reqCodes": ["REQ-M4-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/conservation.acceptance.test.ts::it::@REQ-M4-071 Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/conservation.acceptance.test.ts",
+      "title": "@REQ-M4-071 Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "reqCodes": ["REQ-M4-071"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m4/conservation.feature::Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m4/conservation.feature",
+      "title": "Scénario: Tous les enregistrements de M4 portent la classe sans purge automatique",
+      "reqCodes": ["REQ-M4-071"]
     },
     {
       "key": "apps/api/tests/acceptance/m4/d3-d5-pile-reelle.acceptance.test.ts::it::@REQ-M2-001 @REQ-M2-007 @REQ-M2-020 Scénario: D5 — RSA compilé depuis M1 et M3, signé PSQ, sur la pile réelle",
@@ -24197,6 +24669,15 @@
       "reqCodes": ["REQ-M8-003"]
     },
     {
+      "key": "apps/web/tests/a11y/continuity.test.ts::it::@REQ-M0-049 la page affiche la procédure de continuité et le lien vers le formulaire papier (FR et EN)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/a11y/continuity.test.ts",
+      "title": "@REQ-M0-049 la page affiche la procédure de continuité et le lien vers le formulaire papier (FR et EN)",
+      "reqCodes": ["REQ-M0-049"]
+    },
+    {
       "key": "apps/web/tests/e2e/admin.spec.ts::test::@REQ-M0-003 inventaire du système",
       "type": "e2e",
       "executable": true,
@@ -24773,6 +25254,24 @@
       "reqCodes": ["REQ-M3-007"]
     },
     {
+      "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 hachage divergent, lecture impossible ou PDF/A invalide : échec signalé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/archive-readability.test.ts",
+      "title": "@REQ-M0-046 hachage divergent, lecture impossible ou PDF/A invalide : échec signalé",
+      "reqCodes": ["REQ-M0-046"]
+    },
+    {
+      "key": "apps/worker/test/archive-readability.test.ts::it::@REQ-M0-046 échantillon de PDF/A de plus de 12 mois : rouvert, revalidé, comparé au hachage",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/archive-readability.test.ts",
+      "title": "@REQ-M0-046 échantillon de PDF/A de plus de 12 mois : rouvert, revalidé, comparé au hachage",
+      "reqCodes": ["REQ-M0-046"]
+    },
+    {
       "key": "apps/worker/test/audit.test.ts::it::REQ-M0-022 : AUDIT_JOBS enregistrées ; manquement audité ; ancrage WORM puis vérification",
       "type": "unit",
       "executable": true,
@@ -25122,6 +25621,24 @@
       "filePath": "apps/worker/test/m8-pull.test.ts",
       "title": "REQ-M8-012 : même asOf, même lecture réussie : pas de rejeu",
       "reqCodes": ["REQ-M8-012"]
+    },
+    {
+      "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/restore-test.test.ts",
+      "title": "@REQ-M0-044 @REQ-M0-045 test de restauration : sauvegarde chiffrée sur deux sites, restauration isolée, chaîne vérifiée, rapport",
+      "reqCodes": ["REQ-M0-044", "REQ-M0-045"]
+    },
+    {
+      "key": "apps/worker/test/restore-test.test.ts::it::@REQ-M0-045 une archive altérée ou une base cible hors périmètre est refusée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/worker/test/restore-test.test.ts",
+      "title": "@REQ-M0-045 une archive altérée ou une base cible hors périmètre est refusée",
+      "reqCodes": ["REQ-M0-045"]
     },
     {
       "key": "apps/worker/test/worker.test.ts::it::REQ-M0-064 : manquement détecté, événement relayé, arrêt propre sur SIGTERM",
@@ -27433,6 +27950,15 @@
       "filePath": "tests/e2e-cross/smoke-all/smoke-all.spec.ts",
       "title": "${account.hint} : écrans principaux sans erreur (REQ-M0-013)",
       "reqCodes": ["REQ-M0-013"]
+    },
+    {
+      "key": "tools/contracts/test/contract-diff.test.ts::it::@REQ-M0-002 un changement incompatible simulé fait échouer la barrière sans version majeure",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/contracts/test/contract-diff.test.ts",
+      "title": "@REQ-M0-002 un changement incompatible simulé fait échouer la barrière sans version majeure",
+      "reqCodes": ["REQ-M0-002"]
     },
     {
       "key": "tools/dev/e2e/documents-real-api.spec.ts::test::REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",

@@ -49,6 +49,19 @@ export default async function SessionExpiredPage({
           {t('signIn')}
         </a>
       </div>
+      <section
+        aria-labelledby="continuity-title"
+        className="rounded-md border p-4"
+        data-testid="continuity"
+      >
+        <h2 id="continuity-title" className="text-lg font-semibold">
+          {t('continuityTitle')}
+        </h2>
+        <p>{t('continuityBody')}</p>
+        <a className="underline" href="/api/v1/m7/continuity/offline-kit">
+          {t('continuityKit')}
+        </a>
+      </section>
     </div>
   );
 }

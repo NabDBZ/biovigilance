@@ -1,0 +1,21 @@
+name: Contrats
+on:
+  pull_request:
+    paths:
+      - 'packages/contracts/**'
+      - 'docs/contract-requests/**'
+      - 'docs/contracts/**'
+      - 'tools/contracts/**'
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Différence de contrats (bloque un changement incompatible sans version majeure)
+        run: pnpm --filter @biovigil/tools-contracts diff:contracts
+      - name: Lint des registres
+        run: pnpm --filter @biovigil/tools-contracts lint:registry

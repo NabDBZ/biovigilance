@@ -2,6 +2,11 @@
 
 ## Non publié
 
+### [INT-FINAL] Règles d'échéance sur la pile réelle
+
+- `M6_PORTAL_PROOF` : preuve consignée en `entity_state` (`transmission:<id>:delivery_proof:<fileId>`).
+- `M6_CUTOFF_RISK` : forme `offset_before` (1 jour civil avant l'échéance amont) ; le correctif qui ignorait l'erreur dans `onReceipt` est retiré.
+
 ### [M6-28] Tests d'acceptation
 
 - `test/m6/m6-28-acceptance.test.ts` et `tests/acceptance/m6/exigences-confirmees.feature` :
