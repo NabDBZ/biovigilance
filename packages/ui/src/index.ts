@@ -76,3 +76,15 @@ export type {
 } from './components/tabs.js';
 export { Breadcrumb } from './components/breadcrumb.js';
 export type { BreadcrumbItem, BreadcrumbProps } from './components/breadcrumb.js';
+export { Section } from './components/section.js';
+export type { SectionProps } from './components/section.js';
+export { Toolbar, ToolbarButton, ToolbarGroup } from './components/toolbar.js';
+export type { ToolbarButtonProps, ToolbarGroupProps, ToolbarProps } from './components/toolbar.js';
+export { FilterBar } from './components/filter-bar.js';
+export type { FilterBarProps } from './components/filter-bar.js';
+export { DataTable } from './components/data-table.js';
+export type { DataTableColumn, DataTableProps } from './components/data-table.js';
+export { LoadingState } from './components/loading-state.js';
+export type { LoadingStateProps } from './components/loading-state.js';
+export { DescriptionList } from './components/description-list.js';
+export type { DescriptionItem, DescriptionListProps } from './components/description-list.js';
