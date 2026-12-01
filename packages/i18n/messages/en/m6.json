@@ -197,6 +197,8 @@
     "intro": "REP company ID and regulatory contacts by role and authority.",
     "companyId": "REP company ID",
     "notSet": "Not set",
+    "notConfigured": "The company profile is not configured yet. Regulatory affairs or the PV head can create it.",
+    "notConfiguredManage": "The company profile is not configured yet. Enter the REP company number and a reason below to create it, then add the regulatory contacts.",
     "repCoLastSent": "Last CO XML sent",
     "contacts": "Contacts",
     "contactsCaption": "Regulatory contacts",

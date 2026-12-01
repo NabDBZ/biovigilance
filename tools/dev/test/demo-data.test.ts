@@ -13,7 +13,7 @@ describe('données de démonstration (SYNTHÉTIQUE)', () => {
     });
   });
 
-  it('une étape par module M0 à M7 (sauf M6, alimenté par les autres modules)', () => {
+  it('une étape par module M0 à M7 (M6 : profil de l’entreprise seulement)', () => {
     expect(DEMO_MARK).toBe('SYNTHÉTIQUE');
     expect(DEMO_STEPS.map((s) => s.module)).toEqual([
       'M0',
@@ -23,6 +23,7 @@ describe('données de démonstration (SYNTHÉTIQUE)', () => {
       'M3',
       'M4',
       'M5',
+      'M6',
       'M7',
     ]);
   });

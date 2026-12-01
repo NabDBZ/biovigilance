@@ -66,8 +66,10 @@ veille REP du lundi) appelle l'API sous `svc_m6_submissions`.
 Au démarrage, `dev:all` charge le MedDRA **fictif** 29.1 (codes 19999xxx, non actif) puis crée,
 par l'API réelle et une seule fois par module, des données marquées `SYNTHÉTIQUE` : deux SOP (une
 en revue), deux cas M1, un signal M2, deux stratégies M3, une plainte et une pénurie M4, une
-autorisation M5, un changement et une déviation M7. `--no-demo` les désactive. Les soumissions
-(M6) et les statistiques (M8) se remplissent à partir des parcours ci-dessous.
+autorisation M5, le profil de l'entreprise M6 (organisation Biomed synthétique,
+`M6_ORGANIZATION_ID`, sans numéro de compagnie REP : à saisir), un changement et une déviation M7.
+`--no-demo` les désactive. Les soumissions (M6) et les statistiques (M8) se remplissent à partir
+des parcours ci-dessous.
 
 Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,
 aucune transmission réelle). `dev:all` les affiche en information :

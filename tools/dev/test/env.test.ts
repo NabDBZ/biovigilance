@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  DEV_BIOMED_ORGANIZATION_ID,
   DEV_FACILITY_LICENCE_ID,
   DEV_PORTS,
   buildDevEnv,
@@ -89,6 +90,7 @@ describe('environnement de pnpm dev:all', () => {
     const env = buildDevEnv({ dataDir: dir, secrets: loadOrCreateSecrets(dir), ports });
     expect(env.API_PORT).toBe('3601');
     expect(env.M4_DEFAULT_FACILITY_LICENCE_ID).toBe(DEV_FACILITY_LICENCE_ID);
+    expect(env.M6_ORGANIZATION_ID).toBe(DEV_BIOMED_ORGANIZATION_ID);
     expect(env.M6_SANDBOX_CVP_URL).toBe('http://127.0.0.1:3602/cvp/as2');
     expect(env.M6_SANDBOX_AS2_CERT).toBe(path.join(dir, 'as2', 'biovigil.cert.pem'));
   });

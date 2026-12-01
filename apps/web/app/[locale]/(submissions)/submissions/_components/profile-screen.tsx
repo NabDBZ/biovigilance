@@ -12,7 +12,13 @@ import {
 } from '@biovigil/ui';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
+import { useSession } from '../../../(core)/_shell/session';
 import { m6Api } from '../../_lib/api-client';
+import {
+  PROFILE_MANAGE_PERMISSION,
+  UNCONFIGURED_PROFILE,
+  isProfileNotConfigured,
+} from '../../_lib/profile';
 import {
   DateTime,
   ErrorAlert,
@@ -37,9 +43,15 @@ export function ProfileScreen() {
   const [reason, setReason] = useState('');
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<unknown>();
+  const { state } = useSession();
+  const canManage = state.status === 'ready' && state.permissions.has(PROFILE_MANAGE_PERMISSION);
   if (profile.loading) return <Loading />;
-  if (profile.error || !profile.data) return <ErrorAlert error={profile.error} />;
-  const p = profile.data;
+  // Profil absent : état « non configuré » (invitation à le compléter si l'utilisateur le peut).
+  const notConfigured = isProfileNotConfigured(profile.error);
+  if (!notConfigured && (profile.error || !profile.data)) {
+    return <ErrorAlert error={profile.error} />;
+  }
+  const p = profile.data ?? UNCONFIGURED_PROFILE;
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(undefined);
@@ -57,6 +69,9 @@ export function ProfileScreen() {
     <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('title')} intro={t('intro')} />
       <M6Nav current="profile" />
+      {notConfigured ? (
+        <Notice>{t(canManage ? 'notConfiguredManage' : 'notConfigured')}</Notice>
+      ) : null}
       <section aria-labelledby={`${uid}-id`} className="flex flex-col gap-2">
         <h2 id={`${uid}-id`} className="text-lg font-semibold">
           {t('companyId')}

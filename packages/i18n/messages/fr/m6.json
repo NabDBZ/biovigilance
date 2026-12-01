@@ -197,6 +197,8 @@
     "intro": "Numéro de compagnie REP et contacts réglementaires par rôle et par autorité.",
     "companyId": "Numéro de compagnie REP",
     "notSet": "Non renseigné",
+    "notConfigured": "Le profil de l’entreprise n’est pas encore configuré. Les affaires réglementaires ou la direction PV peuvent le créer.",
+    "notConfiguredManage": "Le profil de l’entreprise n’est pas encore configuré. Saisissez le numéro de compagnie REP et un motif ci-dessous pour le créer, puis ajoutez les contacts réglementaires.",
     "repCoLastSent": "Dernier XML CO envoyé",
     "contacts": "Contacts",
     "contactsCaption": "Contacts réglementaires",
