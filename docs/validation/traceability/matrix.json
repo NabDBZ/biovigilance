@@ -72,30 +72,30 @@
   ],
   "stats": {
     "reqTotal": 348,
-    "covered": 337,
+    "covered": 342,
     "failing": 0,
-    "uncovered": 11,
+    "uncovered": 6,
     "toConfirm": 28,
     "confirmed": 320,
     "declaredOnly": 0,
     "withdrawn": 0,
-    "derogated": 5,
-    "confirmedWithAnyTest": 315,
-    "confirmedWithExecutableTest": 315
+    "derogated": 0,
+    "confirmedWithAnyTest": 320,
+    "confirmedWithExecutableTest": 320
   },
   "byModule": {
     "m0": {
       "reqTotal": 66,
-      "covered": 60,
+      "covered": 65,
       "failing": 0,
-      "uncovered": 6,
+      "uncovered": 1,
       "toConfirm": 4,
       "confirmed": 62,
       "declaredOnly": 0,
       "withdrawn": 0,
-      "derogated": 5,
-      "confirmedWithAnyTest": 57,
-      "confirmedWithExecutableTest": 57
+      "derogated": 0,
+      "confirmedWithAnyTest": 62,
+      "confirmedWithExecutableTest": 62
     },
     "m1": {
       "reqTotal": 43,
@@ -214,9 +214,22 @@
       "sourceUrl": "[A11] ; [GAMP]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-002",
@@ -315,9 +328,22 @@
       "sourceUrl": "[BPV-R] ; [BPV-S]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-005",
@@ -376,9 +402,22 @@
       "sourceUrl": "[A11]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-007",
@@ -391,9 +430,22 @@
       "sourceUrl": "[A11] ; [BPV-R]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-008",
@@ -2683,6 +2735,18 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
         }
       ]
     },
@@ -2793,9 +2857,22 @@
       "sourceUrl": "[P39]",
       "specPath": "docs/specs/modules/M0_socle.md",
       "specGitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
-      "coverage": "uncovered",
-      "derogation": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)",
-      "tests": []
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
     },
     {
       "code": "REQ-M0-060",
@@ -19297,6 +19374,38 @@
       "filePath": "apps/api/tests/acceptance/m0/conservation.feature",
       "title": "Scénario: Un gel juridique bloque la destruction",
       "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts::it::@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/dossier-oq.acceptance.test.ts",
+      "title": "@REQ-M0-001 @REQ-M0-004 @REQ-M0-006 @REQ-M0-007 @REQ-M0-055 @REQ-M0-059 Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "reqCodes": [
+        "REQ-M0-001",
+        "REQ-M0-004",
+        "REQ-M0-006",
+        "REQ-M0-007",
+        "REQ-M0-055",
+        "REQ-M0-059"
+      ]
+    },
+    {
+      "key": "apps/api/tests/acceptance/m0/dossier-oq.feature::Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/m0/dossier-oq.feature",
+      "title": "Scénario: Preuves documentaires préalables à la mise en service (vérification par M7)",
+      "reqCodes": [
+        "REQ-M0-001",
+        "REQ-M0-004",
+        "REQ-M0-006",
+        "REQ-M0-007",
+        "REQ-M0-055",
+        "REQ-M0-059"
+      ]
     },
     {
       "key": "apps/api/tests/acceptance/m0/import.acceptance.test.ts::it::@REQ-M0-036 Scénario: Doublon détecté à l'import",

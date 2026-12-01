@@ -1,5 +1,12 @@
 # Changelog — @biovigil/api
 
+## Non publié — Finitions M0 (2026-12-01)
+
+- M0-53 `m0-core/privacy` : signaux Loi 25, avis du responsable, gouvernance des règles de conservation (`PRIVACY_INCIDENT_REGISTER`), inventaire des PII et des flux, index aveugles.
+- M0-57 `m0-core/security` : en-têtes, CSRF, limites de débit, `IncidentReporter` ; non branchés (demande `2026-12-01-m0-confidentialite-montage`).
+- M0-58 `privacy/go-live.ts` : garde `release.go_live_allowed` du dossier OQ.
+- M6 : `M6_CUTOFF_RISK` en `offset_before`, `M6_PORTAL_PROOF` en `entity_state` (INT-FINAL).
+
 ## Non publié — INT-FINAL Intégration finale (2026-11-30)
 
 - **Correctifs de la pile réelle** relevés par les données de démonstration :

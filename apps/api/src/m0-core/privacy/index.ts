@@ -3,6 +3,7 @@
  *
  * @packageDocumentation
  */
+export * from './go-live.js';
 export * from './notice.js';
 export * from './pii-inventory.js';
 export * from './retention-governance.js';

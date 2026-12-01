@@ -9,7 +9,7 @@ import { generate } from '@biovigil/tools-traceability';
 describe('Fonctionnalité: Traçabilité des exigences de M0', () => {
   it('@REQ-M0-002 Scénario: Traçabilité des exigences', async () => {
     // Quand le script de traçabilité s'exécute (périmètre M0, sans écrire les sorties)
-    const res = await generate({ scope: ['m0'], write: false });
+    const res = await generate({ scope: ['m0'], write: false, strict: true });
     const m0 = res.matrix.requirements.filter((r) => r.module === 'm0' && r.status === 'confirmed');
     expect(m0.length).toBeGreaterThan(50);
     // Alors chaque REQ-M0-NNN confirmé est référencé par au moins un scénario
@@ -17,7 +17,8 @@ describe('Fonctionnalité: Traçabilité des exigences de M0', () => {
     // (hors dérogation transitoire inscrite : le cliquet ne peut que diminuer)
     const unexcused = m0.filter((r) => r.tests.length === 0 && !r.derogation).map((r) => r.code);
     expect(unexcused).toEqual([]);
-    expect(uncovered.length).toBeLessThanOrEqual(5);
+    // Cliquet à zéro : plus aucune dérogation, la barrière de déploiement (mode strict) passe.
+    expect(uncovered).toEqual([]);
     expect(res.gate.ok).toBe(true);
   });
 

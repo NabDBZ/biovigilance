@@ -1,25 +1,4 @@
 {
   "description": "Dérogations transitoires de la barrière CI (cliquet) : REQ confirmés encore sans test au rapport initial. Une dérogation devenue inutile fait échouer la CI (retrait : `generate --prune-derogations`) ; aucune nouvelle entrée sans accord de l’AQ (changement M7-13). La barrière de déploiement (mode strict) les ignore.",
-  "derogations": [
-    {
-      "code": "REQ-M0-001",
-      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
-    },
-    {
-      "code": "REQ-M0-004",
-      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
-    },
-    {
-      "code": "REQ-M0-006",
-      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
-    },
-    {
-      "code": "REQ-M0-007",
-      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
-    },
-    {
-      "code": "REQ-M0-059",
-      "reason": "Lot du module M0 non livré au rapport initial (M7-07, 2026-11-29)"
-    }
-  ]
+  "derogations": []
 }
