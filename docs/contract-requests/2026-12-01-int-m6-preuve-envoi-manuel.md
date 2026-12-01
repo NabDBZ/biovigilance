@@ -26,4 +26,14 @@ réelle le voient. Conséquence : les démos D3 et D4 (`apps/api/tests/acceptanc
 - Option B : la preuve d'envoi devient un document de M0 approuvé (signature `approved` de
   l'expéditeur) ; M6 passe `documentId` et l'identifiant de la signature.
 
-Aucune modification faite par INT (fichiers de M6 et contrat de M0).
+Aucune modification faite par INT sur ce point (fichiers de M6 et contrat de M0).
+
+## 2. `M6_CUTOFF_RISK` respectée avant son jour 0
+
+`DeadlinesService.onReceipt` marque `M6_CUTOFF_RISK` `met` à la réception de l'accusé, alors que le
+jour 0 de la règle est la date de l'échéance amont (souvent future) : le moteur refuse
+(`errors.deadlines.met_at_before_day0`) et **toute la réception de l'accusé était annulée** (400 au
+simulateur, démo D2 rouge). Correctif minimal d'INT : l'erreur est ignorée dans `onReceipt` (la
+réception aboutit ; l'échéance reste ouverte et peut escalader à tort). À trancher : forme
+`offset_before` (« au moins N avant » l'échéance amont) pour `M6_CUTOFF_RISK`, ou levée de
+l'échéance par un autre moyen que `markMet`.

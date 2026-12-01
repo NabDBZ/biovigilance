@@ -17,7 +17,9 @@
   - M6 : `POST /api/v1/m6/jobs/:job/run` (`M6JobsController`, compte de service ; tâches
     `fallback_check`, `reconciliation`, `rep_watch_observe`, `rep_watch_manual`) ; preuve du jour 0
     par défaut au montage (`M6_RECONCILIATION_DAILY` refusée sans elle) ; jour 0 HE de
-    `M6_FALLBACK_SWITCH` ;
+    `M6_FALLBACK_SWITCH` ; la réception d'un accusé n'échoue plus sur `M6_CUTOFF_RISK`
+    (`met_at_before_day0`, démo D2 rétablie ; demande de contrat
+    `2026-12-01-int-m6-preuve-envoi-manuel`) ;
   - M0 : `GET /users` ne renvoie que les rôles RBAC du contrat (les rôles techniques `svc_*` des
     comptes de service faisaient échouer la réponse en 400, écran E15).
 
