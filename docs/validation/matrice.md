@@ -6,16 +6,16 @@
 ## Synthèse
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
-- **REQ confirmés couverts par au moins un test : 314 / 320 (98.1 %)** ; par un test exécutable : 314 / 320 (98.1 %).
-- Tous REQ : couverts 336, en échec 0, Gherkin seul 0, non couverts 12 (dont 6 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1285.
+- **REQ confirmés couverts par au moins un test : 315 / 320 (98.4 %)** ; par un test exécutable : 315 / 320 (98.4 %).
+- Tous REQ : couverts 337, en échec 0, Gherkin seul 0, non couverts 11 (dont 5 sous dérogation transitoire).
+- Tests citant au moins un REQ : 1290.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
 
 | Module | REQ | Confirmés | À confirmer | Couverts | Gherkin seul | Non couverts | Dérogations | Confirmés avec test |
 | ------ | --- | --------- | ----------- | -------- | ------------ | ------------ | ----------- | ------------------- |
-| M0     | 66  | 62        | 4           | 59       | 0            | 7            | 6           | 90.3 %              |
+| M0     | 66  | 62        | 4           | 60       | 0            | 6            | 5           | 91.9 %              |
 | M1     | 43  | 41        | 2           | 43       | 0            | 0            | 0           | 100.0 %             |
 | M2     | 36  | 36        | 0           | 36       | 0            | 0            | 0           | 100.0 %             |
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
@@ -27,7 +27,7 @@
 
 ## REQ confirmés sans test
 
-- **M0** (6) : REQ-M0-001, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-051, REQ-M0-059
+- **M0** (5) : REQ-M0-001, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-059
 
 ## Matrice
 
@@ -41,7 +41,7 @@
 | REQ-M0-006 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-007 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-008 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-009 | confirmé    | couvert                      | 8 (8 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-009 | confirmé    | couvert                      | 10 (9 exéc.)  | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-010 | confirmé    | couvert                      | 3 (3 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-011 | confirmé    | couvert                      | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-012 | confirmé    | couvert                      | 3 (3 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
@@ -83,7 +83,7 @@
 | REQ-M0-048 | confirmé    | couvert                      | 8 (5 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-049 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-050 | confirmé    | couvert                      | 3 (2 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-051 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-051 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-052 | à confirmer | **non couvert**              | 0             | —                     | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-053 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-054 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                  |
