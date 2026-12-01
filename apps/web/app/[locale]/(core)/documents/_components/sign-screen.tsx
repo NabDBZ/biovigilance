@@ -55,12 +55,16 @@ export function SignScreen({ documentId, versionId }: { documentId: string; vers
   const reauthenticate = () => {
     const c = challenge.data;
     if (!c || !version) return;
-    saveSignContext(c.challengeId, {
-      documentId: d.id,
-      versionId: version.id,
-      meaning: c.meaning,
-      locale,
-    });
+    saveSignContext(
+      c.challengeId,
+      {
+        documentId: d.id,
+        versionId: version.id,
+        meaning: c.meaning,
+        locale,
+      },
+      c.reauthUrl,
+    );
     window.location.assign(c.reauthUrl);
   };
 

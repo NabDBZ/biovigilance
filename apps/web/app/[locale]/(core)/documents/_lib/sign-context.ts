@@ -45,9 +45,39 @@ export function safeReturnTo(locale: string, returnTo: string | undefined): stri
 
 const key = (challengeId: string) => `biovigil.esign.${challengeId}`;
 
-export function saveSignContext(challengeId: string, context: SignContext): void {
+/**
+ * Paramètre `state` de l'adresse de l'IdP (`reauthUrl`). L'IdP renvoie ce `state` OIDC, tiré au
+ * hasard par le serveur, et non l'identifiant du défi : le contexte gardé sous le seul
+ * `challengeId` était introuvable au retour (langue perdue, retour de module ignoré).
+ */
+export function reauthState(reauthUrl: string | undefined): string | undefined {
+  if (!reauthUrl) return undefined;
   try {
-    sessionStorage.setItem(key(challengeId), JSON.stringify(context));
+    return new URL(reauthUrl).searchParams.get('state') || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Clés sous lesquelles garder l'état d'une signature : défi et `state` OIDC du retour. */
+export function signStorageIds(challengeId: string, reauthUrl?: string): string[] {
+  const state = reauthState(reauthUrl);
+  return state && state !== challengeId ? [challengeId, state] : [challengeId];
+}
+
+/**
+ * Garde le contexte sous l'identifiant du défi et, si `reauthUrl` est fourni, sous le `state`
+ * OIDC que la page de retour reçoit.
+ */
+export function saveSignContext(
+  challengeId: string,
+  context: SignContext,
+  reauthUrl?: string,
+): void {
+  try {
+    for (const id of signStorageIds(challengeId, reauthUrl)) {
+      sessionStorage.setItem(key(id), JSON.stringify(context));
+    }
   } catch {
     // Stockage indisponible : le retour affichera le résultat sans lien vers le document.
   }
