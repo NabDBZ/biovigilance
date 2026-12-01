@@ -9,7 +9,7 @@ Sources : prérequis `docs/specs/03_plan_agents.md` §9 ; barrière `evaluateGoL
 (`apps/api/src/m0-core/privacy/go-live.ts`, manifeste `docs/validation/m0-oq-evidence/dossier.json`) ;
 barrière M7 `M7_EFVP_BEFORE_GO_LIVE` et `GET /api/v1/m7/releases/:id/gate`.
 
-## 1. Prérequis externes P-01 à P-17
+## 1. Prérequis externes P-01 à P-23
 
 | # | Prérequis | Responsable Biomed | Bloquant | État au 2026-12-01 | Repli de développement |
 |---|---|---|---|---|---|
@@ -30,6 +30,12 @@ barrière M7 `M7_EFVP_BEFORE_GO_LIVE` et `GET /api/v1/m7/releases/:id/gate`.
 | P-15 | NCBI (clé API) ; Embase | PV | non | non levé | PubMed désactivé, repli manuel |
 | P-16 | Désignations : responsable Loi 25, PSQ et suppléants, RQ/RQS, responsable PV et suppléant | Direction | oui | non levé ; `privacy.officer` sans valeur approuvée | page « Confidentialité » indique « non désigné » |
 | P-17 | SOP Biomed fixant les délais internes | AQ | non | non levé | valeurs prudentes par défaut |
+| P-18 | XSD ICH E2B(R3) officielles et fichiers de validation de Santé Canada (`HC_ICH_XSD_ENTRY`) | PV + TI | oui (E2B de production) | non levé | XSD de test du bac à sable |
+| P-19 | Stockage objet réel : MinIO ou Azure Blob (immuabilité, chiffrement, rétention) | TI | oui | non levé | stockage WORM simulé (sans Docker) |
+| P-20 | veraPDF (conformité PDF/A complète) | TI | oui (PDF/A) | non installé ; contrôle minimal seulement | LibreOffice et contrôle minimal |
+| P-21 | Veille des autorités étrangères (M2 REQ-M2-022) : URL de flux à confirmer ; connecteurs RSS/API seulement pour les autorités qui en offrent. Le nombre d'autorités automatisables (9 sur 22 selon le mandat) n'est pas confirmé dans le dépôt | PV + AR | non | aucune URL paramétrée : revue manuelle des 22 | revue manuelle avec preuve |
+| P-22 | Validation de M8 (statistiques) par Biomed (spécification v0.2 construite sur valeurs prudentes : seuil de petits nombres 5, indicateurs « non disponible ») | Direction + AQ | non | en attente de Biomed | valeurs prudentes de la v0.2 |
+| P-23 | Démarches externes de M6 §11.1 (12 démarches : lignes directrices, numéro REP, dossiers, ESG/AS2, TPMO, BSC, pénuries, INESSS, télécopie, M365) | AR + TI + RQ | oui (soumission directe) | non entreprises ; `mode=direct` interdit sans inscription `production` | simulateurs, mode manuel |
 
 ## 2. Pièces de validation et de gouvernance
 
