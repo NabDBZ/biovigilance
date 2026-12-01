@@ -5,6 +5,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import { Body, Controller, Get, Header, HttpCode, Inject, Param, Post, Req } from '@nestjs/common';
 import type { UUID } from '@biovigil/contracts';
 import {
@@ -45,7 +46,7 @@ export class LifecycleController {
       idParams.parse(params).id as UUID,
       b,
     );
-    return intakeViewSchema.partial().parse({
+    return partialNoDefaults(intakeViewSchema).parse({
       id: r.id,
       intakeNumber: r.intakeNumber,
       status: r.status,

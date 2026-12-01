@@ -30,7 +30,7 @@ export const m5ObservedChangeSchema = z.object({
     .object({
       table: z.string().min(1).max(100),
       key: z.string().min(1).max(500),
-      normalized: z.record(z.unknown()),
+      normalized: z.record(z.string(), z.unknown()),
       contentHash: z.string().min(1).max(200),
     })
     .passthrough(),
@@ -68,7 +68,7 @@ export const m5RunResultSchema = z
       })
       .passthrough()
       .optional(),
-    state: z.record(z.unknown()).optional(),
+    state: z.record(z.string(), z.unknown()).optional(),
     error: z.string().max(2000).optional(),
     licenceAttribution: z.string().max(2000).optional(),
   })
@@ -81,7 +81,7 @@ export const m5ApplyRunCommandSchema = z.object({
   runId: z.string().min(1).max(200).optional(),
   actorUserId: z.string().uuid().optional(),
   result: m5RunResultSchema,
-  cursor: z.object({ state: z.record(z.unknown()) }).optional(),
+  cursor: z.object({ state: z.record(z.string(), z.unknown()) }).optional(),
 });
 
 /** Commande `evaluate_clocks` (passe quotidienne des horloges de norme). */

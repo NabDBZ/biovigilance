@@ -9,6 +9,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { IsoDate, IsoInstant, RequestContext, UUID } from '@biovigil/contracts';
 import {
   M7_SOP_CATALOGUE,
@@ -169,7 +170,7 @@ export class SopsService {
   }
 
   async patch(ctx: RequestContext, id: string, raw: unknown) {
-    const body = parseM7Input(m7SopBodySchema.partial().strict(), raw);
+    const body = parseM7Input(partialNoDefaults(m7SopBodySchema).strict(), raw);
     const cur = await this.require(id);
     this.assertFamily(ctx, cur.family);
     if (body.code && body.code !== cur.code) m7Fail('invalid_input', { field: 'code' });

@@ -186,7 +186,7 @@ export function zodIssues(err: ZodError, prefix = ''): ValidationIssue[] {
     path:
       prefix +
       i.path
-        .map((p) => (typeof p === 'number' ? `[${p}]` : `.${p}`))
+        .map((p) => (typeof p === 'number' ? `[${p}]` : `.${String(p)}`))
         .join('')
         .replace(/^\./, ''),
     severity: 'error',

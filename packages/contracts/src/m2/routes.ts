@@ -25,10 +25,10 @@ interface RouteSpec {
   summary: string;
   /** Permission de M2, ou `service_account` (tâches de fond du travailleur). */
   access: M2PermissionCode | 'service_account';
-  params?: z.AnyZodObject;
-  query?: z.AnyZodObject;
-  body?: z.ZodTypeAny;
-  ok?: z.ZodTypeAny;
+  params?: z.ZodObject;
+  query?: z.ZodObject;
+  body?: z.ZodType;
+  ok?: z.ZodType;
   status?: number;
   okContentType?: string;
   events?: SafetyEventName[];

@@ -10,6 +10,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { RequestContext, UUID } from '@biovigil/contracts';
 import { m7SupplierBodySchema, type M7SupplierQualificationStatus } from '@biovigil/contracts/m7';
 import {
@@ -42,8 +43,7 @@ interface SupplierRow extends Record<string, unknown> {
 }
 
 /** Corps de `PATCH /suppliers/:id` : champs du fournisseur et statut de qualification. */
-const patchSchema = m7SupplierBodySchema
-  .partial()
+const patchSchema = partialNoDefaults(m7SupplierBodySchema)
   .extend({
     qualificationStatus: z.enum(['pending', 'qualified', 'conditional', 'disqualified']).optional(),
     lastAuditAt: z.string().datetime().optional(),

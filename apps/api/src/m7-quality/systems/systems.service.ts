@@ -12,6 +12,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { IsoInstant, RequestContext, UUID } from '@biovigil/contracts';
 import {
   m7RiskAssessmentBodySchema,
@@ -168,7 +169,7 @@ export class SystemsService {
   }
 
   async patch(ctx: RequestContext, id: string, raw: unknown) {
-    const body = parseM7Input(m7SystemBodySchema.partial().strict(), raw);
+    const body = parseM7Input(partialNoDefaults(m7SystemBodySchema).strict(), raw);
     const cur = await this.require(id);
     if ((body.ownerProcessId ?? cur.ownerProcessId) === (body.ownerSystemId ?? cur.ownerSystemId)) {
       m7Fail('invalid_input', { field: 'ownerSystemId', cause: 'same_owner' });

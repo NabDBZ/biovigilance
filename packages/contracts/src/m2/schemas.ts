@@ -370,7 +370,7 @@ export const m2SignificantChangeConclusionResultSchema = z
   .strict();
 
 /** Corps d'une transition d'état (`/transition`) : état cible, motif, preuve e-sign au besoin. */
-export function m2TransitionBodySchema<T extends z.ZodTypeAny>(to: T) {
+export function m2TransitionBodySchema<T extends z.ZodType>(to: T) {
   return z
     .object({ to, reason: reasonSchema.optional(), esign: esignProofSchema.optional() })
     .strict();

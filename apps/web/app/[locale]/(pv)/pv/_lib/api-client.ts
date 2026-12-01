@@ -194,7 +194,7 @@ const fallbackStateSchema = z
   })
   .strict();
 const changedSchema = z.object({ caseId: z.string().uuid(), versionNo: z.number() }).passthrough();
-const anyObject = z.record(z.unknown());
+const anyObject = z.record(z.string(), z.unknown());
 
 /** API de M1. */
 export const m1Api = {

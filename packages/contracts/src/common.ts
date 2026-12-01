@@ -16,7 +16,7 @@ export type UUID = string & { readonly __brand: 'UUID' };
  * Schéma d'un {@link UUID}. Accepte toute version d'UUID au format canonique ; le type de sortie
  * est la marque nominale `UUID`.
  */
-export const uuidSchema = z.string().uuid() as unknown as z.ZodType<UUID, z.ZodStringDef, string>;
+export const uuidSchema = z.string().uuid() as unknown as z.ZodType<UUID, string>;
 
 /** Convertit une chaîne déjà validée en {@link UUID} (lève une erreur Zod si le format est invalide). */
 export function asUuid(value: string): UUID {
@@ -83,7 +83,6 @@ export const jsonValueSchema = z
   .unknown()
   .refine((v) => isJsonValue(v), 'valeur JSON attendue') as unknown as z.ZodType<
   JsonValue,
-  z.ZodTypeDef,
   JsonValue
 >;
 
@@ -169,7 +168,7 @@ export interface Page<T> {
 }
 
 /** Construit le schéma d'une {@link Page} pour un schéma d'élément donné. */
-export function pageSchema<T extends z.ZodTypeAny>(item: T) {
+export function pageSchema<T extends z.ZodType>(item: T) {
   return z
     .object({
       items: z.array(item),
@@ -198,3 +197,27 @@ export interface BilingualText {
 
 /** Schéma d'un {@link BilingualText}. */
 export const bilingualTextSchema = z.object({ fr: z.string(), en: z.string() }).strict();
+
+function stripDefaults(schema: z.ZodType): z.ZodType {
+  const def = schema.def as unknown as { type: string; innerType?: z.ZodType };
+  if (
+    (def.type === 'default' || def.type === 'prefault' || def.type === 'optional') &&
+    def.innerType
+  ) {
+    return stripDefaults(def.innerType);
+  }
+  return schema;
+}
+
+/**
+ * Équivalent de `.partial()` de Zod 3 : rend chaque champ optionnel **sans** appliquer ses valeurs
+ * par défaut (Zod 4 applique les `.default()` sous `.optional()`, ce qui écraserait, dans un
+ * `PATCH`, les valeurs existantes par les défauts du schéma de création).
+ */
+export function partialNoDefaults<T extends z.ZodObject>(schema: T): ReturnType<T['partial']> {
+  const shape: Record<string, z.ZodType> = {};
+  for (const [key, field] of Object.entries(schema.shape as Record<string, z.ZodType>)) {
+    shape[key] = stripDefaults(field).optional();
+  }
+  return schema.partial().extend(shape) as unknown as ReturnType<T['partial']>;
+}

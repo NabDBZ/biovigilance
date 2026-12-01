@@ -27,7 +27,7 @@
     "@biovigil/contracts": "workspace:*",
     "@biovigil/deadlines": "workspace:*",
     "@biovigil/e2b": "workspace:*",
-    "node-forge": "1.4.0",
+    "node-forge": "1.4.4",
     "@xmldom/xmldom": "0.9.12"
   },
   "devDependencies": {

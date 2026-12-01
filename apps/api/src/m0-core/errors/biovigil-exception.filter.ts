@@ -51,7 +51,7 @@ export function codeForStatus(status: number): BiovigilErrorCode {
 }
 
 interface ZodLikeIssue {
-  path: (string | number)[];
+  path: PropertyKey[];
   code: string;
 }
 

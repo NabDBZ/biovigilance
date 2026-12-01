@@ -23,7 +23,7 @@ export const PII_MARKER = '[PII]';
 export const PII_OPENAPI_EXTENSION = 'x-biovigil-pii';
 
 /** Marque un schéma comme PII (description `[PII] …`). */
-export function pii<T extends z.ZodTypeAny>(schema: T, note?: string): T {
+export function pii<T extends z.ZodType>(schema: T, note?: string): T {
   return schema.describe(note ? `${PII_MARKER} ${note}` : PII_MARKER);
 }
 
@@ -32,17 +32,25 @@ export function isPiiDescription(description: string | undefined): boolean {
   return description?.startsWith(PII_MARKER) ?? false;
 }
 
-function unwrapOnce(s: z.ZodTypeAny): z.ZodTypeAny | undefined {
-  if (s instanceof z.ZodOptional || s instanceof z.ZodNullable) return s.unwrap() as z.ZodTypeAny;
-  if (s instanceof z.ZodDefault) return s._def.innerType as z.ZodTypeAny;
-  if (s instanceof z.ZodEffects) return s.innerType() as z.ZodTypeAny;
-  if (s instanceof z.ZodReadonly) return s._def.innerType as z.ZodTypeAny;
-  return undefined;
+function unwrapOnce(s: z.ZodType): z.ZodType | undefined {
+  const def = s.def as unknown as { type: string; innerType?: z.ZodType; in?: z.ZodType };
+  switch (def.type) {
+    case 'optional':
+    case 'nullable':
+    case 'default':
+    case 'prefault':
+    case 'readonly':
+      return def.innerType;
+    case 'pipe':
+      return def.in;
+    default:
+      return undefined;
+  }
 }
 
 /** Vrai si le schéma (ou l'une de ses enveloppes : optionnel, nul, défaut, effet) est marqué PII. */
-export function isPiiSchema(schema: z.ZodTypeAny): boolean {
-  let s: z.ZodTypeAny | undefined = schema;
+export function isPiiSchema(schema: z.ZodType): boolean {
+  let s: z.ZodType | undefined = schema;
   for (let i = 0; s && i < 10; i++) {
     if (isPiiDescription(s.description)) return true;
     s = unwrapOnce(s);
@@ -50,7 +58,7 @@ export function isPiiSchema(schema: z.ZodTypeAny): boolean {
   return false;
 }
 
-function unwrap(schema: z.ZodTypeAny): z.ZodTypeAny {
+function unwrap(schema: z.ZodType): z.ZodType {
   let s = schema;
   for (let next = unwrapOnce(s); next; next = unwrapOnce(s)) s = next;
   return s;
@@ -60,20 +68,20 @@ function unwrap(schema: z.ZodTypeAny): z.ZodTypeAny {
  * Chemins (`$.a.b`, `$.list[]`, `$.map{}`) des champs marqués PII dans un schéma (objets,
  * tableaux, unions, enregistrements ; enveloppes traversées).
  */
-export function collectPiiPaths(schema: z.ZodTypeAny, path = '$'): string[] {
+export function collectPiiPaths(schema: z.ZodType, path = '$'): string[] {
   if (isPiiSchema(schema)) return [path];
   const s = unwrap(schema);
   if (s instanceof z.ZodObject) {
-    return Object.entries(s.shape as Record<string, z.ZodTypeAny>).flatMap(([k, v]) =>
+    return Object.entries(s.shape as Record<string, z.ZodType>).flatMap(([k, v]) =>
       collectPiiPaths(v, `${path}.${k}`),
     );
   }
-  if (s instanceof z.ZodArray) return collectPiiPaths(s.element as z.ZodTypeAny, `${path}[]`);
+  if (s instanceof z.ZodArray) return collectPiiPaths(s.element as z.ZodType, `${path}[]`);
   if (s instanceof z.ZodUnion || s instanceof z.ZodDiscriminatedUnion) {
-    return (s.options as z.ZodTypeAny[]).flatMap((o) => collectPiiPaths(o, path));
+    return (s.options as z.ZodType[]).flatMap((o) => collectPiiPaths(o, path));
   }
   if (s instanceof z.ZodRecord) {
-    return collectPiiPaths(s._def.valueType as z.ZodTypeAny, `${path}{}`);
+    return collectPiiPaths(s._def.valueType as z.ZodType, `${path}{}`);
   }
   return [];
 }

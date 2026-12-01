@@ -9,6 +9,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '../../common.js';
 import { z } from 'zod';
 import {
   isoDateSchema,
@@ -285,10 +286,9 @@ export const m4HhaCreateBodySchema = z
   .strict();
 
 /** Corps de `PATCH /hha/{id}` (champs modifiables avant la décision). */
-export const m4HhaPatchBodySchema = m4HhaCreateBodySchema
-  .omit({ sourceType: true, sourceId: true })
-  .partial()
-  .strict();
+export const m4HhaPatchBodySchema = partialNoDefaults(
+  m4HhaCreateBodySchema.omit({ sourceType: true, sourceId: true }),
+).strict();
 
 /** Évaluation des risques pour la santé (`Hha`). */
 export const m4HhaSchema = z
@@ -515,7 +515,7 @@ export const m4EffectivenessCheckBodySchema = z
 /** Vérification d'efficacité (`EffectivenessCheck`). */
 export const m4EffectivenessCheckSchema = z
   .object({ id: uuidSchema, recallId: uuidSchema, performedById: uuidSchema })
-  .extend(m4EffectivenessCheckBodySchema.innerType().shape)
+  .extend(m4EffectivenessCheckBodySchema.shape)
   .extend({ notes: z.string().nullable() })
   .strict();
 

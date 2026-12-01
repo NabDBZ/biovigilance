@@ -420,7 +420,7 @@ export class AckService {
             submissionId: t.submissionId,
             icsrMessageId: request.icsrMessageId,
             ackCode: ack.ackCode,
-            ackFileId: ack.rawRef,
+            ackFileId: ack.rawRef as UUID,
             ackId: ack.id,
             ...(ack.ackCode === 'AA' ? { hcOfficialReceiptAt: at.toISOString() } : {}),
           });

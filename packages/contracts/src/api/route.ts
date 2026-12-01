@@ -22,7 +22,7 @@ export interface ApiResponseDef {
   status: number;
   description: string;
   /** Schéma du corps JSON ; absent pour une réponse sans corps ou un fichier. */
-  schema?: z.ZodTypeAny;
+  schema?: z.ZodType;
   /** Type MIME si la réponse n'est pas du JSON (ex. `text/csv`). */
   contentType?: string;
 }
@@ -38,9 +38,9 @@ export interface ApiRouteDef {
   summary: string;
   access: RouteAccess;
   request?: {
-    params?: z.AnyZodObject;
-    query?: z.AnyZodObject;
-    body?: z.ZodTypeAny;
+    params?: z.ZodObject;
+    query?: z.ZodObject;
+    body?: z.ZodType;
     /** Type MIME du corps s'il n'est pas JSON (ex. `multipart/form-data`). */
     bodyContentType?: string;
   };

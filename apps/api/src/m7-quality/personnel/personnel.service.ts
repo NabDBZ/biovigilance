@@ -9,6 +9,7 @@
  *
  * @packageDocumentation
  */
+import { partialNoDefaults } from '@biovigil/contracts';
 import type { RequestContext } from '@biovigil/contracts';
 import { m7QualificationBodySchema } from '@biovigil/contracts/m7';
 import {
@@ -148,7 +149,7 @@ export class PersonnelService {
 
   /** Modification (ex. fin d'une désignation par `validTo`), motivée et auditée. */
   async patch(ctx: RequestContext, id: string, raw: unknown) {
-    const body = parseM7Input(m7QualificationBodySchema.partial().strict(), raw);
+    const body = parseM7Input(partialNoDefaults(m7QualificationBodySchema).strict(), raw);
     const cur = await this.store.get<QualificationRow>('m7Qualification', id);
     if (!cur) m7Fail('not_found', { entity: 'qualification' });
     const designation = body.pvDesignation ?? cur.pvDesignation ?? undefined;
