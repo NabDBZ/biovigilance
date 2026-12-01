@@ -2,8 +2,15 @@
 
 import {
   Badge,
+  type BadgeTone,
+  Callout,
+  controlClasses,
   Countdown,
   DISPLAY_TIME_ZONE,
+  EmptyState,
+  LoadingState,
+  PageHeader as UiPageHeader,
+  SubNav,
   Table,
   TableBody,
   TableCaption,
@@ -11,7 +18,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  type BadgeTone,
 } from '@biovigil/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -84,27 +90,22 @@ export function ErrorAlert({ error }: { error: unknown }) {
   const t = useTranslations('m6.common.errors');
   const raw = error instanceof M6ApiError ? error.code : 'UNKNOWN';
   const code = KNOWN_ERRORS.includes(raw) ? raw : 'UNKNOWN';
-  return (
-    <p role="alert" className="rounded-md border border-danger bg-danger/10 p-3 text-sm">
-      {t(code as 'UNKNOWN')}
-    </p>
-  );
+  return <Callout tone="danger" role="alert" title={t(code as 'UNKNOWN')} />;
 }
 
 /** Indicateur de chargement accessible. */
 export function Loading() {
   const t = useTranslations('m6.common');
-  return (
-    <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-      {t('loading')}
-    </p>
-  );
+  return <LoadingState label={t('loading')} />;
 }
 
 /** Message d'état annoncé (enregistrement, etc.). */
 export function Notice({ children }: { children: ReactNode }) {
   return (
-    <p role="status" className="rounded-md border border-border-strong bg-muted p-2 text-sm">
+    <p
+      role="status"
+      className="rounded-md border border-info/30 border-l-4 border-l-info bg-info-soft px-4 py-2.5 font-semibold text-foreground"
+    >
       {children}
     </p>
   );
@@ -112,12 +113,7 @@ export function Notice({ children }: { children: ReactNode }) {
 
 /** En-tête de page. */
 export function PageHeader({ title, intro }: { title: string; intro?: string }) {
-  return (
-    <header className="flex flex-col gap-1">
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      {intro ? <p className="text-sm text-muted-foreground">{intro}</p> : null}
-    </header>
-  );
+  return <UiPageHeader title={title} description={intro} />;
 }
 
 /** Date et heure en heure de l'Est. */
@@ -180,7 +176,11 @@ const STATUS_TONES: Record<string, BadgeTone> = {
 /** Pastille d'état (libellé traduit ; le texte porte l'information, pas seulement la couleur). */
 export function StatusPill({ status }: { status: string }) {
   const t = useTranslations('m6.statuses');
-  return <Badge tone={STATUS_TONES[status] ?? 'neutral'}>{t(status as 'queued')}</Badge>;
+  return (
+    <Badge tone={STATUS_TONES[status] ?? 'neutral'} icon>
+      {t(status as 'queued')}
+    </Badge>
+  );
 }
 
 /** Autorité traduite. */
@@ -212,18 +212,11 @@ const LINKS = [
 export function M6Nav({ current }: { current?: (typeof LINKS)[number][0] }) {
   const t = useTranslations('m6.nav');
   return (
-    <nav aria-label={t('label')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-      {LINKS.map(([key, href]) => (
-        <Link
-          key={key}
-          href={href}
-          className="underline"
-          {...(current === key ? { 'aria-current': 'page' as const } : {})}
-        >
-          {t(key)}
-        </Link>
-      ))}
-    </nav>
+    <SubNav
+      label={t('label')}
+      linkAs={Link}
+      items={LINKS.map(([key, href]) => ({ href, label: t(key), current: current === key }))}
+    />
   );
 }
 
@@ -235,7 +228,7 @@ export function BoardTable({ items, caption }: { items: M6BoardItem[]; caption: 
   const t = useTranslations('m6.board');
   const labelOf = useAuthorityLabel();
   if (items.length === 0) {
-    return <p className="text-sm text-muted-foreground">{t('empty')}</p>;
+    return <EmptyState illustration="done" title={t('empty')} />;
   }
   return (
     <Table data-testid="board">
@@ -255,10 +248,12 @@ export function BoardTable({ items, caption }: { items: M6BoardItem[]; caption: 
           <TableRow key={`${i.kind}-${i.id}`} data-testid="board-row">
             <TableCell>{t(`kinds.${i.kind}`)}</TableCell>
             <TableCell>
-              <Link href={i.href} className="underline">
+              <Link href={i.href} className="font-semibold text-primary-strong underline">
                 {i.label}
               </Link>
-              {i.authority ? <span className="block text-xs">{labelOf(i.authority)}</span> : null}
+              {i.authority ? (
+                <span className="block text-sm text-muted-foreground">{labelOf(i.authority)}</span>
+              ) : null}
             </TableCell>
             <TableCell>
               <StatusPill status={i.status} />
@@ -276,11 +271,9 @@ export function BoardTable({ items, caption }: { items: M6BoardItem[]; caption: 
 }
 
 /** Classes partagées des champs de formulaire (focus visible, ≥ 40 px). */
-export const fieldClass =
-  'min-h-10 w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground ' +
-  'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus';
+export const fieldClass = controlClasses;
 
-export const labelClass = 'text-sm font-medium';
+export const labelClass = 'font-semibold text-foreground';
 
 /** Section du tableau de suivi chargée depuis l'API. */
 export function BoardSection({ section, caption }: { section?: string; caption: string }) {

@@ -65,7 +65,10 @@ export function ProductDetail({ id }: { id: string }) {
           {r.authorizations.map((a) => (
             <TableRow key={a.id}>
               <TableHead scope="row">
-                <Link href={`/registration/authorizations/${a.id}`} className="underline">
+                <Link
+                  href={`/registration/authorizations/${a.id}`}
+                  className="font-semibold text-primary-strong underline"
+                >
                   {ts(a.subtype)}
                 </Link>
               </TableHead>

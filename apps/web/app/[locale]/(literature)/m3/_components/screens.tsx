@@ -10,6 +10,7 @@
 import {
   Badge,
   Button,
+  EmptyState,
   Table,
   TableBody,
   TableCaption,
@@ -124,7 +125,10 @@ export function StrategiesScreen() {
                 <TableRow key={x.id} data-testid="strategy-row">
                   <TableCell>{short(x.substanceId)}</TableCell>
                   <TableCell>
-                    <Link href={`/m3/strategies/${x.id}`} className="underline">
+                    <Link
+                      href={`/m3/strategies/${x.id}`}
+                      className="font-semibold text-primary-strong underline"
+                    >
                       {t('strategies.versionLabel', { version: x.version })}
                     </Link>
                   </TableCell>
@@ -176,7 +180,9 @@ export function StrategyScreen({ id }: { id: string }) {
           <p>
             {t(`states.${s.data.status}`)} — {t('strategies.days', { days: s.data.frequencyDays })}
           </p>
-          <h2 className="mt-4 text-xl font-semibold">{t('strategies.terms')}</h2>
+          <h2 className="font-display text-xl font-semibold text-primary-strong">
+            {t('strategies.terms')}
+          </h2>
           <dl>
             {categories.map((c) => (
               <div key={c} className="mt-2">
@@ -199,7 +205,9 @@ export function StrategyScreen({ id }: { id: string }) {
               })}
             </p>
           ) : null}
-          <h2 className="mt-4 text-xl font-semibold">{t('strategies.queries')}</h2>
+          <h2 className="font-display text-xl font-semibold text-primary-strong">
+            {t('strategies.queries')}
+          </h2>
           <ul>
             {s.data.queries.map((q) => (
               <li key={q.id}>
@@ -226,7 +234,7 @@ export function RunsScreen() {
       <Status loading={runs.loading || dash.loading} error={runs.error ?? dash.error} />
       {dash.data ? (
         <section aria-labelledby="runs-expected">
-          <h2 id="runs-expected" className="text-xl font-semibold">
+          <h2 id="runs-expected" className="font-display text-xl font-semibold text-primary-strong">
             {t('runs.expected')}
           </h2>
           <ul>
@@ -341,7 +349,9 @@ export function L1Screen() {
       <p role="status" aria-live="polite">
         {message}
       </p>
-      {queue.data && items.length === 0 ? <p>{t('l1.empty')}</p> : null}
+      {queue.data && items.length === 0 ? (
+        <EmptyState size="compact" title={t('l1.empty')} />
+      ) : null}
       {current ? (
         <article
           aria-labelledby="l1-title"
@@ -355,7 +365,7 @@ export function L1Screen() {
             })}{' '}
             — {t(`dedupe.${current.dedupeStatus}`)}
           </p>
-          <h2 id="l1-title" className="text-lg font-semibold">
+          <h2 id="l1-title" className="font-display text-xl font-semibold text-primary-strong">
             {highlight(current.title, terms).map((seg, i) =>
               seg.hit ? <mark key={i}>{seg.text}</mark> : <span key={i}>{seg.text}</span>,
             )}
@@ -421,7 +431,7 @@ export function L2Screen({ articleId }: { articleId: string }) {
       <Status loading={a.loading} error={a.error} />
       {a.data ? (
         <>
-          <h2 className="text-lg font-semibold">{a.data.title}</h2>
+          <h2 className="font-display text-xl font-semibold text-primary-strong">{a.data.title}</h2>
           <p className="text-sm">{t('l2.copyNotice')}</p>
           <Table>
             <TableCaption>{t('l2.criteria')}</TableCaption>
@@ -444,7 +454,9 @@ export function L2Screen({ articleId }: { articleId: string }) {
               ))}
             </TableBody>
           </Table>
-          <h2 className="mt-4 text-lg font-semibold">{t('l2.outcomes')}</h2>
+          <h2 className="font-display text-xl font-semibold text-primary-strong">
+            {t('l2.outcomes')}
+          </h2>
           <ul>
             {a.data.outcomes.map((o) => (
               <li key={o.id} data-testid="outcome-item">
@@ -490,7 +502,10 @@ export function CasesScreen() {
             {s.data.items.map((o) => (
               <TableRow key={o.id} data-testid="case-row">
                 <TableCell>
-                  <Link href={`/m3/screening/l2/${o.articleId}`} className="underline">
+                  <Link
+                    href={`/m3/screening/l2/${o.articleId}`}
+                    className="font-semibold text-primary-strong underline"
+                  >
                     {t('cases.label', { id: short(o.id), patient: o.patientIndex ?? 1 })}
                   </Link>
                 </TableCell>

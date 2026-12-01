@@ -179,7 +179,7 @@ export function LicensorDetail({ id }: { id: string }) {
         </TableBody>
       </Table>
       <section aria-labelledby={`${uid}-fin`} data-testid="financials">
-        <h2 id={`${uid}-fin`} className="text-lg font-semibold">
+        <h2 id={`${uid}-fin`} className="font-display text-xl font-semibold text-primary-strong">
           {t('financials')}
         </h2>
         {fin ? (

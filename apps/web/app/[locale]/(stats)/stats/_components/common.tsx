@@ -235,7 +235,7 @@ export function MetricCard({
       aria-label={`${def.code} ${title}`}
     >
       <header className="flex flex-wrap items-center gap-2">
-        <h3 className="text-base font-semibold">
+        <h3 className="font-display text-lg font-semibold text-primary-strong">
           {def.code} — {title}
         </h3>
         <DefinitionTooltip

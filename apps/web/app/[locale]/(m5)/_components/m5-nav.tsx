@@ -1,5 +1,6 @@
 'use client';
 
+import { SubNav } from '@biovigil/ui';
 import { useTranslations } from 'next-intl';
 import { Link } from '../../../../i18n/navigation';
 
@@ -22,17 +23,10 @@ const LINKS = [
 export function M5Nav({ current }: { current?: (typeof LINKS)[number][0] }) {
   const t = useTranslations('m5.nav2');
   return (
-    <nav aria-label={t('label')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-      {LINKS.map(([key, href]) => (
-        <Link
-          key={key}
-          href={href}
-          className="underline"
-          {...(current === key ? { 'aria-current': 'page' as const } : {})}
-        >
-          {t(key)}
-        </Link>
-      ))}
-    </nav>
+    <SubNav
+      label={t('label')}
+      linkAs={Link}
+      items={LINKS.map(([key, href]) => ({ href, label: t(key), current: current === key }))}
+    />
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { Badge, PageHeader } from '@biovigil/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import type { M8Dashboard } from '@biovigil/contracts/m8';
@@ -37,11 +38,19 @@ export function DashboardScreen({ dashboard }: { dashboard: M8Dashboard }) {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-semibold">{t(`screens.${dashboard}.title`)}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t(`screens.${dashboard}.intro`)}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{t('ui.readOnly')}</p>
-      </header>
+      <PageHeader
+        title={t(`screens.${dashboard}.title`)}
+        description={
+          <span className="flex flex-col gap-2">
+            <span>{t(`screens.${dashboard}.intro`)}</span>
+            <span className="text-sm">
+              <Badge tone="info" icon>
+                {t('ui.readOnly')}
+              </Badge>
+            </span>
+          </span>
+        }
+      />
       <FiltersBar initial={filters} dimensions={DIMENSIONS[dashboard]} onApply={setFilters} />
       <AsyncBoundary state={data}>
         {(view) => (
@@ -55,7 +64,10 @@ export function DashboardScreen({ dashboard }: { dashboard: M8Dashboard }) {
                 aria-labelledby={`section-${section.section}`}
                 className="space-y-4"
               >
-                <h2 id={`section-${section.section}`} className="text-lg font-semibold">
+                <h2
+                  id={`section-${section.section}`}
+                  className="font-display text-xl font-semibold text-primary-strong"
+                >
                   {t(`sections.${section.section}` as never)}
                 </h2>
                 {section.unavailableReasonKey ? (

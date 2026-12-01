@@ -84,7 +84,10 @@ export function RegistrationDashboard() {
       {dash.data ? (
         <>
           <section aria-labelledby={`${id}-kpis`}>
-            <h2 id={`${id}-kpis`} className="mb-2 text-lg font-semibold">
+            <h2
+              id={`${id}-kpis`}
+              className="font-display text-xl font-semibold text-primary-strong"
+            >
               {t('kpisTitle')}
             </h2>
             <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -127,7 +130,10 @@ export function RegistrationDashboard() {
               {dash.data.matrix.map((row) => (
                 <TableRow key={row.productId}>
                   <TableHead scope="row">
-                    <Link href={`/registration/products/${row.productId}`} className="underline">
+                    <Link
+                      href={`/registration/products/${row.productId}`}
+                      className="font-semibold text-primary-strong underline"
+                    >
                       {names.get(row.productId)?.name ?? t('unknownProduct')}
                     </Link>
                   </TableHead>
@@ -145,7 +151,7 @@ export function RegistrationDashboard() {
             </TableBody>
           </Table>
           <section aria-labelledby={`${id}-ms`}>
-            <h2 id={`${id}-ms`} className="mb-2 text-lg font-semibold">
+            <h2 id={`${id}-ms`} className="font-display text-xl font-semibold text-primary-strong">
               {t('nextMilestones')}
             </h2>
             <ul className="flex flex-col gap-1">
@@ -183,7 +189,10 @@ export function RegistrationDashboard() {
               return (
                 <TableRow key={a.id}>
                   <TableCell>
-                    <Link href={`/registration/authorizations/${a.id}`} className="underline">
+                    <Link
+                      href={`/registration/authorizations/${a.id}`}
+                      className="font-semibold text-primary-strong underline"
+                    >
                       {ts(a.subtype)}
                     </Link>
                   </TableCell>

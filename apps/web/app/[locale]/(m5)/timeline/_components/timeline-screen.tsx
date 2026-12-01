@@ -100,7 +100,7 @@ export function TimelineScreen() {
         <p className="text-sm">{t('noBaseline')}</p>
       )}
       <section aria-labelledby={`${id}-gantt`} className="flex flex-col gap-2">
-        <h2 id={`${id}-gantt`} className="text-lg font-semibold">
+        <h2 id={`${id}-gantt`} className="font-display text-xl font-semibold text-primary-strong">
           {t('ganttTitle')}
         </h2>
         <p className="text-xs text-muted-foreground">{t('legend')}</p>
@@ -185,7 +185,7 @@ export function TimelineScreen() {
           className="flex flex-col gap-2 rounded-md border border-border-strong p-4"
           aria-labelledby={`${id}-form`}
         >
-          <h2 id={`${id}-form`} className="text-lg font-semibold">
+          <h2 id={`${id}-form`} className="font-display text-xl font-semibold text-primary-strong">
             {t('form.title')}
           </h2>
           <label htmlFor={`${id}-m`} className="text-sm font-medium">

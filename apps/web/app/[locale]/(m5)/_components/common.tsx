@@ -1,6 +1,12 @@
 'use client';
 
-import { Badge, type BadgeTone } from '@biovigil/ui';
+import {
+  Badge,
+  type BadgeTone,
+  Callout,
+  LoadingState,
+  PageHeader as UiPageHeader,
+} from '@biovigil/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   useCallback,
@@ -74,20 +80,18 @@ export function ErrorAlert({ error }: { error: unknown }) {
   const code = error instanceof M5ApiError ? error.code : 'UNKNOWN';
   const known = ['FORBIDDEN', 'NOT_FOUND', 'NETWORK', 'CONTRACT'].includes(code);
   return (
-    <p role="alert" className="rounded-md border border-danger bg-danger/10 p-3 text-sm">
-      {t(known ? (`errors.${code}` as 'errors.UNKNOWN') : 'errors.UNKNOWN')}
-    </p>
+    <Callout
+      tone="danger"
+      role="alert"
+      title={t(known ? (`errors.${code}` as 'errors.UNKNOWN') : 'errors.UNKNOWN')}
+    />
   );
 }
 
 /** Indicateur de chargement accessible. */
 export function Loading() {
   const t = useTranslations('m5.common');
-  return (
-    <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-      {t('loading')}
-    </p>
-  );
+  return <LoadingState label={t('loading')} />;
 }
 
 /** Pastille d'état. */
@@ -97,10 +101,5 @@ export function Pill({ tone, children }: { tone: BadgeTone; children: ReactNode 
 
 /** En-tête de page. */
 export function PageHeader({ title, intro }: { title: string; intro?: string }) {
-  return (
-    <header className="flex flex-col gap-1">
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      {intro ? <p className="text-sm text-muted-foreground">{intro}</p> : null}
-    </header>
-  );
+  return <UiPageHeader title={title} description={intro} />;
 }

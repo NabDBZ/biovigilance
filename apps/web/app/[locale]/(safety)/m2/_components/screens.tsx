@@ -56,7 +56,10 @@ function DossierTable({ items }: { items: M2Dossier[] }) {
                   {t(`kinds.${i.kind}` as 'kinds.report')}
                 </span>
                 {i.kind === 'report' ? (
-                  <Link href={`/m2/reports/${i.id}`} className="underline">
+                  <Link
+                    href={`/m2/reports/${i.id}`}
+                    className="font-semibold text-primary-strong underline"
+                  >
                     {i.number}
                   </Link>
                 ) : (
@@ -91,13 +94,13 @@ export function DashboardScreen() {
   const dash = useApi(() => m2Api.dashboard(), []);
   const kpis = useApi(() => m2Api.kpis(dayOffset(-365), dayOffset(0)), []);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={t('screens.dashboard.title')} intro={t('screens.dashboard.intro')} />
       <nav aria-label={t('screens.dashboard.title')} className="flex flex-wrap gap-4 text-sm">
-        <Link href="/m2/inspection" className="underline">
+        <Link href="/m2/inspection" className="font-semibold text-primary-strong underline">
           {t('screens.dashboard.inspection')}
         </Link>
-        <Link href="/m2/foreign-watch" className="underline">
+        <Link href="/m2/foreign-watch" className="font-semibold text-primary-strong underline">
           {t('screens.dashboard.foreignWatch')}
         </Link>
       </nav>
@@ -192,7 +195,7 @@ export function ReportWorkspace({ id }: { id: string }) {
   const r = report.data;
   const open = r.deadlines.filter((d) => d.status === 'open');
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <Link href="/m2" className="text-sm underline">
         {t('common.back')}
       </Link>
@@ -259,7 +262,7 @@ export function InspectionScreen() {
     }
   };
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <Link href="/m2" className="text-sm underline">
         {t('common.back')}
       </Link>
@@ -328,7 +331,7 @@ export function ForeignWatchScreen() {
   const fmt = useFormatDateTime();
   const list = useApi(() => m2Api.authorities(), []);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <Link href="/m2" className="text-sm underline">
         {t('common.back')}
       </Link>

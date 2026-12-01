@@ -105,7 +105,9 @@ export function EnrollmentsScreen() {
       </Table>
       {selected ? (
         <form onSubmit={submit} className="flex max-w-md flex-col gap-3" aria-label={t('update')}>
-          <h2 className="text-lg font-semibold">{t(`kinds.${selected.kind}`)}</h2>
+          <h2 className="font-display text-xl font-semibold text-primary-strong">
+            {t(`kinds.${selected.kind}`)}
+          </h2>
           <div className="flex flex-col gap-1">
             <label htmlFor={`${uid}-st`} className={labelClass}>
               {t('newStatus')}
@@ -157,7 +159,7 @@ export function EnrollmentsScreen() {
       {notice ? <Notice>{notice}</Notice> : null}
       {error ? <ErrorAlert error={error} /> : null}
       <section aria-labelledby={`${uid}-certs`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-certs`} className="text-lg font-semibold">
+        <h2 id={`${uid}-certs`} className="font-display text-xl font-semibold text-primary-strong">
           {t('certificates')}
         </h2>
         <Table data-testid="certificates">

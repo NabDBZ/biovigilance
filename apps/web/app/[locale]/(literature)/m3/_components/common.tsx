@@ -6,8 +6,13 @@
  * (REQ-M3-020) sur les écrans qui montrent des données PubMed.
  */
 import {
+  Badge,
+  Callout,
   Countdown,
   DISPLAY_TIME_ZONE,
+  LoadingState,
+  PageHeader,
+  SubNav,
   Table,
   TableBody,
   TableCaption,
@@ -25,7 +30,7 @@ import {
   type DependencyList,
   type ReactNode,
 } from 'react';
-import { Link } from '../../../../../i18n/navigation';
+import { Link, usePathname } from '../../../../../i18n/navigation';
 import { M3ApiError, type DashboardItem } from '../_lib/api-client';
 
 /**
@@ -75,7 +80,7 @@ export function useApi<T>(load: () => Promise<T>, deps: DependencyList) {
 /** Zone d'état (chargement ou erreur traduite). */
 export function Status({ loading, error }: { loading: boolean; error: unknown }) {
   const t = useM3T('m3.common');
-  if (loading) return <p role="status">{t('loading')}</p>;
+  if (loading) return <LoadingState label={t('loading')} />;
   if (error) {
     const code = error instanceof M3ApiError ? error.code : 'generic';
     const known = [
@@ -88,9 +93,11 @@ export function Status({ loading, error }: { loading: boolean; error: unknown })
       'CONTRACT',
     ];
     return (
-      <p role="alert" className="text-red-800">
-        {t(`errors.${known.includes(code) ? code : 'generic'}`)}
-      </p>
+      <Callout
+        tone="danger"
+        role="alert"
+        title={t(`errors.${known.includes(code) ? code : 'generic'}`)}
+      />
     );
   }
   return null;
@@ -147,11 +154,15 @@ export function DossierTable({ items, caption }: { items: DashboardItem[]; capti
           <TableRow key={`${i.kind}-${i.id}`} data-testid="dossier-row">
             <TableCell>{t(`kinds.${i.kind}`)}</TableCell>
             <TableCell>
-              <Link href={i.href} className="underline">
+              <Link href={i.href} className="font-semibold text-primary-strong underline">
                 {i.label}
               </Link>
             </TableCell>
-            <TableCell>{t(`states.${i.state}`)}</TableCell>
+            <TableCell>
+              <Badge tone="neutral" icon>
+                {t(`states.${i.state}`)}
+              </Badge>
+            </TableCell>
             <TableCell>
               <Due dueAt={i.dueAt} />
             </TableCell>
@@ -168,7 +179,10 @@ export function DossierTable({ items, caption }: { items: DashboardItem[]; capti
 export function NcbiNotice() {
   const t = useM3T('m3.common');
   return (
-    <footer className="mt-8 border-t pt-4 text-sm text-slate-700" data-testid="ncbi-notice">
+    <footer
+      className="mt-4 border-t border-border pt-4 text-sm text-muted-foreground"
+      data-testid="ncbi-notice"
+    >
       <p>{t('ncbiNotice')}</p>
     </footer>
   );
@@ -177,14 +191,18 @@ export function NcbiNotice() {
 /** Gabarit d'un écran de M3 (titre, sous-navigation, contenu). */
 export function M3Page({
   title,
+  description,
   children,
   pubmed,
 }: {
   title: string;
+  /** Phrase d'aide en langage simple, sous le titre. */
+  description?: ReactNode;
   children: ReactNode;
   pubmed?: boolean;
 }) {
   const t = useM3T('m3.nav');
+  const pathname = usePathname();
   const links: [string, string][] = [
     ['/m3', 'dashboard'],
     ['/m3/strategies', 'strategies'],
@@ -194,20 +212,18 @@ export function M3Page({
     ['/m3/period-summary', 'periodSummary'],
   ];
   return (
-    <div className="mx-auto max-w-6xl">
-      <nav aria-label={t('section')} className="mb-4">
-        <ul className="flex flex-wrap gap-4">
-          {links.map(([href, key]) => (
-            <li key={href}>
-              <Link href={href} className="underline">
-                {t(key)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <h1 className="mb-4 text-2xl font-semibold">{title}</h1>
-      {children}
+    <div className="mx-auto flex max-w-6xl flex-col gap-6">
+      <SubNav
+        label={t('section')}
+        linkAs={Link}
+        items={links.map(([href, key]) => ({
+          href,
+          label: t(key),
+          current: href === '/m3' ? pathname === href : pathname.startsWith(href),
+        }))}
+      />
+      <PageHeader title={title} description={description} />
+      <div className="flex flex-col gap-4">{children}</div>
       {pubmed ? <NcbiNotice /> : null}
     </div>
   );

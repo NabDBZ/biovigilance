@@ -162,7 +162,10 @@ export function TransmissionsScreen({ queueOnly = false }: { queueOnly?: boolean
               return (
                 <TableRow key={x.id} data-testid="transmission-row">
                   <TableCell>
-                    <Link href={`/submissions/transmissions/${x.id}`} className="underline">
+                    <Link
+                      href={`/submissions/transmissions/${x.id}`}
+                      className="font-semibold text-primary-strong underline"
+                    >
                       {x.id.slice(0, 8)}
                     </Link>
                     {b?.authority ? (
@@ -195,13 +198,13 @@ export function TransmissionsScreen({ queueOnly = false }: { queueOnly?: boolean
       {queueOnly ? null : (
         <p className="flex flex-wrap gap-4 text-sm">
           <a
-            className="underline"
+            className="font-semibold text-primary-strong underline"
             href={m6Api.exportUrl('csv', `${win.from}T00:00:00.000Z`, `${win.to}T23:59:59.999Z`)}
           >
             {t('exportCsv')}
           </a>
           <a
-            className="underline"
+            className="font-semibold text-primary-strong underline"
             href={m6Api.exportUrl('pdf', `${win.from}T00:00:00.000Z`, `${win.to}T23:59:59.999Z`)}
           >
             {t('exportPdf')}

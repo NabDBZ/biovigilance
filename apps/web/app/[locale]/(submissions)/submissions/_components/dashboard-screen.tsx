@@ -97,7 +97,7 @@ export function DashboardScreen() {
       {data.data ? (
         <>
           <section aria-labelledby={`${uid}-k`} className="flex flex-col gap-2">
-            <h2 id={`${uid}-k`} className="text-lg font-semibold">
+            <h2 id={`${uid}-k`} className="font-display text-xl font-semibold text-primary-strong">
               {t('kpis')}
             </h2>
             <dl className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -141,7 +141,7 @@ export function DashboardScreen() {
           </Table>
           <p className="text-sm">
             <a
-              className="underline"
+              className="font-semibold text-primary-strong underline"
               href={m6Api.exportUrl(
                 'csv',
                 `${period.from}T00:00:00.000Z`,
@@ -154,7 +154,7 @@ export function DashboardScreen() {
         </>
       ) : null}
       <section aria-labelledby={`${uid}-b`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-b`} className="text-lg font-semibold">
+        <h2 id={`${uid}-b`} className="font-display text-xl font-semibold text-primary-strong">
           {t('boardTitle')}
         </h2>
         <BoardSection caption={t('boardTitle')} />

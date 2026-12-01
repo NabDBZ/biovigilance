@@ -138,7 +138,7 @@ export function OutagesScreen() {
           ).then(() => setDescription(''));
         }}
       >
-        <h2 className="text-lg font-semibold">{t('declare')}</h2>
+        <h2 className="font-display text-xl font-semibold text-primary-strong">{t('declare')}</h2>
         <div className="flex flex-col gap-1">
           <label htmlFor={`${uid}-ch`} className={labelClass}>
             {t('channel')}

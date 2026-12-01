@@ -41,7 +41,10 @@ function WorkTable({ items, caption }: { items: M4WorkItem[]; caption: string })
               <th scope="row" className="py-2 font-normal">
                 <span className="block text-xs text-muted-foreground">{t(`kinds.${i.kind}`)}</span>
                 {i.kind === 'recall' ? (
-                  <Link href={`/m4/recalls/${i.id}`} className="underline">
+                  <Link
+                    href={`/m4/recalls/${i.id}`}
+                    className="font-semibold text-primary-strong underline"
+                  >
                     {i.number}
                   </Link>
                 ) : (
@@ -79,7 +82,7 @@ export function WorkQueueScreen({ kind }: { kind?: Kind }) {
   const title = kind ? t(`screens.${kind}.title`) : t('screens.dashboard.title');
   const list = (items.data?.items ?? []).filter((i) => !kind || i.kind === kind);
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader title={title} intro={t('screens.dashboard.intro')} />
       {!kind && dash.data ? (
         <Section title={t('screens.dashboard.indicators')}>
@@ -112,7 +115,7 @@ export function WorkQueueScreen({ kind }: { kind?: Kind }) {
               ] as const
             ).map(([key, href]) => (
               <li key={key}>
-                <Link href={href} className="underline">
+                <Link href={href} className="font-semibold text-primary-strong underline">
                   {t(`full.links.${key}`)}
                 </Link>
               </li>
@@ -137,7 +140,7 @@ export function RecallScreen({ id }: { id: string }) {
   const r = recall.data;
   const commsSent = r?.hcReports.some((h) => h.type === 'comms_prelaunch' && h.sentAt) ?? false;
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       {recall.loading ? <Loading /> : null}
       {recall.error ? <ErrorAlert error={recall.error} /> : null}
       {r ? (

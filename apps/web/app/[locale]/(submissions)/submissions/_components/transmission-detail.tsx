@@ -187,7 +187,7 @@ export function TransmissionDetail({ id }: { id: string }) {
       </dl>
 
       <section aria-labelledby={`${uid}-tl`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-tl`} className="text-lg font-semibold">
+        <h2 id={`${uid}-tl`} className="font-display text-xl font-semibold text-primary-strong">
           {t('timeline')}
         </h2>
         <ol aria-label={t('timelineLabel')} className="flex flex-col gap-2" data-testid="timeline">
@@ -215,7 +215,7 @@ export function TransmissionDetail({ id }: { id: string }) {
       </section>
 
       <section aria-labelledby={`${uid}-acks`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-acks`} className="text-lg font-semibold">
+        <h2 id={`${uid}-acks`} className="font-display text-xl font-semibold text-primary-strong">
           {t('acks')}
         </h2>
         <Table data-testid="acks">
@@ -242,7 +242,7 @@ export function TransmissionDetail({ id }: { id: string }) {
       </section>
 
       <section aria-labelledby={`${uid}-proofs`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-proofs`} className="text-lg font-semibold">
+        <h2 id={`${uid}-proofs`} className="font-display text-xl font-semibold text-primary-strong">
           {t('proofs')}
         </h2>
         <Table data-testid="proofs">
@@ -274,7 +274,7 @@ export function TransmissionDetail({ id }: { id: string }) {
           className="flex flex-col gap-3"
           data-testid="assistance"
         >
-          <h2 id={`${uid}-as`} className="text-lg font-semibold">
+          <h2 id={`${uid}-as`} className="font-display text-xl font-semibold text-primary-strong">
             {t('assistance')}
           </h2>
           <p className="text-sm">
@@ -284,7 +284,11 @@ export function TransmissionDetail({ id }: { id: string }) {
           {a.portalUrl ? (
             <p className="text-sm">
               {t('portalUrl')} :{' '}
-              <a className="underline" href={a.portalUrl} rel="noreferrer noopener">
+              <a
+                className="font-semibold text-primary-strong underline"
+                href={a.portalUrl}
+                rel="noreferrer noopener"
+              >
                 {a.portalUrl}
               </a>
             </p>
@@ -372,7 +376,7 @@ export function TransmissionDetail({ id }: { id: string }) {
 
       {open ? (
         <section aria-labelledby={`${uid}-act`} className="flex flex-col gap-4">
-          <h2 id={`${uid}-act`} className="text-lg font-semibold">
+          <h2 id={`${uid}-act`} className="font-display text-xl font-semibold text-primary-strong">
             {t('actions')}
           </h2>
           <div className="flex max-w-lg flex-col gap-1">

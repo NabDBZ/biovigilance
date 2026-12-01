@@ -62,7 +62,7 @@ export function ReportingScreen() {
       <PageHeader title={t('title')} intro={t('intro')} />
       <p className="rounded-md border border-border-strong p-3 text-sm">{t('caveat')}</p>
       <section aria-labelledby={`${id}-npv`} className="flex flex-col gap-3">
-        <h2 id={`${id}-npv`} className="text-lg font-semibold">
+        <h2 id={`${id}-npv`} className="font-display text-xl font-semibold text-primary-strong">
           {t('npvTitle')}
         </h2>
         {runs.loading ? <Loading /> : null}
@@ -121,7 +121,7 @@ export function ReportingScreen() {
         </div>
       </section>
       <section aria-labelledby={`${id}-rep`} className="flex flex-col gap-3">
-        <h2 id={`${id}-rep`} className="text-lg font-semibold">
+        <h2 id={`${id}-rep`} className="font-display text-xl font-semibold text-primary-strong">
           {t('reportsTitle')}
         </h2>
         <form onSubmit={generate} className="flex flex-wrap items-end gap-2">
@@ -149,7 +149,10 @@ export function ReportingScreen() {
               >
                 {trs(r.status)}
               </Pill>
-              <a href={m5Api.reportPdfUrl(r.id)} className="underline">
+              <a
+                href={m5Api.reportPdfUrl(r.id)}
+                className="font-semibold text-primary-strong underline"
+              >
                 {t('pdf', { period: r.period })}
               </a>
             </li>

@@ -73,7 +73,7 @@ export function ProfileScreen() {
         <Notice>{t(canManage ? 'notConfiguredManage' : 'notConfigured')}</Notice>
       ) : null}
       <section aria-labelledby={`${uid}-id`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-id`} className="text-lg font-semibold">
+        <h2 id={`${uid}-id`} className="font-display text-xl font-semibold text-primary-strong">
           {t('companyId')}
         </h2>
         <p data-testid="company-id">{p.hcCompanyId ?? t('notSet')}</p>
@@ -114,7 +114,10 @@ export function ProfileScreen() {
         {error ? <ErrorAlert error={error} /> : null}
       </section>
       <section aria-labelledby={`${uid}-contacts`} className="flex flex-col gap-2">
-        <h2 id={`${uid}-contacts`} className="text-lg font-semibold">
+        <h2
+          id={`${uid}-contacts`}
+          className="font-display text-xl font-semibold text-primary-strong"
+        >
           {t('contacts')}
         </h2>
         <Table data-testid="contacts">
