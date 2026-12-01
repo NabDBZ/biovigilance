@@ -88,7 +88,7 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
 
   if (ack) {
     return (
-      <div role="status" className="rounded border border-green-700 p-4" data-testid="intake-ack">
+      <div role="status" className="rounded border border-success p-4" data-testid="intake-ack">
         <p>{t('ack', { number: ack })}</p>
         <Button className="mt-2" onClick={() => setAck(undefined)}>
           {t('another')}
@@ -101,7 +101,7 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
       <h2 id={`${id}-title`} className="mb-2 text-xl font-semibold">
         {t('title')}
       </h2>
-      <p className="mb-4 text-sm text-slate-700">{t('intro')}</p>
+      <p className="mb-4 text-sm text-muted-foreground">{t('intro')}</p>
       <Field id={`${id}-aware`} label={t('awareAt')} hint={t('awareAtHint')}>
         <input
           id={`${id}-aware`}
@@ -113,7 +113,7 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           onChange={(e) => setAwareAt(e.target.value)}
         />
       </Field>
-      <fieldset className="mb-3 rounded border border-slate-300 p-3">
+      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
         <legend className="font-medium">{t('criteria.reporter')}</legend>
         <Field id={`${id}-rname`} label={t('reporterName')}>
           <input
@@ -139,7 +139,7 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           </select>
         </Field>
       </fieldset>
-      <fieldset className="mb-3 rounded border border-slate-300 p-3">
+      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
         <legend className="font-medium">{t('criteria.patient')}</legend>
         <Field id={`${id}-pinit`} label={t('initials')}>
           <input
@@ -173,7 +173,7 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           </select>
         </Field>
       </fieldset>
-      <fieldset className="mb-3 rounded border border-slate-300 p-3">
+      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
         <legend className="font-medium">{t('criteria.product')}</legend>
         <Field id={`${id}-prod`} label={t('product')}>
           <input
@@ -185,7 +185,7 @@ export function IntakeForm({ onSubmitted }: { onSubmitted?: () => void }) {
           />
         </Field>
       </fieldset>
-      <fieldset className="mb-3 rounded border border-slate-300 p-3">
+      <fieldset className="mb-3 rounded-lg border border-border bg-surface p-3">
         <legend className="font-medium">{t('criteria.event')}</legend>
         <Field id={`${id}-event`} label={t('event')}>
           <textarea

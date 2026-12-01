@@ -4,7 +4,32 @@
  * Composants communs des écrans de M1 : traductions à clés dynamiques, chargement, erreurs, date
  * HE, compte à rebours à la minute, valeur PII masquée et gabarit d'écran (sous-navigation).
  */
-import { Badge, DISPLAY_TIME_ZONE } from '@biovigil/ui';
+import {
+  cn,
+  controlClasses,
+  DeadlineChip,
+  DISPLAY_TIME_ZONE,
+  ICON_PROPS,
+  PageHeader,
+  SubNav,
+  type BadgeTone,
+  type DeadlineUrgency,
+} from '@biovigil/ui';
+import {
+  BookOpen,
+  ChartColumn,
+  Copy,
+  FileOutput,
+  Handshake,
+  HeartPulse,
+  Inbox,
+  LifeBuoy,
+  MailCheck,
+  OctagonAlert,
+  Settings2,
+  Upload,
+  type LucideIcon,
+} from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   useCallback,
@@ -14,7 +39,7 @@ import {
   type DependencyList,
   type ReactNode,
 } from 'react';
-import { Link } from '../../../../../i18n/navigation';
+import { Link, usePathname } from '../../../../../i18n/navigation';
 import { M1ApiError } from '../_lib/api-client';
 import { minuteCountdown } from '../_lib/countdown';
 
@@ -76,7 +101,11 @@ export function ErrorText({ error }: { error: unknown }) {
   const t = useM1T('m1.common');
   const code = error instanceof M1ApiError ? error.code : 'generic';
   return (
-    <p role="alert" className="text-red-800">
+    <p
+      role="alert"
+      className="flex items-start gap-2 rounded-md border border-danger/35 border-l-4 border-l-danger bg-danger-soft px-4 py-3 font-semibold text-danger"
+    >
+      <OctagonAlert {...ICON_PROPS} className="mt-0.5 size-5 shrink-0" />
       {t(`errors.${KNOWN_ERRORS.includes(code) ? code : 'generic'}`)}
     </p>
   );
@@ -85,7 +114,16 @@ export function ErrorText({ error }: { error: unknown }) {
 /** Zone d'état (chargement ou erreur traduite). */
 export function Status({ loading, error }: { loading: boolean; error: unknown }) {
   const t = useM1T('m1.common');
-  if (loading) return <p role="status">{t('loading')}</p>;
+  if (loading)
+    return (
+      <p role="status" className="flex items-center gap-3 py-4 text-muted-foreground">
+        <span
+          aria-hidden="true"
+          className="size-5 animate-spin rounded-full border-2 border-primary-soft border-t-primary"
+        />
+        {t('loading')}
+      </p>
+    );
   if (error) return <ErrorText error={error} />;
   return null;
 }
@@ -111,20 +149,32 @@ function useMinuteNow(): Date {
   return now;
 }
 
-/** Échéance : date HE et compte à rebours à la minute (jours, heures, minutes). */
+function urgencyOf(overdue: boolean, tone: BadgeTone): DeadlineUrgency {
+  if (overdue) return 'overdue';
+  if (tone === 'danger') return 'today';
+  if (tone === 'warning') return 'soon';
+  if (tone === 'info') return 'upcoming';
+  return 'later';
+}
+
+/** Échéance : puce (icône + compte à rebours à la minute, en clair) et date HE. */
 export function Due({ dueAt }: { dueAt: string | null | undefined }) {
   const t = useM1T('m1.common.countdown');
   const now = useMinuteNow();
-  if (!dueAt) return <span>{t('none')}</span>;
+  if (!dueAt) return <span className="text-muted-foreground">{t('none')}</span>;
   const c = minuteCountdown(dueAt, now);
   const values = { days: c.days, hours: c.hours, minutes: c.minutes };
   const label = t(c.overdue ? 'overdue' : 'remaining', values);
   return (
-    <span className="flex flex-wrap items-center gap-2" data-testid="due">
-      <DateTime iso={dueAt} />
-      <Badge tone={c.tone} className="tabular-nums" data-state={c.overdue ? 'overdue' : 'upcoming'}>
-        {label}
-      </Badge>
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-1" data-testid="due">
+      <DeadlineChip
+        urgency={urgencyOf(c.overdue, c.tone)}
+        label={label}
+        data-state={c.overdue ? 'overdue' : 'upcoming'}
+      />
+      <span className="text-sm text-muted-foreground">
+        <DateTime iso={dueAt} />
+      </span>
     </span>
   );
 }
@@ -143,37 +193,51 @@ export function PiiValue({ value }: { value: unknown }) {
   return <span data-testid="pii-clear">{String(value)}</span>;
 }
 
-/** Gabarit d'un écran de M1 (sous-navigation, titre, contenu). */
-export function PvPage({ title, children }: { title: string; children: ReactNode }) {
+const SECTIONS: [string, string, LucideIcon][] = [
+  ['/pv/intake', 'intake', Inbox],
+  ['/pv/cases', 'cases', HeartPulse],
+  ['/pv/acks', 'acks', MailCheck],
+  ['/pv/literature', 'literature', BookOpen],
+  ['/pv/duplicates', 'duplicates', Copy],
+  ['/pv/imports', 'imports', Upload],
+  ['/pv/partners', 'partners', Handshake],
+  ['/pv/exports', 'exports', FileOutput],
+  ['/pv/dashboard', 'dashboard', ChartColumn],
+  ['/pv/settings', 'settings', Settings2],
+  ['/pv/fallback', 'fallback', LifeBuoy],
+];
+
+/**
+ * Gabarit d'un écran de M1 : sous-navigation à onglets de la pharmacovigilance, en-tête de page
+ * (titre, explication en langage simple, action principale), contenu.
+ */
+export function PvPage({
+  title,
+  description,
+  actions,
+  children,
+}: {
+  title: string;
+  description?: ReactNode;
+  actions?: ReactNode;
+  children: ReactNode;
+}) {
   const t = useM1T('m1.nav');
-  const links: [string, string][] = [
-    ['/pv/intake', 'intake'],
-    ['/pv/cases', 'cases'],
-    ['/pv/acks', 'acks'],
-    ['/pv/literature', 'literature'],
-    ['/pv/duplicates', 'duplicates'],
-    ['/pv/imports', 'imports'],
-    ['/pv/partners', 'partners'],
-    ['/pv/exports', 'exports'],
-    ['/pv/dashboard', 'dashboard'],
-    ['/pv/settings', 'settings'],
-    ['/pv/fallback', 'fallback'],
-  ];
+  const pathname = usePathname();
   return (
-    <div className="mx-auto max-w-6xl">
-      <nav aria-label={t('section')} className="mb-4">
-        <ul className="flex flex-wrap gap-4">
-          {links.map(([href, key]) => (
-            <li key={href}>
-              <Link href={href} className="underline">
-                {t(key)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <h1 className="mb-4 text-2xl font-semibold">{title}</h1>
-      {children}
+    <div className="flex flex-col gap-6">
+      <SubNav
+        label={t('section')}
+        linkAs={Link}
+        items={SECTIONS.map(([href, key, Icon]) => ({
+          href,
+          label: t(key),
+          icon: <Icon {...ICON_PROPS} />,
+          current: pathname === href || pathname.startsWith(`${href}/`),
+        }))}
+      />
+      <PageHeader title={title} description={description} actions={actions} />
+      <div className="flex flex-col gap-4">{children}</div>
     </div>
   );
 }
@@ -191,13 +255,13 @@ export function Field({
   hint?: string;
 }) {
   return (
-    <div className="mb-3 flex flex-col gap-1">
-      <label htmlFor={id} className="font-medium">
+    <div className="mb-4 flex flex-col gap-1.5">
+      <label htmlFor={id} className="font-semibold">
         {label}
       </label>
       {children}
       {hint ? (
-        <p id={`${id}-hint`} className="text-sm text-slate-700">
+        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
           {hint}
         </p>
       ) : null}
@@ -206,4 +270,4 @@ export function Field({
 }
 
 /** Classe des champs de saisie. */
-export const inputClass = 'rounded border border-slate-500 px-2 py-1';
+export const inputClass = cn(controlClasses, 'w-auto');

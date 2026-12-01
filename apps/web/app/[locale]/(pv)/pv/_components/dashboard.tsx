@@ -49,7 +49,7 @@ export function DashboardScreen() {
         <p
           role="note"
           data-testid="readiness-warning"
-          className="mb-3 rounded border border-amber-700 p-2"
+          className="mb-3 rounded-lg border border-warning bg-warning-soft p-2"
         >
           {t('notReady', { missing: ready.data.missing.join(', ') })}
         </p>
