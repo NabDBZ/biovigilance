@@ -4369,6 +4369,12 @@
           "result": "not_run"
         },
         {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-020 @REQ-M1-021 récit (${locale}) : éditeur TipTap et enregistrement",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/web/tests/e2e/m1/m1.spec.ts::test::@REQ-M1-020 @REQ-M1-008 onglets du poste de travail (${locale}) : accessibilité",
           "type": "e2e",
           "executable": true,
@@ -4418,6 +4424,12 @@
           "key": "apps/api/tests/acceptance/m1/meddra.feature::Scénario: Recherche d'un LLT en français et codage dans la version active",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-020 @REQ-M1-021 récit (${locale}) : éditeur TipTap et enregistrement",
+          "type": "e2e",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -24198,6 +24210,15 @@
       "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
       "title": "@REQ-M1-017 imports de partenaires (${locale}) : rapport sans PII",
       "reqCodes": ["REQ-M1-017"]
+    },
+    {
+      "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-020 @REQ-M1-021 récit (${locale}) : éditeur TipTap et enregistrement",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m1/fin.spec.ts",
+      "title": "@REQ-M1-020 @REQ-M1-021 récit (${locale}) : éditeur TipTap et enregistrement",
+      "reqCodes": ["REQ-M1-020", "REQ-M1-021"]
     },
     {
       "key": "apps/web/tests/e2e/m1/fin.spec.ts::test::@REQ-M1-022 @REQ-M1-029 exports (${locale}) : CIOMS I et liste linéaire",

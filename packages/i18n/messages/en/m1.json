@@ -311,7 +311,8 @@
       "draft": "Propose a draft",
       "save": "Save narrative",
       "drafted": "Draft proposed from the structured fields.",
-      "saved": "Narrative saved."
+      "saved": "Narrative saved.",
+      "language": "Narrative language"
     },
     "causality": {
       "implicit": "Spontaneous case: implied causality.",

@@ -429,4 +429,22 @@ for (const locale of ['fr', 'en'] as const) {
     await page.getByRole('button', { name: t.fallback.close }).click();
     await expect(page.getByTestId('episode-report')).toContainText('1');
   });
+
+  test(`@REQ-M1-020 @REQ-M1-021 récit (${locale}) : éditeur TipTap et enregistrement`, async ({
+    page,
+    baseURL,
+  }) => {
+    await mockM1Api(page, baseURL ?? '');
+    const calls = await mockFin(page, [['PUT', '/narrative', { ok: true }]]);
+    await page.goto(`/${locale}/pv/cases/${M1_IDS.case}?tab=narrative`);
+    const en = page.getByTestId('narrative-en').locator('.ProseMirror');
+    await expect(en).toBeVisible();
+    await en.click();
+    await page.keyboard.type('SYNTH somnolence reported after the first dose.');
+    await expectNoAxeViolations(page);
+    await page.getByRole('button', { name: t.workspace.narrative.save }).click();
+    await expect
+      .poll(() => calls.some((c) => c.startsWith('PUT') && c.includes('somnolence reported')))
+      .toBe(true);
+  });
 }

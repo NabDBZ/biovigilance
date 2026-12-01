@@ -311,7 +311,8 @@
       "draft": "Proposer un brouillon",
       "save": "Enregistrer le récit",
       "drafted": "Brouillon proposé à partir des champs structurés.",
-      "saved": "Récit enregistré."
+      "saved": "Récit enregistré.",
+      "language": "Langue du récit"
     },
     "causality": {
       "implicit": "Cas spontané : causalité implicite.",
