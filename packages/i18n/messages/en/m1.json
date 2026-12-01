@@ -14,7 +14,8 @@
     "duplicates": "Duplicates",
     "imports": "Imports",
     "partners": "Licensors",
-    "exports": "Exports"
+    "exports": "Exports",
+    "settings": "Settings"
   },
   "common": {
     "loading": "Loading…",
@@ -697,5 +698,16 @@
       "ack_rejection": "ACK rejection"
     },
     "channels": "Volume by channel"
+  },
+  "settings": {
+    "title": "M1 settings",
+    "intro": "Configuration flags (prudent values until a change is approved). Read-only: any change goes through an approved change request.",
+    "caption": "M1 configuration flags",
+    "key": "Flag",
+    "value": "Current value",
+    "prudent": "Prudent value",
+    "state": "State",
+    "default": "Prudent value",
+    "changed": "Changed"
   }
 }

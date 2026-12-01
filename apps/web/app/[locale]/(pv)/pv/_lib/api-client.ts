@@ -10,6 +10,7 @@
 import { esignProofSchema, type signatureChallengeSchema } from '@biovigil/contracts';
 import {
   caseListResultSchema,
+  m1FlagsResponseSchema,
   complianceDashboardSchema,
   exportResultSchema,
   lineListingQuerySchema,
@@ -308,6 +309,7 @@ export const m1Api = {
       '/dashboards/readiness',
       z.object({ ready: z.boolean(), missing: z.array(z.string()), format: z.string() }),
     ),
+  flags: () => request('GET', '/config/flags', m1FlagsResponseSchema),
   completeReauth: (state: string, code: string) =>
     request('POST', '/esign/reauth/complete', reauthCompleteSchema, {
       base: '/api/v1/m0',

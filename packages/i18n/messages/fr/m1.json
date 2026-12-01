@@ -14,7 +14,8 @@
     "duplicates": "Doublons",
     "imports": "Imports",
     "partners": "Concédants",
-    "exports": "Exports"
+    "exports": "Exports",
+    "settings": "Paramètres"
   },
   "common": {
     "loading": "Chargement…",
@@ -697,5 +698,16 @@
       "ack_rejection": "Rejet d'ACK"
     },
     "channels": "Volume par canal"
+  },
+  "settings": {
+    "title": "Paramètres de M1",
+    "intro": "Indicateurs de configuration (valeurs prudentes tant qu'aucun changement n'est approuvé). Lecture seule : toute modification passe par une demande de changement approuvée.",
+    "caption": "Indicateurs de configuration de M1",
+    "key": "Indicateur",
+    "value": "Valeur en vigueur",
+    "prudent": "Valeur prudente",
+    "state": "État",
+    "default": "Valeur prudente",
+    "changed": "Modifié"
   }
 }

@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 300 / 320 (93.8 %)** ; par un test exécutable : 300 / 320 (93.8 %).
 - Tous REQ : couverts 322, en échec 0, Gherkin seul 0, non couverts 26 (dont 20 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1236.
+- Tests citant au moins un REQ : 1244.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -132,9 +132,9 @@
 | REQ-M1-029 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, e2e       | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-030 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-031 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-032 | confirmé    | couvert                      | 15 (12 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-032 | confirmé    | couvert                      | 23 (17 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-033 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-034 | confirmé    | couvert                      | 6 (5 exéc.)   | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-034 | confirmé    | couvert                      | 9 (7 exéc.)   | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-035 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, e2e       | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-036 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-037 | confirmé    | couvert                      | 22 (18 exéc.) | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |

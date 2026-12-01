@@ -362,4 +362,32 @@ for (const locale of ['fr', 'en'] as const) {
     await page.getByRole('button', { name: t.dashboard.apply }).click();
     await expect.poll(() => calls.some((c) => c.includes('groupBy=rule'))).toBe(true);
   });
+
+  test(`@REQ-M1-032 @REQ-M1-034 paramètres (${locale}) : indicateurs en lecture seule`, async ({
+    page,
+  }) => {
+    await mockFin(page, [
+      [
+        'GET',
+        '/config/flags',
+        {
+          flags: [
+            { key: 'm1.hc_cv_format', value: 'R2', prudentDefault: 'R2', isDefault: true },
+            {
+              key: 'm1.cv_db_import_enabled',
+              value: false,
+              prudentDefault: true,
+              isDefault: false,
+            },
+          ],
+        },
+      ],
+    ]);
+    await page.goto(`/${locale}/pv/settings`);
+    await expect(page.getByRole('heading', { level: 1, name: t.settings.title })).toBeVisible();
+    await expect(page.getByTestId('flag-row')).toHaveCount(2);
+    await expect(page.getByTestId('flag-row').nth(1)).toContainText(t.settings.changed);
+    await expect(page.getByRole('main').getByRole('button')).toHaveCount(0);
+    await expectNoAxeViolations(page);
+  });
 }

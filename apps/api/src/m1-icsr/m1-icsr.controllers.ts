@@ -19,6 +19,8 @@ import { ConnectorsController } from './intake/connectors/connectors.controller.
 import { PartnerController } from './partners/partner.controller.js';
 import { ExportController } from './exports/export.controller.js';
 import { DashboardController } from './dashboards/dashboard.controller.js';
+import { RsiController } from './rsi/rsi.controller.js';
+import { LifecycleController } from './cases/lifecycle.controller.js';
 import { MeddraController } from './meddra/meddra.controller.js';
 import { MeddraUpversionController } from './meddra/upversion/upversion.controller.js';
 import { NarrativeController } from './narrative/narrative.controller.js';
@@ -28,6 +30,8 @@ import { SubmissionController } from './submission/submission.controller.js';
 export const M1_CONTROLLERS = [
   AggregateController,
   CasesController,
+  LifecycleController,
+  RsiController,
   DashboardController,
   ExportController,
   PartnerController,
