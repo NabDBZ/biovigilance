@@ -6,9 +6,9 @@
 ## Synthèse
 
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
-- **REQ confirmés couverts par au moins un test : 300 / 320 (93.8 %)** ; par un test exécutable : 300 / 320 (93.8 %).
-- Tous REQ : couverts 322, en échec 0, Gherkin seul 0, non couverts 26 (dont 20 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1249.
+- **REQ confirmés couverts par au moins un test : 303 / 320 (94.7 %)** ; par un test exécutable : 303 / 320 (94.7 %).
+- Tous REQ : couverts 325, en échec 0, Gherkin seul 0, non couverts 23 (dont 17 sous dérogation transitoire).
+- Tests citant au moins un REQ : 1258.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -16,7 +16,7 @@
 | Module | REQ | Confirmés | À confirmer | Couverts | Gherkin seul | Non couverts | Dérogations | Confirmés avec test |
 | ------ | --- | --------- | ----------- | -------- | ------------ | ------------ | ----------- | ------------------- |
 | M0     | 66  | 62        | 4           | 49       | 0            | 17           | 16          | 74.2 %              |
-| M1     | 43  | 41        | 2           | 40       | 0            | 3            | 3           | 92.7 %              |
+| M1     | 43  | 41        | 2           | 43       | 0            | 0            | 0           | 100.0 %             |
 | M2     | 36  | 36        | 0           | 36       | 0            | 0            | 0           | 100.0 %             |
 | M3     | 23  | 22        | 1           | 23       | 0            | 0            | 0           | 100.0 %             |
 | M4     | 61  | 59        | 2           | 60       | 0            | 1            | 1           | 98.3 %              |
@@ -28,7 +28,6 @@
 ## REQ confirmés sans test
 
 - **M0** (16) : REQ-M0-001, REQ-M0-002, REQ-M0-004, REQ-M0-006, REQ-M0-007, REQ-M0-044, REQ-M0-045, REQ-M0-046, REQ-M0-049, REQ-M0-051, REQ-M0-053, REQ-M0-054, REQ-M0-055, REQ-M0-056, REQ-M0-057, REQ-M0-059
-- **M1** (3) : REQ-M1-001, REQ-M1-028, REQ-M1-042
 - **M4** (1) : REQ-M4-071
 
 ## Matrice
@@ -101,8 +100,8 @@
 | REQ-M0-064 | confirmé    | couvert                      | 7 (7 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-065 | confirmé    | couvert                      | 8 (8 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-066 | confirmé    | couvert                      | 2 (2 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
-| REQ-M1-001 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-002 | confirmé    | couvert                      | 14 (11 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-001 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-002 | confirmé    | couvert                      | 15 (12 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-003 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-004 | confirmé    | couvert                      | 8 (7 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-005 | confirmé    | couvert                      | 13 (10 exéc.) | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
@@ -128,21 +127,21 @@
 | REQ-M1-025 | confirmé    | couvert                      | 4 (3 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-026 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-027 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-028 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-028 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-029 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, e2e       | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-030 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-031 | confirmé    | couvert                      | 5 (4 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-032 | confirmé    | couvert                      | 23 (17 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-033 | confirmé    | couvert                      | 1 (1 exéc.)   | unit                  | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-032 | confirmé    | couvert                      | 24 (18 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-033 | confirmé    | couvert                      | 2 (2 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-034 | confirmé    | couvert                      | 9 (7 exéc.)   | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-035 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, e2e       | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-035 | confirmé    | couvert                      | 6 (4 exéc.)   | acceptance, e2e       | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-036 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-037 | confirmé    | couvert                      | 22 (18 exéc.) | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-038 | confirmé    | couvert                      | 2 (2 exéc.)   | unit                  | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-038 | confirmé    | couvert                      | 3 (3 exéc.)   | acceptance, unit      | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-039 | confirmé    | couvert                      | 16 (13 exéc.) | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-040 | confirmé    | couvert                      | 5 (3 exéc.)   | acceptance, e2e       | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-041 | confirmé    | couvert                      | 11 (7 exéc.)  | acceptance, e2e, unit | `M1_cas_individuels.md` (bbb93a5d)        |
-| REQ-M1-042 | confirmé    | **non couvert** (dérogation) | 0             | —                     | `M1_cas_individuels.md` (bbb93a5d)        |
+| REQ-M1-042 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M1-043 | confirmé    | couvert                      | 2 (1 exéc.)   | acceptance            | `M1_cas_individuels.md` (bbb93a5d)        |
 | REQ-M2-001 | confirmé    | couvert                      | 7 (5 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-002 | confirmé    | couvert                      | 9 (6 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
