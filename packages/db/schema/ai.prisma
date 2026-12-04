@@ -1,0 +1,88 @@
+// packages/db/schema/ai.prisma — rédaction assistée par IA (IA-01, lot L3 : sources et passages).
+// Transcription de IA-01 §5.2. Conventions : références au socle par colonne `…_id` + clé
+// étrangère SQL `*_xfk` (migration), aucune relation Prisma vers `core.prisma`. AUCUN champ PII :
+// seules des sources publiques (résumés PubMed, avis publics de Santé Canada, monographie du
+// produit) et des agrégats sans PII y sont enregistrés (IA-01 §3, §8).
+// Règles en base (migration `ia_03_sources`) :
+//   - `type` ∈ liste blanche (CHECK) ; référence d'origine obligatoire selon le type (CHECK) ;
+//   - documents, pages et passages en ajout seulement (aucune modification ni suppression
+//     physique, déclencheurs) ; idempotence par (`type`, `sha256`) (index unique) ;
+//   - décalages : `char_start` ≤ `char_end`, pages ≥ 1, `page_start` ≤ `page_end` (CHECK).
+// Écart à IA-01 §5.2 : table `ai_source_page` ajoutée (texte de chaque page, nécessaire à la
+// visionneuse pour surligner un passage par ses décalages, IA-01 §6).
+
+/// Source enregistrée (PubMed, monographie, avis public, agrégat d'instantané). Ajout seulement.
+model AiSourceDocument {
+  id                String            @id @default(uuid(7)) @db.Uuid
+  /// pubmed_abstract | pmc_oa_article | monograph | hc_public_notice | snapshot_aggregate
+  type              String
+  pmid              String?
+  doi               String?
+  /// Article M3 d'origine (titre et résumé seulement ; jamais le contact de l'auteur).
+  m3ArticleId       String?           @map("m3_article_id") @db.Uuid
+  /// Version de la monographie (RSI M1, dépôt documentaire) → document_versions.
+  documentVersionId String?           @map("document_version_id") @db.Uuid
+  /// Avis M5 : `recall:<nid>` ou `hc_announcement:<id>`.
+  m5NoticeRef       String?           @map("m5_notice_ref")
+  title             String
+  /// fr | en | autre code BCP 47 court
+  language          String            @db.VarChar(8)
+  licence           String
+  url               String?
+  /// Empreinte du contenu source (octets du PDF, ou texte canonique) : clé d'idempotence.
+  sha256            String            @db.Char(64)
+  pageCount         Int               @map("page_count")
+  /// Méthode d'extraction et version (ex. `pdfjs-dist@6.5.438;page-text-v1`).
+  extractor         String
+  retrievedAt       DateTime          @map("retrieved_at") @db.Timestamptz(6)
+  /// → users (acteur de l'ingestion ; compte de service le cas échéant)
+  createdBy         String            @map("created_by") @db.Uuid
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  pages             AiSourcePage[]
+  passages          AiSourcePassage[]
+
+  @@unique([type, sha256])
+  @@index([pmid])
+  @@index([m3ArticleId])
+  @@index([documentVersionId])
+  @@index([m5NoticeRef])
+  @@map("ai_source_document")
+}
+
+/// Texte d'une page, tel que reconstruit par l'extracteur (référence des décalages). Ajout seulement.
+model AiSourcePage {
+  id         String           @id @default(uuid(7)) @db.Uuid
+  documentId String           @map("document_id") @db.Uuid
+  document   AiSourceDocument @relation(fields: [documentId], references: [id], onDelete: Restrict)
+  /// 1 = première page
+  pageNumber Int              @map("page_number")
+  text       String
+  sha256     String           @db.Char(64)
+
+  @@unique([documentId, pageNumber])
+  @@map("ai_source_page")
+}
+
+/// Passage citable : chemin de section, pages et décalages dans le texte de la page. Ajout seulement.
+model AiSourcePassage {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  documentId  String           @map("document_id") @db.Uuid
+  document    AiSourceDocument @relation(fields: [documentId], references: [id], onDelete: Restrict)
+  /// Ordre du passage dans le document (0, 1, 2…)
+  ordinal     Int
+  /// ex. ["PART I", "WARNINGS AND PRECAUTIONS", "Hepatotoxicity"] ou ["Abstract", "Background"]
+  sectionPath String[]         @map("section_path")
+  pageStart   Int              @map("page_start")
+  pageEnd     Int              @map("page_end")
+  /// Décalage (unités UTF-16) dans le texte de `page_start`
+  charStart   Int              @map("char_start")
+  /// Décalage exclusif dans le texte de `page_end`
+  charEnd     Int              @map("char_end")
+  text        String
+  sha256      String           @db.Char(64)
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([documentId, ordinal])
+  @@index([sha256])
+  @@map("ai_source_passage")
+}

@@ -12,7 +12,7 @@ import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import fastifyMultipart from '@fastify/multipart';
 import type { ApiRouteDef, AuthzService, BiovigilModuleManifest } from '@biovigil/contracts';
-import { m0Api } from '@biovigil/contracts';
+import { aiSources, m0Api } from '@biovigil/contracts';
 import { auditApiModule } from './m0-core/audit/index.js';
 import {
   CoreModule,
@@ -59,6 +59,7 @@ import { PlatformTokensModule } from './m0-core/core.module/platform-tokens.js';
 import { PrismaSearchRecordService } from './m0-core/search-records/index.js';
 import { ESIGN_SERVICE } from './m0-core/esign/tokens.js';
 import { DOCUMENT_SERVICE } from './m0-core/documents/tokens.js';
+import { AiSourcesModule } from './ai/sources/index.js';
 
 /** Module BioVigil enregistré dans l'API. */
 export interface ApiModuleRegistration {
@@ -277,6 +278,7 @@ export class AppModule {
             ...(documents ? TEMPLATE_CATALOGUE_ROUTES : []),
             ...(documents ? IMPORT_EXTRA_ROUTES : []),
             ...modules.flatMap((m) => m.routes ?? []),
+            ...(platformTokens ? aiSources.AI_SOURCE_ROUTES : []),
           ],
           ...(options.authz ? { authz: options.authz } : {}),
           ...(options.db ? { db: options.db } : {}),
@@ -336,6 +338,8 @@ export class AppModule {
           : []),
         ...(tasksModule ? [tasksModule] : []),
         ...(platformTokens ? [platformTokens] : []),
+        // Sources IA (IA-01 L3) : inertes tant que `ai.asr_drafting.enabled` est faux.
+        ...(platformTokens && options.db ? [AiSourcesModule.forRoot({ db: options.db })] : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),
       ],

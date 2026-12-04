@@ -17,11 +17,11 @@ import {
 const schemaSource = readFileSync(path.join(PKG_DIR, 'schema', 'core.prisma'), 'utf8');
 
 describe('core.prisma (statique)', () => {
-  it('contient core.prisma et seulement des fichiers de modules préfixés m<n> (03 §8.1)', () => {
+  it('contient core.prisma et seulement des fichiers de modules préfixés m<n> ou ai (03 §8.1, IA-01 §5.2)', () => {
     const files = readdirSync(path.join(PKG_DIR, 'schema')).sort();
     expect(files).toContain('core.prisma');
     for (const f of files.filter((n) => n !== 'core.prisma')) {
-      expect(f, f).toMatch(/^m\d[\w-]*\.prisma$/);
+      expect(f, f).toMatch(/^(m\d[\w-]*|ai)\.prisma$/);
     }
   });
 
@@ -53,13 +53,13 @@ describe('core.prisma (statique)', () => {
     expect(schemaSource).toMatch(/enum SubmissionStatus \{/);
   });
 
-  it('commence par 0001_core ; les migrations des lots suivent `<horodatage>_m<n>_<lot>_<slug>`', () => {
+  it('commence par 0001_core ; les migrations des lots suivent `<horodatage>_m<n>|ia_<lot>_<slug>`', () => {
     const dirs = readdirSync(path.join(PKG_DIR, 'migrations'), { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((d) => d.name)
       .sort();
     expect(dirs[0]).toBe('0001_core');
-    for (const d of dirs.slice(1)) expect(d, d).toMatch(/^\d{14}_m\d_\d{2}[a-z]?_[a-z0-9_]+$/);
+    for (const d of dirs.slice(1)) expect(d, d).toMatch(/^\d{14}_(m\d|ia)_\d{2}[a-z]?_[a-z0-9_]+$/);
     expect(dirs).toContain('20261129020000_m0_24_signed_version_immutable');
   });
 });

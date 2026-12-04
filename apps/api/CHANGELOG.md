@@ -1,5 +1,15 @@
 # Changelog — @biovigil/api
 
+## Non publié — [IA] IA-01 L3 sources et passages (2026-12-04)
+
+- `ai/sources/` : extraction PDF → texte par page avec lignes et décalages (`pdfjs-dist` 6.5.438,
+  Apache-2.0, règle `page-text-v1`) ; découpe des monographies par titres (ancien format, format
+  numéroté 1 à 16, FR/EN, repli sur la table des matières ; titres dans `config/sources.config.ts`) ;
+  découpe des résumés PubMed (rubriques ou paragraphes) et des avis M5 (paragraphes) ; service
+  d'ingestion idempotent par sha256, audité, derrière `ai.asr_drafting.enabled` (prudent : faux) ;
+  routes de lecture `GET /api/v1/m2/ai/sources/{id}/passages` et `/passages/{id}`.
+- `app.module.ts` : montage de `AiSourcesModule` avec les jetons du socle.
+
 ## Non publié — Finitions M0 (2026-12-01)
 
 - M0-53 `m0-core/privacy` : signaux Loi 25, avis du responsable, gouvernance des règles de conservation (`PRIVACY_INCIDENT_REGISTER`), inventaire des PII et des flux, index aveugles.
