@@ -643,7 +643,9 @@
       "qa_done": "QA faite"
     },
     "steps": {
-      "label": "Étapes de la relecture d’une section"
+      "label": "Étapes de la relecture d’une section",
+      "srCompleted": "terminée",
+      "srCurrent": "étape en cours"
     },
     "section": "Section {number}",
     "sources": {
@@ -678,7 +680,8 @@
         "running": "Rédaction en cours",
         "completed": "Brouillon prêt : relisez les suggestions dans l’éditeur",
         "failed": "La rédaction n’a pas pu aboutir. Réessayez ; si le problème persiste, contactez le soutien."
-      }
+      },
+      "row": "Section {number} : {state}"
     },
     "sections": {
       "title": "Sections rédigées par l’assistant",
@@ -751,6 +754,8 @@
     },
     "errors": {
       "generic": "L’action n’a pas abouti. Réessayez ; si le problème persiste, contactez le soutien."
-    }
+    },
+    "close": "Fermer",
+    "unavailable": "L’assistant de rédaction n’est pas activé pour votre compte."
   }
 }

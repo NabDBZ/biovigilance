@@ -4,6 +4,7 @@ import type { DocumentVersionStatus } from '@biovigil/contracts';
 import type { JSONContent } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import type { CitationAttrs } from '../citation.js';
 import { createEditorExtensions } from '../extensions.js';
 import {
   TRACK_CHANGES_SKIP_META,
@@ -52,6 +53,15 @@ export interface DocumentEditorProps {
     };
     formatAt: (iso: string) => string;
   };
+  /**
+   * Appels de citation de l'assistant IA (IA-01 lots L5 à L7) : `onOpen` ouvre la visionneuse de
+   * sources au clic, à Entrée ou à Espace ; `locale` choisit la langue des noms accessibles.
+   * Lu au montage (présence de `onOpen`) ; la fonction la plus récente est toujours appelée.
+   */
+  citation?: {
+    onOpen?: (attrs: CitationAttrs) => void;
+    locale?: 'fr' | 'en';
+  };
 }
 
 function keysInDoc(doc: JSONContent | undefined, acc = new Set<string>()): Set<string> {
@@ -76,6 +86,7 @@ export function DocumentEditor({
   toolbarIcons,
   onChange,
   suggestions,
+  citation,
 }: DocumentEditorProps) {
   const id = useId();
   const editable = isEditableStatus(status);
@@ -88,11 +99,19 @@ export function DocumentEditor({
   fieldsRef.current = fields;
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
+  const citationRef = useRef(citation);
+  citationRef.current = citation;
   const [docKeys, setDocKeys] = useState(() => [...keysInDoc(content)].sort());
 
   const extensions = useMemo(
     () =>
       createEditorExtensions({
+        citation: {
+          locale: citationRef.current?.locale ?? 'fr',
+          ...(citationRef.current?.onOpen
+            ? { onOpen: (attrs: CitationAttrs) => citationRef.current?.onOpen?.(attrs) }
+            : {}),
+        },
         trackChanges: {
           enabled: suggestions?.enabled ?? false,
           author: suggestions?.author ?? { id: 'unknown', name: '' },

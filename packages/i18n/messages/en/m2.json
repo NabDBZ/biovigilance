@@ -643,7 +643,9 @@
       "qa_done": "QA done"
     },
     "steps": {
-      "label": "Review steps of a section"
+      "label": "Review steps of a section",
+      "srCompleted": "completed",
+      "srCurrent": "current step"
     },
     "section": "Section {number}",
     "sources": {
@@ -678,7 +680,8 @@
         "running": "Drafting in progress",
         "completed": "Draft ready: review the suggestions in the editor",
         "failed": "Drafting could not be completed. Try again; if the problem persists, contact support."
-      }
+      },
+      "row": "Section {number}: {state}"
     },
     "sections": {
       "title": "Sections drafted by the assistant",
@@ -751,6 +754,8 @@
     },
     "errors": {
       "generic": "The action did not complete. Try again; if the problem persists, contact support."
-    }
+    },
+    "close": "Close",
+    "unavailable": "The drafting assistant is not enabled for your account."
   }
 }
