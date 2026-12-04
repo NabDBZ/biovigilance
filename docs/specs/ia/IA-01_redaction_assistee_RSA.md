@@ -236,6 +236,11 @@ Pour chaque section « IA » du §2 :
    (suivi des modifications existant, auteur système « Assistant IA ») portant une **marque `citation`** (nouvelle
    extension) avec `passageId`, `sourceDocumentId`, `quote`, `sha256`. La bibliographie (annexe 7) est recalculée à
    partir des citations PubMed présentes dans le document, au format Vancouver.
+   **Rendu final (décision de l'utilisateur, 2026-12-04)** : dans le DOCX et le PDF/A, seules les
+   citations d'articles (`pubmed_abstract`, `pmc_oa_article`) sont rendues, en `(n)` comme dans le
+   RSA modèle, numérotées comme l'annexe 7. Les citations de monographie, d'avis de Santé Canada et
+   de données internes restent dans le document BioVigil (éditeur, visionneuse) mais sont **omises**
+   du rendu, sans espace ni ponctuation orpheline. Les attributs internes ne sortent jamais.
 
 ### 5.4 Exécution
 

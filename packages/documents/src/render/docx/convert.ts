@@ -23,11 +23,7 @@ import {
   type NumberingDefinition,
   type ParagraphChild,
 } from 'docx';
-import {
-  citationAttrsSchema,
-  isBibliographicSourceType,
-  unbracketLabel,
-} from '../../editor/core/citation.js';
+import { citationAttrsSchema, isBibliographicSourceType } from '../../editor/core/citation.js';
 import { BIOMED_MONO_FONT, BIOMED_TABLE_HEADER_FILL } from './biomed-styles.js';
 import { resolveMergeValue, type MergeSnapshot } from './merge-values.js';
 import { MARK_TYPES, type TiptapMark, type TiptapNode } from './tiptap-json.js';
@@ -141,7 +137,7 @@ function formatFromMarks(marks: readonly TiptapMark[] | undefined): {
         break;
       }
       default:
-        // commentAnchor : aucun effet ; citation : texte de l'appel (voir `convertInline`).
+        // commentAnchor : aucun effet ; citation : appel résolu par `resolveCitationCalls`.
         break;
     }
   }
@@ -154,23 +150,60 @@ function wrapLink(runs: ParagraphChild[], href: string | undefined): ParagraphCh
 }
 
 /**
- * Texte d'un appel de citation : `(n)` pour un article (numéro de la bibliographie), `(PM §…)`
- * pour les autres sources ; les attributs (`passageId`, `quote`, `sha256`…) ne sortent jamais.
+ * Texte d'un appel de citation dans le rapport final (décision du 2026-12-04, IA-01 §5.3 point 5) :
+ * `(n)` pour un article (`pubmed_abstract`, `pmc_oa_article`, numéro de l'annexe 7) ; `null` pour
+ * toute autre source (monographie, avis de Santé Canada, données internes) ou une marque non
+ * conforme, que le rendu **omet**. Les attributs (`passageId`, `quote`, `sha256`…) ne sortent jamais.
  */
-export function citationCallText(
-  mark: TiptapMark,
-  fallback: string,
-  citations: CitationRendering,
-): string {
-  const [open, close] = citations.style === 'brackets' ? ['[', ']'] : ['(', ')'];
+export function citationCallText(mark: TiptapMark, citations: CitationRendering): string | null {
   const parsed = citationAttrsSchema.safeParse(mark.attrs ?? {});
-  if (!parsed.success) return `${open}${unbracketLabel(fallback.trim())}${close}`;
-  const a = parsed.data;
-  const number =
-    isBibliographicSourceType(a.sourceType) && a.sourceDocumentId
-      ? citations.numbers.get(a.sourceDocumentId)
-      : undefined;
-  return `${open}${number !== undefined ? String(number) : unbracketLabel(a.label)}${close}`;
+  if (!parsed.success || !isBibliographicSourceType(parsed.data.sourceType)) return null;
+  const id = parsed.data.sourceDocumentId;
+  const number = id ? citations.numbers.get(id) : undefined;
+  if (number === undefined) return null;
+  const [open, close] = citations.style === 'brackets' ? ['[', ']'] : ['(', ')'];
+  return `${open}${number}${close}`;
+}
+
+const citationMarkOf = (n: TiptapNode) => n.marks?.find((m) => m.type === 'citation');
+
+/**
+ * Nœuds en ligne du rendu final : appels de citation résolus en texte, appels omis retirés sans
+ * laisser d'espace orphelin (l'espace qui les précède disparaît quand ils sont suivis d'une
+ * ponctuation, d'un espace ou de la fin du bloc).
+ */
+export function resolveCitationCalls(
+  nodes: readonly TiptapNode[],
+  citations: CitationRendering,
+): TiptapNode[] {
+  const out: TiptapNode[] = [];
+  let pendingTrim = false;
+  const trimLast = () => {
+    const last = out[out.length - 1];
+    if (last?.type !== 'text') return;
+    const text = (last.text ?? '').replace(/\s+$/, '');
+    if (text) out[out.length - 1] = { ...last, text };
+    else out.pop();
+  };
+  for (const node of nodes) {
+    const mark = node.type === 'text' ? citationMarkOf(node) : undefined;
+    if (mark) {
+      const text = citationCallText(mark, citations);
+      if (text === null) {
+        pendingTrim = true;
+        continue;
+      }
+      out.push({ ...node, text });
+    } else {
+      if (pendingTrim && (node.type !== 'text' || /^[\s.,;:!?…)\]]/.test(node.text ?? ''))) {
+        trimLast();
+      }
+      out.push(node);
+    }
+    pendingTrim = false;
+  }
+  if (pendingTrim) trimLast();
+  return out;
 }
 
 /** Convertit les nœuds en ligne d'un bloc. */
@@ -180,14 +213,11 @@ export function convertInline(
   base: RunFormat = {},
 ): ParagraphChild[] {
   const out: ParagraphChild[] = [];
-  for (const node of nodes ?? []) {
+  for (const node of resolveCitationCalls(nodes ?? [], ctx.citations)) {
     switch (node.type) {
       case 'text': {
         const { format, href } = formatFromMarks(node.marks);
-        const citation = node.marks?.find((m) => m.type === 'citation');
-        const text = citation
-          ? citationCallText(citation, node.text ?? '', ctx.citations)
-          : (node.text ?? '');
+        const text = node.text ?? '';
         out.push(
           ...wrapLink(
             [

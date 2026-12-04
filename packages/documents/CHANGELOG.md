@@ -2,6 +2,13 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — IA L5b Rendu final des citations (2026-12-04)
+
+- Décision de l'utilisateur (IA-01 §5.3 point 5) : le DOCX et le PDF/A ne rendent que les appels
+  d'articles (`pubmed_abstract`, `pmc_oa_article`), en `(n)` ; les citations de monographie, d'avis
+  de Santé Canada et de données internes sont omises sans espace ni ponctuation orpheline
+  (`resolveCitationCalls`). `citationCallText(mark, citations)` renvoie `null` pour un appel omis.
+
 ## Non publié — IA L5 Citations, injection du brouillon IA, annexe 7 (2026-12-04)
 
 - Marque TipTap `citation` (`editor/core/citation.ts`) : attributs `passageId`,
@@ -18,7 +25,8 @@ passages, author, options?)` (fonction pure, suggestions d'insertion « Assistan
   `applyBibliography` / `buildBibliography` / `formatVancouver` / `citationNumbering` /
   `renumberCitations` (annexe 7, Vancouver, ordre de première citation).
 - Rendu DOCX (et PDF/A, qui part du DOCX) : appels rendus en texte `(1)` (ou `[1]`,
-  `citationStyle`), numérotés comme l'annexe 7 ; aucun attribut interne dans le fichier.
+  `citationStyle`), numérotés comme l'annexe 7 ; aucun attribut interne dans le fichier
+  (précisé par L5b : seuls les articles sont rendus).
 
 ## Non publié — IA L1 Gabarit `TPL-M2-ASR-HC` (2026-12-04)
 
