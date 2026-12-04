@@ -40,6 +40,7 @@ enum M2ReportFormat {
   non_standard
   semiannual_pair
   licensor_pbrer_with_ca_addendum
+  hc_asr // IA-01 §2 : RSA au format Santé Canada de Biomed (TPL-M2-ASR-HC)
 }
 
 enum M2ReportStatus {

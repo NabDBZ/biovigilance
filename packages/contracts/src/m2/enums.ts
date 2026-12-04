@@ -48,6 +48,8 @@ export const M2_REPORT_FORMATS = [
   'non_standard',
   'semiannual_pair',
   'licensor_pbrer_with_ca_addendum',
+  /** RSA au format Santé Canada de Biomed (`TPL-M2-ASR-HC`, IA-01 §2 ; demande 2026-12-04-ia-l1). */
+  'hc_asr',
 ] as const;
 /** Valeur de `M2ReportFormat`. */
 export type M2ReportFormat = (typeof M2_REPORT_FORMATS)[number];

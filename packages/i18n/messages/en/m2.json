@@ -430,6 +430,15 @@
     "qhp_roles": "Roles acting as qualified health professional",
     "cvdb_enabled": "Disproportionality analysis on the Canada Vigilance database",
     "detection_disproportionality_enabled": "PRR and ROR calculation for signal detection",
-    "foreign_awareness_includes_third_party": "Awareness by an appointed third party starts the clock for a foreign action"
+    "foreign_awareness_includes_third_party": "Awareness by an appointed third party starts the clock for a foreign action",
+    "ai_asr_drafting_enabled": "AI-assisted drafting of the Annual Summary Report (ASR)",
+    "ai_provider": "Language model provider (disabled, fake provider, Bedrock, self-hosted)",
+    "ai_model_id": "Language model identifier",
+    "ai_bedrock_region": "Cloud provider region of the model",
+    "ai_bedrock_inference_profile": "Model inference profile",
+    "ai_provider_organization_id": "Model provider organization (control of transfers outside Québec)",
+    "ai_tokens_max_per_report": "Token cap per report",
+    "ai_tokens_max_per_month": "Monthly token cap",
+    "ai_verifier_max_rejected_sentence_ratio": "Maximum share of rejected sentences before a section is drafted manually"
   }
 }

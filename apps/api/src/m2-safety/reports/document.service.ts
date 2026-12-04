@@ -1,6 +1,6 @@
 /**
  * Document d'un rapport (lot M2-07 ; M2 §3.1 étape 6, §10) : génération à partir d'un gabarit
- * (`TPL-M2-ASR-CA`, addenda canadien ou `TPL-M2-IRSR-CA`) et du dernier instantané, création dans
+ * (`TPL-M2-ASR-CA`, addenda canadien, `TPL-M2-ASR-HC` ou `TPL-M2-IRSR-CA`) et du dernier instantané, création dans
  * le dépôt documentaire de M0 (`DocumentService.create`, source `generated`, éditeur TipTap) avec
  * le plan de signatures du §3.1 étape 8 (`authored` pv_specialist, `reviewed` medical_reviewer,
  * `approved` pv_head), rattachement au rapport et passage `compiled` → `drafting`.
@@ -40,6 +40,8 @@ import {
 /** Gabarits permis par type et format de rapport. */
 export function allowedTemplates(r: Pick<ReportRecord, 'type' | 'format'>): M2ReportTemplateCode[] {
   if (r.type === 'irsr') return ['TPL-M2-IRSR-CA'];
+  // RSA au format Santé Canada de Biomed (IA-01 §2).
+  if (r.format === 'hc_asr') return ['TPL-M2-ASR-HC'];
   return r.format === 'licensor_pbrer_with_ca_addendum'
     ? ['TPL-M2-ASR-CA-ADDENDUM', 'TPL-M2-ASR-CA']
     : ['TPL-M2-ASR-CA'];

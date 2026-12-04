@@ -28,6 +28,7 @@ const TASK_TYPES = [
   'm2.hc_request.obtain_due_date',
   'm2.hc_request.respond_hearing',
   'm2.hc_request.escalation',
+  'm2.ai_draft_review',
   'm3.manual_import',
   'm4.recall.follow_up',
   'm4.stakeholder.notify',

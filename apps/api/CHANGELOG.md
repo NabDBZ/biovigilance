@@ -1,5 +1,11 @@
 # Changelog — @biovigil/api
 
+## Non publié — IA L1 RSA au format Santé Canada (2026-12-04)
+
+- M2 : gabarit `TPL-M2-ASR-HC` ajouté à `M2_REPORT_TEMPLATES` ; `allowedTemplates` : format
+  `hc_asr` → `TPL-M2-ASR-HC`. Champs `company.*` et `product.*` (sources facultatives
+  `MergeSources.company`, `.product`) ; `fillTemplate` applique `attrs.fallback` d'un champ.
+
 ## Non publié — Finitions M0 (2026-12-01)
 
 - M0-53 `m0-core/privacy` : signaux Loi 25, avis du responsable, gouvernance des règles de conservation (`PRIVACY_INCIDENT_REGISTER`), inventaire des PII et des flux, index aveugles.

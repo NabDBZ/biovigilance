@@ -142,3 +142,19 @@
 | QO-87 | Motifs en texte libre dans `core.user.deactivated` et `core.signature.invalidated` : risque de PII | M0 §8.1 | Limités à 500 caractères ; remplacement par un code de motif proposé | M0-05 |
 | QO-88 | Symbole RSD de la testostérone (annexe 2 partie 3) dans le référentiel | M0-04 seed ; M5 | « C » provisoire, à valider par `qp_rsd` | M0-04, M5 |
 | QO-89 | Invalidation d'une signature d'instantané d'entité (M1, M2) : permise ? | M0 §5.2 | Refusée | M0-25 |
+
+## 11. Rédaction assistée par IA du RSA (IA-01, 2026-12-04)
+
+Spec `ia/IA-01_redaction_assistee_RSA.md` §11 (D1 décidée : option A, Bedrock, données publiques seulement, aucun appel réel). Indicateur `ai.asr_drafting.enabled = false` (propriétaire `qa`) ; paramètres `ai.*` de `@biovigil/contracts/ai` (lot L1).
+
+| ID | Question | Sources | Valeur prudente appliquée | Module / lot |
+|---|---|---|---|---|
+| QO-IA-01 | Confirmer sur les pages officielles AWS : régions Bedrock d'Ergo (Canada ?), identifiant du modèle et profils d'inférence, licence exacte, sortie structurée, format de requête, prix | IA-01 §4.1 | Flag désactivé ; `ai.provider = disabled` ; modèle, région et profil vides ; `FakeProvider` en CI ; adaptateur Bedrock « non configuré » | IA L1, L2 |
+| QO-IA-02 | Option A (Bedrock, public seulement) acceptable pour la conformité et la Loi 25 ? EFVP requise même sans PII ? | IA-01 §4.2 ; `01` §8 ; INT-01 | Aucun appel réel ; organisation du fournisseur vide (`ai.provider_organization_id`) = refus de `OutboundGuard` | IA L0, L2 ; M7 |
+| QO-IA-03 | Les résumés de cas publiés (âge, sexe d'un patient dans un article) sont-ils traités comme PII ? | IA-01 §3 ; REQ-M3-021 | Traités comme PII : seuls titre et résumé ; un passage qui contient un âge ou des initiales de patient est refusé par `OutboundGuard` | IA L2, L3 |
+| QO-IA-04 | Monographie : uniquement la RSI interne (M1), ou aussi téléchargement depuis la BDPP ? | IA-01 §1, D3 | RSI interne seulement | IA L3 |
+| QO-IA-05 | Sources québécoises (INESSS, etc.) attendues dans le RSA ? | IA-01 §3 | Aucune | IA L3 |
+| QO-IA-06 | Seuil de phrases rejetées par le vérificateur avant « rédaction manuelle » de la section | IA-01 §5.3 | 20 % (`ai.verifier.max_rejected_sentence_ratio = 0.2`) | IA L1, L4 |
+| QO-IA-07 | Mention « assistance IA » : seulement dans le manifeste de signature, ou aussi dans le rapport remis à Santé Canada ? | IA-01 §7 | Manifeste seulement ; décision RA | IA L7 |
+| QO-IA-08 | Plafond de coût (jetons) par rapport et par mois | IA-01 §8 | 0 (`ai.tokens.max_per_report = 0`, `ai.tokens.max_per_month = 0`) : aucun appel réel | IA L1, L2 |
+| QO-IA-09 | DDD (OMS) : utilisation de l'index ATC/DDD permise et source officielle ? | IA-01 §2 ; QO-82 | Valeur saisie par l'utilisateur avec sa source | IA L4 ; M2 |

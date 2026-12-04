@@ -2,6 +2,14 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — IA L1 Gabarit `TPL-M2-ASR-HC` (2026-12-04)
+
+- Gabarit `templates/m2/asr/TPL-M2-ASR-HC.{fr,en}.json` : RSA au format Santé Canada de Biomed
+  (IA-01 §2), en-tête et page de titre en champs fusionnés, sections 1 à 9 (6.1 à 6.7, 7.1), revue
+  du rapport, annexes 1 à 7 ; chaque section porte `attrs.sectionId` (`asr.6.5`…).
+- Éditeur : attribut global `sectionId` sur `heading` et `paragraph` (extension `SectionId`,
+  `SECTION_ID_PATTERN`), conservé à l'édition, sans effet sur le DOCX.
+
 ## Non publié — Barre d'outils de l'éditeur regroupée (refonte visuelle phase 2)
 
 - `TOOLBAR_GROUPS` (texte, titres, listes, tableau, insertion, historique), `TOOLBAR_SHORTCUTS`

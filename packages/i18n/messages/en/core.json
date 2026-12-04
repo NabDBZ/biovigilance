@@ -966,7 +966,8 @@
       "m6_fax_send_manual": "Send by fax (manual)",
       "m6_portal_record_proof": "Record the portal filing proof",
       "m6_fda_contact_esg_helpdesk": "Contact the FDA ESG help desk",
-      "m6_cesg_contact_hc": "Contact Health Canada (CESG)"
+      "m6_cesg_contact_hc": "Contact Health Canada (CESG)",
+      "m2_ai_draft_review": "Review the AI assistant draft (ASR)"
     },
     "actions": {
       "claim": "Take",
