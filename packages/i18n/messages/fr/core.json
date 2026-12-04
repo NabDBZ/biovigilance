@@ -227,6 +227,7 @@
       "watermark": "BROUILLON — NON APPROUVÉ"
     },
     "errors": {
+      "invalidCitation": "Une citation du document ne correspond à aucun passage enregistré, ou son empreinte ne concorde pas.",
       "invalidContent": "Le contenu du document n'est pas un document TipTap valide.",
       "unsupportedNode": "Le document contient un élément que l'export DOCX ne sait pas rendre.",
       "unresolvedMergeField": "Un champ fusionné n'est pas résolu dans l'instantané de la version.",

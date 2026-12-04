@@ -295,6 +295,22 @@
   color: var(--color-warning, #92400e);
 }
 
+/* Appel de citation de l'assistant IA (IA-01 lot L5) : souligné en pointillé et curseur, pas
+   seulement une couleur (WCAG 1.4.1) ; contour de focus visible au clavier (WCAG 2.4.7). */
+.bv-citation {
+  color: var(--color-primary-strong, #1e3a8a);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bv-citation:focus-visible {
+  outline: 3px solid var(--color-focus, #1d4ed8);
+  outline-offset: 2px;
+  border-radius: 0.125rem;
+}
+
 .bv-merge-field.ProseMirror-selectednode {
   outline: 3px solid var(--color-focus, #1d4ed8);
 }

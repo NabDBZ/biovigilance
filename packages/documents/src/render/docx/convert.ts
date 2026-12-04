@@ -23,6 +23,11 @@ import {
   type NumberingDefinition,
   type ParagraphChild,
 } from 'docx';
+import {
+  citationAttrsSchema,
+  isBibliographicSourceType,
+  unbracketLabel,
+} from '../../editor/core/citation.js';
 import { BIOMED_MONO_FONT, BIOMED_TABLE_HEADER_FILL } from './biomed-styles.js';
 import { resolveMergeValue, type MergeSnapshot } from './merge-values.js';
 import { MARK_TYPES, type TiptapMark, type TiptapNode } from './tiptap-json.js';
@@ -46,8 +51,20 @@ function levels(kind: 'bullet' | 'ordered', start = 1): ILevelsOptions[] {
   }));
 }
 
+/** Forme des appels de citation dans le document final : `(1)` (RSA modèle) ou `[1]`. */
+export type CitationStyle = 'parentheses' | 'brackets';
+
+/** Rendu des appels de citation (IA-01 lot L5). */
+export interface CitationRendering {
+  style: CitationStyle;
+  /** Numéro de chaque source d'article (`citationNumbering`, ordre de première citation). */
+  numbers: ReadonlyMap<string, number>;
+}
+
 /** Contexte de conversion d'un document. */
 export interface ConvertContext {
+  /** Appels de citation : texte seulement, jamais les attributs internes. */
+  citations: CitationRendering;
   status: DocumentVersionStatus;
   mergeSnapshot?: MergeSnapshot;
   /** Définitions de numérotation utilisées (puces, décimales, départs particuliers). */
@@ -62,8 +79,10 @@ export interface ConvertContext {
 export function createConvertContext(
   status: DocumentVersionStatus,
   mergeSnapshot?: MergeSnapshot,
+  citations: CitationRendering = { style: 'parentheses', numbers: new Map() },
 ): ConvertContext {
   return {
+    citations,
     status,
     ...(mergeSnapshot ? { mergeSnapshot } : {}),
     numbering: new Map([
@@ -122,7 +141,7 @@ function formatFromMarks(marks: readonly TiptapMark[] | undefined): {
         break;
       }
       default:
-        // commentAnchor : aucun effet sur le rendu.
+        // commentAnchor : aucun effet ; citation : texte de l'appel (voir `convertInline`).
         break;
     }
   }
@@ -132,6 +151,26 @@ function formatFromMarks(marks: readonly TiptapMark[] | undefined): {
 function wrapLink(runs: ParagraphChild[], href: string | undefined): ParagraphChild[] {
   if (!href) return runs;
   return [new ExternalHyperlink({ link: href, children: runs as TextRun[] })];
+}
+
+/**
+ * Texte d'un appel de citation : `(n)` pour un article (numéro de la bibliographie), `(PM §…)`
+ * pour les autres sources ; les attributs (`passageId`, `quote`, `sha256`…) ne sortent jamais.
+ */
+export function citationCallText(
+  mark: TiptapMark,
+  fallback: string,
+  citations: CitationRendering,
+): string {
+  const [open, close] = citations.style === 'brackets' ? ['[', ']'] : ['(', ')'];
+  const parsed = citationAttrsSchema.safeParse(mark.attrs ?? {});
+  if (!parsed.success) return `${open}${unbracketLabel(fallback.trim())}${close}`;
+  const a = parsed.data;
+  const number =
+    isBibliographicSourceType(a.sourceType) && a.sourceDocumentId
+      ? citations.numbers.get(a.sourceDocumentId)
+      : undefined;
+  return `${open}${number !== undefined ? String(number) : unbracketLabel(a.label)}${close}`;
 }
 
 /** Convertit les nœuds en ligne d'un bloc. */
@@ -145,6 +184,10 @@ export function convertInline(
     switch (node.type) {
       case 'text': {
         const { format, href } = formatFromMarks(node.marks);
+        const citation = node.marks?.find((m) => m.type === 'citation');
+        const text = citation
+          ? citationCallText(citation, node.text ?? '', ctx.citations)
+          : (node.text ?? '');
         out.push(
           ...wrapLink(
             [
@@ -152,7 +195,7 @@ export function convertInline(
                 ...base,
                 ...format,
                 ...(href ? { style: 'Hyperlink' } : {}),
-                text: node.text ?? '',
+                text,
               }),
             ],
             href,
