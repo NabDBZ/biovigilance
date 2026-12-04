@@ -443,7 +443,7 @@ export function PageTextView({
     .find((p) => pageHighlightRange(passage, p.pageNumber, p.text.length) !== null)?.pageNumber;
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <h3 id={headingId} className="text-lg font-semibold text-primary-strong">
         {t('passage_heading')}
       </h3>
@@ -492,7 +492,7 @@ export function PageTextView({
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }
 

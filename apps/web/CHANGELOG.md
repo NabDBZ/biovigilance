@@ -1,5 +1,16 @@
 # Changelog — @biovigil/web
 
+## Non publié — IA-01 L6 : visionneuse de sources et panneau Sources
+
+- `m2/_components/ai-sources/` : `AiSourcesPanel` (citations groupées Littérature, Monographie,
+  Santé Canada, Données internes, avec comptes), `AiSourceViewer` (dialogue modal : PDF pdf.js
+  `pdfjs-dist@6.5.438` à la page exacte, passage surligné par les décalages, navigation et zoom ;
+  résumé PubMed avec mention NCBI ; avis de Santé Canada ; donnée interne), fil de section,
+  contrôle d'intégrité (« Extrait vérifié » / « Source modifiée depuis la rédaction »),
+  `useCitationOpener()` pour la marque `citation`.
+- Démonstration isolée `/m2/ai/sources-demo` (données fictives « Velquorastat ») ; tests unitaires,
+  axe (jsdom) et e2e Playwright (PDF fictif servi par une route simulée).
+
 ## Non publié — Refonte visuelle (phase 2) « L'Officine lumineuse »
 
 - Accueil : widgets en cartes iconifiées (échéances en clair, documents à signer, notifications,
