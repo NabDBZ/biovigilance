@@ -2,10 +2,17 @@
  * Page de signatures (manifestation, M0 §10.4 ; gabarit `TPL-CORE-SIGPAGE` ; REQ-M0-031) : pour
  * chaque signature valide, nom imprimé et titre, signification (énoncé dans la langue du
  * document), date et heure en heure de l'Est avec le décalage UTC, identifiant de signature, puis,
- * sous la ligne du signataire, la raison de la signature si elle existe (ex. mention « Rédaction
- * assistée par IA », IA-01 §7, QO-IA-07), précédée de son libellé dans la langue du document ; en
- * bas, le hachage SHA-256 de la version. Le PDF n'est pas une signature en soi : le lien probant
- * est l'enregistrement `Signature` et le hachage (REQ-M0-027 ; QO-77 : PAdES désactivé).
+ * sous la ligne du signataire, la raison de la signature si elle existe, précédée de son libellé
+ * dans la langue du document ; en bas, le hachage SHA-256 de la version.
+ *
+ * Une raison marquée `reasonRecordOnly` n'est **jamais** reproduite : elle reste inscrite à
+ * l'enregistrement de signature (lien indissociable, piste d'audit, écrans internes de BioVigil)
+ * mais ne sort pas dans le DOCX ni dans le PDF/A. C'est le cas de la mention « Rédaction assistée
+ * par IA » (IA-01 §7, REQ-IA-012) : décision QO-IA-07 du 2026-12-04, la mention ne figure pas dans
+ * le rapport remis à Santé Canada. Le tri se fait sur cette marque structurée, jamais sur le texte.
+ *
+ * Le PDF n'est pas une signature en soi : le lien probant est l'enregistrement `Signature` et le
+ * hachage (REQ-M0-027 ; QO-77 : PAdES désactivé).
  *
  * La page est ajoutée au contenu TipTap figé **avant** la conversion : elle est rendue dans le
  * même DOCX puis dans le même PDF/A (polices incorporées), sans retouche du PDF produit.
@@ -86,7 +93,8 @@ export function signaturePageNodes(input: SignaturePageInput): TiptapNode[] {
         cell(false, s.id),
       ],
     };
-    const reason = s.reason?.trim();
+    // Raison réservée à l'enregistrement (QO-IA-07) : jamais rendue.
+    const reason = s.reasonRecordOnly ? undefined : s.reason?.trim();
     if (!reason) return [signer];
     // Texte enregistré avec la signature, reproduit tel quel (lien indissociable) ; seul le
     // libellé suit la langue du document.

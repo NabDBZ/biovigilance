@@ -1,9 +1,12 @@
 // IA-01 lot L5 : annexe 7 (bibliographie Vancouver, ordre de première citation), numérotation des
 // appels, rendu DOCX/PDF des appels en texte sans attributs internes.
 import type { JSONContent } from '@tiptap/core';
+import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
-import type { UUID } from '@biovigil/contracts';
+import type { SignatureView, UUID } from '@biovigil/contracts';
+import { messages } from '@biovigil/i18n';
 import {
+  AI_ASSISTANT_AUTHOR_ID,
   aiAssistantAuthor,
   applyAiDraft,
   citationAttrsFor,
@@ -17,7 +20,9 @@ import {
   type BibliographicSource,
 } from '../../src/editor/ai-draft/index.js';
 import { resolveAll, validateEditorContent } from '../../src/editor/core/index.js';
+import { parseTiptapContent } from '../../src/repository/content.js';
 import { renderDocx } from '../../src/render/docx/index.js';
+import { withSignaturePage } from '../../src/render/pdf/signature-page.js';
 import { openDocx } from '../render/docx/helpers.js';
 import {
   ARTICLE_A_DOC,
@@ -232,6 +237,100 @@ describe('bibliographie de l’annexe 7 (Vancouver)', () => {
     ]);
     expect(opened.rawText).not.toMatch(/PM|HC|Data|\[| {2}| [.,;]/);
   });
+});
+
+describe('REQ-IA-012 REQ-IA-016 (QO-IA-07) : aucune trace de l’IA dans le rapport final', () => {
+  /** Signatures humaines du RSA, chacune portant la mention IA réservée à l'enregistrement. */
+  const signaturesWithDisclosure = (lang: 'fr' | 'en'): SignatureView[] => {
+    const disclosure = messages[lang].m2.ai_review.disclosure.text
+      .replace('{models}', 'modele-fictif-7')
+      .replace('{prompts}', 'consignes-fictives-v3');
+    return (['authored', 'reviewed', 'approved'] as const).map((meaning, i) => ({
+      id: `019acb00-0000-7000-8000-00000000d00${i + 1}` as UUID,
+      signerUserId: `019acb00-0000-7000-8000-00000000a00${i + 1}` as UUID,
+      signerPrintedName: `Signataire fictif ${i + 1}`,
+      meaning,
+      statement: { fr: 'Énoncé fictif.', en: 'Synthetic statement.' },
+      signedAt: '2027-02-10T15:00:00.000Z',
+      signedHash: 'c'.repeat(64),
+      reason: disclosure,
+      reasonRecordOnly: true,
+    }));
+  };
+
+  for (const lang of ['fr', 'en'] as const) {
+    it(`DOCX final signé (${lang}) : ni auteur « Assistant IA », ni mention IA, ni attribut interne, dans aucune partie`, async () => {
+      // Suggestions acceptées, annexe 7 réappliquée, page de signatures ajoutée : comme le rendu
+      // final (`PdfRenditionService.finalize`) dont le PDF/A est la conversion de ce DOCX.
+      const final = applyBibliography(resolveAll(drafted(lang), 'accept'), SOURCES, lang).doc;
+      const content = withSignaturePage(parseTiptapContent(final), {
+        number: 'BIO-ASR-2027-0003',
+        version: '1.0',
+        title: 'Velquorastat',
+        hashSha256: 'c'.repeat(64),
+        signatures: signaturesWithDisclosure(lang),
+        locale: lang,
+      });
+      // Version figée : chaque champ fusionné prend une valeur synthétique de l'instantané.
+      const keys = new Set<string>();
+      const walk = (n: JSONContent): void => {
+        if (n.type === 'mergeField' && typeof n.attrs?.['key'] === 'string') {
+          keys.add(n.attrs['key']);
+        }
+        (n.content ?? []).forEach(walk);
+      };
+      walk(content as JSONContent);
+      const mergeSnapshot = Object.fromEntries(
+        [...keys].map((k) => [k, { value: `Valeur fictive ${k}` }]),
+      );
+      const { bytes } = await renderDocx({
+        content,
+        mergeSnapshot,
+        meta: {
+          number: 'BIO-ASR-2027-0003',
+          version: '1.0',
+          status: 'signed',
+          title: 'Velquorastat',
+          language: lang,
+        },
+        language: lang,
+      });
+      const opened = await openDocx(bytes);
+      // Le rapport est bien rendu : texte accepté, appels `(n)`, page de signatures.
+      expect(opened.rawText).toContain('(1)');
+      expect(opened.rawText).toContain('Signataire fictif 3');
+      expect(opened.rawText).toContain(messages[lang].core.documents.signaturePage.title);
+      // Toutes les parties du paquet : corps, en-têtes, pieds, propriétés (core, app, custom),
+      // commentaires, styles, relations.
+      const zip = await JSZip.loadAsync(bytes);
+      const parts = await Promise.all(
+        Object.keys(zip.files).map(async (name) => [name, await zip.file(name)!.async('string')]),
+      );
+      const forbidden = [
+        messages.fr.m2.ai_draft.assistant_name,
+        messages.en.m2.ai_draft.assistant_name,
+        AI_ASSISTANT_AUTHOR_ID,
+        'Rédaction assistée',
+        'AI-assisted',
+        'modele-fictif-7',
+        'consignes-fictives-v3',
+        messages.fr.core.documents.signaturePage.reasonLabel,
+        messages.en.core.documents.signaturePage.reasonLabel,
+        'citation',
+        'passageId',
+        'sourceDocumentId',
+        'suggestion',
+        'w:ins ',
+        'w:del ',
+        'w:comment',
+      ];
+      for (const [name, xml] of parts) {
+        for (const needle of forbidden) {
+          expect(xml, `${name} contient « ${needle} »`).not.toContain(needle);
+        }
+      }
+    });
+  }
 });
 
 describe('bibliographie : métadonnées enregistrées de la source (demande L5)', () => {

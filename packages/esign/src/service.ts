@@ -597,6 +597,8 @@ export class PrismaEsignService implements EsignService {
     if (!parsed.success) fail('VALIDATION', 'esign.errors.invalid_input');
     const { challengeId, idToken } = parsed.data;
     const reason = parsed.data.reason?.trim() || undefined;
+    // Raison inscrite à l'enregistrement mais non reproduite dans les rendus (QO-IA-07).
+    const reasonRecordOnly = Boolean(reason && parsed.data.reasonRecordOnly);
     const user = await this.signer(ctx);
     const challenge = await this.deps.db.signatureChallenge.findUnique({
       where: { id: challengeId },
@@ -697,6 +699,7 @@ export class PrismaEsignService implements EsignService {
           authMethod: ESIGN_AUTH_METHOD,
           ...(stepId ? { stepId } : {}),
           ...(reason ? { reason } : {}),
+          ...(reasonRecordOnly ? { reasonRecordOnly } : {}),
         },
         metadata: { challengeId: challenge.id, declarationVersion: ESIGN_DECLARATION.version },
       });
@@ -714,6 +717,7 @@ export class PrismaEsignService implements EsignService {
           meaningStatementFr: statement.fr,
           meaningStatementEn: statement.en,
           reason: reason ?? null,
+          reasonRecordOnly,
           signedAt: now,
           authMethod: ESIGN_AUTH_METHOD,
           authTime: identity.authTime,
@@ -894,6 +898,7 @@ export function toView(row: Signature): SignatureView {
     signedAt: row.signedAt.toISOString(),
     signedHash: row.signedHash,
     ...(row.reason ? { reason: row.reason } : {}),
+    ...(row.reason && row.reasonRecordOnly ? { reasonRecordOnly: true } : {}),
     ...(row.invalidatedAt ? { invalidatedAt: row.invalidatedAt.toISOString() } : {}),
   };
 }

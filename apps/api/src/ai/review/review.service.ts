@@ -16,6 +16,7 @@
  *   non résolue ; bibliographie (annexe 7) réappliquée ; aucune exécution en cours.
  * - **Manifeste de signature** ({@link AiReviewService.signatureDisclosure}) : « Rédaction
  *   assistée par IA : oui, modèle X, consignes Y » si une exécution existe. L'IA ne signe jamais.
+ *   Inscrite à l'enregistrement de signature seulement (QO-IA-07) : jamais dans le rapport final.
  *
  * La relecture d'un brouillon existant reste possible quand le flag est désactivé (le travail
  * humain doit pouvoir aboutir) ; seule la liste des sources (préparation d'un nouveau brouillon)

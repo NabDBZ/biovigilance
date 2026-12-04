@@ -317,6 +317,7 @@ export class InMemoryEsignService implements EsignService {
       record.used = true;
       const id = this.kit.id();
       const reason = parsed.reason?.trim();
+      const reasonRecordOnly = Boolean(reason && parsed.reasonRecordOnly);
       const printed = this.kit.core.authz.user(ctx.actor.id)?.displayName ?? claims.name;
       const view: SignatureView = {
         id,
@@ -327,6 +328,7 @@ export class InMemoryEsignService implements EsignService {
         signedAt: new Date(nowMs).toISOString(),
         signedHash: record.challenge.targetHash,
         ...(reason ? { reason } : {}),
+        ...(reasonRecordOnly ? { reasonRecordOnly } : {}),
       };
       this.signatures.set(id, { view, target: record.target });
       this.kit.onRollback(tctx, () => this.signatures.delete(id));
@@ -340,6 +342,7 @@ export class InMemoryEsignService implements EsignService {
           targetId: targetId(record.target),
           authTime: new Date(claims.auth_time * 1000).toISOString(),
           ...(reason ? { reason } : {}),
+          ...(reasonRecordOnly ? { reasonRecordOnly } : {}),
         },
       });
       await this.kit.publish(tctx, coreSignatureApplied, {

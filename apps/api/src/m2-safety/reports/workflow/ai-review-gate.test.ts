@@ -1,6 +1,6 @@
 // IA-01 L7 : barrière de la relecture IA avant `in_review` dans le workflow de M2 et mention
 // « Rédaction assistée par IA » au manifeste de chaque signature (raison figée avec la
-// signature). Signatures inchangées (authored, reviewed, approved) ; l'IA ne signe jamais.
+// signature, réservée à l'enregistrement : QO-IA-07). Signatures inchangées (authored, reviewed, approved) ; l'IA ne signe jamais.
 // Banc d'essai de M2 et relecture réelle (pipeline L4 + FakeProvider). Données synthétiques.
 import { BiovigilError, isBiovigilError, type UUID } from '@biovigil/contracts';
 import * as ai from '@biovigil/contracts/ai';
@@ -69,6 +69,16 @@ describe('IA-01 L7 : barrière avant la revue et manifeste de signature (workflo
     const sigs = await t.biz.esign.listForTarget({ documentVersionId: r!.finalVersionId as UUID });
     expect(sigs.map((s) => s.meaning).sort()).toEqual(['approved', 'authored', 'reviewed']);
     expect(sigs.every((s) => s.reason === DISCLOSURE)).toBe(true);
+    // QO-IA-07 : mention réservée à l'enregistrement (jamais rendue dans le rapport final).
+    expect(sigs.every((s) => s.reasonRecordOnly === true)).toBe(true);
+    const sigIds = new Set<string>(sigs.map((s) => s.id));
+    const signAudits = t.core.audit
+      .all()
+      .filter((e) => e.action === 'sign' && e.entityType === 'signature' && sigIds.has(e.entityId));
+    expect(signAudits).toHaveLength(3);
+    for (const e of signAudits) {
+      expect(e.after).toMatchObject({ reason: DISCLOSURE, reasonRecordOnly: true });
+    }
     // Aucune signature au nom de l'assistant : signataires humains seulement.
     expect(sigs.every((s) => !s.signerUserId.endsWith('a1400'))).toBe(true);
     const review = t.core.audit
@@ -89,6 +99,7 @@ describe('IA-01 L7 : barrière avant la revue et manifeste de signature (workflo
     const doc = await t.biz.documents.get(t.as('pv_head'), r!.documentId as UUID);
     const sigs = await t.biz.esign.listForTarget({ documentVersionId: doc.currentVersion.id });
     expect(sigs[0]?.reason).toBeUndefined();
+    expect(sigs[0]?.reasonRecordOnly).toBeUndefined();
   });
 
   it('REQ-IA-010 REQ-IA-011 REQ-IA-012 bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible', async () => {

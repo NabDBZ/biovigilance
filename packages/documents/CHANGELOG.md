@@ -2,6 +2,17 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — [IA] QO-IA-07 : mention IA hors du rapport remis (2026-12-04)
+
+- Page de signatures (`signaturePageNodes`) : une raison marquée `reasonRecordOnly` n'est jamais
+  rendue (ni ligne, ni libellé) dans le DOCX ni dans le PDF/A ; les autres raisons restent
+  imprimées. La mention « Rédaction assistée par IA » reste à l'enregistrement de signature
+  (décision du 2026-12-04 ; demande `2026-12-04-ia-qo07`).
+- `signatureView` (dépôt) renvoie `reasonRecordOnly`.
+- Test : le DOCX final signé d'un RSA rédigé avec l'assistant (suggestions acceptées, annexe 7,
+  page de signatures) ne contient, dans aucune partie du paquet, ni l'auteur « Assistant IA », ni
+  la mention, ni le modèle, ni les consignes, ni attribut de citation (REQ-IA-012, REQ-IA-016).
+
 ## Non publié — Correctif : paquet ZIP, format « original » (2026-12-04)
 
 - `PackageBuilder` lit le fichier déposé dans `version.sourceFileId` (téléversement par

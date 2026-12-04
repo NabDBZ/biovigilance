@@ -104,6 +104,41 @@ describe.skipIf(!hasDatabase)('@biovigil/esign — signatures (PostgreSQL + OIDC
     expect(await env.esign.listForTarget({ documentVersionId: v })).toHaveLength(1);
   });
 
+  it('@REQ-IA-012 raison réservée à l’enregistrement (QO-IA-07) : stockée, auditée, figée', async () => {
+    const author = await createUser(env, ['pv_specialist']);
+    const reviewer = await createUser(env, ['pv_head']);
+    const v = await createVersion(env, author.id);
+    const c = await env.esign.createChallenge(reviewer.ctx, {
+      target: docTarget(v),
+      meaning: 'reviewed',
+    });
+    const mention = 'Rédaction assistée par IA : oui, modèle fictif-1, consignes v1';
+    const sig = await signWith(env, reviewer, c, {}, mention, { reasonRecordOnly: true });
+    expect(sig).toMatchObject({ reason: mention, reasonRecordOnly: true });
+    const row = await env.prisma.signature.findUniqueOrThrow({ where: { id: sig.id } });
+    expect(row).toMatchObject({ reason: mention, reasonRecordOnly: true });
+    const ev = await env.prisma.auditEvent.findUniqueOrThrow({ where: { id: row.auditEventId } });
+    expect(ev.after).toMatchObject({ reason: mention, reasonRecordOnly: true });
+    expect((await env.esign.listForTarget({ documentVersionId: v }))[0]).toMatchObject({
+      reasonRecordOnly: true,
+    });
+    // Figée avec la signature : le déclencheur d'ajout seulement refuse toute modification.
+    await expect(
+      env.prisma.signature.update({ where: { id: sig.id }, data: { reasonRecordOnly: false } }),
+    ).rejects.toThrow(/BIOVIGIL_APPEND_ONLY/);
+    // Sans raison, la marque est sans effet (contrainte `signatures_reason_record_only_chk`).
+    const c2 = await env.esign.createChallenge(author.ctx, {
+      target: docTarget(await createVersion(env, reviewer.id)),
+      meaning: 'reviewed',
+    });
+    const plain = await signWith(env, author, c2, {}, undefined, { reasonRecordOnly: true });
+    expect(plain.reason).toBeUndefined();
+    expect(plain.reasonRecordOnly).toBeUndefined();
+    expect(
+      (await env.prisma.signature.findUniqueOrThrow({ where: { id: plain.id } })).reasonRecordOnly,
+    ).toBe(false);
+  });
+
   it('@REQ-M0-032 jeton de 121 s refusé ; 120 s accepté', async () => {
     const author = await createUser(env, ['pv_specialist']);
     const reviewer = await createUser(env, ['pv_head']);

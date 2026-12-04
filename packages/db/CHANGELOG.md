@@ -1,5 +1,12 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [IA] QO-IA-07 : raison de signature réservée à l'enregistrement (2026-12-04)
+
+- Migration `20261204150000_ia_l7_qo07_signature_reason_record_only` : `signatures.reason_record_only`
+  (booléen non nul, `false` par défaut) et contrainte `signatures_reason_record_only_chk` (marque
+  seulement avec une raison). Colonne figée par le déclencheur d'ajout seulement existant. Demande
+  `docs/contract-requests/2026-12-04-ia-qo07.md`.
+
 ## Non publié — [IA] Intégration des demandes IA L5 et L6 (2026-12-04)
 
 - Migration `20261204140000_m3_17_article_bibliographic` : `m3_article.journal_abbrev`, `volume`,

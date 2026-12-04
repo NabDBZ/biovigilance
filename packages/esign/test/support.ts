@@ -377,12 +377,14 @@ export async function signWith(
   challenge: SignatureChallenge,
   profile: Partial<DevLoginProfile> = {},
   reason?: string,
+  opts: { reasonRecordOnly?: boolean } = {},
 ) {
   const { idToken } = await reauthenticate(env, user, challenge.reauthUrl, profile);
   return env.esign.sign(user.ctx, {
     challengeId: challenge.challengeId,
     idToken,
     ...(reason ? { reason } : {}),
+    ...(opts.reasonRecordOnly !== undefined ? { reasonRecordOnly: opts.reasonRecordOnly } : {}),
   });
 }
 

@@ -1,5 +1,13 @@
 # Changelog — @biovigil/api
 
+## Non publié — [IA] QO-IA-07 : mention IA hors du rapport remis (2026-12-04)
+
+- Workflow des rapports M2 : la mention « Rédaction assistée par IA » est passée comme raison de
+  signature marquée `reasonRecordOnly` ; elle reste à l'enregistrement de chaque signature et à la
+  piste d'audit, et n'est plus imprimée dans le DOCX ni le PDF/A du rapport (REQ-IA-012).
+- Scénario d'acceptation `@REQ-IA-012 @REQ-IA-016` : signatures humaines avec la mention, rendu
+  final sans aucune trace de l'IA.
+
 ## Non publié — [IA] Intégration M0 des demandes IA L5, L6 et L7 (2026-12-04)
 
 - `GET /api/v1/m0/me` : `flags` publie la valeur effective des seuls flags déclarés
