@@ -1,6 +1,6 @@
 # IA-01 — Rédaction assistée par IA du rapport de synthèse annuel (RSA / ASR)
 
-> Statut : **proposition, à approuver** · Version 0.1 · 2026-12-04
+> Statut : **approuvé (D1 = option A)** · Version 0.2 · 2026-12-04
 > Propriétaire fonctionnel : `pv_head` · Propriétaire du flag : `qa` · Modules touchés : M2, M3, M5, M0, M7
 > Ce document est à la fois le **plan**, le **guide d'implémentation** et la **source des briefs d'agents** (§12).
 
@@ -31,7 +31,7 @@ puis le rapport suit le circuit de signatures existant de M2 (rédigé → revu 
 
 | # | Décision | Recommandation |
 |---|---|---|
-| D1 | Où exécuter Amazon Ergo | Commencer par **Bedrock, données publiques seulement**, derrière un flag désactivé ; viser l'auto-hébergement au Canada si le volume ou la Loi 25 l'exigent |
+| D1 | Où exécuter Amazon Ergo | **Décidé (2026-12-04) : option A**, Bedrock, données publiques seulement, derrière un flag désactivé. Aucun appel réel avant la validation conformité (QO-IA-02) |
 | D2 | Texte intégral des articles | **Résumés PubMed + PMC en libre accès** seulement au départ ; PDF sous licence après avis juridique (M3 §3.5) |
 | D3 | Source de la monographie | PDF versionné déjà enregistré comme RSI (M1), pas de téléchargement automatique au départ |
 | D4 | Langue de rédaction du RSA | Langue du rapport (`M2PeriodicReport.language`) ; le modèle du PDF fourni est en anglais |
