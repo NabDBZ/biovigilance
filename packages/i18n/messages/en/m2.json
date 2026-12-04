@@ -186,7 +186,16 @@
     "ai_selection_config_invalid": "Invalid passage selection configuration.",
     "ai_prompt_missing": "Section instructions not found for this language.",
     "ai_document_missing": "The report has no working document: the assistant draft cannot be inserted.",
-    "ai_injection_forbidden": "Write refused: the assistant may only add its suggestions to the draft of a compiled or drafting report."
+    "ai_injection_forbidden": "Write refused: the assistant may only add its suggestions to the draft of a compiled or drafting report.",
+    "ai_review_section_not_drafted": "This section has no assistant draft to review.",
+    "ai_review_transition_not_allowed": "This status change is not allowed at this stage.",
+    "ai_review_section_missing": "This section cannot be found in the report document.",
+    "ai_review_unresolved_suggestions": "Accept or reject every suggestion in the section before marking it as reviewed.",
+    "ai_segregation_of_duties": "QA must be done by someone other than the person who reviewed the section.",
+    "ai_review_changed_since_review": "The section has changed since it was reviewed: review it again before QA.",
+    "ai_review_checklist_incomplete": "The QA checklist is not complete: tick every item and fix the failed checks.",
+    "ai_review_gate_blocked": "The report cannot be submitted for review: finish reviewing and QA of the sections drafted by the assistant.",
+    "ai_tasks_unavailable": "The task service is not available: the draft review task could not be created. Contact support."
   },
   "common": {
     "loading": "Loading…",
@@ -470,7 +479,8 @@
     "ai_provider_organization_id": "Model provider organization (control of transfers outside Québec)",
     "ai_tokens_max_per_report": "Token cap per report",
     "ai_tokens_max_per_month": "Monthly token cap",
-    "ai_verifier_max_rejected_sentence_ratio": "Maximum share of rejected sentences before a section is drafted manually"
+    "ai_verifier_max_rejected_sentence_ratio": "Maximum share of rejected sentences before a section is drafted manually",
+    "ai_review_qa_checklist": "QA checklist for assistant-drafted sections"
   },
   "permissions": {
     "ai_draft": {
@@ -484,7 +494,9 @@
   "entities": {
     "ai_source_document": "AI assistant source",
     "ai_draft_run": "AI assistant run",
-    "ai_draft_section": "Section drafted by the AI assistant"
+    "ai_draft_section": "Section drafted by the AI assistant",
+    "ai_review_event": "Status change of an assistant-drafted section",
+    "ai_citation_open": "Citation opened by a reviewer"
   },
   "ai_draft": {
     "assistant_name": "AI Assistant",
@@ -616,5 +628,135 @@
         "identifier": "PMID or DOI"
       }
     }
+  },
+  "ai_review": {
+    "disclosure": {
+      "text": "AI-assisted drafting: yes, model {models}, instructions {prompts}",
+      "unknownModel": "not specified"
+    },
+    "title": "Drafting with the assistant",
+    "intro": "The assistant proposes a draft; you review, correct and approve each section before the report goes to review.",
+    "prepare": "Prepare a draft with the assistant",
+    "statuses": {
+      "ai_draft": "AI draft",
+      "in_review": "Under review",
+      "reviewed": "Reviewed",
+      "qa_done": "QA done"
+    },
+    "steps": {
+      "label": "Review steps of a section",
+      "srCompleted": "completed",
+      "srCurrent": "current step"
+    },
+    "section": "Section {number}",
+    "sources": {
+      "title": "Check the sources the assistant will read",
+      "intro": "The assistant will read only the ticked sources. Untick any that must not be used. Nothing else is sent.",
+      "legend": "Proposed sources",
+      "none": "No source is recorded for this report. The assistant can only draft the sections based on compiled data.",
+      "count": "{selected} of {total} source(s) will be read",
+      "publishedOn": "Published on {date}",
+      "confirm": "Start drafting",
+      "cancel": "Cancel",
+      "loading": "Loading sources…",
+      "types": {
+        "pubmed_abstract": "Article abstract (PubMed)",
+        "pmc_oa_article": "Open-access article (PMC)",
+        "monograph": "Product monograph",
+        "hc_public_notice": "Health Canada notice",
+        "snapshot_aggregate": "Compiled report data"
+      }
+    },
+    "progress": {
+      "title": "Drafting progress",
+      "note": "Usually takes a few minutes. You can leave this page; a task will let you know when the draft is ready.",
+      "sectionStates": {
+        "pending": "Waiting",
+        "generated": "Drafted",
+        "manual_required": "To be written manually",
+        "failed": "Not drafted"
+      },
+      "runStates": {
+        "queued": "Waiting to start",
+        "running": "Drafting in progress",
+        "completed": "Draft ready: review the suggestions in the editor",
+        "failed": "Drafting could not be completed. Try again; if the problem persists, contact support."
+      },
+      "row": "Section {number}: {state}"
+    },
+    "sections": {
+      "title": "Sections drafted by the assistant",
+      "intro": "Open the editor to accept or reject the suggestions, then move each section forward.",
+      "empty": "The assistant has not drafted any section yet.",
+      "suggestions": "{count} suggestion(s) to accept or reject in the editor",
+      "noSuggestions": "All suggestions handled",
+      "citations": "{opened} of {total} citation(s) opened",
+      "manual": "The assistant could not draft this section: write it manually.",
+      "changedSinceQa": "The section has changed since QA: reopen and review it again.",
+      "reviewedBy": "Reviewed on {at}",
+      "qaBy": "QA done on {at}",
+      "sod": "QA must be done by someone other than the reviewer."
+    },
+    "actions": {
+      "startReview": "Start review",
+      "markReviewed": "Mark as reviewed",
+      "markQa": "Mark “QA done”",
+      "reopen": "Reopen the section",
+      "bibliography": "Update the bibliography (Appendix 7)",
+      "openEditor": "Open the editor",
+      "saved": "Status saved."
+    },
+    "checklist": {
+      "title": "QA checklist",
+      "intro": "Tick each item once checked. Automatically checked items must pass.",
+      "items": {
+        "figures_match_snapshot": "Figures match the compilation snapshot",
+        "citations_opened": "Each citation was opened at least once by the reviewer",
+        "no_to_justify": "No “[TO BE JUSTIFIED]” mention remains",
+        "monograph_consistency": "The text is consistent with the monograph (expectedness)",
+        "language_terminology": "Language and terminology are correct"
+      },
+      "states": {
+        "passed": "Checked automatically",
+        "failed": "To fix",
+        "manual": "To check"
+      },
+      "details": "Involved: {details}"
+    },
+    "regenerate": {
+      "button": "Regenerate this section",
+      "label": "Instruction for the assistant",
+      "hint": "For example: “shorter”, “detail article 2”. Do not enter any patient data.",
+      "submit": "Regenerate",
+      "cancel": "Cancel",
+      "done": "New suggestions added to the section.",
+      "busy": "Regenerating…"
+    },
+    "gate": {
+      "title": "Submission for review",
+      "ready": "All sections drafted by the assistant are ready: the report can be submitted for review.",
+      "blocked": "Before submitting the report for review:",
+      "blockers": {
+        "section_not_qa_done": "finish QA of section {section}",
+        "section_changed_since_qa": "review section {section} again, changed since its QA",
+        "unresolved_suggestions": "accept or reject every suggestion in the editor",
+        "bibliography_stale": "update the bibliography (Appendix 7)",
+        "draft_in_progress": "wait for the assistant to finish drafting",
+        "document_missing": "create the report working document"
+      }
+    },
+    "slot": {
+      "title": "Cited sources",
+      "intro": "Open each citation to check the original passage.",
+      "empty": "No citation in this section.",
+      "open": "Open citation {label}",
+      "opened": "Opened",
+      "quote": "Quoted excerpt"
+    },
+    "errors": {
+      "generic": "The action did not complete. Try again; if the problem persists, contact support."
+    },
+    "close": "Close",
+    "unavailable": "The drafting assistant is not enabled for your account."
   }
 }

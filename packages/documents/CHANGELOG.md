@@ -2,6 +2,12 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — IA L7 Ouverture des citations depuis l'éditeur (2026-12-04)
+
+- `DocumentEditor` : prop facultative `citation?: { onOpen?, locale? }` transmise à
+  `Citation.configure` (clic, Entrée ou Espace sur un appel de citation ouvrent la visionneuse de
+  sources du lot L6).
+
 ## Non publié — IA L5b Rendu final des citations (2026-12-04)
 
 - Décision de l'utilisateur (IA-01 §5.3 point 5) : le DOCX et le PDF/A ne rendent que les appels

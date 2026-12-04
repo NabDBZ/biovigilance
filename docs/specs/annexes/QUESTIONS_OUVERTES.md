@@ -158,3 +158,4 @@ Spec `ia/IA-01_redaction_assistee_RSA.md` §11 (D1 décidée : option A, Bedrock
 | QO-IA-07 | Mention « assistance IA » : seulement dans le manifeste de signature, ou aussi dans le rapport remis à Santé Canada ? | IA-01 §7 | Manifeste seulement ; décision RA | IA L7 |
 | QO-IA-08 | Plafond de coût (jetons) par rapport et par mois | IA-01 §8 | 0 (`m2.ai.tokens.max_per_report = 0`, `m2.ai.tokens.max_per_month = 0`) : aucun appel réel | IA L1, L2 |
 | QO-IA-09 | DDD (OMS) : utilisation de l'index ATC/DDD permise et source officielle ? | IA-01 §2 ; QO-82 | Valeur saisie par l'utilisateur avec sa source | IA L4 ; M2 |
+| QO-IA-10 | Liste de contrôle QA définitive par section (items, contrôles automatiques) | IA-01 §7 | Cinq items du §7 (`m2.ai.review.qa_checklist`) : chiffres conformes à l'instantané (auto), chaque citation ouverte par le relecteur (auto), aucun « [À JUSTIFIER] » (auto), cohérence avec la monographie, langue et terminologie ; à valider par l'AQ | IA L7 |

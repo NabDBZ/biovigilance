@@ -11,6 +11,9 @@
  *   signataire `authored` ne signe pas `approved`) ; version verrouillée (WORM) par M0 ;
  *   `M2_HC_ASR_FINALIZE_70D` satisfaite ; `safety.report.finalized` ;
  * - `scheduled|data_locked|compiled` → `cancelled` : pv_head, justification ;
+ * - rapport rédigé avec l'assistant IA (IA-01 §7, lot L7) : barrière avant `in_review` (sections
+ *   IA *QA faite*, suggestions résolues, annexe 7 réappliquée) et mention « Rédaction assistée par
+ *   IA » au manifeste de chaque signature (raison de la signature, figée avec elle) ;
  * - soumission : jamais d'office (REQ-M2-005) — refus `409` `m2.errors.asrRequiresRequest` sans
  *   demande de Santé Canada liée ; la transmission passe par M6 (`POST /api/v1/m6/submissions`,
  *   lot M2-10).
@@ -24,6 +27,7 @@ import {
   type RequestContext,
   type SignatureChallenge,
   type SignatureMeaning,
+  type SignInput,
   type TxRequestContext,
   type IsoInstant,
   type UUID,
@@ -56,6 +60,7 @@ import type { ReportDocumentService } from '../document.service.js';
 import type { ReportRecord } from '../../store/model.js';
 import type { M2Store } from '../../store/store.js';
 import { reportView } from '../views.js';
+import type { AiReviewGatePort } from './ai-review-gate.js';
 
 const reportRef = (id: string) => m2Ref('m2_periodic_report', id);
 
@@ -73,8 +78,25 @@ export class ReportWorkflowService {
     private readonly p: M2Platform,
     private readonly store: M2Store,
     private readonly notices: SignificantChangeService,
-    private readonly deps: { m6?: M6SubmissionPort; documents?: ReportDocumentService } = {},
+    private readonly deps: {
+      m6?: M6SubmissionPort;
+      documents?: ReportDocumentService;
+      /** Relecture IA (barrière avant la revue, mention au manifeste de signature). */
+      aiReview?: AiReviewGatePort;
+    } = {},
   ) {}
+
+  /**
+   * Entrée de signature : la preuve, complétée de la mention IA (manifeste de signature, figée
+   * avec la signature) si une exécution de l'assistant existe pour ce rapport.
+   */
+  private async signInput(
+    r: ReportRecord,
+    esign: EsignProof,
+  ): Promise<{ input: SignInput; disclosure: string | null }> {
+    const disclosure = (await this.deps.aiReview?.signatureDisclosure(r.id)) ?? null;
+    return { input: disclosure ? { ...esign, reason: disclosure } : esign, disclosure };
+  }
 
   /** Rôles PSQ en vigueur (indicateur `m2.qhp_roles`, sinon valeur prudente). */
   private async qhpRoles(): Promise<readonly string[]> {
@@ -146,6 +168,8 @@ export class ReportWorkflowService {
     let v = await this.currentVersion(ctx, r);
     if (meaning === 'authored') {
       this.assertReadyForReview(r);
+      // Barrière IA avant le gel de la version (IA-01 §7).
+      await this.deps.aiReview?.assertReadyForReview(ctx, r.id);
       if (v.status === 'draft') v = await this.p.documents.submitForReview(ctx, v.id);
     } else {
       if (r.status !== 'in_review') fail('INVALID_STATE', 'report_not_in_review', { reportId: id });
@@ -208,13 +232,17 @@ export class ReportWorkflowService {
 
   private async toReview(ctx: RequestContext, r: ReportRecord, proof: EsignProof | undefined) {
     const esign = this.esignOrFail(proof);
+    this.assertReadyForReview(r);
+    await this.deps.aiReview?.assertReadyForReview(ctx, r.id);
+    const signed = await this.signInput(r, esign);
     return write(this.p, ctx, 'm2.report.edit', { entity: reportRef(r.id) }, async (tctx) => {
       this.assertReadyForReview(r);
-      const sig = await this.p.esign.sign(tctx, esign);
+      const sig = await this.p.esign.sign(tctx, signed.input);
       if (sig.meaning !== 'authored')
         fail('VALIDATION', 'unexpected_signature', { meaning: sig.meaning });
       const next = await this.setStatus(tctx, r, { status: 'in_review' }, 'submitted_for_review', {
         signatureId: sig.id,
+        ...(signed.disclosure ? { aiDisclosure: signed.disclosure } : {}),
       });
       return reportView(next);
     });
@@ -244,6 +272,7 @@ export class ReportWorkflowService {
     const v0 = await this.currentVersion(ctx, r);
     const next = v0.steps.find((s) => s.status === 'pending')?.meaning;
     const perm = next === 'approved' ? 'm2.report.approve' : 'm2.report.review_sign';
+    const signed = await this.signInput(r, esign);
     return write(this.p, ctx, perm, { entity: reportRef(r.id) }, async (tctx) => {
       if (next === 'approved') {
         const authored = (await this.p.esign.listForTarget({ documentVersionId: v0.id })).find(
@@ -253,7 +282,7 @@ export class ReportWorkflowService {
           fail('FORBIDDEN', 'segregation_of_duties', { meaning: 'approved' });
         }
       }
-      const sig = await this.p.esign.sign(tctx, esign);
+      const sig = await this.p.esign.sign(tctx, signed.input);
       if (sig.meaning !== next)
         fail('VALIDATION', 'unexpected_signature', { meaning: sig.meaning });
       const v = await this.currentVersion(tctx, r);
@@ -262,6 +291,7 @@ export class ReportWorkflowService {
           action: 'sign',
           entity: reportRef(r.id),
           after: { meaning: sig.meaning, signatureId: sig.id, versionId: v.id },
+          ...(signed.disclosure ? { metadata: { aiDisclosure: signed.disclosure } } : {}),
         });
         return reportView(r);
       }

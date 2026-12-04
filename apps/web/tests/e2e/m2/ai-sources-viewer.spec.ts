@@ -6,6 +6,7 @@ import {
   DEMO_MONOGRAPH_LINES,
   demoPassageDetails,
 } from '../../../app/[locale]/(safety)/m2/_components/ai-sources/demo-fixture';
+import { grantAiAccess } from '../helpers/ai';
 import { actAs, expectNoAxeViolations } from '../helpers/documents';
 import { buildSyntheticPdf } from '../helpers/synthetic-pdf';
 
@@ -36,6 +37,7 @@ for (const locale of ['fr', 'en'] as const) {
       page,
     }) => {
       await actAs(page.context(), 'author');
+      await grantAiAccess(page, ['m2.ai_draft.read']);
       await mockSources(page);
       await page.goto(`/${locale}/m2/ai/sources-demo`);
       await expect(page.getByRole('heading', { level: 1, name: s.demo.title })).toBeVisible();
@@ -103,6 +105,7 @@ for (const locale of ['fr', 'en'] as const) {
       page,
     }) => {
       await actAs(page.context(), 'author');
+      await grantAiAccess(page, ['m2.ai_draft.read']);
       await mockSources(page);
       await page.goto(`/${locale}/m2/ai/sources-demo`);
       const panel = page.getByTestId('ai-sources-panel');

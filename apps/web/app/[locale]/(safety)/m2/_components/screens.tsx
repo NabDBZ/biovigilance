@@ -1,6 +1,8 @@
 'use client';
 
-import type { EditorContentJson } from '@biovigil/documents/editor';
+import type { UUID } from '@biovigil/contracts';
+import { AI_REVIEW_PERMISSION, type AiReviewSectionView } from '@biovigil/contracts/ai';
+import type { CitationAttrs, EditorContentJson } from '@biovigil/documents/editor';
 import { DocumentEditor, type EditorLabels } from '@biovigil/documents/editor/react';
 import {
   Badge,
@@ -17,11 +19,14 @@ import {
   TableRow,
 } from '@biovigil/ui';
 import { Globe, PackageSearch } from 'lucide-react';
-import { useMessages, useTranslations } from 'next-intl';
-import { useState, type FormEvent } from 'react';
+import { useLocale, useMessages, useTranslations } from 'next-intl';
+import { useRef, useState, type FormEvent } from 'react';
 import { Link } from '../../../../../i18n/navigation';
+import { useSession } from '../../../(core)/_shell/session';
 import { documentsApi } from '../../../(core)/documents/_lib/api-client';
-import { m2Api, type M2Dossier, type M2InspectionPackage } from '../_lib/api-client';
+import { m2AiApi, m2Api, type M2Dossier, type M2InspectionPackage } from '../_lib/api-client';
+import { AiReviewPanel } from './ai-review/ai-review-panel';
+import { useCitationOpener } from './ai-sources';
 import {
   CountdownLabel,
   ErrorAlert,
@@ -190,8 +195,16 @@ export function DashboardScreen() {
 }
 
 /** Rédaction du rapport : aperçu dans l'éditeur TipTap de M0 et lien vers l'édition. */
-function ReportDocument({ documentId }: { documentId: string }) {
+function ReportDocument({
+  documentId,
+  onOpenCitation,
+}: {
+  documentId: string;
+  /** Ouvre la visionneuse de sources (lot L6) depuis un appel de citation du brouillon. */
+  onOpenCitation: (citation: CitationAttrs) => void;
+}) {
   const t = useTranslations('m2.screens.report');
+  const locale = useLocale() === 'en' ? 'en' : 'fr';
   const tEditor = useTranslations('core.editor');
   const tDocs = useTranslations('core.documents');
   const messages = useMessages() as unknown as { core: Record<string, Record<string, unknown>> };
@@ -224,15 +237,48 @@ function ReportDocument({ documentId }: { documentId: string }) {
         fields={[]}
         values={{}}
         labels={labels}
+        citation={{ onOpen: onOpenCitation, locale }}
       />
     </div>
   );
 }
 
+const NO_PERMISSIONS: ReadonlySet<string> = new Set();
+
 /** Écran 4 : espace de travail d'un rapport (`/m2/reports/[id]`). */
 export function ReportWorkspace({ id }: { id: string }) {
   const t = useTranslations('m2');
   const report = useApi(() => m2Api.report(id), [id]);
+  const { state } = useSession();
+  const permissions = state.status === 'ready' ? state.permissions : NO_PERMISSIONS;
+  const meId = state.status === 'ready' ? state.me.id : undefined;
+  // Visionneuse de sources (lot L6) : une seule, partagée par l'éditeur et le panneau Sources.
+  // Chaque citation affichée est journalisée (« citation ouverte par le relecteur », IA-01 §7).
+  const openedFrom = useRef<AiReviewSectionView['sectionId'] | null>(null);
+  const [openedTick, setOpenedTick] = useState(0);
+  const [docTick, setDocTick] = useState(0);
+  const sources = useCitationOpener({
+    onViewed: (c) => {
+      if (!permissions.has(AI_REVIEW_PERMISSION)) return;
+      const sectionId = openedFrom.current;
+      m2AiApi
+        .citationOpened(id, {
+          passageId: c.passageId as UUID | null,
+          sourceDocumentId: c.sourceDocumentId as UUID | null,
+          sourceType: c.sourceType,
+          sha256: c.sha256,
+          ...(sectionId ? { sectionId } : {}),
+        })
+        .then(
+          () => setOpenedTick((n) => n + 1),
+          () => undefined,
+        );
+    },
+  });
+  const openFromEditor = (c: CitationAttrs) => {
+    openedFrom.current = null;
+    sources.onOpen(c);
+  };
   if (report.loading) return <Loading />;
   if (report.error || !report.data) return <ErrorAlert error={report.error} />;
   const r = report.data;
@@ -271,13 +317,25 @@ export function ReportWorkspace({ id }: { id: string }) {
           ))}
         </ul>
       </Section>
+      <AiReviewPanel
+        report={r}
+        permissions={permissions}
+        meId={meId}
+        refreshKey={openedTick}
+        onDocumentChanged={() => setDocTick((n) => n + 1)}
+        onOpenCitation={(c, sectionId) => {
+          openedFrom.current = sectionId;
+          sources.onOpen(c);
+        }}
+      />
       <Section title={t('screens.report.document')}>
         {r.documentId ? (
-          <ReportDocument documentId={r.documentId} />
+          <ReportDocument key={docTick} documentId={r.documentId} onOpenCitation={openFromEditor} />
         ) : (
           <p className="text-sm">{t('screens.report.noDocument')}</p>
         )}
       </Section>
+      {sources.viewer}
     </div>
   );
 }

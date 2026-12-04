@@ -14,6 +14,16 @@ import {
   m2KpiResponseSchema,
   m2ReportDetailSchema,
 } from '@biovigil/contracts/m2';
+import {
+  aiCitationOpenedViewSchema,
+  aiDraftRunViewSchema,
+  aiDraftSourcePreviewSchema,
+  aiReviewViewSchema,
+  type AiCitationOpenedBody,
+  type AiDraftRegenerateBody,
+  type AiDraftRequestBody,
+  type AiReviewStatusBody,
+} from '@biovigil/contracts/ai';
 import type { z } from 'zod';
 
 export type M2Dashboard = z.infer<typeof m2DashboardSchema>;
@@ -86,5 +96,43 @@ export const m2Api = {
   inspection: (id: string) =>
     request('GET', `/inspection-packages/${encodeURIComponent(id)}`, {
       schema: m2InspectionPackageSchema,
+    }),
+};
+
+const report = (id: string) => `/reports/${encodeURIComponent(id)}`;
+
+/** Appels de la rédaction assistée et de sa relecture (IA-01 lots L4 et L7). */
+export const m2AiApi = {
+  review: (reportId: string) =>
+    request('GET', `${report(reportId)}/ai-review`, { schema: aiReviewViewSchema }),
+  sources: (reportId: string) =>
+    request('GET', `${report(reportId)}/ai-draft-sources`, { schema: aiDraftSourcePreviewSchema }),
+  requestDraft: (reportId: string, body: AiDraftRequestBody) =>
+    request('POST', `${report(reportId)}/ai-drafts`, { body, schema: aiDraftRunViewSchema }),
+  run: (reportId: string, runId: string) =>
+    request('GET', `${report(reportId)}/ai-drafts/${encodeURIComponent(runId)}`, {
+      schema: aiDraftRunViewSchema,
+    }),
+  regenerate: (reportId: string, sectionId: string, body: AiDraftRegenerateBody) =>
+    request(
+      'POST',
+      `${report(reportId)}/ai-drafts/sections/${encodeURIComponent(sectionId)}/regenerate`,
+      { body, schema: aiDraftRunViewSchema },
+    ),
+  setStatus: (reportId: string, sectionId: string, body: AiReviewStatusBody) =>
+    request(
+      'POST',
+      `${report(reportId)}/ai-review/sections/${encodeURIComponent(sectionId)}/status`,
+      { body, schema: aiReviewViewSchema },
+    ),
+  citationOpened: (reportId: string, body: AiCitationOpenedBody) =>
+    request('POST', `${report(reportId)}/ai-review/citations/opened`, {
+      body,
+      schema: aiCitationOpenedViewSchema,
+    }),
+  bibliography: (reportId: string) =>
+    request('POST', `${report(reportId)}/ai-review/bibliography`, {
+      body: {},
+      schema: aiReviewViewSchema,
     }),
 };

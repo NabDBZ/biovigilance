@@ -172,3 +172,54 @@ model AiDraftSection {
   @@index([reportId, sectionId, createdAt])
   @@map("ai_draft_section")
 }
+
+// ─────────────────────────── Relecture et QA (lot L7, migration `ia_l7_ai_review`) ───────────────────────────
+// IA-01 §7 : statut par section (*Brouillon IA* → *En relecture* → *Relue* → *QA faite*) et
+// ouvertures de citations par le relecteur. Les deux tables sont strictement en ajout seulement
+// (un événement par changement ; déclencheurs) ; aucune PII, aucun texte libre.
+
+/// Changement de statut d'une section IA d'un rapport. Ajout seulement.
+model AiReviewEvent {
+  id                String   @id @default(uuid(7)) @db.Uuid
+  /// → m2_periodic_report
+  reportId          String   @map("report_id") @db.Uuid
+  /// `asr.1` … `asr.9` (sections IA de TPL-M2-ASR-HC)
+  sectionId         String   @map("section_id")
+  /// → ai_draft_section : génération relue (une régénération ramène la section à *Brouillon IA*)
+  draftSectionId    String   @map("draft_section_id") @db.Uuid
+  /// in_review | reviewed | qa_done (`ai_draft` découle d'une génération, jamais d'un événement)
+  status            String
+  /// → users (auteur du changement)
+  actorId           String   @map("actor_id") @db.Uuid
+  /// Version du document lue au moment du changement
+  documentVersionId String?  @map("document_version_id") @db.Uuid
+  /// Empreinte du contenu de la section (appels de citation neutralisés) au moment du changement
+  sectionSha256     String?  @map("section_sha256") @db.Char(64)
+  /// Liste de contrôle évaluée (`qa_done`) : codes, résultats et éléments en cause, sans texte libre
+  checklist         Json     @default("[]")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([reportId, sectionId, createdAt])
+  @@map("ai_review_event")
+}
+
+/// Ouverture d'une citation par un relecteur (visionneuse, lot L6). Ajout seulement.
+model AiCitationOpen {
+  id               String   @id @default(uuid(7)) @db.Uuid
+  /// → m2_periodic_report
+  reportId         String   @map("report_id") @db.Uuid
+  /// → users
+  userId           String   @map("user_id") @db.Uuid
+  /// → ai_source_passage (null pour une donnée d'instantané)
+  passageId        String?  @map("passage_id") @db.Uuid
+  /// → ai_source_document (null pour une donnée d'instantané)
+  sourceDocumentId String?  @map("source_document_id") @db.Uuid
+  sourceType       String   @map("source_type")
+  /// Empreinte de la citation (passage ou instantané)
+  sha256           String   @db.Char(64)
+  sectionId        String?  @map("section_id")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([reportId, userId])
+  @@map("ai_citation_open")
+}

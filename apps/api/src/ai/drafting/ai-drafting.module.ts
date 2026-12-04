@@ -58,6 +58,7 @@ import {
 import { NoopDraftSink, type DraftSink } from './ports.js';
 import { PrismaAiDraftSourceRepository, PrismaAiReportReader } from './readers.js';
 import { PrismaAiDraftStore } from './store.js';
+import { AiReviewModule } from '../review/ai-review.module.js';
 
 /** Jeton du service du pipeline. */
 export const AI_DRAFTING_SERVICE = 'biovigil:ai:DraftingService';
@@ -148,6 +149,8 @@ export class AiDraftingModule {
     const accountId = env['AI_DRAFT_SERVICE_ACCOUNT_ID'] ?? SYNTH_AI_SERVICE_ACCOUNT;
     return {
       module: AiDraftingModule,
+      // Relecture, QA et barrière avant la revue (lot L7), même montage que le pipeline.
+      imports: [AiReviewModule.forRoot({ db })],
       controllers: [AiDraftingController],
       providers: [
         {
@@ -167,7 +170,8 @@ export class AiDraftingModule {
             CORE_SERVICE_TOKENS.audit,
             CORE_SERVICE_TOKENS.authz,
             CORE_SERVICE_TOKENS.settings,
-            CORE_SERVICE_TOKENS.tasks,
+            // Facultatif, comme pour les modules métier (`TasksModule` absent de certains bancs).
+            { token: CORE_SERVICE_TOKENS.tasks, optional: true },
             AI_DRAFT_SINK,
             { token: CORE_SERVICE_TOKENS.transferGuard, optional: true },
           ],
@@ -177,7 +181,7 @@ export class AiDraftingModule {
             audit: AuditService,
             authz: AuthzService,
             settings: SettingsService,
-            tasks: TaskService,
+            tasks: TaskService | undefined,
             sink: DraftSink,
             transferGuard: TransferGuard | undefined,
           ) =>

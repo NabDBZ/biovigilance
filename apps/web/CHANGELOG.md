@@ -1,5 +1,17 @@
 # Changelog — @biovigil/web
 
+## Non publié — IA-01 L7 : rédaction assistée et relecture dans l'espace de travail du rapport
+
+- `m2/_components/ai-review/` : bouton « Préparer un brouillon avec l'assistant » (flag,
+  permission, RSA HC compilé ou en rédaction), confirmation des sources (cases à cocher),
+  avancement par section, liste des sections et statuts, liste de contrôle QA, « Régénérer cette
+  section » avec consigne, barrière avant la mise en revue, bibliographie.
+- Visionneuse et panneau Sources du lot L6 branchés dans `ReportWorkspace` (éditeur et panneau) ;
+  chaque citation affichée est journalisée. Page de démonstration L6 protégée par le flag et
+  `m2.ai_draft.read`.
+- Tests : logique d'affichage, rendu jsdom avec axe (FR, EN), e2e Playwright (brouillon,
+  suggestions, Relue puis QA faite par deux personnes, barrière levée).
+
 ## Non publié — IA-01 L6 : visionneuse de sources et panneau Sources
 
 - `m2/_components/ai-sources/` : `AiSourcesPanel` (citations groupées Littérature, Monographie,

@@ -282,6 +282,7 @@ export class AppModule {
             ...modules.flatMap((m) => m.routes ?? []),
             ...(platformTokens ? aiSources.AI_SOURCE_ROUTES : []),
             ...(platformTokens ? aiSources.AI_DRAFT_ROUTES : []),
+            ...(platformTokens ? aiSources.AI_REVIEW_ROUTES : []),
           ],
           ...(options.authz ? { authz: options.authz } : {}),
           ...(options.db ? { db: options.db } : {}),

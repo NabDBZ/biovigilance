@@ -52,6 +52,8 @@ import { M3_TOKENS } from '../m3-literature/common/tokens.js';
 import { M6_TOKENS } from '../m6-submissions/common/tokens.js';
 import type { SubmissionService } from '../m6-submissions/submissions/submission.service.js';
 import type { BusinessModuleFactory } from './index.js';
+import { AI_REVIEW_SERVICE } from '../ai/review/ai-review.module.js';
+import type { AiReviewGatePort } from '../m2-safety/reports/workflow/ai-review-gate.js';
 import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
 import { M2_AGGREGATE_READERS } from '../m2-safety/aggregate/readers.js';
 
@@ -82,6 +84,8 @@ export function m2ServiceContext(accountId: string, correlation = 'm2'): Request
 interface LateServices {
   m6?: SubmissionService;
   m3?: PeriodSummaryService;
+  /** Relecture IA (IA-01 L7, `AiReviewModule`, monté avec le pipeline de l'assistant). */
+  aiReview?: AiReviewGatePort;
 }
 
 const LATE = 'biovigil:m2:mount:LateServices';
@@ -103,6 +107,7 @@ class M2MountInit implements OnModuleInit {
     };
     this.late.m6 = get<SubmissionService>(M6_TOKENS.submissions);
     this.late.m3 = get<PeriodSummaryService>(M3_TOKENS.periodSummary);
+    this.late.aiReview = get<AiReviewGatePort>(AI_REVIEW_SERVICE);
     const esign = get<{ rules?: SigningRuleRegistry }>(CORE_SERVICE_TOKENS.esign);
     for (const r of M2_SIGNING_RULES) {
       if (esign?.rules && !esign.rules.snapshotRule(r.entityModule, r.entityType, r.meaning)) {
@@ -137,6 +142,20 @@ function m3Port(late: LateServices, accountId: string): M3LiteraturePort {
   };
 }
 
+/**
+ * Port de la relecture IA en processus. `AiReviewModule` est monté avec M2 dès que la plateforme
+ * et la base le sont ; s'il est absent, aucun brouillon de l'assistant n'a pu être créé par cette
+ * API : ni barrière ni mention.
+ */
+function aiReviewPort(late: LateServices): AiReviewGatePort {
+  return {
+    assertReadyForReview: async (ctx, reportId) =>
+      late.aiReview?.assertReadyForReview(ctx, reportId),
+    signatureDisclosure: async (reportId) =>
+      (await late.aiReview?.signatureDisclosure(reportId)) ?? null,
+  };
+}
+
 type Scoped<T> = T & { forModule(m: ModuleCode): T };
 
 /** Module Nest de montage de M2. */
@@ -165,6 +184,7 @@ export class M2MountModule {
           : {}),
         m3: m3Port(late, input.serviceAccountId),
         m6: m6Port(late, input.serviceAccountId),
+        aiReview: aiReviewPort(late),
         // Filtre de la veille étrangère : noms FR et EN des substances (entité commune de M0).
         ingredients: {
           list: async () =>

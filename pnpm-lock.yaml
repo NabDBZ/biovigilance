@@ -79,6 +79,9 @@ importers:
       '@biovigil/gateway':
         specifier: workspace:*
         version: link:../../packages/gateway
+      '@biovigil/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@biovigil/identity':
         specifier: workspace:*
         version: link:../../packages/identity
