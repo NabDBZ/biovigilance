@@ -163,6 +163,11 @@ export interface FeatureFlagDef {
   openQuestion?: string;
   /** Motif court de la valeur prudente (sans PII). */
   rationale?: string;
+  /**
+   * Publié au navigateur par `GET /api/v1/m0/me` (`flags`) quand vrai. Liste blanche : un flag
+   * non marqué, ou un paramètre non booléen, n'est jamais exposé au client.
+   */
+  clientVisible?: boolean;
 }
 
 /** Schéma d'un {@link FeatureFlagDef}. */
@@ -174,8 +179,25 @@ export const featureFlagDefSchema = z
     approverRole: roleCodeSchema,
     openQuestion: z.string().regex(OPEN_QUESTION_REF_PATTERN).optional(),
     rationale: z.string().min(1).max(500).optional(),
+    clientVisible: z.boolean().optional(),
   })
   .strict();
+
+/**
+ * Liste blanche des flags exposés au navigateur (`GET /api/v1/m0/me`) : flags marqués
+ * `clientVisible` dont la valeur prudente est booléenne, triés.
+ */
+export function clientVisibleFlagKeys(
+  manifests: Iterable<Pick<BiovigilModuleManifest, 'featureFlags'>>,
+): string[] {
+  const keys = new Set<string>();
+  for (const m of manifests) {
+    for (const f of m.featureFlags ?? []) {
+      if (f.clientVisible === true && typeof f.prudentDefault === 'boolean') keys.add(f.key);
+    }
+  }
+  return [...keys].sort();
+}
 
 /** Manifeste d'un module BioVigil. */
 export interface BiovigilModuleManifest {
@@ -230,6 +252,7 @@ export function featureFlagIssues(
     // Un module peut étendre la définition (ex. `specName` de M1) : seuls les champs du socle
     // sont validés.
     const { key, prudentDefault, descriptionKey, approverRole, openQuestion, rationale } = f;
+    const { clientVisible } = f;
     const parsed = featureFlagDefSchema.safeParse({
       key,
       prudentDefault,
@@ -237,6 +260,7 @@ export function featureFlagIssues(
       approverRole,
       ...(openQuestion === undefined ? {} : { openQuestion }),
       ...(rationale === undefined ? {} : { rationale }),
+      ...(clientVisible === undefined ? {} : { clientVisible }),
     });
     if (!parsed.success) {
       const paths = parsed.error.issues.map((i) => i.path.join('.') || '(racine)');
@@ -244,6 +268,9 @@ export function featureFlagIssues(
     }
     if (typeof f.key === 'string' && !f.key.startsWith(`${module}.`)) {
       issues.push(`${f.key} : la clé doit commencer par « ${module}. »`);
+    }
+    if (clientVisible === true && typeof prudentDefault !== 'boolean') {
+      issues.push(`${f.key} : seul un flag booléen peut être exposé au client`);
     }
     if (seen.has(f.key)) issues.push(`${f.key} : flag en double`);
     seen.add(f.key);

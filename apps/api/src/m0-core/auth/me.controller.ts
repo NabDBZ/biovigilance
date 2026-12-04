@@ -1,6 +1,8 @@
 /**
  * `GET /me` et `PATCH /me` (M0 §7.2 ; lot M0-11) : utilisateur courant, rôles et permissions
- * effectifs (base), langue ; changement de langue audité. `POST /me/esign-declaration` exige une
+ * effectifs (base), langue ; changement de langue audité. `flags` : valeur effective des seuls flags
+ * déclarés `clientVisible` aux manifestes (liste blanche, `clientVisibleFlagKeys`) ; un flag
+ * illisible vaut `false` (valeur prudente). `POST /me/esign-declaration` exige une
  * réauthentification : lot M0-25.
  *
  * @packageDocumentation
@@ -8,9 +10,11 @@
 import { Body, Controller, Get, Inject, Optional, Patch, Req } from '@nestjs/common';
 import {
   BiovigilError,
+  clientVisibleFlagKeys,
   m0Api,
   roleCodeSchema,
   type AuditService,
+  type SettingsService,
   type TxClient,
   type UUID,
 } from '@biovigil/contracts';
@@ -18,6 +22,7 @@ import { RequireAccess, toServiceContext } from '@biovigil/identity/guard';
 import type { PrismaClient, User } from '@prisma/client';
 import type { z } from 'zod';
 import { CORE_SERVICE_TOKENS } from '../core.module/tokens.js';
+import { ManifestRegistry } from '../manifest-loader/manifest-registry.js';
 import { DATABASE_CLIENT } from './tokens.js';
 
 type Me = z.infer<typeof m0Api.meResponseSchema>;
@@ -28,9 +33,33 @@ export class MeController {
   constructor(
     @Inject(DATABASE_CLIENT) private readonly db: PrismaClient,
     @Optional() @Inject(CORE_SERVICE_TOKENS.audit) private readonly audit?: AuditService,
+    @Optional() @Inject(ManifestRegistry) private readonly registry?: ManifestRegistry,
+    @Optional() @Inject(CORE_SERVICE_TOKENS.settings) private readonly settings?: SettingsService,
   ) {}
 
-  private view(user: User, roles: readonly string[], permissions: Iterable<string>): Me {
+  /** Flags publiés au navigateur : liste blanche des manifestes, valeur effective du registre. */
+  async clientFlags(): Promise<Record<string, boolean>> {
+    const keys = clientVisibleFlagKeys(this.registry?.all() ?? []);
+    const settings = this.settings;
+    const values = await Promise.all(
+      keys.map(async (key) => {
+        if (!settings) return false;
+        try {
+          return (await settings.flag(key)) === true;
+        } catch {
+          return false;
+        }
+      }),
+    );
+    return Object.fromEntries(keys.map((key, i) => [key, values[i] === true]));
+  }
+
+  private async view(
+    user: User,
+    roles: readonly string[],
+    permissions: Iterable<string>,
+  ): Promise<Me> {
+    const flags = await this.clientFlags();
     return m0Api.meResponseSchema.parse({
       id: user.id,
       email: user.email,
@@ -40,8 +69,7 @@ export class MeController {
       isServiceAccount: user.isServiceAccount,
       roles: roles.filter((r) => roleCodeSchema.safeParse(r).success).sort(),
       permissions: [...permissions].sort(),
-      // Flags côté client : registre des flags (lot M0-50).
-      flags: {},
+      flags,
       ...(user.esignDeclarationVersion
         ? { esignDeclarationVersion: user.esignDeclarationVersion }
         : {}),

@@ -37,6 +37,8 @@ export interface AiConfigDef {
   openQuestion?: string;
   /** Justification de la valeur prudente (sans PII). */
   rationale: string;
+  /** Exposé au navigateur par `GET /api/v1/m0/me` (indicateur booléen seulement). */
+  clientVisible?: boolean;
 }
 
 const def = (
@@ -58,12 +60,16 @@ export const AI_ASR_DRAFTING_FLAG = 'm2.ai.asr_drafting.enabled';
 
 /** Indicateurs de l'IA (IA-01 §10, lot L0 : désactivé, propriétaire `qa`). */
 export const AI_FEATURE_FLAGS: readonly AiConfigDef[] = [
-  def(
-    AI_ASR_DRAFTING_FLAG,
-    false,
-    'aucun appel à un modèle avant la validation conformité et Loi 25 du fournisseur (D1, option A)',
-    'QO-IA-02',
-  ),
+  {
+    ...def(
+      AI_ASR_DRAFTING_FLAG,
+      false,
+      'aucun appel à un modèle avant la validation conformité et Loi 25 du fournisseur (D1, option A)',
+      'QO-IA-02',
+    ),
+    // L'écran de l'assistant (M2) n'est affiché que si ce flag est actif (`/me`.flags).
+    clientVisible: true,
+  },
 ];
 
 /** Clés des paramètres de l'IA. */
