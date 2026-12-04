@@ -409,6 +409,9 @@ test('REQ-IA-005 REQ-IA-008 REQ-IA-009 REQ-IA-010 REQ-IA-011 REQ-IA-012 REQ-IA-0
   // 3. Suggestions acceptées dans l'éditeur, puis enregistrement.
   await section.getByRole('link', { name: fr.actions.openEditor }).click();
   const suggestions = page.getByTestId('suggestions');
+  // Auteur et date de chaque suggestion : libellé traduit, jamais la clé brute (L8).
+  await expect(suggestions).toContainText('Assistant IA');
+  await expect(suggestions).not.toContainText('core.editor.suggestions');
   await expect(suggestions).toBeVisible();
   while (
     (await suggestions.getByRole('button', { name: frEditor.suggestions.accept }).count()) > 0
