@@ -12,7 +12,8 @@
   conserve son PDF dans le stockage objet (si le jeton `storage` est fourni).
 - Sources : `revisedOn` (monographie), `publishedOn` (avis M5 de Santé Canada, articles) et
   `bibliographic` (auteurs NLM sans affiliation, revue, date, volume, numéro, pages, lus dans
-  l'article M3) ; l'annexe 7 (`applyBibliography`) les utilise (`ai/sources/bibliography.ts`,
+  l'article M3 ; les auteurs ne sont pas copiés dans `ai_source_document`, ils sont relus dans M3
+  à chaque lecture) ; l'annexe 7 (`applyBibliography`) les utilise (`ai/sources/bibliography.ts`,
   projection commune à l'injection L4 et à la relecture L7).
 - M3, connecteur PubMed : abréviation NLM de la revue (`ISOAbbreviation`, sinon `MedlineTA`),
   volume, numéro et pages (`MedlinePgn`, sinon `StartPage`-`EndPage`) analysés et enregistrés ;

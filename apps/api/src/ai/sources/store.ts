@@ -27,8 +27,7 @@ export interface SourceRecordInput {
   revisedOn: string | null;
   /** Date de publication (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`). */
   publishedOn: string | null;
-  /** Bibliographie (articles) : auteurs NLM, revue, volume, numéro, pages. */
-  bibAuthors: string[];
+  /** Bibliographie (articles) : revue, volume, numéro, pages (auteurs : lus dans M3). */
   bibJournal: string | null;
   bibVolume: string | null;
   bibIssue: string | null;
@@ -63,8 +62,7 @@ export interface SourceDocumentRow {
   revisedOn: string | null;
   /** Date de publication (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`). */
   publishedOn: string | null;
-  /** Bibliographie (articles) : auteurs NLM, revue, volume, numéro, pages. */
-  bibAuthors: string[];
+  /** Bibliographie (articles) : revue, volume, numéro, pages (auteurs : lus dans M3). */
   bibJournal: string | null;
   bibVolume: string | null;
   bibIssue: string | null;
@@ -132,7 +130,6 @@ const DOC_SELECT = {
   retrievedAt: true,
   revisedOn: true,
   publishedOn: true,
-  bibAuthors: true,
   bibJournal: true,
   bibVolume: true,
   bibIssue: true,

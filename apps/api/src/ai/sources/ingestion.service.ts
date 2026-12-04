@@ -310,7 +310,6 @@ export class AiSourcesService {
             retrievedAt: platform.clock.now(),
             revisedOn,
             publishedOn,
-            bibAuthors: bibliographic ? [...bibliographic.authors] : [],
             bibJournal: bibliographic?.journal ?? null,
             bibVolume: bibliographic?.volume ?? null,
             bibIssue: bibliographic?.issue ?? null,
@@ -347,7 +346,8 @@ export class AiSourcesService {
           metadata: { origin: { ...origin } },
         });
         return {
-          document: toDocument(created),
+          // Auteurs : non copiés dans la table (lus dans M3), repris ici du brouillon.
+          document: toDocument(created, bibliographic?.authors),
           passageCount: draft.passages.length,
           created: true,
         };
@@ -362,10 +362,19 @@ export class AiSourcesService {
 
   private async existing(row: SourceDocumentRow, tctx?: TxRequestContext): Promise<AiIngestResult> {
     return {
-      document: toDocument(row),
+      document: toDocument(row, await this.authorsOf(row)),
       passageCount: await this.deps.store.countPassages(row.id, tctx?.tx),
       created: false,
     };
+  }
+
+  /** Auteurs d'un article (format NLM), lus dans l'article M3 d'origine ; aucun sinon. */
+  private async authorsOf(row: SourceDocumentRow): Promise<readonly string[]> {
+    if (!row.m3ArticleId || (row.type !== 'pubmed_abstract' && row.type !== 'pmc_oa_article')) {
+      return [];
+    }
+    const article = await this.deps.m3.get(row.m3ArticleId);
+    return article?.bibliographic?.authors ?? [];
   }
 
   // ───────────────────────────── Lecture ─────────────────────────────
@@ -454,7 +463,12 @@ export class AiSourcesService {
       rebuilt === passage.text &&
       sha256(passage.text) === passage.sha256 &&
       pages.every((p) => sha256(p.text) === p.sha256);
-    return { passage: toPassage(passage), document: toDocument(doc), pages, integrityOk };
+    return {
+      passage: toPassage(passage),
+      document: toDocument(doc, await this.authorsOf(doc)),
+      pages,
+      integrityOk,
+    };
   }
 }
 
@@ -470,10 +484,16 @@ async function readAll(stream: ReadableStream): Promise<Uint8Array> {
   return Buffer.concat(chunks);
 }
 
-/** Métadonnées bibliographiques d'une ligne ; `null` si aucune. */
-export function bibliographicOfRow(r: SourceDocumentRow): aiSources.AiBibliographic | null {
+/**
+ * Métadonnées bibliographiques d'une ligne et des auteurs de son article M3 (non copiés dans les
+ * tables IA) ; `null` si aucune.
+ */
+export function bibliographicOfRow(
+  r: SourceDocumentRow,
+  authors: readonly string[] = [],
+): aiSources.AiBibliographic | null {
   const out: aiSources.AiBibliographic = {
-    authors: [...r.bibAuthors],
+    authors: [...authors],
     ...(r.bibJournal ? { journal: r.bibJournal } : {}),
     ...(r.publishedOn && (r.type === 'pubmed_abstract' || r.type === 'pmc_oa_article')
       ? { publishedOn: r.publishedOn }
@@ -485,7 +505,7 @@ export function bibliographicOfRow(r: SourceDocumentRow): aiSources.AiBibliograp
   return out.authors.length === 0 && Object.keys(out).length === 1 ? null : out;
 }
 
-function toDocument(r: SourceDocumentRow): AiSourceDocument {
+function toDocument(r: SourceDocumentRow, authors?: readonly string[]): AiSourceDocument {
   return {
     id: r.id as UUID,
     type: r.type as aiSources.AiSourceType,
@@ -507,7 +527,7 @@ function toDocument(r: SourceDocumentRow): AiSourceDocument {
     createdAt: r.createdAt.toISOString(),
     revisedOn: r.revisedOn,
     publishedOn: r.publishedOn,
-    bibliographic: bibliographicOfRow(r),
+    bibliographic: bibliographicOfRow(r, authors),
     hasFile: Boolean(r.fileId || r.m3CopyId),
     m3CopyId: (r.m3CopyId as UUID | null) ?? null,
   };

@@ -8,8 +8,9 @@ import * as aiSources from '@biovigil/contracts/ai';
 import { describe, expect, it } from 'vitest';
 import { AI_SOURCES_CONFIG } from './config/sources.config.js';
 import { PdfJsTextExtractor } from './extract/pdf-text.js';
+import { BIBLIOGRAPHIC_SOURCE_SELECT, readBibliographicSources } from './bibliography.js';
 import { AiSourcesService, type SourceDraft } from './ingestion.service.js';
-import type { M3ArticleReader, M5NoticeReader } from './readers.js';
+import { M3_ARTICLE_AUTHORS_SELECT, type M3ArticleReader, type M5NoticeReader } from './readers.js';
 import { LEGACY_EN_MONOGRAPH, buildMonographPdf } from './test-support/fixtures.js';
 import { MemoryAiSourceStore, fakePlatform, serviceCtx } from './test-support/memory.js';
 
@@ -244,6 +245,91 @@ describe('IA-01 L5/L6 : métadonnées des sources', () => {
     expect(aiSources.aiSourceDocumentSchema.parse(document)).toEqual(document);
     // L'audit de création ne reprend pas les auteurs.
     expect(JSON.stringify(audits)).not.toContain('Fictif');
+  });
+
+  it('auteurs non conservés dans la table IA : relus dans M3 à chaque lecture', async () => {
+    const { service, store } = setup();
+    const { document } = await service.ingestPubmedAbstract(serviceCtx(ALL), {
+      m3ArticleId: ARTICLE_ID,
+    });
+    const row = await store.getDocument(document.id);
+    expect(JSON.stringify(row)).not.toContain('Fictif');
+    const again = await service.ingestPubmedAbstract(serviceCtx(ALL), { m3ArticleId: ARTICLE_ID });
+    expect(again.created).toBe(false);
+    expect(again.document.bibliographic?.authors).toEqual(['Fictif AB', 'Exemple C']);
+  });
+
+  it('annexe 7 : auteurs lus dans M3 (noms NLM seulement), revue et pages dans la source', async () => {
+    const calls: unknown[] = [];
+    const sources = await readBibliographicSources(
+      {
+        aiSourceDocument: {
+          findMany: async (args) => {
+            calls.push(args);
+            return [
+              {
+                id: 'a',
+                type: 'pubmed_abstract',
+                title: 'Synthetic article',
+                pmid: '90000011',
+                doi: null,
+                publishedOn: '2025-03',
+                m3ArticleId: ARTICLE_ID,
+                bibJournal: 'Synth J',
+                bibVolume: '12',
+                bibIssue: null,
+                bibPages: '101-9',
+              },
+              {
+                id: 'b',
+                type: 'product_monograph',
+                title: 'Synthetic monograph',
+                pmid: null,
+                doi: null,
+                publishedOn: null,
+                m3ArticleId: null,
+                bibJournal: null,
+                bibVolume: null,
+                bibIssue: null,
+                bibPages: null,
+              },
+            ];
+          },
+        },
+        m3Article: {
+          findMany: async (args) => {
+            calls.push(args);
+            return [
+              {
+                id: ARTICLE_ID,
+                authors: [{ last: 'Fictif', fore: 'Anne Béa', affiliation: 'Hôpital fictif' }],
+              },
+            ];
+          },
+        },
+      },
+      ['a', 'b'],
+    );
+    expect(calls).toEqual([
+      { where: { id: { in: ['a', 'b'] } }, select: BIBLIOGRAPHIC_SOURCE_SELECT },
+      { where: { id: { in: [ARTICLE_ID] } }, select: M3_ARTICLE_AUTHORS_SELECT },
+    ]);
+    expect(Object.keys(M3_ARTICLE_AUTHORS_SELECT).sort()).toEqual(['authors', 'id']);
+    expect(sources).toEqual([
+      {
+        id: 'a',
+        type: 'pubmed_abstract',
+        title: 'Synthetic article',
+        authors: ['Fictif AB'],
+        journal: 'Synth J',
+        publishedOn: '2025-03',
+        volume: '12',
+        pages: '101-9',
+        pmid: '90000011',
+      },
+      { id: 'b', type: 'product_monograph', title: 'Synthetic monograph' },
+    ]);
+    expect(JSON.stringify(sources)).not.toContain('Hôpital');
   });
 
   it('avis de Santé Canada : date de publication ; sans bibliographie', async () => {

@@ -222,6 +222,44 @@ export function nlmAuthorName(author: unknown): string | undefined {
   return (initials ? `${name} ${initials}` : name).slice(0, 200);
 }
 
+/** Liste d'auteurs M3 (JSON) vers au plus 100 noms NLM. */
+export function nlmAuthors(authors: unknown): string[] {
+  return (Array.isArray(authors) ? authors : [])
+    .map(nlmAuthorName)
+    .filter((a): a is string => Boolean(a))
+    .slice(0, 100);
+}
+
+/** Colonnes de `m3_article` lues pour les auteurs de plusieurs articles (annexe 7). */
+export const M3_ARTICLE_AUTHORS_SELECT = { id: true, authors: true } as const;
+
+/** Port de lecture des auteurs M3 (sous-ensemble du client Prisma). */
+export interface M3AuthorsDb {
+  m3Article: {
+    findMany(args: {
+      where: { id: { in: string[] } };
+      select: typeof M3_ARTICLE_AUTHORS_SELECT;
+    }): Promise<{ id: string; authors: unknown }[]>;
+  };
+}
+
+/**
+ * Auteurs (format NLM) des articles M3 donnés, par identifiant. Les tables IA ne copient aucun
+ * nom de personne : la bibliographie les lit ici, à la demande.
+ */
+export async function readM3Authors(
+  db: M3AuthorsDb,
+  articleIds: readonly string[],
+): Promise<Map<string, string[]>> {
+  const ids = [...new Set(articleIds)];
+  if (ids.length === 0) return new Map();
+  const rows = await db.m3Article.findMany({
+    where: { id: { in: ids } },
+    select: M3_ARTICLE_AUTHORS_SELECT,
+  });
+  return new Map(rows.map((r) => [r.id, nlmAuthors(r.authors)]));
+}
+
 const clip = (v: string | null, max: number): string | undefined => {
   const t = v?.trim();
   return t ? t.slice(0, max) : undefined;
@@ -229,10 +267,7 @@ const clip = (v: string | null, max: number): string | undefined => {
 
 /** Métadonnées bibliographiques d'un article M3 ; `null` si aucune n'est connue. */
 export function bibliographicOf(row: M3ArticleBibliographicRow): AiBibliographic | null {
-  const authors = (Array.isArray(row.authors) ? row.authors : [])
-    .map(nlmAuthorName)
-    .filter((a): a is string => Boolean(a))
-    .slice(0, 100);
+  const authors = nlmAuthors(row.authors);
   const journal = clip(row.journalAbbrev, 300) ?? clip(row.journal, 300);
   const publishedOn = partialIsoDate(row.pubDate, row.pubYear);
   const volume = clip(row.volume, 50);

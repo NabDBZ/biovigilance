@@ -69,6 +69,7 @@ export interface DocumentSinkDb {
     }): Promise<{ currentVersionId: string | null } | null>;
   };
   aiSourceDocument: BibliographicSourceDb['aiSourceDocument'];
+  m3Article: BibliographicSourceDb['m3Article'];
 }
 
 type TiptapJson = Parameters<typeof applyAiDraft>[0];

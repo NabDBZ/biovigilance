@@ -41,6 +41,7 @@ export interface ReviewDocumentsDb {
     }): Promise<{ currentVersionId: string | null } | null>;
   };
   aiSourceDocument: BibliographicSourceDb['aiSourceDocument'];
+  m3Article: BibliographicSourceDb['m3Article'];
 }
 
 /** Implémentation sur la base et le dépôt documentaire (`DOCUMENT_REPOSITORY`). */

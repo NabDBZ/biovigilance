@@ -39,8 +39,8 @@ model AiSourceDocument {
   revisedOn         String?           @map("revised_on") @db.VarChar(10)
   /// Date de publication : avis ou article (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`) ; lot IA-09
   publishedOn       String?           @map("published_on") @db.VarChar(10)
-  /// Bibliographie (articles) : auteurs au format NLM « Nom AB », jamais d'affiliation ni de courriel
-  bibAuthors        String[]          @default([]) @map("bib_authors")
+  /// Bibliographie (articles) : revue, volume, numéro, pages. Les auteurs ne sont pas copiés ici
+  /// (aucune colonne de personne dans les tables IA) : ils sont lus dans l'article M3 d'origine.
   /// Abréviation NLM de la revue
   bibJournal        String?           @map("bib_journal")
   bibVolume         String?           @map("bib_volume")

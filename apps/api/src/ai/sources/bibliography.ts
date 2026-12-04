@@ -3,12 +3,14 @@
  * Vancouver, `applyBibliography`) : projection explicite de `ai_source_document` partagée par
  * l'injection du brouillon (L4) et la relecture (L7). Demande
  * `2026-12-04-ia-l5-metadonnees-bibliographiques` : auteurs (format NLM), revue, date, volume,
- * numéro, pages, lus dans l'article M3 d'origine à l'ingestion.
+ * numéro, pages. Revue, date, volume, numéro et pages sont copiés à l'ingestion ; les auteurs ne
+ * le sont pas (aucun nom de personne dans les tables IA) : ils sont lus dans l'article M3 d'origine.
  *
  * @packageDocumentation
  */
 import type { AiSourceType } from '@biovigil/contracts/ai';
 import type { BibliographicSource } from '@biovigil/documents/editor/ai-draft';
+import { readM3Authors, type M3AuthorsDb } from './readers.js';
 
 /** Colonnes lues (aucune autre). */
 export const BIBLIOGRAPHIC_SOURCE_SELECT = {
@@ -18,7 +20,7 @@ export const BIBLIOGRAPHIC_SOURCE_SELECT = {
   pmid: true,
   doi: true,
   publishedOn: true,
-  bibAuthors: true,
+  m3ArticleId: true,
   bibJournal: true,
   bibVolume: true,
   bibIssue: true,
@@ -33,7 +35,7 @@ export interface BibliographicSourceRow {
   pmid: string | null;
   doi: string | null;
   publishedOn: string | null;
-  bibAuthors: string[];
+  m3ArticleId: string | null;
   bibJournal: string | null;
   bibVolume: string | null;
   bibIssue: string | null;
@@ -41,7 +43,7 @@ export interface BibliographicSourceRow {
 }
 
 /** Port de lecture (sous-ensemble du client Prisma). */
-export interface BibliographicSourceDb {
+export interface BibliographicSourceDb extends M3AuthorsDb {
   aiSourceDocument: {
     findMany(args: {
       where: { id: { in: string[] } };
@@ -50,10 +52,14 @@ export interface BibliographicSourceDb {
   };
 }
 
-/** Source bibliographique d'une ligne ; les champs absents sont omis (signalés par L5). */
-export function toBibliographicSource(r: BibliographicSourceRow): BibliographicSource {
-  // Sources antérieures à la migration `ia_09` (ou doublures) : aucun auteur.
-  const authors = r.bibAuthors ?? [];
+/**
+ * Source bibliographique d'une ligne et des auteurs de son article M3 ; les champs absents sont
+ * omis (signalés par L5).
+ */
+export function toBibliographicSource(
+  r: BibliographicSourceRow,
+  authors: readonly string[] = [],
+): BibliographicSource {
   return {
     id: r.id,
     type: r.type as AiSourceType,
@@ -79,5 +85,11 @@ export async function readBibliographicSources(
     where: { id: { in: [...ids] } },
     select: BIBLIOGRAPHIC_SOURCE_SELECT,
   });
-  return rows.map(toBibliographicSource);
+  const articleIds = rows.flatMap((r) =>
+    r.m3ArticleId && (r.type === 'pubmed_abstract' || r.type === 'pmc_oa_article')
+      ? [r.m3ArticleId]
+      : [],
+  );
+  const authors = await readM3Authors(db, articleIds);
+  return rows.map((r) => toBibliographicSource(r, r.m3ArticleId ? authors.get(r.m3ArticleId) : []));
 }

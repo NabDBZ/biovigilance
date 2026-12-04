@@ -53,5 +53,7 @@ seulement : les sources existantes restent `null`, la bibliographie les signale)
   colonnes `bib_*` et `published_on` (migration `ia_09_source_metadata`). M3 enregistre en plus
   l'abréviation NLM, le volume, le numéro et les pages reçus dans le XML PubMed (migration
   `m3_17_article_bibliographic`) ; les notices antérieures les recevront à leur prochaine mise à
-  jour. Auteurs réduits à « Nom AB » (initiales sans diacritique), jamais d'affiliation.
+  jour. Auteurs réduits à « Nom AB » (initiales sans diacritique), jamais d'affiliation, et non
+  copiés dans les tables IA (garde « aucune colonne de personne » de L3) : ils sont lus dans
+  `m3_article` à la demande (`readM3Authors`).
 - **Version publiée** : changeset `ia-integ-m0` (mineure).

@@ -5,9 +5,10 @@
 - Migration `20261204140000_m3_17_article_bibliographic` : `m3_article.journal_abbrev`, `volume`,
   `issue`, `pages` (nulles).
 - Migration `20261204140100_ia_09_source_metadata` : `ai_source_document.revised_on`,
-  `published_on` (CHECK de format), `bib_authors` (tableau, ≤ 100), `bib_journal`, `bib_volume`,
-  `bib_issue`, `bib_pages`, `file_id` (→ `file_objects`) et `m3_copy_id` (→ `m3_article_copy`) ;
-  la table reste en ajout seulement.
+  `published_on` (CHECK de format), `bib_journal`, `bib_volume`, `bib_issue`, `bib_pages`,
+  `file_id` (→ `file_objects`) et `m3_copy_id` (→ `m3_article_copy`) ; la table reste en ajout
+  seulement. Aucune colonne d'auteur : les tables IA ne contiennent aucun nom de personne (les
+  auteurs restent dans `m3_article`).
 
 ## Non publié — [IA] IA-01 L7 relecture et QA
 
