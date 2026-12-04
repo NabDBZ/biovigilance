@@ -484,7 +484,16 @@
     "ai_tokens_max_per_report": "Token cap per report",
     "ai_tokens_max_per_month": "Monthly token cap",
     "ai_verifier_max_rejected_sentence_ratio": "Maximum share of rejected sentences before a section is drafted manually",
-    "ai_review_qa_checklist": "QA checklist for assistant-drafted sections"
+    "ai_review_qa_checklist": "QA checklist for assistant-drafted sections",
+    "ai_self_hosted_base_url": "Base URL of the self-hosted inference server",
+    "ai_self_hosted_allowed_hosts": "Allowed hosts for the self-hosted inference server",
+    "ai_self_hosted_private_http_hosts": "Internal hosts allowed without TLS encryption (private network only)",
+    "ai_self_hosted_require_token": "Access token required by the self-hosted inference server",
+    "ai_self_hosted_response_format": "Structured output mode of the inference server (automatic, JSON schema, instruction)",
+    "ai_self_hosted_timeout_ms": "Maximum duration of a request to the inference server (milliseconds)",
+    "ai_self_hosted_max_retries": "Number of retries after a transient inference server error",
+    "ai_self_hosted_json_repair_attempts": "Number of correction requests after an invalid JSON answer",
+    "ai_self_hosted_max_output_tokens": "Maximum size of an inference server answer (tokens)"
   },
   "permissions": {
     "ai_draft": {

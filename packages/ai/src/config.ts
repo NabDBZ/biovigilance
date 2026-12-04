@@ -7,8 +7,10 @@
  * - **environnement** par `@biovigil/config` pour l'interrupteur d'exploitation
  *   `AI_DRAFTING_KILL_SWITCH` (coupe tout, quelle que soit la configuration approuvée).
  *
- * Aucun secret n'est lu ici : les identifiants du fournisseur relèvent du coffre de l'environnement
- * et de la chaîne d'authentification du client injecté.
+ * Le seul secret lu ici est le jeton porteur facultatif du fournisseur auto-hébergé
+ * (`AI_SELF_HOSTED_API_TOKEN`, injecté depuis le coffre de clés) : il n'est **jamais** un paramètre
+ * du registre, ni journalisé, ni recopié dans une erreur. Les autres identifiants relèvent de la
+ * chaîne d'authentification du client injecté.
  *
  * @packageDocumentation
  */
@@ -26,13 +28,23 @@ import { z } from 'zod';
 /** Lecteur du registre (sous-ensemble de `SettingsService`). */
 export type AiSettingsReader = Pick<SettingsService, 'flag' | 'value'>;
 
-/** Variables d'environnement de l'IA (aucun secret). */
+/** Variables d'environnement de l'IA. */
 export const aiEnvSchema = z.object({
   /** `true` coupe toute génération (exploitation, incident), quelle que soit la configuration. */
   AI_DRAFTING_KILL_SWITCH: z
     .enum(['true', 'false'])
     .default('false')
     .transform((v) => v === 'true'),
+  /**
+   * Jeton porteur du serveur d'inférence auto-hébergé (secret, coffre de clés). Vide ou absent =
+   * aucun jeton ; exigé si `m2.ai.self_hosted.require_token` est vrai.
+   */
+  AI_SELF_HOSTED_API_TOKEN: z
+    .string()
+    .max(4096)
+    .regex(/^[\x21-\x7e]*$/, 'jeton imprimable sans espace attendu')
+    .optional()
+    .transform((v) => (v ? v : undefined)),
 });
 /** Variables d'environnement de l'IA. */
 export type AiEnv = z.infer<typeof aiEnvSchema>;
@@ -63,7 +75,7 @@ async function read(reader: AiSettingsReader, key: string): Promise<JsonValue | 
  */
 export async function loadAiSettings(
   reader: AiSettingsReader,
-  env: AiEnv = { AI_DRAFTING_KILL_SWITCH: false },
+  env: Pick<AiEnv, 'AI_DRAFTING_KILL_SWITCH'> = { AI_DRAFTING_KILL_SWITCH: false },
 ): Promise<LoadedAiSettings> {
   const fallbacks: string[] = [];
   let enabled = AI_PRUDENT_SETTINGS.enabled;
