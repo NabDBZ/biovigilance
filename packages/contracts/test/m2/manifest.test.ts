@@ -101,8 +101,8 @@ describe('manifeste M2 et lint des registres', () => {
     expect(
       m2.M2_FEATURE_FLAGS.find((f) => f.key === 'm2.hprc.use_business_days')?.prudentDefault,
     ).toBe(false);
-    // 9 flags de M2 + 1 indicateur et 8 paramètres `m2.ai.*` (IA-01).
-    expect(m2.M2_MANIFEST.featureFlags).toHaveLength(18);
+    // 9 flags de M2 + 1 indicateur et 9 paramètres `m2.ai.*` (IA-01, dont la liste QA de L7).
+    expect(m2.M2_MANIFEST.featureFlags).toHaveLength(19);
   });
 
   it('routes : chemins sous /api/v1/m2, permissions du catalogue, opérations uniques, OpenAPI', () => {

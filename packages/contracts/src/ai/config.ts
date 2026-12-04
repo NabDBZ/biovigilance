@@ -78,6 +78,24 @@ export const AI_SETTING_KEYS = {
   maxRejectedSentenceRatio: 'm2.ai.verifier.max_rejected_sentence_ratio',
 } as const;
 
+/**
+ * Liste de contrôle QA par section (IA-01 §7, lot L7) : items et contrôles automatiques, lus au
+ * registre (schéma `aiQaChecklistSchema` de `review-api.ts`). Valeur prudente : les cinq items du
+ * §7, dont trois vérifiés automatiquement (chiffres, citations ouvertes, « [À JUSTIFIER] »).
+ */
+export const AI_QA_CHECKLIST_SETTING_DEF: AiConfigDef = def(
+  'm2.ai.review.qa_checklist',
+  [
+    { code: 'figures_match_snapshot', auto: 'figures' },
+    { code: 'citations_opened', auto: 'citations_opened' },
+    { code: 'no_to_justify', auto: 'to_justify' },
+    { code: 'monograph_consistency' },
+    { code: 'language_terminology' },
+  ],
+  'cinq items du §7 d’IA-01, dont trois vérifiés automatiquement ; liste définitive à valider par l’AQ',
+  'QO-IA-10',
+);
+
 /** Paramètres de l'IA (registre de configuration). */
 export const AI_SETTINGS: readonly AiConfigDef[] = [
   def(
@@ -128,6 +146,7 @@ export const AI_SETTINGS: readonly AiConfigDef[] = [
     'au-delà de 20 % de phrases rejetées, la section est à rédiger manuellement',
     'QO-IA-06',
   ),
+  AI_QA_CHECKLIST_SETTING_DEF,
 ];
 
 /** Valeurs typées des paramètres de l'IA. */

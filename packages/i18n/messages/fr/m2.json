@@ -186,7 +186,15 @@
     "ai_selection_config_invalid": "Configuration de la sélection des passages invalide.",
     "ai_prompt_missing": "Consignes de section introuvables pour cette langue.",
     "ai_document_missing": "Le rapport n’a pas de document de travail : impossible d’y injecter le brouillon de l’assistant.",
-    "ai_injection_forbidden": "Écriture refusée : l’assistant ne peut ajouter que ses suggestions au brouillon d’un rapport compilé ou en rédaction."
+    "ai_injection_forbidden": "Écriture refusée : l’assistant ne peut ajouter que ses suggestions au brouillon d’un rapport compilé ou en rédaction.",
+    "ai_review_section_not_drafted": "Cette section n’a pas de brouillon de l’assistant à relire.",
+    "ai_review_transition_not_allowed": "Ce changement de statut n’est pas permis à cette étape.",
+    "ai_review_section_missing": "Cette section est introuvable dans le document du rapport.",
+    "ai_review_unresolved_suggestions": "Acceptez ou refusez toutes les suggestions de la section avant de la marquer comme relue.",
+    "ai_segregation_of_duties": "La QA doit être faite par une autre personne que celle qui a relu la section.",
+    "ai_review_changed_since_review": "La section a changé depuis sa relecture : relisez-la de nouveau avant la QA.",
+    "ai_review_checklist_incomplete": "La liste de contrôle QA n’est pas complète : cochez chaque point et corrigez les contrôles en échec.",
+    "ai_review_gate_blocked": "Le rapport ne peut pas être soumis en revue : terminez la relecture et la QA des sections rédigées par l’assistant."
   },
   "common": {
     "loading": "Chargement…",
@@ -470,7 +478,8 @@
     "ai_provider_organization_id": "Organisation du fournisseur du modèle (contrôle des communications hors Québec)",
     "ai_tokens_max_per_report": "Plafond de jetons par rapport",
     "ai_tokens_max_per_month": "Plafond de jetons par mois",
-    "ai_verifier_max_rejected_sentence_ratio": "Proportion maximale de phrases rejetées avant la rédaction manuelle d’une section"
+    "ai_verifier_max_rejected_sentence_ratio": "Proportion maximale de phrases rejetées avant la rédaction manuelle d’une section",
+    "ai_review_qa_checklist": "Liste de contrôle QA des sections rédigées par l’assistant"
   },
   "permissions": {
     "ai_draft": {
@@ -484,7 +493,9 @@
   "entities": {
     "ai_source_document": "Source de l’assistant IA",
     "ai_draft_run": "Exécution de l’assistant IA",
-    "ai_draft_section": "Section rédigée par l’assistant IA"
+    "ai_draft_section": "Section rédigée par l’assistant IA",
+    "ai_review_event": "Changement de statut d’une section rédigée par l’assistant",
+    "ai_citation_open": "Ouverture d’une citation par un relecteur"
   },
   "ai_draft": {
     "assistant_name": "Assistant IA",
@@ -512,6 +523,131 @@
         "published_on": "date de publication",
         "identifier": "PMID ou DOI"
       }
+    }
+  },
+  "ai_review": {
+    "disclosure": {
+      "text": "Rédaction assistée par IA : oui, modèle {models}, consignes {prompts}",
+      "unknownModel": "non précisé"
+    },
+    "title": "Rédaction avec l’assistant",
+    "intro": "L’assistant propose un brouillon ; vous relisez, corrigez et validez chaque section avant la mise en revue.",
+    "prepare": "Préparer un brouillon avec l’assistant",
+    "statuses": {
+      "ai_draft": "Brouillon IA",
+      "in_review": "En relecture",
+      "reviewed": "Relue",
+      "qa_done": "QA faite"
+    },
+    "steps": {
+      "label": "Étapes de la relecture d’une section"
+    },
+    "section": "Section {number}",
+    "sources": {
+      "title": "Vérifier les sources que l’assistant va lire",
+      "intro": "L’assistant lira seulement les sources cochées. Décochez celles qui ne doivent pas servir. Rien d’autre n’est envoyé.",
+      "legend": "Sources proposées",
+      "none": "Aucune source n’est enregistrée pour ce rapport. L’assistant ne pourra rédiger que les sections fondées sur les données compilées.",
+      "count": "{selected} source(s) sur {total} seront lues",
+      "publishedOn": "Publié le {date}",
+      "confirm": "Lancer la rédaction",
+      "cancel": "Annuler",
+      "loading": "Chargement des sources…",
+      "types": {
+        "pubmed_abstract": "Résumé d’article (PubMed)",
+        "pmc_oa_article": "Article en libre accès (PMC)",
+        "monograph": "Monographie du produit",
+        "hc_public_notice": "Avis de Santé Canada",
+        "snapshot_aggregate": "Données compilées du rapport"
+      }
+    },
+    "progress": {
+      "title": "Avancement de la rédaction",
+      "note": "Durée indicative : quelques minutes. Vous pouvez quitter cette page ; une tâche vous avertira quand le brouillon sera prêt.",
+      "sectionStates": {
+        "pending": "En attente",
+        "generated": "Rédigée",
+        "manual_required": "À rédiger à la main",
+        "failed": "Non rédigée"
+      },
+      "runStates": {
+        "queued": "En attente de démarrage",
+        "running": "Rédaction en cours",
+        "completed": "Brouillon prêt : relisez les suggestions dans l’éditeur",
+        "failed": "La rédaction n’a pas pu aboutir. Réessayez ; si le problème persiste, contactez le soutien."
+      }
+    },
+    "sections": {
+      "title": "Sections rédigées par l’assistant",
+      "intro": "Ouvrez l’éditeur pour accepter ou refuser les suggestions, puis faites avancer chaque section.",
+      "empty": "L’assistant n’a encore rédigé aucune section.",
+      "suggestions": "{count} suggestion(s) à accepter ou refuser dans l’éditeur",
+      "noSuggestions": "Toutes les suggestions sont traitées",
+      "citations": "{opened} citation(s) ouverte(s) sur {total}",
+      "manual": "L’assistant n’a pas pu rédiger cette section : rédigez-la à la main.",
+      "changedSinceQa": "La section a changé depuis la QA : rouvrez-la et relisez-la.",
+      "reviewedBy": "Relue le {at}",
+      "qaBy": "QA faite le {at}",
+      "sod": "La QA doit être faite par une autre personne que le relecteur."
+    },
+    "actions": {
+      "startReview": "Commencer la relecture",
+      "markReviewed": "Marquer comme relue",
+      "markQa": "Marquer « QA faite »",
+      "reopen": "Rouvrir la section",
+      "bibliography": "Mettre à jour la bibliographie (annexe 7)",
+      "openEditor": "Ouvrir l’éditeur",
+      "saved": "Statut enregistré."
+    },
+    "checklist": {
+      "title": "Liste de contrôle QA",
+      "intro": "Cochez chaque point après vérification. Les points vérifiés automatiquement doivent être réussis.",
+      "items": {
+        "figures_match_snapshot": "Les chiffres sont identiques à l’instantané de compilation",
+        "citations_opened": "Chaque citation a été ouverte au moins une fois par le relecteur",
+        "no_to_justify": "Aucune mention « [À JUSTIFIER] » ne reste",
+        "monograph_consistency": "Le texte est cohérent avec la monographie (caractère attendu)",
+        "language_terminology": "La langue et la terminologie sont correctes"
+      },
+      "states": {
+        "passed": "Vérifié automatiquement",
+        "failed": "À corriger",
+        "manual": "À vérifier"
+      },
+      "details": "En cause : {details}"
+    },
+    "regenerate": {
+      "button": "Régénérer cette section",
+      "label": "Consigne pour l’assistant",
+      "hint": "Par exemple : « plus court », « préciser l’article 2 ». N’écrivez aucune donnée de patient.",
+      "submit": "Régénérer",
+      "cancel": "Annuler",
+      "done": "Nouvelles suggestions ajoutées à la section.",
+      "busy": "Régénération en cours…"
+    },
+    "gate": {
+      "title": "Mise en revue",
+      "ready": "Toutes les sections rédigées par l’assistant sont prêtes : le rapport peut être soumis en revue.",
+      "blocked": "Avant de soumettre le rapport en revue :",
+      "blockers": {
+        "section_not_qa_done": "terminer la QA de la section {section}",
+        "section_changed_since_qa": "relire de nouveau la section {section}, modifiée depuis sa QA",
+        "unresolved_suggestions": "accepter ou refuser toutes les suggestions dans l’éditeur",
+        "bibliography_stale": "mettre à jour la bibliographie (annexe 7)",
+        "draft_in_progress": "attendre la fin de la rédaction par l’assistant",
+        "document_missing": "créer le document de travail du rapport"
+      }
+    },
+    "slot": {
+      "title": "Sources citées",
+      "intro": "Ouvrez chaque citation pour vérifier le passage d’origine.",
+      "empty": "Aucune citation dans cette section.",
+      "open": "Ouvrir la citation {label}",
+      "opened": "Ouverte",
+      "quote": "Extrait cité"
+    },
+    "errors": {
+      "generic": "L’action n’a pas abouti. Réessayez ; si le problème persiste, contactez le soutien."
     }
   }
 }

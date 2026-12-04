@@ -23,6 +23,7 @@ import { HcRequestService } from './hc-requests/hc-request.service.js';
 import { ReferenceService } from './reference/reference.service.js';
 import { ReportDocumentService } from './reports/document.service.js';
 import { ReportWorkflowService } from './reports/workflow/report-workflow.service.js';
+import type { AiReviewGatePort } from './reports/workflow/ai-review-gate.js';
 import { SignificantChangeService } from './significant-change/notice.service.js';
 import { SignalService, type LicensingPort } from './signals/signal.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
@@ -57,6 +58,8 @@ export interface M2ServicesDeps {
   ingredients?: IngredientPort;
   /** Options des connecteurs de veille (tests). */
   foreignWatch?: Omit<ForeignWatchDeps, 'ingredients'>;
+  /** Relecture IA (IA-01 L7) : barrière avant la revue et mention au manifeste de signature. */
+  aiReview?: AiReviewGatePort;
 }
 
 /** Services de M2. */
@@ -122,6 +125,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   const reports = new ReportWorkflowService(platform, store, notices, {
     ...(deps.m6 ? { m6: deps.m6 } : {}),
     documents,
+    ...(deps.aiReview ? { aiReview: deps.aiReview } : {}),
   });
   const hcRequests = new HcRequestService(platform, store);
   const signals = new SignalService(platform, store, deps.licensing);

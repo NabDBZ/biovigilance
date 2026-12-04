@@ -114,7 +114,7 @@ describe('IA-01 L1 : configuration prudente', () => {
       expect(d.key.startsWith('m2.ai.')).toBe(true);
       expect(M2_MANIFEST.featureFlags?.map((f) => f.key)).toContain(d.key);
       expect(d.approverRole).toBe('qa');
-      expect(d.openQuestion).toMatch(/^QO-IA-0[1-9]$/);
+      expect(d.openQuestion).toMatch(/^QO-IA-\d{2}$/);
     }
     // Aucune valeur d'identifiant AWS ni de prix codée en dur.
     expect(JSON.stringify(ai.AI_SETTINGS)).not.toMatch(/ergo|us-east|us\.|global\.|\$/i);
