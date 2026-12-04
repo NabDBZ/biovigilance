@@ -8,7 +8,9 @@
   par `OutboundGuard`, appel du `LlmProvider` configuré (FakeProvider en test), vérificateur
   déterministe (citation, citation exacte, passage du paquet, nombres, dates et doses soutenus ;
   seuil `m2.ai.*` ⇒ `manual_required`), persistance par empreintes, audit de chaque étape, tâche
-  `m2.ai_draft_review`, port `DraftSink` (no-op enregistré).
+  `m2.ai_draft_review`, port `DraftSink` : `DocumentDraftSink` (L5 : `applyAiDraft` puis
+  `applyBibliography`, enregistrement par `DocumentRepository.updateContent` avec révision et
+  audit ; injection auditée `ai_draft.injected` ou `ai_draft.sink_failed`), no-op sans dépôt.
 - Routes `POST|GET /api/v1/m2/reports/{id}/ai-drafts`, `GET …/{runId}`,
   `POST …/sections/{sectionId}/regenerate` et `POST /api/v1/m2/ai-drafts/process` (service).
 - `app.module.ts` : montage de `AiDraftingModule` (comme L3).

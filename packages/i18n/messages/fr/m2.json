@@ -184,7 +184,8 @@
     "ai_run_not_found": "Exécution de l’assistant introuvable.",
     "ai_service_account_only": "Réservé au compte de service du travailleur.",
     "ai_selection_config_invalid": "Configuration de la sélection des passages invalide.",
-    "ai_prompt_missing": "Consignes de section introuvables pour cette langue."
+    "ai_prompt_missing": "Consignes de section introuvables pour cette langue.",
+    "ai_document_missing": "Le rapport n’a pas de document de travail : impossible d’y injecter le brouillon de l’assistant."
   },
   "common": {
     "loading": "Chargement…",

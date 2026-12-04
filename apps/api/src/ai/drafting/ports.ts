@@ -7,7 +7,12 @@
  * @packageDocumentation
  */
 import type { JsonValue, Locale, RequestContext } from '@biovigil/contracts';
-import type { AiSectionOutput, AiSourceType, AsrHcAiSectionId } from '@biovigil/contracts/ai';
+import type {
+  AiInputItem,
+  AiSectionOutput,
+  AiSourceType,
+  AsrHcAiSectionId,
+} from '@biovigil/contracts/ai';
 
 // ───────────────────────────── Rapport (M2) ─────────────────────────────
 
@@ -126,6 +131,11 @@ export interface DraftSinkInput {
   /** Éléments du paquet, par étiquette `P<n>` citée dans `output`. */
   passages: DraftSinkPassage[];
   aggregates: DraftSinkAggregate[];
+  /**
+   * Éléments du paquet tels que contrôlés par la garde sortante (`P1…Pn`, texte compris) :
+   * paramètre `passages` de `applyAiDraft` (L5). Jamais persistés par le pipeline.
+   */
+  items: AiInputItem[];
   /** Vrai pour une régénération : les suggestions IA non traitées de la section sont remplacées. */
   regeneration: boolean;
 }
@@ -136,12 +146,23 @@ export interface DraftSinkInput {
  * une section `generated`, après la validation et l'enregistrement de la section.
  */
 export interface DraftSink {
-  apply(ctx: RequestContext, input: DraftSinkInput): Promise<{ applied: boolean }>;
+  apply(ctx: RequestContext, input: DraftSinkInput): Promise<DraftSinkResult>;
 }
 
-/** Implémentation par défaut (lot L4) : n'écrit rien dans le document. */
+/** Résultat d'une injection (compteurs et identifiants seulement, audités par le pipeline). */
+export interface DraftSinkResult {
+  applied: boolean;
+  documentVersionId?: string;
+  revision?: number;
+  insertedSuggestions?: number;
+  removedSuggestions?: number;
+  citations?: number;
+  bibliographyEntries?: number;
+}
+
+/** Implémentation neutre (tests unitaires, API sans dépôt documentaire) : n'écrit rien. */
 export class NoopDraftSink implements DraftSink {
-  apply(_ctx: RequestContext, _input: DraftSinkInput): Promise<{ applied: boolean }> {
+  apply(_ctx: RequestContext, _input: DraftSinkInput): Promise<DraftSinkResult> {
     return Promise.resolve({ applied: false });
   }
 }

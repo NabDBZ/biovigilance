@@ -130,6 +130,9 @@ const failureCode = (e: unknown, fallback: string): string => {
     const k = e.i18nKey.replace(/^m2\.errors\.(?:ai_)?/, '');
     if (FAILURE.test(k)) return k;
   }
+  // `AiDraftInjectionError` (L5) et autres erreurs à code (`LOCKED`, `CONFLICT`…).
+  const code = (e as { code?: unknown } | null)?.code;
+  if (typeof code === 'string' && FAILURE.test(code.toLowerCase())) return code.toLowerCase();
   return fallback;
 };
 
@@ -596,8 +599,9 @@ export class AiDraftingService {
           );
     // 5. Injection dans le document (lot L5), seulement pour une section validée.
     if (row.state === 'generated' && row.output) {
+      let event: Record<string, JsonValue>;
       try {
-        await this.deps.sink.apply(ctx, {
+        const r = await this.deps.sink.apply(ctx, {
           runId: s.run.id,
           reportId: s.report.id,
           sectionId: s.section,
@@ -605,14 +609,26 @@ export class AiDraftingService {
           output: row.output,
           passages: pkg.sinkPassages,
           aggregates: pkg.sinkAggregates,
+          items: checked.package.items,
           regeneration: s.run.kind === 'regenerate',
         });
+        event = r.applied
+          ? {
+              event: 'ai_draft.injected',
+              ...Object.fromEntries(
+                Object.entries(r).filter(([k, v]) => k !== 'applied' && v !== undefined),
+              ),
+            }
+          : { event: 'ai_draft.not_injected' };
       } catch (e) {
+        event = { event: 'ai_draft.sink_failed', code: failureCode(e, 'sink_failed') };
+      }
+      if (event['event'] !== 'ai_draft.not_injected') {
         await this.deps.platform.transactions.run(ctx, (tctx) =>
           this.deps.platform.audit.record(tctx, {
             action: 'create',
             entity: sectionRef(row.id),
-            metadata: { event: 'ai_draft.sink_failed', code: failureCode(e, 'sink_failed') },
+            metadata: event,
           }),
         );
       }

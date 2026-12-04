@@ -184,7 +184,8 @@
     "ai_run_not_found": "Assistant run not found.",
     "ai_service_account_only": "Reserved for the worker service account.",
     "ai_selection_config_invalid": "Invalid passage selection configuration.",
-    "ai_prompt_missing": "Section instructions not found for this language."
+    "ai_prompt_missing": "Section instructions not found for this language.",
+    "ai_document_missing": "The report has no working document: the assistant draft cannot be inserted."
   },
   "common": {
     "loading": "Loading…",

@@ -8,8 +8,8 @@
  * configuration n'est pas approuvée.
  *
  * Le port {@link DraftSink} (injection dans le document) est enregistré sous
- * {@link AI_DRAFT_SINK} avec l'implémentation no-op ; le lot L5 fournit la sienne par
- * `AiDraftingModule.forRoot({ sink })`.
+ * {@link AI_DRAFT_SINK} : {@link DocumentDraftSink} (lot L5, dépôt documentaire
+ * `DOCUMENT_REPOSITORY`) quand le dépôt est monté, no-op sinon ; `forRoot({ sink })` le remplace.
  *
  * @packageDocumentation
  */
@@ -49,6 +49,12 @@ import {
   type DraftingDeps,
   type DraftTransactionRunner,
 } from './drafting.service.js';
+import { DOCUMENT_REPOSITORY } from '../../m0-core/documents/tokens.js';
+import {
+  DocumentDraftSink,
+  type DocumentSinkDb,
+  type DraftDocumentStore,
+} from './document-sink.js';
 import { NoopDraftSink, type DraftSink } from './ports.js';
 import { PrismaAiDraftSourceRepository, PrismaAiReportReader } from './readers.js';
 import { PrismaAiDraftStore } from './store.js';
@@ -68,7 +74,13 @@ export function aiDraftServiceContext(accountId: string): RequestContext {
       kind: 'service',
       id: accountId as UUID,
       roles: ['svc_m2_safety'],
-      permissions: new Set([ai.AI_DRAFT_REQUEST_PERMISSION, 'core.task.create']),
+      // Lecture et écriture du brouillon du rapport (injection, lot L5).
+      permissions: new Set([
+        ai.AI_DRAFT_REQUEST_PERMISSION,
+        'core.task.create',
+        'core.document.read',
+        'core.document.edit',
+      ]),
     },
     locale: 'fr',
     correlationId: `svc:ai_draft:${Date.now().toString(36)}`,
@@ -142,7 +154,15 @@ export class AiDraftingModule {
       module: AiDraftingModule,
       controllers: [AiDraftingController],
       providers: [
-        { provide: AI_DRAFT_SINK, useValue: options.sink ?? new NoopDraftSink() },
+        {
+          provide: AI_DRAFT_SINK,
+          inject: [{ token: DOCUMENT_REPOSITORY, optional: true }],
+          useFactory: (documents: DraftDocumentStore | undefined): DraftSink =>
+            options.sink ??
+            (documents
+              ? new DocumentDraftSink({ db: db as unknown as DocumentSinkDb, documents })
+              : new NoopDraftSink()),
+        },
         {
           provide: AI_DRAFTING_SERVICE,
           inject: [
