@@ -71,6 +71,19 @@ autorisation M5, le profil de l'entreprise M6 (organisation Biomed synthétique,
 `--no-demo` les désactive. Les soumissions (M6) et les statistiques (M8) se remplissent à partir
 des parcours ci-dessous.
 
+**Assistant de rédaction IA (IA-01).** L'étape « IA » crée aussi deux RSA fictifs `hc_asr` du produit
+fictif « Velquorastat » (`BIO-ASR-2026-9001` en français, `-9002` en anglais), compilés, avec leur
+document, et leurs sources IA (monographie PDF de 10 pages, trois résumés d'articles, deux avis),
+lues dans `docs/validation/ia/donnees-essai-ia.json`. L'assistant reste **désactivé** (valeur par
+défaut). Pour l'essayer localement, l'activer par le mécanisme prévu, deux demandes de changement
+(`POST /api/v1/m0/config-changes` de type `flag`, proposées par `admin_system`, approuvées par
+`qa`) :
+`m2.ai.provider` = `"fake"` (FakeProvider : aucun appel à un modèle), `m2.ai.tokens.max_per_report`
+= `1000000`, `m2.ai.tokens.max_per_month` = `10000000`, puis `m2.ai.asr_drafting.enabled` = `true`.
+`GUIDE_ONLY=ia node tools/dev/demo/guide-captures.cjs` fait ces demandes puis parcourt le chapitre
+du guide (§6.5) ; il suppose une base de démonstration neuve. Le travailleur exécute la file de
+l'assistant toutes les 30 s.
+
 Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,
 aucune transmission réelle). `dev:all` les affiche en information :
 
