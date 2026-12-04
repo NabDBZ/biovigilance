@@ -165,7 +165,8 @@ function AiReviewPanelInner({
   const review = useApi(() => m2AiApi.review(report.id), [report.id, tick, refreshKey]);
   const [override, setOverride] = useState<AiReviewView | null>(null);
   const [dialog, setDialog] = useState(false);
-  const [startedRun, setStartedRun] = useState<string | null>(null);
+  /** Exécution suivie dans cette page (son état final reste affiché) ; `polling` tant qu'active. */
+  const [followed, setFollowed] = useState<{ id: string; polling: boolean } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [docTick, setDocTick] = useState(0);
   const [bibError, setBibError] = useState<unknown>();
@@ -195,8 +196,8 @@ function AiReviewPanelInner({
   if (!view || (!view.enabled && !view.aiAssisted)) return null;
 
   const latest = view.latestRun;
-  const activeRunId = startedRun ?? (latest && isRunActive(latest) ? latest.id : null);
-  const running = activeRunId !== null;
+  const progressRunId = followed?.id ?? (latest && isRunActive(latest) ? latest.id : null);
+  const running = followed ? followed.polling : isRunActive(latest);
   const editable = ['compiled', 'drafting'].includes(report.status);
   const showPrepare = canPrepareDraft({ enabled: view.enabled, permissions, report, running });
   const canRegenerate =
@@ -238,16 +239,16 @@ function AiReviewPanelInner({
             onClose={() => setDialog(false)}
             onStarted={(run) => {
               setDialog(false);
-              setStartedRun(run.id);
+              setFollowed({ id: run.id, polling: true });
             }}
           />
         ) : null}
-        {activeRunId ? (
+        {progressRunId ? (
           <DraftProgress
             reportId={report.id}
-            runId={activeRunId}
+            runId={progressRunId}
             onDone={() => {
-              setStartedRun(null);
+              setFollowed({ id: progressRunId, polling: false });
               reload();
               onDocumentChanged();
               setDocTick((n) => n + 1);
