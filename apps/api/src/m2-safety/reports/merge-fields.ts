@@ -1,7 +1,13 @@
 /**
  * Champs fusionnés et gabarits des rapports de M2 (lot M2-07 ; M2 §10) : `TPL-M2-ASR-CA`,
- * `TPL-M2-ASR-CA-ADDENDUM`, `TPL-M2-ASR-NTR`, `TPL-M2-IRSR-CA`, `TPL-M2-LINELIST`, en FR et en EN,
- * versionnés dans le dépôt documentaire (`packages/documents/templates/m2/asr/*.json`, TipTap).
+ * `TPL-M2-ASR-CA-ADDENDUM`, `TPL-M2-ASR-NTR`, `TPL-M2-IRSR-CA`, `TPL-M2-LINELIST` et
+ * `TPL-M2-ASR-HC` (RSA au format Santé Canada de Biomed, IA-01 §2), en FR et en EN, versionnés dans
+ * le dépôt documentaire (`packages/documents/templates/m2/asr/*.json`, TipTap).
+ *
+ * Les titres et paragraphes de `TPL-M2-ASR-HC` portent un identifiant de section stable
+ * (`attrs.sectionId`, ex. `asr.6.5` ; `ASR_HC_SECTIONS` de `@biovigil/contracts/ai`) que le
+ * pipeline IA cible. Les champs `narrative.asr.*` sont les emplacements du texte narratif (IA ou
+ * auteur) ; tant qu'ils sont vides, la section porte la mention d'absence à justifier.
  *
  * Les nœuds `mergeField` sont résolus par M2 à la génération à partir du rapport, de son dernier
  * instantané de compilation et de la date de référence ; un champ de bloc (`attrs.block`) devient
@@ -34,6 +40,7 @@ export const M2_REPORT_TEMPLATES = [
   'TPL-M2-ASR-NTR',
   'TPL-M2-IRSR-CA',
   'TPL-M2-LINELIST',
+  'TPL-M2-ASR-HC',
 ] as const;
 /** Code d'un gabarit de rapport. */
 export type M2ReportTemplateCode = (typeof M2_REPORT_TEMPLATES)[number];
@@ -120,6 +127,15 @@ export interface MergeSources {
   substanceName?: string;
   /** Date de signature de la version finale (note au réviseur). */
   signedAt?: string;
+  /** Profil d'entreprise (M6) : en-tête et page de titre de `TPL-M2-ASR-HC`. */
+  company?: { name?: string; address?: string; logoRef?: string };
+  /** Profil du produit (référentiel) : page de titre et section 1 de `TPL-M2-ASR-HC`. */
+  product?: {
+    name?: string;
+    strengths?: string;
+    firstMarketDate?: string;
+    authorizationDate?: string;
+  };
 }
 
 const T = {
@@ -317,6 +333,14 @@ export function resolveMergeValues(src: MergeSources, lang: Locale): Record<stri
       ? `${src.hcRequest.number} (${src.hcRequest.legalBasis})`
       : null,
     'hc_request.search_strategy': src.hcRequest?.scope ?? null,
+    // TPL-M2-ASR-HC (IA-01 §2) : en-tête et page de titre.
+    'company.name': src.company?.name ?? null,
+    'company.address': src.company?.address ?? null,
+    'company.logo': src.company?.logoRef ?? null,
+    'product.name': src.product?.name ?? src.substanceName ?? r.substanceId,
+    'product.strengths': src.product?.strengths ?? null,
+    'product.first_market_date': src.product?.firstMarketDate ?? null,
+    'product.authorization_date': src.product?.authorizationDate ?? null,
   };
 }
 
@@ -345,8 +369,12 @@ export function fillTemplate(
     if (node.type === 'mergeField') {
       const key = String(node.attrs?.['key'] ?? '');
       const v = values[key] ?? null;
+      const fallback = node.attrs?.['fallback'];
       if (v === null) {
         unresolved.add(key);
+        // Repli déclaré par le gabarit (ex. signature en attente, logo absent) : aucune mention
+        // d'absence à justifier.
+        if (typeof fallback === 'string') return fallback ? [{ type: 'text', text: fallback }] : [];
         return [{ type: 'text', text: absent }];
       }
       return [{ type: 'text', text: typeof v === 'string' ? v : '' }];

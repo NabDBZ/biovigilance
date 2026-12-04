@@ -155,7 +155,27 @@
     "transition_not_allowed": "Transition non permise depuis cet état.",
     "unexpected_signature": "Signification de signature inattendue pour cette étape.",
     "use_distribution_report": "Déclarez la diffusion par le rapport de diffusion.",
-    "window_invalid": "Fenêtre de veille invalide."
+    "window_invalid": "Fenêtre de veille invalide.",
+    "ai_disabled": "La rédaction assistée par IA est désactivée.",
+    "ai_not_configured": "Le fournisseur du modèle de langage n’est pas configuré.",
+    "ai_input_type_not_allowed": "Type de source refusé : seules les sources publiques de la liste blanche peuvent être envoyées au modèle.",
+    "ai_invalid_package": "Paquet de sources invalide.",
+    "ai_pii_detected": "Envoi refusé : une source semble contenir des renseignements personnels (âge, initiales…). Décochez-la ou corrigez-la.",
+    "ai_provider_organization_missing": "Envoi refusé : l’organisation du fournisseur du modèle n’est pas configurée.",
+    "ai_transfer_not_authorized": "Envoi refusé : communication hors Québec non autorisée.",
+    "ai_token_cap_exceeded": "Plafond de jetons atteint.",
+    "ai_invalid_output": "Réponse du modèle non conforme : section à rédiger manuellement ou à régénérer.",
+    "ai_provider_failure": "Le fournisseur du modèle n’a pas répondu.",
+    "ai_invalid_input": "Données invalides.",
+    "ai_invalid_cursor": "Curseur de pagination invalide.",
+    "ai_invalid_hash": "Empreinte SHA-256 invalide.",
+    "ai_no_page": "La source ne contient aucune page.",
+    "ai_empty_pdf": "Le PDF ne contient aucune page.",
+    "ai_source_not_found": "Source introuvable.",
+    "ai_passage_not_found": "Passage introuvable.",
+    "ai_source_type_not_allowed": "Ce type de source n’est pas admis pour l’assistant IA.",
+    "ai_passage_offsets_mismatch": "Les décalages du passage ne correspondent pas à son texte.",
+    "ai_notice_labels_missing": "Libellés d’avis manquants dans la configuration."
   },
   "common": {
     "loading": "Chargement…",
@@ -430,6 +450,27 @@
     "qhp_roles": "Rôles qui tiennent lieu de professionnel de la santé qualifié",
     "cvdb_enabled": "Analyse de disproportionnalité sur la base de Canada Vigilance",
     "detection_disproportionality_enabled": "Calcul du PRR et du ROR pour la détection des signaux",
-    "foreign_awareness_includes_third_party": "La connaissance par un tiers mandaté fait courir le délai d’une mesure étrangère"
+    "foreign_awareness_includes_third_party": "La connaissance par un tiers mandaté fait courir le délai d’une mesure étrangère",
+    "ai_asr_drafting_enabled": "Rédaction assistée par IA du rapport de synthèse annuel (RSA)",
+    "ai_provider": "Fournisseur du modèle de langage (désactivé, faux fournisseur, Bedrock, auto-hébergé)",
+    "ai_model_id": "Identifiant du modèle de langage",
+    "ai_bedrock_region": "Région du fournisseur infonuagique du modèle",
+    "ai_bedrock_inference_profile": "Profil d’inférence du modèle",
+    "ai_provider_organization_id": "Organisation du fournisseur du modèle (contrôle des communications hors Québec)",
+    "ai_tokens_max_per_report": "Plafond de jetons par rapport",
+    "ai_tokens_max_per_month": "Plafond de jetons par mois",
+    "ai_verifier_max_rejected_sentence_ratio": "Proportion maximale de phrases rejetées avant la rédaction manuelle d’une section"
+  },
+  "permissions": {
+    "ai_draft": {
+      "request": "Demander un brouillon à l’assistant IA (RSA)",
+      "review": "Relire les suggestions de l’assistant IA",
+      "qa": "Contrôle qualité d’une section rédigée avec l’assistant IA",
+      "read": "Consulter les sources et passages cités par l’assistant IA",
+      "ingest": "Enregistrer une source pour l’assistant IA"
+    }
+  },
+  "entities": {
+    "ai_source_document": "Source de l’assistant IA"
   }
 }

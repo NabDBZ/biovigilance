@@ -186,7 +186,7 @@ flowchart LR
 
 - `LlmProvider` : `generate({ system, messages, schema, maxOutputTokens }) → { output, usage, modelId, latencyMs }`.
   Implémentations : `BedrockErgoProvider`, `SelfHostedProvider` (point de terminaison HTTP dans le réseau privé),
-  `FakeProvider` (déterministe, pour la CI et les démos). Choix par configuration (`ai.provider`), désactivé par
+  `FakeProvider` (déterministe, pour la CI et les démos). Choix par configuration (`m2.ai.provider`), désactivé par
   défaut.
 - `OutboundGuard` : **liste blanche de types d'entrée** (`pubmed_abstract`, `pmc_oa_passage`, `monograph_passage`,
   `hc_public_notice`, `snapshot_aggregate`) — tout autre type est refusé **avant** tout appel ; puis
@@ -319,7 +319,7 @@ Elle **n'existe pas encore** (aucun lecteur PDF dans l'application web). À cons
 
 | Lot | Contenu | Dépend de | Fichiers principaux |
 |---|---|---|---|
-| **L0** | Décisions D1-D4, réponses aux QO-IA, flag `ai.asr_drafting.enabled=false` (propriétaire `qa`) | — | `QUESTIONS_OUVERTES.md`, manifestes |
+| **L0** | Décisions D1-D4, réponses aux QO-IA, flag `m2.ai.asr_drafting.enabled=false` (propriétaire `qa`) | — | `QUESTIONS_OUVERTES.md`, manifestes |
 | **L1** | Contrats : format `hc_asr`, gabarit `TPL-M2-ASR-HC` FR/EN (structure du §2), permissions `m2.ai_draft.*`, types de tâche, schémas zod de sortie IA | L0 | `packages/contracts`, `packages/documents/templates/m2/asr/` |
 | **L2** | `packages/ai` : `LlmProvider`, `FakeProvider`, `BedrockErgoProvider`, `OutboundGuard`, configuration | L1 | `packages/ai/**` |
 | **L3** | Ingestion : `AiSourceDocument` / `AiSourcePassage`, extraction PDF avec pages et sections (monographie), découpe des résumés PubMed, import des avis M5 | L1 | `packages/db/schema/ai.prisma`, `apps/api/src/ai/sources/` |

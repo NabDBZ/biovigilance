@@ -1,7 +1,7 @@
 /**
  * Service d'ingestion et de lecture des sources IA (IA-01 §5.2, §6 ; lot L3).
  *
- * - **Flag** : tout appel exige `ai.asr_drafting.enabled` (valeur prudente `false`), lu par
+ * - **Flag** : tout appel exige `m2.ai.asr_drafting.enabled` (valeur prudente `false`), lu par
  *   `SettingsService.flag` à chaque appel ; désactivé ⇒ refus `INVALID_STATE`.
  * - **Liste blanche** : seuls les types de `AI_SOURCE_TYPES` sont admis (zod), et la base refuse
  *   tout autre type (CHECK).
@@ -17,7 +17,6 @@
 import { createHash } from 'node:crypto';
 import {
   BiovigilError,
-  aiSources,
   type AuditService,
   type AuthzService,
   type Clock,
@@ -27,6 +26,7 @@ import {
   type TxRequestContext,
   type UUID,
 } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import type { z } from 'zod';
 import type { AiSourcesConfig } from './config/sources.config.js';
 import type { PdfTextExtractor } from './extract/pdf-text.js';
@@ -94,13 +94,13 @@ function canonicalHash(origin: aiSources.AiSourceOrigin, pageText: string): stri
 const TEXT_EXTRACTOR = `text;${aiSources.AI_PAGE_TEXT_RULE}`;
 
 function fail(code: 'VALIDATION' | 'NOT_FOUND' | 'INVALID_STATE', key: string): never {
-  throw new BiovigilError(code, `ai.errors.${key}`);
+  throw new BiovigilError(code, `m2.errors.ai_${key}`);
 }
 
 function parse<S extends z.ZodType>(schema: S, value: unknown): z.output<S> {
   const r = schema.safeParse(value);
   if (r.success) return r.data;
-  throw new BiovigilError('VALIDATION', 'ai.errors.invalid_input', {
+  throw new BiovigilError('VALIDATION', 'm2.errors.ai_invalid_input', {
     issues: r.error.issues.map((i) => `${i.path.map(String).join('.')}:${i.code}`),
   });
 }

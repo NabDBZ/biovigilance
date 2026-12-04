@@ -1,5 +1,5 @@
 // IA-01 L3 : découpe des résumés PubMed et des avis publics (données synthétiques).
-import { aiSources } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import { describe, expect, it } from 'vitest';
 import { AI_SOURCES_CONFIG as C } from '../config/sources.config.js';
 import { PLAIN_ABSTRACT, STRUCTURED_ABSTRACT } from '../test-support/fixtures.js';

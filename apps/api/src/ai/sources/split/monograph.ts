@@ -6,8 +6,9 @@
  * 2. titres de section connus, avec numéro facultatif (format numéroté 1 à 16), ou titre numéroté
  *    générique en majuscules → niveau 1 ;
  * 3. sous-titres numérotés (`7.1`, `7.1.1`) → niveau 2 ou 3 ;
- * 4. sous-titres connus, puis sous-titres « mis en forme » (police différente du corps ou plus
- *    grande, ligne courte) → niveau 2, seulement sous un titre de niveau 1.
+ * 4. sous-titres connus, puis, si l'option `styledHeadings.enabled` est active (désactivée par
+ *    défaut), sous-titres « mis en forme » (police différente du corps ou plus grande, ligne
+ *    courte) → niveau 2, seulement sous un titre de niveau 1.
  *
  * Repli : si moins de `tocFallbackMinSections` titres de niveau 1 sont reconnus, les entrées de la
  * table des matières (titre, points de conduite, page) deviennent des titres de niveau 1.

@@ -13,7 +13,7 @@
  */
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { aiSources } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 
 /** Ligne de texte d'une page (décalages UTF-16 dans le texte de la page, fin exclusive). */
 export interface PdfLine {

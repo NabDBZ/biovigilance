@@ -1,6 +1,6 @@
 // IA-01 L3 : extraction PDF (pdf.js) et découpe des monographies fictives par titres de section.
 // Données 100 % synthétiques (produit inventé, PDF généré par pdf-lib dans le test).
-import { aiSources } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { AI_SOURCES_CONFIG as C } from '../config/sources.config.js';
 import { PdfJsTextExtractor, buildPageText, type PdfPage } from '../extract/pdf-text.js';
@@ -86,10 +86,28 @@ describe('IA-01 L3 découpe de la monographie (ancien format, anglais)', () => {
     ]);
   });
 
-  it('chemin de section et page exacts (sous-titre mis en forme « Hepatotoxicity », p. 4)', () => {
+  it('par défaut, seuls les sous-titres listés et numérotés comptent (« Hepatotoxicity » non listé)', () => {
     const hep = find(split, 'elevated liver enzymes');
-    expect(hep.sectionPath).toEqual(['PART I', 'WARNINGS AND PRECAUTIONS', 'Hepatotoxicity']);
+    expect(hep.sectionPath).toEqual(['PART I', 'WARNINGS AND PRECAUTIONS', 'General']);
+    expect(hep.text).toContain('Hepatotoxicity\nCases of elevated liver enzymes');
     expect(hep.pageStart).toBe(4);
+    expect(split.headings.map((h) => h.label)).not.toContain('Hepatotoxicity');
+  });
+
+  it('option `styledHeadings.enabled` : sous-titre mis en forme « Hepatotoxicity », p. 4', () => {
+    const styled = splitMonograph(
+      pages,
+      { ...C.monograph, styledHeadings: { ...C.monograph.styledHeadings, enabled: true } },
+      LIMITS,
+    );
+    expectExactOffsets(pages, styled);
+    const hep = find(styled, 'elevated liver enzymes');
+    expect(hep.sectionPath).toEqual(['PART I', 'WARNINGS AND PRECAUTIONS', 'Hepatotoxicity']);
+    expect(hep.text.startsWith('Cases of elevated')).toBe(true);
+    expect(hep.pageStart).toBe(4);
+  });
+
+  it('chemin de section et page exacts (sous-titres listés)', () => {
     expect(find(split, 'mild renal impairment').sectionPath).toEqual([
       'PART I',
       'WARNINGS AND PRECAUTIONS',

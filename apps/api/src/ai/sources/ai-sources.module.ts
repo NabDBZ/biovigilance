@@ -3,7 +3,7 @@
  * d'ingestion (exporté pour le pipeline de génération, lot L4).
  *
  * Monté par `app.module.ts` quand la plateforme et la base sont présentes ; **tout appel** est
- * ensuite soumis au flag `ai.asr_drafting.enabled` (valeur prudente `false`), lu à chaque appel
+ * ensuite soumis au flag `m2.ai.asr_drafting.enabled` (valeur prudente `false`), lu à chaque appel
  * par `SettingsService` : le module monté reste inerte tant que le flag n'est pas approuvé.
  *
  * @packageDocumentation
@@ -11,13 +11,13 @@
 import {
   BiovigilError,
   CORE_SERVICE_TOKENS,
-  aiSources,
   pageRequestQuerySchema,
   type AuditService,
   type AuthzService,
   type Clock,
   type SettingsService,
 } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import { RequirePermission, toServiceContext } from '@biovigil/identity/guard';
 import {
   Controller,
@@ -56,7 +56,7 @@ export class AiSourcesController {
     @Req() req: unknown,
   ) {
     const page = pageRequestQuerySchema.safeParse(query ?? {});
-    if (!page.success) throw new BiovigilError('VALIDATION', 'ai.errors.invalid_input');
+    if (!page.success) throw new BiovigilError('VALIDATION', 'm2.errors.ai_invalid_input');
     return this.s.listPassages(toServiceContext(req), documentId, {
       ...(page.data.cursor ? { cursor: page.data.cursor } : {}),
       ...(page.data.limit ? { limit: page.data.limit } : {}),

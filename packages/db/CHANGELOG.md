@@ -2,7 +2,7 @@
 
 ## Non publié — [IA] IA-01 L3 sources et passages
 
-- `schema/ai.prisma` et migration `20261204100000_ia_03_ai_sources` : `ai_source_document`,
+- `schema/ai.prisma` et migration `20261204110000_ia_03_ai_sources` : `ai_source_document`,
   `ai_source_page` (écart : texte des pages pour la visionneuse), `ai_source_passage` ; liste
   blanche des types et référence d'origine (CHECK), idempotence (`type`, `sha256`), ajout seulement
   (déclencheurs), aucune PII.

@@ -1,6 +1,7 @@
 /** Contrats IA-01 L3 : sources et passages (liste blanche, localisation, reconstruction, routes). */
 import { describe, expect, it } from 'vitest';
-import { aiSources } from '../../src/index.js';
+import * as aiSources from '../../src/ai/index.js';
+import { M2_MANIFEST } from '../../src/m2/index.js';
 import { generateOpenApiDocument } from '../../src/openapi.js';
 
 const {
@@ -89,5 +90,17 @@ describe('IA-01 L3 contrats des sources', () => {
       version: '0',
     }) as { paths: Record<string, unknown> };
     expect(Object.keys(doc.paths)).toHaveLength(2);
+  });
+
+  it('permissions et type d’entité déclarés au manifeste de M2, flag renommé', () => {
+    const roles = (code: string) =>
+      M2_MANIFEST.permissions.find((p) => p.code === code)?.defaultRoles;
+    const review = roles('m2.ai_draft.review') ?? [];
+    expect([...(roles(aiSources.AI_SOURCE_READ_PERMISSION) ?? [])].sort()).toEqual(
+      [...review, 'qa'].sort(),
+    );
+    expect(roles(aiSources.AI_SOURCE_INGEST_PERMISSION)).toEqual(['pv_head', 'pv_specialist']);
+    expect(M2_MANIFEST.entityTypes.map((e) => e.type)).toContain(aiSources.AI_SOURCE_ENTITY_TYPE);
+    expect(aiSources.AI_ASR_DRAFTING_FLAG).toBe('m2.ai.asr_drafting.enabled');
   });
 });

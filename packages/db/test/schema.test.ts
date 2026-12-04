@@ -59,7 +59,8 @@ describe('core.prisma (statique)', () => {
       .map((d) => d.name)
       .sort();
     expect(dirs[0]).toBe('0001_core');
-    for (const d of dirs.slice(1)) expect(d, d).toMatch(/^\d{14}_(m\d|ia)_\d{2}[a-z]?_[a-z0-9_]+$/);
+    for (const d of dirs.slice(1))
+      expect(d, d).toMatch(/^\d{14}_(m\d_\d{2}[a-z]?|ia_(\d{2}|l\d))_[a-z0-9_]+$/);
     expect(dirs).toContain('20261129020000_m0_24_signed_version_immutable');
   });
 });

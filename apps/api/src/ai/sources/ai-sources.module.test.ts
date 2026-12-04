@@ -1,7 +1,8 @@
 // IA-01 L3 : module Nest des sources IA — résolution par les jetons du socle, routes de lecture
-// déclarées, permission exigée et refus tant que le flag `ai.asr_drafting.enabled` est faux.
+// déclarées, permission exigée et refus tant que le flag `m2.ai.asr_drafting.enabled` est faux.
 import 'reflect-metadata';
-import { CORE_SERVICE_TOKENS, aiSources, type RequestContext } from '@biovigil/contracts';
+import { CORE_SERVICE_TOKENS, type RequestContext } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import { ROUTE_ACCESS_METADATA, attachRequestContext } from '@biovigil/identity/guard';
 import { Global, Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -64,7 +65,7 @@ describe('IA-01 L3 module Nest des sources', () => {
     const c = ref.get(AiSourcesController);
     const ctx = serviceCtx([aiSources.AI_SOURCE_READ_PERMISSION]);
     await expect(c.passage('019acb00-0000-7000-9000-00000000a399', req(ctx))).rejects.toMatchObject(
-      { code: 'INVALID_STATE', i18nKey: 'ai.errors.disabled' },
+      { code: 'INVALID_STATE', i18nKey: 'm2.errors.ai_disabled' },
     );
     await expect(c.list('not-a-uuid', {}, req(ctx))).rejects.toMatchObject({
       code: 'INVALID_STATE',

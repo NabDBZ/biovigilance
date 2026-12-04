@@ -1,7 +1,8 @@
 // IA-01 L3 : dépôt PostgreSQL des sources IA et lecteurs M3/M5 réels, sur une base jetable
 // migrée depuis 0001_core. Idempotence, intégrité des décalages après relecture, aucune lecture
 // du contact chiffré de l'auteur. Données 100 % synthétiques.
-import { aiSources, type TxClient, type TxRequestContext, type UUID } from '@biovigil/contracts';
+import type { TxClient, TxRequestContext, UUID } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AI_SOURCES_CONFIG } from './config/sources.config.js';
 import { PdfJsTextExtractor } from './extract/pdf-text.js';

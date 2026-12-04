@@ -32,7 +32,11 @@ export interface MonographConfig {
   numberedSubsectionPattern: string;
   /** Longueur maximale d'un titre. */
   maxHeadingChars: number;
-  /** Sous-titres « mis en forme » : police différente du corps ou plus grande, ligne courte. */
+  /**
+   * Sous-titres « mis en forme » : police différente du corps ou plus grande, ligne courte.
+   * **Désactivés par défaut** (risque de faux titres) : seuls les sous-titres listés et numérotés
+   * comptent tant que `enabled` est faux.
+   */
   styledHeadings: { enabled: boolean; maxChars: number; minSizeRatio: number };
   /** Titres de table des matières (la page qui les porte sert au repli). */
   tocHeadings: string[];
@@ -260,7 +264,7 @@ export const AI_SOURCES_CONFIG: AiSourcesConfig = {
     numberedSectionPattern: "^\\d{1,2}\\.?\\s+[A-ZÀ-Ÿ][A-ZÀ-Ÿ0-9 ,’'&/()-]{2,}$",
     numberedSubsectionPattern: '^(\\d{1,2}\\.\\d{1,2}(?:\\.\\d{1,2})?)\\.?\\s+\\S.*$',
     maxHeadingChars: 120,
-    styledHeadings: { enabled: true, maxChars: 80, minSizeRatio: 1.15 },
+    styledHeadings: { enabled: false, maxChars: 80, minSizeRatio: 1.15 },
     tocHeadings: ['TABLE OF CONTENTS', 'TABLE DES MATIÈRES'],
     tocEntryPattern: '^(.*?\\S)\\s*(?:\\.{3,}|…{2,}|\\s\\.\\s\\.)[.\\s…]*(\\d{1,3})$',
     tocFallbackMinSections: 3,

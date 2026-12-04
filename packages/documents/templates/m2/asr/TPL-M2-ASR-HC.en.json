@@ -1,0 +1,1375 @@
+{
+  "code": "TPL-M2-ASR-HC",
+  "version": "1.0",
+  "language": "en",
+  "officialFormPending": false,
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "company.logo",
+              "fallback": ""
+            }
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "company.name"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "company.address"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — "
+          },
+          {
+            "type": "text",
+            "text": "Annual Summary Report"
+          },
+          {
+            "type": "text",
+            "text": " — "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.name"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.strengths"
+            }
+          },
+          {
+            "type": "text",
+            "text": " — "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.period"
+            }
+          }
+        ],
+        "attrs": {
+          "sectionId": "asr.header"
+        }
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 1,
+          "sectionId": "asr.title"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Annual Summary Report"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Biomed template (Health Canada Annual Summary Report format). To be replaced by the official Health Canada form or template upon receipt (P-14).",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Product: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.name"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Strength(s): "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.strengths"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Date of first marketing in Canada: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.first_market_date"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Reporting period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.period"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Report number: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "company.name"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Address: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "company.address"
+            }
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.1"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "1. Introduction & Executive Summary"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Product: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.name"
+            }
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.strengths"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Date of authorization: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.authorization_date"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Reporting period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.period"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Report number: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.number"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.1"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.2"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "2. Update on Regulatory or MAH Actions Taken for Safety Reasons"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.2"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The following statements are correct for "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.name"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for the review period:"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No marketing authorization has been withdrawn, revoked, or suspended for safety reasons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No marketing authorization renewal has been rejected for safety reasons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No restrictions have been placed on distribution for safety reasons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No dosage modifications have been made for safety reasons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No changes in target population or indications have been made for safety reasons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No formulation changes have been made for safety reasons"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No urgent restrictions have been made for safety reasons"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.3"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "3. Changes to the MAH’s Product Safety Information"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rsi.changes"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.3"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The current Product Monograph is provided in Appendix 2."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.4"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4. Patient Exposure"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Calculation method and limitations: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "exposure.method"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Source of the defined daily dose (DDD): "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "exposure.ddd_source"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Table I – Patient exposure",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "exposure.table",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "exposure.summary"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.5"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "5. Presentation of Individual Case Histories"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Canadian spontaneous cases received during the reporting period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "cases.canada_spontaneous"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Canadian solicited cases received during the reporting period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "cases.canada_solicited"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Canadian cases identified in the literature during the reporting period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "cases.canada_literature"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Individual case histories are presented in Appendix 3 and listed in Appendix 4."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.6"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6. Other Information"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Articles are numbered as in the bibliography (Appendix 7)."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.6.1"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6.1 Lack of Efficacy"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.6.1"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.6.2"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6.2 Drug Interactions"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.6.2"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.6.3"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6.3 Overdose"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.6.3"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.6.4"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6.4 Abuse, Misuse and Off-label Use"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.6.4"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.6.5"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6.5 Special Populations"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.6.5"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.6.6"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6.6 Pregnancy and Lactation"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.6.6"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.6.7"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6.7 Long-term Use"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.6.7"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.7"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "7. Overall Safety Information"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Individual case safety reports (ICSRs) received during the reporting period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.interval_case_count"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.7"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3,
+          "sectionId": "asr.7.1"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "7.1 Comparative Analysis of Reporting Rates"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Table II – Reporting rates by Annual Summary Report",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "reporting_rates.table",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Graph I – Reporting rates by Annual Summary Report",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "reporting_rates.chart"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.8"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "8. Critical Analysis & Signal Detection"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.8"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Canada Vigilance data: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "canada_vigilance.summary"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "New signals: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "signals.new"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ongoing signals: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "signals.ongoing"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Closed signals: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "signals.closed"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.9"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "9. Conclusions"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "narrative.asr.9"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Conclusion on significant change (C.01.018(3)): "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "report.sig_change_conclusion"
+            }
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.review"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Report Review"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Prepared by: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "signature.authored",
+              "fallback": "pending electronic signature"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Reviewed by: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "signature.reviewed",
+              "fallback": "pending electronic signature"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Approved by: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "signature.approved",
+              "fallback": "pending electronic signature"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Signatures are applied electronically in BioVigil; names, dates and meanings appear in the signature manifest.",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.appendix.1"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Appendix 1 – Safety Advisories Posted by Health Canada"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "hc.advisories"
+            }
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.appendix.2"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Appendix 2 – Product Monograph"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "rsi.monograph"
+            }
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.appendix.3"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Appendix 3 – Presentation of Individual Case Histories"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "case_histories.table",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.appendix.4"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Appendix 4 – Line Listing"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.line_listing",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.appendix.5"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Appendix 5 – Summary Tabulation"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "snapshot.tabulations",
+              "block": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.appendix.6"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Appendix 6 – Reports Retrieved from Canada Vigilance"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Period: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "canada_vigilance.period"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Serious reports: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "canada_vigilance.serious_count"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Non-serious reports: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "canada_vigilance.non_serious_count"
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Note on months not yet published: "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "canada_vigilance.unpublished_months_note"
+            }
+          }
+        ]
+      },
+      {
+        "type": "pageBreak"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2,
+          "sectionId": "asr.appendix.7"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Appendix 7 – Bibliography"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "bibliography",
+              "block": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

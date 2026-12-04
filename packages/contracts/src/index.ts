@@ -40,4 +40,3 @@ export * as m2 from './m2/index.js';
 export * as m3 from './m3/index.js';
 export * as m5 from './m5/index.js';
 export * as m7 from './m7/index.js';
-export * as aiSources from './ai/sources.js';

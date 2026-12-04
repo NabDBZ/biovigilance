@@ -8,7 +8,8 @@
  *
  * Lecture seule, par projection explicite (`select`) : la liste blanche des colonnes est déclarée
  * ici et vérifiée par les tests. Écart à CLAUDE.md §3 (lecture par l'API publique du module) :
- * M3 et M5 n'exposent pas encore ces lectures en service ; à remplacer par leurs services publics.
+ * M3 et M5 n'exposent pas encore ces lectures en service ; dette acceptée, à remplacer par leurs
+ * services publics (`docs/contract-requests/2026-12-04-ia-l3-sources.md`).
  *
  * @packageDocumentation
  */

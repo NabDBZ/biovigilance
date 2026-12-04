@@ -29,6 +29,7 @@ import {
   uuidSchema,
 } from '../common.js';
 import type { EntityTypeDef } from '../manifest.js';
+import type { AiDraftPermissionCode } from './permissions.js';
 
 // ───────────────────────────── Constantes ─────────────────────────────
 
@@ -54,25 +55,22 @@ export const AI_PAGE_TEXT_RULE = 'page-text-v1';
 export const AI_PAGE_JOIN = '\n';
 
 /**
- * Flag de la rédaction assistée (IA-01 §10 L0, propriétaire `qa`) : valeur prudente `false`.
- * Lu par `SettingsService.flag` ; tant qu'il est désactivé, ingestion et lecture sont refusées.
+ * Permission de lecture des sources et passages (déclarée dans `AI_DRAFT_PERMISSIONS`). Le flag
+ * de la fonction est `AI_ASR_DRAFTING_FLAG` (`m2.ai.asr_drafting.enabled`, `./config.ts`).
  */
-export const AI_ASR_DRAFTING_FLAG = 'ai.asr_drafting.enabled';
+export const AI_SOURCE_READ_PERMISSION = 'm2.ai_draft.read' satisfies AiDraftPermissionCode;
+/** Permission d'ingestion des sources (déclarée dans `AI_DRAFT_PERMISSIONS`). */
+export const AI_SOURCE_INGEST_PERMISSION = 'm2.ai_draft.ingest' satisfies AiDraftPermissionCode;
 
-/** Permission de lecture des sources et passages (famille `m2.ai_draft.*`, IA-01 §10 L1). */
-export const AI_SOURCE_READ_PERMISSION = 'm2.ai_draft.read';
-/** Permission d'ingestion des sources (compte de service du pipeline L4 ; à déclarer en L1). */
-export const AI_SOURCE_INGEST_PERMISSION = 'm2.ai_draft.ingest';
-
-/** Types d'entité audités (à déclarer au manifeste de M2 par le lot L1). */
+/** Type d'entité audité (déclaré au manifeste de M2 par `AI_SOURCE_ENTITY_TYPES`). */
 export const AI_SOURCE_ENTITY_TYPE = 'ai_source_document';
 
-/** Déclaration proposée des types d'entité (aucune PII ; ajout seulement). */
+/** Types d'entité des sources IA, inclus dans `M2_ENTITY_TYPES` (aucune PII ; ajout seulement). */
 export const AI_SOURCE_ENTITY_TYPES: readonly EntityTypeDef[] = [
   {
     module: 'm2',
     type: AI_SOURCE_ENTITY_TYPE,
-    labelKey: 'm2.ai.entity.source_document',
+    labelKey: 'm2.entities.ai_source_document',
     regulated: true,
     piiPaths: [],
     retentionClass: 'M2_RETENTION_25Y',

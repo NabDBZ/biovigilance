@@ -966,7 +966,8 @@
       "m6_fax_send_manual": "Envoyer par télécopieur (manuel)",
       "m6_portal_record_proof": "Consigner la preuve de dépôt sur le portail",
       "m6_fda_contact_esg_helpdesk": "Contacter le soutien ESG de la FDA",
-      "m6_cesg_contact_hc": "Contacter Santé Canada (CESG)"
+      "m6_cesg_contact_hc": "Contacter Santé Canada (CESG)",
+      "m2_ai_draft_review": "Relire le brouillon de l’assistant IA (RSA)"
     },
     "actions": {
       "claim": "Prendre",

@@ -12,7 +12,8 @@ import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import fastifyMultipart from '@fastify/multipart';
 import type { ApiRouteDef, AuthzService, BiovigilModuleManifest } from '@biovigil/contracts';
-import { aiSources, m0Api } from '@biovigil/contracts';
+import { m0Api } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import { auditApiModule } from './m0-core/audit/index.js';
 import {
   CoreModule,
@@ -338,7 +339,7 @@ export class AppModule {
           : []),
         ...(tasksModule ? [tasksModule] : []),
         ...(platformTokens ? [platformTokens] : []),
-        // Sources IA (IA-01 L3) : inertes tant que `ai.asr_drafting.enabled` est faux.
+        // Sources IA (IA-01 L3) : inertes tant que `m2.ai.asr_drafting.enabled` est faux.
         ...(platformTokens && options.db ? [AiSourcesModule.forRoot({ db: options.db })] : []),
         ...(options.imports ?? []),
         ...modules.flatMap((m) => (m.nestModule ? [m.nestModule] : [])),

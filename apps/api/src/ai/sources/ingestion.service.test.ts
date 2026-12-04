@@ -4,7 +4,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { aiSources, type UUID } from '@biovigil/contracts';
+import type { UUID } from '@biovigil/contracts';
+import * as aiSources from '@biovigil/contracts/ai';
 import { describe, expect, it } from 'vitest';
 import { AI_SOURCES_CONFIG } from './config/sources.config.js';
 import { PdfJsTextExtractor } from './extract/pdf-text.js';
@@ -84,11 +85,11 @@ describe('IA-01 L3 service d’ingestion', () => {
     const { service, state } = setup({ enabled: false });
     await expect(
       service.ingestPubmedAbstract(serviceCtx(ALL), { m3ArticleId: ARTICLE_ID }),
-    ).rejects.toMatchObject({ code: 'INVALID_STATE', i18nKey: 'ai.errors.disabled' });
+    ).rejects.toMatchObject({ code: 'INVALID_STATE', i18nKey: 'm2.errors.ai_disabled' });
     await expect(service.getPassage(serviceCtx(ALL), ARTICLE_ID)).rejects.toMatchObject({
       code: 'INVALID_STATE',
     });
-    expect(state.flagReads).toContain('ai.asr_drafting.enabled');
+    expect(state.flagReads).toContain('m2.ai.asr_drafting.enabled');
   });
 
   it('permission exigée', async () => {
@@ -139,15 +140,11 @@ describe('IA-01 L3 service d’ingestion', () => {
     expect(page2.nextCursor).toBeUndefined();
     expect(aiSources.aiSourcePassageListSchema.parse(page2)).toBeTruthy();
 
-    const hep = store.passages.find((p) => p.text.includes('elevated liver enzymes'))!;
+    const hep = store.passages.find((p) => p.text.includes('mild renal impairment'))!;
     const detail = await service.getPassage(read, hep.id);
     expect(aiSources.aiSourcePassageDetailSchema.parse(detail)).toBeTruthy();
     expect(detail.integrityOk).toBe(true);
-    expect(detail.passage.sectionPath).toEqual([
-      'PART I',
-      'WARNINGS AND PRECAUTIONS',
-      'Hepatotoxicity',
-    ]);
+    expect(detail.passage.sectionPath).toEqual(['PART I', 'WARNINGS AND PRECAUTIONS', 'Renal']);
     expect(detail.pages.map((p) => p.pageNumber)).toEqual([4]);
     expect(detail.pages[0]!.text.slice(hep.charStart, hep.charEnd)).toBe(hep.text);
 
@@ -219,7 +216,7 @@ describe('IA-01 L3 service d’ingestion', () => {
     for (const type of ['embase_abstract', 'licensed_pdf', 'icsr_case']) {
       await expect(service.ingest(serviceCtx(ALL), { ...draft, type })).rejects.toMatchObject({
         code: 'VALIDATION',
-        i18nKey: 'ai.errors.source_type_not_allowed',
+        i18nKey: 'm2.errors.ai_source_type_not_allowed',
       });
     }
     expect(store.docs).toHaveLength(0);
@@ -253,7 +250,7 @@ describe('IA-01 L3 service d’ingestion', () => {
           },
         ],
       }),
-    ).rejects.toMatchObject({ i18nKey: 'ai.errors.passage_offsets_mismatch' });
+    ).rejects.toMatchObject({ i18nKey: 'm2.errors.ai_passage_offsets_mismatch' });
   });
 });
 
