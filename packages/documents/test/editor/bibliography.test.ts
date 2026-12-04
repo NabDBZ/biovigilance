@@ -74,7 +74,7 @@ function drafted(lang: 'fr' | 'en' = 'en'): JSONContent {
 }
 
 describe('bibliographie de l’annexe 7 (Vancouver)', () => {
-  it('numérotation dans l’ordre de première citation ; les appels `[n]` du texte correspondent', () => {
+  it('REQ-IA-016 numérotation dans l’ordre de première citation ; les appels `[n]` du texte correspondent', () => {
     const doc = drafted();
     // 6.2 précède 6.5 dans le document : B (cité d'abord en 6.2) reçoit 1, A reçoit 2.
     expect([...citationNumbering(doc)]).toEqual([
@@ -142,7 +142,7 @@ describe('bibliographie de l’annexe 7 (Vancouver)', () => {
     ).toBe(false);
   });
 
-  it('rendu DOCX (et donc PDF/A) : appels `(n)` en texte, annexe 7 rendue, aucun attribut interne', async () => {
+  it('REQ-IA-016 rendu DOCX (et donc PDF/A) : appels `(n)` en texte, annexe 7 rendue, aucun attribut interne', async () => {
     const final = applyBibliography(resolveAll(drafted(), 'accept'), SOURCES, 'en').doc;
     const meta = {
       number: 'BIO-ASR-2027-0001',
@@ -187,7 +187,7 @@ describe('bibliographie de l’annexe 7 (Vancouver)', () => {
     expect(brackets.rawText).toContain('strong CYP3A4 inhibitor [1].');
   });
 
-  it('décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline', async () => {
+  it('REQ-IA-016 décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline', async () => {
     const mark = (p: (typeof PASSAGES)[number]) => {
       const a = citationAttrsFor(p, 'quote', 'en');
       return { type: 'text', text: a.label, marks: [{ type: 'citation', attrs: a }] };

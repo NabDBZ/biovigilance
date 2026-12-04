@@ -2,6 +2,12 @@
 
 ## Non publié
 
+### [IA L8] Exigences `REQ-IA-NNN` (fonction transverse IA-01)
+
+- Codes `REQ-IA-NNN` reconnus par l'analyseur, le collecteur de tests et la barrière ; module `ia` dans `DEFAULT_SCOPE`.
+- Specs lues : `docs/specs/modules/M<n>_*.md` et `docs/specs/ia/IA-NN_*.md` (`SPEC_PATH_RE`). Pour une spec IA, la section des exigences est `## 2.` ou toute section `## <n>. Exigences…` (IA-01 §13) ; un code d'un autre module reste une erreur de spec dans les deux sens.
+- `moduleOfCode` (`REQ-M4-001` → `m4`, `REQ-IA-001` → `ia`) ; chemin de la spec abrégé (`ia/IA-01_….md`) dans le rapport Markdown.
+
 ### [M8-01] M8 dans le périmètre
 
 - `DEFAULT_SCOPE` couvre M0 à M8 (spec M8 v0.2 en vigueur, 2026-11-29) ; `DEFAULT_EXCLUDED` est vide.

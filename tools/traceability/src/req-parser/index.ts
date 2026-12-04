@@ -6,6 +6,9 @@
  * Règles de lecture (M7 §3.1, étape 3 ; §12) :
  * - seules les lignes de tableau de la section `## 2.` dont la première cellule est un code
  *   `REQ-M<n>-NNN` comptent (les mentions ailleurs dans la spec sont des renvois) ;
+ * - fonctions transverses (`docs/specs/ia/IA-NN_*.md`, codes `REQ-IA-NNN`, module `ia`) : la
+ *   section des exigences est `## 2.` ou toute section `## <n>. Exigences…` (la §2 d'IA-01 décrit
+ *   le gabarit du RSA ; ses exigences sont en §13) ;
  * - l'en-tête du tableau fixe les colonnes (REQ, Exigence, Base, Délai, Source, Statut) ;
  * - un code barré (`~~REQ-…~~`) ou un statut « retiré » vaut retrait explicite ;
  * - statut : « confirmé… » (y compris « confirmé ; détail à confirmer ») et « exigence interne »
@@ -24,7 +27,7 @@ export type ReqStatus = 'confirmed' | 'to_confirm' | 'withdrawn';
 /** Exigence lue dans une spec. */
 export interface ParsedRequirement {
   code: string;
-  /** `m0` … `m8` */
+  /** `m0` … `m8`, ou `ia` (fonction transverse IA-01). */
   module: string;
   text: string;
   basis: string;
@@ -50,9 +53,9 @@ export interface ParsedSpec {
   errors: SpecError[];
 }
 
-/** Code d'exigence (contrats M7 : `reqCodeSchema`). */
-export const REQ_CODE_RE = /^REQ-M[0-8]-\d{3}$/;
-const REQ_ROW_RE = /^\|\s*(~~)?\s*(REQ-M[0-8]-\d{3})\s*(~~)?\s*\|/;
+/** Code d'exigence (contrats M7 : `reqCodeSchema`) : module `M0` à `M8` ou fonction `IA`. */
+export const REQ_CODE_RE = /^REQ-(?:M[0-8]|IA)-\d{3}$/;
+const REQ_ROW_RE = /^\|\s*(~~)?\s*(REQ-(?:M[0-8]|IA)-\d{3})\s*(~~)?\s*\|/;
 const URL_RE = /https?:\/\/[^\s)|>\]]+/g;
 
 /** Supprime la mise en forme Markdown d'une cellule (gras, italique, code, barré). */
@@ -114,10 +117,24 @@ function headerColumns(cells: string[]): Partial<Record<Column, number>> | undef
   return map.code === 0 && map.text !== undefined && map.status !== undefined ? map : undefined;
 }
 
-/** Module attendu d'après le nom de fichier de la spec (`M4_…md` → `m4`). */
+/** Module attendu d'après le nom de fichier de la spec (`M4_…md` → `m4`, `IA-01_…md` → `ia`). */
 export function moduleOfSpec(specPath: string): string | undefined {
   const m = /(?:^|\/)M(\d)_[^/]*\.md$/.exec(specPath);
-  return m ? `m${m[1]}` : undefined;
+  if (m) return `m${m[1]}`;
+  return /(?:^|\/)IA-\d{2}_[^/]*\.md$/.test(specPath) ? 'ia' : undefined;
+}
+
+/** Module d'un code d'exigence (`REQ-M4-001` → `m4`, `REQ-IA-001` → `ia`). */
+export function moduleOfCode(code: string): string | undefined {
+  const m = /^REQ-(?:M(\d)|(IA))-\d{3}$/.exec(code);
+  if (!m) return undefined;
+  return m[1] !== undefined ? `m${m[1]}` : 'ia';
+}
+
+/** Vrai si le titre `## …` ouvre la section des exigences de la spec. */
+function isRequirementsHeading(line: string, module: string | undefined): boolean {
+  if (/^##\s+2\.(\s|$)/.test(line)) return true;
+  return module === 'ia' && /^##\s+\d+\.\s+Exigences\b/i.test(line);
 }
 
 /** Lit les exigences de la section 2 d'une spec. */
@@ -138,7 +155,7 @@ export function parseSpecRequirements(
   lines.forEach((line, idx) => {
     const lineNo = idx + 1;
     if (/^##\s/.test(line)) {
-      inSection2 = /^##\s+2\.(\s|$)/.test(line);
+      inSection2 = isRequirementsHeading(line, expectedModule);
       columns = undefined;
       return;
     }
@@ -175,7 +192,7 @@ export function parseSpecRequirements(
       return;
     }
     seen.add(code);
-    const module = `m${code.charAt(5)}`;
+    const module = moduleOfCode(code) ?? 'unknown';
     if (expectedModule && module !== expectedModule) {
       errors.push({
         specPath,

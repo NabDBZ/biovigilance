@@ -76,6 +76,23 @@ describe('collecteur de tests (M7-06)', () => {
     ]);
   });
 
+  it('@REQ-M7-007 codes REQ-IA-NNN de la fonction transverse IA (titres et étiquettes Gherkin)', () => {
+    expect(reqCodesIn('@REQ-IA-002 [REQ-M2-001] REQ-IA-001 REQ-IB-001 REQ-IA-01')).toEqual([
+      'REQ-IA-001',
+      'REQ-IA-002',
+      'REQ-M2-001',
+    ]);
+    const src = `${IT}('@REQ-IA-005 @REQ-IA-004 Scénario: chiffres', f);`;
+    expect(collectFromTsTest('apps/api/tests/acceptance/ia/a.acceptance.test.ts', src)).toEqual([
+      expect.objectContaining({ reqCodes: ['REQ-IA-004', 'REQ-IA-005'], type: 'acceptance' }),
+    ]);
+    const feat = collectFromFeature(
+      'a.feature',
+      '@REQ-IA-003\nFonctionnalité: x\n@REQ-IA-001\nScénario: y',
+    );
+    expect(feat[0]?.reqCodes).toEqual(['REQ-IA-001', 'REQ-IA-003']);
+  });
+
   it('@REQ-M7-009 JUnit : résultats et rapprochement exact (le pire résultat l’emporte)', () => {
     const junit = parseJunit(read('junit/vitest.xml'));
     expect(junit.map((j) => j.result)).toEqual(['pass', 'not_run', 'fail']);

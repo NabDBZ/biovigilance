@@ -40,7 +40,7 @@ const nonAiBlocks = (doc: JSONContent) =>
   );
 
 describe('applyAiDraft (IA-01 §5.3 point 5)', () => {
-  it('REQ-IA-L5 : insère chaque phrase en suggestion « AI Assistant » sous la section ciblée', () => {
+  it('REQ-IA-008 : insère chaque phrase en suggestion « AI Assistant » sous la section ciblée', () => {
     const doc = template('en');
     const { doc: out, insertedSuggestionIds, removedSuggestionIds, citationCount } = apply(doc);
     expect(validateEditorContent(out)).toEqual({ ok: true });
@@ -99,7 +99,7 @@ describe('applyAiDraft (IA-01 §5.3 point 5)', () => {
     expect(nonAiBlocks(out)).toEqual(doc.content);
   });
 
-  it('idempotence : régénérer retire les suggestions IA non résolues puis réinsère ; le texte accepté reste', () => {
+  it('REQ-IA-018 idempotence : régénérer retire les suggestions IA non résolues puis réinsère ; le texte accepté reste', () => {
     const once = apply(template('en')).doc;
     const twice = apply(once).doc;
     expect(twice).toEqual(once);
@@ -185,7 +185,7 @@ describe('applyAiDraft (IA-01 §5.3 point 5)', () => {
     expect(out.content![i + 4]!.attrs?.['sectionId']).toBe('asr.6.6');
   });
 
-  it('REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)', () => {
+  it('REQ-IA-008 REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)', () => {
     const { doc } = apply(template('en'));
     // `submitForReview` refuse le gel tant que `countSuggestions` du contenu validé est > 0.
     const parsed = parseTiptapContent(doc);

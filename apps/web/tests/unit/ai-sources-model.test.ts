@@ -91,7 +91,7 @@ describe('panneau Sources : groupement', () => {
   });
 });
 
-describe('fil de section', () => {
+describe('REQ-IA-013 fil de section', () => {
   it('construit « Monographie <titre> (rév. <date>) › Part I › … › Hepatotoxicity · p. 9 »', () => {
     const d = detailOf(DEMO_IDS.hepatotoxicity);
     const trail = buildSectionTrail(d.document, d.passage);
@@ -154,7 +154,7 @@ describe('fil de section', () => {
   });
 });
 
-describe('surlignage à partir des décalages', () => {
+describe('REQ-IA-013 surlignage à partir des décalages', () => {
   it('portion de page : page unique, début, milieu et fin d’un passage sur plusieurs pages', () => {
     const single = { pageStart: 9, pageEnd: 9, charStart: 80, charEnd: 253 };
     expect(pageHighlightRange(single, 9, 400)).toEqual({ start: 80, end: 253 });
@@ -203,7 +203,7 @@ describe('surlignage à partir des décalages', () => {
   });
 });
 
-describe('contrôle d’intégrité', () => {
+describe('REQ-IA-014 contrôle d’intégrité', () => {
   it('« Extrait vérifié » quand l’empreinte recalculée correspond à celle de la citation', async () => {
     const r = await checkCitationIntegrity(
       citationOf(DEMO_IDS.hepatotoxicity),

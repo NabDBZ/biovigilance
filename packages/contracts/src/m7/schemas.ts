@@ -31,8 +31,8 @@ const count = z.number().int().nonnegative();
 const audit = { createdAt: isoInstantSchema, updatedAt: isoInstantSchema };
 /** Empreinte git (SHA-1 ou SHA-256). */
 export const gitHashSchema = z.string().regex(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/);
-/** Code d'exigence `REQ-M<n>-NNN`. */
-export const reqCodeSchema = z.string().regex(/^REQ-M[0-8]-\d{3}$/);
+/** Code d'exigence `REQ-M<n>-NNN`, ou `REQ-IA-NNN` (fonction transverse IA-01, lot L8). */
+export const reqCodeSchema = z.string().regex(/^REQ-(?:M[0-8]|IA)-\d{3}$/);
 /** Code d'URS métier `URS-NNN`. */
 export const ursCodeSchema = z.string().regex(/^URS-\d{3}$/);
 /** Numéro lisible M7 (`BIO-CR-2027-0001`, `BIO-DEV-…`, `BIO-CAPA-…`, `BIO-EFVP-…`, `BIO-INC-RP-…`). */
@@ -46,6 +46,8 @@ const gui0063Category = z
   .max(64);
 /** Module de BioVigil. */
 const moduleRef = z.enum(['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']);
+/** Module d'une exigence du registre : modules M0 à M8 et fonction transverse `ia` (IA-01). */
+const reqModuleRef = z.enum(['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'ia']);
 
 /** Texte PII en entrée. */
 const piiIn = (max: number, note: string) => pii(z.string().trim().min(1).max(max), note);
@@ -156,7 +158,7 @@ export const m7RequirementsSyncResultSchema = z
 /** Chaîne de requête de `GET /requirements`. */
 export const m7RequirementListQuerySchema = pageRequestQuerySchema
   .extend({
-    module: moduleRef.optional(),
+    module: reqModuleRef.optional(),
     status: e.m7ReqStatusSchema.optional(),
     coverage: z.enum(['covered', 'failing', 'uncovered']).optional(),
   })
@@ -166,7 +168,7 @@ export const m7RequirementListQuerySchema = pageRequestQuerySchema
 export const m7RequirementSchema = z
   .object({
     code: reqCodeSchema,
-    module: moduleRef,
+    module: reqModuleRef,
     text: z.string(),
     basis: z.string(),
     timing: z.string().nullable(),
@@ -386,7 +388,7 @@ export const m7ChangeImpactBodySchema = z
 export const m7ChangeImpactSchema = z
   .object({
     changeId: uuidSchema,
-    modules: z.array(z.string().regex(/^m[0-8]$/)),
+    modules: z.array(z.string().regex(/^(?:m[0-8]|ia)$/)),
     impactedReqCodes: z.array(reqCodeSchema),
     regressionTests: z.array(
       z

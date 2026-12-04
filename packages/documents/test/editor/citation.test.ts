@@ -97,7 +97,7 @@ describe('marque `citation`', () => {
     );
   });
 
-  it('validation serveur : passage inexistant ou empreinte différente refusés', async () => {
+  it('REQ-IA-007 REQ-IA-014 validation serveur : passage inexistant ou empreinte différente refusés', async () => {
     const doc = parseTiptapContent(docWith(article));
     const ok = { id: p1.passageId, documentId: p1.sourceDocumentId, sha256: p1.sha256 };
     await expect(verifyCitationPassages(doc, async () => [ok])).resolves.toBeUndefined();
@@ -119,7 +119,7 @@ describe('marque `citation`', () => {
     expect(lookup).not.toHaveBeenCalled();
   });
 
-  it('rendu : appel focalisable, nom accessible FR/EN, sans texte en dur ; clic, Entrée et Espace ouvrent la source', () => {
+  it('REQ-IA-013 rendu : appel focalisable, nom accessible FR/EN, sans texte en dur ; clic, Entrée et Espace ouvrent la source', () => {
     const { element, onOpen } = makeEditor(docWith(article));
     const call = element.querySelector<HTMLElement>('[data-citation]')!;
     expect(call.textContent).toBe('[1]');

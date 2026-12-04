@@ -76,7 +76,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     );
   });
 
-  it('« Relue » refusée tant qu’une suggestion de la section n’est pas traitée ; permission review exigée', async () => {
+  it('REQ-IA-008 REQ-IA-002 « Relue » refusée tant qu’une suggestion de la section n’est pas traitée ; permission review exigée', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -89,7 +89,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect(b.store.rows).toHaveLength(0);
   });
 
-  it('parcours : En relecture → Relue → QA faite ; un événement audité par changement (ajout seulement)', async () => {
+  it('REQ-IA-009 REQ-IA-015 parcours : En relecture → Relue → QA faite ; un événement audité par changement (ajout seulement)', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -127,7 +127,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect(b.audits.some((a) => a.metadata?.['event'] === 'ai_review.citation_opened')).toBe(true);
   });
 
-  it('séparation des tâches : la personne qui a marqué « Relue » ne peut pas marquer « QA faite »', async () => {
+  it('REQ-IA-010 séparation des tâches : la personne qui a marqué « Relue » ne peut pas marquer « QA faite »', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -151,7 +151,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect(code(skip)).toBe('INVALID_STATE:m2.errors.ai_review_transition_not_allowed');
   });
 
-  it('liste de contrôle : items à confirmer, citations non ouvertes et « [À JUSTIFIER] » refusés', async () => {
+  it('REQ-IA-009 liste de contrôle : items à confirmer, citations non ouvertes et « [À JUSTIFIER] » refusés', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -177,7 +177,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     });
   });
 
-  it('contrôles automatiques : chiffre absent de l’instantané et « [À JUSTIFIER] » détectés', async () => {
+  it('REQ-IA-006 REQ-IA-009 contrôles automatiques : chiffre absent de l’instantané et « [À JUSTIFIER] » détectés', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -199,7 +199,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect(items.find((i) => i.code === 'no_to_justify')).toMatchObject({ state: 'failed' });
   });
 
-  it('section modifiée après « Relue » : QA refusée ; après QA : barrière « modifiée depuis la QA »', async () => {
+  it('REQ-IA-009 REQ-IA-011 section modifiée après « Relue » : QA refusée ; après QA : barrière « modifiée depuis la QA »', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -220,7 +220,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect(g.blockers).toContainEqual({ code: 'section_changed_since_qa', sectionId: S });
   });
 
-  it('régénération : la section revient à « Brouillon IA » (nouvelle génération à relire)', async () => {
+  it('REQ-IA-018 régénération : la section revient à « Brouillon IA » (nouvelle génération à relire)', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -231,7 +231,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect(s.history).toEqual([]);
   });
 
-  it('barrière : levée quand tout est QA faite, sans suggestion, bibliographie réappliquée', async () => {
+  it('REQ-IA-011 barrière : levée quand tout est QA faite, sans suggestion, bibliographie réappliquée', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -265,7 +265,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     );
   });
 
-  it('barrière : annexe 7 non à jour → bibliography_stale ; exécution en cours → draft_in_progress', async () => {
+  it('REQ-IA-011 barrière : annexe 7 non à jour → bibliography_stale ; exécution en cours → draft_in_progress', async () => {
     const b = reviewBench();
     await draft(b);
     const id = b.report.report.id;
@@ -290,7 +290,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     );
   });
 
-  it('mention au manifeste : modèle et consignes, dans la langue du rapport', async () => {
+  it('REQ-IA-012 mention au manifeste : modèle et consignes, dans la langue du rapport', async () => {
     const fr = reviewBench({ language: 'fr' });
     await draft(fr);
     const text = await fr.review.signatureDisclosure(fr.report.report.id);
@@ -305,7 +305,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     );
   });
 
-  it('sources à confirmer : liste des sources candidates ; refusée si le flag est désactivé', async () => {
+  it('REQ-IA-005 sources à confirmer : liste des sources candidates ; refusée si le flag est désactivé', async () => {
     const b = reviewBench();
     const p = await b.review.previewSources(REVIEWER, b.report.report.id);
     expect(p.items.length).toBeGreaterThan(0);
@@ -319,7 +319,7 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect((await b.review.view(REVIEWER, b.report.report.id)).enabled).toBe(false);
   });
 
-  it('liste de contrôle lue au registre (item ajouté par la configuration) ; valeur prudente si invalide', async () => {
+  it('REQ-IA-009 liste de contrôle lue au registre (item ajouté par la configuration) ; valeur prudente si invalide', async () => {
     const b = reviewBench();
     await draft(b);
     b.state.settings[ai.AI_QA_CHECKLIST_SETTING] = [

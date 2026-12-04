@@ -102,7 +102,7 @@ function setup(opts: { enabled?: boolean; storage?: boolean } = {}) {
 }
 
 describe('IA-01 L6 : PDF d’une source (GET /api/v1/m2/ai/sources/{id}/file)', () => {
-  it('monographie : PDF conservé, servi à l’identique, lecture auditée ; date de révision', async () => {
+  it('REQ-IA-014 REQ-IA-015 monographie : PDF conservé, servi à l’identique, lecture auditée ; date de révision', async () => {
     const { service, audits, mem } = setup();
     const pdf = await buildMonographPdf(LEGACY_EN_MONOGRAPH);
     const { document } = await service.ingestMonograph(
@@ -129,7 +129,7 @@ describe('IA-01 L6 : PDF d’une source (GET /api/v1/m2/ai/sources/{id}/file)', 
     });
   });
 
-  it('fichier altéré dans le stockage : refus (empreinte), aucune lecture auditée', async () => {
+  it('REQ-IA-014 fichier altéré dans le stockage : refus (empreinte), aucune lecture auditée', async () => {
     const { service, audits, mem } = setup();
     const pdf = await buildMonographPdf(LEGACY_EN_MONOGRAPH);
     const { document } = await service.ingestMonograph(

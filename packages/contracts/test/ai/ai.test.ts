@@ -38,7 +38,7 @@ describe('IA-01 L1 : format et sections du RSA Santé Canada', () => {
     expect(ids).toContain('asr.review');
   });
 
-  it('l’IA ne cible que les sections marquées « IA » (ni 4, ni 5, ni 7.1, ni revue, ni annexes)', () => {
+  it('REQ-IA-006 l’IA ne cible que les sections marquées « IA » (ni 4, ni 5, ni 7.1, ni revue, ni annexes)', () => {
     const fromDefs = ai.ASR_HC_SECTIONS.filter((x) =>
       (x.authors as readonly string[]).includes('ai'),
     ).map((x) => x.id);
@@ -52,7 +52,7 @@ describe('IA-01 L1 : format et sections du RSA Santé Canada', () => {
 });
 
 describe('IA-01 L1 : permissions, tâche et manifeste M2', () => {
-  it('permissions `m2.ai_draft.*` valides, rôles connus, déclarées au manifeste de M2', () => {
+  it('REQ-IA-002 permissions `m2.ai_draft.*` valides, rôles connus, déclarées au manifeste de M2', () => {
     expect(ai.AI_DRAFT_PERMISSIONS.map((p) => p.code)).toEqual([
       'm2.ai_draft.request',
       'm2.ai_draft.review',
@@ -89,7 +89,7 @@ describe('IA-01 L1 : permissions, tâche et manifeste M2', () => {
 });
 
 describe('IA-01 L1 : configuration prudente', () => {
-  it('flag désactivé par défaut, propriétaire `qa`, justifié', () => {
+  it('REQ-IA-001 flag désactivé par défaut, propriétaire `qa`, justifié', () => {
     const [f] = ai.AI_FEATURE_FLAGS;
     expect(f!.key).toBe('m2.ai.asr_drafting.enabled');
     expect(f!.prudentDefault).toBe(false);
@@ -98,7 +98,7 @@ describe('IA-01 L1 : configuration prudente', () => {
     expect(ai.AI_PRUDENT_SETTINGS.enabled).toBe(false);
   });
 
-  it('paramètres prudents : aucun fournisseur, aucun modèle ni région, plafonds nuls, seuil 20 %', () => {
+  it('REQ-IA-001 paramètres prudents : aucun fournisseur, aucun modèle ni région, plafonds nuls, seuil 20 %', () => {
     expect(ai.AI_PRUDENT_SETTINGS).toEqual({
       enabled: false,
       provider: 'disabled',
@@ -160,7 +160,7 @@ describe('IA-01 L1 : configuration prudente', () => {
 });
 
 describe('IA-01 L1 : paquet d’entrée et sortie structurée', () => {
-  it('liste blanche de 5 types d’entrée ; tout autre type est refusé', () => {
+  it('REQ-IA-003 liste blanche de 5 types d’entrée ; tout autre type est refusé', () => {
     expect([...ai.AI_INPUT_TYPES]).toEqual([
       'pubmed_abstract',
       'pmc_oa_passage',

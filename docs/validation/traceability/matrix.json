@@ -2,10 +2,17 @@
   "schemaVersion": 1,
   "generator": "@biovigil/tools-traceability",
   "scope": {
-    "modules": ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"],
+    "modules": ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "ia"],
     "excluded": []
   },
   "specs": [
+    {
+      "path": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "gitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "module": "ia",
+      "inScope": true,
+      "requirements": 18
+    },
     {
       "path": "docs/specs/modules/M0_socle.md",
       "gitBlob": "775e3af7832fbe9314c7530bfff5046dfd8d033f",
@@ -71,19 +78,32 @@
     }
   ],
   "stats": {
-    "reqTotal": 348,
-    "covered": 342,
+    "reqTotal": 366,
+    "covered": 360,
     "failing": 0,
     "uncovered": 6,
     "toConfirm": 28,
-    "confirmed": 320,
+    "confirmed": 338,
     "declaredOnly": 0,
     "withdrawn": 0,
     "derogated": 0,
-    "confirmedWithAnyTest": 320,
-    "confirmedWithExecutableTest": 320
+    "confirmedWithAnyTest": 338,
+    "confirmedWithExecutableTest": 338
   },
   "byModule": {
+    "ia": {
+      "reqTotal": 18,
+      "covered": 18,
+      "failing": 0,
+      "uncovered": 0,
+      "toConfirm": 0,
+      "confirmed": 18,
+      "declaredOnly": 0,
+      "withdrawn": 0,
+      "derogated": 0,
+      "confirmedWithAnyTest": 18,
+      "confirmedWithExecutableTest": 18
+    },
     "m0": {
       "reqTotal": 66,
       "covered": 65,
@@ -203,6 +223,1068 @@
     }
   },
   "requirements": [
+    {
+      "code": "REQ-IA-001",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "CLAUDE.md §7 ; QO-IA-02, QO-IA-08",
+      "timing": null,
+      "sourceUrl": "IA-01 §0, §5.1, §10 (L0)",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-001 flag désactivé (valeur prudente) : refus, aucune écriture",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-001 flag désactivé entre la demande et l’exécution : exécution en échec, aucun appel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-001 fournisseur `disabled` (valeur prudente) : refus",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-001 flag désactivé (valeur prudente) : ingestion et lecture refusées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-001 @REQ-IA-002 Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/m2-ai-review-panel.test.tsx::it::REQ-IA-001 caché quand le flag est éteint (relecture toujours possible), le statut ou la permission ne conviennent pas",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/config.test.ts::it::REQ-IA-001 interrupteur d’environnement : coupe l’IA quelle que soit la configuration",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/config.test.ts::it::REQ-IA-001 registre vide : valeurs prudentes (tout désactivé)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/config.test.ts::it::REQ-IA-001 valeurs approuvées lues ; valeur invalide ramenée à sa valeur prudente",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-001 indicateur désactivé : `disabled` avant tout appel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-001 flag désactivé par défaut, propriétaire `qa`, justifié",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-001 paramètres prudents : aucun fournisseur, aucun modèle ni région, plafonds nuls, seuil 20 %",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-001 REQ-IA-017 registre vide (valeurs prudentes) : refus, indicateur désactivé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-002",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Annexe 11 §12 ; Partie 11 §11.10(d)",
+      "timing": null,
+      "sourceUrl": "IA-01 §1, §10 (L1)",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-002 permission m2.ai_draft.request exigée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-008 REQ-IA-002 « Relue » refusée tant qu’une suggestion de la section n’est pas traitée ; permission review exigée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-002 permission exigée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-001 @REQ-IA-002 Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-002 permissions `m2.ai_draft.*` valides, rôles connus, déclarées au manifeste de M2",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-003",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Loi 25 art. 17 ; licences (REQ-M3-021)",
+      "timing": null,
+      "sourceUrl": "IA-01 §3, §5.1, §8",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-003 le code du module ne lit ni contact, ni auteurs, ni notice brute, ni table M1",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-003 refuse les types hors liste blanche (Embase, PDF sous licence, cas individuels)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-003 @REQ-IA-004 @REQ-IA-005 @REQ-IA-015 Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/fake-provider.test.ts::it::REQ-IA-003 un passage ne peut pas fermer le bloc de données (injection de consignes)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/outbound-guard.test.ts::describe::REQ-IA-003 OutboundGuard : liste blanche des types d’entrée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-003 liste blanche de 5 types d’entrée ; tout autre type est refusé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-004",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Loi 25 ; LPRPDE ; QO-IA-03",
+      "timing": null,
+      "sourceUrl": "IA-01 §5.1, §8",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-004 REQ-IA-018 consigne contenant une PII : refus de la garde, section en échec, aucun appel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-004 un passage contenant une PII présumée n’est jamais sélectionné ni envoyé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-003 @REQ-IA-004 @REQ-IA-005 @REQ-IA-015 Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/outbound-guard.test.ts::describe::REQ-IA-004 OutboundGuard : aucune PII vers le modèle (QO-IA-03)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/outbound-guard.test.ts::it::REQ-IA-004 REQ-IA-018 refuse une PII dans la consigne de régénération saisie par le relecteur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/pii-detector.test.ts::describe::REQ-IA-004 detectPiiKinds",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-004 REQ-IA-017 fournisseur interne : pas de TransferGuard, mais toute PII reste refusée avant l’appel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-005",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Loi 25 (minimisation)",
+      "timing": null,
+      "sourceUrl": "IA-01 §1 étape 2",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-005 les sources décochées ne sont jamais envoyées",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-005 sources à confirmer : liste des sources candidates ; refusée si le flag est désactivé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-003 @REQ-IA-004 @REQ-IA-005 @REQ-IA-015 Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-006",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "GUI-0102 (fiabilité) ; Annexe 11 §6",
+      "timing": null,
+      "sourceUrl": "IA-01 §0 principe 2, §2, §5.3",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-006 REQ-IA-007 chiffres inventés : phrases rejetées, motif enregistré et audité, section à rédiger manuellement",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/verifier/verifier.test.ts::describe::REQ-IA-006 IA-01 L4 vérificateur — nombres, dates, doses",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-006 REQ-IA-009 contrôles automatiques : chiffre absent de l’instantané et « [À JUSTIFIER] » détectés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-006 @REQ-IA-007 @REQ-IA-008 Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-006 l’IA ne cible que les sections marquées « IA » (ni 4, ni 5, ni 7.1, ni revue, ni annexes)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-007",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Annexe 11 §6 ; GUI-0102",
+      "timing": null,
+      "sourceUrl": "IA-01 §0 principe 3, §5.3",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-006 REQ-IA-007 chiffres inventés : phrases rejetées, motif enregistré et audité, section à rédiger manuellement",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/verifier/verifier.test.ts::describe::REQ-IA-007 IA-01 L4 vérificateur — citations",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/verifier/verifier.test.ts::it::REQ-IA-007 au-delà du seuil (strictement), la section est à rédiger manuellement",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-006 @REQ-IA-007 @REQ-IA-008 Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/fake-provider.test.ts::it::REQ-IA-007 sortie valide et déterministe ; chaque citation est un extrait exact d’un passage du paquet",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/citation.test.ts::it::REQ-IA-007 REQ-IA-014 validation serveur : passage inexistant ou empreinte différente refusés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-007 REQ-IA-017 auto-hébergé (fetch simulé) : requête authentifiée, citation inventée rejetée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-008",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Partie 11 §11.10(e) ; REQ-M0-025",
+      "timing": null,
+      "sourceUrl": "IA-01 §0 principe 1, §5.3, §7",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/document-sink.test.ts::it::REQ-IA-008 toute modification hors suggestions « Assistant IA » est refusée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-008 REQ-IA-002 « Relue » refusée tant qu’une suggestion de la section n’est pas traitée ; permission review exigée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-006 @REQ-IA-007 @REQ-IA-008 Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-IA-008 : insère chaque phrase en suggestion « AI Assistant » sous la section ciblée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-IA-008 REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/lifecycle/ai-draft-review-gate.test.ts::it::REQ-IA-008 REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-009",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Annexe 11 §4 ; QO-IA-10",
+      "timing": null,
+      "sourceUrl": "IA-01 §7",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-006 REQ-IA-009 contrôles automatiques : chiffre absent de l’instantané et « [À JUSTIFIER] » détectés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 REQ-IA-011 section modifiée après « Relue » : QA refusée ; après QA : barrière « modifiée depuis la QA »",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 REQ-IA-015 parcours : En relecture → Relue → QA faite ; un événement audité par changement (ajout seulement)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 liste de contrôle : items à confirmer, citations non ouvertes et « [À JUSTIFIER] » refusés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 liste de contrôle lue au registre (item ajouté par la configuration) ; valeur prudente si invalide",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-009 @REQ-IA-010 @REQ-IA-011 @REQ-IA-012 Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/m2-ai-review-panel.test.tsx::it::REQ-IA-009 QA faite : bouton actif seulement quand tout est coché ; envoi des items confirmés ; barrière levée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-010",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "BPV (double contrôle) ; Annexe 11 §12",
+      "timing": null,
+      "sourceUrl": "IA-01 §7",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-010 séparation des tâches : la personne qui a marqué « Relue » ne peut pas marquer « QA faite »",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-010 REQ-IA-011 REQ-IA-012 bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-009 @REQ-IA-010 @REQ-IA-011 @REQ-IA-012 Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/m2-ai-review-panel.test.tsx::it::REQ-IA-010 séparation des tâches : le relecteur ne voit pas « QA faite » et en est informé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-011",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Partie 11 §11.10(f)",
+      "timing": null,
+      "sourceUrl": "IA-01 §7",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 REQ-IA-011 section modifiée après « Relue » : QA refusée ; après QA : barrière « modifiée depuis la QA »",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-011 barrière : annexe 7 non à jour → bibliography_stale ; exécution en cours → draft_in_progress",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-011 barrière : levée quand tout est QA faite, sans suggestion, bibliographie réappliquée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-010 REQ-IA-011 REQ-IA-012 bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-011 barrière fermée : défi « authored » refusé, version non figée, statut inchangé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-009 @REQ-IA-010 @REQ-IA-011 @REQ-IA-012 Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-012",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Partie 11 §11.50 ; QO-IA-07",
+      "timing": null,
+      "sourceUrl": "IA-01 §7",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-012 mention au manifeste : modèle et consignes, dans la langue du rapport",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-010 REQ-IA-011 REQ-IA-012 bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-012 barrière levée : authored, reviewed, approved portent la mention IA ; audit de la transition",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-012 rapport sans exécution IA : aucune mention (raison absente)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-009 @REQ-IA-010 @REQ-IA-011 @REQ-IA-012 Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-013",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "WCAG 2.1 AA ; REQ-M3-020",
+      "timing": null,
+      "sourceUrl": "IA-01 §6",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/web/tests/e2e/m2/ai-sources-viewer.spec.ts::test::REQ-IA-013 REQ-IA-014 monographie PDF : page exacte, passage surligné, fil, intégrité, navigation, zoom (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-model.test.ts::describe::REQ-IA-013 fil de section",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-model.test.ts::describe::REQ-IA-013 surlignage à partir des décalages",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 REQ-IA-014 monographie : fil de section, extrait vérifié, passage surligné (non dépendant de la couleur)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 fermeture (Échap = événement cancel) : le focus revient à la citation qui a ouvert",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/citation.test.ts::it::REQ-IA-013 rendu : appel focalisable, nom accessible FR/EN, sans texte en dur ; clic, Entrée et Espace ouvrent la source",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-014",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Annexe 11 §7 ; Partie 11 §11.10(a)",
+      "timing": null,
+      "sourceUrl": "IA-01 §5.2, §6",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-014 lecture : passages ordonnés et paginés ; passage + pages, intégrité vérifiée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/sources/source-file.service.test.ts::it::REQ-IA-014 REQ-IA-015 monographie : PDF conservé, servi à l’identique, lecture auditée ; date de révision",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/sources/source-file.service.test.ts::it::REQ-IA-014 fichier altéré dans le stockage : refus (empreinte), aucune lecture auditée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/e2e/m2/ai-sources-viewer.spec.ts::test::REQ-IA-013 REQ-IA-014 monographie PDF : page exacte, passage surligné, fil, intégrité, navigation, zoom (${locale})",
+          "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-model.test.ts::describe::REQ-IA-014 contrôle d’intégrité",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 REQ-IA-014 monographie : fil de section, extrait vérifié, passage surligné (non dépendant de la couleur)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-014 source modifiée depuis la rédaction : avertissement",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/citation.test.ts::it::REQ-IA-007 REQ-IA-014 validation serveur : passage inexistant ou empreinte différente refusés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-015",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "CLAUDE.md §2 ; Partie 11 §11.10(e)",
+      "timing": null,
+      "sourceUrl": "IA-01 §7",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-015 aucun texte envoyé n’est conservé : identifiants et empreintes seulement",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-015 crée une exécution en file, auditée ; une seule exécution active par rapport",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-015 traite chaque section : sélection, garde, appel, vérification, enregistrement, audit, tâche",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 REQ-IA-015 parcours : En relecture → Relue → QA faite ; un événement audité par changement (ajout seulement)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/sources/source-file.service.test.ts::it::REQ-IA-014 REQ-IA-015 monographie : PDF conservé, servi à l’identique, lecture auditée ; date de révision",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-003 @REQ-IA-004 @REQ-IA-005 @REQ-IA-015 Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-018 @REQ-IA-015 Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-015 REQ-IA-017 aucun contenu de requête ou de réponse, aucun jeton, aucune URL complète dans les journaux",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-016",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Décision de l'utilisateur 2026-12-04",
+      "timing": null,
+      "sourceUrl": "IA-01 §2, §5.3",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 numérotation dans l’ordre de première citation ; les appels `[n]` du texte correspondent",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 rendu DOCX (et donc PDF/A) : appels `(n)` en texte, annexe 7 rendue, aucun attribut interne",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-017",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Loi 25 art. 17 ; QO-IA-11",
+      "timing": null,
+      "sourceUrl": "IA-01 §4.2, §10 (L9)",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-017 sortie invalide après les reprises du fournisseur : section à rédiger manuellement, jetons comptés",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::describe::REQ-IA-017 SelfHostedProvider — jeton",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::describe::REQ-IA-017 SelfHostedProvider — sécurité réseau",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-004 REQ-IA-017 fournisseur interne : pas de TransferGuard, mais toute PII reste refusée avant l’appel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-015 REQ-IA-017 aucun contenu de requête ou de réponse, aucun jeton, aucune URL complète dans les journaux",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-017 schéma non respecté à chaque tentative → `invalid_output` (chemins seulement), nombre borné",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-001 REQ-IA-017 registre vide (valeurs prudentes) : refus, indicateur désactivé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-007 REQ-IA-017 auto-hébergé (fetch simulé) : requête authentifiée, citation inventée rejetée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
+    {
+      "code": "REQ-IA-018",
+      "module": "ia",
+      "status": "confirmed",
+      "statusRaw": "exigence interne",
+      "inScope": true,
+      "basis": "Annexe 11 §9",
+      "timing": null,
+      "sourceUrl": "IA-01 §1 étape 5, §7",
+      "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
+      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "coverage": "covered",
+      "derogation": null,
+      "tests": [
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-004 REQ-IA-018 consigne contenant une PII : refus de la garde, section en échec, aucun appel",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-018 consigne traitée comme donnée, contrôlée par la garde ; seule son empreinte est conservée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-018 régénération : la section revient à « Brouillon IA » (nouvelle génération à relire)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-018 @REQ-IA-015 Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/ai/test/outbound-guard.test.ts::it::REQ-IA-004 REQ-IA-018 refuse une PII dans la consigne de régénération saisie par le relecteur",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-IA-018 idempotence : régénérer retire les suggestions IA non résolues puis réinsère ; le texte accepté reste",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        }
+      ]
+    },
     {
       "code": "REQ-M0-001",
       "module": "m0",
@@ -1418,13 +2500,13 @@
           "result": "not_run"
         },
         {
-          "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)",
+          "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-IA-008 REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)",
           "type": "unit",
           "executable": true,
           "result": "not_run"
         },
         {
-          "key": "packages/documents/test/lifecycle/ai-draft-review-gate.test.ts::it::REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
+          "key": "packages/documents/test/lifecycle/ai-draft-review-gate.test.ts::it::REQ-IA-008 REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -8379,7 +9461,7 @@
           "result": "not_run"
         },
         {
-          "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)",
+          "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -14336,6 +15418,12 @@
           "result": "not_run"
         },
         {
+          "key": "packages/contracts/test/m7/manifest.test.ts::it::REQ-M7-007 accepte REQ-M<n>-NNN et REQ-IA-NNN ; module « ia » au registre",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "tools/traceability/test/matrix.test.ts::it::@REQ-M7-007 @REQ-M7-005 Scénario: Échec de la CI pour un REQ confirmé sans test",
           "type": "unit",
           "executable": true,
@@ -14343,6 +15431,12 @@
         },
         {
           "key": "tools/traceability/test/matrix.test.ts::it::@REQ-M7-007 résultat attendu figé sur le corpus de référence (statistiques, couverture)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/traceability/test/req-parser.test.ts::it::@REQ-M7-007 fonction transverse IA : REQ-IA-NNN lus dans la section « Exigences » de la spec IA",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -14367,6 +15461,12 @@
         },
         {
           "key": "tools/traceability/test/test-collector.test.ts::it::@REQ-M7-007 Vitest : titres de describe, it, test (modificateurs, multiligne, [REQ-…])",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "tools/traceability/test/test-collector.test.ts::it::@REQ-M7-007 codes REQ-IA-NNN de la fonction transverse IA (titres et étiquettes Gherkin)",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -16484,6 +17584,330 @@
   ],
   "tests": [
     {
+      "key": "apps/api/src/ai/drafting/document-sink.test.ts::it::REQ-IA-008 toute modification hors suggestions « Assistant IA » est refusée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/document-sink.test.ts",
+      "title": "REQ-IA-008 toute modification hors suggestions « Assistant IA » est refusée",
+      "reqCodes": ["REQ-IA-008"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-001 flag désactivé (valeur prudente) : refus, aucune écriture",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-001 flag désactivé (valeur prudente) : refus, aucune écriture",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-001 flag désactivé entre la demande et l’exécution : exécution en échec, aucun appel",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-001 flag désactivé entre la demande et l’exécution : exécution en échec, aucun appel",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-001 fournisseur `disabled` (valeur prudente) : refus",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-001 fournisseur `disabled` (valeur prudente) : refus",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-002 permission m2.ai_draft.request exigée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-002 permission m2.ai_draft.request exigée",
+      "reqCodes": ["REQ-IA-002"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-004 REQ-IA-018 consigne contenant une PII : refus de la garde, section en échec, aucun appel",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-004 REQ-IA-018 consigne contenant une PII : refus de la garde, section en échec, aucun appel",
+      "reqCodes": ["REQ-IA-004", "REQ-IA-018"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-004 un passage contenant une PII présumée n’est jamais sélectionné ni envoyé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-004 un passage contenant une PII présumée n’est jamais sélectionné ni envoyé",
+      "reqCodes": ["REQ-IA-004"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-005 les sources décochées ne sont jamais envoyées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-005 les sources décochées ne sont jamais envoyées",
+      "reqCodes": ["REQ-IA-005"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-006 REQ-IA-007 chiffres inventés : phrases rejetées, motif enregistré et audité, section à rédiger manuellement",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-006 REQ-IA-007 chiffres inventés : phrases rejetées, motif enregistré et audité, section à rédiger manuellement",
+      "reqCodes": ["REQ-IA-006", "REQ-IA-007"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-015 aucun texte envoyé n’est conservé : identifiants et empreintes seulement",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-015 aucun texte envoyé n’est conservé : identifiants et empreintes seulement",
+      "reqCodes": ["REQ-IA-015"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-015 crée une exécution en file, auditée ; une seule exécution active par rapport",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-015 crée une exécution en file, auditée ; une seule exécution active par rapport",
+      "reqCodes": ["REQ-IA-015"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-015 traite chaque section : sélection, garde, appel, vérification, enregistrement, audit, tâche",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-015 traite chaque section : sélection, garde, appel, vérification, enregistrement, audit, tâche",
+      "reqCodes": ["REQ-IA-015"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-017 sortie invalide après les reprises du fournisseur : section à rédiger manuellement, jetons comptés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-017 sortie invalide après les reprises du fournisseur : section à rédiger manuellement, jetons comptés",
+      "reqCodes": ["REQ-IA-017"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-018 consigne traitée comme donnée, contrôlée par la garde ; seule son empreinte est conservée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/drafting.service.test.ts",
+      "title": "REQ-IA-018 consigne traitée comme donnée, contrôlée par la garde ; seule son empreinte est conservée",
+      "reqCodes": ["REQ-IA-018"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/verifier/verifier.test.ts::describe::REQ-IA-006 IA-01 L4 vérificateur — nombres, dates, doses",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/verifier/verifier.test.ts",
+      "title": "REQ-IA-006 IA-01 L4 vérificateur — nombres, dates, doses",
+      "reqCodes": ["REQ-IA-006"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/verifier/verifier.test.ts::describe::REQ-IA-007 IA-01 L4 vérificateur — citations",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/verifier/verifier.test.ts",
+      "title": "REQ-IA-007 IA-01 L4 vérificateur — citations",
+      "reqCodes": ["REQ-IA-007"]
+    },
+    {
+      "key": "apps/api/src/ai/drafting/verifier/verifier.test.ts::it::REQ-IA-007 au-delà du seuil (strictement), la section est à rédiger manuellement",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/drafting/verifier/verifier.test.ts",
+      "title": "REQ-IA-007 au-delà du seuil (strictement), la section est à rédiger manuellement",
+      "reqCodes": ["REQ-IA-007"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-005 sources à confirmer : liste des sources candidates ; refusée si le flag est désactivé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-005 sources à confirmer : liste des sources candidates ; refusée si le flag est désactivé",
+      "reqCodes": ["REQ-IA-005"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-006 REQ-IA-009 contrôles automatiques : chiffre absent de l’instantané et « [À JUSTIFIER] » détectés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-006 REQ-IA-009 contrôles automatiques : chiffre absent de l’instantané et « [À JUSTIFIER] » détectés",
+      "reqCodes": ["REQ-IA-006", "REQ-IA-009"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-008 REQ-IA-002 « Relue » refusée tant qu’une suggestion de la section n’est pas traitée ; permission review exigée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-008 REQ-IA-002 « Relue » refusée tant qu’une suggestion de la section n’est pas traitée ; permission review exigée",
+      "reqCodes": ["REQ-IA-002", "REQ-IA-008"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 REQ-IA-011 section modifiée après « Relue » : QA refusée ; après QA : barrière « modifiée depuis la QA »",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-009 REQ-IA-011 section modifiée après « Relue » : QA refusée ; après QA : barrière « modifiée depuis la QA »",
+      "reqCodes": ["REQ-IA-009", "REQ-IA-011"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 REQ-IA-015 parcours : En relecture → Relue → QA faite ; un événement audité par changement (ajout seulement)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-009 REQ-IA-015 parcours : En relecture → Relue → QA faite ; un événement audité par changement (ajout seulement)",
+      "reqCodes": ["REQ-IA-009", "REQ-IA-015"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 liste de contrôle : items à confirmer, citations non ouvertes et « [À JUSTIFIER] » refusés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-009 liste de contrôle : items à confirmer, citations non ouvertes et « [À JUSTIFIER] » refusés",
+      "reqCodes": ["REQ-IA-009"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-009 liste de contrôle lue au registre (item ajouté par la configuration) ; valeur prudente si invalide",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-009 liste de contrôle lue au registre (item ajouté par la configuration) ; valeur prudente si invalide",
+      "reqCodes": ["REQ-IA-009"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-010 séparation des tâches : la personne qui a marqué « Relue » ne peut pas marquer « QA faite »",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-010 séparation des tâches : la personne qui a marqué « Relue » ne peut pas marquer « QA faite »",
+      "reqCodes": ["REQ-IA-010"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-011 barrière : annexe 7 non à jour → bibliography_stale ; exécution en cours → draft_in_progress",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-011 barrière : annexe 7 non à jour → bibliography_stale ; exécution en cours → draft_in_progress",
+      "reqCodes": ["REQ-IA-011"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-011 barrière : levée quand tout est QA faite, sans suggestion, bibliographie réappliquée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-011 barrière : levée quand tout est QA faite, sans suggestion, bibliographie réappliquée",
+      "reqCodes": ["REQ-IA-011"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-012 mention au manifeste : modèle et consignes, dans la langue du rapport",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-012 mention au manifeste : modèle et consignes, dans la langue du rapport",
+      "reqCodes": ["REQ-IA-012"]
+    },
+    {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-018 régénération : la section revient à « Brouillon IA » (nouvelle génération à relire)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-018 régénération : la section revient à « Brouillon IA » (nouvelle génération à relire)",
+      "reqCodes": ["REQ-IA-018"]
+    },
+    {
+      "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-001 flag désactivé (valeur prudente) : ingestion et lecture refusées",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/sources/ingestion.service.test.ts",
+      "title": "REQ-IA-001 flag désactivé (valeur prudente) : ingestion et lecture refusées",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-002 permission exigée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/sources/ingestion.service.test.ts",
+      "title": "REQ-IA-002 permission exigée",
+      "reqCodes": ["REQ-IA-002"]
+    },
+    {
+      "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-003 le code du module ne lit ni contact, ni auteurs, ni notice brute, ni table M1",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/sources/ingestion.service.test.ts",
+      "title": "REQ-IA-003 le code du module ne lit ni contact, ni auteurs, ni notice brute, ni table M1",
+      "reqCodes": ["REQ-IA-003"]
+    },
+    {
+      "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-003 refuse les types hors liste blanche (Embase, PDF sous licence, cas individuels)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/sources/ingestion.service.test.ts",
+      "title": "REQ-IA-003 refuse les types hors liste blanche (Embase, PDF sous licence, cas individuels)",
+      "reqCodes": ["REQ-IA-003"]
+    },
+    {
+      "key": "apps/api/src/ai/sources/ingestion.service.test.ts::it::REQ-IA-014 lecture : passages ordonnés et paginés ; passage + pages, intégrité vérifiée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/sources/ingestion.service.test.ts",
+      "title": "REQ-IA-014 lecture : passages ordonnés et paginés ; passage + pages, intégrité vérifiée",
+      "reqCodes": ["REQ-IA-014"]
+    },
+    {
+      "key": "apps/api/src/ai/sources/source-file.service.test.ts::it::REQ-IA-014 REQ-IA-015 monographie : PDF conservé, servi à l’identique, lecture auditée ; date de révision",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/sources/source-file.service.test.ts",
+      "title": "REQ-IA-014 REQ-IA-015 monographie : PDF conservé, servi à l’identique, lecture auditée ; date de révision",
+      "reqCodes": ["REQ-IA-014", "REQ-IA-015"]
+    },
+    {
+      "key": "apps/api/src/ai/sources/source-file.service.test.ts::it::REQ-IA-014 fichier altéré dans le stockage : refus (empreinte), aucune lecture auditée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/sources/source-file.service.test.ts",
+      "title": "REQ-IA-014 fichier altéré dans le stockage : refus (empreinte), aucune lecture auditée",
+      "reqCodes": ["REQ-IA-014"]
+    },
+    {
       "key": "apps/api/src/m0-core/platform/privacy-security.test.ts::describe::montage confidentialité (REQ-M0-053, REQ-M0-051)",
       "type": "unit",
       "executable": true,
@@ -17031,6 +18455,42 @@
       "filePath": "apps/api/src/m2-safety/reports/merge-fields.test.ts",
       "title": "REQ-M2-008 : charge les 5 gabarits en FR et en EN, marqués « à remplacer par le formulaire officiel »",
       "reqCodes": ["REQ-M2-008"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-010 REQ-IA-011 REQ-IA-012 bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts",
+      "title": "REQ-IA-010 REQ-IA-011 REQ-IA-012 bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible",
+      "reqCodes": ["REQ-IA-010", "REQ-IA-011", "REQ-IA-012"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-011 barrière fermée : défi « authored » refusé, version non figée, statut inchangé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts",
+      "title": "REQ-IA-011 barrière fermée : défi « authored » refusé, version non figée, statut inchangé",
+      "reqCodes": ["REQ-IA-011"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-012 barrière levée : authored, reviewed, approved portent la mention IA ; audit de la transition",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts",
+      "title": "REQ-IA-012 barrière levée : authored, reviewed, approved portent la mention IA ; audit de la transition",
+      "reqCodes": ["REQ-IA-012"]
+    },
+    {
+      "key": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts::it::REQ-IA-012 rapport sans exécution IA : aucune mention (raison absente)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/m2-safety/reports/workflow/ai-review-gate.test.ts",
+      "title": "REQ-IA-012 rapport sans exécution IA : aucune mention (raison absente)",
+      "reqCodes": ["REQ-IA-012"]
     },
     {
       "key": "apps/api/src/m2-safety/reports/workflow/report-workflow.test.ts::it::REQ-M2-020 : signataire non PSQ refusé ; séparation des tâches bloquante",
@@ -19209,6 +20669,96 @@
       "filePath": "apps/api/test/tasks.test.ts",
       "title": "REQ-M0-035 : tâches par l’API (PostgreSQL)",
       "reqCodes": ["REQ-M0-035"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-001 @REQ-IA-002 Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-001 @REQ-IA-002 Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+      "reqCodes": ["REQ-IA-001", "REQ-IA-002"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-003 @REQ-IA-004 @REQ-IA-005 @REQ-IA-015 Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-003 @REQ-IA-004 @REQ-IA-005 @REQ-IA-015 Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+      "reqCodes": ["REQ-IA-003", "REQ-IA-004", "REQ-IA-005", "REQ-IA-015"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-006 @REQ-IA-007 @REQ-IA-008 Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-006 @REQ-IA-007 @REQ-IA-008 Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+      "reqCodes": ["REQ-IA-006", "REQ-IA-007", "REQ-IA-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-009 @REQ-IA-010 @REQ-IA-011 @REQ-IA-012 Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-009 @REQ-IA-010 @REQ-IA-011 @REQ-IA-012 Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+      "reqCodes": ["REQ-IA-009", "REQ-IA-010", "REQ-IA-011", "REQ-IA-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-018 @REQ-IA-015 Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-018 @REQ-IA-015 Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+      "reqCodes": ["REQ-IA-015", "REQ-IA-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
+      "reqCodes": ["REQ-IA-001", "REQ-IA-002"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: Le brouillon arrive en suggestions citées mot pour mot",
+      "reqCodes": ["REQ-IA-006", "REQ-IA-007", "REQ-IA-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
+      "reqCodes": ["REQ-IA-009", "REQ-IA-010", "REQ-IA-011", "REQ-IA-012"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
+      "reqCodes": ["REQ-IA-015", "REQ-IA-018"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: Seules les sources cochées, publiques et sans PII partent vers le modèle",
+      "reqCodes": ["REQ-IA-003", "REQ-IA-004", "REQ-IA-005", "REQ-IA-015"]
     },
     {
       "key": "apps/api/tests/acceptance/m0/audit-inspection.acceptance.test.ts::it::@REQ-M0-023 @REQ-M0-047 Scénario: Export de la piste d'audit pour un inspecteur",
@@ -25017,6 +26567,15 @@
       "reqCodes": ["REQ-M1-002", "REQ-M1-032", "REQ-M1-035"]
     },
     {
+      "key": "apps/web/tests/e2e/m2/ai-sources-viewer.spec.ts::test::REQ-IA-013 REQ-IA-014 monographie PDF : page exacte, passage surligné, fil, intégrité, navigation, zoom (${locale})",
+      "type": "e2e",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/e2e/m2/ai-sources-viewer.spec.ts",
+      "title": "REQ-IA-013 REQ-IA-014 monographie PDF : page exacte, passage surligné, fil, intégrité, navigation, zoom (${locale})",
+      "reqCodes": ["REQ-IA-013", "REQ-IA-014"]
+    },
+    {
       "key": "apps/web/tests/e2e/m3/m3.spec.ts::test::@REQ-M3-001 @REQ-M3-008 tableau de bord : état, échéance avec compte à rebours, responsable, prochaine action",
       "type": "e2e",
       "executable": true,
@@ -25296,13 +26855,67 @@
       "reqCodes": ["REQ-M0-065"]
     },
     {
-      "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)",
+      "key": "apps/web/tests/unit/ai-sources-model.test.ts::describe::REQ-IA-013 fil de section",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/ai-sources-model.test.ts",
+      "title": "REQ-IA-013 fil de section",
+      "reqCodes": ["REQ-IA-013"]
+    },
+    {
+      "key": "apps/web/tests/unit/ai-sources-model.test.ts::describe::REQ-IA-013 surlignage à partir des décalages",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/ai-sources-model.test.ts",
+      "title": "REQ-IA-013 surlignage à partir des décalages",
+      "reqCodes": ["REQ-IA-013"]
+    },
+    {
+      "key": "apps/web/tests/unit/ai-sources-model.test.ts::describe::REQ-IA-014 contrôle d’intégrité",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/ai-sources-model.test.ts",
+      "title": "REQ-IA-014 contrôle d’intégrité",
+      "reqCodes": ["REQ-IA-014"]
+    },
+    {
+      "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 REQ-IA-014 monographie : fil de section, extrait vérifié, passage surligné (non dépendant de la couleur)",
       "type": "unit",
       "executable": true,
       "result": "not_run",
       "filePath": "apps/web/tests/unit/ai-sources-viewer.test.tsx",
-      "title": "résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)",
-      "reqCodes": ["REQ-M3-020"]
+      "title": "REQ-IA-013 REQ-IA-014 monographie : fil de section, extrait vérifié, passage surligné (non dépendant de la couleur)",
+      "reqCodes": ["REQ-IA-013", "REQ-IA-014"]
+    },
+    {
+      "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 fermeture (Échap = événement cancel) : le focus revient à la citation qui a ouvert",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/ai-sources-viewer.test.tsx",
+      "title": "REQ-IA-013 fermeture (Échap = événement cancel) : le focus revient à la citation qui a ouvert",
+      "reqCodes": ["REQ-IA-013"]
+    },
+    {
+      "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-013 résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/ai-sources-viewer.test.tsx",
+      "title": "REQ-IA-013 résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)",
+      "reqCodes": ["REQ-IA-013", "REQ-M3-020"]
+    },
+    {
+      "key": "apps/web/tests/unit/ai-sources-viewer.test.tsx::it::REQ-IA-014 source modifiée depuis la rédaction : avertissement",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/ai-sources-viewer.test.tsx",
+      "title": "REQ-IA-014 source modifiée depuis la rédaction : avertissement",
+      "reqCodes": ["REQ-IA-014"]
     },
     {
       "key": "apps/web/tests/unit/documents-progress.test.ts::it::@REQ-M0-027 une version signée, soumise ou remplacée est verrouillée",
@@ -25321,6 +26934,33 @@
       "filePath": "apps/web/tests/unit/documents-progress.test.ts",
       "title": "@REQ-M0-032 droit de signer : permission de la signification et rôle assigné",
       "reqCodes": ["REQ-M0-032"]
+    },
+    {
+      "key": "apps/web/tests/unit/m2-ai-review-panel.test.tsx::it::REQ-IA-001 caché quand le flag est éteint (relecture toujours possible), le statut ou la permission ne conviennent pas",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/m2-ai-review-panel.test.tsx",
+      "title": "REQ-IA-001 caché quand le flag est éteint (relecture toujours possible), le statut ou la permission ne conviennent pas",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "apps/web/tests/unit/m2-ai-review-panel.test.tsx::it::REQ-IA-009 QA faite : bouton actif seulement quand tout est coché ; envoi des items confirmés ; barrière levée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/m2-ai-review-panel.test.tsx",
+      "title": "REQ-IA-009 QA faite : bouton actif seulement quand tout est coché ; envoi des items confirmés ; barrière levée",
+      "reqCodes": ["REQ-IA-009"]
+    },
+    {
+      "key": "apps/web/tests/unit/m2-ai-review-panel.test.tsx::it::REQ-IA-010 séparation des tâches : le relecteur ne voit pas « QA faite » et en est informé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/web/tests/unit/m2-ai-review-panel.test.tsx",
+      "title": "REQ-IA-010 séparation des tâches : le relecteur ne voit pas « QA faite » et en est informé",
+      "reqCodes": ["REQ-IA-010"]
     },
     {
       "key": "apps/web/tests/unit/m3-screening.test.ts::it::@REQ-M3-003 catégories obligatoires manquantes",
@@ -25737,6 +27377,141 @@
       "reqCodes": ["REQ-M0-064"]
     },
     {
+      "key": "packages/ai/test/config.test.ts::it::REQ-IA-001 interrupteur d’environnement : coupe l’IA quelle que soit la configuration",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/config.test.ts",
+      "title": "REQ-IA-001 interrupteur d’environnement : coupe l’IA quelle que soit la configuration",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "packages/ai/test/config.test.ts::it::REQ-IA-001 registre vide : valeurs prudentes (tout désactivé)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/config.test.ts",
+      "title": "REQ-IA-001 registre vide : valeurs prudentes (tout désactivé)",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "packages/ai/test/config.test.ts::it::REQ-IA-001 valeurs approuvées lues ; valeur invalide ramenée à sa valeur prudente",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/config.test.ts",
+      "title": "REQ-IA-001 valeurs approuvées lues ; valeur invalide ramenée à sa valeur prudente",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "packages/ai/test/fake-provider.test.ts::it::REQ-IA-003 un passage ne peut pas fermer le bloc de données (injection de consignes)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/fake-provider.test.ts",
+      "title": "REQ-IA-003 un passage ne peut pas fermer le bloc de données (injection de consignes)",
+      "reqCodes": ["REQ-IA-003"]
+    },
+    {
+      "key": "packages/ai/test/fake-provider.test.ts::it::REQ-IA-007 sortie valide et déterministe ; chaque citation est un extrait exact d’un passage du paquet",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/fake-provider.test.ts",
+      "title": "REQ-IA-007 sortie valide et déterministe ; chaque citation est un extrait exact d’un passage du paquet",
+      "reqCodes": ["REQ-IA-007"]
+    },
+    {
+      "key": "packages/ai/test/outbound-guard.test.ts::describe::REQ-IA-003 OutboundGuard : liste blanche des types d’entrée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/outbound-guard.test.ts",
+      "title": "REQ-IA-003 OutboundGuard : liste blanche des types d’entrée",
+      "reqCodes": ["REQ-IA-003"]
+    },
+    {
+      "key": "packages/ai/test/outbound-guard.test.ts::describe::REQ-IA-004 OutboundGuard : aucune PII vers le modèle (QO-IA-03)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/outbound-guard.test.ts",
+      "title": "REQ-IA-004 OutboundGuard : aucune PII vers le modèle (QO-IA-03)",
+      "reqCodes": ["REQ-IA-004"]
+    },
+    {
+      "key": "packages/ai/test/outbound-guard.test.ts::it::REQ-IA-004 REQ-IA-018 refuse une PII dans la consigne de régénération saisie par le relecteur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/outbound-guard.test.ts",
+      "title": "REQ-IA-004 REQ-IA-018 refuse une PII dans la consigne de régénération saisie par le relecteur",
+      "reqCodes": ["REQ-IA-004", "REQ-IA-018"]
+    },
+    {
+      "key": "packages/ai/test/pii-detector.test.ts::describe::REQ-IA-004 detectPiiKinds",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/pii-detector.test.ts",
+      "title": "REQ-IA-004 detectPiiKinds",
+      "reqCodes": ["REQ-IA-004"]
+    },
+    {
+      "key": "packages/ai/test/self-hosted.test.ts::describe::REQ-IA-017 SelfHostedProvider — jeton",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/self-hosted.test.ts",
+      "title": "REQ-IA-017 SelfHostedProvider — jeton",
+      "reqCodes": ["REQ-IA-017"]
+    },
+    {
+      "key": "packages/ai/test/self-hosted.test.ts::describe::REQ-IA-017 SelfHostedProvider — sécurité réseau",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/self-hosted.test.ts",
+      "title": "REQ-IA-017 SelfHostedProvider — sécurité réseau",
+      "reqCodes": ["REQ-IA-017"]
+    },
+    {
+      "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-001 indicateur désactivé : `disabled` avant tout appel",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/self-hosted.test.ts",
+      "title": "REQ-IA-001 indicateur désactivé : `disabled` avant tout appel",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-004 REQ-IA-017 fournisseur interne : pas de TransferGuard, mais toute PII reste refusée avant l’appel",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/self-hosted.test.ts",
+      "title": "REQ-IA-004 REQ-IA-017 fournisseur interne : pas de TransferGuard, mais toute PII reste refusée avant l’appel",
+      "reqCodes": ["REQ-IA-004", "REQ-IA-017"]
+    },
+    {
+      "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-015 REQ-IA-017 aucun contenu de requête ou de réponse, aucun jeton, aucune URL complète dans les journaux",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/self-hosted.test.ts",
+      "title": "REQ-IA-015 REQ-IA-017 aucun contenu de requête ou de réponse, aucun jeton, aucune URL complète dans les journaux",
+      "reqCodes": ["REQ-IA-015", "REQ-IA-017"]
+    },
+    {
+      "key": "packages/ai/test/self-hosted.test.ts::it::REQ-IA-017 schéma non respecté à chaque tentative → `invalid_output` (chemins seulement), nombre borné",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/ai/test/self-hosted.test.ts",
+      "title": "REQ-IA-017 schéma non respecté à chaque tentative → `invalid_output` (chemins seulement), nombre borné",
+      "reqCodes": ["REQ-IA-017"]
+    },
+    {
       "key": "packages/audit/test/canonical.test.ts::it::REQ-M0-022 : forme 2 (0.3.0) — metadata hachées, même hachage que le simulacre",
       "type": "unit",
       "executable": true,
@@ -25906,6 +27681,51 @@
       "filePath": "packages/config/test/telemetry.test.ts",
       "title": "REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
       "reqCodes": ["REQ-M0-060"]
+    },
+    {
+      "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-001 flag désactivé par défaut, propriétaire `qa`, justifié",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/ai/ai.test.ts",
+      "title": "REQ-IA-001 flag désactivé par défaut, propriétaire `qa`, justifié",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-001 paramètres prudents : aucun fournisseur, aucun modèle ni région, plafonds nuls, seuil 20 %",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/ai/ai.test.ts",
+      "title": "REQ-IA-001 paramètres prudents : aucun fournisseur, aucun modèle ni région, plafonds nuls, seuil 20 %",
+      "reqCodes": ["REQ-IA-001"]
+    },
+    {
+      "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-002 permissions `m2.ai_draft.*` valides, rôles connus, déclarées au manifeste de M2",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/ai/ai.test.ts",
+      "title": "REQ-IA-002 permissions `m2.ai_draft.*` valides, rôles connus, déclarées au manifeste de M2",
+      "reqCodes": ["REQ-IA-002"]
+    },
+    {
+      "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-003 liste blanche de 5 types d’entrée ; tout autre type est refusé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/ai/ai.test.ts",
+      "title": "REQ-IA-003 liste blanche de 5 types d’entrée ; tout autre type est refusé",
+      "reqCodes": ["REQ-IA-003"]
+    },
+    {
+      "key": "packages/contracts/test/ai/ai.test.ts::it::REQ-IA-006 l’IA ne cible que les sections marquées « IA » (ni 4, ni 5, ni 7.1, ni revue, ni annexes)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/ai/ai.test.ts",
+      "title": "REQ-IA-006 l’IA ne cible que les sections marquées « IA » (ni 4, ni 5, ni 7.1, ni revue, ni annexes)",
+      "reqCodes": ["REQ-IA-006"]
     },
     {
       "key": "packages/contracts/test/m1/manifest.test.ts::it::descripteurs de validité et entrées du triage (REQ-M1-006, REQ-M1-011, REQ-M1-025)",
@@ -26149,6 +27969,15 @@
       "filePath": "packages/contracts/test/m6/flags.test.ts",
       "title": "REQ-M6-024 assistance sans destinataire configuré par défaut",
       "reqCodes": ["REQ-M6-024"]
+    },
+    {
+      "key": "packages/contracts/test/m7/manifest.test.ts::it::REQ-M7-007 accepte REQ-M<n>-NNN et REQ-IA-NNN ; module « ia » au registre",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/m7/manifest.test.ts",
+      "title": "REQ-M7-007 accepte REQ-M<n>-NNN et REQ-IA-NNN ; module « ia » au registre",
+      "reqCodes": ["REQ-M7-007"]
     },
     {
       "key": "packages/contracts/test/m7/manifest.test.ts::it::REQ-M7-033 règles : 17 règles datées, barrières, classe de conservation, règle en attente",
@@ -26862,13 +28691,76 @@
       "reqCodes": ["REQ-M0-022"]
     },
     {
-      "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)",
+      "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-IA-008 : insère chaque phrase en suggestion « AI Assistant » sous la section ciblée",
       "type": "unit",
       "executable": true,
       "result": "not_run",
       "filePath": "packages/documents/test/editor/ai-draft.test.ts",
-      "title": "REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)",
-      "reqCodes": ["REQ-M0-025"]
+      "title": "REQ-IA-008 : insère chaque phrase en suggestion « AI Assistant » sous la section ciblée",
+      "reqCodes": ["REQ-IA-008"]
+    },
+    {
+      "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-IA-008 REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/ai-draft.test.ts",
+      "title": "REQ-IA-008 REQ-M0-025 : une suggestion IA non résolue bloque la mise en revue (règle existante)",
+      "reqCodes": ["REQ-IA-008", "REQ-M0-025"]
+    },
+    {
+      "key": "packages/documents/test/editor/ai-draft.test.ts::it::REQ-IA-018 idempotence : régénérer retire les suggestions IA non résolues puis réinsère ; le texte accepté reste",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/ai-draft.test.ts",
+      "title": "REQ-IA-018 idempotence : régénérer retire les suggestions IA non résolues puis réinsère ; le texte accepté reste",
+      "reqCodes": ["REQ-IA-018"]
+    },
+    {
+      "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/bibliography.test.ts",
+      "title": "REQ-IA-016 décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline",
+      "reqCodes": ["REQ-IA-016"]
+    },
+    {
+      "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 numérotation dans l’ordre de première citation ; les appels `[n]` du texte correspondent",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/bibliography.test.ts",
+      "title": "REQ-IA-016 numérotation dans l’ordre de première citation ; les appels `[n]` du texte correspondent",
+      "reqCodes": ["REQ-IA-016"]
+    },
+    {
+      "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 rendu DOCX (et donc PDF/A) : appels `(n)` en texte, annexe 7 rendue, aucun attribut interne",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/bibliography.test.ts",
+      "title": "REQ-IA-016 rendu DOCX (et donc PDF/A) : appels `(n)` en texte, annexe 7 rendue, aucun attribut interne",
+      "reqCodes": ["REQ-IA-016"]
+    },
+    {
+      "key": "packages/documents/test/editor/citation.test.ts::it::REQ-IA-007 REQ-IA-014 validation serveur : passage inexistant ou empreinte différente refusés",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/citation.test.ts",
+      "title": "REQ-IA-007 REQ-IA-014 validation serveur : passage inexistant ou empreinte différente refusés",
+      "reqCodes": ["REQ-IA-007", "REQ-IA-014"]
+    },
+    {
+      "key": "packages/documents/test/editor/citation.test.ts::it::REQ-IA-013 rendu : appel focalisable, nom accessible FR/EN, sans texte en dur ; clic, Entrée et Espace ouvrent la source",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/citation.test.ts",
+      "title": "REQ-IA-013 rendu : appel focalisable, nom accessible FR/EN, sans texte en dur ; clic, Entrée et Espace ouvrent la source",
+      "reqCodes": ["REQ-IA-013"]
     },
     {
       "key": "packages/documents/test/editor/editor.test.ts::it::@REQ-M0-027 un éditeur en lecture seule (version signée) n’est pas modifiable",
@@ -26916,13 +28808,13 @@
       "reqCodes": ["REQ-M0-060"]
     },
     {
-      "key": "packages/documents/test/lifecycle/ai-draft-review-gate.test.ts::it::REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
+      "key": "packages/documents/test/lifecycle/ai-draft-review-gate.test.ts::it::REQ-IA-008 REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
       "type": "unit",
       "executable": true,
       "result": "not_run",
       "filePath": "packages/documents/test/lifecycle/ai-draft-review-gate.test.ts",
-      "title": "REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
-      "reqCodes": ["REQ-M0-025"]
+      "title": "REQ-IA-008 REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
+      "reqCodes": ["REQ-IA-008", "REQ-M0-025"]
     },
     {
       "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
@@ -28111,6 +30003,24 @@
       "reqCodes": ["REQ-M0-013", "REQ-M0-025"]
     },
     {
+      "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-001 REQ-IA-017 registre vide (valeurs prudentes) : refus, indicateur désactivé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/dev/test/ai-smoke.test.ts",
+      "title": "REQ-IA-001 REQ-IA-017 registre vide (valeurs prudentes) : refus, indicateur désactivé",
+      "reqCodes": ["REQ-IA-001", "REQ-IA-017"]
+    },
+    {
+      "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-007 REQ-IA-017 auto-hébergé (fetch simulé) : requête authentifiée, citation inventée rejetée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/dev/test/ai-smoke.test.ts",
+      "title": "REQ-IA-007 REQ-IA-017 auto-hébergé (fetch simulé) : requête authentifiée, citation inventée rejetée",
+      "reqCodes": ["REQ-IA-007", "REQ-IA-017"]
+    },
+    {
       "key": "tools/iq/test/iq.test.ts::describe::REQ-M7-001 REQ-M7-010 REQ-M7-012 REQ-M7-021 IQ automatisée (M7-11)",
       "type": "iq",
       "executable": true,
@@ -28201,6 +30111,15 @@
       "reqCodes": ["REQ-M7-005"]
     },
     {
+      "key": "tools/traceability/test/req-parser.test.ts::it::@REQ-M7-007 fonction transverse IA : REQ-IA-NNN lus dans la section « Exigences » de la spec IA",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/traceability/test/req-parser.test.ts",
+      "title": "@REQ-M7-007 fonction transverse IA : REQ-IA-NNN lus dans la section « Exigences » de la spec IA",
+      "reqCodes": ["REQ-M7-007"]
+    },
+    {
       "key": "tools/traceability/test/req-parser.test.ts::it::@REQ-M7-007 lit seulement les lignes des tableaux de la section 2",
       "type": "unit",
       "executable": true,
@@ -28234,6 +30153,15 @@
       "result": "not_run",
       "filePath": "tools/traceability/test/test-collector.test.ts",
       "title": "@REQ-M7-007 Vitest : titres de describe, it, test (modificateurs, multiligne, [REQ-…])",
+      "reqCodes": ["REQ-M7-007"]
+    },
+    {
+      "key": "tools/traceability/test/test-collector.test.ts::it::@REQ-M7-007 codes REQ-IA-NNN de la fonction transverse IA (titres et étiquettes Gherkin)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/traceability/test/test-collector.test.ts",
+      "title": "@REQ-M7-007 codes REQ-IA-NNN de la fonction transverse IA (titres et étiquettes Gherkin)",
       "reqCodes": ["REQ-M7-007"]
     },
     {

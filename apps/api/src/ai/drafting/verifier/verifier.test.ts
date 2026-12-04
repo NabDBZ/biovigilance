@@ -64,7 +64,7 @@ const sentence = (text: string, ...citations: [string, string][]) => ({
 const reasonsOf = (s: ReturnType<typeof sentence>) =>
   verifySentence(s, MAP, AGG).map((r) => r.reason);
 
-describe('IA-01 L4 vérificateur — citations', () => {
+describe('REQ-IA-007 IA-01 L4 vérificateur — citations', () => {
   it('rejette une phrase sans citation', () => {
     expect(reasonsOf(sentence('Velquorastat is well tolerated.'))).toEqual(['no_citation']);
   });
@@ -127,7 +127,7 @@ describe('IA-01 L4 vérificateur — citations', () => {
   });
 });
 
-describe('IA-01 L4 vérificateur — nombres, dates, doses', () => {
+describe('REQ-IA-006 IA-01 L4 vérificateur — nombres, dates, doses', () => {
   const cite2: [string, string] = ['P2', 'A synthetic subject developed elevated transaminases'];
   const cite1: [string, string] = ['P1', 'Doses up to 200 mg/day'];
   const cite3: [string, string] = ['P3', 'Rappel de Velquorastat 10 mg'];
@@ -328,7 +328,7 @@ describe('IA-01 L4 vérificateur — section et seuil', () => {
     expect(r.output.gaps).toEqual(['Aucune donnée pédiatrique (synthétique).']);
   });
 
-  it('au-delà du seuil (strictement), la section est à rédiger manuellement', () => {
+  it('REQ-IA-007 au-delà du seuil (strictement), la section est à rédiger manuellement', () => {
     // 1 sur 5 = 20 % : égal au seuil, accepté.
     expect(run(out([[ok, ok, ok, ok, bad]])).state).toBe('generated');
     // 2 sur 5 = 40 % : au-delà.

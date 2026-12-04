@@ -28,8 +28,14 @@ import type { SpecRef } from './matrix/index.js';
 
 export { gitBlobHash } from './req-parser/index.js';
 
-/** Modules couverts par la barrière (M0 à M8 ; M8 inclus depuis la spec v0.2, 2026-11-29). */
-export const DEFAULT_SCOPE = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'] as const;
+/**
+ * Modules couverts par la barrière (M0 à M8 ; M8 inclus depuis la spec v0.2, 2026-11-29) et
+ * fonction transverse `ia` (IA-01, rédaction assistée du RSA ; lot L8, 2026-12-04).
+ */
+export const DEFAULT_SCOPE = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'ia'] as const;
+
+/** Specs lues : modules (`docs/specs/modules/M<n>_*.md`) et fonctions IA (`docs/specs/ia/IA-NN_*.md`). */
+export const SPEC_PATH_RE = /^docs\/specs\/(?:modules\/M\d_[^/]+|ia\/IA-\d{2}_[^/]+)\.md$/;
 
 /** Modules exclus du périmètre, avec le motif (aucun depuis l'activation de M8). */
 export const DEFAULT_EXCLUDED: readonly { module: string; reason: string }[] = [];
@@ -93,7 +99,7 @@ export interface SpecScan {
   errors: SpecError[];
 }
 
-/** Lit les specs `docs/specs/modules/M<n>_*.md`. */
+/** Lit les specs `docs/specs/modules/M<n>_*.md` et `docs/specs/ia/IA-NN_*.md`. */
 export function scanSpecs(
   root: string,
   files: readonly string[],
@@ -101,7 +107,7 @@ export function scanSpecs(
 ): SpecScan {
   const out: SpecScan = { requirements: [], specs: [], errors: [] };
   const seen = new Map<string, string>();
-  for (const f of files.filter((x) => /^docs\/specs\/modules\/M\d_[^/]+\.md$/.test(x))) {
+  for (const f of files.filter((x) => SPEC_PATH_RE.test(x))) {
     const content = readFileSync(path.join(root, f), 'utf8');
     const blob = gitBlobHash(content);
     const parsed = parseSpecRequirements(f, content, blob);

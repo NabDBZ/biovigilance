@@ -140,7 +140,7 @@ describe('bouton « Préparer un brouillon avec l’assistant »', () => {
     expect(q('[data-testid="ai-prepare"]')?.textContent).toContain(fr.prepare);
   });
 
-  it('caché quand le flag est éteint (relecture toujours possible), le statut ou la permission ne conviennent pas', async () => {
+  it('REQ-IA-001 caché quand le flag est éteint (relecture toujours possible), le statut ou la permission ne conviennent pas', async () => {
     mockApi(reviewView({ enabled: false }));
     await mount(panel());
     expect(q('[data-testid="ai-prepare"]')).toBeNull();
@@ -183,7 +183,7 @@ describe('relecture et QA d’une section', () => {
     expect(q('[data-action="markQa"]')).toBeNull();
   });
 
-  it('QA faite : bouton actif seulement quand tout est coché ; envoi des items confirmés ; barrière levée', async () => {
+  it('REQ-IA-009 QA faite : bouton actif seulement quand tout est coché ; envoi des items confirmés ; barrière levée', async () => {
     const reviewed = sectionView({ status: 'reviewed', reviewedBy: AUTHOR_ID });
     const done = reviewView({
       sections: [sectionView({ status: 'qa_done', reviewedBy: AUTHOR_ID, qaBy: QA_ID })],
@@ -228,7 +228,7 @@ describe('relecture et QA d’une section', () => {
     expect(item?.textContent).toContain('2');
   });
 
-  it('séparation des tâches : le relecteur ne voit pas « QA faite » et en est informé', async () => {
+  it('REQ-IA-010 séparation des tâches : le relecteur ne voit pas « QA faite » et en est informé', async () => {
     mockApi(reviewView({ sections: [sectionView({ status: 'reviewed', reviewedBy: AUTHOR_ID })] }));
     await mount(panel({ permissions: ALL, meId: AUTHOR_ID }));
     expect(q('[data-action="markQa"]')).toBeNull();

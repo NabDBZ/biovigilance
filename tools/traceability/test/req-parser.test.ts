@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   diffRequirements,
   gitBlobHash,
+  moduleOfCode,
   moduleOfSpec,
   normalizeStatus,
   parseSpecRequirements,
@@ -89,6 +90,58 @@ describe('analyseur de REQ (M7-05)', () => {
     expect(splitRow('| a | b \\| c | d |')).toEqual(['a', 'b | c', 'd']);
     expect(moduleOfSpec('docs/specs/modules/M7_qualite_validation.md')).toBe('m7');
     expect(moduleOfSpec('docs/specs/04_registres.md')).toBeUndefined();
+  });
+
+  it('@REQ-M7-007 fonction transverse IA : REQ-IA-NNN lus dans la section « Exigences » de la spec IA', () => {
+    const spec = [
+      '# IA-01 — fonction transverse (synthétique)',
+      '## 2. Gabarit',
+      '| Section | Contenu |',
+      '|---|---|',
+      '| asr.1 | Introduction |',
+      '## 13. Exigences de la fonction (REQ-IA)',
+      '| REQ | Exigence | Base | Source | Statut |',
+      '|---|---|---|---|---|',
+      '| REQ-IA-001 | Flag désactivé par défaut | IA-01 §8 | IA-01 §10 | exigence interne |',
+      '| ~~REQ-IA-002~~ | Ancienne exigence | IA-01 | — | retiré |',
+      '| REQ-M2-001 | Code d’un module dans la spec IA | — | — | confirmé |',
+      '## 14. Suite',
+      '| REQ | Exigence | Base | Source | Statut |',
+      '|---|---|---|---|---|',
+      '| REQ-IA-003 | Hors section des exigences | — | — | confirmé |',
+    ].join('\n');
+    const path_ = 'docs/specs/ia/IA-01_synthetique.md';
+    expect(moduleOfSpec(path_)).toBe('ia');
+    const { requirements, errors } = parseSpecRequirements(path_, spec, 'c'.repeat(40));
+    expect(requirements.map((r) => [r.code, r.module, r.status])).toEqual([
+      ['REQ-IA-001', 'ia', 'confirmed'],
+      ['REQ-IA-002', 'ia', 'withdrawn'],
+    ]);
+    expect(errors.map((e) => e.message)).toEqual([
+      "REQ-M2-001 : code d'un autre module que la spec (IA)",
+    ]);
+    // Dans une spec de module, seule la §2 compte et un REQ-IA y est une erreur de spec.
+    const m2 = parseSpecRequirements(
+      'docs/specs/modules/M2_x.md',
+      [
+        '## 2. Exigences réglementaires',
+        '| REQ | Exigence | Statut |',
+        '|---|---|---|',
+        '| REQ-IA-004 | x | confirmé |',
+        '## 13. Exigences non fonctionnelles',
+        '| REQ | Exigence | Statut |',
+        '|---|---|---|',
+        '| REQ-M2-002 | hors §2 | confirmé |',
+      ].join('\n'),
+      'd'.repeat(40),
+    );
+    expect(m2.requirements).toEqual([]);
+    expect(m2.errors.map((e) => e.message)).toEqual([
+      "REQ-IA-004 : code d'un autre module que la spec (M2)",
+    ]);
+    expect(moduleOfCode('REQ-M8-001')).toBe('m8');
+    expect(moduleOfCode('REQ-IA-017')).toBe('ia');
+    expect(moduleOfCode('REQ-XX-001')).toBeUndefined();
   });
 
   it('@REQ-M7-005 détecte ajouts, changements, retraits et disparitions', () => {
