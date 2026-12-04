@@ -172,8 +172,8 @@ const REVISION_IN_TITLE =
 
 /**
  * Sépare la date de révision du titre d'une monographie quand elle y figure en fin de titre
- * (`Velquorastat (rév. 2026-03-18)` → titre `Velquorastat`, date `2026-03-18`). Le contrat
- * `AiSourceDocument` ne porte pas encore la date de révision (demande de contrat du lot L6).
+ * (`Velquorastat (rév. 2026-03-18)` → titre `Velquorastat`, date `2026-03-18`). Repli de
+ * {@link buildSectionTrail} quand l'API ne fournit pas `revisedOn` (sources antérieures).
  */
 export function splitRevision(title: string): { title: string; revisedOn: string | null } {
   const m = REVISION_IN_TITLE.exec(title);
@@ -197,14 +197,23 @@ export interface SectionTrail {
   pageEnd: number;
 }
 
-/** Construit le fil de section d'un passage depuis `sectionPath` et les métadonnées de la source. */
+/**
+ * Construit le fil de section d'un passage depuis `sectionPath` et les métadonnées de la source.
+ * Monographie : date de révision fournie par l'API (`revisedOn`), sinon lue en fin de titre ; une
+ * date en fin de titre identique à `revisedOn` est retirée du titre (pas de doublon).
+ */
 export function buildSectionTrail(
-  document: Pick<AiSourceDocument, 'type' | 'title' | 'language' | 'origin'>,
+  document: Pick<AiSourceDocument, 'type' | 'title' | 'language' | 'origin' | 'revisedOn'>,
   passage: { sectionPath: readonly string[]; pageStart: number; pageEnd: number },
 ): SectionTrail {
   let root: TrailRoot;
   if (document.type === 'monograph') {
-    const { title, revisedOn } = splitRevision(document.title);
+    const parsed = splitRevision(document.title);
+    const revisedOn = document.revisedOn ?? parsed.revisedOn;
+    const title =
+      !document.revisedOn || parsed.revisedOn === document.revisedOn
+        ? parsed.title
+        : document.title.trim();
     root = revisedOn
       ? { key: 'monograph_rev', params: { title, date: revisedOn } }
       : { key: 'monograph', params: { title } };

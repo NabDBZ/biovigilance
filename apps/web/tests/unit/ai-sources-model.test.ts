@@ -131,6 +131,46 @@ describe('fil de section', () => {
     expect([mono.pageStart, mono.pageEnd]).toEqual([3, 4]);
   });
 
+  it('monographie : date de révision de l’API (`revisedOn`) prioritaire, titre analysé en repli', () => {
+    const passage = { sectionPath: ['PART I'], pageStart: 2, pageEnd: 2 };
+    const base = { type: 'monograph' as const, language: 'en' as const, origin: {} };
+    // Champ de l'API, titre sans date.
+    expect(
+      buildSectionTrail({ ...base, title: 'Velquorastat', revisedOn: '2026-03-18' }, passage).root,
+    ).toEqual({ key: 'monograph_rev', params: { title: 'Velquorastat', date: '2026-03-18' } });
+    // Même date en fin de titre : retirée du titre (pas de doublon).
+    expect(
+      buildSectionTrail(
+        { ...base, title: 'Velquorastat (rév. 2026-03-18)', revisedOn: '2026-03-18' },
+        passage,
+      ).root,
+    ).toEqual({ key: 'monograph_rev', params: { title: 'Velquorastat', date: '2026-03-18' } });
+    // Date du titre différente : l'API fait foi, le titre reste intact.
+    expect(
+      buildSectionTrail(
+        { ...base, title: 'Velquorastat (rév. 2021-10-18)', revisedOn: '2026-03-18' },
+        passage,
+      ).root,
+    ).toEqual({
+      key: 'monograph_rev',
+      params: { title: 'Velquorastat (rév. 2021-10-18)', date: '2026-03-18' },
+    });
+    // Repli : `revisedOn` nul ou absent → date lue en fin de titre.
+    for (const revisedOn of [null, undefined]) {
+      expect(
+        buildSectionTrail({ ...base, title: 'Velquorastat (rév. 2021-10-18)', revisedOn }, passage)
+          .root,
+      ).toEqual({ key: 'monograph_rev', params: { title: 'Velquorastat', date: '2021-10-18' } });
+    }
+    // Hors monographie, `revisedOn` est sans effet.
+    expect(
+      buildSectionTrail(
+        { ...base, type: 'hc_public_notice', title: 'Avis fictif', revisedOn: '2026-03-18' },
+        passage,
+      ).root,
+    ).toEqual({ key: 'hc_public_notice', params: { title: 'Avis fictif' } });
+  });
+
   it('remet en casse lisible les titres en capitales (EN : titre, FR : phrase)', () => {
     expect(humanizeSection('WARNINGS AND PRECAUTIONS', 'en')).toBe('Warnings and Precautions');
     expect(humanizeSection('PART II', 'en')).toBe('Part II');
