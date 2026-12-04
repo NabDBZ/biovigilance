@@ -184,8 +184,11 @@ export class AiDraftingModule {
             tasks: TaskService | undefined,
             sink: DraftSink,
             transferGuard: TransferGuard | undefined,
-          ) =>
-            new AiDraftingService({
+          ) => {
+            const aiEnv = loadAiEnv(env);
+            // Jeton du serveur auto-hébergé : environnement seulement (coffre), jamais le registre.
+            const token = aiEnv.AI_SELF_HOSTED_API_TOKEN;
+            return new AiDraftingService({
               platform: { clock, transactions, audit, authz, settings, tasks },
               store: new PrismaAiDraftStore(db),
               reports: new PrismaAiReportReader(db),
@@ -193,12 +196,15 @@ export class AiDraftingModule {
               guard: new OutboundGuard({
                 transferGuard: transferGuard ?? new PrismaTransferGuard({ db: db as never }),
               }),
-              provider: options.provider ?? ((s) => createLlmProvider(s)),
+              provider:
+                options.provider ??
+                ((s) => createLlmProvider(s, token ? { selfHostedToken: token } : {})),
               sink,
               config,
-              env: loadAiEnv(env),
+              env: aiEnv,
               serviceContext: () => aiDraftServiceContext(accountId),
-            }),
+            });
+          },
         },
       ],
       exports: [AI_DRAFTING_SERVICE, AI_DRAFT_SINK],

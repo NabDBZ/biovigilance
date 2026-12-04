@@ -2,7 +2,7 @@
   "name": "@biovigil/ai",
   "version": "0.1.0",
   "private": true,
-  "description": "Rédaction assistée par IA du RSA (IA-01, lot L2) : interface LlmProvider, faux fournisseur déterministe, adaptateur Bedrock désactivé par défaut, garde sortante (liste blanche, PII, TransferGuard) et configuration prudente.",
+  "description": "Rédaction assistée par IA du RSA (IA-01, lot L2) : interface LlmProvider, faux fournisseur déterministe, adaptateur Bedrock et fournisseur auto-hébergé (API chat completions) désactivés par défaut, garde sortante (liste blanche, PII, TransferGuard) et configuration prudente.",
   "type": "module",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",

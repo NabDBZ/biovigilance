@@ -1290,6 +1290,12 @@ importers:
 
   tools/dev:
     dependencies:
+      '@biovigil/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
+      '@biovigil/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@biovigil/esign':
         specifier: workspace:*
         version: link:../../packages/esign
@@ -1302,6 +1308,9 @@ importers:
       '@biovigil/m6-simulator':
         specifier: workspace:*
         version: link:../m6-simulator
+      '@biovigil/security':
+        specifier: workspace:*
+        version: link:../../packages/security
       '@prisma/client':
         specifier: 6.19.3
         version: 6.19.3(prisma@6.19.3(magicast@0.3.5)(typescript@5.9.3))(typescript@5.9.3)

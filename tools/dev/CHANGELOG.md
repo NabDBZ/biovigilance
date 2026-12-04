@@ -1,5 +1,12 @@
 # Changelog — @biovigil/tools-dev
 
+## Non publié — [IA] `pnpm ai:smoke` (IA-01 L9, 2026-12-04)
+
+- `src/ai-smoke.ts` : envoie un paquet fictif (« Velquorastat », section 6.5) au fournisseur
+  configuré (registre approuvé en lecture seule par `DATABASE_URL`, ou `--settings`), par la garde
+  sortante ; affiche la sortie, le résultat du vérificateur de citations et les jetons. Refuse
+  (code 2) sans indicateur, sans fournisseur ou avec une configuration incomplète. N'écrit rien.
+
 ## Non publié — Correctifs du guide (2026-12-01)
 
 - `resolveDevDataDir` : `tools/dev/.data` (KEK, stockage objet avec les ancrages WORM de l'audit)

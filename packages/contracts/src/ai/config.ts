@@ -76,7 +76,29 @@ export const AI_SETTING_KEYS = {
   maxTokensPerReport: 'm2.ai.tokens.max_per_report',
   maxTokensPerMonth: 'm2.ai.tokens.max_per_month',
   maxRejectedSentenceRatio: 'm2.ai.verifier.max_rejected_sentence_ratio',
+  selfHostedBaseUrl: 'm2.ai.self_hosted.base_url',
+  selfHostedAllowedHosts: 'm2.ai.self_hosted.allowed_hosts',
+  selfHostedPrivateHttpHosts: 'm2.ai.self_hosted.private_http_hosts',
+  selfHostedRequireToken: 'm2.ai.self_hosted.require_token',
+  selfHostedResponseFormat: 'm2.ai.self_hosted.response_format',
+  selfHostedTimeoutMs: 'm2.ai.self_hosted.timeout_ms',
+  selfHostedMaxRetries: 'm2.ai.self_hosted.max_retries',
+  selfHostedJsonRepairAttempts: 'm2.ai.self_hosted.json_repair_attempts',
+  selfHostedMaxOutputTokens: 'm2.ai.self_hosted.max_output_tokens',
 } as const;
+
+/**
+ * Modes de sortie structurée du fournisseur auto-hébergé : `auto` essaie `response_format` de type
+ * `json_schema`, puis se replie sur une consigne JSON stricte si le serveur le refuse ;
+ * `json_schema` l'exige ; `prompt` n'envoie que la consigne.
+ */
+export const AI_SELF_HOSTED_RESPONSE_FORMATS = ['auto', 'json_schema', 'prompt'] as const;
+/** Mode de sortie structurée du fournisseur auto-hébergé. */
+export type AiSelfHostedResponseFormat = (typeof AI_SELF_HOSTED_RESPONSE_FORMATS)[number];
+
+/** Nom d'hôte (DNS ou IPv4) en minuscules, sans port ni schéma. */
+const HOSTNAME =
+  /^(?=.{1,253}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/;
 
 /**
  * Liste de contrôle QA par section (IA-01 §7, lot L7) : items et contrôles automatiques, lus au
@@ -147,6 +169,63 @@ export const AI_SETTINGS: readonly AiConfigDef[] = [
     'QO-IA-06',
   ),
   AI_QA_CHECKLIST_SETTING_DEF,
+  // Fournisseur auto-hébergé (options B/C d'IA-01 §4.2) : point de terminaison HTTP de type
+  // « chat completions » dans le réseau privé de Biomed. Le jeton porteur éventuel vient de
+  // l'environnement (`AI_SELF_HOSTED_API_TOKEN`), jamais du registre.
+  def(
+    AI_SETTING_KEYS.selfHostedBaseUrl,
+    '',
+    'URL de base du serveur d’inférence (ex. https://<hôte interne>/v1) ; vide = non configuré',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedAllowedHosts,
+    [],
+    'liste blanche des hôtes du serveur d’inférence ; vide = aucun hôte permis',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedPrivateHttpHosts,
+    [],
+    'hôtes internes permis sans TLS (réseau privé seulement) ; vide = HTTPS obligatoire',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedRequireToken,
+    true,
+    'jeton porteur exigé (variable AI_SELF_HOSTED_API_TOKEN) ; absent = aucun appel',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedResponseFormat,
+    'auto',
+    'sortie JSON imposée par schéma si le serveur l’accepte, sinon consigne JSON stricte',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedTimeoutMs,
+    120_000,
+    'délai maximal d’une requête HTTP au serveur d’inférence (2 minutes)',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedMaxRetries,
+    1,
+    'une seule reprise après une erreur transitoire (réseau, délai, 429, 5xx)',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedJsonRepairAttempts,
+    1,
+    'une seule demande de correction après un JSON invalide ; ensuite, rédaction manuelle',
+    'QO-IA-11',
+  ),
+  def(
+    AI_SETTING_KEYS.selfHostedMaxOutputTokens,
+    0,
+    'taille maximale d’une réponse du serveur d’inférence : 0 = aucun appel réel',
+    'QO-IA-11',
+  ),
 ];
 
 /** Valeurs typées des paramètres de l'IA. */
@@ -166,6 +245,18 @@ export const aiSettingsSchema = z
     maxTokensPerReport: z.number().int().min(0),
     maxTokensPerMonth: z.number().int().min(0),
     maxRejectedSentenceRatio: z.number().min(0).max(1),
+    /** URL de base (`https://…/v1`) ; vide = non configuré. Contrôlée par le fournisseur. */
+    selfHostedBaseUrl: z.union([z.literal(''), z.string().url().max(500)]),
+    /** Hôtes permis (noms en minuscules, sans port). */
+    selfHostedAllowedHosts: z.array(z.string().regex(HOSTNAME, 'nom d’hôte attendu')).max(20),
+    /** Hôtes internes permis en HTTP (sous-ensemble des hôtes permis). */
+    selfHostedPrivateHttpHosts: z.array(z.string().regex(HOSTNAME, 'nom d’hôte attendu')).max(20),
+    selfHostedRequireToken: z.boolean(),
+    selfHostedResponseFormat: z.enum(AI_SELF_HOSTED_RESPONSE_FORMATS),
+    selfHostedTimeoutMs: z.number().int().min(1_000).max(900_000),
+    selfHostedMaxRetries: z.number().int().min(0).max(5),
+    selfHostedJsonRepairAttempts: z.number().int().min(0).max(3),
+    selfHostedMaxOutputTokens: z.number().int().min(0),
   })
   .strict();
 /** Valeurs typées des paramètres de l'IA. */

@@ -109,6 +109,15 @@ describe('IA-01 L1 : configuration prudente', () => {
       maxTokensPerReport: 0,
       maxTokensPerMonth: 0,
       maxRejectedSentenceRatio: 0.2,
+      selfHostedBaseUrl: '',
+      selfHostedAllowedHosts: [],
+      selfHostedPrivateHttpHosts: [],
+      selfHostedRequireToken: true,
+      selfHostedResponseFormat: 'auto',
+      selfHostedTimeoutMs: 120_000,
+      selfHostedMaxRetries: 1,
+      selfHostedJsonRepairAttempts: 1,
+      selfHostedMaxOutputTokens: 0,
     });
     for (const d of [...ai.AI_FEATURE_FLAGS, ...ai.AI_SETTINGS]) {
       expect(d.key.startsWith('m2.ai.')).toBe(true);
@@ -118,6 +127,26 @@ describe('IA-01 L1 : configuration prudente', () => {
     }
     // Aucune valeur d'identifiant AWS ni de prix codée en dur.
     expect(JSON.stringify(ai.AI_SETTINGS)).not.toMatch(/ergo|us-east|us\.|global\.|\$/i);
+  });
+
+  it('auto-hébergé : URL, hôtes en minuscules sans port, bornes des délais et reprises', () => {
+    const base = ai.AI_PRUDENT_SETTINGS;
+    const ok = (v: Record<string, unknown>) =>
+      ai.aiSettingsSchema.safeParse({ ...base, ...v }).success;
+    expect(ok({ selfHostedBaseUrl: 'https://llm.biomed.internal/v1' })).toBe(true);
+    expect(ok({ selfHostedBaseUrl: 'pas une url' })).toBe(false);
+    expect(ok({ selfHostedAllowedHosts: ['llm.biomed.internal', '10.0.0.4'] })).toBe(true);
+    expect(ok({ selfHostedAllowedHosts: ['LLM.example.com'] })).toBe(false);
+    expect(ok({ selfHostedAllowedHosts: ['llm.example.com:8000'] })).toBe(false);
+    expect(ok({ selfHostedPrivateHttpHosts: ['https://x'] })).toBe(false);
+    expect(ok({ selfHostedResponseFormat: 'xml' })).toBe(false);
+    expect(ok({ selfHostedTimeoutMs: 0 })).toBe(false);
+    expect(ok({ selfHostedMaxRetries: 6 })).toBe(false);
+    expect(ok({ selfHostedJsonRepairAttempts: 4 })).toBe(false);
+    // Aucun secret au registre : aucune clé de jeton.
+    expect(
+      Object.values(ai.AI_SETTING_KEYS).some((k) => /api_token|secret|password|bearer/.test(k)),
+    ).toBe(false);
   });
 
   it('refuse une région mal formée ou un ratio hors bornes', () => {

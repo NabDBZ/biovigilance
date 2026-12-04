@@ -480,7 +480,16 @@
     "ai_tokens_max_per_report": "Plafond de jetons par rapport",
     "ai_tokens_max_per_month": "Plafond de jetons par mois",
     "ai_verifier_max_rejected_sentence_ratio": "Proportion maximale de phrases rejetées avant la rédaction manuelle d’une section",
-    "ai_review_qa_checklist": "Liste de contrôle QA des sections rédigées par l’assistant"
+    "ai_review_qa_checklist": "Liste de contrôle QA des sections rédigées par l’assistant",
+    "ai_self_hosted_base_url": "Adresse de base du serveur d’inférence auto-hébergé",
+    "ai_self_hosted_allowed_hosts": "Hôtes permis pour le serveur d’inférence auto-hébergé",
+    "ai_self_hosted_private_http_hosts": "Hôtes internes permis sans chiffrement TLS (réseau privé seulement)",
+    "ai_self_hosted_require_token": "Jeton d’accès exigé par le serveur d’inférence auto-hébergé",
+    "ai_self_hosted_response_format": "Mode de sortie structurée du serveur d’inférence (automatique, schéma JSON, consigne)",
+    "ai_self_hosted_timeout_ms": "Délai maximal d’une requête au serveur d’inférence (millisecondes)",
+    "ai_self_hosted_max_retries": "Nombre de reprises après une erreur transitoire du serveur d’inférence",
+    "ai_self_hosted_json_repair_attempts": "Nombre de demandes de correction après une réponse JSON invalide",
+    "ai_self_hosted_max_output_tokens": "Taille maximale d’une réponse du serveur d’inférence (jetons)"
   },
   "permissions": {
     "ai_draft": {

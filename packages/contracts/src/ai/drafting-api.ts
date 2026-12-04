@@ -73,9 +73,12 @@ export const AI_DRAFT_TERMINAL_RUN_STATES = [
 export const AI_DRAFT_SECTION_STATES = [
   /** Sortie validée par le vérificateur, transmise au `DraftSink` (lot L5). */
   'generated',
-  /** Trop de phrases rejetées (seuil `m2.ai.verifier.max_rejected_sentence_ratio`) ou sortie vide. */
+  /**
+   * Trop de phrases rejetées (seuil `m2.ai.verifier.max_rejected_sentence_ratio`), sortie vide, ou
+   * sortie non conforme au schéma après les reprises bornées du fournisseur (`invalid_output`).
+   */
   'manual_required',
-  /** Paquet refusé (garde sortante), plafond de jetons, fournisseur en échec, sortie invalide. */
+  /** Paquet refusé (garde sortante), plafond de jetons, fournisseur en échec. */
   'failed',
 ] as const;
 /** État d'une section. */

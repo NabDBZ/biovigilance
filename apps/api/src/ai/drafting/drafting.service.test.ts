@@ -4,6 +4,7 @@
 // audit dans la transaction, tâche de relecture, régénération avec consigne libre, plafonds.
 // Données 100 % synthétiques (produit fictif « Velquorastat »).
 import {
+  aiError,
   FakeProvider,
   OutboundGuard,
   detectPiiKinds,
@@ -416,6 +417,34 @@ describe('IA-01 L4 — exécution par le travailleur (FakeProvider)', () => {
     await t.service.process(svc);
     expect(t.store.rows[0]).toMatchObject({ state: 'failed', failureReason: 'token_cap_exceeded' });
     expect((t.provider as FakeProvider).calls).toHaveLength(0);
+  });
+
+  it('sortie invalide après les reprises du fournisseur : section à rédiger manuellement, jetons comptés', async () => {
+    const provider: LlmProvider = {
+      kind: 'self_hosted',
+      external: false,
+      generate: () =>
+        Promise.reject(
+          aiError('invalid_output', {
+            provider: 'self_hosted',
+            attempts: 2,
+            paths: ['(json)'],
+            inputTokens: 300,
+            outputTokens: 40,
+          }),
+        ),
+    };
+    const t = setup({ provider, sink: new RecordingDraftSink() });
+    const run = await t.service.request(userCtx(ALL), IDS.report, { sections: ['asr.6.5'] });
+    await t.service.process(svc);
+    const done = await t.service.get(userCtx(ALL), IDS.report, run.id);
+    expect(done.results[0]).toMatchObject({
+      state: 'manual_required',
+      failureReason: 'invalid_output',
+      sentenceCount: 0,
+    });
+    expect(t.store.rows[0]).toMatchObject({ inputTokens: 300, outputTokens: 40 });
+    expect((t.sink as RecordingDraftSink).calls).toHaveLength(0);
   });
 
   it('flag désactivé entre la demande et l’exécution : exécution en échec, aucun appel', async () => {
