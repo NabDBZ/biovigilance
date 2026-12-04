@@ -86,3 +86,89 @@ model AiSourcePassage {
   @@index([sha256])
   @@map("ai_source_passage")
 }
+
+// ─────────────────────────── Lot L4 : pipeline de génération (IA-01 §5.3, §5.4, §7) ───────────────────────────
+// Règles en base (migration `ia_l4_ai_drafts`) :
+//   - aucun texte envoyé au modèle n'est conservé : identifiants et empreintes des passages, empreinte
+//     des consignes et de la consigne de régénération seulement ; aucune PII ;
+//   - `ai_draft_section` en ajout seulement (aucune modification ni suppression physique) ;
+//   - `ai_draft_run` en ajout seulement, sauf la progression de son état (`queued` → `running` →
+//     `completed` | `failed`, ou `queued` → `failed`) et des compteurs de fin, contrôlée par
+//     déclencheur ; un état terminal est figé ; aucune suppression physique ;
+//   - sections ∈ liste fermée des sections IA de `TPL-M2-ASR-HC` (CHECK).
+
+/// Exécution du pipeline pour un rapport (brouillon complet ou régénération d'une section).
+model AiDraftRun {
+  id                       String           @id @default(uuid(7)) @db.Uuid
+  /// → m2_periodic_report (format hc_asr)
+  reportId                 String           @map("report_id") @db.Uuid
+  /// → m2_compilation_snapshot (agrégats sans PII fournis au modèle)
+  snapshotId               String           @map("snapshot_id") @db.Uuid
+  snapshotSha256           String           @map("snapshot_sha256") @db.Char(64)
+  /// full | regenerate
+  kind                     String
+  /// Sections demandées (`asr.1`, `asr.6.5`…), dans l'ordre de traitement
+  sections                 String[]
+  /// Sources décochées par l'utilisateur (jamais envoyées)
+  excludedSourceIds        String[]         @map("excluded_source_ids") @db.Uuid
+  /// → users (demandeur)
+  requestedBy              String           @map("requested_by") @db.Uuid
+  /// disabled | fake | bedrock | self_hosted
+  provider                 String
+  /// Modèle configuré à la demande, remplacé par le modèle réellement utilisé à la fin
+  modelId                  String           @map("model_id")
+  promptVersion            String           @map("prompt_version")
+  /// Empreinte de l'ensemble des consignes de la version (fichiers du dépôt)
+  promptsSha256            String           @map("prompts_sha256") @db.Char(64)
+  /// Empreinte de la consigne libre de régénération (le texte n'est jamais conservé)
+  regenerationHintSha256   String?          @map("regeneration_hint_sha256") @db.Char(64)
+  /// queued | running | completed | failed
+  state                    String           @default("queued")
+  inputTokens              Int              @default(0) @map("input_tokens")
+  outputTokens             Int              @default(0) @map("output_tokens")
+  durationMs               Int?             @map("duration_ms")
+  /// Code d'échec (sans texte libre)
+  failureReason            String?          @map("failure_reason")
+  createdAt                DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  startedAt                DateTime?        @map("started_at") @db.Timestamptz(6)
+  finishedAt               DateTime?        @map("finished_at") @db.Timestamptz(6)
+  results                  AiDraftSection[]
+
+  @@index([reportId, createdAt])
+  @@index([state, createdAt])
+  @@map("ai_draft_run")
+}
+
+/// Résultat d'une section pour une exécution. Ajout seulement.
+model AiDraftSection {
+  id                 String     @id @default(uuid(7)) @db.Uuid
+  runId              String     @map("run_id") @db.Uuid
+  run                AiDraftRun @relation(fields: [runId], references: [id], onDelete: Restrict)
+  /// → m2_periodic_report (dénormalisé pour la lecture par section)
+  reportId           String     @map("report_id") @db.Uuid
+  /// `asr.1` … `asr.9` (sections IA de TPL-M2-ASR-HC)
+  sectionId          String     @map("section_id")
+  /// generated | manual_required | failed
+  state              String
+  /// Sortie validée par le vérificateur (phrases rejetées retirées) ; null si échec
+  output             Json?
+  /// Phrases rejetées et motifs (`AiDraftRejectedSentence[]`)
+  rejected           Json       @default("[]")
+  sentenceCount      Int        @default(0) @map("sentence_count")
+  rejectedCount      Int        @default(0) @map("rejected_count")
+  failureReason      String?    @map("failure_reason")
+  /// Éléments du paquet : étiquette, identifiants et empreintes (`AiDraftInputRef[]`), jamais le texte
+  inputs             Json       @default("[]")
+  /// Empreinte du paquet canonique envoyé (null si aucun envoi)
+  inputSha256        String?    @map("input_sha256") @db.Char(64)
+  instructionsSha256 String     @map("instructions_sha256") @db.Char(64)
+  modelId            String     @map("model_id")
+  inputTokens        Int        @default(0) @map("input_tokens")
+  outputTokens       Int        @default(0) @map("output_tokens")
+  latencyMs          Int        @default(0) @map("latency_ms")
+  createdAt          DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([runId, sectionId])
+  @@index([reportId, sectionId, createdAt])
+  @@map("ai_draft_section")
+}

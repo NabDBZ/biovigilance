@@ -1,5 +1,12 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [IA] IA-01 L4 pipeline de génération
+
+- `schema/ai.prisma` et migration `20261204120000_ia_l4_ai_drafts` : `ai_draft_run` (progression
+  d'état contrôlée par déclencheur, colonnes figées, une exécution active par rapport) et
+  `ai_draft_section` (ajout seulement) ; identifiants et empreintes seulement, aucune PII ni texte
+  envoyé au modèle.
+
 ## Non publié — [IA] IA-01 L3 sources et passages
 
 - `schema/ai.prisma` et migration `20261204110000_ia_03_ai_sources` : `ai_source_document`,

@@ -175,7 +175,16 @@
     "ai_passage_not_found": "Passage introuvable.",
     "ai_source_type_not_allowed": "Ce type de source n’est pas admis pour l’assistant IA.",
     "ai_passage_offsets_mismatch": "Les décalages du passage ne correspondent pas à son texte.",
-    "ai_notice_labels_missing": "Libellés d’avis manquants dans la configuration."
+    "ai_notice_labels_missing": "Libellés d’avis manquants dans la configuration.",
+    "ai_report_not_found": "Rapport introuvable.",
+    "ai_report_format_not_allowed": "L’assistant ne rédige que les rapports de synthèse annuels au format Santé Canada (hc_asr).",
+    "ai_report_status_not_allowed": "L’assistant n’est disponible que pour un rapport compilé ou en rédaction.",
+    "ai_snapshot_missing": "Aucun instantané de compilation pour ce rapport.",
+    "ai_run_in_progress": "Une rédaction par l’assistant est déjà en cours pour ce rapport.",
+    "ai_run_not_found": "Exécution de l’assistant introuvable.",
+    "ai_service_account_only": "Réservé au compte de service du travailleur.",
+    "ai_selection_config_invalid": "Configuration de la sélection des passages invalide.",
+    "ai_prompt_missing": "Consignes de section introuvables pour cette langue."
   },
   "common": {
     "loading": "Chargement…",
@@ -471,6 +480,8 @@
     }
   },
   "entities": {
-    "ai_source_document": "Source de l’assistant IA"
+    "ai_source_document": "Source de l’assistant IA",
+    "ai_draft_run": "Exécution de l’assistant IA",
+    "ai_draft_section": "Section rédigée par l’assistant IA"
   }
 }

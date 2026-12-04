@@ -1,5 +1,10 @@
 # Changelog — @biovigil/worker
 
+## Non publié — [IA] IA-01 L4 : file `m2.ai_draft`
+
+- `m2/ai-draft-queue.ts` : file répétée (défaut 30 s, `M2_AI_DRAFT_EVERY_MS`) qui appelle
+  `POST /api/v1/m2/ai-drafts/process` avec le jeton de service de M2 ; branchée dans `modules/m2.ts`.
+
 ## Non publié — M0-52 : sauvegarde et restauration
 
 - `src/m0-core/restore-test/` (test de restauration, rapport `TPL-CORE-RESTORE-TEST`, RPO/RTO) et `src/m0-core/archive-readability/` (REQ-M0-046) ; scripts `infra/backup/*.sh`.
