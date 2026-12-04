@@ -2,9 +2,11 @@
 // appels, rendu DOCX/PDF des appels en texte sans attributs internes.
 import type { JSONContent } from '@tiptap/core';
 import { describe, expect, it } from 'vitest';
+import type { UUID } from '@biovigil/contracts';
 import {
   aiAssistantAuthor,
   applyAiDraft,
+  citationAttrsFor,
   applyBibliography,
   bibliographicSourceFromAiSource,
   BIBLIOGRAPHY_SECTION_ID,
@@ -155,7 +157,8 @@ describe('bibliographie de l’annexe 7 (Vancouver)', () => {
       'Two cases of hepatotoxicity were reported in elderly patients (2).',
     );
     expect(opened.rawText).toContain('Exposure increased with a strong CYP3A4 inhibitor (1).');
-    expect(opened.rawText).toContain('are a labelled risk (PM §Hepatotoxicity)(Data).');
+    // Monographie et données internes : omises du rapport final, sans espace orphelin.
+    expect(opened.rawText).toContain('are a labelled risk.');
     expect(opened.rawText).toContain(
       'Velquorastat exposure with strong CYP3A4 inhibitors. PMID: 99000002.',
     );
@@ -182,5 +185,51 @@ describe('bibliographie de l’annexe 7 (Vancouver)', () => {
       (await renderDocx({ content: final, meta, citationStyle: 'brackets' })).bytes,
     );
     expect(brackets.rawText).toContain('strong CYP3A4 inhibitor [1].');
+  });
+
+  it('décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline', async () => {
+    const mark = (p: (typeof PASSAGES)[number]) => {
+      const a = citationAttrsFor(p, 'quote', 'en');
+      return { type: 'text', text: a.label, marks: [{ type: 'citation', attrs: a }] };
+    };
+    const [article, pmc, monograph, data] = PASSAGES.map(mark);
+    const hc = mark({
+      label: 'P5',
+      inputType: 'hc_public_notice',
+      passageId: (PASSAGES[0] as { passageId: UUID }).passageId,
+      sourceDocumentId: (PASSAGES[0] as { sourceDocumentId: UUID }).sourceDocumentId,
+      sectionPath: ['Advisory'],
+      text: 'Notice.',
+      sha256: 'a'.repeat(64),
+    });
+    const t = (text: string) => ({ type: 'text', text });
+    const content: JSONContent = {
+      type: 'doc',
+      content: [
+        { type: 'paragraph', content: [t('Article A '), article!, t('.')] },
+        { type: 'paragraph', content: [t('Labelled risk '), monograph!, hc, data!, t('.')] },
+        {
+          type: 'paragraph',
+          content: [t('Mixed '), monograph!, t(' text '), pmc!, t('; end '), hc],
+        },
+        { type: 'paragraph', content: [t('Both '), article!, monograph!, t(', then more.')] },
+      ],
+    };
+    const meta = {
+      number: 'BIO-ASR-2027-0002',
+      version: '1.0',
+      status: 'approved' as const,
+      title: 'Velquorastat ASR',
+      language: 'en' as const,
+    };
+    const opened = await openDocx((await renderDocx({ content, meta })).bytes);
+    const paragraphs = opened.rawText.split('\n').filter(Boolean);
+    expect(paragraphs).toEqual([
+      'Article A (1).',
+      'Labelled risk.',
+      'Mixed text (2); end',
+      'Both (1), then more.',
+    ]);
+    expect(opened.rawText).not.toMatch(/PM|HC|Data|\[| {2}| [.,;]/);
   });
 });

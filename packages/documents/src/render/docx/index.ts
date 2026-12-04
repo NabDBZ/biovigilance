@@ -13,6 +13,7 @@ export {
 export {
   BULLET_REFERENCE,
   citationCallText,
+  resolveCitationCalls,
   ORDERED_REFERENCE,
   type CitationRendering,
   type CitationStyle,
