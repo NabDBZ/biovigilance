@@ -645,7 +645,9 @@
   "ai_review": {
     "disclosure": {
       "text": "Rédaction assistée par IA : oui, modèle {models}, consignes {prompts}",
-      "unknownModel": "non précisé"
+      "unknownModel": "non précisé",
+      "title": "Mention aux signatures",
+      "intro": "Chaque signature du rapport (rédigé, revu, approuvé) portera cette mention au manifeste de signature. L’assistant ne signe jamais."
     },
     "title": "Rédaction avec l’assistant",
     "intro": "L’assistant propose un brouillon ; vous relisez, corrigez et validez chaque section avant la mise en revue.",
@@ -744,10 +746,6 @@
       "cancel": "Annuler",
       "done": "Nouvelles suggestions ajoutées à la section.",
       "busy": "Régénération en cours…"
-    },
-    "disclosure": {
-      "title": "Mention aux signatures",
-      "intro": "Chaque signature du rapport (rédigé, revu, approuvé) portera cette mention au manifeste de signature. L’assistant ne signe jamais."
     },
     "gate": {
       "title": "Mise en revue",

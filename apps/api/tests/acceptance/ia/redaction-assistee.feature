@@ -41,3 +41,18 @@ Fonctionnalité: Assistant de rédaction IA du RSA
     Étant donné une section « QA faite »
     Quand le relecteur la régénère avec la consigne "Plus court."
     Alors la section revient à « Brouillon IA » et la consigne n'est conservée que par son empreinte
+
+  @REQ-IA-016
+  Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7
+    Étant donné un brouillon dont les suggestions sont acceptées
+    Quand le rapport est rendu en DOCX
+    Alors les appels de monographie, d'avis et de données internes sont omis
+    Et chaque article cité sort en "(n)", sans attribut interne
+
+  @REQ-IA-017
+  Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide
+    Étant donné le fournisseur "self_hosted" avec un point de terminaison interne simulé
+    Quand l'hôte n'est pas dans la liste blanche, ou que le jeton exigé manque
+    Alors le fournisseur est « non configuré » et aucun appel n'est fait
+    Quand le serveur renvoie une sortie qui ne respecte pas le schéma
+    Alors l'appel échoue en "invalid_output" sans le texte produit

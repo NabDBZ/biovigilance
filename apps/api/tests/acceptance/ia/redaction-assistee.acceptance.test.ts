@@ -1,9 +1,12 @@
 // Tests d'acceptation de la rédaction assistée du RSA (IA-01 §13, lot L8). Titres identiques à
 // `redaction-assistee.feature`. Pipeline L4 réel avec FakeProvider (aucun appel réel), injection L5
 // réelle, relecture L7 réelle ; plateforme en mémoire. Données 100 % synthétiques.
+import { aiErrorReason, SelfHostedProvider, packageToMessages, type FetchLike } from '@biovigil/ai';
 import { isBiovigilError } from '@biovigil/contracts';
 import * as ai from '@biovigil/contracts/ai';
 import { listCitations } from '@biovigil/documents/editor/ai-draft';
+import { renderDocx } from '@biovigil/documents/render/docx';
+import JSZip from 'jszip';
 import { describe, expect, it, vi } from 'vitest';
 import { IDS } from '../../../src/ai/drafting/test-support/memory.js';
 import { sectionBody, type TiptapNode } from '../../../src/ai/review/section-content.js';
@@ -179,5 +182,130 @@ describe('Fonctionnalité: Assistant de rédaction IA du RSA', () => {
     expect(out.regenerationHintSha256).toMatch(/^[0-9a-f]{64}$/);
     const stored = JSON.stringify({ runs: b.drafts.runs, rows: b.drafts.rows, audits: b.audits });
     expect(stored).not.toContain('Plus court.');
+  });
+
+  it("@REQ-IA-016 Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7", async () => {
+    // Étant donné un brouillon dont les suggestions sont acceptées
+    const b = reviewBench({ language: 'en' });
+    await draft(b, SECTIONS);
+    const doc = acceptAllSuggestions(b.documents.doc) as TiptapNode;
+    const citations = listCitations(doc as never);
+    const articles = citations.filter((c) =>
+      ['pubmed_abstract', 'pmc_oa_article'].includes(c.attrs.sourceType),
+    );
+    const others = citations.filter((c) => !articles.includes(c));
+    expect(others.length).toBeGreaterThan(0);
+    // Quand le rapport est rendu en DOCX
+    // Corps des sections rédigées seulement (les champs fusionnés du gabarit sont hors sujet).
+    const hasMerge = (n: unknown): boolean =>
+      JSON.stringify(n).includes('"mergeField"') || JSON.stringify(n).includes('"merge_field"');
+    const body = SECTIONS.flatMap((id) => sectionBody(doc, id) ?? []).filter((n) => !hasMerge(n));
+    const out = await renderDocx({
+      content: { type: 'doc', content: body } as never,
+      meta: {
+        number: 'BIO-ASR-2026-9001',
+        version: '1.0',
+        status: 'approved',
+        title: 'Velquorastat ASR (SYNTH)',
+        language: 'en',
+      },
+    });
+    const zip = await JSZip.loadAsync(out.bytes);
+    const xml = (await zip.file('word/document.xml')?.async('string')) ?? '';
+    const text = [...xml.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>/g)].map((m) => m[1]).join('');
+    // Alors les appels de monographie, d'avis et de données internes sont omis
+    for (const c of others) expect(text).not.toContain(c.attrs.label);
+    // Et chaque article cité sort en "(n)", sans attribut interne
+    expect(articles.length).toBeGreaterThan(0);
+    expect(text).toMatch(/\(1\)/);
+    for (const c of citations) {
+      expect(xml).not.toContain(c.attrs.passageId);
+      expect(xml).not.toContain(c.attrs.sha256);
+    }
+  });
+
+  it('@REQ-IA-017 Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide', async () => {
+    // Étant donné le fournisseur "self_hosted" avec un point de terminaison interne simulé
+    const calls: string[] = [];
+    let reply = '{"not":"the schema"}';
+    const fetchStub: FetchLike = async (url) => {
+      calls.push(String(url));
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: reply } }],
+          usage: { prompt_tokens: 10, completion_tokens: 5 },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      );
+    };
+    const settings = (over: Partial<ai.AiSettings> = {}): ai.AiSettings => ({
+      ...ai.AI_PRUDENT_SETTINGS,
+      enabled: true,
+      provider: 'self_hosted',
+      modelId: 'synth-model',
+      maxTokensPerReport: 50_000,
+      maxTokensPerMonth: 500_000,
+      selfHostedBaseUrl: 'https://llm.biomed.internal/v1',
+      selfHostedAllowedHosts: ['llm.biomed.internal'],
+      selfHostedRequireToken: true,
+      selfHostedTimeoutMs: 5_000,
+      selfHostedMaxRetries: 0,
+      selfHostedJsonRepairAttempts: 1,
+      selfHostedMaxOutputTokens: 2_000,
+      ...over,
+    });
+    const make = (over: Partial<ai.AiSettings>, token?: string) =>
+      new SelfHostedProvider({
+        settings: settings(over),
+        ...(token ? { token } : {}),
+        fetch: fetchStub,
+        sleep: () => Promise.resolve(),
+      } as ConstructorParameters<typeof SelfHostedProvider>[0]);
+    const text = 'Pediatrics: the safety of velquorastat in children has not been established.';
+    const request = {
+      system: 'Draft section 6.5 (SYNTH).',
+      messages: packageToMessages({
+        reportId: '019b0000-0000-7000-8000-0000000000a1',
+        section: 'asr.6.5',
+        language: 'en',
+        promptVersion: 'asr-hc-v1',
+        instructions: 'SYNTH',
+        items: [
+          {
+            label: 'P1',
+            inputType: 'monograph_passage',
+            passageId: '019b0000-0000-7000-8000-00000000a001',
+            sourceDocumentId: '019b0000-0000-7000-8000-00000000b001',
+            sectionPath: ['PART I', 'WARNINGS AND PRECAUTIONS', 'Special Populations'],
+            text,
+            sha256: 'a'.repeat(64),
+          },
+        ],
+      } as never),
+      schema: ai.aiSectionOutputSchema,
+      maxOutputTokens: 1_000,
+    };
+    const reason = async (p: Promise<unknown>) => aiErrorReason(await p.catch((e: unknown) => e));
+    // Quand l'hôte n'est pas dans la liste blanche, ou que le jeton exigé manque
+    expect(
+      await reason(
+        make(
+          { selfHostedBaseUrl: 'https://llm.elsewhere.example/v1' },
+          'synthetic-token-0123456789',
+        ).generate(request),
+      ),
+    ).toBe('not_configured');
+    expect(await reason(make({}).generate(request))).toBe('not_configured');
+    // Alors le fournisseur est « non configuré » et aucun appel n'est fait
+    expect(calls).toHaveLength(0);
+    // Quand le serveur renvoie une sortie qui ne respecte pas le schéma
+    const err = await make({}, 'synthetic-token-0123456789')
+      .generate(request)
+      .catch((e: unknown) => e);
+    // Alors l'appel échoue en "invalid_output" sans le texte produit
+    expect(aiErrorReason(err)).toBe('invalid_output');
+    expect(JSON.stringify(err)).not.toContain('the schema');
+    expect(calls.length).toBeGreaterThan(0);
+    reply = '';
   });
 });

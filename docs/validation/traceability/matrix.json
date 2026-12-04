@@ -1198,6 +1198,18 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-016 Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline",
           "type": "unit",
           "executable": true,
@@ -1235,6 +1247,18 @@
           "key": "apps/api/src/ai/drafting/drafting.service.test.ts::it::REQ-IA-017 sortie invalide après les reprises du fournisseur : section à rédiger manuellement, jetons comptés",
           "type": "unit",
           "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-017 Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide",
+          "type": "acceptance",
+          "executable": false,
           "result": "not_run"
         },
         {
@@ -20761,6 +20785,24 @@
       "reqCodes": ["REQ-IA-009", "REQ-IA-010", "REQ-IA-011", "REQ-IA-012"]
     },
     {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-016 Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-016 Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
+      "reqCodes": ["REQ-IA-016"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-017 Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-017 Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide",
+      "reqCodes": ["REQ-IA-017"]
+    },
+    {
       "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-018 @REQ-IA-015 Scénario: Régénérer une section ramène au brouillon sans conserver la consigne",
       "type": "acceptance",
       "executable": true,
@@ -20786,6 +20828,24 @@
       "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
       "title": "Scénario: Le brouillon arrive en suggestions citées mot pour mot",
       "reqCodes": ["REQ-IA-006", "REQ-IA-007", "REQ-IA-008"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: Le fournisseur auto-hébergé refuse toute configuration non sûre et toute sortie invalide",
+      "reqCodes": ["REQ-IA-017"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
+      "reqCodes": ["REQ-IA-016"]
     },
     {
       "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
