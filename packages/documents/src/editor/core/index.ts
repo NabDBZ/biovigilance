@@ -29,6 +29,25 @@ export {
   type MergeFieldPreview,
 } from './merge-field.js';
 export { PageBreak } from './page-break.js';
+export {
+  BIBLIOGRAPHIC_SOURCE_TYPES,
+  Citation,
+  CITATION_MARK,
+  citationAriaLabel,
+  citationAttrsSchema,
+  citationLabel,
+  citationLabelText,
+  findInvalidCitations,
+  forEachCitation,
+  isBibliographicSourceType,
+  listCitations,
+  unbracketLabel,
+  type CitationAttrs,
+  type CitationIssue,
+  type CitationLabelInput,
+  type CitationOccurrence,
+  type CitationOptions,
+} from './citation.js';
 export { SECTION_ID_PATTERN, SectionId } from './section-id.js';
 export { isEditableStatus, usesFrozenMergeValues } from './read-only.js';
 export {

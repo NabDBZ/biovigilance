@@ -2,6 +2,24 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — IA L5 Citations, injection du brouillon IA, annexe 7 (2026-12-04)
+
+- Marque TipTap `citation` (`editor/core/citation.ts`) : attributs `passageId`,
+  `sourceDocumentId`, `sourceType`, `quote`, `sha256`, `label` (`[1]`, `[PM §…]`, `[HC]`,
+  `[Données]`, libellés FR/EN `m2.ai_draft.citation.*`) ; appel focalisable (`role="button"`,
+  `tabindex="0"`, `aria-label` traduit), clic/Entrée/Espace → `onOpen` ; conservée à l'édition
+  (HTML `data-*`), en collaboration (Yjs) et à l'enregistrement. Schéma zod
+  `citationAttrsSchema`, contrôlé par `validateEditorContent` ; passages vérifiés en base
+  (`verifyCitationPassages`, existence, source, empreinte) à l'enregistrement (`updateContent`)
+  et au gel (`submitForReview`), erreur `core.documents.errors.invalidCitation`.
+- Nouveau sous-chemin `./editor/ai-draft` : `applyAiDraft(doc, sectionId, validatedOutput,
+passages, author, options?)` (fonction pure, suggestions d'insertion « Assistant IA »,
+  idempotente, contenu humain et champs fusionnés intacts, phrase « aucun cas »),
+  `applyBibliography` / `buildBibliography` / `formatVancouver` / `citationNumbering` /
+  `renumberCitations` (annexe 7, Vancouver, ordre de première citation).
+- Rendu DOCX (et PDF/A, qui part du DOCX) : appels rendus en texte `(1)` (ou `[1]`,
+  `citationStyle`), numérotés comme l'annexe 7 ; aucun attribut interne dans le fichier.
+
 ## Non publié — IA L1 Gabarit `TPL-M2-ASR-HC` (2026-12-04)
 
 - Gabarit `templates/m2/asr/TPL-M2-ASR-HC.{fr,en}.json` : RSA au format Santé Canada de Biomed

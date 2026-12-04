@@ -6,6 +6,7 @@
  */
 import { createHash } from 'node:crypto';
 import { BiovigilError, type JsonValue } from '@biovigil/contracts';
+import { listCitations } from '../editor/core/citation.js';
 import { validateEditorContent } from '../editor/core/extensions.js';
 import type { MergeSnapshot } from '../render/docx/merge-values.js';
 import { tiptapDocSchema, type TiptapDoc, type TiptapNode } from '../render/docx/tiptap-json.js';
@@ -30,6 +31,58 @@ export function parseTiptapContent(content: unknown): TiptapDoc {
     throw new BiovigilError('VALIDATION', 'core.documents.errors.invalidContent', { issues: 1 });
   }
   return parsed.data;
+}
+
+/** Passage enregistré tel que lu pour contrôler une citation (`ai_source_passage`, lot L3). */
+export interface CitedPassageRecord {
+  id: string;
+  documentId: string;
+  sha256: string;
+}
+
+/** Lecture des passages cités (par identifiant). */
+export type CitedPassageLookup = (ids: readonly string[]) => Promise<readonly CitedPassageRecord[]>;
+
+/**
+ * Contrôle serveur des marques `citation` (IA-01 lot L5) : chaque passage cité existe, appartient
+ * à la source indiquée et son empreinte concorde ; `VALIDATION` (`invalidCitation`) sinon. La
+ * forme des attributs est déjà vérifiée par {@link parseTiptapContent}.
+ */
+export async function verifyCitationPassages(
+  doc: TiptapNode,
+  lookup: CitedPassageLookup,
+): Promise<void> {
+  const citations = listCitations(doc as never).flatMap((c) =>
+    c.attrs.passageId === null ? [] : [{ ...c.attrs, passageId: c.attrs.passageId }],
+  );
+  if (citations.length === 0) return;
+  const ids = [...new Set(citations.map((c) => c.passageId))];
+  const found = new Map((await lookup(ids)).map((p) => [p.id, p]));
+  const invalid = citations.filter((c) => {
+    const p = found.get(c.passageId);
+    return !p || p.sha256 !== c.sha256 || p.documentId !== c.sourceDocumentId;
+  }).length;
+  if (invalid > 0) {
+    throw new BiovigilError('VALIDATION', 'core.documents.errors.invalidCitation', {
+      count: invalid,
+    });
+  }
+}
+
+/** Lecture des passages cités dans `ai_source_passage` (Prisma). */
+export function prismaCitedPassageLookup(db: {
+  aiSourcePassage: {
+    findMany(args: {
+      where: { id: { in: string[] } };
+      select: { id: true; documentId: true; sha256: true };
+    }): Promise<CitedPassageRecord[]>;
+  };
+}): CitedPassageLookup {
+  return (ids) =>
+    db.aiSourcePassage.findMany({
+      where: { id: { in: [...ids] } },
+      select: { id: true, documentId: true, sha256: true },
+    });
 }
 
 /** Marques de suivi des modifications (M0-31) : une suggestion non résolue bloque la revue. */

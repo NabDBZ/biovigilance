@@ -483,5 +483,33 @@
     "ai_source_document": "Source de l’assistant IA",
     "ai_draft_run": "Exécution de l’assistant IA",
     "ai_draft_section": "Section rédigée par l’assistant IA"
+  },
+  "ai_draft": {
+    "assistant_name": "Assistant IA",
+    "nothing_to_report": "Aucun cas n’a été relevé pendant la période visée par le rapport.",
+    "to_justify": "[À JUSTIFIER]",
+    "citation": {
+      "article": "{number}",
+      "monograph": "MP §{section}",
+      "monograph_short": "MP",
+      "hc_notice": "SC",
+      "data": "Données",
+      "aria": {
+        "article": "Citation {label} : article de la bibliographie (annexe 7). Ouvrir la source.",
+        "monograph": "Citation {label} : monographie de produit. Ouvrir la source.",
+        "hc_notice": "Citation {label} : avis de Santé Canada. Ouvrir la source.",
+        "data": "Citation {label} : donnée de l’instantané de compilation. Ouvrir la source."
+      }
+    },
+    "bibliography": {
+      "none": "SANS OBJET",
+      "missing": {
+        "authors": "auteurs",
+        "title": "titre",
+        "journal": "revue",
+        "published_on": "date de publication",
+        "identifier": "PMID ou DOI"
+      }
+    }
   }
 }

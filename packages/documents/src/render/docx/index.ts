@@ -10,7 +10,13 @@ export {
   BIOMED_WATERMARK_COLOR,
   biomedStyles,
 } from './biomed-styles.js';
-export { BULLET_REFERENCE, ORDERED_REFERENCE } from './convert.js';
+export {
+  BULLET_REFERENCE,
+  citationCallText,
+  ORDERED_REFERENCE,
+  type CitationRendering,
+  type CitationStyle,
+} from './convert.js';
 export { docxFileName } from './file-name.js';
 export { docxLabels, formatMessage, LANGUAGE_TAGS, type DocxLabels } from './labels.js';
 export {

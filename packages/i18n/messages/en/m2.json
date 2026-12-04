@@ -483,5 +483,33 @@
     "ai_source_document": "AI assistant source",
     "ai_draft_run": "AI assistant run",
     "ai_draft_section": "Section drafted by the AI assistant"
+  },
+  "ai_draft": {
+    "assistant_name": "AI Assistant",
+    "nothing_to_report": "No cases were identified during the reporting period.",
+    "to_justify": "[TO BE JUSTIFIED]",
+    "citation": {
+      "article": "{number}",
+      "monograph": "PM §{section}",
+      "monograph_short": "PM",
+      "hc_notice": "HC",
+      "data": "Data",
+      "aria": {
+        "article": "Citation {label}: article in the bibliography (Appendix 7). Open the source.",
+        "monograph": "Citation {label}: product monograph. Open the source.",
+        "hc_notice": "Citation {label}: Health Canada notice. Open the source.",
+        "data": "Citation {label}: compilation snapshot data. Open the source."
+      }
+    },
+    "bibliography": {
+      "none": "NOT APPLICABLE",
+      "missing": {
+        "authors": "authors",
+        "title": "title",
+        "journal": "journal",
+        "published_on": "publication date",
+        "identifier": "PMID or DOI"
+      }
+    }
   }
 }

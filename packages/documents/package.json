@@ -41,6 +41,10 @@
       "types": "./dist/editor/core/react/index.d.ts",
       "default": "./dist/editor/core/react/index.js"
     },
+    "./editor/ai-draft": {
+      "types": "./dist/editor/ai-draft/index.d.ts",
+      "default": "./dist/editor/ai-draft/index.js"
+    },
     "./editor/editor.css": "./src/editor/core/react/editor.css",
     "./package": {
       "types": "./dist/package/index.d.ts",

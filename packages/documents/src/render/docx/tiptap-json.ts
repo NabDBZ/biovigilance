@@ -63,6 +63,8 @@ export const MARK_TYPES = [
   'superscript',
   // Ancre de commentaire (M0-31) : sans effet sur le rendu.
   'commentAnchor',
+  // Appel de citation (IA-01 lot L5) : rendu en texte `(1)`, jamais ses attributs.
+  'citation',
 ] as const;
 
 const markSchema: z.ZodType<TiptapMark> = z

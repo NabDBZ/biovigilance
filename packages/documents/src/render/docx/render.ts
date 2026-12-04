@@ -26,7 +26,8 @@ import {
 } from 'docx';
 import { TextWatermark } from 'docx/watermarks';
 import { BIOMED_WATERMARK_COLOR, biomedStyles } from './biomed-styles.js';
-import { convertBlock, createConvertContext } from './convert.js';
+import { citationNumbering } from '../../editor/ai-draft/bibliography.js';
+import { convertBlock, createConvertContext, type CitationStyle } from './convert.js';
 import { docxFileName } from './file-name.js';
 import { docxLabels, LANGUAGE_TAGS } from './labels.js';
 import type { MergeSnapshot } from './merge-values.js';
@@ -63,6 +64,8 @@ export interface RenderDocxInput {
   mergeSnapshot?: MergeSnapshot;
   /** Langue du rendu ; par défaut celle du document (`bilingual` et `other` → `fr`). */
   language?: Locale;
+  /** Forme des appels de citation : `(1)` par défaut (RSA modèle), ou `[1]`. */
+  citationStyle?: CitationStyle;
 }
 
 /** Résultat du rendu. */
@@ -102,7 +105,11 @@ export function buildDocxDocument(input: RenderDocxInput): {
   const locale = renderLocale(input.meta, input.language);
   const labels = docxLabels(locale);
   const tag = LANGUAGE_TAGS[locale];
-  const ctx = createConvertContext(input.meta.status, input.mergeSnapshot);
+  const ctx = createConvertContext(input.meta.status, input.mergeSnapshot, {
+    style: input.citationStyle ?? 'parentheses',
+    // Même numérotation que l'annexe 7 (ordre de première citation des articles).
+    numbers: citationNumbering(doc),
+  });
   const body = doc.content.flatMap((node) => convertBlock(node, ctx));
 
   const headerText = labels.header({
