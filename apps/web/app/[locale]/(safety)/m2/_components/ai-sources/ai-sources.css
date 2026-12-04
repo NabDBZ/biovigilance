@@ -1,0 +1,107 @@
+/*
+ * Visionneuse de sources (IA-01 §6, lot L6) : couche texte de pdf.js (règles reprises de
+ * pdfjs-dist@6.5.438 `web/pdf_viewer.css`, Apache-2.0) et surlignage du passage cité.
+ *
+ * Le surlignage ne repose jamais sur la couleur seule (WCAG 1.4.1) : fond ambre translucide,
+ * contour continu de 2 px (contraste ≥ 3:1 sur une page blanche) et soulignement hachuré ; les
+ * lecteurs d'écran reçoivent « Début / Fin du passage cité ».
+ */
+.bv-pdf-page {
+  position: relative;
+  margin-inline: auto;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(22 33 31 / 0.18);
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+}
+
+.bv-pdf-page canvas {
+  display: block;
+}
+
+.bv-pdf-page .textLayer {
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.bv-pdf-page .textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.bv-pdf-page .textLayer > :not(.markedContent),
+.bv-pdf-page .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.bv-pdf-page .textLayer .markedContent {
+  display: contents;
+}
+
+.bv-pdf-page .textLayer ::selection {
+  background: color-mix(in srgb, AccentColor, transparent 50%);
+  color: transparent;
+}
+
+/* Les morceaux surlignés restent dans le flux du div de pdf.js (position statique). */
+.bv-pdf-page .textLayer span.bv-passage-mark {
+  position: static;
+}
+
+.bv-passage-mark {
+  background-color: rgb(181 101 29 / 0.3);
+  outline: 2px solid #8a4a10;
+  outline-offset: 1px;
+  border-radius: 2px;
+  text-decoration: underline dashed #8a4a10 2px;
+  text-underline-offset: 3px;
+}
+
+/* Variante texte (résumé, avis, page enregistrée) : encre lisible sur fond ambre clair. */
+mark.bv-passage-mark {
+  background-color: #fbebd8;
+  color: #16211f;
+  padding-inline: 1px;
+}
+
+.bv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (forced-colors: active) {
+  .bv-passage-mark {
+    outline-color: Highlight;
+    text-decoration-color: Highlight;
+  }
+}
