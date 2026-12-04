@@ -71,7 +71,12 @@ export interface DraftingPlatform {
   audit: AuditService;
   authz: Pick<AuthzService, 'assert'>;
   settings: Pick<SettingsService, 'flag' | 'value'>;
-  tasks: Pick<TaskService, 'create'>;
+  /**
+   * Service des tâches (tâche de relecture `m2.ai_draft_review`). Facultatif comme pour les autres
+   * modules métier : sans lui, un brouillon complet est refusé (`m2.errors.ai_tasks_unavailable`)
+   * avant toute exécution, pour qu'aucun brouillon ne soit prêt sans sa tâche de relecture.
+   */
+  tasks?: Pick<TaskService, 'create'> | undefined;
 }
 
 /** Dépendances du pipeline. */
@@ -170,6 +175,13 @@ export class AiDraftingService {
     }
   }
 
+  /** Service des tâches exigé par un brouillon complet (tâche de relecture, §5.4). */
+  private tasks(): Pick<TaskService, 'create'> {
+    const tasks = this.deps.platform.tasks;
+    if (!tasks) fail('INVALID_STATE', 'tasks_unavailable');
+    return tasks;
+  }
+
   private async settings(): Promise<ai.AiSettings> {
     const { settings } = await loadAiSettings(this.deps.platform.settings, this.deps.env);
     return settings;
@@ -208,6 +220,7 @@ export class AiDraftingService {
     const b = parse(ai.aiDraftRequestBodySchema, body ?? {});
     const { report, snapshot } = await this.admissible(id);
     const settings = await this.configured();
+    this.tasks();
     const sections = ai.ASR_HC_AI_SECTION_IDS.filter((s) => !b.sections || b.sections.includes(s));
     const run = await this.createRun(ctx, report, snapshot, settings, {
       kind: 'full',
@@ -446,7 +459,7 @@ export class AiDraftingService {
       });
       // Tâche de relecture pour le spécialiste PV quand un brouillon complet est prêt (§5.4).
       if (state === 'completed' && run.kind === 'full' && report) {
-        await platform.tasks.create(tctx, {
+        await this.tasks().create(tctx, {
           type: ai.AI_DRAFT_REVIEW_TASK_TYPE,
           entity: reportRef(report.id),
           titleParams: { report: report.number },

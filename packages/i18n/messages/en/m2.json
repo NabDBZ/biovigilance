@@ -194,7 +194,8 @@
     "ai_segregation_of_duties": "QA must be done by someone other than the person who reviewed the section.",
     "ai_review_changed_since_review": "The section has changed since it was reviewed: review it again before QA.",
     "ai_review_checklist_incomplete": "The QA checklist is not complete: tick every item and fix the failed checks.",
-    "ai_review_gate_blocked": "The report cannot be submitted for review: finish reviewing and QA of the sections drafted by the assistant."
+    "ai_review_gate_blocked": "The report cannot be submitted for review: finish reviewing and QA of the sections drafted by the assistant.",
+    "ai_tasks_unavailable": "The task service is not available: the draft review task could not be created. Contact support."
   },
   "common": {
     "loading": "Loading…",

@@ -194,7 +194,8 @@
     "ai_segregation_of_duties": "La QA doit être faite par une autre personne que celle qui a relu la section.",
     "ai_review_changed_since_review": "La section a changé depuis sa relecture : relisez-la de nouveau avant la QA.",
     "ai_review_checklist_incomplete": "La liste de contrôle QA n’est pas complète : cochez chaque point et corrigez les contrôles en échec.",
-    "ai_review_gate_blocked": "Le rapport ne peut pas être soumis en revue : terminez la relecture et la QA des sections rédigées par l’assistant."
+    "ai_review_gate_blocked": "Le rapport ne peut pas être soumis en revue : terminez la relecture et la QA des sections rédigées par l’assistant.",
+    "ai_tasks_unavailable": "Le service des tâches n’est pas disponible : la tâche de relecture du brouillon ne pourrait pas être créée. Contactez le soutien."
   },
   "common": {
     "loading": "Chargement…",

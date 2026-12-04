@@ -64,6 +64,8 @@ function setup(
     provider?: LlmProvider;
     sink?: DraftSink;
     reports?: ReturnType<typeof memoryReports>;
+    /** Sans service des tâches (`TasksModule` absent). */
+    noTasks?: boolean;
   } = {},
 ) {
   const store = new MemoryAiDraftStore();
@@ -82,7 +84,7 @@ function setup(
   const reports = o.reports ?? memoryReports();
   const sink = o.sink ?? new RecordingDraftSink();
   const service = new AiDraftingService({
-    platform: fake.platform,
+    platform: o.noTasks ? { ...fake.platform, tasks: undefined } : fake.platform,
     store,
     reports,
     sources,
@@ -129,6 +131,16 @@ describe('IA-01 L4 — demande d’un brouillon', () => {
     await expect(t.service.request(userCtx(ALL), IDS.report, {})).rejects.toMatchObject({
       i18nKey: 'm2.errors.ai_disabled',
     });
+  });
+
+  it('sans service des tâches : brouillon complet refusé clairement, aucune exécution créée', async () => {
+    const t = setup({ noTasks: true });
+    await expect(t.service.request(userCtx(ALL), IDS.report, {})).rejects.toMatchObject({
+      code: 'INVALID_STATE',
+      i18nKey: 'm2.errors.ai_tasks_unavailable',
+    });
+    expect(t.store.runs).toHaveLength(0);
+    expect(t.audits).toHaveLength(0);
   });
 
   it('rapport hc_asr seulement, à l’état compiled ou drafting, avec instantané', async () => {

@@ -170,7 +170,8 @@ export class AiDraftingModule {
             CORE_SERVICE_TOKENS.audit,
             CORE_SERVICE_TOKENS.authz,
             CORE_SERVICE_TOKENS.settings,
-            CORE_SERVICE_TOKENS.tasks,
+            // Facultatif, comme pour les modules métier (`TasksModule` absent de certains bancs).
+            { token: CORE_SERVICE_TOKENS.tasks, optional: true },
             AI_DRAFT_SINK,
             { token: CORE_SERVICE_TOKENS.transferGuard, optional: true },
           ],
@@ -180,7 +181,7 @@ export class AiDraftingModule {
             audit: AuditService,
             authz: AuthzService,
             settings: SettingsService,
-            tasks: TaskService,
+            tasks: TaskService | undefined,
             sink: DraftSink,
             transferGuard: TransferGuard | undefined,
           ) =>
