@@ -89,6 +89,27 @@ describe('IA-01 L7 : relecture et QA', () => {
     expect(b.store.rows).toHaveLength(0);
   });
 
+  it('REQ-IA-010 la QA est faite par le rôle qa seul (m2.ai_draft.qa et lecture, sans m2.ai_draft.review) ; la route n’exige que la lecture', async () => {
+    const b = reviewBench();
+    await draft(b);
+    const id = b.report.report.id;
+    const qaOnly = person(9, [ai.AI_QA_PERMISSION, ai.AI_DRAFT_READ_PERMISSION], ['qa']);
+    await readSection(b, S);
+    await b.review.setStatus(REVIEWER, id, S, { status: 'reviewed' });
+    // Le rôle qa ne peut pas faire la relecture (transition réservée à m2.ai_draft.review)…
+    await expect(
+      b.review.setStatus(qaOnly, id, 'asr.1', { status: 'in_review' }),
+    ).rejects.toSatisfy((e: unknown) => code(e).startsWith('FORBIDDEN'));
+    // … mais fait la QA.
+    const done = await b.review.setStatus(qaOnly, id, S, {
+      status: 'qa_done',
+      confirmedItems: ALL_ITEMS,
+    });
+    expect(done.sections.find((x) => x.sectionId === S)?.qaBy).toBe(qaOnly.actor.id);
+    const route = ai.AI_REVIEW_ROUTES.find((r) => r.operationId === 'aiSetReviewSectionStatus');
+    expect(route?.access).toBe(ai.AI_REVIEW_READ_PERMISSION);
+  });
+
   it('REQ-IA-009 REQ-IA-015 parcours : En relecture → Relue → QA faite ; un événement audité par changement (ajout seulement)', async () => {
     const b = reviewBench();
     await draft(b);

@@ -28,6 +28,14 @@ d'acceptation ; ajout à la matrice de traçabilité générée en CI ». L'outi
    Sans cela, `POST /api/v1/m7/tests/sync` refuserait les cas de test étiquetés `REQ-IA`.
    `moduleRef` (sessions d'inspection) est inchangé.
 
+4. **Contrat IA (correctif)** : la route `POST /api/v1/m2/reports/{reportId}/ai-review/sections/{sectionId}/status`
+   (`aiSetReviewSectionStatus`) exigeait `m2.ai_draft.review` à l'entrée, alors que la transition
+   « QA faite » exige `m2.ai_draft.qa`, que le rôle `qa` détient **sans** `m2.ai_draft.review` :
+   l'AQ ne pouvait donc pas faire la QA (REQ-IA-010), relevé pendant les captures du guide. Accès
+   de la route ramené à `m2.ai_draft.read` ; la permission de chaque transition
+   (`AI_REVIEW_TRANSITIONS`) reste vérifiée par le service. Élargissement d'accès à la route
+   seulement, sans élargissement des actions permises.
+
 ## Points à trancher par M0 / M7
 
 - Confirmer la convention : spec transverse `docs/specs/ia/IA-NN_*.md`, code `REQ-IA-NNN`,

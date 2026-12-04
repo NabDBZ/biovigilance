@@ -59,7 +59,7 @@ export class AiReviewController {
 
   @Post('ai-review/sections/:sectionId/status')
   @HttpCode(200)
-  @RequirePermission(ai.AI_REVIEW_PERMISSION)
+  @RequirePermission(ai.AI_REVIEW_READ_PERMISSION) // transition : permission vérifiée par le service (L8)
   status(
     @Param('reportId') reportId: string,
     @Param('sectionId') sectionId: string,

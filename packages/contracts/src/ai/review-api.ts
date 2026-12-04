@@ -404,7 +404,10 @@ export const AI_REVIEW_ROUTES: readonly ApiRouteDef[] = [
     operationId: 'aiSetReviewSectionStatus',
     summary:
       'Changer le statut d’une section (En relecture, Relue : m2.ai_draft.review ; QA faite : m2.ai_draft.qa, autre personne que le relecteur)',
-    access: AI_REVIEW_PERMISSION,
+    // Accès de la route : lecture ; la permission de la transition (`AI_REVIEW_TRANSITIONS`) est
+    // vérifiée par le service. Sinon le rôle `qa`, qui n'a que `m2.ai_draft.qa`, ne peut pas
+    // faire la QA (IA-01 lot L8).
+    access: AI_REVIEW_READ_PERMISSION,
     request: { params: aiReviewSectionParamsSchema, body: aiReviewStatusBodySchema },
     responses: [{ status: 200, description: 'Statut enregistré', schema: aiReviewViewSchema }],
     tags: ['ai-review'],
