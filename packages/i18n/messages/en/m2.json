@@ -155,7 +155,17 @@
     "transition_not_allowed": "Transition not allowed from this state.",
     "unexpected_signature": "Unexpected signature meaning for this step.",
     "use_distribution_report": "Report dissemination through the distribution report.",
-    "window_invalid": "Invalid watch window."
+    "window_invalid": "Invalid watch window.",
+    "ai_disabled": "AI-assisted drafting is disabled.",
+    "ai_not_configured": "The language model provider is not configured.",
+    "ai_input_type_not_allowed": "Source type refused: only allow-listed public sources may be sent to the model.",
+    "ai_invalid_package": "Invalid source package.",
+    "ai_pii_detected": "Sending refused: a source appears to contain personal information (age, initials…). Untick or correct it.",
+    "ai_provider_organization_missing": "Sending refused: the model provider organization is not configured.",
+    "ai_transfer_not_authorized": "Sending refused: transfer outside Québec not authorized.",
+    "ai_token_cap_exceeded": "Token cap reached.",
+    "ai_invalid_output": "Non-compliant model response: draft the section manually or regenerate it.",
+    "ai_provider_failure": "The model provider did not respond."
   },
   "common": {
     "loading": "Loading…",
@@ -430,6 +440,15 @@
     "qhp_roles": "Roles acting as qualified health professional",
     "cvdb_enabled": "Disproportionality analysis on the Canada Vigilance database",
     "detection_disproportionality_enabled": "PRR and ROR calculation for signal detection",
-    "foreign_awareness_includes_third_party": "Awareness by an appointed third party starts the clock for a foreign action"
+    "foreign_awareness_includes_third_party": "Awareness by an appointed third party starts the clock for a foreign action",
+    "ai_asr_drafting_enabled": "AI-assisted drafting of the Annual Summary Report (ASR)",
+    "ai_provider": "Language model provider (disabled, fake provider, Bedrock, self-hosted)",
+    "ai_model_id": "Language model identifier",
+    "ai_bedrock_region": "Cloud provider region of the model",
+    "ai_bedrock_inference_profile": "Model inference profile",
+    "ai_provider_organization_id": "Model provider organization (control of transfers outside Québec)",
+    "ai_tokens_max_per_report": "Token cap per report",
+    "ai_tokens_max_per_month": "Monthly token cap",
+    "ai_verifier_max_rejected_sentence_ratio": "Maximum share of rejected sentences before a section is drafted manually"
   }
 }

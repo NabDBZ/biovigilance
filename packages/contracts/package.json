@@ -46,6 +46,10 @@
     "./m8": {
       "types": "./dist/m8/index.d.ts",
       "default": "./dist/m8/index.js"
+    },
+    "./ai": {
+      "types": "./dist/ai/index.d.ts",
+      "default": "./dist/ai/index.js"
     }
   },
   "files": [

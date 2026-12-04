@@ -19,6 +19,8 @@ import {
 import { M2_EVENTS } from '../events/m2.js';
 import { M2_DEADLINE_RULES, M2_RETENTION_CLASSES } from '../deadlines/m2.js';
 import { M2_FEATURE_FLAGS, M2_PERMISSIONS } from './permissions.js';
+import { AI_DRAFT_PERMISSIONS, AI_DRAFT_TASK_TYPES } from '../ai/permissions.js';
+import { AI_FEATURE_FLAGS, AI_SETTINGS } from '../ai/config.js';
 
 /** Plage de version des contrats attendue par M2. */
 export const M2_CONTRACTS_VERSION = '^0.3.0';
@@ -131,7 +133,8 @@ export const M2_MANIFEST: BiovigilModuleManifest = defineManifest({
   contractsVersion: M2_CONTRACTS_VERSION,
   // Le manifeste porte la forme stricte `PermissionDef` ; les rôles conditionnels (ABAC) restent
   // décrits par `M2_PERMISSIONS` et appliqués par les politiques de M2.
-  permissions: M2_PERMISSIONS.map((p) => ({
+  // Rédaction assistée par IA du RSA (IA-01, lot L1) : permissions `m2.ai_draft.*`.
+  permissions: [...M2_PERMISSIONS, ...AI_DRAFT_PERMISSIONS].map((p) => ({
     code: p.code,
     labelKey: p.labelKey,
     defaultRoles: [...p.defaultRoles],
@@ -141,8 +144,9 @@ export const M2_MANIFEST: BiovigilModuleManifest = defineManifest({
   events: [...M2_EVENTS],
   subscriptions: [...M2_SUBSCRIPTIONS],
   retentionClasses: [...M2_RETENTION_CLASSES],
-  featureFlags: [...M2_FEATURE_FLAGS],
-  taskTypes: [...M2_TASK_TYPES],
+  // Rédaction assistée par IA (IA-01) : indicateur et paramètres `m2.ai.*` (approbateur `qa`).
+  featureFlags: [...M2_FEATURE_FLAGS, ...AI_FEATURE_FLAGS, ...AI_SETTINGS],
+  taskTypes: [...M2_TASK_TYPES, ...AI_DRAFT_TASK_TYPES],
   navigation: [
     {
       key: 'm2.reports',

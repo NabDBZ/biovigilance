@@ -29,6 +29,7 @@ export {
   type MergeFieldPreview,
 } from './merge-field.js';
 export { PageBreak } from './page-break.js';
+export { SECTION_ID_PATTERN, SectionId } from './section-id.js';
 export { isEditableStatus, usesFrozenMergeValues } from './read-only.js';
 export {
   Deletion,

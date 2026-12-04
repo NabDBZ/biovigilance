@@ -14,6 +14,7 @@ import type { Schema } from '@tiptap/pm/model';
 import StarterKit from '@tiptap/starter-kit';
 import { MergeField, type MergeFieldOptions } from './merge-field.js';
 import { PageBreak } from './page-break.js';
+import { SectionId } from './section-id.js';
 import { CommentAnchor } from '../comments/index.js';
 import {
   Deletion,
@@ -55,6 +56,8 @@ export function createEditorExtensions(options: EditorExtensionOptions = {}): An
     TableHeader,
     TableCell,
     PageBreak,
+    // Identifiant stable de section des gabarits (IA-01 §2).
+    SectionId,
     MergeField.configure(options.mergeField ?? {}),
     // Suivi des modifications et ancres de commentaires (M0-31, extensions maison MIT).
     Insertion,
