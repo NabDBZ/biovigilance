@@ -16,6 +16,7 @@ l'application : `1.0.0-rc.1`. English version: [User Guide](../en/USER_GUIDE.md)
 4. [Les documents : créer, rédiger, faire réviser, signer](#4-les-documents--créer-rédiger-faire-réviser-signer)
 5. [Cas individuels d'effets indésirables (M1)](#5-cas-individuels-deffets-indésirables-m1)
 6. [Rapports périodiques et signaux (M2)](#6-rapports-périodiques-et-signaux-m2)
+   - [6.5 Assistant de rédaction IA du rapport annuel (RSA)](#65-assistant-de-rédaction-ia-du-rapport-annuel-rsa)
 7. [Veille bibliographique (M3)](#7-veille-bibliographique-m3)
 8. [Rappels, pénuries et substances désignées (M4)](#8-rappels-pénuries-et-substances-désignées-m4)
 9. [Homologations (M5)](#9-homologations-m5)
@@ -447,7 +448,7 @@ Soumission en attente → Soumis → Accusé reçu**.
 
 1. Les cas, la littérature et les données d'exposition sont **compilés** automatiquement (les
    données gelées fixent le périmètre).
-2. Le spécialiste PV **rédige** le rapport dans l'éditeur (chapitre 4).
+2. Le spécialiste PV **rédige** le rapport dans l’éditeur (chapitre 4), au besoin à partir d’un brouillon de l’assistant IA (§6.5).
 3. L'évaluateur médical et le PSQ **signent la revue**, le responsable PV **signe l'approbation**
    (chapitre 4.4). Après le rendu PDF/A, le rapport est **Final**.
 4. Un RSA n'est déposé à Santé Canada que **sur demande** ; le dépôt passe par M6 (§10).
@@ -468,6 +469,187 @@ Un signal naît **Détecté**, passe **En validation** (le PSQ vérifie s'il est
 ![Veille des autorités étrangères](../captures/fr/41-m2-veille-etrangere.png)
 
 ![Paquet d'inspection](../captures/fr/42-m2-paquet-inspection.png)
+
+### 6.5 Assistant de rédaction IA du rapport annuel (RSA)
+
+**À quoi ça sert.** L'assistant prépare un **premier brouillon** de certaines sections d'un RSA au
+format de Santé Canada, à partir des **seules sources que vous cochez** : la monographie du produit,
+les résumés d'articles retenus par la veille bibliographique (M3), les avis de Santé Canada et les
+chiffres de la **compilation** du rapport. Chaque phrase proposée renvoie à un **extrait exact**
+d'une source, que vous pouvez ouvrir. Rien n'est écrit dans le rapport sans votre accord : le
+brouillon arrive sous forme de **suggestions** à accepter ou refuser.
+
+**Qui ?**
+
+| Action | Rôles |
+| --- | --- |
+| Préparer un brouillon, régénérer une section | Spécialiste PV, évaluateur médical, responsable PV |
+| Relire (« En relecture », « Relue »), ouvrir les citations | Spécialiste PV, évaluateur médical, responsable PV |
+| Faire la QA (« QA faite ») | AQ, évaluateur médical, responsable PV — **jamais la personne qui a relu** |
+| Consulter le panneau | Les rôles ci-dessus |
+
+**Menu** : **Rapports et signaux**, puis le rapport (RSA au format `hc_asr`). Le panneau **Rédaction
+avec l'assistant** n'apparaît que si l'assistant est **activé** par l'AQ (indicateur
+`m2.ai.asr_drafting.enabled`, désactivé par défaut). Le rapport doit être **compilé** ou **en
+rédaction**.
+
+> **Démonstration.** Les captures montrent le RSA fictif `BIO-ASR-2026-9001` du produit fictif
+> « Velquorastat », créé par `pnpm dev:all`. L'assistant y est activé **localement** avec un
+> fournisseur factice : **aucun modèle de langage n'est appelé**. Le vrai modèle, auto-hébergé, ne
+> sera branché qu'après sa qualification (voir `docs/validation/ia/`).
+
+![Panneau de l'assistant sur la fiche du rapport](../captures/fr/130-ia-assistant.png)
+
+#### Étape 1 — Préparer un brouillon
+
+1. Ouvrez le rapport. Dans **Rédaction avec l'assistant**, cliquez sur **Préparer un brouillon avec
+   l'assistant**.
+2. Une fenêtre **Vérifier les sources que l'assistant va lire** s'ouvre (étape 2).
+
+#### Étape 2 — Choisir les sources
+
+1. La liste montre chaque source proposée et son type (monographie, résumé d'article, avis de Santé
+   Canada).
+2. **Décochez** toute source qui ne doit pas servir (par exemple un avis de rappel sans lien avec
+   l'innocuité). Le compteur indique combien de sources seront lues.
+3. Cliquez sur **Lancer la rédaction**. Seuls les extraits des sources cochées sont envoyés ; aucune
+   donnée de patient, aucun cas individuel ni aucun nom de personne n'est envoyé.
+
+![Choix des sources : l'avis de rappel est décoché](../captures/fr/131-ia-choix-sources.png)
+
+#### Étape 3 — Suivre la progression
+
+1. L'état passe de **En attente de démarrage** à **Rédaction en cours**, puis à **Brouillon prêt :
+   relisez les suggestions dans l'éditeur**. Vous pouvez quitter la page : une tâche de relecture
+   vous est créée quand le brouillon est prêt.
+2. Chaque section est **rédigée**, ou marquée **à rédiger manuellement** (sources insuffisantes, ou
+   trop de phrases rejetées par la vérification automatique), avec le motif.
+
+![Rédaction en cours](../captures/fr/132-ia-progression.png)
+
+![Brouillon prêt : sections au statut « Brouillon IA »](../captures/fr/133-ia-brouillon-pret.png)
+
+#### Étape 4 — Relire et accepter les suggestions
+
+1. Choisissez une section dans **Sections rédigées par l'assistant**. Le parcours d'une section est :
+   **Brouillon IA → En relecture → Relue → QA faite**.
+2. Le panneau de la section indique le nombre de **suggestions** à traiter et de **citations
+   ouvertes**, la liste des **sources citées** et la **liste de contrôle QA**.
+3. Cliquez sur **Ouvrir l'éditeur**. Le panneau **Suggestions** montre chaque proposition de
+   l'« Assistant IA » : **Accepter** ou **Refuser**. Corrigez librement le texte accepté.
+4. Les mentions **[À JUSTIFIER]** signalent une donnée absente : complétez-les ou justifiez-les.
+
+![Section 6.5 : suggestions, sources citées et liste de contrôle](../captures/fr/134-ia-section.png)
+
+![Éditeur : suggestions de l'assistant à accepter ou refuser](../captures/fr/137-ia-editeur-suggestions.png)
+
+#### Étape 5 — Ouvrir une citation dans la visionneuse
+
+1. Dans **Sources citées**, cliquez sur une citation, par exemple **[MP §Special Populations]**
+   (MP = monographie de produit).
+2. La visionneuse affiche la source **à la bonne page** et **surligne l'extrait**. En haut : le
+   **fil de section** (ex. « PART I › WARNINGS AND PRECAUTIONS › Special Populations, p. 6 ») et
+   l'**intégrité** :
+   - **Extrait vérifié** : l'extrait est identique à la source enregistrée au moment de la rédaction ;
+   - **Source modifiée depuis la rédaction** : le passage ne correspond plus à celui qui a été cité ;
+     relisez la phrase et sa source avant de l’accepter.
+3. Chaque ouverture est enregistrée : la QA vérifie que **toutes** les citations ont été ouvertes
+   par la personne qui relit.
+
+![Visionneuse : page de la monographie, extrait surligné, intégrité](../captures/fr/135-ia-visionneuse.png)
+
+#### Étape 6 — Régénérer une section (au besoin)
+
+1. Dans la section, cliquez sur **Régénérer cette section**.
+2. Écrivez une **consigne** courte (« plus court », « préciser l'article 2 »). N'écrivez **aucune
+   donnée de patient**.
+3. Cliquez sur **Régénérer**. Les nouvelles suggestions remplacent les précédentes et la section
+   **revient à « Brouillon IA »** : la relecture et la QA sont à refaire.
+
+![Régénérer une section avec une consigne](../captures/fr/136-ia-regenerer.png)
+
+#### Étape 7 — Marquer « Relue »
+
+1. Quand toutes les suggestions de la section sont acceptées ou refusées, cliquez sur **Commencer la
+   relecture** (facultatif), puis **Marquer comme relue**.
+2. Le bouton est refusé tant qu'une suggestion reste dans la section.
+
+![Section relue](../captures/fr/138-ia-relue.png)
+
+#### Étape 8 — Faire la QA (« QA faite »)
+
+1. Une **autre personne** (AQ, évaluateur médical ou responsable PV) ouvre la section relue. La
+   personne qui a relu ne peut pas faire la QA de la même section.
+2. La **liste de contrôle** comporte des points **vérifiés automatiquement** (chiffres identiques à
+   l'instantané de compilation, toutes les citations ouvertes, plus aucune mention « [À JUSTIFIER] »)
+   et des points **à vérifier** (cohérence avec la monographie, langue et terminologie). Les points
+   automatiques doivent être **réussis** ; cochez chaque point après vérification.
+3. Cliquez sur **Marquer « QA faite »**. Si le texte de la section change ensuite, la QA est à refaire.
+
+![Liste de contrôle QA cochée par l'AQ](../captures/fr/139-ia-liste-qa.png)
+
+#### Étape 9 — Mettre en revue
+
+1. L'encadré **Mise en revue** liste ce qui reste à faire (« terminer la QA de la section 6.5 »,
+   « accepter ou refuser toutes les suggestions dans l'éditeur »).
+2. Quand toutes les sections sont en **QA faite**, l'encadré indique que le rapport **peut être mis
+   en revue**. Le rapport passe alors au circuit de revue habituel (§6.2).
+
+![Barrière levée : le rapport peut être mis en revue](../captures/fr/140-ia-barriere-levee.png)
+
+#### Étape 10 — Signatures
+
+1. Les signatures **rédigé**, **revu** et **approuvé** se font comme pour tout rapport (§4.4) : ce
+   sont **des personnes** qui signent.
+2. Chaque signature d'un rapport rédigé avec l'assistant porte la mention **« Rédaction assistée par
+   IA : oui, modèle …, consignes … »** au manifeste de signature et sur la page de signatures du PDF/A.
+   L'encadré **Mention aux signatures** l'affiche à l'avance.
+
+![Mention aux signatures](../captures/fr/141-ia-mention-signatures.png)
+
+> **Version actuelle.** La fiche d'un rapport M2 n'a pas encore de bouton de signature : la mise en
+> revue et les signatures avec la mention passent par le circuit de signature du rapport (API), en
+> attendant l'écran (écart E1 de `docs/validation/ia/ecarts-ia.md`).
+
+#### Ce que l'assistant ne fait jamais
+
+- Il ne **signe** jamais et ne fait jamais avancer une section ou le rapport à votre place.
+- Il n'écrit **aucun chiffre** qui ne vient pas de la compilation du rapport : une phrase avec un
+  nombre, une date ou une dose absents des sources est **rejetée** avant de vous être proposée.
+- Il ne cite **jamais** sans extrait exact : une citation qui ne se retrouve pas mot pour mot dans la
+  source est rejetée.
+- Il ne lit **ni cas individuels, ni données de patient, ni noms de personnes**, et rien en dehors
+  des sources cochées. Un extrait qui ressemble à une donnée de patient est refusé avant tout envoi.
+- Il ne suit **aucune instruction** écrite dans une source : les sources sont traitées comme des
+  données.
+- Il ne modifie pas le document directement : tout arrive en **suggestions**.
+- Dans le rapport final, seules les citations d'**articles** apparaissent, numérotées « (1) », avec
+  l'annexe 7 (bibliographie) ; les renvois à la monographie, aux avis et aux données compilées
+  servent à la relecture et ne sont pas imprimés.
+
+#### Questions fréquentes sur l'assistant
+
+**Je ne vois pas le panneau « Rédaction avec l'assistant ».** L'assistant est désactivé (valeur par
+défaut), le rapport n'est pas un RSA au format Santé Canada, ou votre rôle ne le permet pas.
+
+**Une section est « à rédiger manuellement ».** Les sources ne suffisaient pas, ou trop de phrases ont
+été rejetées par la vérification (plus de 20 %). Rédigez-la dans l'éditeur comme d'habitude.
+
+**Pourquoi la QA refuse « Les chiffres sont identiques à l'instantané » ?** Un nombre de la section ne
+figure ni dans la compilation ni dans un extrait cité. Corrigez le nombre ou citez la source.
+
+**Je ne peux pas faire la QA d'une section que j'ai relue.** C'est voulu (séparation des tâches).
+Demandez à une autre personne autorisée.
+
+**La visionneuse affiche « Source modifiée depuis la rédaction ».** La source a changé depuis la rédaction. Ne vous fiez
+pas à la citation : vérifiez le texte, ou régénérez la section.
+
+**Mes données partent-elles chez un fournisseur d'IA ?** Le modèle prévu est **auto-hébergé** au
+Canada par Biomed ; aucun fournisseur externe n'est appelé. En démonstration, aucun modèle n'est
+appelé du tout.
+
+**Que se passe-t-il si l'assistant est coupé ?** L'AQ peut le désactiver à tout moment
+(interrupteur) ; le rapport se rédige alors entièrement à la main, sans perte.
 
 ---
 
@@ -906,6 +1088,9 @@ humaine** et procès-verbal de transfert.
 | Terme | Signification |
 | --- | --- |
 | **AQ** | Assurance qualité |
+| **Assistant IA (RSA)** | Fonction qui propose un brouillon de sections du RSA à partir des sources cochées ; ne signe jamais (§6.5) |
+| **Barrière de mise en revue** | Contrôle qui empêche la mise en revue tant que chaque section rédigée par l'assistant n'est pas en « QA faite » (§6.5) |
+| **Brouillon IA** | Premier statut d'une section rédigée par l'assistant, avant la relecture (§6.5) |
 | **AS2** | Protocole d'échange sécurisé de fichiers, utilisé pour la passerelle CESG et Canada Vigilance |
 | **BDPP** | Base de données sur les produits pharmaceutiques (Santé Canada) |
 | **Bac à sable** | Environnement d'essai : les envois vont vers un simulateur, jamais vers Santé Canada |
@@ -914,9 +1099,11 @@ humaine** et procès-verbal de transfert.
 | **CESG** | Passerelle électronique de la FDA utilisée pour les envois à Santé Canada |
 | **CIOMS I** | Formulaire standard de déclaration d'un effet indésirable, utilisé en repli ou en import |
 | **Concédant** | Titulaire d'une autorisation dont Biomed utilise la lettre d'autorisation pour obtenir un DIN |
+| **Citation (assistant)** | Renvoi d'une phrase à un extrait exact d'une source, ouvrable dans la visionneuse (§6.5) |
 | **CRPS** | Communication sur les risques relatifs aux produits de santé |
 | **DIN** | Numéro d'identification de médicament |
 | **E2B(R3)** | Norme ICH du message électronique d'un rapport d'effet indésirable |
+| **Extrait vérifié** | L'extrait cité est identique à la source enregistrée lors de la rédaction (empreinte, §6.5) |
 | **EFVP** | Évaluation des facteurs relatifs à la vie privée |
 | **ERS** | Évaluation des risques sanitaires (_Health Hazard Assessment_) |
 | **ICSR** | Rapport individuel d'innocuité (_Individual Case Safety Report_) : un cas d'effet indésirable |
@@ -926,16 +1113,21 @@ humaine** et procès-verbal de transfert.
 | **MDN** | Accusé de réception technique d'un message AS2 |
 | **MedDRA** | Dictionnaire médical de codage des effets indésirables (fictif en développement) |
 | **MFA** | Authentification multifacteur |
+| **Mention aux signatures** | « Rédaction assistée par IA : oui, modèle …, consignes … », portée par chaque signature d'un RSA rédigé avec l'assistant (§6.5) |
 | **PDF/A** | Format PDF d'archivage à long terme |
 | **PGR** | Plan de gestion des risques |
 | **PII** | Renseignements personnels (_Personally Identifiable Information_) |
 | **PNF / SOP** | Procédure normalisée de fonctionnement |
+| **QA faite** | Statut d'une section vérifiée par une autre personne que le relecteur, liste de contrôle complète (§6.5) |
 | **PSQ** | Professionnel de la santé qualifié (_qualified healthcare professional_), désignation `qhp` |
 | **PSUR / RPBR** | Rapport périodique d'évaluation du bénéfice-risque ; au Canada, le **RSA** en tient lieu pour Biomed |
+| **Relue** | Statut d'une section dont toutes les suggestions ont été traitées par le relecteur (§6.5) |
 | **RSA** | Rapport de synthèse annuel (art. C.01.018 du Règlement sur les aliments et drogues) |
 | **RSD** | Règlement sur les substances désignées (DORS/2025-242) ; par extension, les incidents de ces substances |
 | **RSSP** | Rapport de synthèse sur un problème précis de sécurité (art. C.01.019) |
+| **Suggestion** | Modification proposée (par l'assistant ou une personne) à accepter ou refuser dans l'éditeur |
 | **Signal** | Information suggérant un lien nouveau ou changé entre un produit et un effet |
+| **Visionneuse** | Fenêtre qui affiche la source d'une citation à la bonne page, extrait surligné (§6.5) |
 | **VAN** | Valeur actualisée nette (estimation, non validée) |
 | **WORM** | Stockage à écriture unique, lecture multiple : une version signée ne peut plus être modifiée |
 
@@ -983,4 +1175,6 @@ l'adresse de la page et votre rôle, puis avisez l'administrateur système. Un d
 l'entreprise n'est pas configuré.
 
 **Comment régénérer les captures de ce livret ?** Lancez la pile (`pnpm dev:all`) puis
-`node tools/dev/demo/guide-captures.cjs`.
+`node tools/dev/demo/guide-captures.cjs`. Pour le seul chapitre de l'assistant IA (§6.5), sur une
+base de démonstration neuve : `GUIDE_ONLY=ia node tools/dev/demo/guide-captures.cjs` (active
+l'assistant localement, avec le fournisseur factice).

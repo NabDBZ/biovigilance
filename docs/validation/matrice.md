@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8, IA — **366 REQ** (338 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 338 / 338 (100.0 %)** ; par un test exécutable : 338 / 338 (100.0 %).
 - Tous REQ : couverts 360, en échec 0, Gherkin seul 0, non couverts 6 (dont 0 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1401.
+- Tests citant au moins un REQ : 1403.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -43,7 +43,7 @@ Aucun.
 | REQ-IA-007 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
 | REQ-IA-008 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
 | REQ-IA-009 | confirmé    | couvert         | 9 (8 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-010 | confirmé    | couvert         | 6 (5 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
+| REQ-IA-010 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
 | REQ-IA-011 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
 | REQ-IA-012 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
 | REQ-IA-013 | confirmé    | couvert         | 8 (8 exéc.)   | e2e, unit             | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |

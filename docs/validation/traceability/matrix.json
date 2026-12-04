@@ -814,6 +814,12 @@
       "derogation": null,
       "tests": [
         {
+          "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-010 la QA est faite par le rôle qa seul (m2.ai_draft.qa et lecture, sans m2.ai_draft.review) ; la route n’exige que la lecture",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-010 séparation des tâches : la personne qui a marqué « Relue » ne peut pas marquer « QA faite »",
           "type": "unit",
           "executable": true,
@@ -845,6 +851,12 @@
         },
         {
           "key": "apps/web/tests/unit/m2-ai-review-panel.test.tsx::it::REQ-IA-010 séparation des tâches : le relecteur ne voit pas « QA faite » et en est informé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/contracts/test/ai/review-api.test.ts::it::REQ-IA-010 : le rôle qa (m2.ai_draft.qa seulement) atteint la route de statut ; la transition porte la permission",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -17878,6 +17890,15 @@
       "reqCodes": ["REQ-IA-009"]
     },
     {
+      "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-010 la QA est faite par le rôle qa seul (m2.ai_draft.qa et lecture, sans m2.ai_draft.review) ; la route n’exige que la lecture",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/src/ai/review/review.service.test.ts",
+      "title": "REQ-IA-010 la QA est faite par le rôle qa seul (m2.ai_draft.qa et lecture, sans m2.ai_draft.review) ; la route n’exige que la lecture",
+      "reqCodes": ["REQ-IA-010"]
+    },
+    {
       "key": "apps/api/src/ai/review/review.service.test.ts::it::REQ-IA-010 séparation des tâches : la personne qui a marqué « Relue » ne peut pas marquer « QA faite »",
       "type": "unit",
       "executable": true,
@@ -27867,6 +27888,15 @@
       "filePath": "packages/contracts/test/ai/ai.test.ts",
       "title": "REQ-IA-006 l’IA ne cible que les sections marquées « IA » (ni 4, ni 5, ni 7.1, ni revue, ni annexes)",
       "reqCodes": ["REQ-IA-006"]
+    },
+    {
+      "key": "packages/contracts/test/ai/review-api.test.ts::it::REQ-IA-010 : le rôle qa (m2.ai_draft.qa seulement) atteint la route de statut ; la transition porte la permission",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/contracts/test/ai/review-api.test.ts",
+      "title": "REQ-IA-010 : le rôle qa (m2.ai_draft.qa seulement) atteint la route de statut ; la transition porte la permission",
+      "reqCodes": ["REQ-IA-010"]
     },
     {
       "key": "packages/contracts/test/m1/manifest.test.ts::it::descripteurs de validité et entrées du triage (REQ-M1-006, REQ-M1-011, REQ-M1-025)",

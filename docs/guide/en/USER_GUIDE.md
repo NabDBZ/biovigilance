@@ -17,6 +17,7 @@ _A step-by-step booklet for people who are not comfortable with computers. Appli
 4. [Documents: create, write, review, sign](#4-documents-create-write-review-sign)
 5. [Individual case safety reports (M1)](#5-individual-case-safety-reports-m1)
 6. [Periodic reports and signals (M2)](#6-periodic-reports-and-signals-m2)
+   - [6.5 AI drafting assistant for the annual summary report (ASR)](#65-ai-drafting-assistant-for-the-annual-summary-report-asr)
 7. [Literature monitoring (M3)](#7-literature-monitoring-m3)
 8. [Recalls, shortages and designated substances (M4)](#8-recalls-shortages-and-designated-substances-m4)
 9. [Registrations (M5)](#9-registrations-m5)
@@ -438,7 +439,8 @@ Report states: **Scheduled → Data locked → Compiled → Drafting → In revi
 pending → Submitted → Acknowledged**.
 
 1. Cases, literature and exposure data are **compiled** automatically (locked data fixes the scope).
-2. The PV specialist **writes** the report in the editor (chapter 4).
+2. The PV specialist **writes** the report in the editor (chapter 4), optionally starting from an
+   AI assistant draft (§6.5).
 3. The medical reviewer and the QHP **sign the review**, the PV head **signs the approval**
    (chapter 4.4). After the PDF/A rendering the report is **Final**.
 4. An ASR is only filed with Health Canada **on request**; filing goes through M6 (§10).
@@ -458,6 +460,180 @@ deadline of **72 hours**.
 ![Foreign authority watch](../captures/en/41-m2-veille-etrangere.png)
 
 ![Inspection package](../captures/en/42-m2-paquet-inspection.png)
+
+### 6.5 AI drafting assistant for the annual summary report (ASR)
+
+**What it is for.** The assistant prepares a **first draft** of some sections of an ASR in the
+Health Canada format, using **only the sources you tick**: the product monograph, article abstracts
+retained by literature monitoring (M3), Health Canada notices and the figures of the report
+**compilation**. Every proposed sentence points to an **exact excerpt** of a source, which you can
+open. Nothing goes into the report without your agreement: the draft arrives as **suggestions** to
+accept or reject.
+
+**Who?**
+
+| Action | Roles |
+| --- | --- |
+| Prepare a draft, regenerate a section | PV specialist, medical reviewer, PV head |
+| Review ("Under review", "Reviewed"), open citations | PV specialist, medical reviewer, PV head |
+| Do QA ("QA done") | QA, medical reviewer, PV head — **never the person who reviewed** |
+| View the panel | The roles above |
+
+**Menu**: **Reports and signals**, then the report (ASR in `hc_asr` format). The **Drafting with the
+assistant** panel only appears when QA has **enabled** the assistant (flag
+`m2.ai.asr_drafting.enabled`, off by default). The report must be **compiled** or **in drafting**.
+
+> **Demonstration.** The screenshots show the fictitious ASR `BIO-ASR-2026-9002` of the fictitious
+> product "Velquorastat", created by `pnpm dev:all`. The assistant is enabled **locally** with a fake
+> provider: **no language model is called**. The real, self-hosted model will only be connected
+> after its qualification (see `docs/validation/ia/`).
+
+![Assistant panel on the report page](../captures/en/130-ia-assistant.png)
+
+#### Step 1 — Prepare a draft
+
+1. Open the report. In **Drafting with the assistant**, click **Prepare a draft with the assistant**.
+2. A **Check the sources the assistant will read** window opens (step 2).
+
+#### Step 2 — Choose the sources
+
+1. The list shows each proposed source and its type (monograph, article abstract, Health Canada
+   notice).
+2. **Untick** any source that must not be used (for example a recall notice unrelated to safety).
+   The counter shows how many sources will be read.
+3. Click **Start drafting**. Only excerpts of the ticked sources are sent; no patient data, no
+   individual case and no person's name is sent.
+
+![Choosing sources: the recall notice is unticked](../captures/en/131-ia-choix-sources.png)
+
+#### Step 3 — Follow progress
+
+1. The state goes from **Waiting to start** to **Drafting in progress**, then **Draft ready: review
+   the suggestions in the editor**. You may leave the page: a review task is created for you when
+   the draft is ready.
+2. Each section is either **drafted** or marked **to be written manually** (not enough sources, or
+   too many sentences rejected by the automatic check), with the reason.
+
+![Drafting in progress](../captures/en/132-ia-progression.png)
+
+![Draft ready: sections in "AI draft" status](../captures/en/133-ia-brouillon-pret.png)
+
+#### Step 4 — Review and accept the suggestions
+
+1. Pick a section under **Sections drafted by the assistant**. A section goes through **AI draft →
+   Under review → Reviewed → QA done**.
+2. The section panel shows how many **suggestions** remain and how many **citations** were opened,
+   the **cited sources** and the **QA checklist**.
+3. Click **Open the editor**. The **Suggestions** panel lists each proposal from the "AI assistant":
+   **Accept** or **Reject**. Edit the accepted text freely.
+4. **[TO BE JUSTIFIED]** marks missing data: complete or justify it.
+
+![Section 6.5: suggestions, cited sources and checklist](../captures/en/134-ia-section.png)
+
+![Editor: assistant suggestions to accept or reject](../captures/en/137-ia-editeur-suggestions.png)
+
+#### Step 5 — Open a citation in the viewer
+
+1. Under the cited sources, click a citation, for example **[PM §Special Populations]**
+   (PM = product monograph).
+2. The viewer shows the source **at the right page** and **highlights the excerpt**. At the top:
+   the **section trail** (e.g. "PART I › WARNINGS AND PRECAUTIONS › Special Populations, p. 6") and
+   the **integrity**:
+   - **Excerpt verified**: the excerpt matches the source recorded at drafting time;
+   - **Source changed since drafting**: the passage no longer matches the one cited; review the
+     sentence and its source before accepting it.
+3. Each opening is recorded: QA checks that **every** citation was opened by the reviewer.
+
+![Viewer: monograph page, highlighted excerpt, integrity](../captures/en/135-ia-visionneuse.png)
+
+#### Step 6 — Regenerate a section (if needed)
+
+1. In the section, click **Regenerate this section**.
+2. Type a short **instruction** ("shorter", "detail article 2"). Do **not** enter any patient data.
+3. Click **Regenerate**. The new suggestions replace the previous ones and the section **goes back
+   to "AI draft"**: review and QA must be done again.
+
+![Regenerating a section with an instruction](../captures/en/136-ia-regenerer.png)
+
+#### Step 7 — Mark "Reviewed"
+
+1. Once every suggestion in the section is accepted or rejected, click **Start review** (optional),
+   then **Mark as reviewed**.
+2. The action is refused while a suggestion remains in the section.
+
+![Reviewed section](../captures/en/138-ia-relue.png)
+
+#### Step 8 — Do QA ("QA done")
+
+1. **Another person** (QA, medical reviewer or PV head) opens the reviewed section. The reviewer
+   cannot do QA of the same section.
+2. The **checklist** has **automatically checked** items (figures match the compilation snapshot,
+   all citations opened, no "[TO BE JUSTIFIED]" left) and items **to check** (consistency with the
+   monograph, language and terminology). Automatic items must **pass**; tick each item once checked.
+3. Click **Mark "QA done"**. If the section text changes afterwards, QA must be done again.
+
+![QA checklist ticked by QA](../captures/en/139-ia-liste-qa.png)
+
+#### Step 9 — Submit for review
+
+1. The **Submission for review** box lists what remains ("finish QA of section 6.5", "accept or
+   reject every suggestion in the editor").
+2. When every section is **QA done**, the box says the report **can be submitted for review**. The
+   report then follows the usual review circuit (§6.2).
+
+![Gate lifted: the report can be submitted for review](../captures/en/140-ia-barriere-levee.png)
+
+#### Step 10 — Signatures
+
+1. The **authored**, **reviewed** and **approved** signatures work as for any report (§4.4): **people**
+   sign.
+2. Every signature of a report drafted with the assistant carries the statement **"AI-assisted
+   drafting: yes, model …, instructions …"** in the signature manifest and on the signature page of
+   the PDF/A. The **Signature disclosure** box shows it in advance.
+
+![Signature disclosure](../captures/en/141-ia-mention-signatures.png)
+
+> **Current version.** The M2 report page has no signature button yet: submission for review and
+> signatures with the statement go through the report signature workflow (API) until the screen is
+> delivered (deviation E1 in `docs/validation/ia/ecarts-ia.md`).
+
+#### What the assistant never does
+
+- It never **signs** and never moves a section or the report forward for you.
+- It writes **no figure** that does not come from the report compilation: a sentence with a number,
+  date or dose missing from the sources is **rejected** before it reaches you.
+- It **never** cites without an exact excerpt: a citation not found word for word in the source is
+  rejected.
+- It reads **no individual case, no patient data and no person's name**, and nothing outside the
+  ticked sources. An excerpt that looks like patient data is refused before anything is sent.
+- It follows **no instruction** written inside a source: sources are treated as data.
+- It never changes the document directly: everything arrives as **suggestions**.
+- In the final report, only **article** citations appear, numbered "(1)", with Appendix 7
+  (bibliography); references to the monograph, notices and compiled data support the review and
+  are not printed.
+
+#### Assistant FAQ
+
+**I do not see the "Drafting with the assistant" panel.** The assistant is off (default), the report
+is not an ASR in Health Canada format, or your role does not allow it.
+
+**A section is "to be written manually".** The sources were not enough, or too many sentences were
+rejected by the check (more than 20%). Write it in the editor as usual.
+
+**Why does QA reject "Figures match the compilation snapshot"?** A number in the section is neither in
+the compilation nor in a cited excerpt. Fix the number or cite the source.
+
+**I cannot do QA of a section I reviewed.** This is intended (segregation of duties). Ask another
+authorized person.
+
+**The viewer shows "Source changed since drafting".** The source changed after drafting. Do not rely
+on the citation: check the text, or regenerate the section.
+
+**Does my data go to an AI vendor?** The planned model is **self-hosted** in Canada by Biomed; no
+external vendor is called. In the demonstration, no model is called at all.
+
+**What if the assistant is switched off?** QA can disable it at any time (kill switch); the report is
+then written fully by hand, with nothing lost.
 
 ---
 
@@ -885,8 +1061,11 @@ personal information, filing suggestions, **human review** and transfer record.
 | Term | Meaning |
 | --- | --- |
 | **ASR / RSA** | Annual summary report (section C.01.018 of the Food and Drug Regulations) |
+| **AI assistant (ASR)** | Feature that proposes a draft of ASR sections from the ticked sources; never signs (§6.5) |
+| **AI draft** | First status of a section drafted by the assistant, before review (§6.5) |
 | **AS2** | Secure file-exchange protocol used for the CESG gateway and Canada Vigilance |
 | **BDPP** | Drug Product Database (Health Canada) |
+| **Citation (assistant)** | Link from a sentence to an exact excerpt of a source, opened in the viewer (§6.5) |
 | **CAI** | Commission d'accès à l'information du Québec |
 | **CAPA** | Corrective and Preventive Action |
 | **CESG** | FDA Electronic Submissions Gateway, used for submissions to Health Canada |
@@ -894,6 +1073,7 @@ personal information, filing suggestions, **human review** and transfer record.
 | **Day 0** | Day Biomed (or its partner) became aware of the event; start of the deadlines |
 | **DIN** | Drug Identification Number |
 | **E2B(R3)** | ICH standard for the electronic adverse-event report message |
+| **Excerpt verified** | The cited excerpt matches the source recorded at drafting time (fingerprint, §6.5) |
 | **ERS / HHA** | Health hazard assessment |
 | **ICSR** | Individual Case Safety Report: one adverse-event case |
 | **IRSR / RSSP** | Issue-related summary report (section C.01.019) |
@@ -904,6 +1084,9 @@ personal information, filing suggestions, **human review** and transfer record.
 | **MedDRA** | Medical dictionary for coding adverse events (fictitious in development) |
 | **MFA** | Multi-factor authentication |
 | **NPV / VAN** | Net present value (estimate, not validated) |
+| **QA done** | Status of a section checked by someone other than the reviewer, full checklist (§6.5) |
+| **Review gate** | Check that blocks submission for review until every assistant-drafted section is "QA done" (§6.5) |
+| **Reviewed** | Status of a section whose suggestions have all been handled by the reviewer (§6.5) |
 | **PDF/A** | PDF format for long-term archiving |
 | **PGR / RMP** | Risk management plan |
 | **PII** | Personally identifiable information |
@@ -913,8 +1096,11 @@ personal information, filing suggestions, **human review** and transfer record.
 | **PSUR / PBRER (RPBR)** | Periodic benefit-risk evaluation report; in Canada, Biomed's **ASR** takes its place |
 | **RSD / CDSR** | Designated Substances Regulations (SOR/2025-242); by extension, incidents involving those substances |
 | **Sandbox** | Test environment: transmissions go to a simulator, never to Health Canada |
+| **Signature disclosure** | "AI-assisted drafting: yes, model …, instructions …", carried by each signature of an ASR drafted with the assistant (§6.5) |
 | **Signal** | Information suggesting a new or changed link between a product and an event |
 | **CRPS** | Risk communication about health products |
+| **Suggestion** | Change proposed (by the assistant or a person) to accept or reject in the editor |
+| **Viewer** | Window that shows a citation's source at the right page, excerpt highlighted (§6.5) |
 | **WORM** | Write-once, read-many storage: a signed version can no longer be changed |
 
 ---
@@ -959,4 +1145,6 @@ and your role, then tell the system administrator. A known defect: the **Submiss
 contacts** page shows this error in this version until the company profile is configured.
 
 **How do I regenerate this booklet's screenshots?** Start the stack (`pnpm dev:all`), then run
-`node tools/dev/demo/guide-captures.cjs`.
+`node tools/dev/demo/guide-captures.cjs`. For the AI assistant chapter only (§6.5), on a fresh
+demonstration database: `GUIDE_ONLY=ia node tools/dev/demo/guide-captures.cjs` (enables the
+assistant locally, with the fake provider).
