@@ -11,6 +11,9 @@
   `m2.ai_draft_review`, port `DraftSink` : `DocumentDraftSink` (L5 : `applyAiDraft` puis
   `applyBibliography`, enregistrement par `DocumentRepository.updateContent` avec révision et
   audit ; injection auditée `ai_draft.injected` ou `ai_draft.sink_failed`), no-op sans dépôt.
+  Compte de service sans droit documentaire général : contexte restreint à l'injection
+  (`core.document.read|edit`, demandeur en `onBehalfOf`), rapport `compiled|drafting`, document
+  lié au rapport, suggestions « Assistant IA » seulement (`assertAiSuggestionsOnly`).
 - Routes `POST|GET /api/v1/m2/reports/{id}/ai-drafts`, `GET …/{runId}`,
   `POST …/sections/{sectionId}/regenerate` et `POST /api/v1/m2/ai-drafts/process` (service).
 - `app.module.ts` : montage de `AiDraftingModule` (comme L3).

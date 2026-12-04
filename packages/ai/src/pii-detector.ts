@@ -36,26 +36,42 @@ export interface PiiFinding {
 /** Après « âgé de N », ce qui marque une population (plage, comparaison) plutôt qu'un patient. */
 const POPULATION_TAIL = String.raw`(?!\s*(?:to|-|–|à|and|or|et|ou|\+|<|>|years?\s+(?:and|or)\s+(?:older|over|above|younger|under)|ans\s+(?:et|ou)\s+(?:plus|moins)))`;
 
+/** Hors lettre (y compris accentuée) : `\b` ne connaît pas les lettres accentuées. */
+const NL_BEFORE = String.raw`(?<![A-Za-zÀ-ÿ])`;
+const NL_AFTER = String.raw`(?![A-Za-zÀ-ÿ])`;
+/**
+ * Personne **au singulier** (FR) : les pluriels (« patients de 65 ans et plus », « adultes de 18
+ * à 64 ans ») désignent une population et ne sont pas visés.
+ */
+const FR_PERSON = String.raw`(?:patiente?|homme|femme|enfant|nourrisson|b[ée]b[ée]|adolescente?|gar[çc]on|fillette|fille|sujet|individu)`;
+
 const PATTERNS: readonly { kind: PiiFindingKind; re: RegExp }[] = [
-  // « 45-year-old », « 3-month-old », « 45 year old »
-  { kind: 'age', re: /\b\d{1,3}[- ](?:year|month|week|day)s?[- ]old\b/i },
-  // « aged 45 », « âgée de 45 ans » (hors plages « aged 18 to 65 »)
+  // « 45-year-old », « 3-month-old », « 45 year old », « 60-yr-old »
+  {
+    kind: 'age',
+    re: /\b\d{1,3}[- ](?:years?|months?|weeks?|days?|yrs?|mos?|wks?)[- ]old\b/i,
+  },
+  // « aged 45 », « âgée de 45 ans », « agee de 45 ans » (hors plages « aged 18 to 65 »)
   {
     kind: 'age',
     re: new RegExp(
-      String.raw`(?<![A-Za-zÀ-ÿ])(?:aged|âgée?s?\s+de)\s+\d{1,3}(?!\d)${POPULATION_TAIL}`,
-      'i',
+      String.raw`${NL_BEFORE}(?:aged|[âa]g[ée]e?s?\s+de)\s+\d{1,3}(?!\d)${POPULATION_TAIL}`,
+      'iu',
     ),
   },
-  // « un patient de 45 ans », « une femme de 72 ans »
+  // « la patiente de 45 ans », « un patient âgé de 72 ans », « nourrisson de 3 mois »,
+  // « garcon de 12 ans » : personne au singulier, avec ou sans article, avec ou sans accent.
   {
     kind: 'age',
-    re: /\b(?:un|une)\s+(?:patient|patiente|homme|femme|enfant|nourrisson|adolescente?|garçon|fille)\s+de\s+\d{1,3}\s+(?:ans|mois|semaines|jours)\b/i,
+    re: new RegExp(
+      String.raw`${NL_BEFORE}${FR_PERSON}${NL_AFTER}\s*,?\s+(?:[âa]g[ée]e?\s+)?de\s+\d{1,3}\s+(?:ans?|mois|semaines?|jours?)${NL_AFTER}(?!\s+(?:et|ou)\s+(?:plus|moins))`,
+      'iu',
+    ),
   },
   // « age: 45 », « âge = 45 »
   { kind: 'age', re: /\b(?:age|âge)\s*[:=]\s*\d{1,3}\b/i },
-  // « 45 y/o », « 45yo », « M/45 », « 45/F »
-  { kind: 'age', re: /\b\d{1,3}\s?y\/?o\b/i },
+  // « 45 y/o », « 45yo », « 45 y.o. », « M/45 », « 45/F »
+  { kind: 'age', re: /\b\d{1,3}\s?(?:y\/o|y\.\s?o\.?|yo)(?![A-Za-z])/i },
   { kind: 'age', re: /\b[MF]\s?\/\s?\d{1,3}\b|\b\d{1,3}\s?\/\s?[MF]\b/ },
   // « patient J.D. », « Patient JD », « case A.B. », « sujet K.L. »
   {

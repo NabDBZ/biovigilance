@@ -74,13 +74,9 @@ export function aiDraftServiceContext(accountId: string): RequestContext {
       kind: 'service',
       id: accountId as UUID,
       roles: ['svc_m2_safety'],
-      // Lecture et écriture du brouillon du rapport (injection, lot L5).
-      permissions: new Set([
-        ai.AI_DRAFT_REQUEST_PERMISSION,
-        'core.task.create',
-        'core.document.read',
-        'core.document.edit',
-      ]),
+      // Aucun droit documentaire général : l'injection reçoit un contexte restreint
+      // (`DocumentDraftSink`, rapport de l'exécution, suggestions IA seulement).
+      permissions: new Set([ai.AI_DRAFT_REQUEST_PERMISSION, 'core.task.create']),
     },
     locale: 'fr',
     correlationId: `svc:ai_draft:${Date.now().toString(36)}`,

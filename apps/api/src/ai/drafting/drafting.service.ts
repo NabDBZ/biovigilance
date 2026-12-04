@@ -331,7 +331,13 @@ export class AiDraftingService {
       const run = await this.deps.store.claim(this.deps.platform.clock.now());
       if (!run) break;
       counts.claimed += 1;
-      const done = await this.execute(this.deps.serviceContext(), run);
+      // Le compte de service agit pour le demandeur : il est l'initiateur de tous les audits.
+      const svc = this.deps.serviceContext();
+      const onBehalf: RequestContext = {
+        ...svc,
+        actor: { ...svc.actor, onBehalfOf: run.requestedBy as UUID },
+      };
+      const done = await this.execute(onBehalf, run);
       counts[done.state === 'completed' ? 'completed' : 'failed'] += 1;
       for (const s of await this.deps.store.sections(done.id)) {
         if (s.state === 'generated') counts.generated += 1;
@@ -610,6 +616,7 @@ export class AiDraftingService {
           passages: pkg.sinkPassages,
           aggregates: pkg.sinkAggregates,
           items: checked.package.items,
+          requestedBy: s.run.requestedBy,
           regeneration: s.run.kind === 'regenerate',
         });
         event = r.applied

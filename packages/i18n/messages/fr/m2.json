@@ -185,7 +185,8 @@
     "ai_service_account_only": "Réservé au compte de service du travailleur.",
     "ai_selection_config_invalid": "Configuration de la sélection des passages invalide.",
     "ai_prompt_missing": "Consignes de section introuvables pour cette langue.",
-    "ai_document_missing": "Le rapport n’a pas de document de travail : impossible d’y injecter le brouillon de l’assistant."
+    "ai_document_missing": "Le rapport n’a pas de document de travail : impossible d’y injecter le brouillon de l’assistant.",
+    "ai_injection_forbidden": "Écriture refusée : l’assistant ne peut ajouter que ses suggestions au brouillon d’un rapport compilé ou en rédaction."
   },
   "common": {
     "loading": "Chargement…",

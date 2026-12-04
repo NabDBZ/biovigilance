@@ -136,6 +136,8 @@ export interface DraftSinkInput {
    * paramètre `passages` de `applyAiDraft` (L5). Jamais persistés par le pipeline.
    */
   items: AiInputItem[];
+  /** Demandeur de l'exécution : initiateur des écritures faites par le compte de service. */
+  requestedBy: string;
   /** Vrai pour une régénération : les suggestions IA non traitées de la section sont remplacées. */
   regeneration: boolean;
 }

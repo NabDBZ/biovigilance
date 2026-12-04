@@ -43,11 +43,17 @@ rubrique RSA sur le résultat, ou un service public `listAsrRelevantArticles(sub
 `m3_article_outcome` en lecture seule (prolonge la dette 2 de `2026-12-04-ia-l3-sources.md`).
 **Demande M5** : exposer la date de publication dans `getPublicNotice(ref)`.
 
-## Faille signalée au lot L2 : détecteur de PII
+## Faille du détecteur de PII (corrigée par L4, demande de l'orchestrateur)
 
-`detectPiiKinds` repère « une patiente de 45 ans » mais pas « la patiente de 45 ans ». L4 exclut
-déjà tout passage où le détecteur trouve quelque chose ; la garde sortante reste la seule barrière.
-**Demande** : étendre le motif âge + sexe aux articles définis (FR et EN).
+`detectPiiKinds` ne repérait pas « la patiente de 45 ans ». Corrigé dans `packages/ai` : personne
+au singulier avec ou sans article, « âgé(e) », sans accent, majuscules ; anglais « y.o. », « yr-old ».
+
+## Décisions de l'orchestrateur (2026-12-04)
+
+- Écarts 1 à 3 : acceptés.
+- `core.document.edit` du compte de service : accepté sous condition, appliquée dans le code
+  (contexte restreint à l'injection, rapport `compiled|drafting`, document lié au rapport,
+  suggestions « Assistant IA » seulement, demandeur initiateur de l'audit).
 
 ## Limites connues
 
