@@ -175,7 +175,18 @@
     "ai_passage_not_found": "Passage not found.",
     "ai_source_type_not_allowed": "This source type is not allowed for the AI assistant.",
     "ai_passage_offsets_mismatch": "The passage offsets do not match its text.",
-    "ai_notice_labels_missing": "Notice labels are missing from the configuration."
+    "ai_notice_labels_missing": "Notice labels are missing from the configuration.",
+    "ai_report_not_found": "Report not found.",
+    "ai_report_format_not_allowed": "The assistant only drafts Health Canada annual summary reports (hc_asr).",
+    "ai_report_status_not_allowed": "The assistant is only available for a compiled report or a report being drafted.",
+    "ai_snapshot_missing": "No compilation snapshot for this report.",
+    "ai_run_in_progress": "An assistant draft is already in progress for this report.",
+    "ai_run_not_found": "Assistant run not found.",
+    "ai_service_account_only": "Reserved for the worker service account.",
+    "ai_selection_config_invalid": "Invalid passage selection configuration.",
+    "ai_prompt_missing": "Section instructions not found for this language.",
+    "ai_document_missing": "The report has no working document: the assistant draft cannot be inserted.",
+    "ai_injection_forbidden": "Write refused: the assistant may only add its suggestions to the draft of a compiled or drafting report."
   },
   "common": {
     "loading": "Loading…",
@@ -471,7 +482,9 @@
     }
   },
   "entities": {
-    "ai_source_document": "AI assistant source"
+    "ai_source_document": "AI assistant source",
+    "ai_draft_run": "AI assistant run",
+    "ai_draft_section": "Section drafted by the AI assistant"
   },
   "ai_draft": {
     "assistant_name": "AI Assistant",

@@ -22,6 +22,7 @@ import { M2_FEATURE_FLAGS, M2_PERMISSIONS } from './permissions.js';
 import { AI_DRAFT_PERMISSIONS, AI_DRAFT_TASK_TYPES } from '../ai/permissions.js';
 import { AI_FEATURE_FLAGS, AI_SETTINGS } from '../ai/config.js';
 import { AI_SOURCE_ENTITY_TYPES } from '../ai/sources.js';
+import { AI_DRAFT_ENTITY_TYPES } from '../ai/drafting-api.js';
 
 /** Plage de version des contrats attendue par M2. */
 export const M2_CONTRACTS_VERSION = '^0.3.0';
@@ -140,7 +141,7 @@ export const M2_MANIFEST: BiovigilModuleManifest = defineManifest({
     labelKey: p.labelKey,
     defaultRoles: [...p.defaultRoles],
   })),
-  entityTypes: [...M2_ENTITY_TYPES, ...AI_SOURCE_ENTITY_TYPES],
+  entityTypes: [...M2_ENTITY_TYPES, ...AI_SOURCE_ENTITY_TYPES, ...AI_DRAFT_ENTITY_TYPES],
   deadlineRules: [...M2_DEADLINE_RULES],
   events: [...M2_EVENTS],
   subscriptions: [...M2_SUBSCRIPTIONS],

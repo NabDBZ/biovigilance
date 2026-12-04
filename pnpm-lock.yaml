@@ -46,6 +46,9 @@ importers:
       '@asteasolutions/zod-to-openapi':
         specifier: 9.1.0
         version: 9.1.0(zod@4.6.7)
+      '@biovigil/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
       '@biovigil/audit':
         specifier: workspace:*
         version: link:../../packages/audit

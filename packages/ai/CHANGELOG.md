@@ -2,6 +2,13 @@
 
 Rédaction assistée par IA du RSA (`docs/specs/ia/IA-01_redaction_assistee_RSA.md`).
 
+## Non publié — [IA] IA-01 L4 : détecteur de PII (âge d'un patient)
+
+- Formulations françaises au singulier, avec ou sans article, avec ou sans accent, en majuscules :
+  « la patiente de 45 ans », « un patient âgé de 72 ans », « nourrisson de 3 mois », « garcon de
+  12 ans » ; anglais : « 60 y.o. », « 60-yr-old ». Les populations (« patients de 65 ans et plus »,
+  « adultes de 18 à 64 ans ») ne sont pas signalées.
+
 ## Non publié — IA L2 (2026-12-04)
 
 - `LlmProvider` (`generate({system, messages, schema, maxOutputTokens}) → {output, usage, modelId, latencyMs}`).

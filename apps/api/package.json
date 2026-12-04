@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "9.1.0",
+    "@biovigil/ai": "workspace:*",
     "@biovigil/audit": "workspace:*",
     "@biovigil/config": "workspace:*",
     "@biovigil/contracts": "workspace:*",

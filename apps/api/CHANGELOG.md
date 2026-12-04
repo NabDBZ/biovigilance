@@ -1,5 +1,23 @@
 # Changelog — @biovigil/api
 
+## Non publié — [IA] IA-01 L4 pipeline de génération (2026-12-04)
+
+- `ai/drafting/` : sélection des passages par section (règles puis FTS `biovigil_fr|en`,
+  configuration `config/drafting.config.ts` validée), paquet d'entrée (consignes versionnées
+  `asr-hc-v1` FR/EN, passages numérotés, agrégats sans PII de l'instantané en liste blanche) passé
+  par `OutboundGuard`, appel du `LlmProvider` configuré (FakeProvider en test), vérificateur
+  déterministe (citation, citation exacte, passage du paquet, nombres, dates et doses soutenus ;
+  seuil `m2.ai.*` ⇒ `manual_required`), persistance par empreintes, audit de chaque étape, tâche
+  `m2.ai_draft_review`, port `DraftSink` : `DocumentDraftSink` (L5 : `applyAiDraft` puis
+  `applyBibliography`, enregistrement par `DocumentRepository.updateContent` avec révision et
+  audit ; injection auditée `ai_draft.injected` ou `ai_draft.sink_failed`), no-op sans dépôt.
+  Compte de service sans droit documentaire général : contexte restreint à l'injection
+  (`core.document.read|edit`, demandeur en `onBehalfOf`), rapport `compiled|drafting`, document
+  lié au rapport, suggestions « Assistant IA » seulement (`assertAiSuggestionsOnly`).
+- Routes `POST|GET /api/v1/m2/reports/{id}/ai-drafts`, `GET …/{runId}`,
+  `POST …/sections/{sectionId}/regenerate` et `POST /api/v1/m2/ai-drafts/process` (service).
+- `app.module.ts` : montage de `AiDraftingModule` (comme L3).
+
 ## Non publié — [IA] IA-01 L3 sources et passages (2026-12-04)
 
 - `ai/sources/` : extraction PDF → texte par page avec lignes et décalages (`pdfjs-dist` 6.5.438,
