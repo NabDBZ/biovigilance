@@ -140,6 +140,42 @@ describe('courriels', () => {
   });
 });
 
+describe('courriels : encodages', () => {
+  it('quoted-printable, mot encodé Q, HTML seul débalisé, pièce jointe sans nom, en-têtes absents', () => {
+    const eml = [
+      'Subject: =?utf-8?Q?Proc=C3=A9dure_fictive?=',
+      'Content-Type: multipart/alternative; boundary=ALT',
+      '',
+      '--ALT',
+      'Content-Type: text/html; charset=utf-8',
+      'Content-Transfer-Encoding: quoted-printable',
+      '',
+      '<p>Texte HTML =C3=A9crit sur une ligne co=',
+      'up=C3=A9e</p>',
+      '--ALT',
+      'Content-Type: application/octet-stream',
+      'Content-Disposition: attachment',
+      '',
+      'données',
+      '--ALT--',
+      '',
+    ].join('\r\n');
+    const mail = parseEml(new TextEncoder().encode(eml));
+    expect(mail.subject).toBe('Procédure fictive');
+    expect(mail.from).toBe('');
+    expect(mail.date).toBeUndefined();
+    expect(mail.text).toBe('Texte HTML écrit sur une ligne coupée');
+    expect(mail.attachments).toEqual([
+      expect.objectContaining({ filename: 'piece-jointe', mime: 'application/octet-stream' }),
+    ]);
+  });
+
+  it('message simple sans en-tête de type : corps en texte brut', () => {
+    const mail = parseEml(new TextEncoder().encode('From: a@exemple.test\n\nCorps fictif.'));
+    expect(mail).toMatchObject({ from: 'a@exemple.test', text: 'Corps fictif.', attachments: [] });
+  });
+});
+
 describe('revue', () => {
   it('REQ-M0-060 : PII suspectées (date de naissance, mention patient) ; suggestions DIN et produit', () => {
     expect(piiHeuristics('Patient synthétique né le 1980-01-01').reasons).toEqual([
