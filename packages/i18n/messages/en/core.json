@@ -227,6 +227,7 @@
       "watermark": "DRAFT — NOT APPROVED"
     },
     "errors": {
+      "invalidCitation": "A citation in the document does not match any recorded passage, or its fingerprint does not match.",
       "invalidContent": "The document content is not a valid TipTap document.",
       "unsupportedNode": "The document contains an element that the DOCX export cannot render.",
       "unresolvedMergeField": "A merge field is not resolved in the version snapshot.",

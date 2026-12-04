@@ -39,7 +39,12 @@ import {
 import { collectMergeFieldKeys } from '../merge/keys.js';
 import type { MergeFieldRegistry } from '../merge/registry.js';
 import type { MergeSnapshot } from '../render/docx/merge-values.js';
-import { countSuggestions, parseTiptapContent } from '../repository/content.js';
+import {
+  countSuggestions,
+  parseTiptapContent,
+  prismaCitedPassageLookup,
+  verifyCitationPassages,
+} from '../repository/content.js';
 import {
   DOCUMENT_VERSION_ENTITY_TYPE,
   SIGNATURE_STEP_ENTITY_TYPE,
@@ -288,6 +293,8 @@ export class DocumentLifecycle {
           count: suggestions,
         });
       }
+      // Citations (IA-01 L5) : contrôle repris au gel, y compris pour un brouillon collaboratif.
+      await verifyCitationPassages(doc, prismaCitedPassageLookup(this.repo.prisma));
       const keys = collectMergeFieldKeys(doc);
       if (keys.length > 0) {
         if (!this.deps.merge) {

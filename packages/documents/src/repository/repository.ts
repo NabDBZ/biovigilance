@@ -48,7 +48,9 @@ import {
   canonicalJson,
   parseTiptapContent,
   plainText,
+  prismaCitedPassageLookup,
   sha256Hex,
+  verifyCitationPassages,
 } from './content.js';
 import { DOCUMENT_ENTITY_TYPE, DOCUMENT_VERSION_ENTITY_TYPE } from './entity-types.js';
 import {
@@ -761,7 +763,10 @@ export class DocumentRepository {
     if (version.contentFormat !== 'tiptap_json') {
       throw new BiovigilError('VALIDATION', 'core.documents.errors.binaryContent');
     }
-    const content = parseTiptapContent(input.tiptapJson) as unknown as JsonValue;
+    const parsed = parseTiptapContent(input.tiptapJson);
+    // Citations de l'assistant IA : passage existant, de la source indiquée, empreinte concordante.
+    await verifyCitationPassages(parsed, prismaCitedPassageLookup(this.prisma));
+    const content = parsed as unknown as JsonValue;
     return this.inTx(ctx, async (tctx, tx) => {
       const updated = await tx.documentVersion.updateMany({
         where: { id: versionId, revision: input.revision, status: 'draft', lockedAt: null },

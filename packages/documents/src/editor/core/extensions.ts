@@ -8,10 +8,11 @@
  *
  * @packageDocumentation
  */
-import { getSchema, type AnyExtension } from '@tiptap/core';
+import { getSchema, type AnyExtension, type JSONContent } from '@tiptap/core';
 import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table';
 import type { Schema } from '@tiptap/pm/model';
 import StarterKit from '@tiptap/starter-kit';
+import { Citation, findInvalidCitations, type CitationOptions } from './citation.js';
 import { MergeField, type MergeFieldOptions } from './merge-field.js';
 import { PageBreak } from './page-break.js';
 import { SectionId } from './section-id.js';
@@ -36,6 +37,8 @@ export interface EditorExtensionOptions {
   mergeField?: Partial<MergeFieldOptions>;
   /** Mode suivi des modifications (M0-31) ; désactivé par défaut. */
   trackChanges?: Partial<TrackChangesOptions>;
+  /** Appels de citation de l'assistant IA (IA-01 lot L5) : langue, nom accessible, ouverture. */
+  citation?: Partial<CitationOptions>;
 }
 
 /** Jeu d'extensions de l'éditeur. */
@@ -64,6 +67,8 @@ export function createEditorExtensions(options: EditorExtensionOptions = {}): An
     Deletion,
     CommentAnchor,
     TrackChanges.configure(options.trackChanges ?? {}),
+    // Appels de citation vers un passage de source enregistré (IA-01 §5.3, lot L5).
+    Citation.configure(options.citation ?? {}),
   ];
 }
 
@@ -80,13 +85,16 @@ export type EditorContentValidation = { ok: true } | { ok: false; error: string 
 
 /**
  * Vérifie qu'un JSON est un document conforme au schéma de l'éditeur (types de nœuds et de
- * marques, contenus permis). À appeler côté serveur avant d'enregistrer un brouillon.
+ * marques, contenus permis) et que chaque marque `citation` a des attributs conformes
+ * (`citationAttrsSchema`). À appeler côté serveur avant d'enregistrer un brouillon.
  */
 export function validateEditorContent(json: unknown): EditorContentValidation {
   try {
     const node = getEditorSchema().nodeFromJSON(json);
     if (node.type.name !== 'doc') return { ok: false, error: 'root' };
     node.check();
+    const [citation] = findInvalidCitations(json as JSONContent);
+    if (citation) return { ok: false, error: `citation: ${citation.message}` };
     return { ok: true };
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : 'invalid' };
