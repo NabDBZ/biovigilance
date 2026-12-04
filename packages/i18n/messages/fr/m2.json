@@ -155,7 +155,17 @@
     "transition_not_allowed": "Transition non permise depuis cet état.",
     "unexpected_signature": "Signification de signature inattendue pour cette étape.",
     "use_distribution_report": "Déclarez la diffusion par le rapport de diffusion.",
-    "window_invalid": "Fenêtre de veille invalide."
+    "window_invalid": "Fenêtre de veille invalide.",
+    "ai_disabled": "La rédaction assistée par IA est désactivée.",
+    "ai_not_configured": "Le fournisseur du modèle de langage n’est pas configuré.",
+    "ai_input_type_not_allowed": "Type de source refusé : seules les sources publiques de la liste blanche peuvent être envoyées au modèle.",
+    "ai_invalid_package": "Paquet de sources invalide.",
+    "ai_pii_detected": "Envoi refusé : une source semble contenir des renseignements personnels (âge, initiales…). Décochez-la ou corrigez-la.",
+    "ai_provider_organization_missing": "Envoi refusé : l’organisation du fournisseur du modèle n’est pas configurée.",
+    "ai_transfer_not_authorized": "Envoi refusé : communication hors Québec non autorisée.",
+    "ai_token_cap_exceeded": "Plafond de jetons atteint.",
+    "ai_invalid_output": "Réponse du modèle non conforme : section à rédiger manuellement ou à régénérer.",
+    "ai_provider_failure": "Le fournisseur du modèle n’a pas répondu."
   },
   "common": {
     "loading": "Chargement…",
