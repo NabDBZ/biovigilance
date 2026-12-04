@@ -745,6 +745,10 @@
       "done": "Nouvelles suggestions ajoutées à la section.",
       "busy": "Régénération en cours…"
     },
+    "disclosure": {
+      "title": "Mention aux signatures",
+      "intro": "Chaque signature du rapport (rédigé, revu, approuvé) portera cette mention au manifeste de signature. L’assistant ne signe jamais."
+    },
     "gate": {
       "title": "Mise en revue",
       "ready": "Toutes les sections rédigées par l’assistant sont prêtes : le rapport peut être soumis en revue.",

@@ -745,6 +745,10 @@
       "done": "New suggestions added to the section.",
       "busy": "Regenerating…"
     },
+    "disclosure": {
+      "title": "Signature disclosure",
+      "intro": "Each signature of the report (authored, reviewed, approved) will carry this statement in the signature manifest. The assistant never signs."
+    },
     "gate": {
       "title": "Submission for review",
       "ready": "All sections drafted by the assistant are ready: the report can be submitted for review.",

@@ -21,10 +21,11 @@ import { grantAiAccess } from '../helpers/ai';
 import { actAs, apiCreateDraft, expectNoAxeViolations, uniqueTitle } from '../helpers/documents';
 import { buildSyntheticPdf } from '../helpers/synthetic-pdf';
 
-// IA-01 lot L7 — rédaction assistée et relecture du RSA dans l'espace de travail du rapport :
+// IA-01 lots L7 et L8 — rédaction assistée et relecture du RSA dans l'espace de travail du rapport :
 // brouillon demandé (sources confirmées, une décochée), avancement, suggestions acceptées dans
-// l'éditeur, citation ouverte dans la visionneuse (journalisée), « Relue » par l'auteur puis
-// « QA faite » par une autre personne (AQ), barrière levée : la mise en revue devient possible.
+// l'éditeur, citation ouverte dans la visionneuse (page, fil de section, intégrité ; journalisée),
+// « Relue » par l'auteur puis « QA faite » par une autre personne (AQ), barrière levée : la mise
+// en revue devient possible, avec la mention IA qui sera inscrite à chaque signature.
 // API de M2 simulée avec état (sortie du FakeProvider reproduite), réponses validées par les
 // contrats ; document servi par l'API simulée de M0. Produit fictif « Velquorastat ».
 const uuid = (n: number) => `019acb70-0000-7000-9000-${n.toString(16).padStart(12, '0')}`;
@@ -37,6 +38,8 @@ const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 const details = demoPassageDetails(sha);
 const pdf = Buffer.from(buildSyntheticPdf(DEMO_MONOGRAPH_LINES));
 const fr = messages.fr.m2.ai_review;
+const frViewer = messages.fr.m2.ai_draft.sources.viewer;
+const DISCLOSURE = 'Rédaction assistée par IA : oui, modèle synth-1, consignes asr-hc-v1';
 const frEditor = messages.fr.core.editor;
 
 /** Brouillon de la section 6.5 tel que l'injecte le lot L5 (suggestions de l'assistant). */
@@ -184,7 +187,14 @@ class AiState {
               done: drafted ? ['asr.6.5'] : [],
             }
           : null,
-      disclosure: null,
+      disclosure: drafted
+        ? {
+            modelIds: ['synth-1'],
+            promptVersions: ['asr-hc-v1'],
+            text: DISCLOSURE,
+            language: 'fr',
+          }
+        : null,
       sections: drafted
         ? [
             {
@@ -362,7 +372,7 @@ async function as(page: Page, s: AiState, who: Who) {
   );
 }
 
-test('IA-01 L7 : brouillon de l’assistant, Relue puis QA faite par deux personnes, mise en revue possible', async ({
+test('REQ-IA-005 REQ-IA-008 REQ-IA-009 REQ-IA-010 REQ-IA-011 REQ-IA-012 REQ-IA-013 REQ-IA-014 IA-01 L7/L8 : brouillon de l’assistant, Relue puis QA faite par deux personnes, mise en revue possible', async ({
   page,
 }) => {
   test.setTimeout(120_000);
@@ -392,6 +402,8 @@ test('IA-01 L7 : brouillon de l’assistant, Relue puis QA faite par deux person
   await expect(section.getByTestId('ai-section-status')).toHaveAttribute('data-status', 'ai_draft');
   await expect(page.getByTestId('ai-gate')).toHaveAttribute('data-ready', 'false');
   await expect(page.getByTestId('ai-prepare')).toBeVisible();
+  // Mention IA annoncée dès le brouillon : elle figurera au manifeste de chaque signature.
+  await expect(page.getByTestId('ai-disclosure')).toContainText(DISCLOSURE);
   await expectNoAxeViolations(page);
 
   // 3. Suggestions acceptées dans l'éditeur, puis enregistrement.
@@ -416,6 +428,12 @@ test('IA-01 L7 : brouillon de l’assistant, Relue puis QA faite par deux person
     .click();
   const viewer = page.getByRole('dialog', { name: /\[PM §Hepatotoxicity\]/ });
   await expect(viewer).toBeVisible();
+  // Page exacte, fil de section et contrôle d'intégrité de l'extrait.
+  await expect(viewer.getByTestId('section-trail')).toContainText('Hepatotoxicity');
+  await expect(viewer.getByTestId('section-trail')).toContainText('p. 9');
+  await expect(viewer.getByTestId('integrity')).toContainText(frViewer.integrity.verified);
+  await expect(viewer.locator('.bv-pdf-page')).toHaveAttribute('data-page-number', '9');
+  await expect(viewer.locator('.textLayer .bv-passage-mark').first()).toBeVisible();
   await expect.poll(() => s.opened).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
@@ -437,13 +455,17 @@ test('IA-01 L7 : brouillon de l’assistant, Relue puis QA faite par deux person
   await qa.click();
   await expect(section.getByTestId('ai-section-status')).toHaveAttribute('data-status', 'qa_done');
 
-  // 6. Barrière levée : le rapport peut être soumis en revue.
+  // 6. Barrière levée : le rapport peut être soumis en revue ; les signatures `authored`,
+  // `reviewed` et `approved` (circuit M2, `@biovigil/esign`) porteront la mention IA.
   await expect(page.getByTestId('ai-gate')).toHaveAttribute('data-ready', 'true');
   await expect(page.getByTestId('ai-gate')).toContainText(fr.gate.ready);
+  const disclosure = page.getByTestId('ai-disclosure');
+  await expect(disclosure).toContainText(fr.disclosure.title);
+  await expect(disclosure).toContainText(DISCLOSURE);
   await expectNoAxeViolations(page);
 });
 
-test('IA-01 L7 : écran en anglais sans violation ; démonstration L6 masquée sans le flag', async ({
+test('REQ-IA-001 IA-01 L7 : écran en anglais sans violation ; démonstration L6 masquée sans le flag', async ({
   page,
 }) => {
   const document = await apiCreateDraft(page, uniqueTitle('ASR Velquorastat SYNTH'));
