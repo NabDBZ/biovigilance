@@ -503,6 +503,109 @@
         "data": "Citation {label}: compilation snapshot data. Open the source."
       }
     },
+    "sources": {
+      "panel": {
+        "title": "Cited sources",
+        "description": "Each citation in the draft points to a specific passage of a source. Choose a citation to open it in the viewer.",
+        "total": "{count, plural, =0 {No citations} one {# citation} other {# citations}}",
+        "count": "{count, plural, one {# citation} other {# citations}}",
+        "empty_title": "No citations yet",
+        "empty_description": "Sources will appear here as soon as the draft contains citations from the assistant.",
+        "groups": {
+          "literature": "Literature",
+          "monograph": "Monograph",
+          "health_canada": "Health Canada",
+          "internal": "Internal data"
+        },
+        "source_loading": "Loading source…",
+        "source_unavailable": "Source not found",
+        "snapshot_title": "Compilation snapshot {hash}",
+        "open_prefix": "Open citation"
+      },
+      "viewer": {
+        "title": "Source of citation {label}",
+        "close": "Close the viewer",
+        "loading": "Loading the source…",
+        "retry": "Try again",
+        "errors": {
+          "not_found_title": "Source not found",
+          "not_found": "The cited passage no longer exists or was never recorded. Report this citation to the person responsible for the report.",
+          "forbidden_title": "Access denied",
+          "forbidden": "You do not have permission to view the assistant’s sources. Ask the person responsible for pharmacovigilance for access.",
+          "failed_title": "The source could not be loaded",
+          "failed": "Check your connection, then try again. If the problem persists, contact support.",
+          "pdf_title": "The PDF could not be displayed",
+          "pdf": "Here is the recorded text of the page, with the cited passage highlighted."
+        },
+        "trail": {
+          "label": "Location of the passage in the source",
+          "monograph_rev": "Monograph {title} (rev. {date})",
+          "monograph": "Monograph {title}",
+          "pubmed_abstract": "PubMed {title}",
+          "pmc_oa_article": "Open-access article {title}",
+          "hc_public_notice": "Health Canada {title}",
+          "snapshot_aggregate": "Compilation snapshot",
+          "page": "p. {page}",
+          "pages": "pp. {start}–{end}"
+        },
+        "integrity": {
+          "verified": "Excerpt verified",
+          "verified_detail": "The passage fingerprint matches the source recorded at drafting time.",
+          "modified": "Source changed since drafting",
+          "modified_detail": "The passage no longer matches the one that was cited. Review the sentence and its source before accepting it.",
+          "checking": "Checking the excerpt…",
+          "quote_found": "The citation appears word for word in the passage.",
+          "quote_missing": "The citation does not appear word for word in the passage: check it.",
+          "snapshot": "Value computed by BioVigil from the compilation snapshot (no text passage)."
+        },
+        "quote_heading": "Cited excerpt",
+        "passage_heading": "Cited passage in the source",
+        "mark_start": "Start of cited passage",
+        "mark_end": "End of cited passage",
+        "mark_hint": "The cited passage is highlighted and outlined with a solid line.",
+        "page_text_heading": "Recorded text of page {page}",
+        "pdf": {
+          "toolbar": "Document navigation",
+          "region": "Page {page} of the document",
+          "previous": "Previous page",
+          "next": "Next page",
+          "page_field": "Go to page",
+          "page_of": "of {total}",
+          "back_to_passage": "Back to the passage",
+          "zoom_out": "Zoom out",
+          "zoom_in": "Zoom in",
+          "zoom_level": "Zoom: {percent}%",
+          "loading": "Loading the PDF document…",
+          "rendering": "Displaying page {page}…",
+          "text_mismatch": "The text of the displayed PDF differs from the recorded text: the highlight may be shifted. Rely on the cited passage above."
+        },
+        "pubmed": {
+          "open": "View the record on PubMed",
+          "pmid": "PMID {pmid}"
+        },
+        "notice": {
+          "open": "View the original notice on the Health Canada website"
+        },
+        "data": {
+          "intro": "This value is computed by BioVigil, not written by the assistant.",
+          "name": "Aggregate",
+          "value": "Value",
+          "hash": "Snapshot fingerprint (SHA-256)"
+        },
+        "meta": {
+          "language": "Language",
+          "licence": "Licence",
+          "retrieved": "Retrieved on",
+          "fingerprint": "Passage fingerprint (SHA-256)"
+        },
+        "new_tab": "(opens in a new tab)"
+      },
+      "demo": {
+        "title": "Demonstration: source viewer",
+        "description": "Demonstration page with fictitious data (product Velquorastat). Choose a citation in the text or in the Sources panel.",
+        "draft_heading": "Draft excerpt (fictitious)"
+      }
+    },
     "bibliography": {
       "none": "NOT APPLICABLE",
       "missing": {

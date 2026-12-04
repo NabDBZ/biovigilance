@@ -242,6 +242,9 @@ importers:
       next-intl:
         specifier: 4.16.2
         version: 4.16.2(@types/react@19.1.17)(next@15.5.29(@babel/core@7.29.16)(@opentelemetry/api@1.9.0)(@playwright/test@1.65.1)(@types/node@26.6.11)(react-dom@19.1.10(react@19.1.10))(react@19.1.10))(react@19.1.10)
+      pdfjs-dist:
+        specifier: 6.5.438
+        version: 6.5.438
       react:
         specifier: 19.1.10
         version: 19.1.10
@@ -273,12 +276,18 @@ importers:
       '@types/react-dom':
         specifier: 19.1.11
         version: 19.1.11(@types/react@19.1.17)
+      axe-core:
+        specifier: 4.14.1
+        version: 4.14.1
       eslint-plugin-react-hooks:
         specifier: 7.1.1
         version: 7.1.1(eslint@9.39.5(jiti@2.7.0))
       globals:
         specifier: 16.5.0
         version: 16.5.0
+      jsdom:
+        specifier: 30.1.3
+        version: 30.1.3(@noble/hashes@1.8.0)
       msw:
         specifier: 2.12.14
         version: 2.12.14(@types/node@26.6.11)(typescript@5.9.3)

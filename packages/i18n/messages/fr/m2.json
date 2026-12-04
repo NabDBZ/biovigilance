@@ -503,6 +503,109 @@
         "data": "Citation {label} : donnée de l’instantané de compilation. Ouvrir la source."
       }
     },
+    "sources": {
+      "panel": {
+        "title": "Sources citées",
+        "description": "Chaque citation du brouillon renvoie à un passage précis d’une source. Choisissez une citation pour l’ouvrir dans la visionneuse.",
+        "total": "{count, plural, =0 {Aucune citation} one {# citation} other {# citations}}",
+        "count": "{count, plural, one {# citation} other {# citations}}",
+        "empty_title": "Aucune citation pour l’instant",
+        "empty_description": "Les sources apparaîtront ici dès que le brouillon contiendra des citations de l’assistant.",
+        "groups": {
+          "literature": "Littérature",
+          "monograph": "Monographie",
+          "health_canada": "Santé Canada",
+          "internal": "Données internes"
+        },
+        "source_loading": "Source en cours de chargement…",
+        "source_unavailable": "Source introuvable",
+        "snapshot_title": "Instantané de compilation {hash}",
+        "open_prefix": "Ouvrir la citation"
+      },
+      "viewer": {
+        "title": "Source de la citation {label}",
+        "close": "Fermer la visionneuse",
+        "loading": "Chargement de la source…",
+        "retry": "Réessayer",
+        "errors": {
+          "not_found_title": "Source introuvable",
+          "not_found": "Le passage cité n’existe plus ou n’a pas été enregistré. Signalez cette citation à la personne responsable du rapport.",
+          "forbidden_title": "Accès refusé",
+          "forbidden": "Vous n’avez pas la permission de consulter les sources de l’assistant. Demandez l’accès à la personne responsable de la pharmacovigilance.",
+          "failed_title": "La source n’a pas pu être chargée",
+          "failed": "Vérifiez votre connexion, puis réessayez. Si le problème persiste, contactez le soutien.",
+          "pdf_title": "Le PDF n’a pas pu être affiché",
+          "pdf": "Voici le texte enregistré de la page, avec le passage cité surligné."
+        },
+        "trail": {
+          "label": "Emplacement du passage dans la source",
+          "monograph_rev": "Monographie {title} (rév. {date})",
+          "monograph": "Monographie {title}",
+          "pubmed_abstract": "PubMed {title}",
+          "pmc_oa_article": "Article en libre accès {title}",
+          "hc_public_notice": "Santé Canada {title}",
+          "snapshot_aggregate": "Instantané de compilation",
+          "page": "p. {page}",
+          "pages": "p. {start}–{end}"
+        },
+        "integrity": {
+          "verified": "Extrait vérifié",
+          "verified_detail": "L’empreinte du passage correspond à la source enregistrée au moment de la rédaction.",
+          "modified": "Source modifiée depuis la rédaction",
+          "modified_detail": "Le passage ne correspond plus à celui qui a été cité. Relisez la phrase et sa source avant de la valider.",
+          "checking": "Vérification de l’extrait…",
+          "quote_found": "La citation figure mot pour mot dans le passage.",
+          "quote_missing": "La citation ne figure pas mot pour mot dans le passage : vérifiez-la.",
+          "snapshot": "Donnée calculée par BioVigil à partir de l’instantané de compilation (aucun passage de texte)."
+        },
+        "quote_heading": "Extrait cité",
+        "passage_heading": "Passage cité dans la source",
+        "mark_start": "Début du passage cité",
+        "mark_end": "Fin du passage cité",
+        "mark_hint": "Le passage cité est surligné et encadré d’un trait continu.",
+        "page_text_heading": "Texte enregistré de la page {page}",
+        "pdf": {
+          "toolbar": "Navigation dans le document",
+          "region": "Page {page} du document",
+          "previous": "Page précédente",
+          "next": "Page suivante",
+          "page_field": "Aller à la page",
+          "page_of": "sur {total}",
+          "back_to_passage": "Revenir au passage",
+          "zoom_out": "Réduire",
+          "zoom_in": "Agrandir",
+          "zoom_level": "Zoom : {percent} %",
+          "loading": "Chargement du document PDF…",
+          "rendering": "Affichage de la page {page}…",
+          "text_mismatch": "Le texte du PDF affiché diffère du texte enregistré : le surlignage peut être décalé. Fiez-vous au passage cité ci-dessus."
+        },
+        "pubmed": {
+          "open": "Voir la notice sur PubMed",
+          "pmid": "PMID {pmid}"
+        },
+        "notice": {
+          "open": "Voir l’avis d’origine sur le site de Santé Canada"
+        },
+        "data": {
+          "intro": "Cette donnée est calculée par BioVigil, et non rédigée par l’assistant.",
+          "name": "Agrégat",
+          "value": "Valeur",
+          "hash": "Empreinte de l’instantané (SHA-256)"
+        },
+        "meta": {
+          "language": "Langue",
+          "licence": "Licence",
+          "retrieved": "Récupérée le",
+          "fingerprint": "Empreinte du passage (SHA-256)"
+        },
+        "new_tab": "(s’ouvre dans un nouvel onglet)"
+      },
+      "demo": {
+        "title": "Démonstration : visionneuse de sources",
+        "description": "Page de démonstration avec des données fictives (produit Velquorastat). Choisissez une citation dans le texte ou dans le panneau Sources.",
+        "draft_heading": "Extrait du brouillon (fictif)"
+      }
+    },
     "bibliography": {
       "none": "SANS OBJET",
       "missing": {
