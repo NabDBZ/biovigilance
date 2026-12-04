@@ -27,6 +27,7 @@
     "lucide-react": "1.72.0",
     "next": "15.5.29",
     "next-intl": "4.16.2",
+    "pdfjs-dist": "6.5.438",
     "react": "19.1.10",
     "react-dom": "19.1.10",
     "zod": "4.6.7"
@@ -39,8 +40,10 @@
     "@tailwindcss/postcss": "4.3.5",
     "@types/react": "19.1.17",
     "@types/react-dom": "19.1.11",
+    "axe-core": "4.14.1",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "16.5.0",
+    "jsdom": "30.1.3",
     "msw": "2.12.14",
     "tailwindcss": "4.3.5",
     "tsx": "4.20.6"
