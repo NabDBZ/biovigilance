@@ -569,6 +569,35 @@ export class AiDraftingService {
         maxOutputTokens,
       });
     } catch (e) {
+      if (aiErrorReason(e) === 'invalid_output') {
+        // Sortie non conforme au schéma après les reprises bornées du fournisseur : échec propre,
+        // la section est à rédiger manuellement. Les jetons consommés restent comptés.
+        const d = (e as BiovigilError).details ?? {};
+        const tokens = (k: string) => {
+          const v = d[k];
+          return typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : 0;
+        };
+        const spent = { input: tokens('inputTokens'), output: tokens('outputTokens') };
+        s.budget.run.input += spent.input;
+        s.budget.run.output += spent.output;
+        const row = await this.record(
+          ctx,
+          {
+            ...base,
+            state: 'manual_required',
+            output: null,
+            rejected: [],
+            sentenceCount: 0,
+            rejectedCount: 0,
+            failureReason: 'invalid_output',
+            inputTokens: spent.input,
+            outputTokens: spent.output,
+            latencyMs: 0,
+          },
+          selectionMeta,
+        );
+        return { row, inputTokens: spent.input, outputTokens: spent.output };
+      }
       return failed(failureCode(e, 'provider_failure'));
     }
     s.budget.run.input += result.usage.inputTokens;

@@ -145,7 +145,7 @@
 
 ## 11. Rédaction assistée par IA du RSA (IA-01, 2026-12-04)
 
-Spec `ia/IA-01_redaction_assistee_RSA.md` §11 (D1 décidée : option A, Bedrock, données publiques seulement, aucun appel réel). Indicateur `m2.ai.asr_drafting.enabled = false` (propriétaire `qa`) ; paramètres `m2.ai.*` de `@biovigil/contracts/ai` (lot L1).
+Spec `ia/IA-01_redaction_assistee_RSA.md` §11 (D1 décidée : option A, Bedrock, données publiques seulement, aucun appel réel ; 2026-12-04 : production retenue en options B/C, modèle ouvert auto-hébergé en Azure Canada Est, QO-IA-11). Indicateur `m2.ai.asr_drafting.enabled = false` (propriétaire `qa`) ; paramètres `m2.ai.*` de `@biovigil/contracts/ai` (lot L1).
 
 | ID | Question | Sources | Valeur prudente appliquée | Module / lot |
 |---|---|---|---|---|
@@ -159,3 +159,4 @@ Spec `ia/IA-01_redaction_assistee_RSA.md` §11 (D1 décidée : option A, Bedrock
 | QO-IA-08 | Plafond de coût (jetons) par rapport et par mois | IA-01 §8 | 0 (`m2.ai.tokens.max_per_report = 0`, `m2.ai.tokens.max_per_month = 0`) : aucun appel réel | IA L1, L2 |
 | QO-IA-09 | DDD (OMS) : utilisation de l'index ATC/DDD permise et source officielle ? | IA-01 §2 ; QO-82 | Valeur saisie par l'utilisateur avec sa source | IA L4 ; M2 |
 | QO-IA-10 | Liste de contrôle QA définitive par section (items, contrôles automatiques) | IA-01 §7 | Cinq items du §7 (`m2.ai.review.qa_checklist`) : chiffres conformes à l'instantané (auto), chaque citation ouverte par le relecteur (auto), aucun « [À JUSTIFIER] » (auto), cohérence avec la monographie, langue et terminologie ; à valider par l'AQ | IA L7 |
+| QO-IA-11 | Modèle ouvert auto-hébergé en Azure Canada Est (options B/C retenues pour la production) : modèle et révision des poids, licence commerciale vérifiée, serveur d'inférence et version, point de terminaison interne (TLS, jeton), mode de sortie structurée, plafonds ; EFVP et entente si un tiers héberge ou administre | IA-01 §4.2 ; `docs/runbooks/ia-deploiement-modele.md` | `m2.ai.provider = disabled` ; `m2.ai.self_hosted.base_url` et `allowed_hosts` vides ; HTTPS et jeton exigés ; `max_output_tokens = 0` ; PII toujours refusées même en interne | IA L9 ; M7 |

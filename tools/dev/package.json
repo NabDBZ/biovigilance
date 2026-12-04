@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev:all": "tsx src/dev-all.ts",
+    "ai:smoke": "tsx src/ai-smoke.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
@@ -13,10 +14,13 @@
     "test:e2e": "playwright test --trace off"
   },
   "dependencies": {
+    "@biovigil/ai": "workspace:*",
+    "@biovigil/contracts": "workspace:*",
     "@biovigil/esign": "workspace:*",
     "@biovigil/gateway": "workspace:*",
     "@biovigil/identity": "workspace:*",
     "@biovigil/m6-simulator": "workspace:*",
+    "@biovigil/security": "workspace:*",
     "@prisma/client": "6.19.3",
     "pg": "8.16.3",
     "tsx": "4.20.6"

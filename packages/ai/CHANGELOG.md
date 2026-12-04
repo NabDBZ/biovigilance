@@ -2,6 +2,31 @@
 
 Rédaction assistée par IA du RSA (`docs/specs/ia/IA-01_redaction_assistee_RSA.md`).
 
+## Non publié — [IA] IA-01 L9 : fournisseur auto-hébergé (options B/C, 2026-12-04)
+
+- `SelfHostedProvider` (`src/self-hosted/`) : modèle ouvert servi en interne par une API HTTP de
+  type « chat completions » (vLLM, llama.cpp, Ollama, TGI…), `fetch` injecté. Refuse
+  (`disabled`, `not_configured`) avant tout appel tant que l'indicateur, le fournisseur, le
+  modèle, l'URL de base, les plafonds, la taille de sortie et, si exigé, le jeton ne sont pas
+  configurés.
+- Sécurité réseau (`endpoint-policy.ts`) : liste blanche d'hôtes, HTTPS obligatoire sauf hôte
+  interne explicitement permis (IP privée, nom sans point ou suffixe interne), aucune information
+  d'identification ni requête dans l'URL, redirections refusées.
+- Jeton porteur facultatif par `@biovigil/config` (`AI_SELF_HOSTED_API_TOKEN`), jamais au
+  registre, dans les journaux ni dans les erreurs.
+- Sortie structurée (`chat-format.ts`) : `response_format` `json_schema` (schéma tiré du schéma
+  zod), repli automatique sur une consigne JSON stricte si le serveur le refuse (mode `auto`),
+  validation zod ; JSON invalide : demande de correction au modèle, en nombre borné, puis
+  `invalid_output` (jetons consommés dans les détails ; le pipeline marque la section
+  `manual_required`).
+- Reprises bornées des erreurs transitoires (réseau, délai, 408, 429, 5xx), délai par requête ;
+  journaux sans contenu (hôte, statut, tentatives, durée, jetons).
+- Fournisseur **interne** (`external = false`) : pas de `TransferGuard`, détection des PII
+  toujours active dans l'`OutboundGuard`.
+- `createLlmProvider` crée le `SelfHostedProvider` (`selfHostedToken`, `fetch`, `logger`) ;
+  `loadAiSettings` lit les clés `m2.ai.self_hosted.*` ; `loadAiEnv` lit le jeton.
+- Guide : `docs/runbooks/ia-deploiement-modele.md` ; vérification : `pnpm ai:smoke`.
+
 ## Non publié — [IA] IA-01 L4 : détecteur de PII (âge d'un patient)
 
 - Formulations françaises au singulier, avec ou sans article, avec ou sans accent, en majuscules :

@@ -1,6 +1,6 @@
 # IA-01 — Rédaction assistée par IA du rapport de synthèse annuel (RSA / ASR)
 
-> Statut : **approuvé (D1 = option A)** · Version 0.2 · 2026-12-04
+> Statut : **approuvé** · Version 0.3 · 2026-12-04 · Production : **modèle ouvert auto-hébergé en Azure Canada Est (options B/C, §4.2)** ; Bedrock (option A) possible mais non retenu
 > Propriétaire fonctionnel : `pv_head` · Propriétaire du flag : `qa` · Modules touchés : M2, M3, M5, M0, M7
 > Ce document est à la fois le **plan**, le **guide d'implémentation** et la **source des briefs d'agents** (§12).
 
@@ -31,7 +31,7 @@ puis le rapport suit le circuit de signatures existant de M2 (rédigé → revu 
 
 | # | Décision | Recommandation |
 |---|---|---|
-| D1 | Où exécuter Amazon Ergo | **Décidé (2026-12-04) : option A**, Bedrock, données publiques seulement, derrière un flag désactivé. Aucun appel réel avant la validation conformité (QO-IA-02) |
+| D1 | Où exécuter le modèle | **Décidé (2026-12-04) : options B/C pour la production**, modèle ouvert auto-hébergé en Azure Canada Est par l'ingénieur de Biomed (§4.2, QO-IA-11), derrière un flag désactivé. L'option A (Bedrock, données publiques seulement) reste possible par configuration mais n'est pas retenue |
 | D2 | Texte intégral des articles | **Résumés PubMed + PMC en libre accès** seulement au départ ; PDF sous licence après avis juridique (M3 §3.5) |
 | D3 | Source de la monographie | PDF versionné déjà enregistré comme RSI (M1), pas de téléchargement automatique au départ |
 | D4 | Langue de rédaction du RSA | Langue du rapport (`M2PeriodicReport.language`) ; le modèle du PDF fourni est en anglais |
@@ -147,9 +147,21 @@ Québec » (`01_architecture.md` §8). Un appel à Bedrock **sort du Québec et 
 
 | Option | Conformité | Coût | Délai | Verdict |
 |---|---|---|---|---|
-| **A. Bedrock (profil US ou mondial), entrées publiques seulement** | OK **si** liste blanche stricte des types d'entrée (résumés PubMed, monographie publiée, avis publics, agrégats sans PII) + `TransferGuard` + EFVP/entente sur le fournisseur si M7 l'exige | Faible, à l'usage | Court | **Recommandé pour le pilote** |
-| **B. Auto-hébergement des poids en Azure Canada Est** | Totale (données au Québec) | Élevé : un modèle de cette taille demande plusieurs GPU haut de gamme (ordre de grandeur : plus de 1 To de mémoire GPU en précision 8 bits) ; disponibilité de ces GPU en Canada Est à vérifier | Long | **Cible de production** si le volume ou la politique l'exigent |
-| **C. Modèle plus petit auto-hébergé** | Totale | Moyen | Moyen | Plan de repli si B est trop cher ; qualité à mesurer |
+| **A. Bedrock (profil US ou mondial), entrées publiques seulement** | OK **si** liste blanche stricte des types d'entrée (résumés PubMed, monographie publiée, avis publics, agrégats sans PII) + `TransferGuard` + EFVP/entente sur le fournisseur si M7 l'exige | Faible, à l'usage | Court | Possible (adaptateur livré, désactivé) mais **non retenu** |
+| **B. Auto-hébergement des poids en Azure Canada Est** | Totale (données au Québec) | Élevé : un modèle de cette taille demande plusieurs GPU haut de gamme (ordre de grandeur : plus de 1 To de mémoire GPU en précision 8 bits) ; disponibilité de ces GPU en Canada Est à vérifier | Long | **Retenu pour la production** (avec C) |
+| **C. Modèle ouvert plus petit auto-hébergé** | Totale | Moyen | Moyen | **Retenu pour la production** (avec B) ; qualité à mesurer |
+
+**Décision de l'utilisateur (2026-12-04) : options B/C pour la production.** Un ingénieur de Biomed
+héberge lui-même un **modèle ouvert** dans l'infrastructure du Québec (Azure Canada Est, réseau
+privé, point de terminaison interne sans exposition publique). Il choisit le modèle (Ergo ou un
+modèle plus petit, selon les critères et la méthode d'évaluation du guide) et le serveur
+d'inférence (vLLM, llama.cpp, Ollama, TGI…), qui expose une API HTTP de type « chat completions ».
+BioVigil s'y branche par `SelfHostedProvider` (`m2.ai.provider = self_hosted`, clés
+`m2.ai.self_hosted.*`). Le fournisseur est **interne** : `TransferGuard` n'est pas sollicité, mais
+la liste blanche des types d'entrée et la détection des PII restent actives (aucune PII envoyée,
+même en interne). Guide de déploiement : `docs/runbooks/ia-deploiement-modele.md`. Bedrock reste
+possible par configuration, sans être retenu (QO-IA-01 et QO-IA-02 ne bloquent plus la
+production auto-hébergée ; QO-IA-11 la remplace pour le modèle choisi).
 
 **Point clé de conception :** le code ne dépend **pas** d'Ergo. Il dépend d'une interface `LlmProvider` ; Ergo sur
 Bedrock, Ergo auto-hébergé et un faux fournisseur pour les tests en sont trois implémentations. Changer d'option =
@@ -333,6 +345,7 @@ Elle **n'existe pas encore** (aucun lecteur PDF dans l'application web). À cons
 | **L6** | Visionneuse de sources et panneau Sources (pdf.js, surlignage, fil de section, intégrité) | L3, L5 | `apps/web/app/[locale]/(safety)/m2/**`, `packages/ui` |
 | **L7** | Statuts de section, liste de contrôle QA, régénération, tâches, intégration au circuit de signatures | L5, L6 | `apps/api/src/m2-safety/reports/**`, écrans M2 |
 | **L8** | Validation : REQ-IA, tests d'acceptation, jeu synthétique, e2e Playwright, guide utilisateur (FR/EN, captures) | tous | `docs/validation/ia/`, `apps/web/e2e/` |
+| **L9** | Fournisseur auto-hébergé (options B/C) : `SelfHostedProvider` (API chat completions, `fetch` injecté, liste blanche d'hôtes, HTTPS sauf hôte interne permis, jeton par l'environnement, `response_format` `json_schema` avec repli, reprises bornées, `invalid_output` → section `manual_required`), clés `m2.ai.self_hosted.*`, `pnpm ai:smoke`, guide de l'ingénieur | L2, L4 | `packages/ai/src/self-hosted/**`, `packages/contracts/src/ai/config.ts`, `tools/dev/src/ai-smoke.ts`, `docs/runbooks/ia-deploiement-modele.md` |
 
 L2 et L3 peuvent avancer en parallèle après L1. Tant que D1 n'est pas tranchée, **tout se construit et se teste avec
 `FakeProvider`** : aucun appel réel n'est nécessaire pour livrer L1 à L8.
@@ -353,6 +366,7 @@ L2 et L3 peuvent avancer en parallèle après L1. Tant que D1 n'est pas tranché
 | QO-IA-08 | Plafond de coût mensuel | 0 (aucun appel réel) |
 | QO-IA-09 | DDD (OMS) : utilisation de l'index ATC/DDD permise et source officielle ? (lié à QO-82) | Valeur saisie par l'utilisateur avec source |
 | QO-IA-10 | Liste de contrôle QA définitive par section (items, contrôles automatiques) à valider par l'AQ | Cinq items du §7 (`m2.ai.review.qa_checklist`), dont trois vérifiés automatiquement |
+| QO-IA-11 | Modèle ouvert auto-hébergé (options B/C) : modèle et révision des poids, licence vérifiée, serveur d'inférence et version, point de terminaison interne, mode de sortie structurée, plafonds ; EFVP si un tiers héberge ou administre | Fournisseur `disabled` ; `m2.ai.self_hosted.*` vides, HTTPS et jeton exigés, taille de sortie 0 ; guide `docs/runbooks/ia-deploiement-modele.md` |
 
 ---
 
