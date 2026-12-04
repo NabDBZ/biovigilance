@@ -21,6 +21,7 @@ import {
   Packer,
   PageNumber,
   Paragraph,
+  Table,
   TabStopType,
   TextRun,
 } from 'docx';
@@ -95,6 +96,18 @@ function parseContent(content: unknown): TiptapDoc {
   return parsed.data;
 }
 
+/**
+ * Le corps d'un document Word se termine toujours par un paragraphe (la marque de fin de
+ * document) : Word en ajoute un après un tableau final. Un corps vide ou terminé par un tableau
+ * (`<w:tbl>` juste avant `<w:sectPr>`) reçoit donc un paragraphe vide. Sans lui, la conversion par
+ * LibreOffice 26.2 (image `ubuntu-26.04` de la CI) s'arrêtait au premier document terminé par un
+ * tableau (`09-tableau`, délai dépassé), alors que LibreOffice 24.2 l'acceptait.
+ */
+export function withFinalParagraph<T extends Paragraph | Table>(body: T[]): (T | Paragraph)[] {
+  const last = body.at(-1);
+  return last === undefined || last instanceof Table ? [...body, new Paragraph({})] : body;
+}
+
 /** Construit l'objet `Document` de `docx` (exposé pour les tests). */
 export function buildDocxDocument(input: RenderDocxInput): {
   document: Document;
@@ -110,7 +123,7 @@ export function buildDocxDocument(input: RenderDocxInput): {
     // Même numérotation que l'annexe 7 (ordre de première citation des articles).
     numbers: citationNumbering(doc),
   });
-  const body = doc.content.flatMap((node) => convertBlock(node, ctx));
+  const body = withFinalParagraph(doc.content.flatMap((node) => convertBlock(node, ctx)));
 
   const headerText = labels.header({
     number: input.meta.number,
@@ -175,7 +188,7 @@ export function buildDocxDocument(input: RenderDocxInput): {
         },
         headers: { default: new Header({ children: headerChildren }) },
         footers: { default: footer },
-        children: body.length > 0 ? body : [new Paragraph({})],
+        children: body,
       },
     ],
   });
