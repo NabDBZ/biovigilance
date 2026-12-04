@@ -10,7 +10,11 @@
  *   audit. Une course entre deux ingestions est tranchée par l'index unique.
  * - **Audit** : chaque création est journalisée dans la transaction (`audit.record`), sans texte
  *   de source dans l'audit (empreintes et compteurs seulement).
- * - **Aucune PII** : M3 n'est lu que pour le titre et le résumé (`readers.ts`).
+ * - **Aucune PII** : M3 n'est lu que pour le titre et le résumé (`readers.ts`), et pour les
+ *   métadonnées bibliographiques publiées (auteurs au format NLM, jamais d'affiliation).
+ * - **Fichier** : le PDF d'une source (monographie, article PMC) est conservé dans le stockage
+ *   objet quand il est fourni ; `getFile` le sert après contrôle de son empreinte, ou renvoie vers
+ *   la vue filigranée de M3 pour une copie M3. Chaque lecture est auditée (`export`, `view`).
  *
  * @packageDocumentation
  */
@@ -20,6 +24,7 @@ import {
   type AuditService,
   type AuthzService,
   type Clock,
+  type ObjectStore,
   type PageRequest,
   type RequestContext,
   type SettingsService,
@@ -52,7 +57,14 @@ export interface AiSourcesPlatform {
   audit: AuditService;
   authz: Pick<AuthzService, 'assert'>;
   settings: Pick<SettingsService, 'flag'>;
+  /** Stockage objet (PDF des sources) ; sans lui, aucun fichier n'est conservé ni servi. */
+  storage?: Pick<ObjectStore, 'put' | 'get'>;
 }
+
+/** Résultat de `getFile` : octets du PDF, ou redirection vers la vue filigranée de M3. */
+export type AiSourceFile =
+  | { kind: 'file'; bytes: Uint8Array; mime: 'application/pdf'; fileName: string }
+  | { kind: 'redirect'; location: string };
 
 /** Dépendances du service. */
 export interface AiSourcesDeps {
@@ -77,6 +89,16 @@ export interface SourceDraft {
   /** Texte des pages (`pages[0]` = page 1). */
   pages: string[];
   passages: PassageDraft[];
+  /** Date de révision (monographie, `AAAA-MM-JJ`). */
+  revisedOn?: string | null;
+  /** Date de publication (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`). */
+  publishedOn?: string | null;
+  /** Métadonnées bibliographiques (articles). */
+  bibliographic?: aiSources.AiBibliographic | null;
+  /** PDF de la source (empreinte = `sha256`), conservé dans le stockage objet. */
+  file?: Uint8Array;
+  /** Copie M3 d'où vient le texte intégral. */
+  m3CopyId?: string | null;
 }
 
 /** Empreinte SHA-256 hexadécimale. */
@@ -151,6 +173,8 @@ export class AiSourcesService {
       extractor,
       pages: pages.map((p) => p.text),
       passages: split.passages,
+      revisedOn: i.revisedOn ?? null,
+      file: pdf,
     });
   }
 
@@ -182,6 +206,8 @@ export class AiSourcesService {
       extractor: TEXT_EXTRACTOR,
       pages: [split.pageText],
       passages: split.passages,
+      bibliographic: article.bibliographic ?? null,
+      publishedOn: article.bibliographic?.publishedOn ?? null,
     });
   }
 
@@ -216,6 +242,7 @@ export class AiSourcesService {
       extractor: TEXT_EXTRACTOR,
       pages: [split.pageText],
       passages: split.passages,
+      publishedOn: notice.publishedOn ?? null,
     });
   }
 
@@ -239,9 +266,29 @@ export class AiSourcesService {
         fail('VALIDATION', 'passage_offsets_mismatch');
       }
     }
+    const revisedOn = draft.revisedOn
+      ? parse(aiSources.aiCalendarDateSchema, draft.revisedOn)
+      : null;
+    const publishedOn = draft.publishedOn
+      ? parse(aiSources.aiPartialDateSchema, draft.publishedOn)
+      : null;
+    const bibliographic = draft.bibliographic
+      ? parse(aiSources.aiBibliographicSchema, draft.bibliographic)
+      : null;
+    if (draft.file && sha256(draft.file) !== draft.sha256) fail('VALIDATION', 'file_hash_mismatch');
     const { store, platform } = this.deps;
     const before = await store.findByHash(type.data, draft.sha256);
     if (before) return this.existing(before);
+    // Le stockage objet n'est pas transactionnel : le fichier est déposé avant la transaction
+    // (un dépôt orphelin, sans source, reste possible si la transaction échoue ; jamais l'inverse).
+    const stored =
+      draft.file && platform.storage
+        ? await platform.storage.put(ctx, {
+            bytes: draft.file,
+            mime: 'application/pdf',
+            filename: `${type.data}-${draft.sha256.slice(0, 12)}.pdf`,
+          })
+        : null;
     try {
       return await platform.transactions.run(ctx, async (tctx) => {
         const again = await store.findByHash(type.data, draft.sha256, tctx.tx);
@@ -261,6 +308,15 @@ export class AiSourcesService {
             sha256: draft.sha256,
             extractor: draft.extractor,
             retrievedAt: platform.clock.now(),
+            revisedOn,
+            publishedOn,
+            bibAuthors: bibliographic ? [...bibliographic.authors] : [],
+            bibJournal: bibliographic?.journal ?? null,
+            bibVolume: bibliographic?.volume ?? null,
+            bibIssue: bibliographic?.issue ?? null,
+            bibPages: bibliographic?.pages ?? null,
+            fileId: stored?.fileId ?? null,
+            m3CopyId: draft.m3CopyId ?? null,
             createdBy: ctx.actor.id,
             pages: draft.pages.map((text, i) => ({
               pageNumber: i + 1,
@@ -285,6 +341,8 @@ export class AiSourcesService {
             passageCount: draft.passages.length,
             extractor: created.extractor,
             licence: created.licence,
+            fileId: created.fileId,
+            m3CopyId: created.m3CopyId,
           },
           metadata: { origin: { ...origin } },
         });
@@ -334,6 +392,44 @@ export class AiSourcesService {
     };
   }
 
+  /**
+   * PDF d'une source (visionneuse, IA-01 §6) : copie M3 → redirection vers sa vue filigranée
+   * (M3 audite et filigrane) ; fichier stocké → octets, après contrôle de l'empreinte de la source.
+   * Chaque lecture est auditée (`export`, `view`) ; aucune lecture sans le flag ni la permission.
+   */
+  async getFile(ctx: RequestContext, documentId: string): Promise<AiSourceFile> {
+    await this.guard(ctx, aiSources.AI_SOURCE_READ_PERMISSION);
+    const id = parse(aiSources.aiSourceDocumentParamsSchema, { documentId }).documentId;
+    const doc = await this.deps.store.getDocument(id);
+    if (!doc) fail('NOT_FOUND', 'source_not_found');
+    const { platform } = this.deps;
+    const audit = (metadata: Record<string, string>) =>
+      platform.transactions.run(ctx, (tctx) =>
+        platform.audit.record(tctx, {
+          action: 'export',
+          entity: { module: 'm2', type: aiSources.AI_SOURCE_ENTITY_TYPE, id: doc.id as UUID },
+          metadata: { kind: 'view', sourceType: doc.type, sha256: doc.sha256, ...metadata },
+        }),
+      );
+    if (doc.m3CopyId) {
+      const location = aiSources.aiM3CopyViewPath(doc.m3CopyId);
+      await audit({ target: 'm3_copy', m3CopyId: doc.m3CopyId });
+      return { kind: 'redirect', location };
+    }
+    if (!doc.fileId) fail('NOT_FOUND', 'source_without_file');
+    if (!platform.storage) fail('INVALID_STATE', 'storage_unavailable');
+    const file = await platform.storage.get(ctx, doc.fileId as UUID);
+    const bytes = await readAll(file.stream);
+    if (sha256(bytes) !== doc.sha256) fail('INVALID_STATE', 'source_file_integrity');
+    await audit({ target: 'file', fileId: doc.fileId });
+    return {
+      kind: 'file',
+      bytes,
+      mime: 'application/pdf',
+      fileName: `source-${doc.id}.pdf`,
+    };
+  }
+
   /** Passage, sa source et le texte des pages couvertes, avec contrôle d'intégrité. */
   async getPassage(
     ctx: RequestContext,
@@ -362,6 +458,33 @@ export class AiSourcesService {
   }
 }
 
+/** Lit un flux en entier. */
+async function readAll(stream: ReadableStream): Promise<Uint8Array> {
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) chunks.push(value as Uint8Array);
+  }
+  return Buffer.concat(chunks);
+}
+
+/** Métadonnées bibliographiques d'une ligne ; `null` si aucune. */
+export function bibliographicOfRow(r: SourceDocumentRow): aiSources.AiBibliographic | null {
+  const out: aiSources.AiBibliographic = {
+    authors: [...r.bibAuthors],
+    ...(r.bibJournal ? { journal: r.bibJournal } : {}),
+    ...(r.publishedOn && (r.type === 'pubmed_abstract' || r.type === 'pmc_oa_article')
+      ? { publishedOn: r.publishedOn }
+      : {}),
+    ...(r.bibVolume ? { volume: r.bibVolume } : {}),
+    ...(r.bibIssue ? { issue: r.bibIssue } : {}),
+    ...(r.bibPages ? { pages: r.bibPages } : {}),
+  };
+  return out.authors.length === 0 && Object.keys(out).length === 1 ? null : out;
+}
+
 function toDocument(r: SourceDocumentRow): AiSourceDocument {
   return {
     id: r.id as UUID,
@@ -382,6 +505,11 @@ function toDocument(r: SourceDocumentRow): AiSourceDocument {
     extractor: r.extractor,
     retrievedAt: r.retrievedAt.toISOString(),
     createdAt: r.createdAt.toISOString(),
+    revisedOn: r.revisedOn,
+    publishedOn: r.publishedOn,
+    bibliographic: bibliographicOfRow(r),
+    hasFile: Boolean(r.fileId || r.m3CopyId),
+    m3CopyId: (r.m3CopyId as UUID | null) ?? null,
   };
 }
 

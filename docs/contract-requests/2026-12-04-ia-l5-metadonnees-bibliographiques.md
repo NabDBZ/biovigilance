@@ -48,5 +48,10 @@ seulement : les sources existantes restent `null`, la bibliographie les signale)
 
 ## Décision (rempli par l'arbitre M0)
 
-- **Décision** :
-- **Version publiée** :
+- **Décision** : intégrée sur `feat/ia-integ` (à confirmer à la fusion). `aiBibliographicSchema`
+  conforme à la proposition, champ `AiSourceDocument.bibliographic` facultatif et nullable ;
+  colonnes `bib_*` et `published_on` (migration `ia_09_source_metadata`). M3 enregistre en plus
+  l'abréviation NLM, le volume, le numéro et les pages reçus dans le XML PubMed (migration
+  `m3_17_article_bibliographic`) ; les notices antérieures les recevront à leur prochaine mise à
+  jour. Auteurs réduits à « Nom AB » (initiales sans diacritique), jamais d'affiliation.
+- **Version publiée** : changeset `ia-integ-m0` (mineure).

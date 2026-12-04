@@ -37,8 +37,12 @@ describe.skipIf(!hasDatabase)('IA-01 L3 dépôt PostgreSQL des sources', () => {
     // Article M3 synthétique, avec un contact d'auteur (octets factices) qui ne doit jamais être lu.
     await db.client.query(
       `INSERT INTO m3_article (id, pmid, fingerprint, title, abstract, authors,
-         corresponding_author_contact, language, first_retrieved_at, updated_at)
-       VALUES ($1, '90000001', $2, $3, $4, '[{"name":"SYNTH A"}]', '\\xdeadbeef', 'eng', now(), now())`,
+         corresponding_author_contact, language, journal, journal_abbrev, pub_date, pub_year,
+         volume, issue, pages, first_retrieved_at, updated_at)
+       VALUES ($1, '90000001', $2, $3, $4,
+         '[{"last":"Synth","fore":"Alpha Beta","affiliation":"Hôpital fictif"},{"name":"SYNTH A"}]',
+         '\\xdeadbeef', 'eng', 'Synthetic Journal', 'Synth J', '2025 Mar 4', 2025, '12', '3',
+         '101-9', now(), now())`,
       [ARTICLE, 'f'.repeat(64), STRUCTURED_ABSTRACT.title, STRUCTURED_ABSTRACT.abstract],
     );
     await db.client.query(
@@ -72,17 +76,31 @@ describe.skipIf(!hasDatabase)('IA-01 L3 dépôt PostgreSQL des sources', () => {
     await db?.close();
   });
 
-  it('M3 réel : seuls titre et résumé sont lus ; passages enregistrés ; idempotent', async () => {
+  it('M3 réel : titre, résumé et bibliographie (sans affiliation) ; passages ; idempotent', async () => {
     const reader = new PrismaM3ArticleReader(db.prisma as unknown as SourceReadDb);
     const article = await reader.get(ARTICLE);
     expect(Object.keys(article!).sort()).toEqual(
-      ['abstract', 'doi', 'id', 'language', 'pmid', 'title'].sort(),
+      ['abstract', 'bibliographic', 'doi', 'id', 'language', 'pmid', 'title'].sort(),
     );
+    expect(article?.bibliographic).toEqual({
+      authors: ['Synth AB'],
+      journal: 'Synth J',
+      publishedOn: '2025-03-04',
+      volume: '12',
+      issue: '3',
+      pages: '101-9',
+    });
+    expect(JSON.stringify(article)).not.toMatch(/Hôpital|deadbeef/);
     const ctx = serviceCtx(ALL);
     const first = await service.ingestPubmedAbstract(ctx, { m3ArticleId: ARTICLE });
     expect(first).toMatchObject({ created: true, passageCount: 4 });
+    expect(first.document).toMatchObject({
+      publishedOn: '2025-03-04',
+      bibliographic: { authors: ['Synth AB'], journal: 'Synth J', pages: '101-9' },
+    });
     const second = await service.ingestPubmedAbstract(ctx, { m3ArticleId: ARTICLE });
     expect(second).toMatchObject({ created: false, passageCount: 4 });
+    expect(second.document.bibliographic).toEqual(first.document.bibliographic);
     expect(second.document.id).toBe(first.document.id);
     const { rows } = await db.client.query(`SELECT count(*)::int AS n FROM ai_source_document`);
     expect(rows[0].n).toBe(1);

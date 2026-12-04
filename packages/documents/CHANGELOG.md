@@ -2,6 +2,15 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — [IA] Raison de signature et bibliographie enregistrée (2026-12-04)
+
+- Page de signatures du PDF/A (`signaturePageNodes`) : la raison de chaque signature (ex. mention
+  « Rédaction assistée par IA : oui, modèle X, consignes Y », IA-01 §7, QO-IA-07) est rendue sous
+  la ligne du signataire (cellule fusionnée), précédée du libellé « Raison de la signature : » ou
+  « Reason for signing: » selon la langue du document ; le texte enregistré est reproduit tel quel.
+- `bibliographicSourceFromAiSource` reprend `AiSourceDocument.bibliographic` (auteurs, revue, date,
+  volume, numéro, pages).
+
 ## Non publié — Correctif CI : DOCX terminé par un tableau (2026-12-04)
 
 - `renderDocx` termine toujours le corps par un paragraphe (`withFinalParagraph`) : un corps

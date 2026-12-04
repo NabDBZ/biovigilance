@@ -105,6 +105,32 @@ export type AiSourceOrigin = z.infer<typeof aiSourceOriginSchema>;
 
 // ───────────────────────────── Vues ─────────────────────────────
 
+/** Date civile `AAAA-MM-JJ`. */
+export const aiCalendarDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'AAAA-MM-JJ attendu');
+/** Date de publication telle que connue : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`. */
+export const aiPartialDateSchema = z
+  .string()
+  .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'AAAA, AAAA-MM ou AAAA-MM-JJ attendu');
+
+/**
+ * Métadonnées bibliographiques d'un article (annexe 7, Vancouver ; demande
+ * `2026-12-04-ia-l5-metadonnees-bibliographiques`). Lues dans l'article M3 d'origine (XML PubMed) ;
+ * aucune PII : auteurs au format NLM « Nom AB », jamais d'affiliation, de courriel ni de contact.
+ */
+export const aiBibliographicSchema = z
+  .object({
+    authors: z.array(z.string().min(1).max(200)).max(100),
+    /** Abréviation NLM de la revue (sinon son titre). */
+    journal: z.string().min(1).max(300).optional(),
+    publishedOn: aiPartialDateSchema.optional(),
+    volume: z.string().min(1).max(50).optional(),
+    issue: z.string().min(1).max(50).optional(),
+    pages: z.string().min(1).max(50).optional(),
+  })
+  .strict();
+/** Métadonnées bibliographiques d'un article. */
+export type AiBibliographic = z.infer<typeof aiBibliographicSchema>;
+
 /** Source enregistrée. */
 export const aiSourceDocumentSchema = z
   .object({
@@ -121,6 +147,19 @@ export const aiSourceDocumentSchema = z
     extractor: z.string().min(1),
     retrievedAt: isoInstantSchema,
     createdAt: isoInstantSchema,
+    /** Date de révision de la monographie (demande L6) ; `null` si inconnue. */
+    revisedOn: aiCalendarDateSchema.nullable().optional(),
+    /** Date de publication d'un avis ou d'un article (demande L6) ; `null` si inconnue. */
+    publishedOn: aiPartialDateSchema.nullable().optional(),
+    /** Métadonnées bibliographiques (articles ; demande L5) ; `null` pour les autres sources. */
+    bibliographic: aiBibliographicSchema.nullable().optional(),
+    /**
+     * Vrai si la source a un PDF lisible par `GET …/sources/{documentId}/file` (fichier stocké ou
+     * copie M3 filigranée).
+     */
+    hasFile: z.boolean().optional(),
+    /** Copie M3 d'où vient le texte intégral : le PDF se lit par la vue filigranée de M3. */
+    m3CopyId: uuidSchema.nullable().optional(),
   })
   .strict();
 /** Source enregistrée. */
@@ -202,6 +241,8 @@ export const aiIngestMonographInputSchema = z
     language: aiLanguageSchema,
     licence: z.string().trim().min(1).max(200).default('internal'),
     url: z.string().url().optional(),
+    /** Date de révision de la monographie (version RSI M1). */
+    revisedOn: aiCalendarDateSchema.optional(),
   })
   .strict();
 /** Entrée d'ingestion d'une monographie (le PDF est fourni à part, en octets). */
@@ -258,6 +299,14 @@ export const aiSourceDocumentParamsSchema = z.object({ documentId: uuidSchema })
 /** Paramètres : identifiant de passage. */
 export const aiSourcePassageParamsSchema = z.object({ passageId: uuidSchema }).strict();
 
+/**
+ * Chemin de la vue filigranée d'une copie M3 (`GET /api/v1/m3/copies/{id}/view`) : cible de la
+ * redirection de `aiGetSourceFile` pour une source issue d'une copie M3.
+ */
+export function aiM3CopyViewPath(copyId: string): string {
+  return `/api/v1/m3/copies/${encodeURIComponent(copyId)}/view`;
+}
+
 /** Routes de lecture des sources (OpenAPI). L'ingestion n'a pas de route publique (service). */
 export const AI_SOURCE_ROUTES: readonly ApiRouteDef[] = [
   {
@@ -281,6 +330,22 @@ export const AI_SOURCE_ROUTES: readonly ApiRouteDef[] = [
     access: AI_SOURCE_READ_PERMISSION,
     request: { params: aiSourcePassageParamsSchema },
     responses: [{ status: 200, description: 'Succès', schema: aiSourcePassageDetailSchema }],
+    tags: ['ai-sources'],
+  },
+  {
+    module: 'm2',
+    method: 'get',
+    path: `${BASE}/sources/{documentId}/file`,
+    operationId: 'aiGetSourceFile',
+    summary:
+      'PDF d’une source (monographie, article PMC en libre accès) ; copie M3 : redirection vers sa vue filigranée. Lecture auditée',
+    access: AI_SOURCE_READ_PERMISSION,
+    request: { params: aiSourceDocumentParamsSchema },
+    responses: [
+      { status: 200, description: 'PDF de la source', contentType: 'application/pdf' },
+      { status: 303, description: 'Copie M3 : vue filigranée (`/api/v1/m3/copies/{id}/view`)' },
+      { status: 404, description: 'Source inconnue ou sans PDF' },
+    ],
     tags: ['ai-sources'],
   },
 ];

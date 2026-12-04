@@ -1,8 +1,11 @@
 /**
  * Lecture des sources publiques déjà présentes dans BioVigil (IA-01 §3) :
- * - **M3** : article (`m3_article`) — PMID, DOI, titre, résumé et langue **seulement**. Le contact
- *   de l'auteur correspondant (chiffré, PII), la liste des auteurs et la notice brute ne sont
- *   jamais lus (QO-IA-03, valeur prudente : titre + résumé) ;
+ * - **M3** : article (`m3_article`) — PMID, DOI, titre, résumé et langue pour le texte de la source
+ *   (QO-IA-03, valeur prudente : titre + résumé) ; à part, les **métadonnées bibliographiques
+ *   publiées** de l'annexe 7 (demande `2026-12-04-ia-l5-metadonnees-bibliographiques`) : noms des
+ *   auteurs réduits au format NLM « Nom AB » (jamais l'affiliation), revue, date, volume, numéro,
+ *   pages. Le contact de l'auteur correspondant (chiffré, PII) et la notice brute ne sont jamais
+ *   lus ; les métadonnées bibliographiques ne sont jamais envoyées au modèle ;
  * - **M5** : rappels publics (`m5_recall`) et avis de Santé Canada (`m5_regulatory_item` de la
  *   source `hc_announcements`) — champs publics seulement.
  *
@@ -14,6 +17,8 @@
  * @packageDocumentation
  */
 
+import type { AiBibliographic } from '@biovigil/contracts/ai';
+
 /** Article M3 réduit aux champs publics admis. */
 export interface M3ArticleSource {
   id: string;
@@ -22,6 +27,8 @@ export interface M3ArticleSource {
   title: string;
   abstract: string | null;
   language: string | null;
+  /** Métadonnées bibliographiques (annexe 7) ; absentes si M3 ne les a pas. */
+  bibliographic?: AiBibliographic | null;
 }
 
 /** Avis public M5. */
@@ -31,6 +38,8 @@ export interface M5NoticeSource {
   title: string;
   url: string | null;
   language: string;
+  /** Date de publication (`AAAA-MM-JJ`, heure de l'Est) si M5 la connaît. */
+  publishedOn?: string | null;
   /** Champs publics, dans l'ordre d'affichage (clé de libellé → texte). */
   fields: { key: 'title' | 'product' | 'issue' | 'category'; text: string | null }[];
 }
@@ -55,6 +64,33 @@ export const M3_ARTICLE_SELECT = {
   language: true,
 } as const;
 
+/**
+ * Colonnes bibliographiques de `m3_article` admises (annexe 7). `authors` est lu pour les seuls
+ * noms (`last`, `fore`) : l'affiliation est écartée par {@link nlmAuthorName}.
+ */
+export const M3_ARTICLE_BIBLIOGRAPHIC_SELECT = {
+  authors: true,
+  journal: true,
+  journalAbbrev: true,
+  pubDate: true,
+  pubYear: true,
+  volume: true,
+  issue: true,
+  pages: true,
+} as const;
+
+/** Ligne bibliographique de `m3_article`. */
+export interface M3ArticleBibliographicRow {
+  authors: unknown;
+  journal: string | null;
+  journalAbbrev: string | null;
+  pubDate: string | null;
+  pubYear: number | null;
+  volume: string | null;
+  issue: string | null;
+  pages: string | null;
+}
+
 /** Colonnes de `m5_recall` admises. */
 export const M5_RECALL_SELECT = {
   nid: true,
@@ -67,15 +103,15 @@ export const M5_RECALL_SELECT = {
 } as const;
 
 /** Colonnes de `m5_regulatory_item` admises. */
-export const M5_ITEM_SELECT = { id: true, title: true, url: true } as const;
+export const M5_ITEM_SELECT = { id: true, title: true, url: true, publishedAt: true } as const;
 
 /** Sous-ensemble du client Prisma utilisé (lecture seule). */
 export interface SourceReadDb {
   m3Article: {
     findUnique(args: {
       where: { id: string };
-      select: typeof M3_ARTICLE_SELECT;
-    }): Promise<M3ArticleSource | null>;
+      select: typeof M3_ARTICLE_SELECT & typeof M3_ARTICLE_BIBLIOGRAPHIC_SELECT;
+    }): Promise<(Omit<M3ArticleSource, 'bibliographic'> & M3ArticleBibliographicRow) | null>;
   };
   m5Recall: {
     findUnique(args: { where: { nid: string }; select: typeof M5_RECALL_SELECT }): Promise<{
@@ -98,7 +134,7 @@ export interface SourceReadDb {
     findFirst(args: {
       where: { id: string; sourceId: string; deletedAt: null };
       select: typeof M5_ITEM_SELECT;
-    }): Promise<{ id: string; title: string; url: string } | null>;
+    }): Promise<{ id: string; title: string; url: string; publishedAt: Date | null } | null>;
   };
 }
 
@@ -106,9 +142,121 @@ export interface SourceReadDb {
 export class PrismaM3ArticleReader implements M3ArticleReader {
   constructor(private readonly db: Pick<SourceReadDb, 'm3Article'>) {}
 
-  get(id: string): Promise<M3ArticleSource | null> {
-    return this.db.m3Article.findUnique({ where: { id }, select: M3_ARTICLE_SELECT });
+  async get(id: string): Promise<M3ArticleSource | null> {
+    const row = await this.db.m3Article.findUnique({
+      where: { id },
+      select: { ...M3_ARTICLE_SELECT, ...M3_ARTICLE_BIBLIOGRAPHIC_SELECT },
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      pmid: row.pmid,
+      doi: row.doi,
+      title: row.title,
+      abstract: row.abstract,
+      language: row.language,
+      bibliographic: bibliographicOf(row),
+    };
   }
+}
+
+// ───────────────────────────── Bibliographie (annexe 7) ─────────────────────────────
+
+const MONTHS: Record<string, string> = {
+  jan: '01',
+  feb: '02',
+  mar: '03',
+  apr: '04',
+  may: '05',
+  jun: '06',
+  jul: '07',
+  aug: '08',
+  sep: '09',
+  oct: '10',
+  nov: '11',
+  dec: '12',
+};
+
+/**
+ * Date PubMed telle que publiée (`2027 Jan 15`, `2027 Jan`, `2026 Dec-2027 Jan`, `2025 Spring`)
+ * vers `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ` (premier élément d'un intervalle ; saison = année).
+ */
+export function partialIsoDate(pubDate: string | null, pubYear: number | null): string | undefined {
+  const m = pubDate
+    ? /^(\d{4})(?:[ -]([A-Za-z]{3}|\d{1,2})[a-z]*(?:[ -](\d{1,2})(?!\d))?)?/.exec(pubDate)
+    : null;
+  if (!m) return pubYear && pubYear > 999 && pubYear < 10_000 ? String(pubYear) : undefined;
+  const [, year, rawMonth, day] = m;
+  const month = rawMonth
+    ? /^\d+$/.test(rawMonth)
+      ? rawMonth.padStart(2, '0')
+      : MONTHS[rawMonth.toLowerCase()]
+    : undefined;
+  if (!month || Number(month) < 1 || Number(month) > 12) return year;
+  if (!day || Number(day) < 1 || Number(day) > 31) return `${year}-${month}`;
+  return `${year}-${month}-${day.padStart(2, '0')}`;
+}
+
+/**
+ * Nom d'auteur au format NLM / Vancouver : `Nom AB` (initiales sans diacritique des prénoms,
+ * traits d'union compris) ; auteur collectif tel quel. Toute autre donnée (affiliation, courriel) est écartée.
+ */
+export function nlmAuthorName(author: unknown): string | undefined {
+  if (!author || typeof author !== 'object') return undefined;
+  const { last, fore } = author as { last?: unknown; fore?: unknown };
+  const name = typeof last === 'string' ? last.trim() : '';
+  if (!name) return undefined;
+  const initials =
+    typeof fore === 'string'
+      ? fore
+          .split(/[\s-]+/)
+          .map((part) =>
+            part
+              .normalize('NFD')
+              .replace(/[^\p{L}]/gu, '')
+              .charAt(0)
+              .toUpperCase(),
+          )
+          .join('')
+      : '';
+  return (initials ? `${name} ${initials}` : name).slice(0, 200);
+}
+
+const clip = (v: string | null, max: number): string | undefined => {
+  const t = v?.trim();
+  return t ? t.slice(0, max) : undefined;
+};
+
+/** Métadonnées bibliographiques d'un article M3 ; `null` si aucune n'est connue. */
+export function bibliographicOf(row: M3ArticleBibliographicRow): AiBibliographic | null {
+  const authors = (Array.isArray(row.authors) ? row.authors : [])
+    .map(nlmAuthorName)
+    .filter((a): a is string => Boolean(a))
+    .slice(0, 100);
+  const journal = clip(row.journalAbbrev, 300) ?? clip(row.journal, 300);
+  const publishedOn = partialIsoDate(row.pubDate, row.pubYear);
+  const volume = clip(row.volume, 50);
+  const issue = clip(row.issue, 50);
+  const pages = clip(row.pages, 50);
+  const out: AiBibliographic = {
+    authors,
+    ...(journal ? { journal } : {}),
+    ...(publishedOn ? { publishedOn } : {}),
+    ...(volume ? { volume } : {}),
+    ...(issue ? { issue } : {}),
+    ...(pages ? { pages } : {}),
+  };
+  return Object.keys(out).length === 1 && authors.length === 0 ? null : out;
+}
+
+/** Date civile en heure de l'Est (`AAAA-MM-JJ`). */
+export function torontoDate(at: Date): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(at);
 }
 
 /** Connecteur M5 des avis de Santé Canada. */
@@ -156,6 +304,7 @@ export class PrismaM5NoticeReader implements M5NoticeReader {
       title: item.title,
       url: item.url,
       language: 'und',
+      publishedOn: item.publishedAt ? torontoDate(item.publishedAt) : null,
       fields: [{ key: 'title', text: item.title }],
     };
   }

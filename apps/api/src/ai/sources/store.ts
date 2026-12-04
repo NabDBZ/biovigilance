@@ -23,6 +23,20 @@ export interface SourceRecordInput {
   sha256: string;
   extractor: string;
   retrievedAt: Date;
+  /** Date de révision (monographie, `AAAA-MM-JJ`). */
+  revisedOn: string | null;
+  /** Date de publication (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`). */
+  publishedOn: string | null;
+  /** Bibliographie (articles) : auteurs NLM, revue, volume, numéro, pages. */
+  bibAuthors: string[];
+  bibJournal: string | null;
+  bibVolume: string | null;
+  bibIssue: string | null;
+  bibPages: string | null;
+  /** PDF stocké (→ `file_objects`) ; son empreinte est `sha256`. */
+  fileId: string | null;
+  /** Copie M3 d'où vient le texte intégral (vue filigranée de M3). */
+  m3CopyId: string | null;
   createdBy: string;
   pages: { pageNumber: number; text: string; sha256: string }[];
   passages: (PassageDraft & { ordinal: number; sha256: string })[];
@@ -45,6 +59,20 @@ export interface SourceDocumentRow {
   pageCount: number;
   extractor: string;
   retrievedAt: Date;
+  /** Date de révision (monographie, `AAAA-MM-JJ`). */
+  revisedOn: string | null;
+  /** Date de publication (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`). */
+  publishedOn: string | null;
+  /** Bibliographie (articles) : auteurs NLM, revue, volume, numéro, pages. */
+  bibAuthors: string[];
+  bibJournal: string | null;
+  bibVolume: string | null;
+  bibIssue: string | null;
+  bibPages: string | null;
+  /** PDF stocké (→ `file_objects`) ; son empreinte est `sha256`. */
+  fileId: string | null;
+  /** Copie M3 d'où vient le texte intégral (vue filigranée de M3). */
+  m3CopyId: string | null;
   createdAt: Date;
 }
 
@@ -102,6 +130,15 @@ const DOC_SELECT = {
   pageCount: true,
   extractor: true,
   retrievedAt: true,
+  revisedOn: true,
+  publishedOn: true,
+  bibAuthors: true,
+  bibJournal: true,
+  bibVolume: true,
+  bibIssue: true,
+  bibPages: true,
+  fileId: true,
+  m3CopyId: true,
   createdAt: true,
 } as const satisfies Prisma.AiSourceDocumentSelect;
 

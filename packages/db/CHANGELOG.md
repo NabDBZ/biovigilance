@@ -1,5 +1,14 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [IA] Intégration des demandes IA L5 et L6 (2026-12-04)
+
+- Migration `20261204140000_m3_17_article_bibliographic` : `m3_article.journal_abbrev`, `volume`,
+  `issue`, `pages` (nulles).
+- Migration `20261204140100_ia_09_source_metadata` : `ai_source_document.revised_on`,
+  `published_on` (CHECK de format), `bib_authors` (tableau, ≤ 100), `bib_journal`, `bib_volume`,
+  `bib_issue`, `bib_pages`, `file_id` (→ `file_objects`) et `m3_copy_id` (→ `m3_article_copy`) ;
+  la table reste en ajout seulement.
+
 ## Non publié — [IA] IA-01 L7 relecture et QA
 
 - `schema/ai.prisma` et migration `20261204130000_ia_l7_ai_review` : `ai_review_event` (statut

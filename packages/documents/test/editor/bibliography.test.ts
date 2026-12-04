@@ -233,3 +233,44 @@ describe('bibliographie de l’annexe 7 (Vancouver)', () => {
     expect(opened.rawText).not.toMatch(/PM|HC|Data|\[| {2}| [.,;]/);
   });
 });
+
+describe('bibliographie : métadonnées enregistrées de la source (demande L5)', () => {
+  it('auteurs NLM, revue, date, volume, numéro et pages repris de `bibliographic`', () => {
+    expect(
+      bibliographicSourceFromAiSource({
+        id: ARTICLE_B_DOC,
+        type: 'pubmed_abstract',
+        title: 'Synthetic title',
+        origin: { pmid: '99000002' },
+        bibliographic: {
+          authors: ['Fictif AB', 'Exemple C'],
+          journal: 'Synth J',
+          publishedOn: '2025-03',
+          volume: '7',
+          issue: '1',
+          pages: '1-9',
+        },
+      }),
+    ).toEqual({
+      id: ARTICLE_B_DOC,
+      type: 'pubmed_abstract',
+      title: 'Synthetic title',
+      authors: ['Fictif AB', 'Exemple C'],
+      journal: 'Synth J',
+      publishedOn: '2025-03',
+      volume: '7',
+      issue: '1',
+      pages: '1-9',
+      pmid: '99000002',
+    });
+    expect(
+      bibliographicSourceFromAiSource({
+        id: ARTICLE_B_DOC,
+        type: 'pubmed_abstract',
+        title: 'T',
+        origin: {},
+        bibliographic: null,
+      }),
+    ).toEqual({ id: ARTICLE_B_DOC, type: 'pubmed_abstract', title: 'T' });
+  });
+});

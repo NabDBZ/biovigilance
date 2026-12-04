@@ -11,8 +11,11 @@ import { AI_SOURCES_CONFIG } from './config/sources.config.js';
 import { PdfJsTextExtractor } from './extract/pdf-text.js';
 import { AiSourcesService, sha256, type SourceDraft } from './ingestion.service.js';
 import {
+  M3_ARTICLE_BIBLIOGRAPHIC_SELECT,
   M3_ARTICLE_SELECT,
   PrismaM3ArticleReader,
+  nlmAuthorName,
+  partialIsoDate,
   PrismaM5NoticeReader,
   type M3ArticleReader,
   type M5NoticeReader,
@@ -268,15 +271,65 @@ describe('IA-01 L3 aucune lecture de champs PII', () => {
             title: 'T',
             abstract: null,
             language: null,
+            authors: [
+              { last: 'Tremblay-Synth', fore: 'Éloïse Marie', affiliation: 'Hôpital fictif' },
+              { last: 'Ng', fore: 'K' },
+              { last: 'SYNTH Consortium' },
+              { fore: 'Sans nom' },
+            ],
+            journal: 'Revue synthétique',
+            journalAbbrev: 'Rev Synth',
+            pubDate: '2026 Dec-2027 Jan',
+            pubYear: 2026,
+            volume: '12',
+            issue: null,
+            pages: '101-9',
           };
         },
       },
     });
-    await reader.get(ARTICLE_ID);
-    expect(calls).toEqual([{ where: { id: ARTICLE_ID }, select: M3_ARTICLE_SELECT }]);
+    const article = await reader.get(ARTICLE_ID);
+    expect(calls).toEqual([
+      {
+        where: { id: ARTICLE_ID },
+        select: { ...M3_ARTICLE_SELECT, ...M3_ARTICLE_BIBLIOGRAPHIC_SELECT },
+      },
+    ]);
     expect(Object.keys(M3_ARTICLE_SELECT).sort()).toEqual(
       ['abstract', 'doi', 'id', 'language', 'pmid', 'title'].sort(),
     );
+    expect(Object.keys(M3_ARTICLE_BIBLIOGRAPHIC_SELECT).sort()).toEqual(
+      [
+        'authors',
+        'issue',
+        'journal',
+        'journalAbbrev',
+        'pages',
+        'pubDate',
+        'pubYear',
+        'volume',
+      ].sort(),
+    );
+    // Noms au format NLM seulement : l'affiliation n'est jamais reprise.
+    expect(article?.bibliographic).toEqual({
+      authors: ['Tremblay-Synth EM', 'Ng K', 'SYNTH Consortium'],
+      journal: 'Rev Synth',
+      publishedOn: '2026-12',
+      volume: '12',
+      pages: '101-9',
+    });
+    expect(JSON.stringify(article)).not.toContain('Hôpital');
+  });
+
+  it('dates PubMed vers AAAA, AAAA-MM ou AAAA-MM-JJ', () => {
+    expect(partialIsoDate('2027 Jan 5', null)).toBe('2027-01-05');
+    expect(partialIsoDate('2027 Jan', null)).toBe('2027-01');
+    expect(partialIsoDate('2025 Spring', null)).toBe('2025');
+    expect(partialIsoDate('2026 Dec-2027 Jan', null)).toBe('2026-12');
+    expect(partialIsoDate(null, 2024)).toBe('2024');
+    expect(partialIsoDate(null, null)).toBeUndefined();
+    expect(nlmAuthorName({ last: 'Côté', fore: 'Jean-Pierre' })).toBe('Côté JP');
+    expect(nlmAuthorName({ fore: 'X' })).toBeUndefined();
   });
 
   it('M5 : projections explicites, champs publics seulement', async () => {
@@ -305,7 +358,7 @@ describe('IA-01 L3 aucune lecture de champs PII', () => {
     await reader.get('hc_announcement:019acb00-0000-7000-9000-00000000a303');
     const keys = new Set(selects.flatMap((s) => Object.keys(s)));
     expect([...keys].sort()).toEqual(
-      ['category', 'id', 'issue', 'lang', 'nid', 'product', 'title', 'url'].sort(),
+      ['category', 'id', 'issue', 'lang', 'nid', 'product', 'publishedAt', 'title', 'url'].sort(),
     );
   });
 
@@ -318,7 +371,9 @@ describe('IA-01 L3 aucune lecture de champs PII', () => {
     for (const f of files) {
       const src = readFileSync(path.join(dir, f), 'utf8');
       expect(src, f).not.toMatch(/correspondingAuthorContact\s*:|\.correspondingAuthorContact/);
-      expect(src, f).not.toMatch(/\bauthors\s*:\s*true|rawRecord|\.icsr\w*\.|piiCrypto|decrypt/);
+      expect(src, f).not.toMatch(/rawRecord|\.icsr\w*\.|piiCrypto|decrypt|affiliation\s*:/);
+      // La liste des auteurs n'est lue que par la projection bibliographique de `readers.ts`.
+      if (f !== 'readers.ts') expect(src, f).not.toMatch(/\bauthors\s*:\s*true/);
     }
   });
 });

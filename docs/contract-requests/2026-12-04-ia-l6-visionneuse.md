@@ -43,5 +43,10 @@ de données. La visionneuse fonctionne déjà sans ces ajouts (repli texte, date
 
 ## Décision (rempli par l'arbitre M0)
 
-- **Décision** :
-- **Version publiée** :
+- **Décision** : intégrée sur `feat/ia-integ` (à confirmer à la fusion). Points 1 à 4 : route
+  `aiGetSourceFile` (PDF après contrôle de l'empreinte, 303 vers `/api/v1/m3/copies/{id}/view`
+  pour une copie M3, 404 sans PDF, lecture auditée `export`/`view`) ; `revisedOn` (entrée
+  d'ingestion de la monographie) ; `publishedOn` (avis de Santé Canada : `published_at` de M5 en
+  heure de l'Est ; rappels : inconnue, `null`) ; `m3CopyId`. La visionneuse peut lire `revisedOn`
+  au lieu de la fin du titre (à faire côté L6).
+- **Version publiée** : changeset `ia-integ-m0` (mineure).
