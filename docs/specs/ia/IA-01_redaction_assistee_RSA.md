@@ -352,6 +352,7 @@ L2 et L3 peuvent avancer en parallèle après L1. Tant que D1 n'est pas tranché
 | QO-IA-07 | Mention « assistance IA » : seulement dans le manifeste de signature, ou aussi dans le rapport remis à Santé Canada ? | Manifeste seulement ; décision RA |
 | QO-IA-08 | Plafond de coût mensuel | 0 (aucun appel réel) |
 | QO-IA-09 | DDD (OMS) : utilisation de l'index ATC/DDD permise et source officielle ? (lié à QO-82) | Valeur saisie par l'utilisateur avec source |
+| QO-IA-10 | Liste de contrôle QA définitive par section (items, contrôles automatiques) à valider par l'AQ | Cinq items du §7 (`m2.ai.review.qa_checklist`), dont trois vérifiés automatiquement |
 
 ---
 

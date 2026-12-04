@@ -1,5 +1,17 @@
 # Changelog — @biovigil/api
 
+## Non publié — [IA] IA-01 L7 relecture, QA et barrière avant la revue (2026-12-04)
+
+- `ai/review/` : statuts des sections IA (Brouillon IA → En relecture → Relue → QA faite) en ajout
+  seulement (`ai_review_event`), séparation des tâches (QA par une autre personne que le
+  relecteur), empreinte de la section figée à la relecture, liste de contrôle QA du registre
+  (`m2.ai.review.qa_checklist`) avec contrôles automatiques (chiffres, « [À JUSTIFIER] »,
+  citations ouvertes), journal des ouvertures de citation (`ai_citation_open`), réapplication de
+  la bibliographie, aperçu des sources ; audit de chaque écriture.
+- Workflow de M2 : barrière avant `in_review` (défi `authored` et `toReview`) ; mention
+  « Rédaction assistée par IA : oui, modèle X, consignes Y » en raison de chaque signature et en
+  métadonnée d'audit quand une exécution existe. L'IA ne signe jamais.
+
 ## Non publié — [IA] IA-01 L4 pipeline de génération (2026-12-04)
 
 - `ai/drafting/` : sélection des passages par section (règles puis FTS `biovigil_fr|en`,

@@ -1,5 +1,11 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [IA] IA-01 L7 relecture et QA
+
+- `schema/ai.prisma` et migration `20261204130000_ia_l7_ai_review` : `ai_review_event` (statut
+  d'une section par génération, empreinte, liste de contrôle confirmée) et `ai_citation_open`
+  (ouverture d'une citation), en ajout seulement (déclencheurs), contraintes CHECK ; aucune PII.
+
 ## Non publié — [IA] IA-01 L4 pipeline de génération
 
 - `schema/ai.prisma` et migration `20261204120000_ia_l4_ai_drafts` : `ai_draft_run` (progression
