@@ -13,7 +13,7 @@ describe('données de démonstration (SYNTHÉTIQUE)', () => {
     });
   });
 
-  it('une étape par module M0 à M7 (M6 : profil de l’entreprise seulement)', () => {
+  it('une étape par module M0 à M7 (M6 : profil de l’entreprise seulement) puis IA (RSA fictif, flag inchangé)', () => {
     expect(DEMO_MARK).toBe('SYNTHÉTIQUE');
     expect(DEMO_STEPS.map((s) => s.module)).toEqual([
       'M0',
@@ -25,6 +25,7 @@ describe('données de démonstration (SYNTHÉTIQUE)', () => {
       'M5',
       'M6',
       'M7',
+      'IA',
     ]);
   });
 });

@@ -79,11 +79,22 @@ describe('IA-01 L7 : contrats de la relecture et de la QA', () => {
     expect(ai.AI_REVIEW_ENTITY_TYPES.every((e) => e.piiPaths.length === 0)).toBe(true);
   });
 
+  it('REQ-IA-010 : le rôle qa (m2.ai_draft.qa seulement) atteint la route de statut ; la transition porte la permission', () => {
+    const route = ai.AI_REVIEW_ROUTES.find((r) => r.operationId === 'aiSetReviewSectionStatus');
+    const qaPerms = M2_MANIFEST.permissions
+      .filter((p) => (p.defaultRoles as readonly string[]).includes('qa'))
+      .map((p) => p.code);
+    expect(qaPerms).toContain(route?.access);
+    expect(ai.AI_REVIEW_TRANSITIONS.qa_done.permission).toBe('m2.ai_draft.qa');
+    expect(ai.AI_REVIEW_TRANSITIONS.reviewed.permission).toBe('m2.ai_draft.review');
+  });
+
   it('routes sous /api/v1/m2, permissions du catalogue, OpenAPI', () => {
     expect(ai.AI_REVIEW_ROUTES.map((r) => `${r.method} ${r.path} ${r.access}`)).toEqual([
       'get /api/v1/m2/reports/{reportId}/ai-draft-sources m2.ai_draft.request',
       'get /api/v1/m2/reports/{reportId}/ai-review m2.ai_draft.read',
-      'post /api/v1/m2/reports/{reportId}/ai-review/sections/{sectionId}/status m2.ai_draft.review',
+      // Lecture à la route ; review ou qa selon la transition, vérifiée par le service (L8).
+      'post /api/v1/m2/reports/{reportId}/ai-review/sections/{sectionId}/status m2.ai_draft.read',
       'post /api/v1/m2/reports/{reportId}/ai-review/citations/opened m2.ai_draft.review',
       'post /api/v1/m2/reports/{reportId}/ai-review/bibliography m2.ai_draft.review',
     ]);

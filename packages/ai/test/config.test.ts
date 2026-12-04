@@ -24,14 +24,14 @@ const registry = (values: Record<string, JsonValue>, flag?: boolean): AiSettings
 });
 
 describe('loadAiSettings', () => {
-  it('registre vide : valeurs prudentes (tout désactivé)', async () => {
+  it('REQ-IA-001 registre vide : valeurs prudentes (tout désactivé)', async () => {
     const { settings, fallbacks } = await loadAiSettings(registry({}));
     expect(settings).toEqual(AI_PRUDENT_SETTINGS);
     expect(fallbacks).toContain('m2.ai.asr_drafting.enabled');
     expect(fallbacks).toContain('m2.ai.provider');
   });
 
-  it('valeurs approuvées lues ; valeur invalide ramenée à sa valeur prudente', async () => {
+  it('REQ-IA-001 valeurs approuvées lues ; valeur invalide ramenée à sa valeur prudente', async () => {
     const { settings, fallbacks } = await loadAiSettings(
       registry(
         {
@@ -55,7 +55,7 @@ describe('loadAiSettings', () => {
     );
   });
 
-  it('interrupteur d’environnement : coupe l’IA quelle que soit la configuration', async () => {
+  it('REQ-IA-001 interrupteur d’environnement : coupe l’IA quelle que soit la configuration', async () => {
     const env = loadAiEnv({ AI_DRAFTING_KILL_SWITCH: 'true' });
     const { settings } = await loadAiSettings(registry({ 'm2.ai.provider': 'fake' }, true), env);
     expect(settings.enabled).toBe(false);

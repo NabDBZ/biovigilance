@@ -297,7 +297,8 @@ function EditorView({
             deletion: tEditor('suggestions.deletion'),
             accept: tEditor('suggestions.accept'),
             reject: tEditor('suggestions.reject'),
-            meta: tEditor('suggestions.meta'),
+            // Gabarit brut : {author} et {at} sont remplis par l'éditeur (fillLabel).
+            meta: tEditor.raw('suggestions.meta') as string,
           },
         }}
         onChange={(json) => {

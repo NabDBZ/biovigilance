@@ -24,7 +24,7 @@ function setup(deny = false) {
 
 const reasonOf = async (p: Promise<unknown>) => aiErrorReason(await p.catch((e: unknown) => e));
 
-describe('OutboundGuard : liste blanche des types d’entrée', () => {
+describe('REQ-IA-003 OutboundGuard : liste blanche des types d’entrée', () => {
   it.each(['icsr_case', 'line_listing', 'embase_abstract', 'licensed_pdf'])(
     'refuse le type « %s » avant tout appel (ni validation, ni TransferGuard)',
     async (type) => {
@@ -76,7 +76,7 @@ describe('OutboundGuard : liste blanche des types d’entrée', () => {
   });
 });
 
-describe('OutboundGuard : aucune PII vers le modèle (QO-IA-03)', () => {
+describe('REQ-IA-004 OutboundGuard : aucune PII vers le modèle (QO-IA-03)', () => {
   const PII_TEXTS = [
     'Patient J.D. developed jaundice after 3 weeks of Synthaprine.',
     'A 45-year-old woman developed jaundice after 3 weeks of Synthaprine.',
@@ -99,7 +99,7 @@ describe('OutboundGuard : aucune PII vers le modèle (QO-IA-03)', () => {
     expect(lines.join('\n')).toContain('items[3].text');
   });
 
-  it('refuse une PII dans la consigne de régénération saisie par le relecteur', async () => {
+  it('REQ-IA-004 REQ-IA-018 refuse une PII dans la consigne de régénération saisie par le relecteur', async () => {
     const { guard } = setup();
     const input = pkg(SAFE_ITEMS, { regenerationHint: 'Add the case of Mrs Tremblay.' });
     expect(

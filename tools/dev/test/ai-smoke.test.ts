@@ -28,7 +28,7 @@ const SELF_HOSTED: Record<string, JsonValue> = {
 };
 
 describe('ai:smoke — refus', () => {
-  it('registre vide (valeurs prudentes) : refus, indicateur désactivé', async () => {
+  it('REQ-IA-001 REQ-IA-017 registre vide (valeurs prudentes) : refus, indicateur désactivé', async () => {
     const r = await runAiSmoke({ reader: reader({}), env: {}, language: 'fr' });
     expect(r).toEqual({ status: 'refused', reason: 'flag_disabled' });
     expect(formatSmokeResult(r)).toContain('REFUS');
@@ -80,7 +80,7 @@ describe('ai:smoke — exécution', () => {
     expect(text).toContain('RÉSULTAT : OK');
   });
 
-  it('auto-hébergé (fetch simulé) : requête authentifiée, citation inventée rejetée', async () => {
+  it('REQ-IA-007 REQ-IA-017 auto-hébergé (fetch simulé) : requête authentifiée, citation inventée rejetée', async () => {
     const calls: { url: string; auth: string | undefined }[] = [];
     const output = {
       section: 'asr.6.5',

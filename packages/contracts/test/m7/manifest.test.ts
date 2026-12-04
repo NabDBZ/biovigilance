@@ -219,3 +219,16 @@ describe('DTO M7', () => {
     ).toBe(false);
   });
 });
+
+describe('codes d’exigence du registre (IA-01 L8)', () => {
+  it('REQ-M7-007 accepte REQ-M<n>-NNN et REQ-IA-NNN ; module « ia » au registre', () => {
+    expect(m7.reqCodeSchema.safeParse('REQ-M2-001').success).toBe(true);
+    expect(m7.reqCodeSchema.safeParse('REQ-IA-017').success).toBe(true);
+    expect(m7.reqCodeSchema.safeParse('REQ-IB-001').success).toBe(false);
+    expect(m7.reqCodeSchema.safeParse('REQ-M9-001').success).toBe(false);
+    expect(
+      m7.m7RequirementListQuerySchema.safeParse({ module: 'ia' }).success &&
+        m7.m7RequirementListQuerySchema.safeParse({ module: 'm8' }).success,
+    ).toBe(true);
+  });
+});

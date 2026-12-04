@@ -49,7 +49,7 @@ const recorded = PASSAGES.flatMap((p) =>
 );
 
 describe('mise en revue d’un RSA rédigé avec l’assistant IA', () => {
-  it('REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée', async () => {
+  it('REQ-IA-008 REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée', async () => {
     const { lc, findMany } = lifecycle(drafted(), recorded);
     await expect(lc.submitForReview({} as RequestContext, VERSION_ID)).rejects.toMatchObject({
       i18nKey: 'core.documents.errors.unresolvedSuggestions',

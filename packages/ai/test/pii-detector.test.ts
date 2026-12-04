@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { detectPiiKinds } from '../src/index.js';
 
-describe('detectPiiKinds', () => {
+describe('REQ-IA-004 detectPiiKinds', () => {
   it.each([
     ['A 45-year-old woman', 'age'],
     ['a 3-month-old infant', 'age'],

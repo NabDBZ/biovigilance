@@ -1,7 +1,7 @@
 /**
  * Données de démonstration **SYNTHÉTIQUES** par module (INT-FINAL), créées une seule fois par
  * base, par l'API réelle (audit, événements et échéances comme en usage normal) : chaque écran
- * principal de M0 à M7 est peuplé (M6 : profil de l'entreprise seulement). Aucune donnée réelle : textes marqués `SYNTHÉTIQUE`, produits
+ * principal de M0 à M7 est peuplé (M6 : profil de l’entreprise seulement ; IA : RSA fictif et sources, flag désactivé). Aucune donnée réelle : textes marqués `SYNTHÉTIQUE`, produits
  * et substances du jeu `seed/synthetic`, MedDRA fictif (codes 19999xxx).
  *
  * Les appels utilisent le bouchon OIDC de développement (`dev-stub`, refusé en production) au nom
@@ -12,6 +12,7 @@
  * @packageDocumentation
  */
 import { PrismaClient } from '@prisma/client';
+import { seedAiDemo } from './ai-demo.js';
 
 /** Préfixe des libellés de démonstration (repère d'idempotence). */
 export const DEMO_MARK = 'SYNTHÉTIQUE';
@@ -74,6 +75,22 @@ export class DemoApi {
     return r.body;
   }
 
+  /** Téléverse un fichier (`POST /m0/files`, multipart) ; renvoie son identifiant. */
+  async upload(role: string, fileName: string, mime: string, bytes: Uint8Array): Promise<string> {
+    const sub = this.users.get(role);
+    if (!sub) throw new Error(`compte synthétique absent : ${role}`);
+    const form = new FormData();
+    form.append('file', new Blob([bytes], { type: mime }), fileName);
+    const res = await fetch(`${this.apiUrl}/api/v1/m0/files`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${devUserToken(sub, role)}`, accept: 'application/json' },
+      body: form,
+    });
+    const json = (await res.json().catch(() => ({}))) as { fileId?: string };
+    if (res.status >= 300 || !json.fileId) throw new Error(`POST /m0/files → ${res.status}`);
+    return json.fileId;
+  }
+
   /** Premier rôle (dans l'ordre donné) qui détient toutes les permissions (`GET /me`). */
   async who(
     permission: string | readonly string[],
@@ -105,7 +122,7 @@ export interface DemoStep {
   label: string;
   /** Vrai si le module a déjà des données (étape sautée : idempotence par module). */
   present(prisma: PrismaClient): Promise<boolean>;
-  run(api: DemoApi, refs: DemoRefs): Promise<number>;
+  run(api: DemoApi, refs: DemoRefs, prisma: PrismaClient): Promise<number>;
 }
 
 const any = async (count: Promise<number>) => (await count) > 0;
@@ -335,6 +352,14 @@ export const DEMO_STEPS: readonly DemoStep[] = [
       return 2;
     },
   },
+  {
+    // IA-01 (L8) : RSA fictif `hc_asr` de « Velquorastat » et ses sources IA. Le flag de l'assistant
+    // reste désactivé (valeur prudente) : il s'active localement par demande de changement.
+    module: 'IA',
+    label: 'RSA Velquorastat et sources',
+    present: (db) => any(db.m2PeriodicReport.count({ where: { format: 'hc_asr' } })),
+    run: (api, _refs, prisma) => seedAiDemo(api, prisma),
+  },
 ];
 
 /**
@@ -375,7 +400,7 @@ export async function seedDemoData(input: {
           summary.push(`${step.module} ${step.label} : déjà présentes`);
           continue;
         }
-        summary.push(`${step.module} ${step.label} : ${await step.run(api, refs)}`);
+        summary.push(`${step.module} ${step.label} : ${await step.run(api, refs, prisma)}`);
       } catch (error) {
         summary.push(
           `${step.module} ${step.label} : échec (${error instanceof Error ? error.message : 'erreur'})`,

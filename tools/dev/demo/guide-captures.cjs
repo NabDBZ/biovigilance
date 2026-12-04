@@ -3,6 +3,8 @@
 // Données synthétiques seulement. Usage :
 //   node tools/dev/demo/guide-captures.cjs            (FR et EN)
 //   GUIDE_LOCALES=fr GUIDE_ONLY=08,09 node tools/dev/demo/guide-captures.cjs
+//   GUIDE_ONLY=ia node tools/dev/demo/guide-captures.cjs   (chapitre de l'assistant IA seulement,
+//     captures 130 à 141 ; active localement le flag de l'assistant avec FakeProvider)
 // Sortie : docs/guide/captures/{fr,en}/NN-nom.png (viewport 1440x900, facteur 2, PNG optimisé).
 const fs = require('node:fs');
 const path = require('node:path');
@@ -74,7 +76,8 @@ let tr;
 let outDir;
 const report = [];
 
-const wanted = (id) => !ONLY || ONLY.includes(id);
+const wanted = (id) =>
+  !ONLY || ONLY.includes(id) || (ONLY.includes('ia') && /^1(3\d|4[01])$/.test(id));
 
 async function settle(page, ms = 1500) {
   await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
@@ -103,7 +106,7 @@ async function go(page, route) {
 async function shot(page, id, name, opts = {}) {
   if (!wanted(id)) return;
   await page.addStyleTag({ content: 'nextjs-portal,[data-nextjs-toast]{display:none!important}' });
-  await page.evaluate('window.scrollTo(0, 0)');
+  if (!opts.keepScroll) await page.evaluate('window.scrollTo(0, 0)');
   let buf = await page.screenshot(opts.clip ? { clip: opts.clip } : {});
   if (sharp) {
     const small = await sharp(buf).png({ palette: true, quality: 92, effort: 8 }).toBuffer();
@@ -265,7 +268,283 @@ async function documentsFlow() {
   });
 }
 
+// ───────────── Chapitre « Assistant de rédaction IA du rapport annuel (RSA) » ─────────────
+// Démonstration locale seulement : RSA fictifs `BIO-ASR-2026-9001` (FR) et `-9002` (EN) créés par
+// `pnpm dev:all` (étape IA de `tools/dev/src/demo-data.ts`), sources synthétiques, FakeProvider.
+
+const AI_REPORT = { fr: 'BIO-ASR-2026-9001', en: 'BIO-ASR-2026-9002' };
+const AI_IDS = /^1(3\d|4[01])$/;
+const aiWanted = () => !ONLY || ONLY.includes('ia') || ONLY.some((id) => AI_IDS.test(id));
+const i18n = (l, ns) =>
+  require(path.resolve(__dirname, `../../../packages/i18n/messages/${l}/${ns}.json`));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Appel JSON de l'API avec la session du navigateur (cookies) ; erreur si non 2xx. */
+async function apiJson(page, method, route, data) {
+  const res = await page.request.fetch(`${API}/api/v1${route}`, {
+    method,
+    ...(data !== undefined ? { data } : {}),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (res.status() >= 300) {
+    throw new Error(`${method} ${route} → ${res.status()} ${JSON.stringify(body).slice(0, 300)}`);
+  }
+  return body;
+}
+
+/**
+ * Active l'assistant **localement** par le mécanisme prévu : demandes de changement de
+ * configuration proposées par admin_system et approuvées par qa (deux personnes). Fournisseur
+ * `fake` (FakeProvider) : aucun appel à un modèle. Les valeurs par défaut du dépôt ne changent pas.
+ */
+async function enableAiLocally() {
+  const changes = [
+    ['m2.ai.provider', 'fake'],
+    ['m2.ai.tokens.max_per_report', 1000000],
+    ['m2.ai.tokens.max_per_month', 10000000],
+    ['m2.ai.asr_drafting.enabled', true],
+  ];
+  const ids = [];
+  await as('admin_system', async (page) => {
+    for (const [key, proposed] of changes) {
+      try {
+        const c = await apiJson(page, 'POST', '/m0/config-changes', {
+          target: { kind: 'flag', key },
+          proposed,
+          reason: 'Démonstration locale du guide : FakeProvider, données synthétiques',
+        });
+        ids.push(c.id);
+      } catch (e) {
+        console.log(`  (changement ${key} non proposé : ${e.message.slice(0, 120)})`);
+      }
+    }
+  });
+  await as('qa', async (page) => {
+    for (const id of ids) {
+      await apiJson(page, 'POST', `/m0/config-changes/${id}/approve`, {
+        reason: 'Approbation locale de démonstration (FakeProvider)',
+      });
+    }
+  });
+}
+
+async function aiReportId(page) {
+  const list = await apiJson(page, 'GET', '/m2/reports');
+  const r = (list.items ?? []).find((x) => x.number === AI_REPORT[loc]);
+  if (!r) throw new Error(`RSA de démonstration absent : ${AI_REPORT[loc]} (pnpm dev:all)`);
+  return r;
+}
+
+/**
+ * Ce que les personnes font dans l'éditeur pour les sections non capturées : accepter les
+ * suggestions de l'assistant, puis compléter les champs sans donnée (nom de la substance au lieu
+ * de son identifiant, « à justifier » remplacé par une justification fictive).
+ */
+function completeDraft(node, substanceId, name, markers, filler) {
+  const out = { ...node };
+  if (Array.isArray(node.marks)) {
+    out.marks = node.marks.filter((m) => m.type !== 'insertion');
+    if (out.marks.length === 0) delete out.marks;
+  }
+  if (typeof node.text === 'string') {
+    let t = node.text.split(substanceId).join(name);
+    for (const m of markers) t = t.split(m).join(filler);
+    out.text = t;
+  }
+  if (Array.isArray(node.content)) {
+    out.content = node.content
+      .filter((c) => !(c.marks ?? []).some((m) => m.type === 'deletion'))
+      .map((c) => completeDraft(c, substanceId, name, markers, filler));
+  }
+  return out;
+}
+
+function citationsOf(node, acc = []) {
+  for (const m of node.marks ?? []) if (m.type === 'citation') acc.push(m.attrs);
+  for (const c of node.content ?? []) citationsOf(c, acc);
+  return acc;
+}
+
+async function aiFlow() {
+  const m2 = i18n(loc, 'm2');
+  const ar = m2.ai_review;
+  const markers = [i18n('fr', 'm2').ai_draft.to_justify, i18n('en', 'm2').ai_draft.to_justify];
+  const filler =
+    loc === 'fr'
+      ? 'sans objet (démonstration synthétique)'
+      : 'not applicable (synthetic demonstration)';
+  let report;
+  let reviewView;
+  await as('pv_specialist', async (page) => {
+    report = await aiReportId(page);
+    const route = `/m2/reports/${report.id}`;
+    await go(page, route);
+    const panel = page.getByTestId('ai-review');
+    await panel.waitFor({ timeout: 60000 });
+    await panel.scrollIntoViewIfNeeded();
+    await shot(page, '130', 'ia-assistant', { keepScroll: true });
+    // 1. Choisir les sources : l'avis de rappel n'est pas pertinent ici, il est décoché.
+    await panel.getByRole('button', { name: ar.prepare }).click();
+    const dialog = page.getByRole('dialog', { name: ar.sources.title });
+    await dialog.getByRole('checkbox').first().waitFor({ timeout: 30000 });
+    await dialog.getByRole('checkbox', { name: /SYN-01/ }).uncheck();
+    await settle(page, 500);
+    await shot(page, '131', 'ia-choix-sources');
+    await dialog.getByRole('button', { name: ar.sources.confirm }).click();
+    await page.getByTestId('ai-run-state').waitFor({ timeout: 30000 });
+    await settle(page, 300);
+    await page.getByTestId('ai-run-state').scrollIntoViewIfNeeded();
+    await shot(page, '132', 'ia-progression', { keepScroll: true });
+    // 2. Suivre la progression (le travailleur exécute la file toutes les 30 s).
+    const done = new RegExp(esc(ar.progress.runStates.completed));
+    for (let i = 0; i < 40; i++) {
+      await page.waitForTimeout(5000);
+      await page.reload();
+      await settle(page, 1000);
+      const state = page.getByTestId('ai-run-state');
+      if ((await state.count()) && done.test(await state.innerText())) break;
+    }
+    await shot(page, '133', 'ia-brouillon-pret', { keepScroll: true });
+    // 3. Section 6.5 : suggestions, sources citées, liste de contrôle.
+    await page.getByRole('button', { name: /6\.5/ }).first().click();
+    await settle(page, 1000);
+    const section = page.getByTestId('ai-section-review');
+    await section.scrollIntoViewIfNeeded();
+    await shot(page, '134', 'ia-section', { keepScroll: true });
+    // 4. Ouvrir une citation dans la visionneuse (page, fil de section, intégrité).
+    const cite = page
+      .getByTestId('ai-sources-panel')
+      .getByRole('button')
+      .filter({ hasText: /§/ })
+      .first();
+    await cite.click();
+    const viewer = page.getByRole('dialog').filter({ has: page.getByTestId('integrity') });
+    await viewer.getByTestId('integrity').waitFor({ timeout: 60000 });
+    await viewer
+      .locator('.textLayer .bv-passage-mark')
+      .first()
+      .waitFor({ timeout: 60000 })
+      .catch(() => {});
+    await settle(page, 1500);
+    // Haut de la visionneuse : titre, fil de section, page et intégrité, puis la page surlignée.
+    await viewer.getByTestId('section-trail').evaluate((el) => {
+      for (let n = el.parentElement; n; n = n.parentElement) n.scrollTop = 0;
+    });
+    await settle(page, 500);
+    await shot(page, '135', 'ia-visionneuse', { keepScroll: true });
+    await page.keyboard.press('Escape');
+    await settle(page, 500);
+    // 5. Régénérer une section avec une consigne (formulaire seulement).
+    await section.getByRole('button', { name: ar.regenerate.button }).click();
+    await section.getByLabel(ar.regenerate.label).fill(loc === 'fr' ? 'Plus court.' : 'Shorter.');
+    await settle(page, 500);
+    await section.getByLabel(ar.regenerate.label).scrollIntoViewIfNeeded();
+    await shot(page, '136', 'ia-regenerer', { keepScroll: true });
+    await section.getByRole('button', { name: ar.regenerate.cancel }).click();
+    // 6. Éditeur : suggestions de l'assistant à accepter ou refuser.
+    await section.getByRole('link', { name: ar.actions.openEditor }).click();
+    const suggestions = page.getByTestId('suggestions');
+    await suggestions.waitFor({ timeout: 60000 });
+    await settle(page, 1500);
+    await page.mouse.move(5, 5);
+    await suggestions.scrollIntoViewIfNeeded();
+    await settle(page, 500);
+    await shot(page, '137', 'ia-editeur-suggestions', { keepScroll: true });
+
+    // Le reste du travail de relecture, fait par la même personne, sans capture : accepter les
+    // suggestions, compléter les champs, ouvrir chaque citation (comme dans la visionneuse).
+    const doc = await apiJson(page, 'GET', `/m0/documents/${report.documentId}`);
+    const vid = doc.currentVersion.id;
+    const content = await apiJson(page, 'GET', `/m0/document-versions/${vid}/content`);
+    const name = loc === 'fr' ? 'velquorastat' : 'velquorastat';
+    const tiptapJson = completeDraft(content.tiptapJson, report.substanceId, name, markers, filler);
+    await apiJson(page, 'PUT', `/m0/document-versions/${vid}/content`, {
+      tiptapJson,
+      revision: content.revision,
+    });
+    for (const c of citationsOf(tiptapJson)) {
+      await apiJson(page, 'POST', `/m2/reports/${report.id}/ai-review/citations/opened`, {
+        passageId: c.passageId ?? null,
+        sourceDocumentId: c.sourceDocumentId ?? null,
+        sourceType: c.sourceType,
+        sha256: c.sha256,
+      });
+    }
+    reviewView = await apiJson(page, 'GET', `/m2/reports/${report.id}/ai-review`);
+    for (const s of reviewView.sections.filter((x) => x.status && x.sectionId !== 'asr.6.5')) {
+      for (const status of ['in_review', 'reviewed']) {
+        await apiJson(
+          page,
+          'POST',
+          `/m2/reports/${report.id}/ai-review/sections/${s.sectionId}/status`,
+          { status },
+        ).catch((e) => console.log(`  (${s.sectionId} ${status} : ${e.message.slice(0, 160)})`));
+      }
+    }
+    // 7. Relue (section 6.5, à l'écran).
+    await go(page, route);
+    await page.getByRole('button', { name: /6\.5/ }).first().click();
+    await settle(page, 800);
+    const start = section.getByRole('button', { name: ar.actions.startReview });
+    if (await start.count()) {
+      await start.click();
+      await settle(page, 1200);
+    }
+    await section.getByRole('button', { name: ar.actions.markReviewed }).click();
+    await settle(page, 1500);
+    await section.scrollIntoViewIfNeeded();
+    await shot(page, '138', 'ia-relue', { keepScroll: true });
+  });
+
+  await as('qa', async (page) => {
+    const route = `/m2/reports/${report.id}`;
+    // QA des autres sections (même liste de contrôle, sans capture).
+    for (const s of reviewView.sections.filter((x) => x.status && x.sectionId !== 'asr.6.5')) {
+      await apiJson(
+        page,
+        'POST',
+        `/m2/reports/${report.id}/ai-review/sections/${s.sectionId}/status`,
+        {
+          status: 'qa_done',
+          confirmedItems: s.checklist.map((c) => c.code),
+        },
+      ).catch((e) => console.log(`  (${s.sectionId} qa_done : ${e.message.slice(0, 200)})`));
+    }
+    await go(page, route);
+    await page.getByRole('button', { name: /6\.5/ }).first().click();
+    await settle(page, 800);
+    const section = page.getByTestId('ai-section-review');
+    for (const box of await section.getByTestId('ai-qa-checklist').getByRole('checkbox').all()) {
+      await box.check();
+    }
+    await settle(page, 500);
+    await section.getByTestId('ai-qa-checklist').scrollIntoViewIfNeeded();
+    await shot(page, '139', 'ia-liste-qa', { keepScroll: true });
+    await section.getByRole('button', { name: ar.actions.markQa }).click();
+    await settle(page, 2000);
+    await go(page, route);
+    const gate = page.getByTestId('ai-gate');
+    await gate.scrollIntoViewIfNeeded();
+    await shot(page, '140', 'ia-barriere-levee', { keepScroll: true });
+    await page.getByTestId('ai-disclosure').scrollIntoViewIfNeeded();
+    const box = await page.getByTestId('ai-disclosure').boundingBox();
+    if (box) {
+      await shot(page, '141', 'ia-mention-signatures', {
+        keepScroll: true,
+        clip: {
+          x: 0,
+          y: Math.max(0, box.y - 120),
+          width: 1440,
+          height: Math.min(900, box.height + 240),
+        },
+      });
+    }
+  });
+}
+
 async function run() {
+  // Chapitre de l'assistant IA seulement (captures 130 à 141).
+  if (ONLY && ONLY.every((id) => id === 'ia' || AI_IDS.test(id))) return aiFlow();
   // Reprise partielle : seulement le parcours documentaire (captures 13 à 22).
   const docsOnly = ONLY && ONLY.every((id) => /^(1[3-9]|2[0-2])b?$/.test(id));
   if (docsOnly) return documentsFlow();
@@ -518,6 +797,8 @@ async function run() {
     await go(page, '/admin/users');
     await shot(page, '126', 'admin-utilisateurs');
   });
+
+  await aiFlow();
 }
 
 (async () => {
@@ -526,6 +807,7 @@ async function run() {
     for (const l of LOCALES) {
       loc = l;
       tr = T[l];
+      if (aiWanted() && l === LOCALES[0]) await enableAiLocally();
       outDir = path.join(OUT_ROOT, l);
       fs.mkdirSync(outDir, { recursive: true });
       console.log(`== ${l}`);

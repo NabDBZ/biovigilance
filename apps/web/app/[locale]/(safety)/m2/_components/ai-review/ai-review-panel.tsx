@@ -119,6 +119,19 @@ function DraftProgress({
   );
 }
 
+/** Mention inscrite au manifeste de chaque signature du rapport (IA-01 §7, REQ-IA-012). */
+function DisclosureNote({ disclosure }: { disclosure: NonNullable<AiReviewView['disclosure']> }) {
+  const t = useTranslations('m2.ai_review.disclosure');
+  return (
+    <Callout tone="info" title={t('title')} data-testid="ai-disclosure">
+      <p>{t('intro')}</p>
+      <p className="mt-1 font-medium" lang={disclosure.language}>
+        {disclosure.text}
+      </p>
+    </Callout>
+  );
+}
+
 /** Barrière avant la mise en revue. */
 function GateCallout({ gate }: { gate: AiReviewView['gate'] }) {
   const t = useTranslations('m2.ai_review.gate');
@@ -257,6 +270,9 @@ function AiReviewPanelInner({
         ) : null}
 
         {view.aiAssisted ? <GateCallout gate={view.gate} /> : null}
+        {view.aiAssisted && view.disclosure ? (
+          <DisclosureNote disclosure={view.disclosure} />
+        ) : null}
 
         {sections.length === 0 ? (
           view.aiAssisted ? (

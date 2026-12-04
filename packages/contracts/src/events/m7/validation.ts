@@ -15,8 +15,8 @@ import { minimal, v1 } from './common.js';
 const count = z.number().int().nonnegative();
 /** Empreinte git (SHA-1 ou SHA-256, hexadécimal). */
 const gitHash = z.string().regex(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/);
-/** Code d'exigence `REQ-M<n>-NNN` ou `URS-NNN`. */
-const reqCode = z.string().regex(/^(?:REQ-M[0-8]-\d{3}|URS-\d{3})$/);
+/** Code d'exigence `REQ-M<n>-NNN`, `REQ-IA-NNN` (fonction IA-01) ou `URS-NNN`. */
+const reqCode = z.string().regex(/^(?:REQ-(?:M[0-8]|IA)-\d{3}|URS-\d{3})$/);
 
 /** Exigence ajoutée, modifiée ou retirée (synchronisation des specs par la CI). */
 export const validationRequirementChanged = defineEvent({

@@ -33,7 +33,7 @@ async function mockSources(page: Page) {
 for (const locale of ['fr', 'en'] as const) {
   const s = messages[locale].m2.ai_draft.sources;
   test.describe(`visionneuse de sources IA (${locale})`, () => {
-    test(`monographie PDF : page exacte, passage surligné, fil, intégrité, navigation, zoom (${locale})`, async ({
+    test(`REQ-IA-013 REQ-IA-014 monographie PDF : page exacte, passage surligné, fil, intégrité, navigation, zoom (${locale})`, async ({
       page,
     }) => {
       await actAs(page.context(), 'author');

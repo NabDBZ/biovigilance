@@ -176,7 +176,7 @@ describe('panneau Sources', () => {
 });
 
 describe('visionneuse', () => {
-  it('monographie : fil de section, extrait vérifié, passage surligné (non dépendant de la couleur)', async () => {
+  it('REQ-IA-013 REQ-IA-014 monographie : fil de section, extrait vérifié, passage surligné (non dépendant de la couleur)', async () => {
     const onViewed = vi.fn();
     await mount(<Harness onViewed={onViewed} />);
     await open('[PM §Hepatotoxicity]');
@@ -196,7 +196,7 @@ describe('visionneuse', () => {
     await expectNoAxeViolations(document.body);
   });
 
-  it('source modifiée depuis la rédaction : avertissement', async () => {
+  it('REQ-IA-014 source modifiée depuis la rédaction : avertissement', async () => {
     await mount(<Harness />, 'en');
     await open('[PM §Renal]');
     const text = dialog().querySelector('[data-testid="integrity"]')?.textContent ?? '';
@@ -204,7 +204,7 @@ describe('visionneuse', () => {
     expect(text).not.toContain('Excerpt verified');
   });
 
-  it('résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)', async () => {
+  it('REQ-IA-013 résumé PubMed : rubrique surlignée, lien PubMed et mention NCBI (REQ-M3-020)', async () => {
     await mount(<Harness />);
     await open('[1]');
     const d = dialog();
@@ -266,7 +266,7 @@ describe('visionneuse', () => {
     );
   });
 
-  it('fermeture (Échap = événement cancel) : le focus revient à la citation qui a ouvert', async () => {
+  it('REQ-IA-013 fermeture (Échap = événement cancel) : le focus revient à la citation qui a ouvert', async () => {
     await mount(<Harness />);
     const opener = await open('[HC]');
     expect(dialog().hasAttribute('open')).toBe(true);

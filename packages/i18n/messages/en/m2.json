@@ -645,7 +645,9 @@
   "ai_review": {
     "disclosure": {
       "text": "AI-assisted drafting: yes, model {models}, instructions {prompts}",
-      "unknownModel": "not specified"
+      "unknownModel": "not specified",
+      "title": "Signature disclosure",
+      "intro": "Each signature of the report (authored, reviewed, approved) will carry this statement in the signature manifest. The assistant never signs."
     },
     "title": "Drafting with the assistant",
     "intro": "The assistant proposes a draft; you review, correct and approve each section before the report goes to review.",

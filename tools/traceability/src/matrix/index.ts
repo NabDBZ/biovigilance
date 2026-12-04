@@ -458,7 +458,7 @@ export function toMarkdown(matrix: TraceabilityMatrix, gate?: GateResult): strin
     const n = r.tests.length;
     const exec = r.tests.filter((t) => t.executable).length;
     out.push(
-      `| ${r.code} | ${STATUS_FR[r.status]} | ${COVERAGE_FR[r.coverage]}${r.derogation ? ' (dérogation)' : ''} | ${n === 0 ? '0' : `${n} (${exec} exéc.)`} | ${types || '—'} | \`${r.specPath.replace(/^docs\/specs\/modules\//, '')}\` (${r.specGitBlob.slice(0, 8)}) |`,
+      `| ${r.code} | ${STATUS_FR[r.status]} | ${COVERAGE_FR[r.coverage]}${r.derogation ? ' (dérogation)' : ''} | ${n === 0 ? '0' : `${n} (${exec} exéc.)`} | ${types || '—'} | \`${r.specPath.replace(/^docs\/specs\/(?:modules\/)?/, '')}\` (${r.specGitBlob.slice(0, 8)}) |`,
     );
   }
   out.push('');

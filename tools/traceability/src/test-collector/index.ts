@@ -1,6 +1,6 @@
 /**
  * Collecteur de tests (lot M7-06) : relève les références `REQ-M<n>-NNN` des tests du dépôt et
- * les résultats JUnit, pour produire `M7TestCase` et `M7TestExecution`.
+ * `REQ-IA-NNN` (fonction transverse IA-01) des tests du dépôt et les résultats JUnit, pour produire `M7TestCase` et `M7TestExecution`.
  *
  * Sources reconnues (rapprochement exact, aucune heuristique sur les commentaires) :
  * - Gherkin (`*.feature`) : étiquettes `@REQ-…` d'un scénario, plus celles de la fonctionnalité ;
@@ -32,7 +32,7 @@ export interface CollectedTestCase {
   executable: boolean;
 }
 
-const CODE_RE = /REQ-M[0-8]-\d{3}/g;
+const CODE_RE = /REQ-(?:M[0-8]|IA)-\d{3}/g;
 
 /** Codes REQ cités dans un texte (dédoublonnés, triés). */
 export function reqCodesIn(text: string): string[] {

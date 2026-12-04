@@ -213,7 +213,7 @@ describe('SelfHostedProvider — JSON invalide puis reprise', () => {
     expect(messages.at(-1)?.content).toContain('rejected');
   });
 
-  it('schéma non respecté à chaque tentative → `invalid_output` (chemins seulement), nombre borné', async () => {
+  it('REQ-IA-017 schéma non respecté à chaque tentative → `invalid_output` (chemins seulement), nombre borné', async () => {
     const bad = JSON.stringify({ ...VALID, section: 'asr.99', extra: PASSAGE_TEXT });
     handlers.push((_r, res) => reply(res, 200, completion(bad)));
     handlers.push((_r, res) => reply(res, 200, completion(bad)));
@@ -256,7 +256,7 @@ describe('SelfHostedProvider — délais, reprises et erreurs HTTP', () => {
   });
 });
 
-describe('SelfHostedProvider — sécurité réseau', () => {
+describe('REQ-IA-017 SelfHostedProvider — sécurité réseau', () => {
   const noFetch: FetchLike = () => Promise.reject(new Error('aucun appel attendu'));
   const refused = async (over: Partial<AiSettings>) => {
     const p = new SelfHostedProvider({
@@ -354,7 +354,7 @@ describe('SelfHostedProvider — sécurité réseau', () => {
   });
 });
 
-describe('SelfHostedProvider — jeton', () => {
+describe('REQ-IA-017 SelfHostedProvider — jeton', () => {
   it('jeton exigé et absent : `not_configured` (token), aucun appel', async () => {
     const { provider } = make({}, null);
     expect(provider.isConfigured()).toBe(false);
@@ -387,7 +387,7 @@ describe('SelfHostedProvider — jeton', () => {
 });
 
 describe('SelfHostedProvider — journaux et garde sortante', () => {
-  it('aucun contenu de requête ou de réponse, aucun jeton, aucune URL complète dans les journaux', async () => {
+  it('REQ-IA-015 REQ-IA-017 aucun contenu de requête ou de réponse, aucun jeton, aucune URL complète dans les journaux', async () => {
     handlers.push((_r, res) => reply(res, 200, completion('not json at all: ' + PASSAGE_TEXT)));
     handlers.push((_r, res) => reply(res, 500, { error: PASSAGE_TEXT }));
     const { provider, lines } = make({ selfHostedMaxRetries: 0 });
@@ -401,7 +401,7 @@ describe('SelfHostedProvider — journaux et garde sortante', () => {
     expect(all).toContain('127.0.0.1');
   });
 
-  it('fournisseur interne : pas de TransferGuard, mais toute PII reste refusée avant l’appel', async () => {
+  it('REQ-IA-004 REQ-IA-017 fournisseur interne : pas de TransferGuard, mais toute PII reste refusée avant l’appel', async () => {
     const transferGuard = new FakeTransferGuard(true);
     const guard = new OutboundGuard({ transferGuard, logger: capturedLogger().logger });
     const { provider } = make();
@@ -435,7 +435,7 @@ describe('createLlmProvider / configuration', () => {
     ]);
   });
 
-  it('indicateur désactivé : `disabled` avant tout appel', async () => {
+  it('REQ-IA-001 indicateur désactivé : `disabled` avant tout appel', async () => {
     const p = new SelfHostedProvider({
       settings: settings({ enabled: false }),
       token: TOKEN,

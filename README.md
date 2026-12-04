@@ -101,6 +101,22 @@ flowchart LR
 
 Le détail de l'accès par rôle est dans le [guide utilisateur](docs/guide/fr/GUIDE_UTILISATEUR.md).
 
+### Assistant de rédaction IA du RSA
+
+L'assistant propose un **brouillon** de sections du rapport de synthèse annuel (format Santé Canada)
+à partir des seules sources cochées par la personne (monographie, résumés d'articles retenus par M3,
+avis de Santé Canada, chiffres de la compilation). Garde-fous : désactivé par défaut (indicateur
+`m2.ai.asr_drafting.enabled`, propriétaire AQ, interrupteur d'arrêt) ; liste blanche des données
+envoyées, aucune donnée de patient ni cas individuel ; aucun chiffre hors de l'instantané ; chaque
+phrase cite un extrait **mot pour mot**, ouvrable dans une visionneuse avec contrôle d'intégrité ;
+tout arrive en **suggestions** ; relecture puis QA par **deux personnes** avant la mise en revue ;
+l'IA ne signe jamais et chaque signature porte la mention « Rédaction assistée par IA » ; audit sans
+texte ; modèle **auto-hébergé**, à qualifier avant toute activation. Références :
+[spécification IA-01](docs/specs/ia/IA-01_redaction_assistee_RSA.md),
+[déploiement du modèle](docs/runbooks/ia-deploiement-modele.md),
+[guide, §6.5](docs/guide/fr/GUIDE_UTILISATEUR.md#65-assistant-de-rédaction-ia-du-rapport-annuel-rsa),
+[dossier de validation](docs/validation/ia/README.md).
+
 ## Architecture
 
 ```mermaid
@@ -212,6 +228,16 @@ covers nine modules:
 Typical flow: **intake** (day 0) → **assessment** → **deadline** (computed by one engine) →
 **document** → **electronic signature** (fresh re-authentication with MFA) → **submission**
 (sandbox only in development). Roles drive what each person sees (11 roles); the API enforces access.
+
+**AI drafting assistant (ASR).** Proposes a draft of annual summary report sections from the sources
+the user ticks only. Guardrails: off by default (QA-owned flag, kill switch), whitelisted inputs with
+no patient data, no figure outside the compilation snapshot, word-for-word cited excerpts opened in
+a viewer with integrity check, suggestions only, review then QA by two people before review, the AI
+never signs and every signature carries an "AI-assisted drafting" statement, text-free audit,
+self-hosted model to be qualified before activation. See
+[IA-01](docs/specs/ia/IA-01_redaction_assistee_RSA.md) (French),
+[model deployment runbook](docs/runbooks/ia-deploiement-modele.md),
+[user guide §6.5](docs/guide/en/USER_GUIDE.md#65-ai-drafting-assistant-for-the-annual-summary-report-asr).
 
 ### Architecture
 

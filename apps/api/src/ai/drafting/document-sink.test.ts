@@ -164,7 +164,7 @@ describe('DocumentDraftSink', () => {
       },
     );
 
-    it('toute modification hors suggestions « Assistant IA » est refusée', () => {
+    it('REQ-IA-008 toute modification hors suggestions « Assistant IA » est refusée', () => {
       const doc = template() as never as { content: { content?: unknown[] }[] };
       const para = (text: string, marks?: unknown[]) => ({
         type: 'paragraph',

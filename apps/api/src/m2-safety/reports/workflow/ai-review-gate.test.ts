@@ -29,7 +29,7 @@ async function concluded(t: ReturnType<typeof createM2TestBed>) {
 }
 
 describe('IA-01 L7 : barrière avant la revue et manifeste de signature (workflow M2)', () => {
-  it('barrière fermée : défi « authored » refusé, version non figée, statut inchangé', async () => {
+  it('REQ-IA-011 barrière fermée : défi « authored » refusé, version non figée, statut inchangé', async () => {
     const gate: AiReviewGatePort = {
       assertReadyForReview: async () => {
         throw new BiovigilError('VALIDATION', 'm2.errors.ai_review_gate_blocked', {
@@ -50,7 +50,7 @@ describe('IA-01 L7 : barrière avant la revue et manifeste de signature (workflo
     expect(doc.currentVersion.status).toBe('draft');
   });
 
-  it('barrière levée : authored, reviewed, approved portent la mention IA ; audit de la transition', async () => {
+  it('REQ-IA-012 barrière levée : authored, reviewed, approved portent la mention IA ; audit de la transition', async () => {
     const calls: string[] = [];
     const gate: AiReviewGatePort = {
       assertReadyForReview: async (_ctx, reportId) => {
@@ -77,7 +77,7 @@ describe('IA-01 L7 : barrière avant la revue et manifeste de signature (workflo
     expect(review?.metadata?.['aiDisclosure']).toBe(DISCLOSURE);
   });
 
-  it('rapport sans exécution IA : aucune mention (raison absente)', async () => {
+  it('REQ-IA-012 rapport sans exécution IA : aucune mention (raison absente)', async () => {
     const gate: AiReviewGatePort = {
       assertReadyForReview: async () => undefined,
       signatureDisclosure: async () => null,
@@ -91,7 +91,7 @@ describe('IA-01 L7 : barrière avant la revue et manifeste de signature (workflo
     expect(sigs[0]?.reason).toBeUndefined();
   });
 
-  it('bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible', async () => {
+  it('REQ-IA-010 REQ-IA-011 REQ-IA-012 bout en bout : brouillon FakeProvider, Relue puis QA faite par deux personnes → mise en revue possible', async () => {
     const b = reviewBench();
     await draft(b, ['asr.6.5']);
     const aiId = b.report.report.id;

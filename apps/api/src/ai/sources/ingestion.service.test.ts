@@ -84,7 +84,7 @@ const monographInput = {
 };
 
 describe('IA-01 L3 service d’ingestion', () => {
-  it('flag désactivé (valeur prudente) : ingestion et lecture refusées', async () => {
+  it('REQ-IA-001 flag désactivé (valeur prudente) : ingestion et lecture refusées', async () => {
     const { service, state } = setup({ enabled: false });
     await expect(
       service.ingestPubmedAbstract(serviceCtx(ALL), { m3ArticleId: ARTICLE_ID }),
@@ -95,7 +95,7 @@ describe('IA-01 L3 service d’ingestion', () => {
     expect(state.flagReads).toContain('m2.ai.asr_drafting.enabled');
   });
 
-  it('permission exigée', async () => {
+  it('REQ-IA-002 permission exigée', async () => {
     const { service } = setup();
     await expect(
       service.ingestPubmedAbstract(serviceCtx([]), { m3ArticleId: ARTICLE_ID }),
@@ -127,7 +127,7 @@ describe('IA-01 L3 service d’ingestion', () => {
     expect(audits).toHaveLength(1);
   });
 
-  it('lecture : passages ordonnés et paginés ; passage + pages, intégrité vérifiée', async () => {
+  it('REQ-IA-014 lecture : passages ordonnés et paginés ; passage + pages, intégrité vérifiée', async () => {
     const { service, store } = setup();
     const pdf = await buildMonographPdf(LEGACY_EN_MONOGRAPH);
     const { document } = await service.ingestMonograph(serviceCtx(ALL), monographInput, pdf);
@@ -193,7 +193,7 @@ describe('IA-01 L3 service d’ingestion', () => {
     ).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
-  it('refuse les types hors liste blanche (Embase, PDF sous licence, cas individuels)', async () => {
+  it('REQ-IA-003 refuse les types hors liste blanche (Embase, PDF sous licence, cas individuels)', async () => {
     const { service, store, audits } = setup();
     const draft: SourceDraft = {
       type: 'embase_abstract',
@@ -362,7 +362,7 @@ describe('IA-01 L3 aucune lecture de champs PII', () => {
     );
   });
 
-  it('le code du module ne lit ni contact, ni auteurs, ni notice brute, ni table M1', () => {
+  it('REQ-IA-003 le code du module ne lit ni contact, ni auteurs, ni notice brute, ni table M1', () => {
     const dir = path.dirname(fileURLToPath(import.meta.url));
     const files = (readdirSync(dir, { recursive: true }) as string[]).filter(
       (f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && !f.includes('test-support'),
