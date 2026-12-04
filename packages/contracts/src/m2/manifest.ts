@@ -20,6 +20,7 @@ import { M2_EVENTS } from '../events/m2.js';
 import { M2_DEADLINE_RULES, M2_RETENTION_CLASSES } from '../deadlines/m2.js';
 import { M2_FEATURE_FLAGS, M2_PERMISSIONS } from './permissions.js';
 import { AI_DRAFT_PERMISSIONS, AI_DRAFT_TASK_TYPES } from '../ai/permissions.js';
+import { AI_FEATURE_FLAGS, AI_SETTINGS } from '../ai/config.js';
 
 /** Plage de version des contrats attendue par M2. */
 export const M2_CONTRACTS_VERSION = '^0.3.0';
@@ -143,7 +144,8 @@ export const M2_MANIFEST: BiovigilModuleManifest = defineManifest({
   events: [...M2_EVENTS],
   subscriptions: [...M2_SUBSCRIPTIONS],
   retentionClasses: [...M2_RETENTION_CLASSES],
-  featureFlags: [...M2_FEATURE_FLAGS],
+  // Rédaction assistée par IA (IA-01) : indicateur et paramètres `m2.ai.*` (approbateur `qa`).
+  featureFlags: [...M2_FEATURE_FLAGS, ...AI_FEATURE_FLAGS, ...AI_SETTINGS],
   taskTypes: [...M2_TASK_TYPES, ...AI_DRAFT_TASK_TYPES],
   navigation: [
     {

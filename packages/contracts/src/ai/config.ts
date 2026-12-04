@@ -8,8 +8,8 @@
  * terminaison authentifié) ne sont **jamais** des paramètres : ils viennent du coffre de
  * l'environnement par `@biovigil/config`.
  *
- * Préfixe `ai.` : hors du format `<module>.<flag>` des manifestes ; voir la demande de contrat
- * `2026-12-04-ia-l1-contrats` (propriétaire `qa`, module de rattachement M2).
+ * Clés `m2.ai.*` (format `<module>.<flag>`) : déclarées au manifeste de M2 comme indicateurs
+ * (`M2_MANIFEST.featureFlags`), approbateur `qa` (demande `2026-12-04-ia-l1-contrats`).
  *
  * @packageDocumentation
  */
@@ -26,7 +26,7 @@ export const aiProviderKindSchema = z.enum(AI_PROVIDER_KINDS);
 
 /** Définition d'un indicateur ou d'un paramètre de l'IA. */
 export interface AiConfigDef {
-  key: `ai.${string}`;
+  key: `m2.ai.${string}`;
   /** Valeur appliquée tant qu'aucun changement n'est approuvé (la plus prudente). */
   prudentDefault: JsonValue;
   /** Clé i18n de la description (`m2.flags.<clé>`). */
@@ -40,21 +40,21 @@ export interface AiConfigDef {
 }
 
 const def = (
-  key: `ai.${string}`,
+  key: `m2.ai.${string}`,
   prudentDefault: JsonValue,
   rationale: string,
   openQuestion?: string,
 ): AiConfigDef => ({
   key,
   prudentDefault,
-  descriptionKey: `m2.flags.${key.replace(/\./g, '_')}`,
+  descriptionKey: `m2.flags.${key.slice('m2.'.length).replace(/\./g, '_')}`,
   approverRole: 'qa',
   ...(openQuestion ? { openQuestion } : {}),
   rationale,
 });
 
 /** Clé de l'indicateur général de la rédaction assistée. */
-export const AI_ASR_DRAFTING_FLAG = 'ai.asr_drafting.enabled';
+export const AI_ASR_DRAFTING_FLAG = 'm2.ai.asr_drafting.enabled';
 
 /** Indicateurs de l'IA (IA-01 §10, lot L0 : désactivé, propriétaire `qa`). */
 export const AI_FEATURE_FLAGS: readonly AiConfigDef[] = [
@@ -68,14 +68,14 @@ export const AI_FEATURE_FLAGS: readonly AiConfigDef[] = [
 
 /** Clés des paramètres de l'IA. */
 export const AI_SETTING_KEYS = {
-  provider: 'ai.provider',
-  modelId: 'ai.model_id',
-  region: 'ai.bedrock.region',
-  inferenceProfile: 'ai.bedrock.inference_profile',
-  providerOrganizationId: 'ai.provider_organization_id',
-  maxTokensPerReport: 'ai.tokens.max_per_report',
-  maxTokensPerMonth: 'ai.tokens.max_per_month',
-  maxRejectedSentenceRatio: 'ai.verifier.max_rejected_sentence_ratio',
+  provider: 'm2.ai.provider',
+  modelId: 'm2.ai.model_id',
+  region: 'm2.ai.bedrock.region',
+  inferenceProfile: 'm2.ai.bedrock.inference_profile',
+  providerOrganizationId: 'm2.ai.provider_organization_id',
+  maxTokensPerReport: 'm2.ai.tokens.max_per_report',
+  maxTokensPerMonth: 'm2.ai.tokens.max_per_month',
+  maxRejectedSentenceRatio: 'm2.ai.verifier.max_rejected_sentence_ratio',
 } as const;
 
 /** Paramètres de l'IA (registre de configuration). */

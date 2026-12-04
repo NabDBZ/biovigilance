@@ -329,7 +329,17 @@
         "content": [
           {
             "type": "text",
-            "text": "Pendant la période couverte, pour des raisons d’innocuité :"
+            "text": "Les énoncés suivants sont exacts pour "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.name"
+            }
+          },
+          {
+            "type": "text",
+            "text": " pour la période visée :"
           }
         ]
       },
@@ -344,7 +354,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Aucune autorisation de mise en marché n’a été retirée ni suspendue."
+                    "text": "Aucune autorisation de mise en marché n’a été retirée, révoquée ou suspendue pour des raisons d’innocuité"
                   }
                 ]
               }
@@ -358,7 +368,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Aucun renouvellement d’autorisation de mise en marché n’a été refusé."
+                    "text": "Aucun renouvellement d’autorisation de mise en marché n’a été rejeté pour des raisons d’innocuité"
                   }
                 ]
               }
@@ -372,7 +382,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Aucune restriction de la distribution n’a été imposée."
+                    "text": "Aucune restriction n’a été imposée à la distribution pour des raisons d’innocuité"
                   }
                 ]
               }
@@ -386,7 +396,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Aucun essai clinique n’a été suspendu."
+                    "text": "Aucune modification de la posologie n’a été apportée pour des raisons d’innocuité"
                   }
                 ]
               }
@@ -400,7 +410,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Aucune modification de la posologie n’a été apportée."
+                    "text": "Aucune modification de la population cible ou des indications n’a été apportée pour des raisons d’innocuité"
                   }
                 ]
               }
@@ -414,7 +424,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Aucune modification de la population cible ou des indications n’a été apportée."
+                    "text": "Aucune modification de la formulation n’a été apportée pour des raisons d’innocuité"
                   }
                 ]
               }
@@ -428,7 +438,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Aucune modification de la formulation n’a été apportée."
+                    "text": "Aucune restriction urgente n’a été imposée pour des raisons d’innocuité"
                   }
                 ]
               }

@@ -89,7 +89,7 @@ describe('IA-01 L1 : permissions, tâche et manifeste M2', () => {
 describe('IA-01 L1 : configuration prudente', () => {
   it('flag désactivé par défaut, propriétaire `qa`, justifié', () => {
     const [f] = ai.AI_FEATURE_FLAGS;
-    expect(f!.key).toBe('ai.asr_drafting.enabled');
+    expect(f!.key).toBe('m2.ai.asr_drafting.enabled');
     expect(f!.prudentDefault).toBe(false);
     expect(f!.approverRole).toBe('qa');
     expect(f!.rationale.length).toBeGreaterThan(10);
@@ -109,7 +109,8 @@ describe('IA-01 L1 : configuration prudente', () => {
       maxRejectedSentenceRatio: 0.2,
     });
     for (const d of [...ai.AI_FEATURE_FLAGS, ...ai.AI_SETTINGS]) {
-      expect(d.key.startsWith('ai.')).toBe(true);
+      expect(d.key.startsWith('m2.ai.')).toBe(true);
+      expect(M2_MANIFEST.featureFlags?.map((f) => f.key)).toContain(d.key);
       expect(d.approverRole).toBe('qa');
       expect(d.openQuestion).toMatch(/^QO-IA-0[1-9]$/);
     }

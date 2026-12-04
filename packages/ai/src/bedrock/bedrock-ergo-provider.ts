@@ -1,6 +1,6 @@
 /**
  * Fournisseur « Ergo sur Amazon Bedrock » (IA-01 §4, D1 option A) — **désactivé tant que la
- * configuration ne l'active pas** : indicateur `ai.asr_drafting.enabled`, `ai.provider = bedrock`,
+ * configuration ne l'active pas** : indicateur `m2.ai.asr_drafting.enabled`, `m2.ai.provider = bedrock`,
  * identifiant de modèle ou profil d'inférence, région, plafonds de jetons non nuls et client
  * Converse injecté. Sinon, toute génération lève `not_configured` (ou `disabled`) **avant** tout
  * appel. Aucune valeur de modèle, de région ni de prix n'est codée ici (QO-IA-01).

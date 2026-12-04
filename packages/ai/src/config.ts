@@ -2,7 +2,7 @@
  * Lecture de la configuration de l'IA (IA-01 §5.1) :
  *
  * - **registre de configuration** de M0 (`SettingsService.flag` / `.value`) pour l'indicateur
- *   `ai.asr_drafting.enabled` et les paramètres `ai.*` ; une clé absente, illisible ou invalide vaut
+ *   `m2.ai.asr_drafting.enabled` et les paramètres `m2.ai.*` ; une clé absente, illisible ou invalide vaut
  *   sa **valeur prudente** (`AI_PRUDENT_SETTINGS` : tout désactivé) ;
  * - **environnement** par `@biovigil/config` pour l'interrupteur d'exploitation
  *   `AI_DRAFTING_KILL_SWITCH` (coupe tout, quelle que soit la configuration approuvée).

@@ -14,7 +14,7 @@ import {
 
 const registry = (values: Record<string, JsonValue>, flag?: boolean): AiSettingsReader => ({
   flag: (key) =>
-    key === 'ai.asr_drafting.enabled' && flag !== undefined
+    key === 'm2.ai.asr_drafting.enabled' && flag !== undefined
       ? Promise.resolve(flag)
       : Promise.reject(new Error('unknown key')),
   value: (key) =>
@@ -27,19 +27,19 @@ describe('loadAiSettings', () => {
   it('registre vide : valeurs prudentes (tout désactivé)', async () => {
     const { settings, fallbacks } = await loadAiSettings(registry({}));
     expect(settings).toEqual(AI_PRUDENT_SETTINGS);
-    expect(fallbacks).toContain('ai.asr_drafting.enabled');
-    expect(fallbacks).toContain('ai.provider');
+    expect(fallbacks).toContain('m2.ai.asr_drafting.enabled');
+    expect(fallbacks).toContain('m2.ai.provider');
   });
 
   it('valeurs approuvées lues ; valeur invalide ramenée à sa valeur prudente', async () => {
     const { settings, fallbacks } = await loadAiSettings(
       registry(
         {
-          'ai.provider': 'fake',
-          'ai.tokens.max_per_report': 5000,
-          'ai.tokens.max_per_month': -3,
-          'ai.verifier.max_rejected_sentence_ratio': 0.1,
-          'ai.bedrock.region': 'not a region',
+          'm2.ai.provider': 'fake',
+          'm2.ai.tokens.max_per_report': 5000,
+          'm2.ai.tokens.max_per_month': -3,
+          'm2.ai.verifier.max_rejected_sentence_ratio': 0.1,
+          'm2.ai.bedrock.region': 'not a region',
         },
         true,
       ),
@@ -51,13 +51,13 @@ describe('loadAiSettings', () => {
     expect(settings.maxRejectedSentenceRatio).toBe(0.1);
     expect(settings.region).toBe('');
     expect(fallbacks).toEqual(
-      expect.arrayContaining(['ai.tokens.max_per_month', 'ai.bedrock.region']),
+      expect.arrayContaining(['m2.ai.tokens.max_per_month', 'm2.ai.bedrock.region']),
     );
   });
 
   it('interrupteur d’environnement : coupe l’IA quelle que soit la configuration', async () => {
     const env = loadAiEnv({ AI_DRAFTING_KILL_SWITCH: 'true' });
-    const { settings } = await loadAiSettings(registry({ 'ai.provider': 'fake' }, true), env);
+    const { settings } = await loadAiSettings(registry({ 'm2.ai.provider': 'fake' }, true), env);
     expect(settings.enabled).toBe(false);
     expect(loadAiEnv({}).AI_DRAFTING_KILL_SWITCH).toBe(false);
     expect(() => loadAiEnv({ AI_DRAFTING_KILL_SWITCH: 'yes' })).toThrow(/AI_DRAFTING_KILL_SWITCH/);

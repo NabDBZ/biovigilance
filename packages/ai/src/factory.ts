@@ -1,5 +1,5 @@
 /**
- * Choix du fournisseur par configuration (`ai.provider`, IA-01 §5.1) : changer d'option =
+ * Choix du fournisseur par configuration (`m2.ai.provider`, IA-01 §5.1) : changer d'option =
  * changer la configuration, pas le code. Sans indicateur actif, ou pour un fournisseur non livré
  * (`self_hosted`), toute génération est refusée.
  *

@@ -33,24 +33,35 @@ d'entrée en liste blanche, sortie structurée par section, permissions, tâche,
 4. **Sous-chemin `@biovigil/contracts/ai`** (`src/ai/`) :
    - permissions `m2.ai_draft.request` (pv_head, pv_specialist, medical_reviewer),
      `m2.ai_draft.review` (idem), `m2.ai_draft.qa` (pv_head, medical_reviewer, qa), déclarées au
-     manifeste de M2 ; **rôles proposés, à confirmer** par le `pv_head` ;
+     manifeste de M2 ; rôles acceptés (2026-12-04) ;
    - type de tâche `m2.ai_draft_review` (pv_specialist), libellé `core.work.taskTypes.m2_ai_draft_review` ;
-   - indicateur `ai.asr_drafting.enabled = false` (approbateur `qa`, QO-IA-02) et paramètres
-     `ai.provider = disabled`, `ai.model_id = ""`, `ai.bedrock.region = ""`,
-     `ai.bedrock.inference_profile = ""`, `ai.provider_organization_id = ""`,
-     `ai.tokens.max_per_report = 0`, `ai.tokens.max_per_month = 0`,
-     `ai.verifier.max_rejected_sentence_ratio = 0.2` ; aucun prix ni identifiant AWS ;
+   - indicateur `m2.ai.asr_drafting.enabled = false` (approbateur `qa`, QO-IA-02) et paramètres
+     `m2.ai.provider = disabled`, `m2.ai.model_id = ""`, `m2.ai.bedrock.region = ""`,
+     `m2.ai.bedrock.inference_profile = ""`, `m2.ai.provider_organization_id = ""`,
+     `m2.ai.tokens.max_per_report = 0`, `m2.ai.tokens.max_per_month = 0`,
+     `m2.ai.verifier.max_rejected_sentence_ratio = 0.2`, déclarés au manifeste de M2
+     (`featureFlags`, 9 + 9 = 18) selon la règle `<module>.<flag>` existante ; aucun prix ni
+     identifiant AWS ;
    - schémas zod : `aiDraftInputPackageSchema` (liste blanche `AI_INPUT_TYPES` du §5.1),
      `aiSectionOutputSchema` (§5.3 : `section`, `paragraphs`, `sentences`, `citations
      {passage, quote}`, `nothingToReport`, `gaps`).
 
 ## Points à trancher par M0
 
-- **Préfixe `ai.`** : `FEATURE_FLAG_KEY_PATTERN` n'admet que `m<n>.` ; l'indicateur et les
-  paramètres `ai.*` ne peuvent donc pas figurer au manifeste de M2. Options : (a) admettre le
-  préfixe `ai.` avec `ownerModule = m2` dans le registre de configuration de M0 ; (b) les renommer
-  `m2.ai.*`. En attendant, `@biovigil/ai` applique les valeurs prudentes de `AI_FEATURE_FLAGS` et
-  `AI_SETTINGS` quand le registre ne connaît pas la clé.
+- **Préfixe des clés** : tranché par l'orchestrateur (2026-12-04) : `m2.ai.*`, au manifeste de M2
+  (aucune modification de `FEATURE_FLAG_KEY_PATTERN`). `@biovigil/ai` applique en outre la valeur
+  prudente de chaque clé illisible ou invalide.
+- **Écart `TransferGuard.containsPii`** (conservé, accepté par l'orchestrateur) : le contrat
+  `TransferGuard` (`src/security.ts`) n'a pas de méthode `containsPii` ; `containsPii` n'est qu'un
+  paramètre de `assertAllowed`. L'`OutboundGuard` de `@biovigil/ai` calcule donc ce booléen avec son
+  propre détecteur heuristique (âge, initiales, titre, date de naissance, NAM, coordonnées ;
+  QO-IA-03), appelle `assertAllowed({organizationId, containsPii, purpose: 'ai.asr_drafting'})`
+  pour un fournisseur externe, puis refuse **toute** PII même autorisée (D1). Si M0 ajoute un jour
+  un détecteur commun au contrat, la garde l'utilisera à la place du sien.
+- **Rôles** des permissions `m2.ai_draft.*` : acceptés par l'orchestrateur (2026-12-04).
+- **Section 2 du gabarit** : texte exact du RSA modèle fourni par l'orchestrateur (phrase
+  d'introduction et 7 énoncés), précédé de la phrase narrative MedEffect rédigée par l'IA
+  (`narrative.asr.2`).
 - **Sous-chemin `./ai`** ajouté à `packages/contracts/package.json` (nécessaire au paquet
   `@biovigil/ai`) ; `src/index.ts` inchangé. Le lot L3 ajoute `src/ai/sources.ts` au même dossier :
   à réexporter par `src/ai/index.ts` à la fusion.

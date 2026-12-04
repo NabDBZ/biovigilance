@@ -48,7 +48,7 @@ export interface OutboundGuardDeps {
 /** Contexte d'un contrôle. */
 export interface OutboundCheckOptions {
   provider: Pick<LlmProvider, 'kind' | 'external'>;
-  /** Organisation du fournisseur (`ai.provider_organization_id`) ; vide = refus si externe. */
+  /** Organisation du fournisseur (`m2.ai.provider_organization_id`) ; vide = refus si externe. */
   providerOrganizationId: string;
 }
 

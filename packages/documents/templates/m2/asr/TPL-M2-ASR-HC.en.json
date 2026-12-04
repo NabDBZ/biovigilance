@@ -329,7 +329,17 @@
         "content": [
           {
             "type": "text",
-            "text": "During the reporting period, for safety reasons:"
+            "text": "The following statements are correct for "
+          },
+          {
+            "type": "mergeField",
+            "attrs": {
+              "key": "product.name"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for the review period:"
           }
         ]
       },
@@ -344,7 +354,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "No marketing authorization was withdrawn or suspended."
+                    "text": "No marketing authorization has been withdrawn, revoked, or suspended for safety reasons"
                   }
                 ]
               }
@@ -358,7 +368,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "No marketing authorization renewal was refused."
+                    "text": "No marketing authorization renewal has been rejected for safety reasons"
                   }
                 ]
               }
@@ -372,7 +382,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "No restrictions on distribution were imposed."
+                    "text": "No restrictions have been placed on distribution for safety reasons"
                   }
                 ]
               }
@@ -386,7 +396,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "No clinical trial was suspended."
+                    "text": "No dosage modifications have been made for safety reasons"
                   }
                 ]
               }
@@ -400,7 +410,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "No dosage modification was made."
+                    "text": "No changes in target population or indications have been made for safety reasons"
                   }
                 ]
               }
@@ -414,7 +424,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "No change was made to the target population or indications."
+                    "text": "No formulation changes have been made for safety reasons"
                   }
                 ]
               }
@@ -428,7 +438,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "No formulation change was made."
+                    "text": "No urgent restrictions have been made for safety reasons"
                   }
                 ]
               }

@@ -1,7 +1,7 @@
 /**
  * Interface `LlmProvider` (IA-01 §5.1) : le code de BioVigil ne dépend **pas** d'un modèle précis.
  * Ergo sur Bedrock, un modèle auto-hébergé et le faux fournisseur en sont des implémentations ;
- * changer d'option = changer la configuration (`ai.provider`), pas le code.
+ * changer d'option = changer la configuration (`m2.ai.provider`), pas le code.
  *
  * Règles communes : aucune action possible par le modèle (pas d'outils) ; la sortie est un JSON
  * validé par le schéma zod de la requête ; aucune PII ni texte de source dans les journaux ou les

@@ -130,6 +130,24 @@ describe('gabarit TPL-M2-ASR-HC (IA-01 §2)', () => {
       const lists = (doc.content ?? []).filter((n) => n.type === 'bulletList');
       expect(lists).toHaveLength(1);
       expect(lists[0]!.content).toHaveLength(7);
+      if (lang === 'en') {
+        // Texte exact du RSA modèle (section 2), précédé de la phrase narrative MedEffect (IA).
+        expect(lists[0]!.content!.map(text)).toEqual([
+          'No marketing authorization has been withdrawn, revoked, or suspended for safety reasons',
+          'No marketing authorization renewal has been rejected for safety reasons',
+          'No restrictions have been placed on distribution for safety reasons',
+          'No dosage modifications have been made for safety reasons',
+          'No changes in target population or indications have been made for safety reasons',
+          'No formulation changes have been made for safety reasons',
+          'No urgent restrictions have been made for safety reasons',
+        ]);
+        const i = (doc.content ?? []).indexOf(lists[0]!);
+        expect(text(doc.content![i - 1]!)).toBe(
+          'The following statements are correct for  for the review period:',
+        );
+        expect(mergeKeys(doc.content![i - 1]!)).toEqual(['product.name']);
+        expect(mergeKeys(doc.content![i - 2]!)).toEqual(['narrative.asr.2']);
+      }
       // La revue du rapport n'est jamais rédigée : signatures électroniques seulement.
       expect(keys.filter((k) => k.startsWith('signature.'))).toEqual([
         'signature.authored',

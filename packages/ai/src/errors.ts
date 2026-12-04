@@ -8,7 +8,7 @@ import { BiovigilError, type BiovigilErrorCode, type JsonValue } from '@biovigil
 
 /** Motifs d'erreur de l'IA. */
 export const AI_ERROR_REASONS = {
-  /** Indicateur `ai.asr_drafting.enabled` désactivé ou fournisseur `disabled`. */
+  /** Indicateur `m2.ai.asr_drafting.enabled` désactivé ou fournisseur `disabled`. */
   disabled: 'INVALID_STATE',
   /** Fournisseur non configuré (modèle, région, client, plafond nul) ; QO-IA-01. */
   not_configured: 'INVALID_STATE',
