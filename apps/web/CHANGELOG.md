@@ -1,5 +1,11 @@
 # Changelog — @biovigil/web
 
+## Non publié — Visionneuse L6 : date de révision fournie par l'API
+
+- Fil de section d'une monographie : date de révision lue dans `AiSourceDocument.revisedOn` ;
+  l'analyse de la fin du titre reste le repli (sources sans `revisedOn`) ; une date identique en
+  fin de titre en est retirée. Tests unitaires du modèle mis à jour.
+
 ## Non publié — IA-01 L7 : rédaction assistée et relecture dans l'espace de travail du rapport
 
 - `m2/_components/ai-review/` : bouton « Préparer un brouillon avec l'assistant » (flag,

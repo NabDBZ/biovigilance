@@ -173,6 +173,7 @@ export function demoPassageDetails(
       type: 'monograph',
       origin: { documentVersionId: id(0x1001) },
       title: 'Velquorastat 25 mg tablets (rev. 2026-03-18)',
+      revisedOn: '2026-03-18',
       url: null,
       extractor: 'pdfjs-dist@6.5.438;page-text-v1',
       pageCount: DEMO_MONOGRAPH_PAGES.length,

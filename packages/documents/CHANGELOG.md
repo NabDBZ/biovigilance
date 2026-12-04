@@ -2,6 +2,15 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — Correctif CI : couverture du paquet (2026-12-04)
+
+- Tests d'intégration dans le paquet sur une base PostgreSQL jetable (`TEST_DATABASE_URL`,
+  `test/support/db-env.ts`) : dépôt documentaire, cycle de vie et signatures, rendu PDF/A et
+  exports (moteur doublé), file de rendu, gels et destruction, import, garde de transfert et
+  paquets ZIP, gabarits de M0 ; tests unitaires de l'intercepteur de téléversement, du filtre
+  d'erreurs et des encodages EML. Couverture : 55,4 % → ≥ 80 % sur les 4 métriques, sans
+  exclusion ni baisse de seuil.
+
 ## Non publié — [IA] Raison de signature et bibliographie enregistrée (2026-12-04)
 
 - Page de signatures du PDF/A (`signaturePageNodes`) : la raison de chaque signature (ex. mention
