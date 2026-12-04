@@ -2,6 +2,11 @@
 
 Données synthétiques seulement (aucune donnée réelle de patient, de personne ou de DIN).
 
+## Non publié — IA QO-IA-07 (2026-12-04)
+
+- Doublure de `@biovigil/esign` : `reasonRecordOnly` conservé dans la vue et l'audit, comme le
+  service réel.
+
 ## Non publié — M0-14 (2026-11-29)
 
 - `createPlatformHandlers` : `GET /users` et `GET /access-report` (CSV synthétique).

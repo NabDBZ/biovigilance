@@ -111,6 +111,13 @@ export interface SignInput {
   challengeId: UUID;
   idToken: string;
   reason?: string;
+  /**
+   * `true` : la raison est inscrite à l'enregistrement de signature (lien indissociable, piste
+   * d'audit, écrans internes) mais **n'est pas reproduite** dans les rendus du document (page de
+   * signatures du DOCX et du PDF/A). Ex. mention « Rédaction assistée par IA » (IA-01 §7,
+   * QO-IA-07). Sans effet sans `reason`. Absent ou `false` : la raison est imprimée.
+   */
+  reasonRecordOnly?: boolean;
 }
 
 /** Schéma d'un {@link SignInput}. */
@@ -119,6 +126,7 @@ export const signInputSchema = z
     challengeId: uuidSchema,
     idToken: idTokenSchema,
     reason: z.string().max(2000).optional(),
+    reasonRecordOnly: z.boolean().optional(),
   })
   .strict();
 
@@ -160,6 +168,8 @@ export interface SignatureView {
   signedAt: IsoInstant;
   signedHash: string;
   reason?: string;
+  /** `true` si la raison n'est pas reproduite dans les rendus du document ({@link SignInput}). */
+  reasonRecordOnly?: boolean;
   invalidatedAt?: IsoInstant;
 }
 
@@ -175,6 +185,7 @@ export const signatureViewSchema = z
     signedAt: isoInstantSchema,
     signedHash: sha256HexSchema,
     reason: z.string().optional(),
+    reasonRecordOnly: z.boolean().optional(),
     invalidatedAt: isoInstantSchema.optional(),
   })
   .strict();

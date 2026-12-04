@@ -2,10 +2,12 @@
 // `redaction-assistee.feature`. Pipeline L4 réel avec FakeProvider (aucun appel réel), injection L5
 // réelle, relecture L7 réelle ; plateforme en mémoire. Données 100 % synthétiques.
 import { aiErrorReason, SelfHostedProvider, packageToMessages, type FetchLike } from '@biovigil/ai';
-import { isBiovigilError } from '@biovigil/contracts';
+import { isBiovigilError, type UUID } from '@biovigil/contracts';
 import * as ai from '@biovigil/contracts/ai';
-import { listCitations } from '@biovigil/documents/editor/ai-draft';
+import { AI_ASSISTANT_AUTHOR_ID, listCitations } from '@biovigil/documents/editor/ai-draft';
 import { renderDocx } from '@biovigil/documents/render/docx';
+import { withSignaturePage } from '@biovigil/documents/render/pdf';
+import { messages } from '@biovigil/i18n';
 import JSZip from 'jszip';
 import { describe, expect, it, vi } from 'vitest';
 import { IDS } from '../../../src/ai/drafting/test-support/memory.js';
@@ -18,6 +20,8 @@ import {
   person,
   reviewBench,
 } from '../../../src/ai/review/test-support/memory.js';
+import { draftingReport, signReport } from '../../../src/m2-safety/test-support/flow.js';
+import { createM2TestBed } from '../../../src/m2-safety/test-support/setup.js';
 
 type Bench = ReturnType<typeof reviewBench>;
 const SECTIONS: ai.AsrHcAiSectionId[] = ['asr.1', 'asr.6.5'];
@@ -159,6 +163,99 @@ describe('Fonctionnalité: Assistant de rédaction IA du RSA', () => {
     expect(await b.review.signatureDisclosure(id)).toMatch(
       /^Rédaction assistée par IA : oui, modèle .+, consignes asr-hc-v\d/,
     );
+  });
+
+  it("@REQ-IA-012 @REQ-IA-016 Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada", async () => {
+    // Étant donné un RSA rédigé avec l'assistant, dont les sections sont « QA faite »
+    const b = reviewBench();
+    const aiId = b.report.report.id;
+    await draft(b, SECTIONS);
+    for (const s of SECTIONS) {
+      await read(b, s);
+      await b.review.setStatus(REVIEWER, aiId, s, { status: 'reviewed' });
+      await b.review.setStatus(QA_PERSON, aiId, s, {
+        status: 'qa_done',
+        confirmedItems: ALL_ITEMS,
+      });
+    }
+    const disclosure = await b.review.signatureDisclosure(aiId);
+    expect(disclosure).toMatch(/^Rédaction assistée par IA : oui, modèle .+, consignes asr-hc-v\d/);
+    const t = createM2TestBed(undefined, {
+      aiReview: {
+        assertReadyForReview: (ctx) => b.review.assertReadyForReview(ctx, aiId),
+        signatureDisclosure: () => b.review.signatureDisclosure(aiId),
+      },
+    });
+    const id = await draftingReport(t);
+    await t.reports.concludeSignificantChange(t.as('pv_specialist'), id, {
+      conclusion: 'none',
+      rationale: 'SYNTH : aucun enjeu émergent.',
+    });
+    // Quand les signatures « rédigé », « revu » et « approuvé » sont apposées par des personnes
+    await signReport(t, t.as('pv_specialist'), id, 'authored');
+    await signReport(t, t.as('medical_reviewer'), id, 'reviewed');
+    expect((await signReport(t, t.as('pv_head'), id, 'approved')).status).toBe('final');
+    // Alors chaque enregistrement de signature porte la mention, réservée à l'enregistrement
+    const r = await t.store.get('report', id);
+    const sigs = await t.biz.esign.listForTarget({ documentVersionId: r!.finalVersionId as UUID });
+    expect(sigs.map((x) => x.meaning).sort()).toEqual(['approved', 'authored', 'reviewed']);
+    for (const sig of sigs) {
+      expect(sig).toMatchObject({ reason: disclosure, reasonRecordOnly: true });
+    }
+    // Et la piste d'audit la conserve avec chaque signature
+    const ids = new Set<string>(sigs.map((x) => x.id));
+    const audited = t.core.audit
+      .all()
+      .filter((e) => e.action === 'sign' && e.entityType === 'signature' && ids.has(e.entityId));
+    expect(audited).toHaveLength(3);
+    for (const e of audited) {
+      expect(e.after).toMatchObject({ reason: disclosure, reasonRecordOnly: true });
+    }
+    // Quand le rapport final est rendu (contenu accepté + page de signatures, comme le PDF/A)
+    const accepted = acceptAllSuggestions(b.documents.doc) as TiptapNode;
+    const keys = new Set<string>();
+    const walk = (n: TiptapNode): void => {
+      const key = n.attrs?.['key'];
+      if (n.type === 'mergeField' && typeof key === 'string') keys.add(key);
+      (n.content ?? []).forEach(walk);
+    };
+    walk(accepted);
+    const out = await renderDocx({
+      content: withSignaturePage(accepted as never, {
+        number: 'BIO-ASR-2026-9001',
+        version: '1.0',
+        title: 'Velquorastat (SYNTH)',
+        hashSha256: 'd'.repeat(64),
+        signatures: sigs,
+        locale: 'fr',
+      }),
+      mergeSnapshot: Object.fromEntries([...keys].map((k) => [k, { value: `SYNTH ${k}` }])),
+      meta: {
+        number: 'BIO-ASR-2026-9001',
+        version: '1.0',
+        status: 'signed',
+        title: 'Velquorastat (SYNTH)',
+        language: 'fr',
+      },
+      language: 'fr',
+    });
+    // Alors aucune partie du rapport (corps, page de signatures, en-têtes, pieds, propriétés) ne
+    // contient la mention, l'auteur « Assistant IA » ni le libellé d'une raison de signature
+    const zip = await JSZip.loadAsync(out.bytes);
+    const parts = await Promise.all(
+      Object.keys(zip.files).map((n) => zip.file(n)!.async('string')),
+    );
+    const all = parts.join(' ');
+    expect(all).toContain(sigs[0]!.signerPrintedName);
+    for (const needle of [
+      disclosure!,
+      'Rédaction assistée',
+      messages.fr.m2.ai_draft.assistant_name,
+      AI_ASSISTANT_AUTHOR_ID,
+      messages.fr.core.documents.signaturePage.reasonLabel,
+    ]) {
+      expect(all).not.toContain(needle);
+    }
   });
 
   it('@REQ-IA-018 @REQ-IA-015 Scénario: Régénérer une section ramène au brouillon sans conserver la consigne', async () => {

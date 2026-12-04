@@ -1,6 +1,6 @@
 # IA-01 — Rédaction assistée par IA du rapport de synthèse annuel (RSA / ASR)
 
-> Statut : **approuvé** · Version 0.3 · 2026-12-04 · Production : **modèle ouvert auto-hébergé en Azure Canada Est (options B/C, §4.2)** ; Bedrock (option A) possible mais non retenu
+> Statut : **approuvé** · Version 0.4 · 2026-12-04 (QO-IA-07 et QO-IA-10 fermées) · Production : **modèle ouvert auto-hébergé en Azure Canada Est (options B/C, §4.2)** ; Bedrock (option A) possible mais non retenu
 > Propriétaire fonctionnel : `pv_head` · Propriétaire du flag : `qa` · Modules touchés : M2, M3, M5, M0, M7
 > Ce document est à la fois le **plan**, le **guide d'implémentation** et la **source des briefs d'agents** (§12).
 
@@ -290,11 +290,20 @@ Elle **n'existe pas encore** (aucun lecteur PDF dans l'application web). À cons
   appliquée par le suivi des modifications) **et** toutes les sections sont *QA faite*.
 - **Liste de contrôle QA** par section (configurable au registre) : chiffres identiques à l'instantané ; chaque
   citation ouverte au moins une fois par le relecteur (journalisé) ; pas de « [À JUSTIFIER] » restant ; cohérence
-  avec la monographie (caractère attendu) ; langue et terminologie.
+  avec la monographie (caractère attendu) ; langue et terminologie. Liste acceptée telle quelle par le
+  propriétaire du produit le 2026-12-04 (QO-IA-10 fermée).
 - **Régénérer une section** : action tracée ; les anciennes suggestions non acceptées sont retirées, les parties
   déjà acceptées restent.
 - **Signatures** : inchangées (`authored` / `reviewed` / `approved` par `@biovigil/esign`). Le manifeste de
   signature mentionne « Rédaction assistée par IA : oui, version du modèle X, version des consignes Y ».
+- **Mention IA hors du rapport remis** (décision du propriétaire du produit, 2026-12-04, QO-IA-07 fermée) : la
+  mention reste **dans BioVigil seulement** : enregistrement de signature (raison de la signature, lien
+  indissociable), piste d'audit et écrans internes (encadré « Mention aux signatures »). Elle ne figure **pas**
+  dans le rapport vérifié, corrigé et validé remis à Santé Canada : ni sur la page de signatures du DOCX et du
+  PDF/A, ni dans les propriétés, en-têtes, pieds ou annexes. Mécanisme : la raison est enregistrée avec la marque
+  structurée `reasonRecordOnly` (`SignInput`, `SignatureView`, colonne `signatures.reason_record_only`) ; la page
+  de signatures n'imprime jamais une raison ainsi marquée (aucune détection par le texte). Les autres raisons de
+  signature restent imprimées. Demande de contrat : `docs/contract-requests/2026-12-04-ia-qo07.md`.
 - **Piste d'audit** (`audit.record`, dans la même transaction) pour : demande de génération, paquet envoyé (types,
   identifiants et hachages des passages — **pas le texte**), modèle et version, version des consignes, jetons,
   durée, phrases rejetées par le vérificateur et motif, chaque acceptation / refus / modification humaine.
@@ -310,7 +319,7 @@ Elle **n'existe pas encore** (aucun lecteur PDF dans l'application web). À cons
 | Chiffre inventé | Chiffres déterministes uniquement ; vérificateur de nombres |
 | Citation inventée ou déformée | Extrait mot pour mot vérifié ; hachage du passage |
 | Injection de consignes dans un article | Sources présentées comme données ; sortie JSON stricte ; aucune action possible par le modèle (pas d'outils) |
-| Confiance excessive du relecteur | Suggestions bloquantes ; citations à ouvrir ; QA par section ; mention IA dans le manifeste |
+| Confiance excessive du relecteur | Suggestions bloquantes ; citations à ouvrir ; QA par section ; mention IA dans le manifeste (enregistrement de signature, hors du rapport remis, QO-IA-07) |
 | Licence (Embase, PDF payants) | Types d'entrée exclus de la liste blanche |
 | Modèle qui change | Version du modèle et des consignes figée dans la configuration ; requalification M7 à chaque changement |
 | Coût | Plafond de jetons par rapport et par mois au registre ; alerte |
@@ -362,10 +371,10 @@ L2 et L3 peuvent avancer en parallèle après L1. Tant que D1 n'est pas tranché
 | QO-IA-04 | Monographie : uniquement la RSI interne, ou aussi téléchargement depuis la BDPP ? | RSI interne seulement |
 | QO-IA-05 | Sources québécoises attendues dans le RSA ? | Aucune |
 | QO-IA-06 | Seuil de phrases rejetées avant « rédaction manuelle » | 20 % (registre) |
-| QO-IA-07 | Mention « assistance IA » : seulement dans le manifeste de signature, ou aussi dans le rapport remis à Santé Canada ? | Manifeste seulement ; décision RA |
+| QO-IA-07 | Mention « assistance IA » : seulement dans le manifeste de signature, ou aussi dans le rapport remis à Santé Canada ? | **Fermée le 2026-12-04** (propriétaire du produit) : enregistrement de signature, piste d'audit et écrans internes seulement ; jamais dans le DOCX ni le PDF/A du rapport remis (§7, REQ-IA-012) |
 | QO-IA-08 | Plafond de coût mensuel | 0 (aucun appel réel) |
 | QO-IA-09 | DDD (OMS) : utilisation de l'index ATC/DDD permise et source officielle ? (lié à QO-82) | Valeur saisie par l'utilisateur avec source |
-| QO-IA-10 | Liste de contrôle QA définitive par section (items, contrôles automatiques) à valider par l'AQ | Cinq items du §7 (`m2.ai.review.qa_checklist`), dont trois vérifiés automatiquement |
+| QO-IA-10 | Liste de contrôle QA définitive par section (items, contrôles automatiques) à valider par l'AQ | **Fermée le 2026-12-04** (propriétaire du produit) : les cinq items du §7 (`m2.ai.review.qa_checklist`), dont trois vérifiés automatiquement, acceptés tels quels |
 | QO-IA-11 | Modèle ouvert auto-hébergé (options B/C) : modèle et révision des poids, licence vérifiée, serveur d'inférence et version, point de terminaison interne, mode de sortie structurée, plafonds ; EFVP si un tiers héberge ou administre | Fournisseur `disabled` ; `m2.ai.self_hosted.*` vides, HTTPS et jeton exigés, taille de sortie 0 ; guide `docs/runbooks/ia-deploiement-modele.md` |
 
 ---
@@ -402,14 +411,14 @@ d'acceptation ou exécutable étiqueté `REQ-IA-NNN` (scénarios Gherkin :
 | REQ-IA-006 | **Aucun chiffre produit par l'IA** : une phrase qui contient un nombre, une date ou une dose absent des passages cités et des agrégats de l'instantané est rejetée par le vérificateur ; les sections 4, 5, 7.1, la revue et les annexes ne sont jamais rédigées par l'IA ; la QA contrôle les chiffres du texte contre l'instantané. | GUI-0102 (fiabilité) ; Annexe 11 §6 | IA-01 §0 principe 2, §2, §5.3 | exigence interne |
 | REQ-IA-007 | **Pas de citation, pas de phrase** : chaque phrase cite au moins un passage du paquet par un extrait **mot pour mot** (sous-chaîne exacte après normalisation des espaces) ; sinon elle est rejetée et le motif consigné. Au-delà du seuil de phrases rejetées (`m2.ai.verifier.max_rejected_sentence_ratio`, 20 %), la section est « à rédiger manuellement ». Le serveur refuse une marque `citation` vers un passage inconnu ou d'empreinte différente. | Annexe 11 §6 ; GUI-0102 | IA-01 §0 principe 3, §5.3 | exigence interne |
 | REQ-IA-008 | Le texte de l'IA n'entre dans le rapport qu'en **suggestions** (auteur « Assistant IA ») ; une suggestion non acceptée ni refusée bloque la relecture de la section et la mise en revue. Le compte de service n'écrit que ces suggestions, dans un rapport `compiled` ou `drafting`. | Partie 11 §11.10(e) ; REQ-M0-025 | IA-01 §0 principe 1, §5.3, §7 | exigence interne |
-| REQ-IA-009 | Chaque section IA suit les **statuts** *Brouillon IA* → *En relecture* → *Relue* → *QA faite*, en ajout seulement ; *QA faite* exige la liste de contrôle du registre (`m2.ai.review.qa_checklist`) entièrement confirmée, contrôles automatiques compris (citations ouvertes, aucun « [À JUSTIFIER] », chiffres de l'instantané) ; une section modifiée après *Relue* doit être relue. | Annexe 11 §4 ; QO-IA-10 | IA-01 §7 | exigence interne |
+| REQ-IA-009 | Chaque section IA suit les **statuts** *Brouillon IA* → *En relecture* → *Relue* → *QA faite*, en ajout seulement ; *QA faite* exige la liste de contrôle du registre (`m2.ai.review.qa_checklist`, cinq items du §7 acceptés le 2026-12-04) entièrement confirmée, contrôles automatiques compris (citations ouvertes, aucun « [À JUSTIFIER] », chiffres de l'instantané) ; une section modifiée après *Relue* doit être relue. | Annexe 11 §4 ; QO-IA-10 (fermée 2026-12-04) | IA-01 §7 | exigence interne |
 | REQ-IA-010 | **Séparation des tâches** : la personne qui marque une section *Relue* ne peut pas la marquer *QA faite* ; la QA exige `m2.ai_draft.qa`. | BPV (double contrôle) ; Annexe 11 §12 | IA-01 §7 | exigence interne |
 | REQ-IA-011 | **Barrière avant la revue** : le RSA ne passe pas `in_review` (défi de signature `authored` compris) tant qu'une section IA n'est pas *QA faite*, qu'une suggestion reste à traiter, que l'annexe 7 n'est pas à jour ou qu'une génération est en cours. | Partie 11 §11.10(f) | IA-01 §7 | exigence interne |
-| REQ-IA-012 | L'IA **ne signe jamais** et ne change aucun statut ; les signatures `authored`, `reviewed` et `approved` restent humaines (`@biovigil/esign`) et portent la **mention « Rédaction assistée par IA »** (modèle, version des consignes, langue du rapport) au manifeste de signature, sans mention pour un rapport rédigé sans l'assistant. | Partie 11 §11.50 ; QO-IA-07 | IA-01 §7 | exigence interne |
+| REQ-IA-012 | L'IA **ne signe jamais** et ne change aucun statut ; les signatures `authored`, `reviewed` et `approved` restent humaines (`@biovigil/esign`) et portent la **mention « Rédaction assistée par IA »** (modèle, version des consignes, langue du rapport) au manifeste de signature, sans mention pour un rapport rédigé sans l'assistant. La mention est inscrite à l'enregistrement de signature (raison marquée `reasonRecordOnly`, figée avec la signature) et à la piste d'audit, visible dans les écrans internes, mais **n'est jamais rendue** dans le rapport remis à Santé Canada (page de signatures, propriétés, en-têtes, pieds et annexes du DOCX et du PDF/A). | Partie 11 §11.50 ; QO-IA-07 (fermée 2026-12-04) | IA-01 §7 | exigence interne |
 | REQ-IA-013 | La **visionneuse** ouvre la source d'une citation à la **page exacte**, passage **surligné** (non dépendant de la couleur seule), sous un **fil de section** (source › section › sous-section · p. N) ; citations atteignables au clavier, dialogue modal accessible FR/EN (WCAG 2.1 AA) ; résumé PubMed avec mention NCBI, avis avec lien et date, agrégat avec empreinte de l'instantané. | WCAG 2.1 AA ; REQ-M3-020 | IA-01 §6 | exigence interne |
 | REQ-IA-014 | **Intégrité** : la visionneuse recalcule l'empreinte du passage et affiche « Extrait vérifié » ou « Source modifiée depuis la rédaction » ; le PDF d'une source n'est servi que si son empreinte correspond à celle enregistrée. | Annexe 11 §7 ; Partie 11 §11.10(a) | IA-01 §5.2, §6 | exigence interne |
 | REQ-IA-015 | **Piste d'audit** (`audit.record`, même transaction) de la demande, du paquet envoyé (types, identifiants et empreintes des passages, **jamais le texte**), du modèle et de sa version, de la version des consignes, des jetons, de la durée, des phrases rejetées et de leur motif, de chaque changement de statut, ouverture de citation et lecture de PDF ; aucun texte de requête ou de réponse dans les journaux. | CLAUDE.md §2 ; Partie 11 §11.10(e) | IA-01 §7 | exigence interne |
-| REQ-IA-016 | **Rendu final** (DOCX, PDF/A) : seules les citations d'articles (`pubmed_abstract`, `pmc_oa_article`) sortent, en `(n)` numérotés comme l'annexe 7 (Vancouver, générée à partir des citations, pas par l'IA) ; les autres citations sont omises sans espace ni ponctuation orpheline ; aucun attribut interne ne sort. | Décision de l'utilisateur 2026-12-04 | IA-01 §2, §5.3 | exigence interne |
+| REQ-IA-016 | **Rendu final** (DOCX, PDF/A) : seules les citations d'articles (`pubmed_abstract`, `pmc_oa_article`) sortent, en `(n)` numérotés comme l'annexe 7 (Vancouver, générée à partir des citations, pas par l'IA) ; les autres citations sont omises sans espace ni ponctuation orpheline ; aucun attribut interne ne sort ; aucune autre trace de l'IA (auteur « Assistant IA » des suggestions, mention IA, identifiant du modèle ou des consignes). | Décision de l'utilisateur 2026-12-04 | IA-01 §2, §5.3 | exigence interne |
 | REQ-IA-017 | **Fournisseur auto-hébergé** (options B/C) : interne, hôte en liste blanche, HTTPS sauf hôte interne explicitement permis, aucune redirection, jeton porteur lu dans l'environnement (jamais au registre), reprises bornées ; sortie invalide → `invalid_output` et section « à rédiger manuellement » ; `pnpm ai:smoke` refuse sans configuration approuvée. Aucun appel réel en CI (`FakeProvider`). | Loi 25 art. 17 ; QO-IA-11 | IA-01 §4.2, §10 (L9) | exigence interne |
 | REQ-IA-018 | **Régénérer une section** est une action tracée : la consigne libre est traitée comme donnée et contrôlée par la garde, seule son empreinte est conservée ; les suggestions IA non acceptées sont retirées, le texte accepté reste, et la section revient à *Brouillon IA*. | Annexe 11 §9 | IA-01 §1 étape 5, §7 | exigence interne |
 

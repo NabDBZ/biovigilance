@@ -36,6 +36,15 @@ Fonctionnalité: Assistant de rédaction IA du RSA
     Alors la barrière est levée et la mise en revue est permise
     Et la mention « Rédaction assistée par IA » cite le modèle et la version des consignes
 
+  @REQ-IA-012 @REQ-IA-016
+  Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada
+    Étant donné un RSA rédigé avec l'assistant, dont les sections sont « QA faite »
+    Quand les signatures « rédigé », « revu » et « approuvé » sont apposées par des personnes
+    Alors chaque enregistrement de signature porte la mention, réservée à l'enregistrement
+    Et la piste d'audit la conserve avec chaque signature
+    Quand le rapport final est rendu (contenu accepté + page de signatures, comme le PDF/A)
+    Alors aucune partie du rapport (corps, page de signatures, en-têtes, pieds, propriétés) ne contient la mention, l'auteur « Assistant IA » ni le libellé d'une raison de signature
+
   @REQ-IA-018 @REQ-IA-015
   Scénario: Régénérer une section ramène au brouillon sans conserver la consigne
     Étant donné une section « QA faite »

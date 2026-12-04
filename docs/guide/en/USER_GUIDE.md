@@ -588,8 +588,16 @@ assistant** panel only appears when QA has **enabled** the assistant (flag
 1. The **authored**, **reviewed** and **approved** signatures work as for any report (§4.4): **people**
    sign.
 2. Every signature of a report drafted with the assistant carries the statement **"AI-assisted
-   drafting: yes, model …, instructions …"** in the signature manifest and on the signature page of
-   the PDF/A. The **Signature disclosure** box shows it in advance.
+   drafting: yes, model …, instructions …"** in the signature manifest: it is recorded with the
+   signature and cannot be separated from it.
+3. **Where to see it.** The statement stays **inside BioVigil**: the **Signature disclosure** box on
+   the report page shows it in advance (screenshot below), and the **audit trail** (§14.1) keeps it
+   with each signature event.
+4. **It is not in the final report.** The verified, corrected and approved report sent to Health
+   Canada (DOCX and PDF/A, signature page included) contains **neither** this statement, **nor** the
+   name "AI Assistant", **nor** the model or instructions version (decision of 2026-12-04). The
+   signature page of the PDF/A shows, for each signer, the name, meaning, date and signature ID, as
+   for any document.
 
 ![Signature disclosure](../captures/en/141-ia-mention-signatures.png)
 
@@ -1096,7 +1104,7 @@ personal information, filing suggestions, **human review** and transfer record.
 | **PSUR / PBRER (RPBR)** | Periodic benefit-risk evaluation report; in Canada, Biomed's **ASR** takes its place |
 | **RSD / CDSR** | Designated Substances Regulations (SOR/2025-242); by extension, incidents involving those substances |
 | **Sandbox** | Test environment: transmissions go to a simulator, never to Health Canada |
-| **Signature disclosure** | "AI-assisted drafting: yes, model …, instructions …", carried by each signature of an ASR drafted with the assistant (§6.5) |
+| **Signature disclosure** | "AI-assisted drafting: yes, model …, instructions …", recorded with each signature of an ASR drafted with the assistant; visible in BioVigil only, never in the report sent (§6.5) |
 | **Signal** | Information suggesting a new or changed link between a product and an event |
 | **CRPS** | Risk communication about health products |
 | **Suggestion** | Change proposed (by the assistant or a person) to accept or reject in the editor |

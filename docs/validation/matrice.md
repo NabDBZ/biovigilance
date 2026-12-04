@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8, IA — **366 REQ** (338 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 338 / 338 (100.0 %)** ; par un test exécutable : 338 / 338 (100.0 %).
 - Tous REQ : couverts 360, en échec 0, Gherkin seul 0, non couverts 6 (dont 0 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1403.
+- Tests citant au moins un REQ : 1422.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -34,24 +34,24 @@ Aucun.
 
 | REQ        | Statut      | Couverture      | Tests         | Types                 | Spec (blob)                                     |
 | ---------- | ----------- | --------------- | ------------- | --------------------- | ----------------------------------------------- |
-| REQ-IA-001 | confirmé    | couvert         | 15 (14 exéc.) | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-002 | confirmé    | couvert         | 6 (5 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-003 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-004 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-005 | confirmé    | couvert         | 5 (4 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-006 | confirmé    | couvert         | 6 (5 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-007 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-008 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-009 | confirmé    | couvert         | 9 (8 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-010 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-011 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-012 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-013 | confirmé    | couvert         | 8 (8 exéc.)   | e2e, unit             | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-014 | confirmé    | couvert         | 9 (9 exéc.)   | e2e, unit             | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-015 | confirmé    | couvert         | 10 (8 exéc.)  | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-016 | confirmé    | couvert         | 5 (4 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-017 | confirmé    | couvert         | 10 (9 exéc.)  | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
-| REQ-IA-018 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (5ce5df74) |
+| REQ-IA-001 | confirmé    | couvert         | 15 (14 exéc.) | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-002 | confirmé    | couvert         | 6 (5 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-003 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-004 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-005 | confirmé    | couvert         | 5 (4 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-006 | confirmé    | couvert         | 6 (5 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-007 | confirmé    | couvert         | 9 (8 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-008 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-009 | confirmé    | couvert         | 9 (8 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-010 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-011 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-012 | confirmé    | couvert         | 12 (10 exéc.) | acceptance, e2e, unit | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-013 | confirmé    | couvert         | 9 (9 exéc.)   | e2e, unit             | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-014 | confirmé    | couvert         | 9 (9 exéc.)   | e2e, unit             | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-015 | confirmé    | couvert         | 10 (8 exéc.)  | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-016 | confirmé    | couvert         | 8 (6 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-017 | confirmé    | couvert         | 10 (9 exéc.)  | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
+| REQ-IA-018 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, unit      | `ia/IA-01_redaction_assistee_RSA.md` (6f351e15) |
 | REQ-M0-001 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-002 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-003 | confirmé    | couvert         | 6 (6 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                        |
@@ -78,28 +78,28 @@ Aucun.
 | REQ-M0-024 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-025 | confirmé    | couvert         | 8 (6 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-026 | confirmé    | couvert         | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-027 | confirmé    | couvert         | 13 (13 exéc.) | e2e, unit             | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-027 | confirmé    | couvert         | 16 (16 exéc.) | e2e, unit             | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-028 | confirmé    | couvert         | 3 (3 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-029 | confirmé    | couvert         | 2 (2 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-030 | confirmé    | couvert         | 8 (8 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-031 | à confirmer | couvert         | 10 (10 exéc.) | e2e, unit             | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-030 | confirmé    | couvert         | 10 (10 exéc.) | e2e, unit             | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-031 | à confirmer | couvert         | 11 (11 exéc.) | e2e, unit             | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-032 | à confirmer | couvert         | 10 (10 exéc.) | e2e, unit             | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-033 | confirmé    | couvert         | 15 (14 exéc.) | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-033 | confirmé    | couvert         | 17 (16 exéc.) | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-034 | confirmé    | couvert         | 6 (6 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-035 | confirmé    | couvert         | 2 (2 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-036 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-036 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-037 | confirmé    | couvert         | 3 (3 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-038 | confirmé    | couvert         | 5 (3 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-039 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-038 | confirmé    | couvert         | 6 (4 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-039 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-040 | confirmé    | couvert         | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-041 | confirmé    | couvert         | 4 (4 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-042 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-041 | confirmé    | couvert         | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-042 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-043 | confirmé    | couvert         | 10 (8 exéc.)  | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-044 | confirmé    | couvert         | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-045 | confirmé    | couvert         | 2 (2 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-046 | confirmé    | couvert         | 2 (2 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-047 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-048 | confirmé    | couvert         | 8 (5 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-047 | confirmé    | couvert         | 8 (7 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-048 | confirmé    | couvert         | 10 (7 exéc.)  | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-049 | confirmé    | couvert         | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-050 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-051 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
@@ -109,10 +109,10 @@ Aucun.
 | REQ-M0-055 | confirmé    | couvert         | 4 (2 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-056 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-057 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-058 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-058 | confirmé    | couvert         | 5 (4 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-059 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-060 | confirmé    | couvert         | 22 (21 exéc.) | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
-| REQ-M0-061 | confirmé    | couvert         | 7 (6 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-060 | confirmé    | couvert         | 24 (23 exéc.) | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
+| REQ-M0-061 | confirmé    | couvert         | 9 (8 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-062 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-063 | à confirmer | couvert         | 6 (6 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |
 | REQ-M0-064 | confirmé    | couvert         | 7 (7 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                        |

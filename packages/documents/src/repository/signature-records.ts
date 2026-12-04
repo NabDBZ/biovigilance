@@ -39,6 +39,7 @@ export function signatureView(row: SignatureRow): SignatureView {
     signedAt: row.signedAt.toISOString(),
     signedHash: row.signedHash,
     ...(row.reason ? { reason: row.reason } : {}),
+    ...(row.reason && row.reasonRecordOnly ? { reasonRecordOnly: true } : {}),
     ...(row.invalidatedAt ? { invalidatedAt: row.invalidatedAt.toISOString() } : {}),
   };
 }

@@ -59,10 +59,15 @@ const signature = (over: Partial<SignatureView>): SignatureView => ({
   signedHash: HASH,
   ...over,
 });
-/** Mention synthétique de la rédaction assistée (IA-01 §7, `reason` de la signature). */
+/**
+ * Mention synthétique de la rédaction assistée (IA-01 §7) : raison de la signature réservée à
+ * l'enregistrement (`reasonRecordOnly`, QO-IA-07), jamais rendue.
+ */
 const AI_REASON = 'Rédaction assistée par IA : oui, modèle fictif-1, consignes v1';
+/** Raison synthétique ordinaire (imprimée sous le signataire). */
+const OTHER_REASON = 'Approbation après correction de forme (raison synthétique)';
 const signatures = [
-  signature({}),
+  signature({ reason: AI_REASON, reasonRecordOnly: true }),
   signature({
     id: '019acb00-0000-7000-8000-00000000c002' as UUID,
     signerPrintedName: 'Approbatrice fictive',
@@ -70,7 +75,7 @@ const signatures = [
     meaning: 'approved',
     statement: { fr: 'J’approuve ce contenu.', en: 'I approve this content.' },
     signedAt: '2026-07-01T13:00:00.000Z',
-    reason: AI_REASON,
+    reason: OTHER_REASON,
   }),
   signature({
     id: '019acb00-0000-7000-8000-00000000c003' as UUID,
@@ -130,8 +135,10 @@ describe('REQ-M0-031 : page de signatures (manifestation)', () => {
     expect(json).toContain('019acb00-0000-7000-8000-00000000c001');
     expect(json).toContain(HASH);
     expect(json).not.toContain('Signature invalidée fictive');
+    expect(json).not.toContain(AI_REASON);
     const table = nodes.find((n) => n.type === 'table');
-    // En-tête, réviseuse, approbatrice et la ligne de raison sous l'approbatrice.
+    // En-tête, réviseuse (raison réservée à l'enregistrement : pas de ligne), approbatrice et la
+    // ligne de raison sous l'approbatrice.
     expect(table?.content).toHaveLength(4);
     expect(table?.content?.[3]).toEqual({
       type: 'tableRow',
@@ -144,7 +151,7 @@ describe('REQ-M0-031 : page de signatures (manifestation)', () => {
               type: 'paragraph',
               content: [
                 { type: 'text', text: 'Raison de la signature : ', marks: [{ type: 'bold' }] },
-                { type: 'text', text: AI_REASON },
+                { type: 'text', text: OTHER_REASON },
               ],
             },
           ],
@@ -164,8 +171,27 @@ describe('REQ-M0-031 : page de signatures (manifestation)', () => {
     expect(en).toContain('Signature page');
     expect(en).toContain('I have reviewed this document.');
     expect(en).toContain('Reason for signing: ');
-    expect(en).toContain(AI_REASON);
+    expect(en).toContain(OTHER_REASON);
     expect(en).not.toContain('Raison de la signature');
+  });
+
+  it('REQ-IA-012 (QO-IA-07) : une raison réservée à l’enregistrement n’est jamais rendue (FR/EN)', () => {
+    for (const locale of ['fr', 'en'] as const) {
+      const nodes = signaturePageNodes({
+        number: 'N',
+        version: '1.0',
+        title: 'T',
+        hashSha256: HASH,
+        signatures: [signature({ reason: AI_REASON, reasonRecordOnly: true })],
+        locale,
+      });
+      const json = JSON.stringify(nodes);
+      // En-tête et signataire seulement : ni ligne de raison, ni libellé, ni texte de la mention.
+      expect(nodes.find((n) => n.type === 'table')?.content).toHaveLength(2);
+      expect(json).not.toContain(AI_REASON);
+      expect(json).not.toMatch(/Raison de la signature|Reason for signing/);
+      expect(json).toContain('Réviseuse fictive');
+    }
   });
 
   it('IA-01 §7 : sans raison, aucune ligne de raison', () => {
@@ -271,7 +297,11 @@ describe.skipIf(!hasSoffice)(
         expect(flat).toContain('Assurance qualité');
         expect(text.replace(/\s+/g, '')).toContain(HASH);
         expect(text).not.toContain('Signature invalidée fictive');
-        expect(flat).toContain(`Raison de la signature : ${AI_REASON}`);
+        expect(flat).toContain(`Raison de la signature : ${OTHER_REASON}`);
+        // QO-IA-07 : la mention IA (raison réservée à l'enregistrement) n'est pas rendue.
+        expect(flat).not.toContain('Rédaction assistée');
+        expect(flat).not.toContain('fictif-1');
+        expect(flat.match(/Raison de la signature/g)).toHaveLength(1);
         // Version signée : aucun filigrane « brouillon ».
         expect(text).not.toContain('BROUILLON');
       }

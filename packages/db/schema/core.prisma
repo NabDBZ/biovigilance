@@ -998,6 +998,7 @@ model Signature {
   meaningStatementFr String              @map("meaning_statement_fr")
   meaningStatementEn String              @map("meaning_statement_en")
   reason             String?
+  reasonRecordOnly   Boolean             @default(false) @map("reason_record_only") // AJOUT IA QO-IA-07 : raison non reproduite dans les rendus
   signedAt           DateTime            @default(now()) @map("signed_at") @db.Timestamptz(6)
   authMethod         String              @map("auth_method") // « oidc_reauth_mfa »
   authTime           DateTime            @map("auth_time") @db.Timestamptz(6)

@@ -13,7 +13,8 @@
  * - `scheduled|data_locked|compiled` → `cancelled` : pv_head, justification ;
  * - rapport rédigé avec l'assistant IA (IA-01 §7, lot L7) : barrière avant `in_review` (sections
  *   IA *QA faite*, suggestions résolues, annexe 7 réappliquée) et mention « Rédaction assistée par
- *   IA » au manifeste de chaque signature (raison de la signature, figée avec elle) ;
+ *   IA » au manifeste de chaque signature (raison de la signature, figée avec elle, réservée à
+ *   l'enregistrement : jamais rendue dans le rapport final, QO-IA-07) ;
  * - soumission : jamais d'office (REQ-M2-005) — refus `409` `m2.errors.asrRequiresRequest` sans
  *   demande de Santé Canada liée ; la transmission passe par M6 (`POST /api/v1/m6/submissions`,
  *   lot M2-10).
@@ -88,14 +89,20 @@ export class ReportWorkflowService {
 
   /**
    * Entrée de signature : la preuve, complétée de la mention IA (manifeste de signature, figée
-   * avec la signature) si une exécution de l'assistant existe pour ce rapport.
+   * avec la signature) si une exécution de l'assistant existe pour ce rapport. La mention est
+   * marquée `reasonRecordOnly` (décision QO-IA-07 du 2026-12-04) : elle reste inscrite à
+   * l'enregistrement de signature et à la piste d'audit, mais n'est pas reproduite dans le rapport
+   * remis à Santé Canada (page de signatures du DOCX et du PDF/A).
    */
   private async signInput(
     r: ReportRecord,
     esign: EsignProof,
   ): Promise<{ input: SignInput; disclosure: string | null }> {
     const disclosure = (await this.deps.aiReview?.signatureDisclosure(r.id)) ?? null;
-    return { input: disclosure ? { ...esign, reason: disclosure } : esign, disclosure };
+    return {
+      input: disclosure ? { ...esign, reason: disclosure, reasonRecordOnly: true } : esign,
+      disclosure,
+    };
   }
 
   /** Rôles PSQ en vigueur (indicateur `m2.qhp_roles`, sinon valeur prudente). */

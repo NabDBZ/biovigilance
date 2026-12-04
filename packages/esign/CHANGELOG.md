@@ -4,6 +4,12 @@ Données synthétiques seulement (aucune donnée réelle de patient ou de person
 
 ## 0.1.0 (non publié)
 
+### IA QO-IA-07 Raison réservée à l'enregistrement (2026-12-04)
+
+- `sign` : `reasonRecordOnly` (avec une raison seulement) enregistré dans `signatures`, inscrit à
+  l'événement d'audit `sign` (`after.reasonRecordOnly`) et renvoyé dans la vue. La raison reste
+  liée à la signature ; elle n'est pas reproduite sur la page de signatures du document.
+
 ### INT-D1 Intégration au cycle de vie documentaire
 
 - `SignatureLifecycleHook.assertCanSign` (facultatif, `DocumentLifecycle` de M0-24) : pour une
