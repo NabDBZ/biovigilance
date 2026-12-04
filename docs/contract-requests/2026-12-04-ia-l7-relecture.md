@@ -70,5 +70,8 @@ registre et prop facultative.
 
 ## Décision (rempli par l'arbitre M0)
 
-- **Décision** :
-- **Version publiée** :
+- **Décision** : demandes à M0 intégrées sur `feat/ia-integ` (à confirmer à la fusion) :
+  raison de signature rendue sous la ligne du signataire (libellé FR/EN selon la langue du
+  document) ; `/me` publie les flags marqués `clientVisible` (liste blanche ;
+  `m2.ai.asr_drafting.enabled`).
+- **Version publiée** : changeset `ia-integ-m0` (mineure).

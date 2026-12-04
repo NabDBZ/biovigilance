@@ -5,9 +5,9 @@
  * @packageDocumentation
  */
 import type { JsonValue, RequestContext, UUID } from '@biovigil/contracts';
-import type { AiSourceType } from '@biovigil/contracts/ai';
 import type { BibliographicSource } from '@biovigil/documents/editor/ai-draft';
 import type { DraftDocumentStore } from '../drafting/document-sink.js';
+import { readBibliographicSources, type BibliographicSourceDb } from '../sources/bibliography.js';
 
 /** Brouillon du rapport. */
 export interface ReviewDocuments {
@@ -40,14 +40,8 @@ export interface ReviewDocumentsDb {
       select: { currentVersionId: true };
     }): Promise<{ currentVersionId: string | null } | null>;
   };
-  aiSourceDocument: {
-    findMany(args: {
-      where: { id: { in: string[] } };
-      select: { id: true; type: true; title: true; pmid: true; doi: true };
-    }): Promise<
-      { id: string; type: string; title: string; pmid: string | null; doi: string | null }[]
-    >;
-  };
+  aiSourceDocument: BibliographicSourceDb['aiSourceDocument'];
+  m3Article: BibliographicSourceDb['m3Article'];
 }
 
 /** Implémentation sur la base et le dépôt documentaire (`DOCUMENT_REPOSITORY`). */
@@ -83,17 +77,6 @@ export class PrismaReviewDocuments implements ReviewDocuments {
   }
 
   async bibliographicSources(ids: readonly string[]): Promise<BibliographicSource[]> {
-    if (ids.length === 0) return [];
-    const rows = await this.db.aiSourceDocument.findMany({
-      where: { id: { in: [...ids] } },
-      select: { id: true, type: true, title: true, pmid: true, doi: true },
-    });
-    return rows.map((r) => ({
-      id: r.id,
-      type: r.type as AiSourceType,
-      title: r.title,
-      ...(r.pmid ? { pmid: r.pmid } : {}),
-      ...(r.doi ? { doi: r.doi } : {}),
-    }));
+    return readBibliographicSources(this.db, ids);
   }
 }

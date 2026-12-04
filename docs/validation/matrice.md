@@ -8,7 +8,7 @@
 - Périmètre : M0, M1, M2, M3, M4, M5, M6, M7, M8 — **348 REQ** (320 confirmés, 28 à confirmer, 0 retirés).
 - **REQ confirmés couverts par au moins un test : 320 / 320 (100.0 %)** ; par un test exécutable : 320 / 320 (100.0 %).
 - Tous REQ : couverts 342, en échec 0, Gherkin seul 0, non couverts 6 (dont 0 sous dérogation transitoire).
-- Tests citant au moins un REQ : 1295.
+- Tests citant au moins un REQ : 1303.
 - Barrière CI : **verte** (0 échec(s), 0 avertissement(s)).
 
 ## Par module
@@ -54,10 +54,10 @@ Aucun.
 | REQ-M0-019 | confirmé    | couvert         | 4 (4 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-020 | confirmé    | couvert         | 4 (4 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-021 | confirmé    | couvert         | 8 (8 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-022 | confirmé    | couvert         | 20 (20 exéc.) | unit                  | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-022 | confirmé    | couvert         | 22 (22 exéc.) | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-023 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-024 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, e2e       | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-025 | confirmé    | couvert         | 6 (4 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-025 | confirmé    | couvert         | 8 (6 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-026 | confirmé    | couvert         | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-027 | confirmé    | couvert         | 13 (13 exéc.) | e2e, unit             | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-028 | confirmé    | couvert         | 3 (3 exéc.)   | e2e, unit             | `M0_socle.md` (775e3af7)                  |
@@ -75,7 +75,7 @@ Aucun.
 | REQ-M0-040 | confirmé    | couvert         | 5 (5 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-041 | confirmé    | couvert         | 4 (4 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-042 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M0_socle.md` (775e3af7)                  |
-| REQ-M0-043 | confirmé    | couvert         | 9 (7 exéc.)   | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                  |
+| REQ-M0-043 | confirmé    | couvert         | 10 (8 exéc.)  | acceptance, e2e, unit | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-044 | confirmé    | couvert         | 1 (1 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-045 | confirmé    | couvert         | 2 (2 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
 | REQ-M0-046 | confirmé    | couvert         | 2 (2 exéc.)   | unit                  | `M0_socle.md` (775e3af7)                  |
@@ -148,8 +148,8 @@ Aucun.
 | REQ-M2-004 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-005 | confirmé    | couvert         | 4 (2 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-006 | confirmé    | couvert         | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-007 | confirmé    | couvert         | 7 (4 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
-| REQ-M2-008 | confirmé    | couvert         | 1 (1 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-007 | confirmé    | couvert         | 8 (5 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
+| REQ-M2-008 | confirmé    | couvert         | 2 (2 exéc.)   | unit                  | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-009 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance, unit      | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-010 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
 | REQ-M2-011 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M2_rapports_signaux.md` (844de5cf)       |
@@ -197,7 +197,7 @@ Aucun.
 | REQ-M3-017 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-018 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-019 | confirmé    | couvert         | 3 (2 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
-| REQ-M3-020 | confirmé    | couvert         | 9 (7 exéc.)   | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
+| REQ-M3-020 | confirmé    | couvert         | 10 (8 exéc.)  | acceptance, e2e, unit | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-021 | confirmé    | couvert         | 4 (3 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-022 | confirmé    | couvert         | 2 (1 exéc.)   | acceptance            | `M3_veille_bibliographique.md` (36a5d910) |
 | REQ-M3-023 | à confirmer | couvert         | 5 (4 exéc.)   | acceptance, unit      | `M3_veille_bibliographique.md` (36a5d910) |

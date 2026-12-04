@@ -26,7 +26,7 @@
  * @packageDocumentation
  */
 import { BiovigilError, type JsonValue, type RequestContext, type UUID } from '@biovigil/contracts';
-import { AI_DRAFT_REPORT_STATUSES, type AiSourceType } from '@biovigil/contracts/ai';
+import { AI_DRAFT_REPORT_STATUSES } from '@biovigil/contracts/ai';
 import {
   AI_ASSISTANT_AUTHOR_ID,
   BIBLIOGRAPHY_SECTION_ID,
@@ -38,6 +38,7 @@ import {
   listCitations,
   type BibliographicSource,
 } from '@biovigil/documents/editor/ai-draft';
+import { readBibliographicSources, type BibliographicSourceDb } from '../sources/bibliography.js';
 import type { DraftSink, DraftSinkInput, DraftSinkResult } from './ports.js';
 
 /** Dépôt documentaire (sous-ensemble de `DocumentRepository`). */
@@ -67,14 +68,8 @@ export interface DocumentSinkDb {
       select: { currentVersionId: true };
     }): Promise<{ currentVersionId: string | null } | null>;
   };
-  aiSourceDocument: {
-    findMany(args: {
-      where: { id: { in: string[] } };
-      select: { id: true; type: true; title: true; pmid: true; doi: true };
-    }): Promise<
-      { id: string; type: string; title: string; pmid: string | null; doi: string | null }[]
-    >;
-  };
+  aiSourceDocument: BibliographicSourceDb['aiSourceDocument'];
+  m3Article: BibliographicSourceDb['m3Article'];
 }
 
 type TiptapJson = Parameters<typeof applyAiDraft>[0];
@@ -219,17 +214,6 @@ export class DocumentDraftSink implements DraftSink {
         ),
       ),
     ];
-    if (ids.length === 0) return [];
-    const rows = await this.deps.db.aiSourceDocument.findMany({
-      where: { id: { in: ids } },
-      select: { id: true, type: true, title: true, pmid: true, doi: true },
-    });
-    return rows.map((r) => ({
-      id: r.id,
-      type: r.type as AiSourceType,
-      title: r.title,
-      ...(r.pmid ? { pmid: r.pmid } : {}),
-      ...(r.doi ? { doi: r.doi } : {}),
-    }));
+    return readBibliographicSources(this.deps.db, ids);
   }
 }

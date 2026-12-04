@@ -84,12 +84,66 @@ describe('IA-01 L3 contrats des sources', () => {
     expect(AI_SOURCE_ROUTES.map((r) => `${r.method} ${r.path}`)).toEqual([
       'get /api/v1/m2/ai/sources/{documentId}/passages',
       'get /api/v1/m2/ai/passages/{passageId}',
+      'get /api/v1/m2/ai/sources/{documentId}/file',
     ]);
     const doc = generateOpenApiDocument([...AI_SOURCE_ROUTES], {
       title: 't',
       version: '0',
-    }) as { paths: Record<string, unknown> };
-    expect(Object.keys(doc.paths)).toHaveLength(2);
+    }) as unknown as {
+      paths: Record<string, Record<string, { responses: Record<string, unknown> }>>;
+    };
+    expect(Object.keys(doc.paths)).toHaveLength(3);
+    const file = doc.paths['/api/v1/m2/ai/sources/{documentId}/file']?.get;
+    expect(Object.keys(file?.responses ?? {})).toEqual(expect.arrayContaining(['200', '303']));
+    expect(JSON.stringify(file?.responses['200'])).toContain('application/pdf');
+    expect(aiSources.aiM3CopyViewPath('019acb00-0000-7000-9000-000000000009')).toBe(
+      '/api/v1/m3/copies/019acb00-0000-7000-9000-000000000009/view',
+    );
+  });
+
+  it('métadonnées L5/L6 : dates, bibliographie sans PII, fichier', () => {
+    const base = {
+      id: '019acb00-0000-7000-9000-000000000001',
+      type: 'pubmed_abstract',
+      origin: { pmid: '90000001' },
+      title: 'Synthetic',
+      language: 'en',
+      licence: 'synthetic',
+      url: null,
+      sha256: 'a'.repeat(64),
+      pageCount: 1,
+      extractor: 'text;page-text-v1',
+      retrievedAt: '2026-12-04T12:00:00Z',
+      createdAt: '2026-12-04T12:00:00Z',
+    };
+    const bibliographic = {
+      authors: ['Fictif AB', 'Exemple C'],
+      journal: 'Synth J',
+      publishedOn: '2025-03',
+      volume: '12',
+      issue: '3',
+      pages: '101-9',
+    };
+    const full = {
+      ...base,
+      revisedOn: null,
+      publishedOn: '2025-03',
+      bibliographic,
+      hasFile: false,
+      m3CopyId: null,
+    };
+    expect(aiSourceDocumentSchema.safeParse(full).success).toBe(true);
+    for (const bad of [
+      { publishedOn: '2025-3' },
+      { revisedOn: '2025-03' },
+      { bibliographic: { ...bibliographic, affiliation: 'x' } },
+      { bibliographic: { ...bibliographic, authors: [''] } },
+    ]) {
+      expect(
+        aiSourceDocumentSchema.safeParse({ ...full, ...bad }).success,
+        JSON.stringify(bad),
+      ).toBe(false);
+    }
   });
 
   it('permissions et type d’entité déclarés au manifeste de M2, flag renommé', () => {

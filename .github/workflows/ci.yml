@@ -37,6 +37,14 @@ jobs:
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y -q --no-install-recommends postgresql-client-16
       - run: pnpm install --frozen-lockfile
+      - name: Rôle applicatif PostgreSQL (biovigil_app)
+        # Le rôle est global à la grappe. Sur une grappe neuve, les fichiers de test qui appliquent
+        # 0001_core en parallèle (une base jetable chacun) le créaient en concurrence : « IF NOT
+        # EXISTS » ne voit pas le CREATE ROLE non validé d'une autre transaction, d'où l'erreur
+        # 23505 sur pg_authid_rolname_index. Comme en production, l'infrastructure le crée d'abord.
+        run: |
+          psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -c \
+            "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'biovigil_app') THEN CREATE ROLE biovigil_app NOLOGIN; END IF; END \$\$;"
       - name: Formatage
         run: pnpm format:check
       - name: Lint

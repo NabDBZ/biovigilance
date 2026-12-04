@@ -35,6 +35,21 @@ model AiSourceDocument {
   /// Méthode d'extraction et version (ex. `pdfjs-dist@6.5.438;page-text-v1`).
   extractor         String
   retrievedAt       DateTime          @map("retrieved_at") @db.Timestamptz(6)
+  /// Date de révision de la monographie (`AAAA-MM-JJ`) ; lot IA-09
+  revisedOn         String?           @map("revised_on") @db.VarChar(10)
+  /// Date de publication : avis ou article (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`) ; lot IA-09
+  publishedOn       String?           @map("published_on") @db.VarChar(10)
+  /// Bibliographie (articles) : revue, volume, numéro, pages. Les auteurs ne sont pas copiés ici
+  /// (aucune colonne de personne dans les tables IA) : ils sont lus dans l'article M3 d'origine.
+  /// Abréviation NLM de la revue
+  bibJournal        String?           @map("bib_journal")
+  bibVolume         String?           @map("bib_volume")
+  bibIssue          String?           @map("bib_issue")
+  bibPages          String?           @map("bib_pages")
+  /// PDF de la source dans le stockage objet (→ files) ; son empreinte est `sha256`
+  fileId            String?           @map("file_id") @db.Uuid
+  /// Copie M3 filigranée d'où vient le texte intégral (lecture par `/m3/copies/{id}/view`)
+  m3CopyId          String?           @map("m3_copy_id") @db.Uuid
   /// → users (acteur de l'ingestion ; compte de service le cas échéant)
   createdBy         String            @map("created_by") @db.Uuid
   createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -99,40 +114,40 @@ model AiSourcePassage {
 
 /// Exécution du pipeline pour un rapport (brouillon complet ou régénération d'une section).
 model AiDraftRun {
-  id                       String           @id @default(uuid(7)) @db.Uuid
+  id                     String           @id @default(uuid(7)) @db.Uuid
   /// → m2_periodic_report (format hc_asr)
-  reportId                 String           @map("report_id") @db.Uuid
+  reportId               String           @map("report_id") @db.Uuid
   /// → m2_compilation_snapshot (agrégats sans PII fournis au modèle)
-  snapshotId               String           @map("snapshot_id") @db.Uuid
-  snapshotSha256           String           @map("snapshot_sha256") @db.Char(64)
+  snapshotId             String           @map("snapshot_id") @db.Uuid
+  snapshotSha256         String           @map("snapshot_sha256") @db.Char(64)
   /// full | regenerate
-  kind                     String
+  kind                   String
   /// Sections demandées (`asr.1`, `asr.6.5`…), dans l'ordre de traitement
-  sections                 String[]
+  sections               String[]
   /// Sources décochées par l'utilisateur (jamais envoyées)
-  excludedSourceIds        String[]         @map("excluded_source_ids") @db.Uuid
+  excludedSourceIds      String[]         @map("excluded_source_ids") @db.Uuid
   /// → users (demandeur)
-  requestedBy              String           @map("requested_by") @db.Uuid
+  requestedBy            String           @map("requested_by") @db.Uuid
   /// disabled | fake | bedrock | self_hosted
-  provider                 String
+  provider               String
   /// Modèle configuré à la demande, remplacé par le modèle réellement utilisé à la fin
-  modelId                  String           @map("model_id")
-  promptVersion            String           @map("prompt_version")
+  modelId                String           @map("model_id")
+  promptVersion          String           @map("prompt_version")
   /// Empreinte de l'ensemble des consignes de la version (fichiers du dépôt)
-  promptsSha256            String           @map("prompts_sha256") @db.Char(64)
+  promptsSha256          String           @map("prompts_sha256") @db.Char(64)
   /// Empreinte de la consigne libre de régénération (le texte n'est jamais conservé)
-  regenerationHintSha256   String?          @map("regeneration_hint_sha256") @db.Char(64)
+  regenerationHintSha256 String?          @map("regeneration_hint_sha256") @db.Char(64)
   /// queued | running | completed | failed
-  state                    String           @default("queued")
-  inputTokens              Int              @default(0) @map("input_tokens")
-  outputTokens             Int              @default(0) @map("output_tokens")
-  durationMs               Int?             @map("duration_ms")
+  state                  String           @default("queued")
+  inputTokens            Int              @default(0) @map("input_tokens")
+  outputTokens           Int              @default(0) @map("output_tokens")
+  durationMs             Int?             @map("duration_ms")
   /// Code d'échec (sans texte libre)
-  failureReason            String?          @map("failure_reason")
-  createdAt                DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
-  startedAt                DateTime?        @map("started_at") @db.Timestamptz(6)
-  finishedAt               DateTime?        @map("finished_at") @db.Timestamptz(6)
-  results                  AiDraftSection[]
+  failureReason          String?          @map("failure_reason")
+  createdAt              DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  startedAt              DateTime?        @map("started_at") @db.Timestamptz(6)
+  finishedAt             DateTime?        @map("finished_at") @db.Timestamptz(6)
+  results                AiDraftSection[]
 
   @@index([reportId, createdAt])
   @@index([state, createdAt])

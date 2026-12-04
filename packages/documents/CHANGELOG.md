@@ -2,6 +2,25 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — [IA] Raison de signature et bibliographie enregistrée (2026-12-04)
+
+- Page de signatures du PDF/A (`signaturePageNodes`) : la raison de chaque signature (ex. mention
+  « Rédaction assistée par IA : oui, modèle X, consignes Y », IA-01 §7, QO-IA-07) est rendue sous
+  la ligne du signataire (cellule fusionnée), précédée du libellé « Raison de la signature : » ou
+  « Reason for signing: » selon la langue du document ; le texte enregistré est reproduit tel quel.
+- `bibliographicSourceFromAiSource` reprend `AiSourceDocument.bibliographic` (auteurs, revue, date,
+  volume, numéro, pages).
+
+## Non publié — Correctif CI : DOCX terminé par un tableau (2026-12-04)
+
+- `renderDocx` termine toujours le corps par un paragraphe (`withFinalParagraph`) : un corps
+  terminé par un tableau (`09-tableau`, `10-tableau-fusions`) bloquait la conversion par
+  LibreOffice 26.2 de l'image `ubuntu-26.04` de la CI (délai de 170 s dépassé à chaque exécution
+  depuis le 2026-12-01). Word ajoute lui-même ce paragraphe de fin de document.
+- Test de référence LibreOffice : un document à la fois, délai par document (90 s au premier
+  lancement, 30 s ensuite, `SIGKILL`), document fautif nommé ; nouveau contrôle structurel « le
+  corps ne se termine jamais par un tableau » sur les 20 documents.
+
 ## Non publié — IA L7 Ouverture des citations depuis l'éditeur (2026-12-04)
 
 - `DocumentEditor` : prop facultative `citation?: { onOpen?, locale? }` transmise à

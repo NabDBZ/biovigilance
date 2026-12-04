@@ -127,8 +127,13 @@ export interface ArticleRow {
   /** PII chiffrée (octets opaques, base64 en mémoire). */
   correspondingAuthorContact: string | null;
   journal: string | null;
+  /** Abréviation NLM de la revue (facultatif : notices antérieures au lot M3-17). */
+  journalAbbrev?: string | null;
   pubYear: number | null;
   pubDate: string | null;
+  volume?: string | null;
+  issue?: string | null;
+  pages?: string | null;
   language: string | null;
   publicationTypes: string[];
   isConferenceAbstract: boolean;

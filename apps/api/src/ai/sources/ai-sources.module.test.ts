@@ -52,7 +52,7 @@ describe('IA-01 L3 module Nest des sources', () => {
     const ref = await compile(true);
     expect(ref.get<AiSourcesService>(AI_SOURCES_SERVICE)).toBeTruthy();
     const proto = AiSourcesController.prototype;
-    for (const m of [proto.list, proto.passage]) {
+    for (const m of [proto.list, proto.passage, proto.file]) {
       expect(Reflect.getMetadata(ROUTE_ACCESS_METADATA, m)).toBe(
         aiSources.AI_SOURCE_READ_PERMISSION,
       );
@@ -81,6 +81,42 @@ describe('IA-01 L3 module Nest des sources', () => {
     });
     await expect(c.list('not-a-uuid', { limit: '0' }, req(ctx))).rejects.toMatchObject({
       code: 'VALIDATION',
+    });
+  });
+
+  it('fichier : PDF en ligne (no-store, nosniff) ou 303 vers la vue filigranée de M3', async () => {
+    const calls: { header: Record<string, string>; status?: number } = { header: {} };
+    const reply = {
+      header: (k: string, v: string) => (calls.header[k] = v),
+      status: (code: number) => (calls.status = code),
+    };
+    const pdf = new TextEncoder().encode('%PDF-1.7 synthétique');
+    const service = {
+      getFile: async (_ctx: RequestContext, id: string) =>
+        id === 'copy'
+          ? { kind: 'redirect' as const, location: '/api/v1/m3/copies/x/view' }
+          : {
+              kind: 'file' as const,
+              bytes: pdf,
+              mime: 'application/pdf' as const,
+              fileName: 's.pdf',
+            },
+    } as unknown as AiSourcesService;
+    const c = new AiSourcesController(service);
+    const ctx = serviceCtx([aiSources.AI_SOURCE_READ_PERMISSION]);
+    const body = await c.file('doc', req(ctx), reply);
+    expect(Buffer.from(body as Buffer)).toEqual(Buffer.from(pdf));
+    expect(calls.header).toMatchObject({
+      'content-type': 'application/pdf',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'content-disposition': 'inline; filename="s.pdf"',
+    });
+    calls.header = {};
+    expect(await c.file('copy', req(ctx), reply)).toBe('');
+    expect(calls).toMatchObject({
+      status: 303,
+      header: { location: '/api/v1/m3/copies/x/view', 'cache-control': 'no-store' },
     });
   });
 });

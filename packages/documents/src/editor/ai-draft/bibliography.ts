@@ -7,9 +7,9 @@
  * - Les appels `[n]` du texte suivent cette numérotation ({@link renumberCitations}) ; le rendu
  *   DOCX/PDF recalcule la même numérotation ({@link citationNumbering}).
  * - Métadonnées : celles de la source (titre, auteurs, revue, date, volume, numéro, pages, PMID,
- *   DOI). Le lot L3 ne stocke que le titre, le PMID et le DOI (`AiSourceDocument`) : les champs
- *   absents sont omis de la référence et signalés dans `missing` (dégradation propre) ; une source
- *   inconnue reçoit le marqueur « à justifier », qui bloque le contrôle qualité.
+ *   DOI), enregistrées à l'ingestion depuis l'article M3 (`AiSourceDocument.bibliographic`) ; les
+ *   champs absents sont omis de la référence et signalés dans `missing` (dégradation propre) ; une
+ *   source inconnue reçoit le marqueur « à justifier », qui bloque le contrôle qualité.
  *
  * @packageDocumentation
  */
@@ -53,17 +53,26 @@ export interface BibliographicSource {
 export type BibliographicField = 'title' | 'authors' | 'journal' | 'published_on' | 'identifier';
 
 /**
- * Métadonnées d'une source enregistrée (lot L3), complétées par `extra` (ex. auteurs, revue et
- * date lus dans l'article M3 d'origine, que L3 ne stocke pas).
+ * Métadonnées d'une source enregistrée : titre, identifiants et, depuis l'intégration de la
+ * demande L5, `bibliographic` (auteurs NLM, revue, date, volume, numéro, pages, lus dans l'article
+ * M3 d'origine). `extra` complète ou remplace ces valeurs.
  */
 export function bibliographicSourceFromAiSource(
-  source: Pick<AiSourceDocument, 'id' | 'type' | 'title' | 'origin'>,
+  source: Pick<AiSourceDocument, 'id' | 'type' | 'title' | 'origin'> &
+    Partial<Pick<AiSourceDocument, 'bibliographic'>>,
   extra: Partial<Omit<BibliographicSource, 'id' | 'type'>> = {},
 ): BibliographicSource {
+  const b = source.bibliographic;
   return {
     id: source.id,
     type: source.type,
     title: source.title,
+    ...(b && b.authors.length > 0 ? { authors: b.authors } : {}),
+    ...(b?.journal ? { journal: b.journal } : {}),
+    ...(b?.publishedOn ? { publishedOn: b.publishedOn } : {}),
+    ...(b?.volume ? { volume: b.volume } : {}),
+    ...(b?.issue ? { issue: b.issue } : {}),
+    ...(b?.pages ? { pages: b.pages } : {}),
     ...(source.origin.pmid ? { pmid: source.origin.pmid } : {}),
     ...(source.origin.doi ? { doi: source.origin.doi } : {}),
     ...extra,

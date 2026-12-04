@@ -7,8 +7,10 @@
     <PMID Version="1">99000001</PMID>
     <Article PubModel="Print">
       <Journal><Title>Revue synthétique de pharmacologie</Title>
-        <JournalIssue CitedMedium="Print"><PubDate><Year>2027</Year><Month>Jan</Month></PubDate></JournalIssue></Journal>
+        <JournalIssue CitedMedium="Print"><Volume>12</Volume><Issue>1</Issue><PubDate><Year>2027</Year><Month>Jan</Month></PubDate></JournalIssue>
+        <ISOAbbreviation>Rev Synth Pharmacol</ISOAbbreviation></Journal>
       <ArticleTitle>Hépatite après méthylphénidate : cas synthétique chez un adolescent</ArticleTitle>
+      <Pagination><MedlinePgn>101-9</MedlinePgn></Pagination>
       <Abstract>
         <AbstractText Label="CONTEXTE">Cas fictif décrit à des fins de test.</AbstractText>
         <AbstractText Label="CAS">Un patient synthétique a présenté une élévation des transaminases &amp; un ictère.</AbstractText>
@@ -34,10 +36,12 @@
       <Journal><Title>Synthetic Safety Letters</Title>
         <JournalIssue><PubDate><MedlineDate>2026 Dec-2027 Jan</MedlineDate></PubDate></JournalIssue></Journal>
       <ArticleTitle>Oxycodone exposure registry: synthetic consortium report</ArticleTitle>
+      <Pagination><StartPage>e2001</StartPage><EndPage>e2010</EndPage></Pagination>
       <AuthorList><Author><CollectiveName>SYNTH Opioid Safety Consortium</CollectiveName></Author></AuthorList>
       <Language>eng</Language>
       <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
     </Article>
+    <MedlineJournalInfo><Country>Canada</Country><MedlineTA>Synth Saf Lett</MedlineTA></MedlineJournalInfo>
   </MedlineCitation>
   <PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000002</ArticleId></ArticleIdList></PubmedData>
 </PubmedArticle>

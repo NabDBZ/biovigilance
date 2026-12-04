@@ -15,6 +15,7 @@ import {
   type AuditService,
   type AuthzService,
   type Clock,
+  type ObjectStore,
   type SettingsService,
 } from '@biovigil/contracts';
 import * as aiSources from '@biovigil/contracts/ai';
@@ -27,6 +28,7 @@ import {
   Param,
   Query,
   Req,
+  Res,
   type DynamicModule,
 } from '@nestjs/common';
 import type { PrismaClient } from '@prisma/client';
@@ -42,6 +44,12 @@ import { PrismaAiSourceStore } from './store.js';
 
 /** Jeton du service des sources IA. */
 export const AI_SOURCES_SERVICE = 'biovigil:ai:SourcesService';
+
+/** Réponse Fastify minimale (en-têtes et statut). */
+interface FileReply {
+  header(name: string, value: string): unknown;
+  status(code: number): unknown;
+}
 
 /** Lecture des sources et passages (visionneuse, lot L6). */
 @Controller('api/v1/m2/ai')
@@ -61,6 +69,30 @@ export class AiSourcesController {
       ...(page.data.cursor ? { cursor: page.data.cursor } : {}),
       ...(page.data.limit ? { limit: page.data.limit } : {}),
     });
+  }
+
+  /**
+   * PDF d'une source (`aiGetSourceFile`) : octets `application/pdf` en ligne, ou 303 vers la vue
+   * filigranée de M3 pour une copie M3 (le navigateur suit la redirection avec la même session).
+   */
+  @Get('sources/:documentId/file')
+  @RequirePermission(aiSources.AI_SOURCE_READ_PERMISSION)
+  async file(
+    @Param('documentId') documentId: string,
+    @Req() req: unknown,
+    @Res({ passthrough: true }) reply: FileReply,
+  ) {
+    const out = await this.s.getFile(toServiceContext(req), documentId);
+    reply.header('cache-control', 'no-store');
+    if (out.kind === 'redirect') {
+      reply.status(303);
+      reply.header('location', out.location);
+      return '';
+    }
+    reply.header('content-type', out.mime);
+    reply.header('content-disposition', `inline; filename="${out.fileName}"`);
+    reply.header('x-content-type-options', 'nosniff');
+    return Buffer.from(out.bytes);
   }
 
   @Get('passages/:passageId')
@@ -94,6 +126,7 @@ export class AiSourcesModule {
             CORE_SERVICE_TOKENS.audit,
             CORE_SERVICE_TOKENS.authz,
             CORE_SERVICE_TOKENS.settings,
+            { token: CORE_SERVICE_TOKENS.storage, optional: true },
           ],
           useFactory: (
             clock: Clock,
@@ -101,8 +134,16 @@ export class AiSourcesModule {
             audit: AuditService,
             authz: AuthzService,
             settings: SettingsService,
+            storage?: ObjectStore,
           ) => {
-            const platform: AiSourcesPlatform = { clock, transactions, audit, authz, settings };
+            const platform: AiSourcesPlatform = {
+              clock,
+              transactions,
+              audit,
+              authz,
+              settings,
+              ...(storage ? { storage } : {}),
+            };
             return new AiSourcesService({
               platform,
               store: new PrismaAiSourceStore(db),

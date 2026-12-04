@@ -1,5 +1,24 @@
 # Changelog — @biovigil/api
 
+## Non publié — [IA] Intégration M0 des demandes IA L5, L6 et L7 (2026-12-04)
+
+- `GET /api/v1/m0/me` : `flags` publie la valeur effective des seuls flags déclarés
+  `clientVisible` aux manifestes (liste blanche `clientVisibleFlagKeys` ; aujourd'hui
+  `m2.ai.asr_drafting.enabled`) ; flag illisible ou service absent : `false` (valeur prudente).
+- `GET /api/v1/m2/ai/sources/{documentId}/file` (`aiGetSourceFile`, `m2.ai_draft.read`, flag
+  `m2.ai.asr_drafting.enabled`) : PDF de la source après contrôle de son empreinte (`no-store`,
+  `nosniff`), ou 303 vers `/api/v1/m3/copies/{id}/view` pour une copie M3 (filigrane et audit de
+  M3) ; 404 sans PDF ; chaque lecture auditée (`export`, `kind: view`). La monographie ingérée
+  conserve son PDF dans le stockage objet (si le jeton `storage` est fourni).
+- Sources : `revisedOn` (monographie), `publishedOn` (avis M5 de Santé Canada, articles) et
+  `bibliographic` (auteurs NLM sans affiliation, revue, date, volume, numéro, pages, lus dans
+  l'article M3 ; les auteurs ne sont pas copiés dans `ai_source_document`, ils sont relus dans M3
+  à chaque lecture) ; l'annexe 7 (`applyBibliography`) les utilise (`ai/sources/bibliography.ts`,
+  projection commune à l'injection L4 et à la relecture L7).
+- M3, connecteur PubMed : abréviation NLM de la revue (`ISOAbbreviation`, sinon `MedlineTA`),
+  volume, numéro et pages (`MedlinePgn`, sinon `StartPage`-`EndPage`) analysés et enregistrés ;
+  une mise à jour de notice complète ces champs sans les écraser (audit).
+
 ## Non publié — [IA] IA-01 L7 relecture, QA et barrière avant la revue (2026-12-04)
 
 - `ai/review/` : statuts des sections IA (Brouillon IA → En relecture → Relue → QA faite) en ajout

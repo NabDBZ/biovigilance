@@ -16,8 +16,14 @@ export interface ParsedRecord {
   abstract?: string;
   authors: ArticleAuthor[];
   journal?: string;
+  /** Abréviation NLM de la revue (PubMed `ISOAbbreviation`, sinon `MedlineTA`). */
+  journalAbbrev?: string;
   pubYear?: number;
   pubDate?: string;
+  /** Volume, numéro et pages tels que publiés (bibliographie Vancouver de l'annexe 7 du RSA). */
+  volume?: string;
+  issue?: string;
+  pages?: string;
   language?: string;
   publicationTypes: string[];
   retracted: boolean;
