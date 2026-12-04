@@ -165,7 +165,17 @@
     "ai_transfer_not_authorized": "Envoi refusé : communication hors Québec non autorisée.",
     "ai_token_cap_exceeded": "Plafond de jetons atteint.",
     "ai_invalid_output": "Réponse du modèle non conforme : section à rédiger manuellement ou à régénérer.",
-    "ai_provider_failure": "Le fournisseur du modèle n’a pas répondu."
+    "ai_provider_failure": "Le fournisseur du modèle n’a pas répondu.",
+    "ai_invalid_input": "Données invalides.",
+    "ai_invalid_cursor": "Curseur de pagination invalide.",
+    "ai_invalid_hash": "Empreinte SHA-256 invalide.",
+    "ai_no_page": "La source ne contient aucune page.",
+    "ai_empty_pdf": "Le PDF ne contient aucune page.",
+    "ai_source_not_found": "Source introuvable.",
+    "ai_passage_not_found": "Passage introuvable.",
+    "ai_source_type_not_allowed": "Ce type de source n’est pas admis pour l’assistant IA.",
+    "ai_passage_offsets_mismatch": "Les décalages du passage ne correspondent pas à son texte.",
+    "ai_notice_labels_missing": "Libellés d’avis manquants dans la configuration."
   },
   "common": {
     "loading": "Chargement…",
@@ -450,5 +460,17 @@
     "ai_tokens_max_per_report": "Plafond de jetons par rapport",
     "ai_tokens_max_per_month": "Plafond de jetons par mois",
     "ai_verifier_max_rejected_sentence_ratio": "Proportion maximale de phrases rejetées avant la rédaction manuelle d’une section"
+  },
+  "permissions": {
+    "ai_draft": {
+      "request": "Demander un brouillon à l’assistant IA (RSA)",
+      "review": "Relire les suggestions de l’assistant IA",
+      "qa": "Contrôle qualité d’une section rédigée avec l’assistant IA",
+      "read": "Consulter les sources et passages cités par l’assistant IA",
+      "ingest": "Enregistrer une source pour l’assistant IA"
+    }
+  },
+  "entities": {
+    "ai_source_document": "Source de l’assistant IA"
   }
 }

@@ -165,7 +165,17 @@
     "ai_transfer_not_authorized": "Sending refused: transfer outside Québec not authorized.",
     "ai_token_cap_exceeded": "Token cap reached.",
     "ai_invalid_output": "Non-compliant model response: draft the section manually or regenerate it.",
-    "ai_provider_failure": "The model provider did not respond."
+    "ai_provider_failure": "The model provider did not respond.",
+    "ai_invalid_input": "Invalid data.",
+    "ai_invalid_cursor": "Invalid pagination cursor.",
+    "ai_invalid_hash": "Invalid SHA-256 fingerprint.",
+    "ai_no_page": "The source has no page.",
+    "ai_empty_pdf": "The PDF has no page.",
+    "ai_source_not_found": "Source not found.",
+    "ai_passage_not_found": "Passage not found.",
+    "ai_source_type_not_allowed": "This source type is not allowed for the AI assistant.",
+    "ai_passage_offsets_mismatch": "The passage offsets do not match its text.",
+    "ai_notice_labels_missing": "Notice labels are missing from the configuration."
   },
   "common": {
     "loading": "Loading…",
@@ -450,5 +460,17 @@
     "ai_tokens_max_per_report": "Token cap per report",
     "ai_tokens_max_per_month": "Monthly token cap",
     "ai_verifier_max_rejected_sentence_ratio": "Maximum share of rejected sentences before a section is drafted manually"
+  },
+  "permissions": {
+    "ai_draft": {
+      "request": "Request a draft from the AI assistant (ASR)",
+      "review": "Review the AI assistant’s suggestions",
+      "qa": "Quality check of a section drafted with the AI assistant",
+      "read": "View the sources and passages cited by the AI assistant",
+      "ingest": "Register a source for the AI assistant"
+    }
+  },
+  "entities": {
+    "ai_source_document": "AI assistant source"
   }
 }

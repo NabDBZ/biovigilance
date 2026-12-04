@@ -57,6 +57,8 @@ describe('IA-01 L1 : permissions, tâche et manifeste M2', () => {
       'm2.ai_draft.request',
       'm2.ai_draft.review',
       'm2.ai_draft.qa',
+      'm2.ai_draft.read',
+      'm2.ai_draft.ingest',
     ]);
     for (const p of ai.AI_DRAFT_PERMISSIONS) {
       expect(

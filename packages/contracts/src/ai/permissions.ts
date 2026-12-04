@@ -37,6 +37,13 @@ export const AI_DRAFT_PERMISSIONS = [
    * du lot L7.
    */
   perm('m2.ai_draft.qa', ['pv_head', 'medical_reviewer', 'qa']),
+  /**
+   * Lire les sources et passages enregistrés (visionneuse, IA-01 §6) : relecteurs des suggestions
+   * (`m2.ai_draft.review`) et assurance qualité.
+   */
+  perm('m2.ai_draft.read', ['pv_head', 'pv_specialist', 'medical_reviewer', 'qa']),
+  /** Enregistrer une source et ses passages (lot L3 ; appelé par le pipeline L4). */
+  perm('m2.ai_draft.ingest', ['pv_head', 'pv_specialist']),
 ] as const satisfies readonly M2PermissionDef[];
 
 /** Code d'une permission de la rédaction assistée. */

@@ -1,5 +1,13 @@
 # Journal des modifications — @biovigil/db
 
+## Non publié — [IA] IA-01 L3 sources et passages
+
+- `schema/ai.prisma` et migration `20261204110000_ia_03_ai_sources` : `ai_source_document`,
+  `ai_source_page` (écart : texte des pages pour la visionneuse), `ai_source_passage` ; liste
+  blanche des types et référence d'origine (CHECK), idempotence (`type`, `sha256`), ajout seulement
+  (déclencheurs), aucune PII.
+- `test/schema.test.ts` : admet le fichier `ai.prisma` et les migrations `<horodatage>_ia_<lot>_…`.
+
 ## Non publié — INT-FINAL
 
 - `seed/synthetic-cross` : nœuds de classement des documents générés par M2 (`PV-M2-*`), M3
