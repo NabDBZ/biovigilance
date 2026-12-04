@@ -176,8 +176,12 @@ export function textPassages(
   return lines.flatMap((line, i) => {
     if (skipFirst && i === 0) return [];
     const m = /^([A-Z][A-Z ]+):\s+(.+)$/.exec(line);
-    const label = m ? m[1]!.charAt(0) + m[1]!.slice(1).toLowerCase() : root;
-    return [{ page: 1, sectionPath: m ? [root, label] : [root], text: m ? m[2]! : line }];
+    const head = m?.[1];
+    const body = m?.[2];
+    if (head === undefined || body === undefined)
+      return [{ page: 1, sectionPath: [root], text: line }];
+    const label = head.charAt(0) + head.slice(1).toLowerCase();
+    return [{ page: 1, sectionPath: [root, label], text: body }];
   });
 }
 

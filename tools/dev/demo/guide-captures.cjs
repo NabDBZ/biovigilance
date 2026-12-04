@@ -367,9 +367,7 @@ function citationsOf(node, acc = []) {
 
 async function aiFlow() {
   const m2 = i18n(loc, 'm2');
-  const core = i18n(loc, 'core');
   const ar = m2.ai_review;
-  const viewerT = m2.ai_draft.sources.viewer;
   const markers = [i18n('fr', 'm2').ai_draft.to_justify, i18n('en', 'm2').ai_draft.to_justify];
   const filler =
     loc === 'fr'
