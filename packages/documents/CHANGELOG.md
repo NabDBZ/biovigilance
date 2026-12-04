@@ -2,6 +2,14 @@
 
 Versionnement sémantique ; propriété de M0.
 
+## Non publié — Correctif : paquet ZIP, format « original » (2026-12-04)
+
+- `PackageBuilder` lit le fichier déposé dans `version.sourceFileId` (téléversement par
+  `DocumentRepository.create`), puis `contentRef.fileId` en repli : un document téléversé ne
+  pouvait pas être exporté en `original`. Extension du nom tirée du type MIME à défaut de nom.
+- Fichier absent ou purgé : refus `NOT_FOUND` (`errors.package.original_missing`) avant toute
+  lecture ; contenu TipTap : `VALIDATION` (`errors.package.no_original`).
+
 ## Non publié — Correctif CI : couverture du paquet (2026-12-04)
 
 - Tests d'intégration dans le paquet sur une base PostgreSQL jetable (`TEST_DATABASE_URL`,

@@ -228,7 +228,7 @@ describe.skipIf(!hasDatabase)('REQ-M0-058 : garde de transfert et paquets ZIP (P
     });
   });
 
-  it('original déposé (contentRef du fichier) ; refus : PDF/A absent, chemin réservé ou en double, format, permission', async () => {
+  it('refus : original d’un contenu TipTap, PDF/A absent, chemin réservé ou en double, format, permission', async () => {
     const ctx = ctxOf(ids.writer!);
     const doc = await draftDoc('Refus');
     const v = doc.currentVersion.id;
@@ -240,9 +240,9 @@ describe.skipIf(!hasDatabase)('REQ-M0-058 : garde de transfert et paquets ZIP (P
     expect(await errorCodeOf(builder.buildPackage(ctx, { name: 'p', items: [one('pdfa')] }))).toBe(
       'INVALID_STATE',
     );
-    expect(
-      await errorCodeOf(builder.buildPackage(ctx, { name: 'p', items: [one('original')] })),
-    ).toBe('VALIDATION');
+    await expect(
+      builder.buildPackage(ctx, { name: 'p', items: [one('original')] }),
+    ).rejects.toMatchObject({ code: 'VALIDATION', i18nKey: 'errors.package.no_original' });
     await expect(
       builder.buildPackage(ctx, { name: 'p', items: [one('xml')] }),
     ).rejects.toMatchObject({ i18nKey: 'errors.package.format_unsupported' });
@@ -260,38 +260,86 @@ describe.skipIf(!hasDatabase)('REQ-M0-058 : garde de transfert et paquets ZIP (P
       'FORBIDDEN',
     );
     env.authz.reset();
+  });
 
-    // Version binaire : DOCX refusé ; original lu depuis la référence de contenu du fichier.
+  it('original d’un document réellement téléversé (sourceFileId) : octets et empreinte du dépôt ; DOCX refusé', async () => {
+    const ctx = ctxOf(ids.writer!);
+    const xml = new TextEncoder().encode('<ichicsr>message fictif</ichicsr>');
     const file = await env.store.put(ctx, {
-      bytes: new TextEncoder().encode('<xml>fictif</xml>'),
+      bytes: xml,
       mime: 'application/xml',
-      filename: 'f.xml',
+      filename: 'message.xml',
     });
     const bin = await env.repository.create(ctx, {
       type: 'report',
-      title: 'Binaire',
+      title: 'Message téléversé',
       module: 'm0',
       language: 'fr',
       classificationCode: NODE_CODE,
       source: { kind: 'upload', fileId: file.fileId },
     });
     const bv = bin.currentVersion.id;
+    const row = await env.prisma.documentVersion.findUniqueOrThrow({ where: { id: bv } });
+    expect(row).toMatchObject({
+      contentFormat: 'binary',
+      sourceFileId: file.fileId,
+      contentRef: null,
+    });
     expect(
       await errorCodeOf(
         builder.buildPackage(ctx, { name: 'p', items: [{ versionId: bv, format: 'docx' }] }),
       ),
     ).toBe('VALIDATION');
-    await env.prisma.documentVersion.update({
-      where: { id: bv },
-      data: { contentRef: { fileId: file.fileId, filename: 'message.xml' } },
-    });
     const out = await builder.buildPackage(ctx, {
       name: 'Original',
       items: [{ versionId: bv, format: 'original' }],
     });
-    expect(out.manifest.items[0]).toMatchObject({
-      path: `${bin.number}_v1.0.xml`,
-      sha256: file.sha256,
+    // Extension déduite du type MIME (le stockage ne conserve aucun nom de fichier).
+    expect(out.manifest.items).toEqual([
+      expect.objectContaining({ path: `${bin.number}_v1.0.xml`, sha256: file.sha256 }),
+    ]);
+    const stored = await env.store.get(ctx, out.fileId);
+    const chunks: Uint8Array[] = [];
+    const reader = stored.stream.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value as Uint8Array);
+    }
+    const zip = await JSZip.loadAsync(Buffer.concat(chunks));
+    const inZip = await zip.file(`${bin.number}_v1.0.xml`)!.async('uint8array');
+    expect(Buffer.from(inZip).equals(Buffer.from(xml))).toBe(true);
+  });
+
+  it('original dont le fichier n’existe plus (purgé) : refus NOT_FOUND explicite, aucun paquet', async () => {
+    const ctx = ctxOf(ids.writer!);
+    const file = await env.store.put(ctx, {
+      bytes: new TextEncoder().encode('%PDF-1.7 fictif'),
+      mime: 'application/pdf',
+      filename: 'f.pdf',
     });
+    const bin = await env.repository.create(ctx, {
+      type: 'report',
+      title: 'Fichier purgé',
+      module: 'm0',
+      language: 'fr',
+      classificationCode: NODE_CODE,
+      source: { kind: 'upload', fileId: file.fileId },
+    });
+    await env.prisma.$transaction((tx) =>
+      env.store.purge({ ...ctx, tx: tx as never }, file.fileId, 'Destruction fictive'),
+    );
+    const before = await env.prisma.fileObject.count();
+    await expect(
+      builder.buildPackage(ctx, {
+        name: 'p',
+        items: [{ versionId: bin.currentVersion.id, format: 'original' }],
+      }),
+    ).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+      i18nKey: 'errors.package.original_missing',
+      details: { versionId: bin.currentVersion.id },
+    });
+    expect(await env.prisma.fileObject.count()).toBe(before);
   });
 });

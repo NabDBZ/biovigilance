@@ -32,7 +32,11 @@ import {
 import type { PrismaClient } from '@prisma/client';
 import { parseTiptapContent } from '../repository/content.js';
 import { DOCUMENT_VERSION_ENTITY_TYPE } from '../repository/entity-types.js';
-import { documentAttributes, type DocumentRepository } from '../repository/repository.js';
+import {
+  documentAttributes,
+  renditionFormatOfMime,
+  type DocumentRepository,
+} from '../repository/repository.js';
 import type { MergeSnapshot } from '../render/docx/merge-values.js';
 import { renderDocx } from '../render/docx/render.js';
 
@@ -201,15 +205,30 @@ export class PackageBuilder {
         bytes = out.bytes;
         ext = 'docx';
       } else if (item.format === 'original') {
+        // Fichier déposé : `sourceFileId` de la version (téléversement), sinon référence de
+        // contenu `{ fileId, filename }` (versions antérieures).
         const ref = version.contentRef as { fileId?: unknown; filename?: unknown } | null;
-        if (version.contentFormat !== 'binary' || typeof ref?.fileId !== 'string') {
-          throw new BiovigilError('VALIDATION', 'errors.package.no_original');
+        const fileId =
+          version.sourceFileId ?? (typeof ref?.fileId === 'string' ? ref.fileId : undefined);
+        if (version.contentFormat !== 'binary' || !fileId) {
+          throw new BiovigilError('VALIDATION', 'errors.package.no_original', {
+            versionId: item.versionId,
+          });
         }
-        bytes = await readAll((await this.deps.store.get(ctx, ref.fileId as UUID)).stream);
+        const file = await repo.prisma.fileObject.findUnique({
+          where: { id: fileId },
+          select: { mime: true, purgedAt: true },
+        });
+        if (!file || file.purgedAt) {
+          throw new BiovigilError('NOT_FOUND', 'errors.package.original_missing', {
+            versionId: item.versionId,
+          });
+        }
+        bytes = await readAll((await this.deps.store.get(ctx, fileId as UUID)).stream);
         ext =
-          typeof ref.filename === 'string' && ref.filename.includes('.')
+          typeof ref?.filename === 'string' && ref.filename.includes('.')
             ? (ref.filename.split('.').pop() ?? 'bin')
-            : 'bin';
+            : (renditionFormatOfMime(file.mime) ?? 'bin');
       } else {
         throw new BiovigilError('VALIDATION', 'errors.package.format_unsupported', {
           format: item.format,
