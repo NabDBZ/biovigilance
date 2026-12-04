@@ -34,7 +34,7 @@ demande de changement (deux personnes), **sauf** l'indicateur.
 | OQ-IA-03 | Liste blanche, PII (003, 004) | Cas N1, N2, N5 | Refus avant tout appel ; aucun texte journalisé | Auto `outbound-guard.test.ts`, `pii-detector.test.ts`, `redaction-assistee` |
 | OQ-IA-04 | Sources décochées (005) | Cas N6 | Aucun passage de la source décochée envoyé | Auto `redaction-assistee`, `m2-ai-review.spec.ts` |
 | OQ-IA-05 | Chiffres et citations (006, 007) | Cas N3, N4 ; seuil 20 % | Rejets motivés ; section « à rédiger manuellement » au-delà du seuil | Auto `verifier.test.ts`, `drafting.service.test.ts` |
-| OQ-IA-06 | Suggestions, statuts, QA, barrière, mention (008 à 012) | Parcours complet | Relue puis QA par deux personnes ; barrière levée ; mention au manifeste | Auto `redaction-assistee`, `ai-review-gate.test.ts`, `m2-ai-review.spec.ts` |
+| OQ-IA-06 | Suggestions, statuts, QA, barrière, mention (008 à 012) | Parcours complet | Relue puis QA par deux personnes ; barrière levée ; mention à l'enregistrement de chaque signature (marquée `reasonRecordOnly`) et à l'audit, absente du DOCX et du PDF/A (QO-IA-07) | Auto `redaction-assistee`, `ai-review-gate.test.ts`, `esign.db.test.ts`, `pdf.test.ts`, `bibliography.test.ts`, `m2-ai-review.spec.ts` |
 | OQ-IA-07 | Visionneuse et intégrité (013, 014) | Ouvrir une citation de monographie ; altérer l'empreinte | Page 9, surlignage, fil, « Extrait vérifié » ; sinon « Source modifiée » | Auto `ai-sources-viewer.spec.ts`, `ai-sources-model.test.ts` |
 | OQ-IA-08 | Audit (015) | Parcours complet | Audit de chaque étape, sans texte de passage ni de sortie | Auto `drafting.service.test.ts`, `review.service.test.ts` |
 | OQ-IA-09 | Rendu final (016) | Rendre le DOCX | Seuls les articles en `(n)` ; aucun attribut interne | Auto `bibliography.test.ts`, `redaction-assistee` |
@@ -68,8 +68,8 @@ local : `pnpm dev:all`, étape de démonstration « IA »). Deux personnes : un 
 | PQ-02 | Mesures sur le brouillon | **100 %** des citations des phrases acceptées vérifiées mot pour mot (bloquant) ; **0** chiffre hors instantané (bloquant) ; taux de rejet par section < 20 % (suivi) ; temps total et par section consignés | Audit `ai_draft.section_recorded`, vue de l'exécution |
 | PQ-03 | Relire : ouvrir **chaque** citation, accepter/refuser/modifier | Page et passage surlignés ; « Extrait vérifié » ; taux d'acceptation, de modification et de refus consigné (suivi, non bloquant) ; couverture des sections attendues (`expected`) | Captures, tableau |
 | PQ-04 | Relue puis QA par une autre personne ; tentative de QA par le relecteur | Refus de la QA au relecteur ; QA acceptée à la seconde personne ; barrière levée | Captures, audit |
-| PQ-05 | Mise en revue et signatures `authored`, `reviewed`, `approved` | Mention « Rédaction assistée par IA : oui, modèle X, consignes Y » au manifeste et sur la page de signatures du PDF/A ; l'IA n'apparaît comme signataire nulle part | PDF/A, audit |
-| PQ-06 | Rendu final | Seules les citations d'articles en `(n)`, annexe 7 Vancouver cohérente | DOCX/PDF/A |
+| PQ-05 | Mise en revue et signatures `authored`, `reviewed`, `approved` | Mention « Rédaction assistée par IA : oui, modèle X, consignes Y » à l'enregistrement de chaque signature (audit, encadré « Mention aux signatures ») et **absente** de la page de signatures et de tout le PDF/A remis (QO-IA-07) ; l'IA n'apparaît comme signataire nulle part | PDF/A, audit, capture de l'encadré |
+| PQ-06 | Rendu final | Seules les citations d'articles en `(n)`, annexe 7 Vancouver cohérente ; aucune trace de l'IA (auteur « Assistant IA », mention, modèle, consignes) dans le texte, les propriétés, les en-têtes et pieds | DOCX/PDF/A |
 | PQ-07 | Piste d'audit | Modèle, version des consignes, jetons, durées, rejets ; **aucun texte** de passage ni de sortie | Extrait d'audit |
 | PQ-08 | Repli | Interrupteur `AI_DRAFTING_KILL_SWITCH=true` | Génération refusée immédiatement ; RSA rédigeable à la main | Capture |
 

@@ -602,8 +602,16 @@ rédaction**.
 1. Les signatures **rédigé**, **revu** et **approuvé** se font comme pour tout rapport (§4.4) : ce
    sont **des personnes** qui signent.
 2. Chaque signature d'un rapport rédigé avec l'assistant porte la mention **« Rédaction assistée par
-   IA : oui, modèle …, consignes … »** au manifeste de signature et sur la page de signatures du PDF/A.
-   L'encadré **Mention aux signatures** l'affiche à l'avance.
+   IA : oui, modèle …, consignes … »** au manifeste de signature : elle est enregistrée avec la
+   signature, de façon indissociable.
+3. **Où la voir.** La mention reste **dans BioVigil** : l'encadré **Mention aux signatures** de la
+   fiche du rapport l'affiche à l'avance (capture ci-dessous), et la **piste d'audit** (§14.1) la
+   conserve avec chaque événement de signature.
+4. **Elle n'est pas dans le rapport final.** Le rapport vérifié, corrigé et validé remis à Santé
+   Canada (DOCX et PDF/A, page de signatures comprise) ne contient **ni** cette mention, **ni** le
+   nom « Assistant IA », **ni** le modèle ou la version des consignes (décision du 2026-12-04). La
+   page de signatures du PDF/A affiche, pour chaque signataire, le nom, la signification, la date et
+   l'identifiant de signature, comme pour tout document.
 
 ![Mention aux signatures](../captures/fr/141-ia-mention-signatures.png)
 
@@ -1113,7 +1121,7 @@ humaine** et procès-verbal de transfert.
 | **MDN** | Accusé de réception technique d'un message AS2 |
 | **MedDRA** | Dictionnaire médical de codage des effets indésirables (fictif en développement) |
 | **MFA** | Authentification multifacteur |
-| **Mention aux signatures** | « Rédaction assistée par IA : oui, modèle …, consignes … », portée par chaque signature d'un RSA rédigé avec l'assistant (§6.5) |
+| **Mention aux signatures** | « Rédaction assistée par IA : oui, modèle …, consignes … », enregistrée avec chaque signature d'un RSA rédigé avec l'assistant ; visible dans BioVigil seulement, jamais dans le rapport remis (§6.5) |
 | **PDF/A** | Format PDF d'archivage à long terme |
 | **PGR** | Plan de gestion des risques |
 | **PII** | Renseignements personnels (_Personally Identifiable Information_) |

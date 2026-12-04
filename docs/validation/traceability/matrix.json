@@ -8,7 +8,7 @@
   "specs": [
     {
       "path": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "gitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "gitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "module": "ia",
       "inScope": true,
       "requirements": 18
@@ -233,7 +233,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §0, §5.1, §10 (L0)",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -339,7 +339,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §1, §10 (L1)",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -391,7 +391,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §3, §5.1, §8",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -449,7 +449,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §5.1, §8",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -513,7 +513,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §1 étape 2",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -559,7 +559,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §0 principe 2, §2, §5.3",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -611,7 +611,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §0 principe 3, §5.3",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -658,6 +658,12 @@
           "result": "not_run"
         },
         {
+          "key": "tools/dev/test/ai-demo.test.ts::it::REQ-IA-007 REQ-IA-013 chaque passage de la monographie est une sous-chaîne exacte de sa page (page-text-v1)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-007 REQ-IA-017 auto-hébergé (fetch simulé) : requête authentifiée, citation inventée rejetée",
           "type": "unit",
           "executable": true,
@@ -675,7 +681,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §0 principe 1, §5.3, §7",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -735,11 +741,11 @@
       "status": "confirmed",
       "statusRaw": "exigence interne",
       "inScope": true,
-      "basis": "Annexe 11 §4 ; QO-IA-10",
+      "basis": "Annexe 11 §4 ; QO-IA-10 (fermée 2026-12-04)",
       "timing": null,
       "sourceUrl": "IA-01 §7",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -809,7 +815,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §7",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -873,7 +879,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §7",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -933,11 +939,11 @@
       "status": "confirmed",
       "statusRaw": "exigence interne",
       "inScope": true,
-      "basis": "Partie 11 §11.50 ; QO-IA-07",
+      "basis": "Partie 11 §11.50 ; QO-IA-07 (fermée 2026-12-04)",
       "timing": null,
       "sourceUrl": "IA-01 §7",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -972,6 +978,18 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-012 @REQ-IA-016 Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Relue puis QA faite par deux personnes différentes, barrière levée, mention IA",
           "type": "acceptance",
           "executable": false,
@@ -980,6 +998,24 @@
         {
           "key": "apps/web/tests/e2e/m2/m2-ai-review.spec.ts::test::REQ-IA-005 REQ-IA-008 REQ-IA-009 REQ-IA-010 REQ-IA-011 REQ-IA-012 REQ-IA-013 REQ-IA-014 IA-01 L7/L8 : brouillon de l’assistant, Relue puis QA faite par deux personnes, mise en revue possible",
           "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/bibliography.test.ts::describe::REQ-IA-012 REQ-IA-016 (QO-IA-07) : aucune trace de l’IA dans le rapport final",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/render-pdf/pdf.test.ts::it::REQ-IA-012 (QO-IA-07) : une raison réservée à l’enregistrement n’est jamais rendue (FR/EN)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/esign/test/esign.db.test.ts::it::@REQ-IA-012 raison réservée à l’enregistrement (QO-IA-07) : stockée, auditée, figée",
+          "type": "unit",
           "executable": true,
           "result": "not_run"
         }
@@ -995,7 +1031,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §6",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -1046,6 +1082,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "tools/dev/test/ai-demo.test.ts::it::REQ-IA-007 REQ-IA-013 chaque passage de la monographie est une sous-chaîne exacte de sa page (page-text-v1)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -1059,7 +1101,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §5.2, §6",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -1129,7 +1171,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §7",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -1205,10 +1247,16 @@
       "timing": null,
       "sourceUrl": "IA-01 §2, §5.3",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
+        {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-012 @REQ-IA-016 Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+          "type": "acceptance",
+          "executable": true,
+          "result": "not_run"
+        },
         {
           "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-016 Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
           "type": "acceptance",
@@ -1216,9 +1264,21 @@
           "result": "not_run"
         },
         {
+          "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+          "type": "acceptance",
+          "executable": false,
+          "result": "not_run"
+        },
+        {
           "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/editor/bibliography.test.ts::describe::REQ-IA-012 REQ-IA-016 (QO-IA-07) : aucune trace de l’IA dans le rapport final",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         },
         {
@@ -1251,7 +1311,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §4.2, §10 (L9)",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -1327,7 +1387,7 @@
       "timing": null,
       "sourceUrl": "IA-01 §1 étape 5, §7",
       "specPath": "docs/specs/ia/IA-01_redaction_assistee_RSA.md",
-      "specGitBlob": "5ce5df7426b6591d429eb1a764e5c6008601e475",
+      "specGitBlob": "6f351e15a756e2abb151fac41c4b2aaf261549b6",
       "coverage": "covered",
       "derogation": null,
       "tests": [
@@ -2724,7 +2784,25 @@
           "result": "not_run"
         },
         {
+          "key": "packages/documents/test/lifecycle/lifecycle.db.test.ts::describe::REQ-M0-027 REQ-M0-030 : cycle de vie et signatures (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/lifecycle/lifecycle.db.test.ts::it::REQ-M0-027 : signature apposée — hachage différent, signataire différent, signature inconnue ou invalidée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/lifecycle/state-machine.test.ts::describe::REQ-M0-027 : hachage canonique et échéance des étapes",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/repository/repository.db.test.ts::it::REQ-M0-027 : version signée immuable en base (déclencheur), nouvelle version mineure puis majeure depuis la version en vigueur",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -2850,6 +2928,18 @@
           "result": "not_run"
         },
         {
+          "key": "packages/documents/test/lifecycle/lifecycle.db.test.ts::describe::REQ-M0-027 REQ-M0-030 : cycle de vie et signatures (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/lifecycle/lifecycle.db.test.ts::it::REQ-M0-030 : rejet motivé par le réviseur — retour au brouillon, signatures invalidées, étape refusée",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
           "type": "unit",
           "executable": true,
@@ -2933,6 +3023,12 @@
         },
         {
           "key": "packages/documents/test/render-pdf/pdf.test.ts::describe::REQ-M0-047 REQ-M0-031 : conversion réelle par LibreOffice local",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/render-pdf/rendition.db.test.ts::describe::REQ-M0-031 REQ-M0-047 : rendu final PDF/A et exports (PostgreSQL)",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -3126,6 +3222,18 @@
           "result": "not_run"
         },
         {
+          "key": "packages/documents/test/repository/repository.db.test.ts::describe::REQ-M0-033 REQ-M0-041 REQ-M0-042 : dépôt documentaire (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/repository/repository.db.test.ts::it::REQ-M0-033 : gabarits de M0 créés en brouillon (FR et EN, plan du catalogue) ; un gabarit signé sert de source",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/templates/core-templates.test.ts::it::REQ-M0-033 : 10 gabarits FR et EN, valides, rendus en DOCX ; la SOP porte l’historique des révisions",
           "type": "unit",
           "executable": true,
@@ -3240,6 +3348,12 @@
           "result": "not_run"
         },
         {
+          "key": "packages/documents/test/import/import-service.db.test.ts::describe::REQ-M0-036 REQ-M0-038 REQ-M0-039 REQ-M0-060 : import (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-036 : ZIP sûr — traversée de chemin et bombe refusées, entrées valides extraites",
           "type": "unit",
           "executable": true,
@@ -3320,6 +3434,12 @@
           "result": "not_run"
         },
         {
+          "key": "packages/documents/test/import/import-service.db.test.ts::describe::REQ-M0-036 REQ-M0-038 REQ-M0-039 REQ-M0-060 : import (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
           "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-038 : OCR d’un PDF numérisé (doublure), langue détectée",
           "type": "unit",
           "executable": true,
@@ -3356,6 +3476,12 @@
         {
           "key": "apps/web/tests/e2e/imports.spec.ts::test::@REQ-M0-039 @REQ-M0-050 lot : dépôt, revue (confirmer, exclure), clôture et procès-verbal",
           "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/import/import-service.db.test.ts::describe::REQ-M0-036 REQ-M0-038 REQ-M0-039 REQ-M0-060 : import (PostgreSQL)",
+          "type": "unit",
           "executable": true,
           "result": "not_run"
         }
@@ -3444,6 +3570,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/repository/repository.db.test.ts::describe::REQ-M0-033 REQ-M0-041 REQ-M0-042 : dépôt documentaire (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -3477,6 +3609,12 @@
           "key": "apps/api/tests/acceptance/m0/conservation.feature::Scénario: Destruction refusée avant l'échéance",
           "type": "acceptance",
           "executable": false,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/repository/repository.db.test.ts::describe::REQ-M0-033 REQ-M0-041 REQ-M0-042 : dépôt documentaire (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
           "result": "not_run"
         }
       ]
@@ -3690,6 +3828,12 @@
           "type": "unit",
           "executable": true,
           "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/render-pdf/rendition.db.test.ts::describe::REQ-M0-031 REQ-M0-047 : rendu final PDF/A et exports (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -3752,6 +3896,18 @@
         {
           "key": "apps/web/tests/e2e/retention.spec.ts::test::@REQ-M0-048 règles exportables, gel juridique, demande de destruction",
           "type": "e2e",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/retention/retention.db.test.ts::describe::REQ-M0-048 REQ-M0-061 : gels et destruction (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/retention/retention.db.test.ts::describe::disposalEligibility (REQ-M0-048)",
+          "type": "unit",
           "executable": true,
           "result": "not_run"
         }
@@ -4057,6 +4213,12 @@
           "type": "acceptance",
           "executable": false,
           "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/package/package.db.test.ts::describe::REQ-M0-058 : garde de transfert et paquets ZIP (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
         }
       ]
     },
@@ -4152,6 +4314,18 @@
         },
         {
           "key": "packages/config/test/telemetry.test.ts::it::REQ-M0-060 : canari PII — aucune valeur sensible dans les journaux",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/import/import-service.db.test.ts::describe::REQ-M0-036 REQ-M0-038 REQ-M0-039 REQ-M0-060 : import (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/import/import-service.db.test.ts::it::REQ-M0-060 : confirmation — document importé, texte indexé après confirmation ; PII → restricted_pii exigé",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -4270,6 +4444,18 @@
         },
         {
           "key": "packages/documents/src/storage/__tests__/object-store.test.ts::it::REQ-M0-061 : chiffre par la clé de l’entité ; pas d’URL directe ; illisible après destruction de la clé",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/retention/retention.db.test.ts::describe::REQ-M0-048 REQ-M0-061 : gels et destruction (PostgreSQL)",
+          "type": "unit",
+          "executable": true,
+          "result": "not_run"
+        },
+        {
+          "key": "packages/documents/test/retention/retention.db.test.ts::it::REQ-M0-061 : demande, double approbation signée (AQ, demandeur exclu), exécution, certificat",
           "type": "unit",
           "executable": true,
           "result": "not_run"
@@ -20806,6 +20992,15 @@
       "reqCodes": ["REQ-IA-009", "REQ-IA-010", "REQ-IA-011", "REQ-IA-012"]
     },
     {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-012 @REQ-IA-016 Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+      "type": "acceptance",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts",
+      "title": "@REQ-IA-012 @REQ-IA-016 Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+      "reqCodes": ["REQ-IA-012", "REQ-IA-016"]
+    },
+    {
       "key": "apps/api/tests/acceptance/ia/redaction-assistee.acceptance.test.ts::it::@REQ-IA-016 Scénario: Le rendu final ne garde que les citations d'articles, numérotées comme l'annexe 7",
       "type": "acceptance",
       "executable": true,
@@ -20840,6 +21035,15 @@
       "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
       "title": "Scénario: L'assistant est désactivé par défaut et réservé aux personnes autorisées",
       "reqCodes": ["REQ-IA-001", "REQ-IA-002"]
+    },
+    {
+      "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+      "type": "acceptance",
+      "executable": false,
+      "result": "not_run",
+      "filePath": "apps/api/tests/acceptance/ia/redaction-assistee.feature",
+      "title": "Scénario: La mention IA reste dans BioVigil et n'est pas dans le rapport remis à Santé Canada",
+      "reqCodes": ["REQ-IA-012", "REQ-IA-016"]
     },
     {
       "key": "apps/api/tests/acceptance/ia/redaction-assistee.feature::Scénario: Le brouillon arrive en suggestions citées mot pour mot",
@@ -28889,6 +29093,15 @@
       "reqCodes": ["REQ-IA-018"]
     },
     {
+      "key": "packages/documents/test/editor/bibliography.test.ts::describe::REQ-IA-012 REQ-IA-016 (QO-IA-07) : aucune trace de l’IA dans le rapport final",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/editor/bibliography.test.ts",
+      "title": "REQ-IA-012 REQ-IA-016 (QO-IA-07) : aucune trace de l’IA dans le rapport final",
+      "reqCodes": ["REQ-IA-012", "REQ-IA-016"]
+    },
+    {
       "key": "packages/documents/test/editor/bibliography.test.ts::it::REQ-IA-016 décision 2026-12-04 : seules les citations d’articles sortent, en `(n)` ; les autres sont omises sans espace ni ponctuation orpheline",
       "type": "unit",
       "executable": true,
@@ -28952,6 +29165,24 @@
       "reqCodes": ["REQ-M0-017"]
     },
     {
+      "key": "packages/documents/test/import/import-service.db.test.ts::describe::REQ-M0-036 REQ-M0-038 REQ-M0-039 REQ-M0-060 : import (PostgreSQL)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/import/import-service.db.test.ts",
+      "title": "REQ-M0-036 REQ-M0-038 REQ-M0-039 REQ-M0-060 : import (PostgreSQL)",
+      "reqCodes": ["REQ-M0-036", "REQ-M0-038", "REQ-M0-039", "REQ-M0-060"]
+    },
+    {
+      "key": "packages/documents/test/import/import-service.db.test.ts::it::REQ-M0-060 : confirmation — document importé, texte indexé après confirmation ; PII → restricted_pii exigé",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/import/import-service.db.test.ts",
+      "title": "REQ-M0-060 : confirmation — document importé, texte indexé après confirmation ; PII → restricted_pii exigé",
+      "reqCodes": ["REQ-M0-060"]
+    },
+    {
       "key": "packages/documents/test/import/import.test.ts::it::REQ-M0-036 : ZIP sûr — traversée de chemin et bombe refusées, entrées valides extraites",
       "type": "unit",
       "executable": true,
@@ -28986,6 +29217,33 @@
       "filePath": "packages/documents/test/lifecycle/ai-draft-review-gate.test.ts",
       "title": "REQ-IA-008 REQ-M0-025 : refusée tant qu’une suggestion IA n’est pas acceptée ou refusée",
       "reqCodes": ["REQ-IA-008", "REQ-M0-025"]
+    },
+    {
+      "key": "packages/documents/test/lifecycle/lifecycle.db.test.ts::describe::REQ-M0-027 REQ-M0-030 : cycle de vie et signatures (PostgreSQL)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/lifecycle/lifecycle.db.test.ts",
+      "title": "REQ-M0-027 REQ-M0-030 : cycle de vie et signatures (PostgreSQL)",
+      "reqCodes": ["REQ-M0-027", "REQ-M0-030"]
+    },
+    {
+      "key": "packages/documents/test/lifecycle/lifecycle.db.test.ts::it::REQ-M0-027 : signature apposée — hachage différent, signataire différent, signature inconnue ou invalidée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/lifecycle/lifecycle.db.test.ts",
+      "title": "REQ-M0-027 : signature apposée — hachage différent, signataire différent, signature inconnue ou invalidée",
+      "reqCodes": ["REQ-M0-027"]
+    },
+    {
+      "key": "packages/documents/test/lifecycle/lifecycle.db.test.ts::it::REQ-M0-030 : rejet motivé par le réviseur — retour au brouillon, signatures invalidées, étape refusée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/lifecycle/lifecycle.db.test.ts",
+      "title": "REQ-M0-030 : rejet motivé par le réviseur — retour au brouillon, signatures invalidées, étape refusée",
+      "reqCodes": ["REQ-M0-030"]
     },
     {
       "key": "packages/documents/test/lifecycle/service-get-version.test.ts::describe::REQ-M0-030 : DocumentService.getVersion (DECISIONS_2026-11-29b)",
@@ -29033,6 +29291,15 @@
       "reqCodes": ["REQ-M0-060"]
     },
     {
+      "key": "packages/documents/test/package/package.db.test.ts::describe::REQ-M0-058 : garde de transfert et paquets ZIP (PostgreSQL)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/package/package.db.test.ts",
+      "title": "REQ-M0-058 : garde de transfert et paquets ZIP (PostgreSQL)",
+      "reqCodes": ["REQ-M0-058"]
+    },
+    {
       "key": "packages/documents/test/render-pdf/pdf.test.ts::describe::REQ-M0-031 : page de signatures (manifestation)",
       "type": "unit",
       "executable": true,
@@ -29048,6 +29315,24 @@
       "result": "not_run",
       "filePath": "packages/documents/test/render-pdf/pdf.test.ts",
       "title": "REQ-M0-047 REQ-M0-031 : conversion réelle par LibreOffice local",
+      "reqCodes": ["REQ-M0-031", "REQ-M0-047"]
+    },
+    {
+      "key": "packages/documents/test/render-pdf/pdf.test.ts::it::REQ-IA-012 (QO-IA-07) : une raison réservée à l’enregistrement n’est jamais rendue (FR/EN)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/render-pdf/pdf.test.ts",
+      "title": "REQ-IA-012 (QO-IA-07) : une raison réservée à l’enregistrement n’est jamais rendue (FR/EN)",
+      "reqCodes": ["REQ-IA-012"]
+    },
+    {
+      "key": "packages/documents/test/render-pdf/rendition.db.test.ts::describe::REQ-M0-031 REQ-M0-047 : rendu final PDF/A et exports (PostgreSQL)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/render-pdf/rendition.db.test.ts",
+      "title": "REQ-M0-031 REQ-M0-047 : rendu final PDF/A et exports (PostgreSQL)",
       "reqCodes": ["REQ-M0-031", "REQ-M0-047"]
     },
     {
@@ -29103,6 +29388,60 @@
       "filePath": "packages/documents/test/repository/policies.test.ts",
       "title": "plans de signatures (REQ-M0-033)",
       "reqCodes": ["REQ-M0-033"]
+    },
+    {
+      "key": "packages/documents/test/repository/repository.db.test.ts::describe::REQ-M0-033 REQ-M0-041 REQ-M0-042 : dépôt documentaire (PostgreSQL)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/repository/repository.db.test.ts",
+      "title": "REQ-M0-033 REQ-M0-041 REQ-M0-042 : dépôt documentaire (PostgreSQL)",
+      "reqCodes": ["REQ-M0-033", "REQ-M0-041", "REQ-M0-042"]
+    },
+    {
+      "key": "packages/documents/test/repository/repository.db.test.ts::it::REQ-M0-027 : version signée immuable en base (déclencheur), nouvelle version mineure puis majeure depuis la version en vigueur",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/repository/repository.db.test.ts",
+      "title": "REQ-M0-027 : version signée immuable en base (déclencheur), nouvelle version mineure puis majeure depuis la version en vigueur",
+      "reqCodes": ["REQ-M0-027"]
+    },
+    {
+      "key": "packages/documents/test/repository/repository.db.test.ts::it::REQ-M0-033 : gabarits de M0 créés en brouillon (FR et EN, plan du catalogue) ; un gabarit signé sert de source",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/repository/repository.db.test.ts",
+      "title": "REQ-M0-033 : gabarits de M0 créés en brouillon (FR et EN, plan du catalogue) ; un gabarit signé sert de source",
+      "reqCodes": ["REQ-M0-033"]
+    },
+    {
+      "key": "packages/documents/test/retention/retention.db.test.ts::describe::REQ-M0-048 REQ-M0-061 : gels et destruction (PostgreSQL)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/retention/retention.db.test.ts",
+      "title": "REQ-M0-048 REQ-M0-061 : gels et destruction (PostgreSQL)",
+      "reqCodes": ["REQ-M0-048", "REQ-M0-061"]
+    },
+    {
+      "key": "packages/documents/test/retention/retention.db.test.ts::describe::disposalEligibility (REQ-M0-048)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/retention/retention.db.test.ts",
+      "title": "disposalEligibility (REQ-M0-048)",
+      "reqCodes": ["REQ-M0-048"]
+    },
+    {
+      "key": "packages/documents/test/retention/retention.db.test.ts::it::REQ-M0-061 : demande, double approbation signée (AQ, demandeur exclu), exécution, certificat",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/documents/test/retention/retention.db.test.ts",
+      "title": "REQ-M0-061 : demande, double approbation signée (AQ, demandeur exclu), exécution, certificat",
+      "reqCodes": ["REQ-M0-061"]
     },
     {
       "key": "packages/documents/test/templates/core-templates.test.ts::it::REQ-M0-033 : 10 gabarits FR et EN, valides, rendus en DOCX ; la SOP porte l’historique des révisions",
@@ -29319,6 +29658,15 @@
       "filePath": "packages/e2b/test/validation.test.ts",
       "title": "REQ-M1-038 : les instances de référence ICH (Appendix I(D)) sont acceptées",
       "reqCodes": ["REQ-M1-038"]
+    },
+    {
+      "key": "packages/esign/test/esign.db.test.ts::it::@REQ-IA-012 raison réservée à l’enregistrement (QO-IA-07) : stockée, auditée, figée",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "packages/esign/test/esign.db.test.ts",
+      "title": "@REQ-IA-012 raison réservée à l’enregistrement (QO-IA-07) : stockée, auditée, figée",
+      "reqCodes": ["REQ-IA-012"]
     },
     {
       "key": "packages/esign/test/esign.db.test.ts::it::@REQ-M0-013 @REQ-M0-016 compte de service, « pour le compte de » et admin système : ne signent jamais",
@@ -30172,6 +30520,15 @@
       "filePath": "tools/dev/e2e/documents-real-api.spec.ts",
       "title": "REQ-M0-013 REQ-M0-025 : bibliothèque, fiche et éditeur sur l’API réelle",
       "reqCodes": ["REQ-M0-013", "REQ-M0-025"]
+    },
+    {
+      "key": "tools/dev/test/ai-demo.test.ts::it::REQ-IA-007 REQ-IA-013 chaque passage de la monographie est une sous-chaîne exacte de sa page (page-text-v1)",
+      "type": "unit",
+      "executable": true,
+      "result": "not_run",
+      "filePath": "tools/dev/test/ai-demo.test.ts",
+      "title": "REQ-IA-007 REQ-IA-013 chaque passage de la monographie est une sous-chaîne exacte de sa page (page-text-v1)",
+      "reqCodes": ["REQ-IA-007", "REQ-IA-013"]
     },
     {
       "key": "tools/dev/test/ai-smoke.test.ts::it::REQ-IA-001 REQ-IA-017 registre vide (valeurs prudentes) : refus, indicateur désactivé",

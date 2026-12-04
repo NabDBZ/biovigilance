@@ -353,14 +353,16 @@ Sur l'environnement de validation, avec les données synthétiques (`pnpm dev:al
 - **Questions ouvertes à fermer** (`docs/specs/annexes/QUESTIONS_OUVERTES.md`) :
   QO-IA-01 (fiche du modèle : pour l'auto-hébergement, licence et capacités du modèle choisi),
   QO-IA-02 (conformité, EFVP), QO-IA-03 (résumés de cas publiés = PII), QO-IA-04 (source de la
-  monographie), QO-IA-05 (sources québécoises), QO-IA-06 (seuil de rejet), QO-IA-07 (mention IA),
-  QO-IA-08 (plafonds), QO-IA-09 (DDD), QO-IA-10 (liste QA), QO-IA-11 (modèle, serveur et point de
-  terminaison auto-hébergés).
+  monographie), QO-IA-05 (sources québécoises), QO-IA-06 (seuil de rejet), QO-IA-08 (plafonds),
+  QO-IA-09 (DDD), QO-IA-11 (modèle, serveur et point de terminaison auto-hébergés). Fermées le
+  2026-12-04 : QO-IA-07 (la mention IA reste dans BioVigil, jamais dans le rapport remis à Santé
+  Canada) et QO-IA-10 (liste de contrôle QA du §7 acceptée telle quelle).
 - **Requalification M7** à **chaque** changement de modèle, de poids (révision), de quantification,
   de serveur d'inférence (version), de paramètres de génération ou de **consignes** (nouvelle
   version `asr-hc-v<n>`). Les versions sont **figées** : nom du modèle au registre, révision des
   poids et version du serveur consignées dans le dossier OQ/PQ, image ou paquet du serveur épinglé.
-  Le manifeste de signature mentionne le modèle et la version des consignes (IA-01 §7).
+  Le manifeste de signature mentionne le modèle et la version des consignes (IA-01 §7) ; cette
+  mention reste à l'enregistrement de signature et n'est pas imprimée dans le rapport (QO-IA-07).
 
 ## 9. Exploitation
 
