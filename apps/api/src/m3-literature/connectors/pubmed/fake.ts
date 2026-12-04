@@ -15,6 +15,11 @@ export interface FakePubmedRecord {
   abstract?: string;
   authors: { last: string; fore?: string; affiliation?: string; collective?: string }[];
   journal?: string;
+  /** Abréviation NLM (`ISOAbbreviation`), volume, numéro et pages (`MedlinePgn`). */
+  journalAbbrev?: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
   pubYear?: number;
   pubDate?: string;
   doi?: string;
@@ -47,9 +52,9 @@ export function toPubmedXml(records: readonly FakePubmedRecord[]): string {
       .join('');
     return `<PubmedArticle><MedlineCitation><PMID Version="1">${r.pmid}</PMID><Article><Journal><Title>${esc(
       r.journal ?? 'Synthetic Journal',
-    )}</Title><JournalIssue><PubDate>${r.pubDate ? `<MedlineDate>${esc(r.pubDate)}</MedlineDate>` : `<Year>${r.pubYear ?? y}</Year>`}</PubDate></JournalIssue></Journal><ArticleTitle>${esc(
+    )}</Title>${r.journalAbbrev ? `<ISOAbbreviation>${esc(r.journalAbbrev)}</ISOAbbreviation>` : ''}<JournalIssue>${r.volume ? `<Volume>${esc(r.volume)}</Volume>` : ''}${r.issue ? `<Issue>${esc(r.issue)}</Issue>` : ''}<PubDate>${r.pubDate ? `<MedlineDate>${esc(r.pubDate)}</MedlineDate>` : `<Year>${r.pubYear ?? y}</Year>`}</PubDate></JournalIssue></Journal><ArticleTitle>${esc(
       r.title,
-    )}</ArticleTitle>${r.abstract ? `<Abstract><AbstractText>${esc(r.abstract)}</AbstractText></Abstract>` : ''}<AuthorList>${authors}</AuthorList><Language>${
+    )}</ArticleTitle>${r.pages ? `<Pagination><MedlinePgn>${esc(r.pages)}</MedlinePgn></Pagination>` : ''}${r.abstract ? `<Abstract><AbstractText>${esc(r.abstract)}</AbstractText></Abstract>` : ''}<AuthorList>${authors}</AuthorList><Language>${
       r.language ?? 'eng'
     }</Language><PublicationTypeList>${types}</PublicationTypeList></Article></MedlineCitation><PubmedData><History><PubMedPubDate PubStatus="entrez"><Year>${y}</Year><Month>${m}</Month><Day>${d}</Day></PubMedPubDate></History><ArticleIdList><ArticleId IdType="pubmed">${r.pmid}</ArticleId>${
       r.doi ? `<ArticleId IdType="doi">${esc(r.doi)}</ArticleId>` : ''

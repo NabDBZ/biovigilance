@@ -1,5 +1,18 @@
 # Journal des modifications — M3 (veille bibliographique, `apps/api/src/m3-literature`)
 
+## [M3-17] Métadonnées bibliographiques PubMed — 2026-12-04
+
+Demande `docs/contract-requests/2026-12-04-ia-l5-metadonnees-bibliographiques.md` (intégration M0).
+
+### Ajouté
+
+- Analyseur PubMed : `journalAbbrev` (`ISOAbbreviation`, sinon `MedlineTA`), `volume`, `issue`,
+  `pages` (`MedlinePgn`, sinon `StartPage`-`EndPage`) ; doublure `toPubmedXml` et fichier fixe
+  synthétique enrichis.
+- `m3_article` : colonnes nulles `journal_abbrev`, `volume`, `issue`, `pages` (migration
+  `20261204140000_m3_17_article_bibliographic`) ; renseignées à la création, complétées sans
+  écrasement au dédoublonnage (avant/après audités).
+
 ## [M3-MOUNT] Montage réel dans l'API et le travailleur — 2026-11-29
 
 Demande `docs/contract-requests/2026-11-29-m3-montage-api.md` (points 2 à 8 acceptés).

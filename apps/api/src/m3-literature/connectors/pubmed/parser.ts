@@ -1,7 +1,8 @@
 /**
  * Analyseur du XML PubMed (EFetch `retmode=xml`, `PubmedArticleSet`) vers {@link ParsedRecord} :
  * caractères accentués et entités, auteurs collectifs (`CollectiveName`), absence de résumé,
- * résumés structurés, publications rétractées, résumés de congrès, dates `MedlineDate`.
+ * résumés structurés, publications rétractées, résumés de congrès, dates `MedlineDate` ;
+ * abréviation NLM de la revue, volume, numéro et pages (bibliographie de l'annexe 7 du RSA).
  *
  * @packageDocumentation
  */
@@ -15,6 +16,15 @@ function pubDate(article: XmlElement | undefined): string | undefined {
   if (medline) return text(medline);
   const parts = ['Year', 'Month', 'Day'].map((p) => text(find(d, p))).filter(Boolean);
   return parts.length ? parts.join(' ') : undefined;
+}
+
+/** Pages : `MedlinePgn`, sinon `StartPage`-`EndPage` (élément `Pagination`). */
+function pagination(article: XmlElement | undefined): string | undefined {
+  const medline = text(find(article, 'Pagination/MedlinePgn'));
+  if (medline) return medline;
+  const start = text(find(article, 'Pagination/StartPage'));
+  const end = text(find(article, 'Pagination/EndPage'));
+  return start ? (end ? `${start}-${end}` : start) : undefined;
 }
 
 /** Analyse un lot EFetch. */
@@ -48,6 +58,12 @@ export function parsePubmedXml(xml: string): ParsedRecord[] {
     const pmid = text(find(citation, 'PMID')) || idOf('pubmed');
     const doi = idOf('doi');
     const journal = text(find(article, 'Journal/Title'));
+    const journalAbbrev =
+      text(find(article, 'Journal/ISOAbbreviation')) ||
+      text(find(citation, 'MedlineJournalInfo/MedlineTA'));
+    const volume = text(find(article, 'Journal/JournalIssue/Volume'));
+    const issue = text(find(article, 'Journal/JournalIssue/Issue'));
+    const pages = pagination(article);
     const language = text(children(article, 'Language')[0]);
     const year = yearOf(date);
     return {
@@ -57,8 +73,12 @@ export function parsePubmedXml(xml: string): ParsedRecord[] {
       ...(abstract ? { abstract } : {}),
       authors,
       ...(journal ? { journal } : {}),
+      ...(journalAbbrev ? { journalAbbrev } : {}),
       ...(year ? { pubYear: year } : {}),
       ...(date ? { pubDate: date } : {}),
+      ...(volume ? { volume } : {}),
+      ...(issue ? { issue } : {}),
+      ...(pages ? { pages } : {}),
       ...(language ? { language } : {}),
       publicationTypes,
       retracted: publicationTypes.some((t) => RETRACTION_TYPES.includes(t)),

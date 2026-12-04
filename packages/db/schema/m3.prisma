@@ -259,8 +259,14 @@ model M3Article {
   authors                    Json
   correspondingAuthorContact Bytes?         @map("corresponding_author_contact")
   journal                    String?
+  /// Abréviation NLM de la revue (PubMed `ISOAbbreviation`, sinon `MedlineTA`)
+  journalAbbrev              String?        @map("journal_abbrev")
   pubYear                    Int?           @map("pub_year")
   pubDate                    String?        @map("pub_date")
+  /// Volume, numéro et pages tels que publiés (PubMed `Volume`, `Issue`, `MedlinePgn`)
+  volume                     String?
+  issue                      String?
+  pages                      String?
   language                   String?        @db.VarChar(8)
   publicationTypes           String[]       @map("publication_types")
   isConferenceAbstract       Boolean        @default(false) @map("is_conference_abstract")

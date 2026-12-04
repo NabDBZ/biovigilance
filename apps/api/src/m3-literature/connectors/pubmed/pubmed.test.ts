@@ -71,6 +71,21 @@ describe('M3-04 analyseur XML PubMed (notices synthétiques)', () => {
     expect(records[1]?.pubDate).toBe('2026 Dec-2027 Jan');
   });
 
+  it('métadonnées bibliographiques : abréviation NLM, volume, numéro, pages (annexe 7 du RSA)', () => {
+    expect(records[0]).toMatchObject({
+      journal: 'Revue synthétique de pharmacologie',
+      journalAbbrev: 'Rev Synth Pharmacol',
+      volume: '12',
+      issue: '1',
+      pages: '101-9',
+      pubDate: '2027 Jan',
+    });
+    // MedlineTA faute d'ISOAbbreviation ; StartPage-EndPage faute de MedlinePgn.
+    expect(records[1]).toMatchObject({ journalAbbrev: 'Synth Saf Lett', pages: 'e2001-e2010' });
+    expect(records[1]?.volume).toBeUndefined();
+    expect(records[2]?.journalAbbrev).toBeUndefined();
+  });
+
   it('publication rétractée, références numériques, résumé de congrès, CDATA, balises internes', () => {
     expect(records[2]).toMatchObject({ retracted: true, abstract: 'Fictitious abstract éè.' });
     expect(records[3]).toMatchObject({
@@ -88,12 +103,20 @@ describe('M3-04 analyseur XML PubMed (notices synthétiques)', () => {
         authors: [{ last: 'Côté' }],
         edat: '2027-01-02',
         doi: '10.9999/x',
+        journalAbbrev: 'Synth J',
+        volume: '3',
+        issue: '2',
+        pages: '10-5',
       },
     ]);
     expect(parsePubmedXml(xml)[0]).toMatchObject({
       pmid: '99000009',
       title: 'Étude « synthétique » & co',
       doi: '10.9999/x',
+      journalAbbrev: 'Synth J',
+      volume: '3',
+      issue: '2',
+      pages: '10-5',
     });
   });
 });
