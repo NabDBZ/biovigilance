@@ -1,7 +1,9 @@
 /**
  * Page de signatures (manifestation, M0 §10.4 ; gabarit `TPL-CORE-SIGPAGE` ; REQ-M0-031) : pour
  * chaque signature valide, nom imprimé et titre, signification (énoncé dans la langue du
- * document), date et heure en heure de l'Est avec le décalage UTC, identifiant de signature ; en
+ * document), date et heure en heure de l'Est avec le décalage UTC, identifiant de signature, puis,
+ * sous la ligne du signataire, la raison de la signature si elle existe (ex. mention « Rédaction
+ * assistée par IA », IA-01 §7, QO-IA-07), précédée de son libellé dans la langue du document ; en
  * bas, le hachage SHA-256 de la version. Le PDF n'est pas une signature en soi : le lien probant
  * est l'enregistrement `Signature` et le hachage (REQ-M0-027 ; QO-77 : PAdES désactivé).
  *
@@ -74,15 +76,34 @@ export function signaturePageNodes(input: SignaturePageInput): TiptapNode[] {
       cell(true, m.columns.signatureId),
     ],
   };
-  const rows: TiptapNode[] = valid.map((s) => ({
-    type: 'tableRow',
-    content: [
-      cell(false, s.signerPrintedName, s.signerTitle ?? ''),
-      cell(false, m.meanings[s.meaning], s.statement[input.locale]),
-      cell(false, formatEasternDateTime(s.signedAt, input.locale)),
-      cell(false, s.id),
-    ],
-  }));
+  const rows: TiptapNode[] = valid.flatMap((s) => {
+    const signer: TiptapNode = {
+      type: 'tableRow',
+      content: [
+        cell(false, s.signerPrintedName, s.signerTitle ?? ''),
+        cell(false, m.meanings[s.meaning], s.statement[input.locale]),
+        cell(false, formatEasternDateTime(s.signedAt, input.locale)),
+        cell(false, s.id),
+      ],
+    };
+    const reason = s.reason?.trim();
+    if (!reason) return [signer];
+    // Texte enregistré avec la signature, reproduit tel quel (lien indissociable) ; seul le
+    // libellé suit la langue du document.
+    return [
+      signer,
+      {
+        type: 'tableRow',
+        content: [
+          {
+            type: 'tableCell',
+            attrs: { colspan: 4 },
+            content: [paragraph(text(`${m.reasonLabel} `, [{ type: 'bold' }]), text(reason))],
+          },
+        ],
+      },
+    ];
+  });
   return [
     { type: 'pageBreak' },
     { type: 'heading', attrs: { level: 1 }, content: [text(m.title)] },

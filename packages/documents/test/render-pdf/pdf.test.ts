@@ -59,6 +59,8 @@ const signature = (over: Partial<SignatureView>): SignatureView => ({
   signedHash: HASH,
   ...over,
 });
+/** Mention synthétique de la rédaction assistée (IA-01 §7, `reason` de la signature). */
+const AI_REASON = 'Rédaction assistée par IA : oui, modèle fictif-1, consignes v1';
 const signatures = [
   signature({}),
   signature({
@@ -68,6 +70,7 @@ const signatures = [
     meaning: 'approved',
     statement: { fr: 'J’approuve ce contenu.', en: 'I approve this content.' },
     signedAt: '2026-07-01T13:00:00.000Z',
+    reason: AI_REASON,
   }),
   signature({
     id: '019acb00-0000-7000-8000-00000000c003' as UUID,
@@ -128,7 +131,26 @@ describe('REQ-M0-031 : page de signatures (manifestation)', () => {
     expect(json).toContain(HASH);
     expect(json).not.toContain('Signature invalidée fictive');
     const table = nodes.find((n) => n.type === 'table');
-    expect(table?.content).toHaveLength(3);
+    // En-tête, réviseuse, approbatrice et la ligne de raison sous l'approbatrice.
+    expect(table?.content).toHaveLength(4);
+    expect(table?.content?.[3]).toEqual({
+      type: 'tableRow',
+      content: [
+        {
+          type: 'tableCell',
+          attrs: { colspan: 4 },
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                { type: 'text', text: 'Raison de la signature : ', marks: [{ type: 'bold' }] },
+                { type: 'text', text: AI_REASON },
+              ],
+            },
+          ],
+        },
+      ],
+    });
     const en = JSON.stringify(
       signaturePageNodes({
         number: 'N',
@@ -141,6 +163,22 @@ describe('REQ-M0-031 : page de signatures (manifestation)', () => {
     );
     expect(en).toContain('Signature page');
     expect(en).toContain('I have reviewed this document.');
+    expect(en).toContain('Reason for signing: ');
+    expect(en).toContain(AI_REASON);
+    expect(en).not.toContain('Raison de la signature');
+  });
+
+  it('IA-01 §7 : sans raison, aucune ligne de raison', () => {
+    const nodes = signaturePageNodes({
+      number: 'N',
+      version: '1.0',
+      title: 'T',
+      hashSha256: HASH,
+      signatures: [signature({}), signature({ reason: '   ' })],
+      locale: 'fr',
+    });
+    expect(nodes.find((n) => n.type === 'table')?.content).toHaveLength(3);
+    expect(JSON.stringify(nodes)).not.toContain('Raison de la signature');
   });
 });
 
@@ -233,6 +271,7 @@ describe.skipIf(!hasSoffice)(
         expect(flat).toContain('Assurance qualité');
         expect(text.replace(/\s+/g, '')).toContain(HASH);
         expect(text).not.toContain('Signature invalidée fictive');
+        expect(flat).toContain(`Raison de la signature : ${AI_REASON}`);
         // Version signée : aucun filigrane « brouillon ».
         expect(text).not.toContain('BROUILLON');
       }

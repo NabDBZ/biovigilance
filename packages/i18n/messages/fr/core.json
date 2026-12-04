@@ -296,6 +296,7 @@
         "acknowledged": "Lu et compris",
         "witnessed": "Témoin"
       },
+      "reasonLabel": "Raison de la signature :",
       "hashLabel": "Hachage SHA-256 de la version signée :",
       "notice": "Ce PDF n'est pas une signature en soi : le lien probant est l'enregistrement de chaque signature électronique et le hachage de la version, vérifiables dans BioVigil."
     },

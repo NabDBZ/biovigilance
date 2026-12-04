@@ -296,6 +296,7 @@
         "acknowledged": "Read and understood",
         "witnessed": "Witnessed"
       },
+      "reasonLabel": "Reason for signing:",
       "hashLabel": "SHA-256 hash of the signed version:",
       "notice": "This PDF is not a signature in itself: the evidentiary link is the record of each electronic signature and the version hash, verifiable in BioVigil."
     },
