@@ -43,7 +43,7 @@ export async function assessedSignal(t: M2TestBed) {
   const id = await detectedSignal(t);
   await validateSignal(t, id);
   await t.signals.assess(t.as('medical_reviewer'), id, {
-    assessmentDocumentVersionId: SYNTH.evidence,
+    assessmentDocumentVersionId: SYNTH.assessmentVersion,
     conclusion: 'potential_risk',
   });
   return id;

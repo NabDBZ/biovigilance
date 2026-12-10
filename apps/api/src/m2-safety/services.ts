@@ -25,7 +25,11 @@ import { ReportDocumentService } from './reports/document.service.js';
 import { ReportWorkflowService } from './reports/workflow/report-workflow.service.js';
 import type { AiReviewGatePort } from './reports/workflow/ai-review-gate.js';
 import { SignificantChangeService } from './significant-change/notice.service.js';
-import { SignalService, type LicensingPort } from './signals/signal.service.js';
+import {
+  SignalService,
+  type DocumentVersionPort,
+  type LicensingPort,
+} from './signals/signal.service.js';
 import { AsrScheduler } from './reports/scheduler/asr-scheduler.js';
 import { M2JobsService } from './jobs/jobs.service.js';
 import { DetectionService } from './detection/detection.service.js';
@@ -60,6 +64,13 @@ export interface M2ServicesDeps {
   foreignWatch?: Omit<ForeignWatchDeps, 'ingredients'>;
   /** Relecture IA (IA-01 L7) : barrière avant la revue et mention au manifeste de signature. */
   aiReview?: AiReviewGatePort;
+  /** Document M0 d'une version (évaluation d'un signal) ; absent : évaluation refusée. */
+  documentVersions?: DocumentVersionPort;
+  /**
+   * Version MedDRA active de M1 (service public, en processus) ; absente ou sans version active :
+   * la dernière version annoncée par l'événement d'activation (état tenu en mémoire).
+   */
+  activeMeddraVersion?: () => Promise<string | undefined>;
 }
 
 /** Services de M2. */
@@ -118,7 +129,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
   const compilation = new CompilationService(platform, store, exposure, {
     m1,
     ...(deps.m3 ? { m3: deps.m3 } : {}),
-    meddraVersion: () => state.meddraVersion,
+    meddraVersion: async () => (await deps.activeMeddraVersion?.()) ?? state.meddraVersion,
   });
   const documents = new ReportDocumentService(platform, store, compilation);
   const notices = new SignificantChangeService(platform, store, deps.m6 ? { m6: deps.m6 } : {});
@@ -128,7 +139,7 @@ export function createM2Services(deps: M2ServicesDeps): M2Services {
     ...(deps.aiReview ? { aiReview: deps.aiReview } : {}),
   });
   const hcRequests = new HcRequestService(platform, store);
-  const signals = new SignalService(platform, store, deps.licensing);
+  const signals = new SignalService(platform, store, deps.licensing, deps.documentVersions);
   const foreignActions = new ForeignActionService(
     platform,
     store,

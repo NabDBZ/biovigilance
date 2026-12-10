@@ -64,7 +64,9 @@ veille REP du lundi) appelle l'API sous `svc_m6_submissions`.
 
 ### Données de démonstration (SYNTHÉTIQUE)
 
-Au démarrage, `dev:all` charge le MedDRA **fictif** 29.1 (codes 19999xxx, non actif) puis crée,
+Au démarrage, `dev:all` charge le MedDRA **fictif** 29.1 (codes 19999xxx, `synthetic-not-meddra`),
+l'active par la signature de `pv_head` (parcours réel de M1, audité ; développement seulement, et
+jamais si une autre version est déjà active) puis crée,
 par l'API réelle et une seule fois par module, des données marquées `SYNTHÉTIQUE` : deux SOP (une
 en revue), deux cas M1, un signal M2, deux stratégies M3, une plainte et une pénurie M4, une
 autorisation M5, le profil de l'entreprise M6 (organisation Biomed synthétique,
@@ -98,8 +100,9 @@ SQL, rien n'est transmis ailleurs qu'au simulateur M6. Elle :
   défaut du dépôt ne changent pas ;
 - crée des données `SYNTHÉTIQUE — DEMO-ENRICH <clé>` : 4 SOP (brouillon, en revue, revue signée,
   signée) ; 20 cas M1 à tous les stades, dont 4 soumis en E2B au simulateur (accusés, 2 clos) ;
-  5 signaux M2 (détectés, validés, non validé), un calendrier RSA approuvé (RSA planifiés, un
-  verrouillé) et une demande de Santé Canada ; 4 stratégies M3 (brouillon, en approbation,
+  6 signaux M2 (détectés, validés, non validé, un évalué sur un rapport `TPL-M2-SIG-ASSESS`
+  puis décidé), un calendrier RSA approuvé (RSA planifiés, un verrouillé puis compilé) et une
+  demande de Santé Canada ; 4 stratégies M3 (brouillon, en approbation,
   actives, dont une avec exécution Embase importée, triée et un résultat) ; 2 lots fictifs, 7
   plaintes M4 (reçues à rappel de classe II décidé), 2 pénuries et 2 incidents RSD (vol avec
   police avisée, perte) ; 4 autorisations M5 et une molécule surveillée ; 3 changements et 3
@@ -112,8 +115,7 @@ Idempotente : chaque élément est reconnu par son repère (ou, pour les textes 
 l'empreinte de son horodatage : secondes 41, millisecondes = rang) ; un second passage ne crée
 rien. Un élément en échec est signalé (`!`) sans arrêter les autres ; relancer le retente.
 `DEMO_ENRICH_ONLY=IA,M6` limite aux modules nommés. Limites (défauts de l'API, laissés au stade
-précédent) : signal M2 non évaluable (`assess` en 500), RSA non compilable (MedDRA fictif non
-actif), rapport de rappel à Santé Canada en 500 (rappel `decided`), publication HPS d'une pénurie
+précédent) : rapport de rappel à Santé Canada en 500 (rappel `decided`), publication HPS d'une pénurie
 impossible (pièce jointe attendue), aucune signature M7 (changements `pending_approval`,
 déviations sans CAPA ; `POST /m7/capas` refuse toute CAPA : preuve du jour 0 manquante).
 

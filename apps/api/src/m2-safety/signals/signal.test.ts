@@ -4,7 +4,12 @@ import { isBiovigilError, type UUID } from '@biovigil/contracts';
 import { describe, expect, it } from 'vitest';
 import { startM2TestApp } from '../test-support/http.js';
 import { createM2TestBed, SYNTH } from '../test-support/setup.js';
-import { assessedSignal, decideSignal, detectedSignal } from '../test-support/signals.js';
+import {
+  assessedSignal,
+  decideSignal,
+  detectedSignal,
+  validateSignal,
+} from '../test-support/signals.js';
 import { priorityFromScore } from './signal.service.js';
 
 describe('M2-11 registre et cycle des signaux', () => {
@@ -59,6 +64,26 @@ describe('M2-11 registre et cycle des signaux', () => {
     const b = await assessedSignal(t);
     const d = await decideSignal(t, b, []);
     expect(d.status).toBe('closed');
+  });
+
+  it('évaluation : le signal range le document de la version reçue ; version inconnue refusée', async () => {
+    const t = createM2TestBed('2027-03-01T15:00:00Z');
+    const id = await assessedSignal(t);
+    const s = await t.store.get('signal', id);
+    expect(s?.status).toBe('assessed');
+    expect(s?.assessmentDocumentId).toBe(SYNTH.assessmentDocument);
+    const other = await detectedSignal(t);
+    await validateSignal(t, other);
+    const refused = await t.signals
+      .assess(t.as('medical_reviewer'), other, {
+        assessmentDocumentVersionId: SYNTH.evidence,
+        conclusion: 'potential_risk',
+      })
+      .catch((e: unknown) => e);
+    expect(isBiovigilError(refused) && refused.i18nKey).toBe(
+      'm2.errors.assessment_document_version_not_found',
+    );
+    expect((await t.store.get('signal', other))?.status).toBe('validated');
   });
 
   it('priorité selon le score de la grille', () => {

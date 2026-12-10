@@ -11,6 +11,7 @@
     "agreed_in_future": "La date d’accord ne peut pas être future.",
     "append_only": "Enregistrement en ajout seulement : modification refusée.",
     "asrRequiresRequest": "Un RSA n'est soumis que sur demande écrite de Santé Canada : liez d'abord la demande.",
+    "assessment_document_version_not_found": "La version du rapport d'évaluation est introuvable.",
     "cancel_reason_required": "Justification obligatoire pour annuler le rapport.",
     "commitment_closed": "Engagement terminé ou levé.",
     "commitment_day0_missing": "Jour 0 de la règle absent (lettre de conditions ou acceptation).",

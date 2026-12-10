@@ -65,8 +65,11 @@ const COMPILABLE = new Set(['data_locked', 'compiled']);
 export interface CompilationDeps {
   m1: M1CasePort;
   m3?: M3LiteraturePort;
-  /** Version MedDRA en vigueur si aucun cas n'en porte (abonnement `icsr.meddra_version.activated`). */
-  meddraVersion?: () => string | undefined;
+  /**
+   * Version MedDRA en vigueur si aucun cas n'en porte : version active de M1 (lecture en
+   * processus), à défaut la dernière annoncée par `icsr.meddra_version.activated`.
+   */
+  meddraVersion?: () => string | undefined | Promise<string | undefined>;
 }
 
 /** Contenu haché de l'instantané (sans identifiant ni horodatage de création). */
@@ -231,7 +234,7 @@ export class CompilationService {
     const tab = tabulate(interval, cumulative);
     const meddraVersion =
       latestMeddraVersion(cumulative) ??
-      this.deps.meddraVersion?.() ??
+      (await this.deps.meddraVersion?.()) ??
       fail('INVALID_STATE', 'meddra_version_unknown', { reportId: r.id });
     const content: SnapshotContent = {
       m1Query,

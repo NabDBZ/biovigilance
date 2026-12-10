@@ -83,6 +83,19 @@ export interface LicensingPort {
 /** Valeur prudente : toute décision exige l'information du concédant. */
 export const PRUDENT_LICENSING: LicensingPort = { isCrossLicensed: async () => true };
 
+/**
+ * Document M0 d'une version (lecture contrôlée par le dépôt documentaire de M0). L'évaluation
+ * reçoit la **version** du rapport `TPL-M2-SIG-ASSESS` (`assessmentDocumentVersionId`, M2 §7) ;
+ * le signal range le **document** (`assessmentDocumentId` → `documents(id)`, M2 §5).
+ */
+export interface DocumentVersionPort {
+  /** Document de la version ; `undefined` si la version est inconnue ou illisible. */
+  documentOf(ctx: RequestContext, versionId: UUID): Promise<UUID | undefined>;
+}
+
+/** Port absent : aucune version n'est résolue (évaluation refusée, jamais d'identifiant deviné). */
+const NO_DOCUMENT_VERSIONS: DocumentVersionPort = { documentOf: async () => undefined };
+
 /** Vue d'une action (contrat `m2SignalActionSchema`). */
 export function actionView(a: SignalActionRecord) {
   return {
@@ -139,6 +152,7 @@ export class SignalService {
     private readonly p: M2Platform,
     private readonly store: M2Store,
     private readonly licensing: LicensingPort = PRUDENT_LICENSING,
+    private readonly documentVersions: DocumentVersionPort = NO_DOCUMENT_VERSIONS,
   ) {}
 
   private async require(id: string): Promise<SignalRecord> {
@@ -394,12 +408,23 @@ export class SignalService {
       if (s.status !== 'validated' && s.status !== 'in_assessment') {
         fail('INVALID_STATE', 'signal_not_in_assessment', { id, status: s.status });
       }
+      // La colonne référence le document (`documents(id)`) : la version reçue est résolue en
+      // son document ; la version elle-même est gardée dans l'audit et la preuve d'échéance.
+      const documentId = await this.documentVersions.documentOf(
+        ctx,
+        input.assessmentDocumentVersionId as UUID,
+      );
+      if (!documentId) {
+        fail('VALIDATION', 'assessment_document_version_not_found', {
+          versionId: input.assessmentDocumentVersionId,
+        });
+      }
       const now = nowIso(this.p.clock);
       const next: SignalRecord = {
         ...s,
         status: 'assessed',
         conclusion: input.conclusion,
-        assessmentDocumentId: input.assessmentDocumentVersionId,
+        assessmentDocumentId: documentId,
         updatedAt: now,
       };
       await this.store.update(tctx, 'signal', next);
@@ -409,7 +434,10 @@ export class SignalService {
         before: { status: s.status },
         after: { status: 'assessed', conclusion: input.conclusion },
         reason: 'assessment_signed',
-        metadata: { assessmentDocumentVersionId: input.assessmentDocumentVersionId },
+        metadata: {
+          assessmentDocumentId: documentId,
+          assessmentDocumentVersionId: input.assessmentDocumentVersionId,
+        },
       });
       await this.meet(
         tctx,

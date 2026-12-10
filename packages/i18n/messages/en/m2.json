@@ -11,6 +11,7 @@
     "agreed_in_future": "The agreement date cannot be in the future.",
     "append_only": "Append-only record: change refused.",
     "asrRequiresRequest": "An ASR is submitted only on Health Canada's written request: link the request first.",
+    "assessment_document_version_not_found": "The assessment report version was not found.",
     "cancel_reason_required": "A rationale is required to cancel the report.",
     "commitment_closed": "Commitment completed or waived.",
     "commitment_day0_missing": "Rule day 0 missing (terms letter or acceptance).",

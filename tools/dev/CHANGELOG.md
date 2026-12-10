@@ -1,5 +1,13 @@
 # Changelog — @biovigil/tools-dev
 
+## Non publié — MedDRA fictif actif et démo M2 (2026-12-10)
+
+- `activateSyntheticMeddra` : `dev:all` active le MedDRA fictif 29.1 par le parcours réel de M1
+  (défi puis activation signée par `pv_head`, auditée) ; développement seulement, jeu fictif
+  seulement (sans empreinte de fichier), jamais si une autre version est active.
+- `demo:enrich` (M2) : `M2-SIG-06` (signal validé, évalué sur un rapport `TPL-M2-SIG-ASSESS`, puis
+  décidé) et `M2-RSA-01` (RSA verrouillé du calendrier `M2-CAL-01` compilé). Limites M2 retirées.
+
 ## Non publié — [IA] `pnpm ai:smoke` (IA-01 L9, 2026-12-04)
 
 - `src/ai-smoke.ts` : envoie un paquet fictif (« Velquorastat », section 6.5) au fournisseur
