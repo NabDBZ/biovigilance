@@ -7,6 +7,7 @@
   "scripts": {
     "dev:all": "tsx src/dev-all-entry.ts",
     "ai:smoke": "tsx src/ai-smoke.ts",
+    "demo:enrich": "tsx src/demo-enrich.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
