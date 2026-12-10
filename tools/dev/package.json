@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:all": "tsx src/dev-all.ts",
+    "dev:all": "tsx src/dev-all-entry.ts",
     "ai:smoke": "tsx src/ai-smoke.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",

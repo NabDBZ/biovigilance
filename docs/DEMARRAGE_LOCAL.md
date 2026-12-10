@@ -18,7 +18,8 @@ Aucun compte réel, aucune donnée de patient.
 Valeurs attendues par défaut :
 
 - PostgreSQL : `postgresql://biovigil:biovigil@localhost:5432`. Le rôle `biovigil` doit pouvoir
-  créer une base.
+  créer une base et des rôles (les migrations créent le rôle applicatif `biovigil_app`) :
+  `CREATE ROLE biovigil LOGIN PASSWORD 'biovigil' CREATEDB CREATEROLE;`.
 - Redis : `redis://localhost:6379`.
 
 Pas de Docker : MinIO, Gotenberg et Tika sont remplacés par le stockage local WORM simulé

@@ -115,7 +115,11 @@ async function main(): Promise<void> {
   const env = buildDevEnv({ dataDir, secrets, ports }, process.env);
   const apiUrl = `http://localhost:${ports.api}`;
 
-  if (!args.has('--skip-build') && !args.has('--prepare-only')) {
+  if (
+    !args.has('--skip-build') &&
+    !args.has('--prepare-only') &&
+    process.env.BIOVIGIL_DEV_ALL_BUILT !== '1'
+  ) {
     log('construction des paquets (turbo)…');
     await runToEnd(
       [
