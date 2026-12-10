@@ -10,8 +10,9 @@
  *    des modules (M1 à M7) ;
  * 4. émetteur OIDC de développement (`DevOidcIssuer`) : un compte par rôle, MFA simulée ;
  * 5. simulateur M6 (boucle locale ; canal Canada Vigilance du bac à sable) ;
- * 6. API et web (`next dev`), puis travailleur une fois l'API à l'écoute, et données de
- *    démonstration synthétiques par l'API (sauf `--no-demo`).
+ * 6. API et web (`next dev`), puis travailleur une fois l'API à l'écoute, activation signée du
+ *    MedDRA fictif 29.1 (`pv_head`, si aucune version n'est active) et données de démonstration
+ *    synthétiques par l'API (sauf `--no-demo`).
  *
  * Ports : `DEV_API_PORT` (4000), `DEV_WEB_PORT` (3000), `DEV_ISSUER_PORT` (4100), `DEV_SIM_PORT`
  * (4080). Options : `--skip-build`, `--prepare-only` (base et comptes, sans lancer les
@@ -23,6 +24,7 @@ import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { PrismaClient } from '@prisma/client';
 import { DevOidcIssuer } from '@biovigil/identity/oidc';
 import { seedDemoData } from './demo-data.js';
+import { HttpSession } from './http-session.js';
 import {
   buildDevEnv,
   devPorts,
@@ -32,7 +34,9 @@ import {
   saveSecrets,
 } from './env.js';
 import {
+  DEV_MEDDRA_VERSION,
   REPO_ROOT,
+  activateSyntheticMeddra,
   ensureDatabase,
   loadSyntheticMeddra,
   migrate,
@@ -203,6 +207,20 @@ async function main(): Promise<void> {
     children.push(
       pnpm(['--filter', '@biovigil/worker', 'exec', 'tsx', 'src/main.ts'], env, 'travailleur'),
     );
+    // MedDRA fictif : activé par la signature de `pv_head` (parcours réel de M1, audité) pour
+    // que les RSA de démonstration se compilent ; jamais si une autre version est active.
+    try {
+      const session = await new HttpSession(
+        { apiUrl, webOrigin: `http://localhost:${ports.web}` },
+        'pv_head',
+      ).login();
+      const state = await activateSyntheticMeddra(session, env);
+      if (state === 'activated')
+        log(`MedDRA fictif ${DEV_MEDDRA_VERSION} activé (signé par pv_head)`);
+      if (state === 'other_active') log('MedDRA : une autre version est active (inchangée)');
+    } catch (error) {
+      log(`MedDRA fictif non activé : ${error instanceof Error ? error.message : 'erreur'}`);
+    }
     if (!args.has('--no-demo')) {
       try {
         const summary = await seedDemoData({ apiUrl, env });

@@ -4,16 +4,15 @@
  * signatures électroniques passent par la réauthentification de l'émetteur OIDC de développement
  * (MFA simulée), comme un utilisateur dans le navigateur.
  *
- * Limites connues (états laissés en amont, voir `docs/DEMARRAGE_LOCAL.md`) : évaluation d'un
- * signal M2 (l'API range l'identifiant de version dans une colonne qui référence le document),
- * compilation d'un RSA (version MedDRA activée requise), rapport de rappel à Santé Canada (M6
- * refuse la demande du compte de service de M4), approbation d'un changement M7 (aucun défi de
- * signature exposé pour l'entité).
+ * Limites connues (états laissés en amont, voir `docs/DEMARRAGE_LOCAL.md`) : rapport de rappel
+ * à Santé Canada (M6 refuse la demande du compte de service de M4), approbation d'un changement
+ * M7 (aucun défi de signature exposé pour l'entité).
  *
  * @packageDocumentation
  */
 import { createHash } from 'node:crypto';
 import type { EnrichContext } from './demo-enrich-core.js';
+import { activateSyntheticMeddra } from './prepare.js';
 import {
   containsTag,
   enrichLabel,
@@ -850,6 +849,66 @@ function m2Items(): EnrichItem[] {
     ),
   );
 
+  // Signal mené jusqu'à la décision : validé (pv_head), évalué sur un rapport `TPL-M2-SIG-ASSESS`
+  // (version de document M0, medical_reviewer), puis décidé (pv_head, information du concédant).
+  items.push(
+    tagged('M2', 'M2-SIG-06', 'signal évalué puis décidé', list, async (ctx) => {
+      const key = 'M2-SIG-06';
+      const pv = await ctx.as('pv_specialist');
+      const created = await pv.ok('POST', '/m2/signals', {
+        substanceId: ctx.substance('méthylphénidate').id,
+        title: enrichLabel(key, 'inflammation hépatique (évaluée puis décidée)'),
+        meddraPtCode: MEDDRA.liver.pt,
+        meddraVersion: '29.1',
+        sourceType: 'icsr_case_series',
+      });
+      const id = idOf(created, 'signal');
+      const head = await ctx.as('pv_head');
+      await signedCall(
+        head,
+        `/m2/signals/${id}/sign-challenge`,
+        { meaning: 'reviewed' },
+        `/m2/signals/${id}/validate`,
+        {
+          validated: true,
+          rationale: enrichLabel(key, 'justification fictive de la validation'),
+          priority: 'high',
+        },
+      );
+      const report = await createDocument(ctx, {
+        author: 'medical_reviewer',
+        type: 'report',
+        module: 'm2',
+        title: enrichLabel(key, 'rapport d’évaluation du signal (TPL-M2-SIG-ASSESS)'),
+        text: enrichLabel(key, 'rapport fictif : série de cas, exposition, plausibilité'),
+        stage: 'draft',
+      });
+      const reviewer = await ctx.as('medical_reviewer');
+      await reviewer.ok('POST', `/m2/signals/${id}/assess`, {
+        assessmentDocumentVersionId: report.versionId,
+        conclusion: 'potential_risk',
+      });
+      const decided = await signedCall<Json>(
+        head,
+        `/m2/signals/${id}/sign-challenge`,
+        { meaning: 'approved' },
+        `/m2/signals/${id}/decide`,
+        {
+          decisionRationale: enrichLabel(key, 'décision fictive : surveillance renforcée'),
+          conclusion: 'potential_risk',
+          actions: [
+            {
+              type: 'licensor_communication',
+              description: enrichLabel(key, 'aviser le concédant (fictif)'),
+              ownerId: await ctx.userId('pv_head'),
+            },
+          ],
+        },
+      );
+      return `évalué (assessed) puis décidé : ${String(decided.status)}`;
+    }),
+  );
+
   items.push(
     tagged(
       'M2',
@@ -893,6 +952,49 @@ function m2Items(): EnrichItem[] {
       },
     ),
   );
+
+  // RSA compilé : le RSA verrouillé du calendrier M2-CAL-01 (MedDRA fictif activé au besoin, pour
+  // une base préparée avant que `dev:all` ne l'active).
+  const calendarReports = async (ctx: EnrichContext) => {
+    const pv = await ctx.as('pv_specialist');
+    const schedule = (await listAll<{ id: string }>(pv, '/m2/schedules')).find((x) =>
+      containsTag([x], 'M2-CAL-01'),
+    );
+    if (!schedule) return [];
+    return (
+      await listAll<{ id: string; scheduleId?: string; periodEnd: string; status: string }>(
+        pv,
+        '/m2/reports',
+      )
+    )
+      .filter((r) => r.scheduleId === schedule.id)
+      .sort((a, b) => (a.periodEnd < b.periodEnd ? -1 : 1));
+  };
+  items.push({
+    key: 'M2-RSA-01',
+    module: 'M2',
+    label: 'RSA compilé (instantané des données)',
+    async exists(ctx) {
+      return (await calendarReports(ctx)).some(
+        (r) => !['scheduled', 'data_locked', 'cancelled'].includes(r.status),
+      );
+    },
+    async run(ctx) {
+      const locked = (await calendarReports(ctx)).find((r) => r.status === 'data_locked');
+      if (!locked) throw new Error('aucun RSA verrouillé (data_locked) du calendrier M2-CAL-01');
+      await activateSyntheticMeddra(await ctx.as('pv_head'));
+      const snap = await (
+        await ctx.as('pv_specialist')
+      ).ok<Json>('POST', `/m2/reports/${locked.id}/compile`, {
+        exposureDatasetIds: [],
+        exposureUnavailableJustification: enrichLabel(
+          'M2-RSA-01',
+          'données de ventes fictives non reçues',
+        ),
+      });
+      return `compilé (${String(snap.intervalCaseCount)} cas, MedDRA ${String(snap.meddraVersion)})`;
+    },
+  });
 
   items.push(
     tagged(

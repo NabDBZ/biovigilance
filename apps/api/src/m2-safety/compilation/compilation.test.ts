@@ -55,6 +55,38 @@ describe('M2-06 compilation', () => {
     expect(t.core.events.published('safety.report.compiled')).toHaveLength(1);
   });
 
+  it('sans cas : version MedDRA active de M1, à défaut celle de l’événement ; sinon refus', async () => {
+    const none = createM2TestBed();
+    const r0 = await lockedReport(none);
+    const err = await none.compilation
+      .compile(none.as('pv_specialist'), r0.id as UUID, UNAVAILABLE)
+      .catch((e: unknown) => e);
+    expect(isBiovigilError(err) && err.i18nKey).toBe('m2.errors.meddra_version_unknown');
+
+    // Version active lue chez M1 (survit au redémarrage, contrairement à l'état de l'événement).
+    const live = createM2TestBed(undefined, { activeMeddraVersion: async () => '29.1' });
+    live.state.meddraVersion = '28.0';
+    const r1 = await lockedReport(live);
+    const snap = await live.compilation.compile(
+      live.as('pv_specialist'),
+      r1.id as UUID,
+      UNAVAILABLE,
+    );
+    expect(snap.intervalCaseCount).toBe(0);
+    expect(snap.meddraVersion).toBe('29.1');
+
+    // M1 sans version active : dernière version annoncée par `icsr.meddra_version.activated`.
+    const evt = createM2TestBed(undefined, { activeMeddraVersion: async () => undefined });
+    evt.state.meddraVersion = '28.0';
+    const r2 = await lockedReport(evt);
+    const snap2 = await evt.compilation.compile(
+      evt.as('pv_specialist'),
+      r2.id as UUID,
+      UNAVAILABLE,
+    );
+    expect(snap2.meddraVersion).toBe('28.0');
+  });
+
   it('refuse un rapport non gelé et une exposition non validée', async () => {
     const t = createM2TestBed();
     const r = await lockedReport(t);

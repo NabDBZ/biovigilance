@@ -21,6 +21,7 @@ import { Inject, Module, type DynamicModule, type OnModuleInit } from '@nestjs/c
 import { ModuleRef } from '@nestjs/core';
 import {
   CORE_SERVICE_TOKENS,
+  isBiovigilError,
   type AuditService,
   type AuthzService,
   type Clock,
@@ -38,6 +39,7 @@ import {
   type UUID,
 } from '@biovigil/contracts';
 import { M2_MANIFEST, M2_ROUTES } from '@biovigil/contracts/m2';
+import type { DocumentRepository } from '@biovigil/documents/repository';
 import type { SigningRuleRegistry } from '@biovigil/esign';
 import type { PrismaClient } from '@prisma/client';
 import { HttpM1AggregateClient } from '../m2-safety/adapters/m1/m1-client.js';
@@ -52,6 +54,10 @@ import { M3_TOKENS } from '../m3-literature/common/tokens.js';
 import { M6_TOKENS } from '../m6-submissions/common/tokens.js';
 import type { SubmissionService } from '../m6-submissions/submissions/submission.service.js';
 import type { BusinessModuleFactory } from './index.js';
+import { DOCUMENT_REPOSITORY } from '../m0-core/documents/tokens.js';
+import { M1_MEDDRA_TOKENS } from '../m1-icsr/meddra/meddra.providers.js';
+import type { MeddraService } from '../m1-icsr/meddra/meddra.service.js';
+import type { DocumentVersionPort } from '../m2-safety/signals/signal.service.js';
 import { AI_REVIEW_SERVICE } from '../ai/review/ai-review.module.js';
 import type { AiReviewGatePort } from '../m2-safety/reports/workflow/ai-review-gate.js';
 import { aggregateNestModule, withAggregates } from '../m8-stats/aggregate-host/host.js';
@@ -86,6 +92,10 @@ interface LateServices {
   m3?: PeriodSummaryService;
   /** Relecture IA (IA-01 L7, `AiReviewModule`, monté avec le pipeline de l'assistant). */
   aiReview?: AiReviewGatePort;
+  /** Dépôt documentaire de M0 (document d'une version, lecture contrôlée). */
+  documents?: DocumentRepository;
+  /** MedDRA de M1 (version active, service public en processus). */
+  meddra?: MeddraService;
 }
 
 const LATE = 'biovigil:m2:mount:LateServices';
@@ -108,6 +118,8 @@ class M2MountInit implements OnModuleInit {
     this.late.m6 = get<SubmissionService>(M6_TOKENS.submissions);
     this.late.m3 = get<PeriodSummaryService>(M3_TOKENS.periodSummary);
     this.late.aiReview = get<AiReviewGatePort>(AI_REVIEW_SERVICE);
+    this.late.documents = get<DocumentRepository>(DOCUMENT_REPOSITORY);
+    this.late.meddra = get<MeddraService>(M1_MEDDRA_TOKENS.meddra);
     const esign = get<{ rules?: SigningRuleRegistry }>(CORE_SERVICE_TOKENS.esign);
     for (const r of M2_SIGNING_RULES) {
       if (esign?.rules && !esign.rules.snapshotRule(r.entityModule, r.entityType, r.meaning)) {
@@ -156,6 +168,44 @@ function aiReviewPort(late: LateServices): AiReviewGatePort {
   };
 }
 
+/**
+ * Document M0 d'une version par le dépôt documentaire de M0 (service public, lecture contrôlée
+ * comme celle du document ; même principe que le port documentaire de M6). Version inconnue :
+ * `undefined` ; un refus d'accès est propagé.
+ */
+export function documentVersionPort(late: Pick<LateServices, 'documents'>): DocumentVersionPort {
+  return {
+    async documentOf(ctx, versionId) {
+      if (!late.documents) return undefined;
+      try {
+        const { document } = await late.documents.requireVersion(versionId);
+        if (ctx.actor.kind === 'user') await late.documents.assertRead(ctx, document);
+        return document.id as UUID;
+      } catch (error) {
+        if (isBiovigilError(error) && error.code === 'NOT_FOUND') return undefined;
+        throw error;
+      }
+    },
+  };
+}
+
+/**
+ * Version MedDRA active de M1 (service public en processus) : lue à chaque compilation, elle
+ * survit au redémarrage de l'API (l'état tenu par l'événement d'activation, lui, est perdu).
+ * Aucune version active (`INVALID_STATE`) ou M1 non monté : `undefined`.
+ */
+export function activeMeddraVersionPort(late: Pick<LateServices, 'meddra'>) {
+  return async (): Promise<string | undefined> => {
+    if (!late.meddra) return undefined;
+    try {
+      return await late.meddra.activeVersion();
+    } catch (error) {
+      if (isBiovigilError(error) && error.code === 'INVALID_STATE') return undefined;
+      throw error;
+    }
+  };
+}
+
 type Scoped<T> = T & { forModule(m: ModuleCode): T };
 
 /** Module Nest de montage de M2. */
@@ -185,6 +235,8 @@ export class M2MountModule {
         m3: m3Port(late, input.serviceAccountId),
         m6: m6Port(late, input.serviceAccountId),
         aiReview: aiReviewPort(late),
+        documentVersions: documentVersionPort(late),
+        activeMeddraVersion: activeMeddraVersionPort(late),
         // Filtre de la veille étrangère : noms FR et EN des substances (entité commune de M0).
         ingredients: {
           list: async () =>

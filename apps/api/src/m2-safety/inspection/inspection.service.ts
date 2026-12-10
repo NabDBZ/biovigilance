@@ -86,7 +86,7 @@ export class InspectionPackageService {
         number: s.number,
         status: s.status,
         at: s.detectedAt,
-        documentVersionId: s.assessmentDocumentId,
+        documentVersionId: await this.currentVersion(ctx, s.assessmentDocumentId),
       });
     }
     for (const a of await this.store.find('foreignAction')) {

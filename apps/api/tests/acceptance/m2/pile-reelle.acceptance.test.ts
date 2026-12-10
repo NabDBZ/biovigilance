@@ -37,10 +37,12 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('M2 sur la pile réelle (assembleApi
 
   beforeAll(async () => {
     db = await createScratchDb('m2real');
-    await run(path.join(DB_PKG, 'node_modules/.bin/tsx'), ['seed/synthetic/index.ts'], {
-      cwd: DB_PKG,
-      env: { ...process.env, DATABASE_URL: db.url, NODE_ENV: 'test' },
-    });
+    for (const seed of ['seed/synthetic/index.ts', 'seed/synthetic-cross/index.ts']) {
+      await run(path.join(DB_PKG, 'node_modules/.bin/tsx'), [seed], {
+        cwd: DB_PKG,
+        env: { ...process.env, DATABASE_URL: db.url, NODE_ENV: 'test' },
+      });
+    }
     root = await mkdtemp(path.join(os.tmpdir(), 'biovigil-m2-'));
     issuer = await new DevOidcIssuer({
       clientId: CLIENT,
@@ -184,6 +186,104 @@ describe.skipIf(!hasDatabase || !REDIS_URL)('M2 sur la pile réelle (assembleApi
     expect(meeting.status).toBe(201);
     const rows = await db.prisma.m2SafetyMeeting.count();
     expect(rows).toBe(1);
+  });
+
+  it('@REQ-M2-016 Scénario: Signal évalué (rapport TPL-M2-SIG-ASSESS) puis décidé sur la pile réelle', async () => {
+    // Défaut corrigé : l'API rangeait l'identifiant de la **version** dans
+    // `m2_signal.assessment_document_id` (clé étrangère vers `documents(id)`) : 500.
+    const created = await call<{ id: string }>('pv_specialist', 'post', '/api/v1/m2/signals', {
+      substanceId,
+      presentationIds: [],
+      title: 'SYNTH : céphalées (évaluation)',
+      meddraPtCode: 19999001,
+      meddraVersion: '29.1',
+      sourceType: 'aggregate_detection',
+      sourceRefs: [],
+      emergingIssue: false,
+    });
+    expect(created.status).toBe(201);
+    const id = created.body.id;
+    const ch = await call<{ challengeId: string; reauthUrl?: string }>(
+      'medical_reviewer',
+      'post',
+      `/api/v1/m2/signals/${id}/sign-challenge`,
+      { meaning: 'reviewed' },
+    );
+    const validated = await call<{ status: string }>(
+      'medical_reviewer',
+      'post',
+      `/api/v1/m2/signals/${id}/validate`,
+      {
+        validated: true,
+        rationale: 'SYNTH : preuve suffisante.',
+        priority: 'medium',
+        esign: await proof('medical_reviewer', ch.body),
+      },
+    );
+    expect(validated.body.status).toBe('validated');
+    const doc = await call<{ id: string; currentVersion: { id: string } }>(
+      'medical_reviewer',
+      'post',
+      '/api/v1/m0/documents',
+      {
+        type: 'report',
+        title: 'SYNTH : rapport d’évaluation du signal',
+        module: 'm2',
+        language: 'fr',
+        classificationCode: 'PV-M2-REPORTS',
+        links: [{ entity: { module: 'm2', type: 'm2_signal', id } }],
+        source: {
+          kind: 'generated',
+          tiptapJson: {
+            type: 'doc',
+            content: [{ type: 'paragraph', content: [{ type: 'text', text: 'SYNTH' }] }],
+          },
+        },
+      },
+    );
+    expect(doc.status).toBe(201);
+    const unknown = await call('medical_reviewer', 'post', `/api/v1/m2/signals/${id}/assess`, {
+      assessmentDocumentVersionId: '019ac200-0000-7000-8000-0000000002ff',
+      conclusion: 'potential_risk',
+    });
+    expect(unknown.status).toBe(400);
+    const assessed = await call<{ status: string; assessmentDocumentId: string }>(
+      'medical_reviewer',
+      'post',
+      `/api/v1/m2/signals/${id}/assess`,
+      { assessmentDocumentVersionId: doc.body.currentVersion.id, conclusion: 'potential_risk' },
+    );
+    expect(assessed.status).toBe(201);
+    expect(assessed.body.status).toBe('assessed');
+    expect(assessed.body.assessmentDocumentId).toBe(doc.body.id);
+    const row = await db.prisma.m2Signal.findUniqueOrThrow({ where: { id } });
+    expect(row.assessmentDocumentId).toBe(doc.body.id);
+    const dch = await call<{ challengeId: string; reauthUrl?: string }>(
+      'pv_head',
+      'post',
+      `/api/v1/m2/signals/${id}/sign-challenge`,
+      { meaning: 'approved' },
+    );
+    const decided = await call<{ status: string; decisionSignatureId: string }>(
+      'pv_head',
+      'post',
+      `/api/v1/m2/signals/${id}/decide`,
+      {
+        decisionRationale: 'SYNTH : information du concédant.',
+        conclusion: 'potential_risk',
+        actions: [
+          {
+            type: 'licensor_communication',
+            description: 'SYNTH : aviser le concédant',
+            ownerId: users.get('pv_head')?.id,
+          },
+        ],
+        esign: await proof('pv_head', dch.body),
+      },
+    );
+    expect(decided.status).toBe(201);
+    expect(decided.body.status).toBe('action_in_progress');
+    expect(decided.body.decisionSignatureId).toBeTruthy();
   });
 
   it('Scénario: Tâche de fond réservée au compte de service', async () => {

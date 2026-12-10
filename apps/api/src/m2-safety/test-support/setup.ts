@@ -32,6 +32,9 @@ export const SYNTH = {
   din99999901: '019ac200-0000-7000-8000-000000000101' as UUID,
   din99999902: '019ac200-0000-7000-8000-000000000102' as UUID,
   evidence: '019ac200-0000-7000-8000-000000000201' as UUID,
+  /** Version (et son document) du rapport d'évaluation d'un signal (`TPL-M2-SIG-ASSESS`). */
+  assessmentVersion: '019ac200-0000-7000-8000-000000000211' as UUID,
+  assessmentDocument: '019ac200-0000-7000-8000-000000000212' as UUID,
 } as const;
 
 /** Banc d'essai de M2. */
@@ -106,6 +109,11 @@ export function createM2TestBed(
         { substanceId: SYNTH.oxycodone, names: ['oxycodone', 'oxycodone'] },
         { substanceId: SYNTH.tapentadol, names: ['tapentadol', 'tapentadol'] },
       ],
+    },
+    // Document M0 des versions connues du banc (rapport d'évaluation synthétique).
+    documentVersions: {
+      documentOf: async (_ctx, versionId) =>
+        versionId === SYNTH.assessmentVersion ? SYNTH.assessmentDocument : undefined,
     },
     ...deps,
     platform,

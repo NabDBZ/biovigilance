@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### Correctifs : évaluation d'un signal et version MedDRA des RSA (2026-12-10)
+
+- `POST /signals/:id/assess` répondait 500 : la **version** reçue (`assessmentDocumentVersionId`)
+  était rangée dans `m2_signal.assessment_document_id`, clé étrangère vers `documents(id)`. La
+  version est désormais résolue en son **document** M0 (`DocumentVersionPort`, dépôt documentaire
+  de M0, lecture contrôlée) ; la version reste dans l'audit. Version inconnue : 400
+  `assessment_document_version_not_found`. Aucune migration. Le paquet d'inspection expose la
+  version courante du document. Test de la pile réelle : signal validé, évalué puis décidé.
+- Compilation d'un RSA sans cas codé : la version MedDRA est lue chez M1 (version active, service
+  public en processus) avant l'état tenu par `icsr.meddra_version.activated`, perdu au redémarrage
+  de l'API (`meddra_version_unknown`).
+
 ### [M2-22] Acceptation (suite)
 
 - `pgr-communications.feature` et son test : REQ-M2-022, 027, 028, 029, 030, 032, 033, 035, 036

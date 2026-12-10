@@ -176,7 +176,7 @@ export const DEV_MEDDRA_VERSION = '29.1';
  * Charge le MedDRA **fictif** de M1 (jeu `synthetic-not-meddra`, aucune donnée MSSO) dans les
  * tables `meddra_*`, non actif, comme le banc D2 : le codage des cas de démonstration est possible
  * sans fichier sous licence. Idempotent. Développement seulement (écrit hors `audit.record`, comme
- * les jeux synthétiques) ; l'activation reste une signature (`POST /m1/meddra/versions/…`).
+ * les jeux synthétiques) ; l'activation reste une signature (`activateSyntheticMeddra`).
  */
 export async function loadSyntheticMeddra(prisma: PrismaClient): Promise<boolean> {
   assertNotProduction(process.env);
@@ -219,4 +219,46 @@ export async function loadSyntheticMeddra(prisma: PrismaClient): Promise<boolean
     data,
   );
   return true;
+}
+
+/** Session minimale de l'API (`HttpSession`) : appels JSON et preuve de signature. */
+export interface SigningSession {
+  ok<T = Record<string, unknown>>(method: string, path: string, body?: unknown): Promise<T>;
+  esignProof(challenge: { challengeId: string; reauthUrl: string }): Promise<unknown>;
+}
+
+/** Issue de l'activation du MedDRA fictif. */
+export type SyntheticMeddraActivation = 'activated' | 'already_active' | 'other_active' | 'absent';
+
+/**
+ * Active le MedDRA **fictif** chargé par `loadSyntheticMeddra` par le parcours réel de M1 :
+ * défi puis activation signée par `pv_head` (`POST /m1/meddra/versions/{v}/sign-challenge` puis
+ * `…/activate`, réauthentification de l'émetteur de développement), donc auditée et annoncée par
+ * `icsr.meddra_version.activated` (M2 compile alors les RSA sans cas codé). Développement
+ * seulement (refus si `NODE_ENV=production`) et seulement le jeu fictif : version
+ * `DEV_MEDDRA_VERSION` sans empreinte de fichier (un chargement réel en porte toujours). Aucune
+ * activation si une version est déjà active (jamais de bascule d'une version réelle). Idempotent.
+ */
+export async function activateSyntheticMeddra(
+  session: SigningSession,
+  env: Record<string, string | undefined> = process.env,
+): Promise<SyntheticMeddraActivation> {
+  assertNotProduction(env);
+  const versions = await session.ok<{ version: string; active: boolean; filesSha256: string[] }[]>(
+    'GET',
+    '/m1/meddra/versions',
+  );
+  const synthetic = versions.find(
+    (v) => v.version === DEV_MEDDRA_VERSION && v.filesSha256.length === 0,
+  );
+  if (synthetic?.active) return 'already_active';
+  if (versions.some((v) => v.active)) return 'other_active';
+  if (!synthetic) return 'absent';
+  const path = `/m1/meddra/versions/${DEV_MEDDRA_VERSION}`;
+  const challenge = await session.ok<{ challengeId: string; reauthUrl: string }>(
+    'POST',
+    `${path}/sign-challenge`,
+  );
+  await session.ok('POST', `${path}/activate`, { esign: await session.esignProof(challenge) });
+  return 'activated';
 }
