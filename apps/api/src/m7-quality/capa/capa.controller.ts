@@ -45,6 +45,14 @@ export class CapaController {
     return this.svc.get(toServiceContext(req), m7IdParamsSchema.parse(params).id);
   }
 
+  /** Défi de signature `approved` : approbation du plan ou clôture (DC-M0-ESIGN). */
+  @Post(':id/sign-challenge')
+  @HttpCode(201)
+  @RequirePermission('m7.capa.manage')
+  signChallenge(@Param() params: unknown, @Body() body: unknown, @Req() req: unknown) {
+    return this.svc.signChallenge(toServiceContext(req), m7IdParamsSchema.parse(params).id, body);
+  }
+
   @Patch(':id')
   @RequireAccess('session')
   patch(@Param() params: unknown, @Body() body: unknown, @Req() req: unknown) {

@@ -51,6 +51,14 @@ export class DeviationsController {
     return this.svc.patch(toServiceContext(req), m7IdParamsSchema.parse(params).id, body);
   }
 
+  /** Défi de signature `approved` d'une décision (DC-M0-ESIGN) ; déclaré avant `:id/:action`. */
+  @Post(':id/sign-challenge')
+  @HttpCode(201)
+  @RequirePermission('m7.deviation.investigate')
+  signChallenge(@Param() params: unknown, @Body() body: unknown, @Req() req: unknown) {
+    return this.svc.signChallenge(toServiceContext(req), m7IdParamsSchema.parse(params).id, body);
+  }
+
   @Post(':id/:action')
   @HttpCode(200)
   @RequirePermission('m7.deviation.open')

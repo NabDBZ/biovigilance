@@ -44,6 +44,7 @@
     "session_delegation_failed": "The platform could not open the inspection session.",
     "pii_in_free_text": "The free text appears to contain personal information: remove it.",
     "key_designation_missing": "A key personnel designation is missing.",
+    "signature_target_mismatch": "The signature does not cover the record’s current state: request a new challenge.",
     "deadlines_unavailable": "The deadline engine is unavailable.",
     "pii_unavailable": "Personal information encryption is unavailable."
   },

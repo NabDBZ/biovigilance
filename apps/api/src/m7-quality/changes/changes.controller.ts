@@ -59,6 +59,14 @@ export class ChangesController {
     return this.svc.analyzeImpact(toServiceContext(req), m7IdParamsSchema.parse(params).id, body);
   }
 
+  /** Défi de signature `approved` (DC-M0-ESIGN) ; déclaré avant `:id/:action`. */
+  @Post(':id/sign-challenge')
+  @HttpCode(201)
+  @RequirePermission('m7.change.approve')
+  signChallenge(@Param() params: unknown, @Req() req: unknown) {
+    return this.svc.signChallenge(toServiceContext(req), m7IdParamsSchema.parse(params).id);
+  }
+
   @Post(':id/:action')
   @HttpCode(200)
   @RequireAccess('session')

@@ -1,5 +1,23 @@
 # Journal des modifications — M7 qualité et validation (`apps/api/src/m7-quality`)
 
+## Non publié — Correctif : signatures des changements, déviations et CAPA ; jour 0 des CAPA
+
+- Signatures `approved` réalisables (défaut relevé par `pnpm demo:enrich`) : M7 déclare ses règles
+  d'instantané à `@biovigil/esign` au démarrage (`common/signing-rules.ts`, comme M1 à M5) et
+  expose les défis `POST /changes/:id/sign-challenge`, `/deviations/:id/sign-challenge`
+  (`decision` : `capa_required`, `closed_no_capa`, `closed`, `approve_planned`) et
+  `/capas/:id/sign-challenge` (`in_progress`, `closed`), avec les mêmes contrôles que la transition
+  (demandeur exclu, rôle attendu au rang, `m7.quality.close`). Instantané calculé côté serveur ; à
+  la transition, son hachage est recalculé et comparé à la signature (REQ-M7-019) : enregistrement
+  modifié ou autre entité → `m7.errors.signature_target_mismatch`. Demande
+  `docs/contract-requests/2026-12-10-m7-esign.md`.
+- `POST /capas` répondait toujours 400 (`errors.deadlines.day0_evidence_required`) :
+  `M7_CAPA_PLAN` était planifiée sans preuve du jour 0. Elle passe par `scheduleRule` (jour 0 :
+  ouverture de la CAPA, note sans PII ; plafond de la variante « risque 1 GVP » du registre). Le banc
+  d'essai exige désormais la preuve du jour 0 comme le moteur réel (`requireDay0Evidence`).
+- Écart : les écrans de qualité restent en lecture ; les formulaires de signature viendront avec
+  les formulaires d'action (M7-27 à M7-29).
+
 ## Non publié — [INT-APP] File des tâches de M7 hébergée par l'API
 
 - `jobs/host.ts` (branchement seulement, décision 2026-11-29b) : file `m7-jobs` (pilote

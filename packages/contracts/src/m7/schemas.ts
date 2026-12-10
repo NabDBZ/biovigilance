@@ -458,6 +458,37 @@ export const m7DeviationActionBodySchema = z
   .object({ reason: reasonSchema.optional(), esign: esignProofSchema.optional() })
   .strict();
 
+/** Décisions signées d'une déviation (`approve_planned` : approbation préalable, REQ-M7-027). */
+export const M7_DEVIATION_SIGN_DECISIONS = [
+  'capa_required',
+  'closed_no_capa',
+  'closed',
+  'approve_planned',
+] as const;
+/** Décision signée d'une déviation. */
+export type M7DeviationSignDecision = (typeof M7_DEVIATION_SIGN_DECISIONS)[number];
+
+/**
+ * Corps de `POST /deviations/{id}/sign-challenge` (DC-M0-ESIGN : M7 calcule l'instantané côté
+ * serveur). L'enquête proposée (`rootCause`, `systemic`, `impactAssessment`) et la justification
+ * (`reason`, exigée pour `closed_no_capa`) doivent être reprises à l'identique dans le
+ * `PATCH /deviations/{id}` qui consomme la signature.
+ */
+export const m7DeviationSignChallengeBodySchema = z
+  .object({
+    decision: z.enum(M7_DEVIATION_SIGN_DECISIONS),
+    rootCause: text.optional(),
+    systemic: z.boolean().optional(),
+    impactAssessment: text.optional(),
+    reason: reasonSchema.optional(),
+  })
+  .strict();
+
+/** Corps de `POST /capas/{id}/sign-challenge` : approbation du plan ou clôture (efficace). */
+export const m7CapaSignChallengeBodySchema = z
+  .object({ decision: z.enum(['in_progress', 'closed']) })
+  .strict();
+
 /** Corps de `POST /capas`. */
 export const m7CapaCreateBodySchema = z
   .object({

@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 import { partialNoDefaults } from '../common.js';
+import { signatureChallengeSchema } from '../esign.js';
 import { z } from 'zod';
 import { pageSchema } from '../common.js';
 import type { ApiResponseDef, ApiRouteDef, HttpMethod } from '../api/route.js';
@@ -271,6 +272,15 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     ok: s.m7ChangeImpactSchema,
     tag: 'changes',
   }),
+  route('post', '/changes/{id}/sign-challenge', {
+    op: 'm7CreateChangeSignChallenge',
+    summary: 'Défi de signature `approved` d’un changement (instantané calculé par M7, §3.2)',
+    access: 'm7.change.approve',
+    params: id,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'changes',
+  }),
   route('post', '/changes/{id}/{action}', {
     op: 'm7ActOnChange',
     summary: 'Soumettre, approuver, refuser, vérifier, mettre en production ou clore (§3.2)',
@@ -291,6 +301,17 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
     s.m7DeviationSchema,
     { patch: s.m7DeviationPatchBodySchema, createEvents: ['quality.deviation.opened'] },
   ),
+  route('post', '/deviations/{id}/sign-challenge', {
+    op: 'm7CreateDeviationSignChallenge',
+    summary:
+      'Défi de signature `approved` d’une décision sur une déviation (conclusion, clôture, approbation préalable ; §3.3)',
+    access: 'm7.deviation.investigate',
+    params: id,
+    body: s.m7DeviationSignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'quality',
+  }),
   route('post', '/deviations/{id}/{action}', {
     op: 'm7ActOnPlannedDeviation',
     summary: 'Approuver (avant application) ou appliquer une déviation planifiée (REQ-M7-027)',
@@ -311,6 +332,16 @@ export const M7_ROUTES: readonly ApiRouteDef[] = [
       patch: s.m7CapaPatchBodySchema,
     },
   ),
+  route('post', '/capas/{id}/sign-challenge', {
+    op: 'm7CreateCapaSignChallenge',
+    summary: 'Défi de signature `approved` d’une CAPA (approbation du plan ou clôture ; §3.3)',
+    access: 'm7.capa.manage',
+    params: id,
+    body: s.m7CapaSignChallengeBodySchema,
+    ok: signatureChallengeSchema,
+    status: 201,
+    tag: 'quality',
+  }),
   // ───────── PNF et formation ─────────
   ...crud(
     '/sops',

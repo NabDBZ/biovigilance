@@ -9,11 +9,12 @@
  *
  * @packageDocumentation
  */
-import type { IsoInstant, RequestContext, UUID } from '@biovigil/contracts';
+import type { IsoInstant, RequestContext, SignatureChallenge, UUID } from '@biovigil/contracts';
 import {
   M7_CAPA_PLAN_DAYS,
   m7CapaCreateBodySchema,
   m7CapaPatchBodySchema,
+  m7CapaSignChallengeBodySchema,
   qualityCapaClosed,
   qualityCapaDueSoon,
   type M7CapaSourceType,
@@ -38,8 +39,9 @@ import {
   meetRule,
   nextNumber,
   scheduleRule,
+  signChallengeFor,
   signWith,
-  torontoIsoDate,
+  type M7SignTarget,
   type StateMachine,
 } from '../common/records.js';
 import type { M7Store } from '../store/store.js';
@@ -97,6 +99,32 @@ function view(r: CapaRow) {
 
 /** Vue d'une CAPA. */
 export type CapaView = ReturnType<typeof view>;
+
+/**
+ * Instantané signé d'une CAPA (REQ-M7-019) : plan (action, responsable, échéance, critères
+ * d'efficacité), état de départ et décision (`in_progress` : approbation du plan ; `closed` :
+ * efficacité vérifiée). Calculé côté serveur au défi puis à la transition.
+ */
+export function capaSignTarget(r: CapaRow, decision: 'in_progress' | 'closed'): M7SignTarget {
+  return {
+    entity: m7Ref('capa', r.id),
+    snapshot: {
+      number: r.number,
+      sourceType: r.sourceType,
+      sourceId: r.sourceId,
+      gvpRiskLevel: r.gvpRiskLevel,
+      actionType: r.actionType,
+      description: r.description,
+      ownerId: r.ownerId,
+      dueAt: isoOrNull(r.dueAt),
+      effectivenessCriteria: r.effectivenessCriteria,
+      implementedAt: isoOrNull(r.implementedAt),
+      from: r.status,
+      decision,
+      effective: decision === 'closed' ? true : null,
+    },
+  };
+}
 
 /** Service des CAPA. */
 export class CapaService {
@@ -165,17 +193,38 @@ export class CapaService {
         entity: ref,
         after: { number: row.number, sourceType: row.sourceType, status: row.status },
       });
+      // Jour 0 : ouverture de la CAPA (registre 04 §2) ; preuve du jour 0 exigée par le moteur
+      // (`errors.deadlines.day0_evidence_required`), comme pour toute autre règle de M7. Variante
+      // « risque 1 GVP » : plafond de `M7_RULE_VARIANTS` (M7_CAPA_PLAN_DAYS), jamais codé en dur.
       const risk1 = body.gvpRiskLevel === 1;
-      await this.p.deadlines.schedule(tctx, {
-        rule: 'M7_CAPA_PLAN',
-        entity: ref,
-        day0: torontoIsoDate(now),
-        day0At: iso(now) as IsoInstant,
-        ...(risk1 ? { notAfter: iso(addDays(now, M7_CAPA_PLAN_DAYS.gvpRisk1)) as IsoInstant } : {}),
+      await scheduleRule(this.p, tctx, 'M7_CAPA_PLAN', ref, now, {
+        ...(risk1 ? { notAfter: addDays(now, M7_CAPA_PLAN_DAYS.gvpRisk1) } : {}),
         owner: { userId: body.ownerId as UUID },
+        note: `jour 0 : ouverture de la CAPA ${row.number} (source ${row.sourceType}${
+          risk1 ? ', risque 1 GVP' : ''
+        })`,
       });
       return view(row);
     });
+  }
+
+  /**
+   * `POST /capas/:id/sign-challenge` : défi de la signature `approved` de l'approbation du plan
+   * (`in_progress` depuis `planned`) ou de la clôture (`closed`, efficacité vérifiée) ; convention
+   * DC-M0-ESIGN, instantané calculé côté serveur.
+   */
+  async signChallenge(ctx: RequestContext, id: string, raw: unknown): Promise<SignatureChallenge> {
+    const body = parseM7Input(m7CapaSignChallengeBodySchema, raw ?? {});
+    const cur = await this.require(id);
+    assertTransition(CAPA_MACHINE, cur.status, body.decision);
+    if (body.decision === 'in_progress' && cur.status !== 'planned') {
+      m7Fail('invalid_transition', { from: cur.status, to: body.decision });
+    }
+    await this.p.authz.assert(
+      ctx,
+      body.decision === 'closed' ? 'm7.quality.close' : 'm7.capa.manage',
+    );
+    return signChallengeFor(this.p, ctx, capaSignTarget(cur, body.decision), 'approved');
   }
 
   /** `PATCH /capas/:id` : transitions (§3.3). */
@@ -193,7 +242,8 @@ export class CapaService {
       const ref = m7Ref('capa', id);
       let signatureId: string | undefined;
       if ((to === 'in_progress' && cur.status === 'planned') || to === 'closed') {
-        signatureId = (await signWith(this.p, tctx, body.esign, 'approved')).id;
+        const target = capaSignTarget(cur, to === 'closed' ? 'closed' : 'in_progress');
+        signatureId = (await signWith(this.p, tctx, body.esign, 'approved', target)).id;
       }
       const patch: Partial<CapaRow> = { status: to };
       if (to === 'implemented') {

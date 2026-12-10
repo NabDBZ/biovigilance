@@ -44,6 +44,7 @@
     "session_delegation_failed": "La session d’inspection n’a pas pu être ouverte par la plateforme.",
     "pii_in_free_text": "Le texte libre semble contenir des renseignements personnels : retirez-les.",
     "key_designation_missing": "Une désignation clé du personnel manque.",
+    "signature_target_mismatch": "La signature ne porte pas sur l’état actuel de l’enregistrement : demandez un nouveau défi.",
     "deadlines_unavailable": "Le moteur d’échéances n’est pas disponible.",
     "pii_unavailable": "Le chiffrement des renseignements personnels n’est pas disponible."
   },
