@@ -172,7 +172,7 @@ describe('manifeste M7 et lint des registres', () => {
     });
     const count = Object.values(doc.paths).reduce((n, p) => n + Object.keys(p).length, 0);
     expect(count).toBe(m7.M7_ROUTES.length);
-    expect(m7.M7_ROUTES).toHaveLength(99);
+    expect(m7.M7_ROUTES).toHaveLength(102); // dont les 3 défis de signature (changements, déviations, CAPA)
   });
 });
 
@@ -193,6 +193,30 @@ describe('DTO M7', () => {
         endsAt: '2027-05-02T12:00:00.000Z',
       }).success,
     ).toBe(true);
+  });
+
+  it('défis de signature des déviations et des CAPA : décisions fermées, corps strict', () => {
+    const dev = m7.m7DeviationSignChallengeBodySchema;
+    expect(
+      dev.safeParse({ decision: 'capa_required', rootCause: 'Cause synthétique', systemic: true })
+        .success,
+    ).toBe(true);
+    expect(dev.safeParse({ decision: 'approved' }).success).toBe(false);
+    expect(dev.safeParse({ decision: 'closed', snapshot: {} }).success).toBe(false);
+    expect(m7.m7CapaSignChallengeBodySchema.safeParse({ decision: 'in_progress' }).success).toBe(
+      true,
+    );
+    expect(m7.m7CapaSignChallengeBodySchema.safeParse({ decision: 'implemented' }).success).toBe(
+      false,
+    );
+    const ops = m7.M7_ROUTES.filter((r) => r.path.endsWith('/sign-challenge')).map(
+      (r) => r.operationId,
+    );
+    expect(ops).toEqual([
+      'm7CreateChangeSignChallenge',
+      'm7CreateDeviationSignChallenge',
+      'm7CreateCapaSignChallenge',
+    ]);
   });
 
   it('attestation de formation : signature obligatoire (DC-M7-02, `acknowledged`)', () => {

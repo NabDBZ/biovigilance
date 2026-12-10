@@ -102,8 +102,9 @@ SQL, rien n'est transmis ailleurs qu'au simulateur M6. Elle :
   verrouillé) et une demande de Santé Canada ; 4 stratégies M3 (brouillon, en approbation,
   actives, dont une avec exécution Embase importée, triée et un résultat) ; 2 lots fictifs, 7
   plaintes M4 (reçues à rappel de classe II décidé), 2 pénuries et 2 incidents RSD (vol avec
-  police avisée, perte) ; 4 autorisations M5 et une molécule surveillée ; 3 changements et 3
-  déviations M7 ;
+  police avisée, perte) ; 4 autorisations M5 et une molécule surveillée ; 4 changements M7
+  (brouillon à approuvé et signé par l'AQ), 4 déviations (dont une à `capa_required`, conclusion
+  signée) et une CAPA issue de cette déviation (plan approuvé et signé) ;
 - complète le profil M6 avec le numéro de compagnie REP **fictif** `SYNTH-99999` (préfixe
   `SYNTH-` : ce n'est pas un identifiant de Santé Canada ; à remplacer par le vrai numéro hors
   démonstration) et deux contacts `@example.test`.
@@ -114,8 +115,7 @@ rien. Un élément en échec est signalé (`!`) sans arrêter les autres ; relan
 `DEMO_ENRICH_ONLY=IA,M6` limite aux modules nommés. Limites (défauts de l'API, laissés au stade
 précédent) : signal M2 non évaluable (`assess` en 500), RSA non compilable (MedDRA fictif non
 actif), rapport de rappel à Santé Canada en 500 (rappel `decided`), publication HPS d'une pénurie
-impossible (pièce jointe attendue), aucune signature M7 (changements `pending_approval`,
-déviations sans CAPA ; `POST /m7/capas` refuse toute CAPA : preuve du jour 0 manquante).
+impossible (pièce jointe attendue).
 
 Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,
 aucune transmission réelle). `dev:all` les affiche en information :

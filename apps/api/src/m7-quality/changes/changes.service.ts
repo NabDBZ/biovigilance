@@ -18,6 +18,7 @@ import {
   activeRulesOf,
   type ModuleCode,
   type RequestContext,
+  type SignatureChallenge,
   type TxRequestContext,
   type UUID,
 } from '@biovigil/contracts';
@@ -49,7 +50,9 @@ import {
   nextNumber,
   requireReason,
   scheduleRule,
+  signChallengeFor,
   signWith,
+  type M7SignTarget,
   type StateMachine,
 } from '../common/records.js';
 import type { M7Store } from '../store/store.js';
@@ -139,6 +142,34 @@ function view(r: ChangeRow) {
 
 /** Vue d'un changement. */
 export type ChangeView = ReturnType<typeof view>;
+
+/**
+ * Instantané signé à l'approbation (REQ-M7-019) : contenu de la demande et de son analyse
+ * d'impact, plus les signatures déjà apposées (chaque approbateur signe l'état qu'il voit).
+ * Calculé côté serveur, au défi puis à la signature ; toute modification entre les deux refuse la
+ * signature.
+ */
+export function changeSignTarget(r: ChangeRow): M7SignTarget {
+  return {
+    entity: m7Ref('change_request', r.id),
+    snapshot: {
+      number: r.number,
+      title: r.title,
+      description: r.description,
+      reason: r.reason,
+      category: r.category,
+      status: r.status,
+      gxpImpact: r.gxpImpact,
+      impactedReqCodes: [...r.impactedReqCodes],
+      revalidationScope: r.revalidationScope,
+      privacyImpact: r.privacyImpact,
+      linkedPrUrls: [...r.linkedPrUrls],
+      targetReleaseId: r.targetReleaseId,
+      priorSignatureIds: [...r.approvedSignatureIds],
+      decision: 'approve',
+    },
+  };
+}
 
 /** Service des changements. */
 export class ChangesService {
@@ -327,6 +358,28 @@ export class ChangesService {
     return out;
   }
 
+  /**
+   * `POST /changes/:id/sign-challenge` : défi de la signature `approved` (convention
+   * DC-M0-ESIGN ; instantané calculé côté serveur). Mêmes contrôles que l'approbation : état,
+   * demandeur exclu, rôle attendu au rang de la signature.
+   */
+  async signChallenge(ctx: RequestContext, id: string): Promise<SignatureChallenge> {
+    const cur = await this.require(id);
+    this.assertCanApprove(ctx, cur);
+    return signChallengeFor(this.p, ctx, changeSignTarget(cur), 'approved');
+  }
+
+  /** Contrôles d'une approbation ; renvoie le rôle attendu au rang de la signature. */
+  private assertCanApprove(ctx: RequestContext, cur: ChangeRow): string {
+    if (cur.status !== 'pending_approval' && cur.status !== 'emergency_implemented') {
+      m7Fail('invalid_transition', { from: cur.status, to: 'approved' });
+    }
+    if (cur.requestedById === ctx.actor.id) m7Fail('self_approval');
+    const role = this.requiredApprovers(cur)[cur.approvedSignatureIds.length];
+    if (!role || !hasRole(ctx, role)) m7Fail('forbidden', { expected: role ?? null });
+    return role;
+  }
+
   /** `POST /changes/:id/:action` (§3.2). */
   async act(ctx: RequestContext, id: string, action: M7ChangeAction, raw: unknown) {
     const body = parseM7Input(m7ChangeActionBodySchema, raw ?? {});
@@ -382,15 +435,10 @@ export class ChangesService {
       esign?: { challengeId: UUID; idToken: string } | undefined;
     },
   ) {
-    if (cur.status !== 'pending_approval' && cur.status !== 'emergency_implemented') {
-      m7Fail('invalid_transition', { from: cur.status, to: 'approved' });
-    }
-    if (cur.requestedById === ctx.actor.id) m7Fail('self_approval');
+    const role = this.assertCanApprove(ctx, cur);
     const required = this.requiredApprovers(cur);
-    const role = required[cur.approvedSignatureIds.length];
-    if (!role || !hasRole(ctx, role)) m7Fail('forbidden', { expected: role ?? null });
     return write(this.p, ctx, 'm7.change.approve', async (tctx) => {
-      const sig = await signWith(this.p, tctx, body.esign, 'approved');
+      const sig = await signWith(this.p, tctx, body.esign, 'approved', changeSignTarget(cur));
       const signed = [...cur.approvedSignatureIds, sig.id];
       const complete = signed.length >= required.length;
       const emergency = cur.status === 'emergency_implemented';

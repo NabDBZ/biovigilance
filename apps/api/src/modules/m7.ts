@@ -23,7 +23,8 @@ import type {
   SettingsService,
 } from '@biovigil/contracts';
 import { M7_ROUTES } from '@biovigil/contracts/m7';
-import type { DynamicModule } from '@nestjs/common';
+import { Inject, Module, type DynamicModule, type OnModuleInit } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { connectionFromUrl, createQueueDriver } from '@biovigil/events';
 import { M7_API_MANIFEST } from '../m7-quality/common/manifest.js';
 import type { M7Platform, M7TransactionRunner } from '../m7-quality/common/platform.js';
@@ -38,6 +39,10 @@ import {
   type M7AggregateDb,
 } from '../m7-quality/aggregate/readers.js';
 import { M7_TOKENS } from '../m7-quality/common/tokens.js';
+import {
+  registerM7SigningRules,
+  type M7SigningRuleRegistry,
+} from '../m7-quality/common/signing-rules.js';
 import type { PrismaClient } from '@prisma/client';
 
 /** Compte de service synthétique des tâches de M7 (`seed/synthetic-cross`). */
@@ -81,83 +86,86 @@ export const m7Module: BusinessModuleFactory = (ctx) => {
   return {
     manifest: M7_API_MANIFEST,
     routes: M7_ROUTES,
-    nestModule: withM7Aggregates(
-      db,
-      withJobsHost(
-        ctx,
-        M7QualityModule.forRoot({
-          store: new PrismaM7Store(db),
-          platform: {
-            inject: [
-              t.audit,
-              t.events,
-              t.authz,
-              { token: t.esign, optional: true },
-              { token: t.settings, optional: true },
-              { token: t.documents, optional: true },
-              { token: t.deadlines, optional: true },
-              { token: t.pii, optional: true },
-            ] as unknown as string[],
-            useFactory: ((
-              audit: AuditService,
-              events: EventBus,
-              authz: AuthzService,
-              esign: EsignService | undefined,
-              settings: SettingsService | undefined,
-              documents: DocumentService | undefined,
-              deadlines: DeadlineService | undefined,
-              pii: PiiCrypto | undefined,
-            ): M7Platform => ({
-              clock,
-              transactions,
-              audit,
-              events,
-              authz,
-              esign: esign ?? noEsign,
-              deadlines: deadlines
-                ? ((deadlines as { forModule?: (m: 'm7') => DeadlineService }).forModule?.('m7') ??
-                  deadlines)
-                : noDeadlines,
-              settings: settings ?? { flag: async () => true },
-              /** Sans chiffrement de M0 : aucun champ PII n'est écrit (incidents refusés). */
-              pii: pii ?? noPii,
-              /**
-               * Sessions d'inspection de M0 (INT-08) : aucun service n'est encore exposé par M0 aux
-               * modules ; l'ouverture est refusée (prudent) jusqu'à la demande
-               * `2026-11-29-m7-sessions-inspection`.
-               */
-              inspectionSessions: noSessions,
-              directory: {
-                /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
-                usersWithRole: async (role) => {
-                  const now = new Date();
-                  const rows = await db.userRoleAssignment.findMany({
-                    where: {
-                      roleCode: role,
-                      revokedAt: null,
-                      validFrom: { lte: now },
-                      OR: [{ validTo: null }, { validTo: { gt: now } }],
-                      user: { status: 'active' },
-                    },
-                    select: { userId: true },
-                  });
-                  return [...new Set(rows.map((r) => r.userId as UUID))];
+    nestModule: withSigningRules(
+      withM7Aggregates(
+        db,
+        withJobsHost(
+          ctx,
+          M7QualityModule.forRoot({
+            store: new PrismaM7Store(db),
+            platform: {
+              inject: [
+                t.audit,
+                t.events,
+                t.authz,
+                { token: t.esign, optional: true },
+                { token: t.settings, optional: true },
+                { token: t.documents, optional: true },
+                { token: t.deadlines, optional: true },
+                { token: t.pii, optional: true },
+              ] as unknown as string[],
+              useFactory: ((
+                audit: AuditService,
+                events: EventBus,
+                authz: AuthzService,
+                esign: EsignService | undefined,
+                settings: SettingsService | undefined,
+                documents: DocumentService | undefined,
+                deadlines: DeadlineService | undefined,
+                pii: PiiCrypto | undefined,
+              ): M7Platform => ({
+                clock,
+                transactions,
+                audit,
+                events,
+                authz,
+                esign: esign ?? noEsign,
+                deadlines: deadlines
+                  ? ((deadlines as { forModule?: (m: 'm7') => DeadlineService }).forModule?.(
+                      'm7',
+                    ) ?? deadlines)
+                  : noDeadlines,
+                settings: settings ?? { flag: async () => true },
+                /** Sans chiffrement de M0 : aucun champ PII n'est écrit (incidents refusés). */
+                pii: pii ?? noPii,
+                /**
+                 * Sessions d'inspection de M0 (INT-08) : aucun service n'est encore exposé par M0 aux
+                 * modules ; l'ouverture est refusée (prudent) jusqu'à la demande
+                 * `2026-11-29-m7-sessions-inspection`.
+                 */
+                inspectionSessions: noSessions,
+                directory: {
+                  /** Rôles attribués et en vigueur (M0) ; demande `2026-11-29-m7-annuaire-roles`. */
+                  usersWithRole: async (role) => {
+                    const now = new Date();
+                    const rows = await db.userRoleAssignment.findMany({
+                      where: {
+                        roleCode: role,
+                        revokedAt: null,
+                        validFrom: { lte: now },
+                        OR: [{ validTo: null }, { validTo: { gt: now } }],
+                        user: { status: 'active' },
+                      },
+                      select: { userId: true },
+                    });
+                    return [...new Set(rows.map((r) => r.userId as UUID))];
+                  },
                 },
-              },
-              documents: {
-                getVersion: async (rctx, id) => {
-                  if (!documents) return undefined;
-                  try {
-                    return await documents.getVersion(rctx, id);
-                  } catch (e) {
-                    if (e instanceof BiovigilError && e.code === 'NOT_FOUND') return undefined;
-                    throw e;
-                  }
+                documents: {
+                  getVersion: async (rctx, id) => {
+                    if (!documents) return undefined;
+                    try {
+                      return await documents.getVersion(rctx, id);
+                    } catch (e) {
+                      if (e instanceof BiovigilError && e.code === 'NOT_FOUND') return undefined;
+                      throw e;
+                    }
+                  },
                 },
-              },
-            })) as (...deps: never[]) => M7Platform,
-          },
-        }),
+              })) as (...deps: never[]) => M7Platform,
+            },
+          }),
+        ),
       ),
     ),
   };
@@ -201,4 +209,36 @@ function withM7Aggregates(prisma: PrismaClient, quality: DynamicModule): Dynamic
       readers: M7_AGGREGATE_READERS,
     }),
   );
+}
+
+/**
+ * Déclare les règles de signature des instantanés de M7 (`M7_SIGNING_RULES`) au registre de
+ * `@biovigil/esign` à l'initialisation, comme M1 à M5 : sans elles, tout défi de M7 est refusé
+ * (`esign.errors.no_signing_rule`).
+ */
+class M7MountInit implements OnModuleInit {
+  constructor(@Inject(ModuleRef) private readonly moduleRef: ModuleRef) {}
+
+  onModuleInit(): void {
+    let esign: { rules?: M7SigningRuleRegistry } | undefined;
+    try {
+      esign = this.moduleRef.get(CORE_SERVICE_TOKENS.esign, { strict: false });
+    } catch {
+      esign = undefined;
+    }
+    registerM7SigningRules(esign?.rules);
+  }
+}
+
+/** Module de montage de M7 (règles de signature). */
+@Module({})
+class M7MountModule {}
+
+/** Ajoute l'initialisation du montage (règles de signature) autour du module qualité. */
+function withSigningRules(quality: DynamicModule): DynamicModule {
+  return {
+    module: M7MountModule,
+    imports: [quality],
+    providers: [M7MountInit],
+  };
 }

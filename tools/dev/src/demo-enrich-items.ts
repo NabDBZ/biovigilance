@@ -7,8 +7,7 @@
  * Limites connues (états laissés en amont, voir `docs/DEMARRAGE_LOCAL.md`) : évaluation d'un
  * signal M2 (l'API range l'identifiant de version dans une colonne qui référence le document),
  * compilation d'un RSA (version MedDRA activée requise), rapport de rappel à Santé Canada (M6
- * refuse la demande du compte de service de M4), approbation d'un changement M7 (aucun défi de
- * signature exposé pour l'entité).
+ * refuse la demande du compte de service de M4).
  *
  * @packageDocumentation
  */
@@ -1590,7 +1589,9 @@ function m5Items(): EnrichItem[] {
 }
 
 // ---------------------------------------------------------------------------------------------
-// M7 : changements (brouillon → en approbation), déviations, CAPA.
+// M7 : changements (brouillon → approuvé et signé), déviations (jusqu'à `capa_required`), CAPA.
+// Signatures `approved` par les défis de M7 (`POST /m7/<entité>/{id}/sign-challenge`,
+// instantané calculé par l'API, DC-M0-ESIGN).
 // ---------------------------------------------------------------------------------------------
 
 function m7Items(): EnrichItem[] {
@@ -1598,7 +1599,7 @@ function m7Items(): EnrichItem[] {
     key: string;
     title: string;
     category: string;
-    stage: 'draft' | 'impact_assessment' | 'pending_approval';
+    stage: 'draft' | 'impact_assessment' | 'pending_approval' | 'approved';
   }[] = [
     {
       key: 'M7-CHG-01',
@@ -1618,6 +1619,12 @@ function m7Items(): EnrichItem[] {
       category: 'configuration',
       stage: 'pending_approval',
     },
+    {
+      key: 'M7-CHG-04',
+      title: 'libellé d’aide sur l’écran des échéances',
+      category: 'minor',
+      stage: 'approved',
+    },
   ];
   const items: EnrichItem[] = changes.map((c) =>
     tagged(
@@ -1627,7 +1634,10 @@ function m7Items(): EnrichItem[] {
       { account: 'qa', path: '/m7/changes', paged: false },
       async (ctx) => {
         const qa = await ctx.as('qa');
-        const created = await qa.ok('POST', '/m7/changes', {
+        // Le demandeur ne peut pas approuver sa propre demande (`self_approval`) : le changement
+        // approuvé est demandé par pv_specialist, puis évalué et signé par l'AQ.
+        const requester = c.stage === 'approved' ? await ctx.as('pv_specialist') : qa;
+        const created = await requester.ok('POST', '/m7/changes', {
           title: enrichLabel(c.key, c.title),
           description: 'SYNTHÉTIQUE — description fictive',
           reason: 'SYNTHÉTIQUE — demande fictive des utilisateurs',
@@ -1635,13 +1645,22 @@ function m7Items(): EnrichItem[] {
         });
         if (c.stage === 'draft') return 'brouillon (draft)';
         const id = idOf(created, 'changement');
-        await qa.ok('POST', `/m7/changes/${id}/submit`, {});
+        await requester.ok('POST', `/m7/changes/${id}/submit`, {});
         await qa.ok('POST', `/m7/changes/${id}/impact`, {
           changedPaths: ['apps/web/app/fictif-demo.tsx'],
         });
         if (c.stage === 'impact_assessment') return 'analyse d’impact (impact_assessment)';
         await qa.ok('POST', `/m7/changes/${id}/submit`, {});
-        return 'en approbation (pending_approval)';
+        if (c.stage === 'pending_approval') return 'en approbation (pending_approval)';
+        // Aucun REQ PV, RSD ni RP touché : seule l'AQ approuve (signature `approved`).
+        const approved = await signedCall<{ status?: string }>(
+          qa,
+          `/m7/changes/${id}/sign-challenge`,
+          {},
+          `/m7/changes/${id}/approve`,
+          {},
+        );
+        return `approuvé et signé (${approved.status ?? '?'})`;
       },
     ),
   );
@@ -1651,6 +1670,8 @@ function m7Items(): EnrichItem[] {
     source: string;
     hoursAgo: number;
     investigate?: string;
+    /** Conclusion signée de l'enquête (`capa_required`). */
+    conclude?: boolean;
   }[] = [
     {
       key: 'M7-DEV-01',
@@ -1666,6 +1687,14 @@ function m7Items(): EnrichItem[] {
       hoursAgo: 30,
     },
     { key: 'M7-DEV-03', text: 'écart d’audit interne fictif', source: 'audit', hoursAgo: 8 },
+    {
+      key: 'M7-DEV-04',
+      text: 'échéance interne d’un rappel fictif suivie hors système',
+      source: 'process',
+      hoursAgo: 120,
+      investigate: 'tableau de suivi fictif tenu hors BioVigil, sans revue',
+      conclude: true,
+    },
   ];
   for (const d of deviations) {
     items.push(
@@ -1684,20 +1713,74 @@ function m7Items(): EnrichItem[] {
             ownerId: await ctx.userId('qa'),
           });
           if (!d.investigate) return 'ouverte (enquête de 30 jours)';
-          // `capa_required` exige une signature sans défi exposé pour M7 : l'enquête reste ouverte.
-          await qa.ok('PATCH', `/m7/deviations/${idOf(dev, 'déviation')}`, {
-            status: 'under_investigation',
+          const id = idOf(dev, 'déviation');
+          const investigation = {
             rootCause: enrichLabel(d.key, d.investigate),
-            systemic: false,
+            systemic: d.conclude === true,
+          };
+          await qa.ok('PATCH', `/m7/deviations/${id}`, {
+            status: 'under_investigation',
+            ...investigation,
           });
-          return 'en enquête (under_investigation), cause fondamentale saisie';
+          if (!d.conclude) return 'en enquête (under_investigation), cause fondamentale saisie';
+          // Conclusion signée : le défi porte sur l'enquête telle qu'elle sera enregistrée.
+          const challenge = await qa.ok<{ challengeId: string; reauthUrl: string }>(
+            'POST',
+            `/m7/deviations/${id}/sign-challenge`,
+            { decision: 'capa_required', ...investigation },
+          );
+          await qa.ok('PATCH', `/m7/deviations/${id}`, {
+            status: 'capa_required',
+            ...investigation,
+            esign: await qa.esignProof(challenge),
+          });
+          return 'CAPA requise (capa_required), conclusion signée';
         },
       ),
     );
   }
-  // Aucune CAPA : `POST /m7/capas` planifie `M7_CAPA_PLAN` sans preuve du jour 0 et l'API répond
-  // toujours 400 (`errors.deadlines.day0_evidence_required`) ; une CAPA « déviation » exigerait de
-  // plus `capa_required` (signature sans défi exposé pour M7). Voir docs/DEMARRAGE_LOCAL.md.
+  // CAPA issue de M7-DEV-04 (`capa_required`) : plan approuvé et signé (`planned` → `in_progress`).
+  // L'échéance `M7_CAPA_PLAN` est planifiée par l'API (jour 0 : ouverture de la CAPA).
+  items.push(
+    tagged(
+      'M7',
+      'M7-CAPA-01',
+      'CAPA issue d’une déviation',
+      { account: 'qa', path: '/m7/capas', paged: false },
+      async (ctx) => {
+        const qa = await ctx.as('qa');
+        const deviations = await listAll<{ id: string; status: string; description?: string }>(
+          qa,
+          '/m7/deviations',
+          false,
+        );
+        const source = deviations.find((x) => containsTag([x], 'M7-DEV-04'));
+        if (!source || source.status !== 'capa_required') {
+          throw new Error('déviation M7-DEV-04 absente ou pas à « capa_required »');
+        }
+        const capa = await qa.ok('POST', '/m7/capas', {
+          sourceType: 'deviation',
+          sourceId: source.id,
+          actionType: 'corrective',
+          description: enrichLabel('M7-CAPA-01', 'intégrer le suivi des échéances à BioVigil'),
+          ownerId: await ctx.userId('qa'),
+          dueAt: isoIn(ctx.now, 24 * 30),
+          effectivenessCriteria: 'SYNTHÉTIQUE — aucune échéance suivie hors système sur 3 mois',
+        });
+        const id = idOf(capa, 'CAPA');
+        const challenge = await qa.ok<{ challengeId: string; reauthUrl: string }>(
+          'POST',
+          `/m7/capas/${id}/sign-challenge`,
+          { decision: 'in_progress' },
+        );
+        await qa.ok('PATCH', `/m7/capas/${id}`, {
+          status: 'in_progress',
+          esign: await qa.esignProof(challenge),
+        });
+        return 'plan approuvé et signé (in_progress)';
+      },
+    ),
+  );
   return items;
 }
 

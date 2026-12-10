@@ -39,9 +39,10 @@ describe('Fonctionnalité: Déviations et CAPA', () => {
     );
     // Quand l'AQ l'approuve par une signature "approved"
     const qa = t.as(['qa']);
-    await t.svc.deviations.act(qa, d.id, 'approve', {
-      esign: await t.esign(qa, { snapshot: { deviation: d.id } }),
+    const approval = await t.svc.deviations.signChallenge(qa, d.id, {
+      decision: 'approve_planned',
     });
+    await t.svc.deviations.act(qa, d.id, 'approve', { esign: t.proof(qa, approval) });
     // Alors elle peut être appliquée
     const applied = await t.svc.deviations.act(user, d.id, 'apply', {});
     expect(applied.appliedAt).not.toBeNull();
@@ -68,11 +69,32 @@ describe('Fonctionnalité: Déviations et CAPA', () => {
     expect(await reasonOf(t.svc.deviations.patch(qa, d.id, { status: 'capa_required' }))).toBe(
       'm7.errors.root_cause_required',
     );
+    const investigation = { rootCause: 'Surveillance du relais absente.', systemic: true };
+    const challenge = await t.svc.deviations.signChallenge(qa, d.id, {
+      decision: 'capa_required',
+      ...investigation,
+    });
+    // (un instantané différent de celui du défi est refusé, REQ-M7-019)
+    expect(
+      await reasonOf(
+        t.svc.deviations.patch(qa, d.id, {
+          status: 'capa_required',
+          rootCause: 'Autre cause.',
+          systemic: true,
+          esign: t.proof(qa, challenge),
+        }),
+      ),
+    ).toBe('m7.errors.signature_target_mismatch');
     const concluded = await t.svc.deviations.patch(qa, d.id, {
       status: 'capa_required',
-      rootCause: 'Surveillance du relais absente.',
-      systemic: true,
-      esign: await t.esign(qa, { snapshot: { deviation: d.id } }),
+      ...investigation,
+      esign: t.proof(
+        qa,
+        await t.svc.deviations.signChallenge(qa, d.id, {
+          decision: 'capa_required',
+          ...investigation,
+        }),
+      ),
     });
     // Alors la déviation passe à "capa_required" et l'échéance d'enquête est respectée
     expect(concluded.status).toBe('capa_required');
@@ -120,7 +142,10 @@ describe('Fonctionnalité: Déviations et CAPA', () => {
     // Quand le plan est approuvé puis la CAPA mise en œuvre
     await t.svc.capas.patch(head, c.id, {
       status: 'in_progress',
-      esign: await t.esign(head, { snapshot: { capa: c.id } }),
+      esign: t.proof(
+        head,
+        await t.svc.capas.signChallenge(head, c.id, { decision: 'in_progress' }),
+      ),
     });
     expect((await deadline(t, 'capa', c.id, 'M7_CAPA_PLAN'))?.status).toBe('met');
     await t.svc.capas.patch(head, c.id, { status: 'implemented' });
@@ -148,7 +173,7 @@ describe('Fonctionnalité: Déviations et CAPA', () => {
     const closed = await t.svc.capas.patch(qa, c.id, {
       status: 'closed',
       effective: true,
-      esign: await t.esign(qa, { snapshot: { capa: c.id } }),
+      esign: t.proof(qa, await t.svc.capas.signChallenge(qa, c.id, { decision: 'closed' })),
     });
     // Alors elle est close et l'événement "quality.capa.closed" est publié
     expect(closed.status).toBe('closed');

@@ -5,7 +5,15 @@
  *
  * @packageDocumentation
  */
-import type { RequestContext, SignatureMeaning, UUID, VersionView } from '@biovigil/contracts';
+import {
+  BiovigilError,
+  type DeadlineService,
+  type RequestContext,
+  type SignatureChallenge,
+  type SignatureMeaning,
+  type UUID,
+  type VersionView,
+} from '@biovigil/contracts';
 import { M7_DEADLINE_RULES, M7_TASK_TYPES } from '@biovigil/contracts/m7';
 import { M7_API_MANIFEST } from '../common/manifest.js';
 import { InMemoryHolidayProvider } from '@biovigil/deadlines';
@@ -72,6 +80,32 @@ export interface M7TestBed {
     target: { documentVersionId: UUID } | { snapshot: Record<string, string> },
     meaning?: SignatureMeaning,
   ): Promise<{ challengeId: UUID; idToken: string }>;
+  /** Preuve fraîche (jeton OIDC factice) pour un défi créé par un endpoint `…/sign-challenge`. */
+  proof(ctx: RequestContext, challenge: SignatureChallenge): { challengeId: UUID; idToken: string };
+}
+
+/**
+ * Parité avec le moteur réel (`@biovigil/deadlines`) : toute planification exige une preuve du
+ * jour 0 (`errors.deadlines.day0_evidence_required`), que le simulacre ne contrôle pas.
+ */
+export function requireDay0Evidence(deadlines: DeadlineService): DeadlineService {
+  return new Proxy(deadlines, {
+    get(target, prop, receiver) {
+      const value = Reflect.get(target, prop, receiver) as unknown;
+      if (prop !== 'schedule' || typeof value !== 'function') {
+        return typeof value === 'function' ? value.bind(target) : value;
+      }
+      return (ctx: unknown, input: Parameters<DeadlineService['schedule']>[1]) => {
+        const ev = input.day0Evidence;
+        if (!ev || (!ev.documentId && !ev.note?.trim())) {
+          throw new BiovigilError('VALIDATION', 'errors.deadlines.day0_evidence_required', {
+            rule: input.rule,
+          });
+        }
+        return (value as DeadlineService['schedule']).call(target, ctx as never, input);
+      };
+    },
+  });
 }
 
 /** Crée le banc d'essai (horloge fixée à `now`). */
@@ -100,7 +134,7 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
     esign: biz.esign,
     settings: core.settings,
     documents,
-    deadlines: biz.deadlines.forModule('m7'),
+    deadlines: requireDay0Evidence(biz.deadlines.forModule('m7')),
     pii: core.pii,
     inspectionSessions: {
       open: async (_ctx, input) => {
@@ -134,6 +168,10 @@ export function createM7TestBed(now = '2026-12-07T15:00:00Z'): M7TestBed {
     as: (roles, id) => core.context({ actor: { roles, ...(id ? { id: id as UUID } : {}) } }),
     service: (permissions) =>
       core.context({ actor: { kind: 'service', roles: ['svc_ci_synth'], permissions } }),
+    proof: (ctx, challenge) => ({
+      challengeId: challenge.challengeId,
+      idToken: idTokenForChallenge(biz.oidc, challenge.reauthUrl, { sub: ctx.actor.id }),
+    }),
     async esign(ctx, target, meaning = 'approved') {
       const c = await biz.esign.createChallenge(ctx, {
         target:

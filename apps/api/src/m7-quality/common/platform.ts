@@ -120,6 +120,7 @@ export const M7_ERROR_CODES = {
   session_delegation_failed: 'INVALID_STATE',
   pii_in_free_text: 'VALIDATION',
   key_designation_missing: 'INVALID_STATE',
+  signature_target_mismatch: 'HASH_MISMATCH',
 } as const;
 
 /** Raison d'une erreur M7. */

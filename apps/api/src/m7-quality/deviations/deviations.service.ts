@@ -11,12 +11,19 @@
  *
  * @packageDocumentation
  */
-import type { RequestContext, TxRequestContext, UUID } from '@biovigil/contracts';
+import type {
+  RequestContext,
+  SignatureChallenge,
+  TxRequestContext,
+  UUID,
+} from '@biovigil/contracts';
 import {
   m7DeviationActionBodySchema,
   m7DeviationCreateBodySchema,
   m7DeviationPatchBodySchema,
+  m7DeviationSignChallengeBodySchema,
   qualityDeviationOpened,
+  type M7DeviationSignDecision,
   type M7DeviationSource,
   type M7DeviationStatus,
 } from '@biovigil/contracts/m7';
@@ -39,7 +46,9 @@ import {
   nextNumber,
   requireReason,
   scheduleRule,
+  signChallengeFor,
   signWith,
+  type M7SignTarget,
   type StateMachine,
 } from '../common/records.js';
 import type { M7Store } from '../store/store.js';
@@ -98,6 +107,36 @@ function view(r: DeviationRow) {
 
 /** Vue d'une déviation. */
 export type DeviationView = ReturnType<typeof view>;
+
+/**
+ * Instantané signé d'une décision sur une déviation (REQ-M7-018, REQ-M7-019, REQ-M7-027) :
+ * l'enquête telle qu'elle sera enregistrée (cause fondamentale, caractère systémique, impact),
+ * l'état de départ, la décision et, pour `closed_no_capa`, la justification. Calculé côté serveur
+ * au défi puis à la décision : toute différence refuse la signature.
+ */
+export function deviationSignTarget(
+  r: DeviationRow,
+  decision: M7DeviationSignDecision,
+  justification?: string,
+): M7SignTarget {
+  return {
+    entity: m7Ref('deviation', r.id),
+    snapshot: {
+      number: r.number,
+      planned: r.planned,
+      source: r.source,
+      description: r.description,
+      entityRef: r.entityRef,
+      detectedAt: isoOrNull(r.detectedAt),
+      rootCause: r.rootCause,
+      systemic: r.systemic,
+      impactAssessment: r.impactAssessment,
+      from: r.status,
+      decision,
+      justification: decision === 'closed_no_capa' ? (justification?.trim() ?? null) : null,
+    },
+  };
+}
 
 /** Service des déviations. */
 export class DeviationsService {
@@ -201,25 +240,33 @@ export class DeviationsService {
     return view(row);
   }
 
-  /** `PATCH /deviations/:id` : enquête et transitions (§3.3). */
-  async patch(ctx: RequestContext, id: string, raw: unknown) {
-    const body = parseM7Input(m7DeviationPatchBodySchema, raw);
+  /**
+   * Contrôles d'une modification ou d'une décision (§3.3) : transition permise, déviation
+   * planifiée approuvée, enquête complète, justification, CAPA liées closes.
+   */
+  private async prepare(
+    cur: DeviationRow,
+    body: {
+      rootCause?: string | undefined;
+      systemic?: boolean | undefined;
+      impactAssessment?: string | undefined;
+      status?: DeviationRow['status'] | undefined;
+      reason?: string | undefined;
+    },
+  ) {
     assertNoPii('rootCause', body.rootCause);
     assertNoPii('impactAssessment', body.impactAssessment);
-    const cur = await this.require(id);
     const to = body.status ?? cur.status;
     if (to !== cur.status) assertTransition(DEVIATION_MACHINE, cur.status, to);
     if (cur.planned && !cur.approvedBeforeAt && to !== cur.status) {
       m7Fail('planned_deviation_not_approved');
     }
-    const closing = to === 'closed' || to === 'closed_no_capa';
-    const permission = closing ? 'm7.quality.close' : 'm7.deviation.investigate';
     const patch: Partial<DeviationRow> = {
       ...(body.rootCause !== undefined ? { rootCause: body.rootCause } : {}),
       ...(body.systemic !== undefined ? { systemic: body.systemic } : {}),
       ...(body.impactAssessment !== undefined ? { impactAssessment: body.impactAssessment } : {}),
     };
-    const merged = { ...cur, ...patch };
+    const merged: DeviationRow = { ...cur, ...patch };
     if (to === 'capa_required' || to === 'closed_no_capa') {
       if (!merged.rootCause?.trim() || merged.systemic === null) m7Fail('root_cause_required');
     }
@@ -227,15 +274,57 @@ export class DeviationsService {
     if (to === 'closed') {
       const capas = await this.store.list<{ status: string; sourceType: string; sourceId: string }>(
         'm7Capa',
-        { sourceType: 'deviation', sourceId: id },
+        { sourceType: 'deviation', sourceId: cur.id },
       );
       if (capas.length === 0 || capas.some((c) => c.status !== 'closed')) m7Fail('capa_open');
     }
+    return { to, patch, merged };
+  }
+
+  /**
+   * `POST /deviations/:id/sign-challenge` : défi de la signature `approved` d'une décision
+   * (conclusion de l'enquête, clôture, approbation préalable d'une déviation planifiée ;
+   * convention DC-M0-ESIGN). L'instantané est calculé côté serveur à partir de l'enregistrement
+   * et de l'enquête proposée, avec les mêmes contrôles que la décision elle-même.
+   */
+  async signChallenge(ctx: RequestContext, id: string, raw: unknown): Promise<SignatureChallenge> {
+    const body = parseM7Input(m7DeviationSignChallengeBodySchema, raw ?? {});
+    const cur = await this.require(id);
+    if (body.decision === 'approve_planned') {
+      this.assertCanApprovePlanned(ctx, cur);
+      return signChallengeFor(this.p, ctx, deviationSignTarget(cur, 'approve_planned'), 'approved');
+    }
+    const closing = body.decision !== 'capa_required';
+    await this.p.authz.assert(ctx, closing ? 'm7.quality.close' : 'm7.deviation.investigate');
+    const { merged } = await this.prepare(cur, { ...body, status: body.decision });
+    return signChallengeFor(
+      this.p,
+      ctx,
+      deviationSignTarget(merged, body.decision, body.reason),
+      'approved',
+    );
+  }
+
+  /** Contrôles de l'approbation préalable d'une déviation planifiée (AQ, REQ-M7-027). */
+  private assertCanApprovePlanned(ctx: RequestContext, cur: DeviationRow): void {
+    if (!cur.planned) m7Fail('invalid_transition', { planned: false });
+    if (cur.approvedBeforeAt) m7Fail('invalid_transition', { approved: true });
+    if (!hasRole(ctx, 'qa')) m7Fail('forbidden', { role: 'qa' });
+  }
+
+  /** `PATCH /deviations/:id` : enquête et transitions (§3.3). */
+  async patch(ctx: RequestContext, id: string, raw: unknown) {
+    const body = parseM7Input(m7DeviationPatchBodySchema, raw);
+    const cur = await this.require(id);
+    const { to, patch, merged } = await this.prepare(cur, body);
+    const closing = to === 'closed' || to === 'closed_no_capa';
+    const permission = closing ? 'm7.quality.close' : 'm7.deviation.investigate';
     return write(this.p, ctx, permission, async (tctx) => {
       const ref = m7Ref('deviation', id);
       let signatureId: string | undefined;
       if (to === 'capa_required' || to === 'closed_no_capa' || to === 'closed') {
-        signatureId = (await signWith(this.p, tctx, body.esign, 'approved')).id;
+        const target = deviationSignTarget(merged, to, body.reason);
+        signatureId = (await signWith(this.p, tctx, body.esign, 'approved', target)).id;
       }
       const next = await this.store.update<DeviationRow>(tctx, 'm7Deviation', id, {
         ...patch,
@@ -286,10 +375,10 @@ export class DeviationsService {
         return view(next);
       });
     }
-    if (cur.approvedBeforeAt) m7Fail('invalid_transition', { approved: true });
-    if (!hasRole(ctx, 'qa')) m7Fail('forbidden', { role: 'qa' });
+    this.assertCanApprovePlanned(ctx, cur);
     return write(this.p, ctx, 'm7.quality.close', async (tctx) => {
-      const sig = await signWith(this.p, tctx, body.esign, 'approved');
+      const target = deviationSignTarget(cur, 'approve_planned');
+      const sig = await signWith(this.p, tctx, body.esign, 'approved', target);
       const next = await this.store.update<DeviationRow>(tctx, 'm7Deviation', id, {
         approvedBeforeAt: this.p.clock.now(),
       });

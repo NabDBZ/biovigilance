@@ -99,12 +99,13 @@ describe('Fonctionnalité: Gestion des changements', () => {
       ),
     ).toBe('m7.errors.forbidden');
     const head = t.as(['pv_head']);
+    // (défi créé par M7 sur l'instantané calculé côté serveur, DC-M0-ESIGN)
     const afterHead = await t.svc.changes.act(head, id, 'approve', {
-      esign: await t.esign(head, { snapshot: { change: id } }),
+      esign: t.proof(head, await t.svc.changes.signChallenge(head, id)),
     });
     expect(afterHead.status).toBe('pending_approval');
     const done = await t.svc.changes.act(qa, id, 'approve', {
-      esign: await t.esign(qa, { snapshot: { change: id } }),
+      esign: t.proof(qa, await t.svc.changes.signChallenge(qa, id)),
     });
     // Alors la demande passe à "approved" et chaque transition est inscrite à la piste d'audit
     expect(done.status).toBe('approved');
@@ -137,7 +138,7 @@ describe('Fonctionnalité: Gestion des changements', () => {
     // Quand l'AQ signe l'approbation rétrospective
     const qa = t.as(['qa']);
     const done = await t.svc.changes.act(qa, id, 'approve', {
-      esign: await t.esign(qa, { snapshot: { change: id } }),
+      esign: t.proof(qa, await t.svc.changes.signChallenge(qa, id)),
     });
     // Alors l'échéance est respectée et la demande passe à "implemented"
     expect(done.status).toBe('implemented');
