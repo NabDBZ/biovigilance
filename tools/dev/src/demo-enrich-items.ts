@@ -6,14 +6,14 @@
  *
  * Limites connues (états laissés en amont, voir `docs/DEMARRAGE_LOCAL.md`) : évaluation d'un
  * signal M2 (l'API range l'identifiant de version dans une colonne qui référence le document),
- * compilation d'un RSA (version MedDRA activée requise), rapport de rappel à Santé Canada (M6
- * refuse la demande du compte de service de M4), approbation d'un changement M7 (aucun défi de
- * signature exposé pour l'entité).
+ * compilation d'un RSA (version MedDRA activée requise), approbation d'un changement M7 (aucun défi
+ * de signature exposé pour l'entité).
  *
  * @packageDocumentation
  */
 import { createHash } from 'node:crypto';
 import type { EnrichContext } from './demo-enrich-core.js';
+import type { HttpSession } from './http-session.js';
 import {
   containsTag,
   enrichLabel,
@@ -1293,8 +1293,146 @@ async function createComplaint(
     decision,
   );
   return c.stage === 'recall'
-    ? 'ERS signée : rappel de classe II décidé (rapport à SC non transmis, voir limites)'
+    ? 'ERS signée : rappel de classe II décidé (rapport initial à SC : M4-RAP-01)'
     : 'ERS signée : surveillance (sans rappel)';
+}
+
+interface RecallRow {
+  id: string;
+  status: string;
+  reason: string;
+  hcReports: { type: string; submissionId: string | null }[];
+}
+
+/** Rappel de classe II décidé par la plainte M4-PQ-7 (repère dans son motif). */
+async function demoRecall(ctx: EnrichContext): Promise<RecallRow | undefined> {
+  const rows = await listAll<RecallRow>(await ctx.as('qa'), '/m4/recalls', false);
+  return rows.find((r) => containsTag([r.reason], 'M4-PQ-7'));
+}
+
+/**
+ * Rapport initial (24 h, FRM-0356) du rappel : version de document approuvée (gabarit Biomed,
+ * synthétique), puis `POST /m4/recalls/{id}/hc-reports` ; M4 la soumet à M6 sous son compte de
+ * service (`svc_m4_supply`). M6 prépare la soumission en **mode paquet** (Santé Canada, courriel) :
+ * rien n'est transmis, l'envoi reste manuel dans l'écran des soumissions.
+ */
+async function recallInitialReport(ctx: EnrichContext): Promise<string> {
+  const recall = await demoRecall(ctx);
+  if (!recall) throw new Error('rappel M4-PQ-7 introuvable (plainte M4-PQ-7 à créer d’abord)');
+  const ra = await ctx.as('regulatory_affairs');
+  const doc =
+    (await approvedReportDocument(ctx)) ??
+    (await createDocument(ctx, {
+      author: 'regulatory_affairs',
+      type: 'report',
+      module: 'm4',
+      title: enrichLabel('M4-RAP-01', 'FRM-0356 — rapport initial de rappel (24 h)'),
+      text: enrichLabel('M4-RAP-01', 'rapport de rappel fictif (gabarit Biomed FRM-0356)'),
+      stage: 'signed',
+      signaturePlanOverride: [{ order: 1, meaning: 'approved', assigneeRole: 'qa' }],
+    }));
+  const out = await ra.ok<{ submissionId: string }>('POST', `/m4/recalls/${recall.id}/hc-reports`, {
+    type: 'initial_24h',
+    documentVersionId: doc.versionId,
+  });
+  return `rapport ${doc.status}, soumission M6 ${out.submissionId.slice(0, 8)}… (mode paquet, aucun envoi)`;
+}
+
+/** Document du rapport déjà approuvé (reprise après un échec de la soumission). */
+async function approvedReportDocument(
+  ctx: EnrichContext,
+): Promise<{ versionId: string; status: string } | undefined> {
+  const ra = await ctx.as('regulatory_affairs');
+  const rows = await listAll<{ id: string }>(
+    ra,
+    `/m0/documents?q=${encodeURIComponent('DEMO-ENRICH')}`,
+  );
+  for (const row of rows.filter((r) => containsTag([r], 'M4-RAP-01'))) {
+    const v = (await ra.ok<DocView>('GET', `/m0/documents/${row.id}`)).currentVersion;
+    if (v.status === 'approved' || v.status === 'signed') {
+      return { versionId: v.id, status: v.status };
+    }
+  }
+  return undefined;
+}
+
+interface ShortageRow {
+  id: string;
+  status: string;
+  reasonFr: string | null;
+  updates: { id: string; changeType: string; postedAt: string | null }[];
+}
+
+/** Pénurie de démonstration repérée par sa clé (motif). */
+async function demoShortage(ctx: EnrichContext, key: string): Promise<ShortageRow | undefined> {
+  const rows = await listAll<ShortageRow>(
+    await ctx.as('regulatory_affairs'),
+    '/m4/shortages',
+    false,
+  );
+  return rows.find((r) => containsTag([r.reasonFr], key));
+}
+
+/** Capture fictive de l'affichage HPS téléversée (`POST /m0/files`) : identifiant du fichier. */
+function hpsCapture(ra: HttpSession, name: string): Promise<string> {
+  return ra.upload(
+    `${name}.txt`,
+    'text/plain',
+    new TextEncoder().encode(
+      enrichLabel('M4-PEN-03', `capture fictive de l’affichage HPS (${name})\n`),
+    ),
+  );
+}
+
+/**
+ * Pénurie réelle publiée sur le site des pénuries (n° HPS fictif, capture téléversée : M4 en crée
+ * la pièce jointe), puis fin constatée et affichée : `resolved`. Reprend au stade atteint.
+ */
+async function resolvedShortage(ctx: EnrichContext): Promise<string> {
+  const key = 'M4-PEN-03';
+  const ra = await ctx.as('regulatory_affairs');
+  let s = await demoShortage(ctx, key);
+  if (!s) {
+    const created = await ra.ok('POST', '/m4/shortages', {
+      productPresentationId: ctx.presentation('Bio-Méthylphénidate', 1).id,
+      determinedAt: isoIn(ctx.now, -72),
+      actualStartDate: isoDate(ctx.now, -3),
+      estimatedEndDate: isoDate(ctx.now, 30),
+      reasonFr: enrichLabel(key, 'bris d’équipement fictif'),
+      reasonEn: 'SYNTHETIC — DEMO-ENRICH M4-PEN-03 — fictitious equipment failure',
+    });
+    s = {
+      id: idOf(created, 'pénurie'),
+      status: String(created.status),
+      reasonFr: null,
+      updates: [],
+    };
+  }
+  if (s.status === 'confirmed') {
+    await ra.ok('POST', `/m4/shortages/${s.id}/posting`, {
+      hpsReportId: 'SYNTH-HPS-0003',
+      postedAt: isoIn(ctx.now, -48),
+      postingEvidenceId: await hpsCapture(ra, `${key}-affichage`),
+    });
+  }
+  const view = await ra.ok<ShortageRow>('GET', `/m4/shortages/${s.id}`);
+  if (view.status === 'resolved') return 'résolue (resolved)';
+  let end = view.updates.find((u) => u.changeType === 'resolved');
+  if (!end) {
+    const created = await ra.ok('POST', `/m4/shortages/${s.id}/updates`, {
+      changeType: 'resolved',
+      changeIdentifiedAt: isoIn(ctx.now, -2),
+      actualEndDate: isoDate(ctx.now, 0),
+    });
+    end = { id: idOf(created, 'mise à jour'), changeType: 'resolved', postedAt: null };
+  }
+  if (!end.postedAt) {
+    await ra.ok('POST', `/m4/shortages/${s.id}/updates/${end.id}/posting`, {
+      postedAt: isoIn(ctx.now, -1),
+      postingEvidenceId: await hpsCapture(ra, `${key}-fin`),
+    });
+  }
+  return 'publiée (HPS fictif, pièce jointe), puis résolue (resolved)';
 }
 
 function m4Items(): EnrichItem[] {
@@ -1407,6 +1545,17 @@ function m4Items(): EnrichItem[] {
     });
   }
 
+  items.push({
+    key: 'M4-RAP-01',
+    module: 'M4',
+    label: 'rapport initial (24 h) du rappel M4-PQ-7 soumis à M6',
+    async exists(ctx) {
+      const recall = await demoRecall(ctx);
+      return Boolean(recall?.hcReports.some((r) => r.type === 'initial_24h' && r.submissionId));
+    },
+    run: recallInitialReport,
+  });
+
   const shortageList = { account: 'regulatory_affairs', path: '/m4/shortages', paged: false };
   items.push(
     tagged('M4', 'M4-PEN-01', 'pénurie anticipée', shortageList, async (ctx) => {
@@ -1421,8 +1570,6 @@ function m4Items(): EnrichItem[] {
       });
       return 'anticipée (déclaration à publier)';
     }),
-    // La publication HPS (`/posting`) attend un identifiant de pièce jointe (`attachments`) qu'aucune
-    // route n'expose pour M4 : la pénurie réelle reste « confirmed », échéance de publication active.
     tagged('M4', 'M4-PEN-02', 'pénurie réelle à publier', shortageList, async (ctx) => {
       const ra = await ctx.as('regulatory_affairs');
       await ra.ok('POST', '/m4/shortages', {
@@ -1436,6 +1583,15 @@ function m4Items(): EnrichItem[] {
       return 'réelle (confirmed), publication HPS à faire';
     }),
   );
+  items.push({
+    key: 'M4-PEN-03',
+    module: 'M4',
+    label: 'pénurie réelle publiée (HPS) puis résolue',
+    async exists(ctx) {
+      return (await demoShortage(ctx, 'M4-PEN-03'))?.status === 'resolved';
+    },
+    run: resolvedShortage,
+  });
 
   const rsdList = { account: 'qp_rsd', path: '/m4/rsd/incidents', paged: false };
   items.push(

@@ -35,6 +35,7 @@ const m0 = (
  */
 export const PLATFORM_ENTITY_TYPES: readonly EntityTypeDef[] = [
   m0('stored_file'),
+  m0('attachment'),
   m0('audit_export'),
   m0('config_change_request'),
   m0('setting'),

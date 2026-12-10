@@ -250,7 +250,7 @@ describe.skipIf(!hasDatabase)('comptes de service (PostgreSQL)', () => {
     });
     const token = await source.token();
     const ok = await auth.authenticate(request({ authorization: `Bearer ${token}` }));
-    expect(ok.actor).toMatchObject({ kind: 'service', roles: [] });
+    expect(ok.actor).toMatchObject({ kind: 'service', roles: ['svc_m6_gateway'] });
     expect([...(ok.actor?.permissions ?? [])].sort()).toEqual([
       'm1.aggregate.read',
       'm6.submission.mark_sent',

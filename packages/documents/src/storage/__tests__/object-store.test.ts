@@ -263,6 +263,49 @@ describe.skipIf(!hasDatabase)(
       expect(await prisma.fileObject.findUnique({ where: { id: fileId! } })).toBeNull();
     });
 
+    it('pièce jointe d’un fichier téléversé : ligne `attachments` dans la transaction, auditée ; fichier inconnu refusé', async () => {
+      const stored = await store.put(ctx, {
+        bytes: bytesOf('capture synthétique'),
+        mime: 'image/png',
+        filename: 'capture.png',
+      });
+      const owner = {
+        module: 'm4',
+        type: 'shortage',
+        id: '0190b000-0000-7000-8000-0000000000a1',
+      } as EntityRef;
+      const attached = await prisma.$transaction(async (tx) =>
+        store.attach({ ...ctx, tx: tx as unknown as TxClient }, { owner, fileId: stored.fileId }),
+      );
+      expect(attached).toMatchObject({ fileId: stored.fileId, mime: 'image/png' });
+      const row = await prisma.attachment.findUniqueOrThrow({
+        where: { id: attached.attachmentId },
+      });
+      expect(row).toMatchObject({
+        ownerModule: 'm4',
+        ownerType: 'shortage',
+        ownerId: owner.id,
+        fileId: stored.fileId,
+        hash: stored.sha256,
+        piiFlag: false,
+      });
+      expect(
+        audit.records
+          .filter((r) => r.input.entity.type === 'attachment')
+          .map((r) => r.input.action),
+      ).toEqual(['create']);
+      expect(
+        await errorCodeOf(
+          prisma.$transaction(async (tx) =>
+            store.attach(
+              { ...ctx, tx: tx as unknown as TxClient },
+              { owner, fileId: '0190b000-0000-7000-8000-0000000000ff' as UUID },
+            ),
+          ),
+        ),
+      ).toBe('NOT_FOUND');
+    });
+
     it('REQ-M0-061 : chiffre par la clé de l’entité ; pas d’URL directe ; illisible après destruction de la clé', async () => {
       const scope = {
         module: 'm1',

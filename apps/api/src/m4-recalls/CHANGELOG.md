@@ -2,6 +2,18 @@
 
 ## Non publié
 
+### Correctifs : rapport de rappel à M6 et preuve d'affichage HPS
+
+- `POST /recalls/{id}/hc-reports` ne rend plus 500 : le compte de service `svc_m4_supply` porte
+  son rôle propre (M6 en déduit `sourceModule`) ; un refus de M6 devient une erreur typée
+  (`M4_SUBMISSION_REFUSED`, `M4_SUBMISSION_UNAVAILABLE`, ou le motif de M6), libellés FR/EN.
+- `POST /shortages/{id}/posting`, `/updates/{uid}/posting` et `/discontinuations/{id}/posting` :
+  la capture téléversée (`POST /m0/files`) devient une pièce jointe de M0 (auditée) rattachée à
+  l'entité ; fichier inconnu : `M4_EVIDENCE_FILE_NOT_FOUND`. Une pénurie peut passer `posted`
+  puis `resolved` (REQ-M4-023, REQ-M4-025). Les règles d'affichage (pénuries, cessations)
+  admettent la preuve `entity_state` (version 2) : l'affichage HPS n'est pas signé.
+- Demande de contrat `docs/contract-requests/2026-12-10-m4-recall-shortage.md`.
+
 ### [M4-27] Écrans complets
 
 - `apps/web/app/[locale]/(supply)/m4/**` : formulaires de saisie (plainte `/m4/complaints/new`,

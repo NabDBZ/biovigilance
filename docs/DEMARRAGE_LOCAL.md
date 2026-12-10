@@ -101,8 +101,10 @@ SQL, rien n'est transmis ailleurs qu'au simulateur M6. Elle :
   5 signaux M2 (détectés, validés, non validé), un calendrier RSA approuvé (RSA planifiés, un
   verrouillé) et une demande de Santé Canada ; 4 stratégies M3 (brouillon, en approbation,
   actives, dont une avec exécution Embase importée, triée et un résultat) ; 2 lots fictifs, 7
-  plaintes M4 (reçues à rappel de classe II décidé), 2 pénuries et 2 incidents RSD (vol avec
-  police avisée, perte) ; 4 autorisations M5 et une molécule surveillée ; 3 changements et 3
+  plaintes M4 (reçues à rappel de classe II décidé, dont le rapport initial de 24 h est soumis à
+  M6 en mode paquet, sans envoi), 3 pénuries (anticipée, réelle à publier, publiée sur le site des
+  pénuries avec capture en pièce jointe puis résolue) et 2 incidents RSD (vol avec police avisée,
+  perte) ; 4 autorisations M5 et une molécule surveillée ; 3 changements et 3
   déviations M7 ;
 - complète le profil M6 avec le numéro de compagnie REP **fictif** `SYNTH-99999` (préfixe
   `SYNTH-` : ce n'est pas un identifiant de Santé Canada ; à remplacer par le vrai numéro hors
@@ -113,8 +115,7 @@ l'empreinte de son horodatage : secondes 41, millisecondes = rang) ; un second p
 rien. Un élément en échec est signalé (`!`) sans arrêter les autres ; relancer le retente.
 `DEMO_ENRICH_ONLY=IA,M6` limite aux modules nommés. Limites (défauts de l'API, laissés au stade
 précédent) : signal M2 non évaluable (`assess` en 500), RSA non compilable (MedDRA fictif non
-actif), rapport de rappel à Santé Canada en 500 (rappel `decided`), publication HPS d'une pénurie
-impossible (pièce jointe attendue), aucune signature M7 (changements `pending_approval`,
+actif), aucune signature M7 (changements `pending_approval`,
 déviations sans CAPA ; `POST /m7/capas` refuse toute CAPA : preuve du jour 0 manquante).
 
 Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,

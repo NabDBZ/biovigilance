@@ -13,12 +13,18 @@ const m4 = {
 };
 
 describe('comptes de service du démarrage local', () => {
-  it('jeton du bouchon dev-stub : compte de service, permissions techniques seulement', () => {
+  it('jeton du bouchon dev-stub : compte de service, rôle propre svc_… et permissions techniques', () => {
     const token = devServiceToken(m2);
     expect(token.startsWith('dev-stub.')).toBe(true);
     const claims = JSON.parse(Buffer.from(token.slice(9), 'base64url').toString('utf8'));
-    expect(claims).toEqual({ sub: m2.id, kind: 'service', permissions: m2.permissions });
-    expect(claims).not.toHaveProperty('roles');
+    // Le rôle propre identifie le module appelant pour M6 (`sourceModule`, INT-02) ; il ne porte
+    // aucune permission (aucun rôle RBAC).
+    expect(claims).toEqual({
+      sub: m2.id,
+      kind: 'service',
+      roles: ['svc_m2_safety'],
+      permissions: m2.permissions,
+    });
   });
 
   it('variables des modules par rôle ; l’environnement existant l’emporte', () => {

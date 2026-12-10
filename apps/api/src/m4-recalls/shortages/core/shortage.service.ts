@@ -7,7 +7,10 @@
  *   sinon prévision ou constat ; règle choisie par `selectShortageRule` (> 6 mois : au moins 6 mois
  *   avant ; ≤ 6 mois ou non prévue : 5 jours) ; jours civils (QO-45).
  * - Affichage HPS **manuel** avec preuve (n° HPS + capture) ; champs a) à l) FR et EN prêts à
- *   copier ; mises à jour et fin dans les 2 jours.
+ *   copier ; mises à jour et fin dans les 2 jours. La capture est téléversée (`POST /m0/files`) ;
+ *   le service en crée la pièce jointe (`Attachment` de M0, auditée) rattachée à la pénurie, à la
+ *   mise à jour ou à la cessation, et marque l'échéance `met` par l'état de l'entité (n° HPS et
+ *   pièce jointe en preuve).
  * - Cessation : décision signée, règle de 12 mois ou de 5 jours (`selectDiscontinuationRule`), avis
  *   au ministre 30 jours après la date de cessation par M6 (adresse prudente QO-45).
  * - Absence de vente : alerte à dernière vente + 10 mois, échéance de 30 jours après 12 mois.
@@ -15,7 +18,16 @@
  *
  * @packageDocumentation
  */
-import type { JsonValue, RequestContext, TxRequestContext, UUID } from '@biovigil/contracts';
+import {
+  isBiovigilError,
+  type AttachedFile,
+  type DeadlineMetEvidence,
+  type EntityRef,
+  type JsonValue,
+  type RequestContext,
+  type TxRequestContext,
+  type UUID,
+} from '@biovigil/contracts';
 import {
   m4AddMonths,
   m4AuthorityRequestCreateBodySchema,
@@ -74,6 +86,24 @@ const dref = (id: UUID) => m4Ref('discontinuation', id);
 const aref = (id: UUID) => m4Ref('authority_request', id);
 const nref = (id: UUID) => m4Ref('no_sale_watch', id);
 
+/**
+ * Preuve de respect d'une échéance d'affichage HPS : état de l'entité (n° HPS consigné) et pièce
+ * jointe de la capture. Pas `manual_with_document` : cette nature exige une signature `approved`
+ * (M0), alors que l'affichage HPS est un acte manuel sans signature (M4 §3.2).
+ */
+function hpsEvidence(ref: string, evidence: AttachedFile, metAt: string): DeadlineMetEvidence {
+  return { kind: 'entity_state', ref: `${ref};attachment:${evidence.attachmentId}`, metAt };
+}
+
+/** Métadonnées d'audit d'une preuve HPS (identifiants et empreinte seulement). */
+function evidenceMetadata(evidence: AttachedFile): Record<string, JsonValue> {
+  return {
+    evidence: evidence.attachmentId,
+    evidenceFileId: evidence.fileId,
+    evidenceSha256: evidence.sha256,
+  };
+}
+
 /** Fin de journée HE d'une date (jour 0 d'une règle en jours depuis une date). */
 const dayAt = (day: string) => `${day}T12:00:00.000Z`;
 
@@ -87,6 +117,28 @@ export class ShortageService {
     private readonly store: M4Store,
     private readonly numbers: M4NumberAllocator,
   ) {}
+
+  /**
+   * Pièce jointe de la preuve d'affichage HPS (capture) à partir du fichier téléversé
+   * (`POST /m0/files`) : créée par le stockage de M0 dans la transaction, avec audit
+   * (`m0/attachment`). Fichier inconnu ou stockage absent : `M4_EVIDENCE_FILE_NOT_FOUND`.
+   */
+  private async attachEvidence(
+    tctx: TxRequestContext,
+    owner: EntityRef,
+    fileId: string,
+  ): Promise<AttachedFile> {
+    const attach = this.p.storage?.attach?.bind(this.p.storage);
+    if (!attach) m4Fail('M4_EVIDENCE_FILE_NOT_FOUND', { postingEvidenceId: fileId });
+    try {
+      return await attach(tctx, { owner, fileId: fileId as UUID });
+    } catch (e) {
+      if (isBiovigilError(e) && e.code === 'NOT_FOUND') {
+        m4Fail('M4_EVIDENCE_FILE_NOT_FOUND', { postingEvidenceId: fileId });
+      }
+      throw e;
+    }
+  }
 
   private payload(s: ShortageRow) {
     return {
@@ -271,26 +323,26 @@ export class ShortageService {
       for (const f of ['reasonFr', 'reasonEn'] as const) {
         if (!s[f]) m4Fail('M4_MISSING_FIELD', { field: f });
       }
+      const evidence = await this.attachEvidence(tctx, sref(id), b.postingEvidenceId);
       Object.assign(s, {
         hpsReportId: b.hpsReportId,
         postedAt: iso(b.postedAt),
-        postingEvidenceId: b.postingEvidenceId,
+        postingEvidenceId: evidence.attachmentId,
         status: s.actualStartDate ? 'posted_actual' : 'posted_anticipated',
       });
       await this.store.update(tctx, 'm4Shortage', s);
       for (const d of await openDeadlines(this.p, sref(id))) {
-        await this.p.deadlines.markMet(tctx, d.id, {
-          kind: 'manual_with_document',
-          ref: `hps:${b.hpsReportId}`,
-          documentId: b.postingEvidenceId as UUID,
-          metAt: iso(b.postedAt),
-        });
+        await this.p.deadlines.markMet(
+          tctx,
+          d.id,
+          hpsEvidence(`hps:${b.hpsReportId}`, evidence, iso(b.postedAt)),
+        );
       }
       await audit(this.p, tctx, {
         action: 'status_change',
         entity: sref(id),
         after: { status: s.status, hpsReportId: b.hpsReportId },
-        metadata: { evidence: b.postingEvidenceId },
+        metadata: evidenceMetadata(evidence),
       });
       await publish(this.p, tctx, supplyShortagePosted, this.payload(s));
       return s;
@@ -350,15 +402,17 @@ export class ShortageService {
     return write(this.p, ctx, 'm4.shortage.post', { entity: sref(id) }, async (tctx) => {
       const s = await mustGet(this.store, 'm4Shortage', id, tctx);
       const u = await mustGet(this.store, 'm4ShortageUpdate', uid, tctx);
-      Object.assign(u, { postedAt: iso(b.postedAt), postingEvidenceId: b.postingEvidenceId });
+      if (u.shortageId !== id) m4Fail('M4_NOT_FOUND', { updateId: uid });
+      if (u.postedAt) m4Fail('M4_INVALID_TRANSITION', { from: 'posted', action: 'post' });
+      const evidence = await this.attachEvidence(tctx, uref(uid), b.postingEvidenceId);
+      Object.assign(u, { postedAt: iso(b.postedAt), postingEvidenceId: evidence.attachmentId });
       await this.store.update(tctx, 'm4ShortageUpdate', u);
       for (const d of await openDeadlines(this.p, uref(uid))) {
-        await this.p.deadlines.markMet(tctx, d.id, {
-          kind: 'manual_with_document',
-          ref: `hps-update:${uid}`,
-          documentId: b.postingEvidenceId as UUID,
-          metAt: u.postedAt as string,
-        });
+        await this.p.deadlines.markMet(
+          tctx,
+          d.id,
+          hpsEvidence(`hps-update:${uid}`, evidence, u.postedAt as string),
+        );
       }
       const p = u.payload as Record<string, string | undefined>;
       if (u.changeType === 'start_actual') {
@@ -377,6 +431,7 @@ export class ShortageService {
         action: 'status_change',
         entity: sref(id),
         after: { status: s.status, update: uid },
+        metadata: evidenceMetadata(evidence),
       });
       await publish(
         this.p,
@@ -497,20 +552,23 @@ export class ShortageService {
       const d = await mustGet(this.store, 'm4Discontinuation', id, tctx);
       if (d.status !== 'decided')
         m4Fail('M4_INVALID_TRANSITION', { from: d.status, action: 'post' });
+      const evidence = await this.attachEvidence(tctx, dref(id), b.postingEvidenceId);
       Object.assign(d, { hpsReportId: b.hpsReportId, postedAt: iso(b.postedAt), status: 'posted' });
       await this.store.update(tctx, 'm4Discontinuation', d);
       for (const code of ['M4_DISCONTINUATION_GT12M', 'M4_DISCONTINUATION_LE12M_5D']) {
-        await meetDeadlines(this.p, tctx, dref(id), code, {
-          kind: 'manual_with_document',
-          ref: `hps:${b.hpsReportId}`,
-          documentId: b.postingEvidenceId as UUID,
-          metAt: d.postedAt as string,
-        });
+        await meetDeadlines(
+          this.p,
+          tctx,
+          dref(id),
+          code,
+          hpsEvidence(`hps:${b.hpsReportId}`, evidence, d.postedAt as string),
+        );
       }
       await audit(this.p, tctx, {
         action: 'status_change',
         entity: dref(id),
-        after: { status: 'posted' },
+        after: { status: 'posted', hpsReportId: b.hpsReportId },
+        metadata: evidenceMetadata(evidence),
       });
       await publish(this.p, tctx, supplyDiscontinuationPosted, {
         discontinuationId: id,

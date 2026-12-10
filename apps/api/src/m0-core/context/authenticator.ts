@@ -41,12 +41,26 @@ export function authorizationHeader(req: IncomingMessage): string | undefined {
 /** Préfixe des jetons du bouchon de développement. */
 export const DEV_STUB_TOKEN_PREFIX = 'dev-stub.';
 
+/**
+ * Rôle propre d'un compte de service (`svc_<module>_…`, M0-15) : M6 en déduit le module appelant
+ * (`sourceModule`) ; il ne porte aucune permission par lui-même (les permissions techniques
+ * nominatives sont dans `permissions`).
+ */
+export const serviceRoleCodeSchema = z.string().regex(/^svc_[a-z][a-z0-9_]{1,40}$/);
+
 /** Revendications d'un jeton du bouchon de développement (données synthétiques). */
 export const devStubClaimsSchema = z
   .object({
     sub: uuidSchema,
     kind: z.enum(['user', 'service']).default('user'),
-    roles: z.array(roleCodeSchema).max(11).default([]),
+    /**
+     * Utilisateur : rôles RBAC. Compte de service : son rôle propre `svc_…` seulement (un rôle
+     * RBAC y est ignoré ; un rôle `svc_…` est ignoré pour un utilisateur).
+     */
+    roles: z
+      .array(z.union([roleCodeSchema, serviceRoleCodeSchema]))
+      .max(11)
+      .default([]),
     /** Permissions techniques nominatives d'un compte de service (ignorées pour un utilisateur). */
     permissions: z.array(permissionCodeSchema).max(50).optional(),
     sessionId: z.string().min(1).max(100).optional(),
@@ -95,15 +109,20 @@ export class DevOidcStubAuthenticator implements Authenticator {
     const parsed = devStubClaimsSchema.safeParse(raw);
     if (!parsed.success) return undefined;
     const c = parsed.data;
+    const isServiceRole = (r: string) => serviceRoleCodeSchema.safeParse(r).success;
+    const roles =
+      c.kind === 'service'
+        ? c.roles.filter(isServiceRole)
+        : c.roles.filter((r) => !isServiceRole(r));
     const permissions =
       c.kind === 'service'
         ? new Set((c.permissions ?? []).filter((p) => this.registry.hasPermission(p)))
-        : this.registry.permissionsForRoles(c.roles);
+        : this.registry.permissionsForRoles(roles);
     return {
       kind: c.kind,
       id: c.sub as UUID,
       ...(c.sessionId ? { sessionId: c.sessionId } : {}),
-      roles: c.kind === 'service' ? [] : [...c.roles],
+      roles: [...roles],
       permissions,
     };
   }

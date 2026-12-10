@@ -34,6 +34,16 @@ export const M4_ERROR_REASONS = {
   M4_SHORTAGE_IS_DISCONTINUATION: 'VALIDATION',
   /** Rapport final RSD sans inventaire physique à la date de fin de licence (REQ-M4-053). */
   M4_FINAL_REPORT_COUNT_REQUIRED: 'VALIDATION',
+  /**
+   * M6 a refusé la demande de soumission du compte de service de M4 (autorisation en aval :
+   * permission, rôle `svc_m4_…` ou jeton) : `details.downstreamStatus`, `downstreamCode`,
+   * `downstreamReason` ; jamais un 500 opaque (INT-02).
+   */
+  M4_SUBMISSION_REFUSED: 'INVALID_STATE',
+  /** M6 injoignable ou en erreur (réseau, 5xx) : mode dégradé manuel (§11.1). */
+  M4_SUBMISSION_UNAVAILABLE: 'INVALID_STATE',
+  /** Preuve téléversée introuvable (`POST /m0/files`) ou pièce jointe impossible à créer. */
+  M4_EVIDENCE_FILE_NOT_FOUND: 'VALIDATION',
 } as const satisfies Record<string, BiovigilErrorCode>;
 
 /** Motif métier de M4. */

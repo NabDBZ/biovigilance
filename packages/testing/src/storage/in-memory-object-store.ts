@@ -11,6 +11,8 @@ import {
   BiovigilError,
   SIGNED_URL_MAX_TTL_SECONDS,
   isoInstantSchema,
+  type AttachFileInput,
+  type AttachedFile,
   type AuditService,
   type EntityRef,
   type IsoInstant,
@@ -18,6 +20,7 @@ import {
   type PutObjectInput,
   type RequestContext,
   type StoredFile,
+  type TxRequestContext,
   type UUID,
 } from '@biovigil/contracts';
 import type { FakeClock } from '../core/clock.js';
@@ -40,6 +43,17 @@ export interface StoredObject {
   encryptionScope?: EntityRef;
   /** Versions remplacées (historique, jamais effacé). */
   previousVersions: { sha256: string; replacedAt: IsoInstant }[];
+}
+
+/** Pièce jointe (`attachments`) du simulacre. */
+export interface StoredAttachment {
+  attachmentId: UUID;
+  owner: EntityRef;
+  fileId: UUID;
+  mime: string;
+  sha256: string;
+  piiFlag: boolean;
+  createdBy: UUID;
 }
 
 /** Dépendances du simulacre de stockage. */
@@ -80,6 +94,7 @@ function streamOf(bytes: Uint8Array): ReadableStream {
 /** Simulacre du stockage objet. */
 export class InMemoryObjectStore implements ObjectStore {
   private readonly objects = new Map<UUID, StoredObject>();
+  private readonly attachmentRows = new Map<UUID, StoredAttachment>();
 
   constructor(private readonly deps: InMemoryObjectStoreDeps) {}
 
@@ -164,7 +179,41 @@ export class InMemoryObjectStore implements ObjectStore {
     return `memory://objects/${fileId}?expires=${encodeURIComponent(expires)}&sig=${this.sign(fileId, expires)}`;
   }
 
+  async attach(ctx: TxRequestContext, input: AttachFileInput): Promise<AttachedFile> {
+    const obj = this.objects.get(input.fileId);
+    if (!obj) {
+      throw new BiovigilError('NOT_FOUND', 'errors.storage.not_found', { fileId: input.fileId });
+    }
+    const attachmentId = uuidv7(this.deps.clock.now());
+    const row: StoredAttachment = {
+      attachmentId,
+      owner: input.owner,
+      fileId: obj.fileId,
+      mime: obj.mime,
+      sha256: obj.sha256,
+      piiFlag: input.piiFlag ?? false,
+      createdBy: ctx.actor.id,
+    };
+    this.attachmentRows.set(attachmentId, row);
+    this.deps.transactions.onRollback(ctx.tx, () => this.attachmentRows.delete(attachmentId));
+    await this.deps.audit().record(ctx, {
+      action: 'create',
+      entity: { module: 'm0', type: 'attachment', id: attachmentId },
+      after: { fileId: obj.fileId, mime: obj.mime, sha256: obj.sha256 },
+      metadata: {
+        owner: { module: input.owner.module, type: input.owner.type, id: input.owner.id },
+        piiFlag: row.piiFlag,
+      },
+    });
+    return { attachmentId, fileId: obj.fileId, mime: obj.mime, sha256: obj.sha256 };
+  }
+
   // ───────── Outils réservés aux tests (hors contrat) ─────────
+
+  /** Pièce jointe créée par {@link InMemoryObjectStore.attach}. */
+  attachment(attachmentId: UUID): StoredAttachment | undefined {
+    return this.attachmentRows.get(attachmentId);
+  }
 
   /** Résout une URL signée : refuse une signature invalide ou une URL expirée. */
   resolveSignedUrl(url: string): { fileId: UUID; bytes: Uint8Array } {

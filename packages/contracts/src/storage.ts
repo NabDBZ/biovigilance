@@ -11,6 +11,7 @@ import {
   type EntityRef,
   type IsoInstant,
   type RequestContext,
+  type TxRequestContext,
   type UUID,
 } from './common.js';
 
@@ -33,6 +34,24 @@ export interface PutObjectInput {
   encryptionScope?: EntityRef;
 }
 
+/** Entrée de `ObjectStore.attach` : rattache un fichier téléversé à un enregistrement. */
+export interface AttachFileInput {
+  /** Enregistrement propriétaire (module, type, identifiant). */
+  owner: EntityRef;
+  /** Fichier téléversé (`POST /api/v1/m0/files`). */
+  fileId: UUID;
+  /** Le fichier contient des données personnelles (défaut : non). */
+  piiFlag?: boolean;
+}
+
+/** Pièce jointe créée (`attachments`). */
+export interface AttachedFile {
+  attachmentId: UUID;
+  fileId: UUID;
+  mime: string;
+  sha256: string;
+}
+
 /** Stockage objet. */
 export interface ObjectStore {
   put(ctx: RequestContext, input: PutObjectInput): Promise<StoredFile>;
@@ -42,4 +61,10 @@ export interface ObjectStore {
   ): Promise<{ stream: ReadableStream; mime: string; sha256: string }>;
   /** L'accès est audité (`export`) ; `ttlSeconds` ≤ 300. */
   signedDownloadUrl(ctx: RequestContext, fileId: UUID, ttlSeconds?: number): Promise<string>;
+  /**
+   * Crée la pièce jointe (`Attachment`, M0 A8) d'un fichier téléversé pour un enregistrement, dans
+   * la transaction de l'appelant, avec audit (`create`, entité `m0/attachment`). Fichier inconnu
+   * ou détruit : `NOT_FOUND`. Ajout facultatif (demande de contrat 2026-12-10-m4-recall-shortage).
+   */
+  attach?(ctx: TxRequestContext, input: AttachFileInput): Promise<AttachedFile>;
 }

@@ -24,7 +24,10 @@
     "CONTRACT": "Réponse inattendue du service.",
     "M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY": "Lancement bloqué : la copie des communications n’a pas été transmise à Santé Canada.",
     "M4_SHORTAGE_IS_DISCONTINUATION": "Cette pénurie résulte d’une décision de cesser la vente : suivez le régime de la cessation.",
-    "M4_FINAL_REPORT_COUNT_REQUIRED": "Le rapport final exige l’inventaire physique à la date de fin de la licence."
+    "M4_FINAL_REPORT_COUNT_REQUIRED": "Le rapport final exige l’inventaire physique à la date de fin de la licence.",
+    "M4_SUBMISSION_REFUSED": "Le service des soumissions (M6) a refusé la demande du compte de service de M4 : vérifiez ses autorisations. Aucune transmission n’a été faite.",
+    "M4_SUBMISSION_UNAVAILABLE": "Le service des soumissions (M6) est injoignable : réessayez ou passez en mode dégradé manuel.",
+    "M4_EVIDENCE_FILE_NOT_FOUND": "Preuve introuvable : téléversez le fichier de la capture avant de consigner l’affichage."
   },
   "table": {
     "dossier": "Dossier",

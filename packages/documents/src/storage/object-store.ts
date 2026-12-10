@@ -27,6 +27,8 @@ import {
   SIGNED_URL_MAX_TTL_SECONDS,
   isoInstantSchema,
   m0Api,
+  type AttachFileInput,
+  type AttachedFile,
   type AuditService,
   type IsoInstant,
   type ObjectStore,
@@ -43,6 +45,8 @@ import type { ObjectEncryption } from './encryption.js';
 
 /** Type d'entité d'audit d'un fichier stocké (module `m0`). */
 export const STORED_FILE_ENTITY_TYPE = 'stored_file';
+/** Type d'entité d'audit d'une pièce jointe (module `m0`). */
+export const ATTACHMENT_ENTITY_TYPE = 'attachment';
 
 /** Format MIME accepté (`type/sous-type`, paramètres permis). */
 const MIME_PATTERN =
@@ -198,6 +202,45 @@ export class PrismaObjectStore implements ObjectStore {
       },
     });
     return { fileId, sha256 };
+  }
+
+  /**
+   * Pièce jointe (`attachments`, M0 A8) d'un fichier téléversé pour un enregistrement : ligne
+   * créée dans la transaction de l'appelant (type MIME et empreinte recopiés de `file_objects`),
+   * auditée (`create`, entité `m0/attachment`, propriétaire en métadonnées). Fichier inconnu ou
+   * détruit : `NOT_FOUND`. Jamais de suppression physique (suppression logique `deleted_at`).
+   */
+  async attach(ctx: TxRequestContext, input: AttachFileInput): Promise<AttachedFile> {
+    if (!ctx.tx) throw new BiovigilError('INVALID_STATE', 'errors.storage.transaction_required');
+    const db = prismaTx(ctx.tx);
+    const file = await this.find(input.fileId, ctx);
+    if (!file || file.purgedAt) {
+      throw new BiovigilError('NOT_FOUND', 'errors.storage.not_found', { fileId: input.fileId });
+    }
+    const attachmentId = uuidv7(this.now());
+    await db.attachment.create({
+      data: {
+        id: attachmentId,
+        ownerModule: input.owner.module,
+        ownerType: input.owner.type,
+        ownerId: input.owner.id,
+        fileId: file.id,
+        mime: file.mime,
+        hash: file.sha256,
+        piiFlag: input.piiFlag ?? false,
+        createdBy: ctx.actor.id,
+      },
+    });
+    await this.audit.record(ctx, {
+      action: 'create',
+      entity: { module: 'm0', type: ATTACHMENT_ENTITY_TYPE, id: attachmentId },
+      after: { fileId: file.id, mime: file.mime, sha256: file.sha256 },
+      metadata: {
+        owner: { module: input.owner.module, type: input.owner.type, id: input.owner.id },
+        piiFlag: input.piiFlag ?? false,
+      },
+    });
+    return { attachmentId, fileId: file.id as UUID, mime: file.mime, sha256: file.sha256 };
   }
 
   /** Ligne `file_objects` (sans contrôle d'accès : réservé aux services M0). */

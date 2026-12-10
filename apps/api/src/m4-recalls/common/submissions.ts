@@ -9,13 +9,19 @@
  *
  * @packageDocumentation
  */
-import type {
-  EntityRef,
-  RequestContext,
-  SubmissionAuthority,
-  SubmissionChannel,
-  UUID,
+import {
+  BIOVIGIL_ERROR_CODES,
+  BiovigilError,
+  isBiovigilError,
+  type BiovigilErrorCode,
+  type EntityRef,
+  type JsonValue,
+  type RequestContext,
+  type SubmissionAuthority,
+  type SubmissionChannel,
+  type UUID,
 } from '@biovigil/contracts';
+import { M4_ERROR_REASONS, m4ErrorI18nKey, type M4ErrorReason } from '@biovigil/contracts/m4';
 import type { M6CreateSubmissionResponse } from '@biovigil/contracts/m6';
 
 /** Corps d'une demande de soumission à M6 (sous-ensemble de `m6CreateSubmissionBodySchema`). */
@@ -46,9 +52,59 @@ export interface M6SubmissionRequester {
   request(ctx: RequestContext, raw: unknown): Promise<{ body: M6CreateSubmissionResponse }>;
 }
 
+/** Codes d'un refus d'autorisation en aval (compte de service de M4 refusé par M6). */
+const AUTHORIZATION_CODES: readonly BiovigilErrorCode[] = [
+  'UNAUTHENTICATED',
+  'FORBIDDEN',
+  'TRANSFER_NOT_AUTHORIZED',
+];
+
+function m4SubmissionFail(reason: M4ErrorReason, details: Record<string, JsonValue>): never {
+  throw new BiovigilError(M4_ERROR_REASONS[reason], m4ErrorI18nKey(reason), {
+    reason,
+    ...details,
+  });
+}
+
+/**
+ * Erreur typée d'une demande de soumission refusée par M6 (INT-02), jamais un 500 opaque :
+ *
+ * - refus d'autorisation du compte de service (401, 403 : permission, rôle `svc_m4_…`, jeton) :
+ *   `M4_SUBMISSION_REFUSED` (409), avec le code et le motif de M6 ;
+ * - autre refus métier de M6 (400, 404, 409…) : son code et sa clé i18n, motif conservé
+ *   (`details.reason`, ex. `DOCUMENT_VERSION_NOT_SIGNED`) et `details.via = 'm6'` ;
+ * - M6 en erreur ou réponse illisible (5xx) : `M4_SUBMISSION_UNAVAILABLE` (mode dégradé).
+ *
+ * Les détails ne reprennent que des codes et des identifiants (aucune PII, aucun corps brut).
+ */
+export function m6SubmissionError(status: number, payload: unknown): never {
+  const err = (payload as { error?: Record<string, unknown> } | undefined)?.error;
+  const code = typeof err?.code === 'string' ? err.code : undefined;
+  const known = code && (BIOVIGIL_ERROR_CODES as readonly string[]).includes(code);
+  const details =
+    err?.details && typeof err.details === 'object' && !Array.isArray(err.details)
+      ? (err.details as Record<string, JsonValue>)
+      : {};
+  const downstreamReason = typeof details.reason === 'string' ? details.reason : undefined;
+  const downstream: Record<string, JsonValue> = {
+    downstreamStatus: status,
+    ...(code ? { downstreamCode: code } : {}),
+    ...(downstreamReason ? { downstreamReason } : {}),
+  };
+  if (status === 401 || status === 403 || AUTHORIZATION_CODES.includes(code as BiovigilErrorCode)) {
+    m4SubmissionFail('M4_SUBMISSION_REFUSED', downstream);
+  }
+  if (status >= 400 && status < 500 && known) {
+    const i18nKey = typeof err?.i18nKey === 'string' ? err.i18nKey : 'errors.unknown';
+    throw new BiovigilError(code as BiovigilErrorCode, i18nKey, { ...details, via: 'm6' });
+  }
+  m4SubmissionFail('M4_SUBMISSION_UNAVAILABLE', downstream);
+}
+
 /**
  * Adaptateur en cours de processus : appelle le service de M6 avec le compte de service de M4
- * (`svc_m4_*`, M0-15), exactement comme `POST /api/v1/m6/submissions`.
+ * (`svc_m4_*`, M0-15), exactement comme `POST /api/v1/m6/submissions`. Un refus d'autorisation
+ * du compte de service devient `M4_SUBMISSION_REFUSED` (l'utilisateur, lui, est autorisé).
  */
 export class InProcessM6SubmissionPort implements M4SubmissionPort {
   constructor(
@@ -57,7 +113,17 @@ export class InProcessM6SubmissionPort implements M4SubmissionPort {
   ) {}
 
   async request(body: M4SubmissionRequest): Promise<M4SubmissionResult> {
-    const { body: res } = await this.m6.request(this.serviceContext(), body);
+    let res: M6CreateSubmissionResponse;
+    try {
+      ({ body: res } = await this.m6.request(this.serviceContext(), body));
+    } catch (e) {
+      if (isBiovigilError(e) && AUTHORIZATION_CODES.includes(e.code)) {
+        m6SubmissionError(e.httpStatus, {
+          error: { code: e.code, i18nKey: e.i18nKey, details: e.details },
+        });
+      }
+      throw e;
+    }
     return {
       submissionId: res.submission.id as UUID,
       deliveryMode: res.deliveryMode,
@@ -75,16 +141,23 @@ export class HttpM6SubmissionPort implements M4SubmissionPort {
   ) {}
 
   async request(body: M4SubmissionRequest): Promise<M4SubmissionResult> {
-    const res = await this.fetchImpl(`${this.baseUrl.replace(/\/$/, '')}/api/v1/m6/submissions`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        authorization: `Bearer ${await this.token()}`,
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error(`M6 a refusé la soumission (HTTP ${res.status})`);
-    const json = (await res.json()) as M6CreateSubmissionResponse;
+    let res: Response;
+    try {
+      res = await this.fetchImpl(`${this.baseUrl.replace(/\/$/, '')}/api/v1/m6/submissions`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${await this.token()}`,
+        },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      m4SubmissionFail('M4_SUBMISSION_UNAVAILABLE', { downstreamStatus: 0 });
+    }
+    const payload: unknown = await res.json().catch(() => undefined);
+    if (!res.ok) m6SubmissionError(res.status, payload);
+    const json = payload as M6CreateSubmissionResponse | undefined;
+    if (!json?.submission?.id) m6SubmissionError(502, payload);
     return {
       submissionId: json.submission.id as UUID,
       deliveryMode: json.deliveryMode,

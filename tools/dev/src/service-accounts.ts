@@ -21,9 +21,12 @@ const DEV_STUB_PREFIX = 'dev-stub.';
 
 /** Jeton du bouchon de développement pour un compte de service (jamais accepté en production). */
 export function devServiceToken(account: DevServiceAccount): string {
+  // Le rôle propre `svc_<module>_…` accompagne le jeton : M6 en déduit le module appelant
+  // (`sourceModule` des soumissions, INT-02) ; sans lui, M6 refuse la demande (403).
   const claims = {
     sub: account.id,
     kind: 'service',
+    roles: [account.role],
     permissions: account.permissions.slice(0, 50),
   };
   return `${DEV_STUB_PREFIX}${Buffer.from(JSON.stringify(claims), 'utf8').toString('base64url')}`;
