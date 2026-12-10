@@ -104,7 +104,9 @@ export function m4ServiceContext(accountId: string): RequestContext {
 /** Soumission impossible : M6 non joignable (mode dégradé manuel). */
 const UNAVAILABLE_SUBMISSIONS: M4SubmissionPort = {
   request: async () => {
-    throw new BiovigilError('INVALID_STATE', 'm4.errors.m6_unavailable');
+    throw new BiovigilError('INVALID_STATE', 'm4.errors.m4_submission_unavailable', {
+      reason: 'M4_SUBMISSION_UNAVAILABLE',
+    });
   },
 };
 

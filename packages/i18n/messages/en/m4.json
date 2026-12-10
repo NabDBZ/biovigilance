@@ -24,7 +24,10 @@
     "CONTRACT": "Unexpected service response.",
     "M4_LAUNCH_BLOCKED_NO_HC_COMMS_COPY": "Launch blocked: the communications copy has not been sent to Health Canada.",
     "M4_SHORTAGE_IS_DISCONTINUATION": "This shortage results from a decision to discontinue sale: follow the discontinuation process.",
-    "M4_FINAL_REPORT_COUNT_REQUIRED": "The final report requires the physical count at the licence end date."
+    "M4_FINAL_REPORT_COUNT_REQUIRED": "The final report requires the physical count at the licence end date.",
+    "M4_SUBMISSION_REFUSED": "The submissions service (M6) refused the request from the M4 service account: check its permissions. Nothing was transmitted.",
+    "M4_SUBMISSION_UNAVAILABLE": "The submissions service (M6) is unreachable: retry or switch to the manual degraded mode.",
+    "M4_EVIDENCE_FILE_NOT_FOUND": "Evidence not found: upload the screenshot file before recording the posting."
   },
   "table": {
     "dossier": "Record",

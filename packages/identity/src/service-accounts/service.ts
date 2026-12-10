@@ -40,6 +40,8 @@ export interface ServiceAccountView {
   issuer: string;
   status: User['status'];
   permissions: string[];
+  /** Rôles propres `svc_…` actifs (identifient le module du compte, jamais une permission). */
+  serviceRoles: string[];
 }
 
 /** Dépendances. */
@@ -127,6 +129,7 @@ export class ServiceAccountService {
       issuer: user.oidcIssuer,
       status: user.status,
       permissions: [...new Set(active.flatMap((a) => a.role.permissions))].sort(),
+      serviceRoles: [...new Set(active.map((a) => a.roleCode))].sort(),
     };
   }
 
@@ -312,8 +315,9 @@ export class ServiceAccountService {
     ) {
       return undefined;
     }
+    const view = this.viewOf(user);
     const permissions = new Set(
-      this.viewOf(user).permissions.filter(
+      view.permissions.filter(
         (p) => this.deps.catalog.hasPermission(p) && technicalPermissionProblem(p) === undefined,
       ),
     );
@@ -336,7 +340,9 @@ export class ServiceAccountService {
       kind: 'service',
       id: user.id as UUID,
       ...(onBehalfOf ? { onBehalfOf } : {}),
-      roles: [],
+      // Rôle propre `svc_<nom>` actif : il identifie le module appelant (M6 en déduit le
+      // `sourceModule` d'une demande de soumission, INT-02) ; aucune permission n'en découle.
+      roles: view.serviceRoles,
       permissions,
     };
   }

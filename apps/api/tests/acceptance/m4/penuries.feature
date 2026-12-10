@@ -17,6 +17,18 @@ Fonctionnalité: Pénuries et cessations
     Alors une échéance "M4_SHORTAGE_UPDATE_2D" est créée pour le "2027-05-05"
     Et sa preuve d'affichage la respecte
 
+  @REQ-M4-023 @REQ-M4-025
+  Scénario: Preuve d’affichage HPS rattachée en pièce jointe, puis fin de la pénurie
+    Étant donné une pénurie réelle confirmée
+    Quand l'affichage est consigné avec un identifiant de fichier inconnu
+    Alors il est refusé par une erreur typée (jamais un 500) et la pénurie reste confirmée
+    Quand l'affichage est consigné avec la capture téléversée
+    Alors la pénurie est « posted_actual » et la preuve est une pièce jointe de la pénurie
+    Et la création de la pièce jointe est auditée
+    Et l'échéance d'affichage est respectée
+    Quand la fin est constatée puis affichée
+    Alors la pénurie est « resolved » et l'échéance de fin est respectée
+
   @REQ-M4-027 @REQ-M4-028
   Scénario: Cessation décidée moins de 12 mois à l'avance
     Étant donné une décision de cessation le "2027-02-10" pour le "2027-08-31"

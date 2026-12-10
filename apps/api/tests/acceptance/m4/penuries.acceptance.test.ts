@@ -1,6 +1,6 @@
 // Tests d'acceptation M4 (spec §13) — pénuries et cessations (lot M4-13). Titres identiques à
 // `penuries.feature`. Données 100 % synthétiques.
-import type { UUID } from '@biovigil/contracts';
+import type { BiovigilError, UUID } from '@biovigil/contracts';
 import { describe, expect, it } from 'vitest';
 import { DOC } from '../../../src/m4-recalls/test-support/fixtures.js';
 import {
@@ -9,7 +9,15 @@ import {
   type M4TestBed,
 } from '../../../src/m4-recalls/test-support/setup.js';
 
-const EVIDENCE = '019acb00-0000-7000-9000-0000004c1001' as UUID;
+/** Capture d'affichage HPS téléversée (`POST /m0/files`) : identifiant du fichier. */
+async function evidence(t: M4TestBed, name = 'capture-hps.png'): Promise<UUID> {
+  const f = await t.core.storage.put(t.as('regulatory_affairs'), {
+    bytes: new TextEncoder().encode(`PNG SYNTHÉTIQUE ${name}`),
+    mime: 'image/png',
+    filename: name,
+  });
+  return f.fileId;
+}
 /** Fin de journée HE (EST) d'une date d'hiver. */
 const eodEst = (day: string) => Date.parse(`${day}T23:59:59-05:00`);
 const eodEdt = (day: string) => Date.parse(`${day}T23:59:59-04:00`);
@@ -48,7 +56,7 @@ describe('Fonctionnalité: Pénuries et cessations', () => {
     await t.shortages.posting(ra, s.id as UUID, {
       hpsReportId: 'HPS-SYNTH-1',
       postedAt: '2027-01-15T15:30:00Z',
-      postingEvidenceId: EVIDENCE,
+      postingEvidenceId: await evidence(t),
     });
     const payload = await t.shortages.hpsPayload(ra, s.id as UUID, 'en');
     expect(payload.fields.map((f) => f.code).join('')).toBe('abcdefghijkl');
@@ -71,11 +79,83 @@ describe('Fonctionnalité: Pénuries et cessations', () => {
     // Et sa preuve d'affichage la respecte
     await t.shortages.postUpdate(ra, s.id as UUID, u.id, {
       postedAt: '2027-05-03T15:50:00Z',
-      postingEvidenceId: EVIDENCE,
+      postingEvidenceId: await evidence(t, 'maj.png'),
     });
     const after = await t.shortages.get(ra, s.id as UUID);
     expect(after.estimatedEndDate).toBe('2027-09-30');
     expect(after.deadlines.every((x) => x.status === 'met')).toBe(true);
+  });
+
+  it('@REQ-M4-023 @REQ-M4-025 Scénario: Preuve d’affichage HPS rattachée en pièce jointe, puis fin de la pénurie', async () => {
+    const t = createM4TestBed('2027-01-15T16:00:00Z');
+    const ra = t.as('regulatory_affairs');
+    // Étant donné une pénurie réelle confirmée
+    const s = await t.shortages.confirm(ra, {
+      productPresentationId: SYNTH_PRESENTATION,
+      identifiedAt: '2027-01-14T14:00:00Z',
+      actualStartDate: '2027-01-14',
+      reasonFr: 'Demande accrue (synthétique).',
+      reasonEn: 'Increased demand (synthetic).',
+    });
+    expect(s.status).toBe('confirmed');
+    // Quand l'affichage est consigné avec un identifiant de fichier inconnu
+    const unknown = await t.shortages
+      .posting(ra, s.id as UUID, {
+        hpsReportId: 'HPS-SYNTH-2',
+        postedAt: '2027-01-15T15:30:00Z',
+        postingEvidenceId: '019acb00-0000-7000-9000-0000004c1001',
+      })
+      .catch((e: BiovigilError) => e);
+    // Alors il est refusé par une erreur typée (jamais un 500) et la pénurie reste confirmée
+    expect((unknown as BiovigilError).code).toBe('VALIDATION');
+    expect((unknown as BiovigilError).details?.reason).toBe('M4_EVIDENCE_FILE_NOT_FOUND');
+    expect((await t.shortages.get(ra, s.id as UUID)).status).toBe('confirmed');
+    // Quand l'affichage est consigné avec la capture téléversée
+    const fileId = await evidence(t);
+    const posted = await t.shortages.posting(ra, s.id as UUID, {
+      hpsReportId: 'HPS-SYNTH-2',
+      postedAt: '2027-01-15T15:30:00Z',
+      postingEvidenceId: fileId,
+    });
+    // Alors la pénurie est « posted_actual » et la preuve est une pièce jointe de la pénurie
+    expect(posted.status).toBe('posted_actual');
+    const att = t.core.storage.attachment(posted.postingEvidenceId as UUID);
+    expect(att).toMatchObject({
+      fileId,
+      owner: { module: 'm4', type: 'shortage', id: s.id },
+      mime: 'image/png',
+    });
+    // Et la création de la pièce jointe est auditée
+    const trail = t.core.audit
+      .all()
+      .filter((e) => e.entityType === 'attachment' && e.entityId === posted.postingEvidenceId);
+    expect(trail.map((e) => e.action)).toEqual(['create']);
+    // Et l'échéance d'affichage est respectée
+    expect(posted.deadlines.every((d) => d.status === 'met')).toBe(true);
+    // Quand la fin est constatée puis affichée
+    t.clock.set('2027-03-01T16:00:00Z');
+    const u = await t.shortages.addUpdate(ra, s.id as UUID, {
+      changeType: 'resolved',
+      changeIdentifiedAt: '2027-03-01T15:00:00Z',
+      actualEndDate: '2027-03-01',
+    });
+    const up = await t.shortages.postUpdate(ra, s.id as UUID, u.id, {
+      postedAt: '2027-03-01T15:40:00Z',
+      postingEvidenceId: await evidence(t, 'fin.png'),
+    });
+    expect(t.core.storage.attachment(up.postingEvidenceId as UUID)?.owner.type).toBe(
+      'shortage_update',
+    );
+    // Alors la pénurie est « resolved » et l'échéance de fin est respectée
+    const after = await t.shortages.get(ra, s.id as UUID);
+    expect(after.status).toBe('resolved');
+    expect(after.actualEndDate).toBe('2027-03-01');
+    const [end] = await t.platform.deadlines.listForEntity({
+      module: 'm4',
+      type: 'shortage_update',
+      id: u.id,
+    });
+    expect(end).toMatchObject({ rule: 'M4_SHORTAGE_END_2D', status: 'met' });
   });
 
   it("@REQ-M4-027 @REQ-M4-028 Scénario: Cessation décidée moins de 12 mois à l'avance", async () => {

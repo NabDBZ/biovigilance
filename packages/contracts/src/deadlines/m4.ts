@@ -110,6 +110,7 @@ export function m4Rule(
   computation: DeadlineComputation,
   evidenceKinds: DeadlineEvidenceKind[],
   profile: Profile,
+  version = 1,
 ): DeadlineRuleDef {
   const reg = findRegisteredRule(code);
   if (!reg || reg.code !== code) throw new M4RuleRegistryError(code, 'absente du registre 04 §2');
@@ -121,7 +122,7 @@ export function m4Rule(
   const key = code.toLowerCase();
   return defineDeadlineRule({
     code,
-    version: 1,
+    version,
     module: 'm4',
     titleKey: `m4.deadlines.${key}.title`,
     legalBasis: reg.legalBasis,
@@ -152,6 +153,12 @@ const ACK: DeadlineEvidenceKind[] = ['submission_ack'];
 const STATE: DeadlineEvidenceKind[] = ['entity_state'];
 const PROOF: DeadlineEvidenceKind[] = ['manual_with_document'];
 const ACK_OR_PROOF: DeadlineEvidenceKind[] = ['submission_ack', 'manual_with_document'];
+/**
+ * Affichage sur le site des pénuries (acte manuel **sans signature**, M4 §3.2) : état de l'entité
+ * (n° HPS consigné et pièce jointe de la capture). `manual_with_document` reste admis (preuve
+ * signée `approved`). Version 2 de ces règles (demande 2026-12-10-m4-recall-shortage).
+ */
+const POSTED: DeadlineEvidenceKind[] = ['entity_state', 'manual_with_document'];
 
 // ───────────────────────────── Rappels (RAD C.01.051, GUI-0039) ─────────────────────────────
 
@@ -190,13 +197,13 @@ export const M4_COMPLAINT_RULES: readonly DeadlineRuleDef[] = [
 
 /** Règles d'échéance des pénuries, cessations, absences de vente et demandes (12). */
 export const M4_SHORTAGE_RULES_DEFS: readonly DeadlineRuleDef[] = [
-  m4Rule('M4_SHORTAGE_ANTICIPATED_GT6M', before(6), PROOF, DAYS),
-  m4Rule('M4_SHORTAGE_ANTICIPATED_LE6M_5D', cd(5), PROOF, DAYS),
-  m4Rule('M4_SHORTAGE_UNANTICIPATED_5D', cd(5), PROOF, DAYS),
-  m4Rule('M4_SHORTAGE_UPDATE_2D', cd(2), PROOF, DAYS),
-  m4Rule('M4_SHORTAGE_END_2D', cd(2), PROOF, DAYS),
-  m4Rule('M4_DISCONTINUATION_GT12M', before(12), PROOF, DAYS),
-  m4Rule('M4_DISCONTINUATION_LE12M_5D', cd(5), PROOF, DAYS),
+  m4Rule('M4_SHORTAGE_ANTICIPATED_GT6M', before(6), POSTED, DAYS, 2),
+  m4Rule('M4_SHORTAGE_ANTICIPATED_LE6M_5D', cd(5), POSTED, DAYS, 2),
+  m4Rule('M4_SHORTAGE_UNANTICIPATED_5D', cd(5), POSTED, DAYS, 2),
+  m4Rule('M4_SHORTAGE_UPDATE_2D', cd(2), POSTED, DAYS, 2),
+  m4Rule('M4_SHORTAGE_END_2D', cd(2), POSTED, DAYS, 2),
+  m4Rule('M4_DISCONTINUATION_GT12M', before(12), POSTED, DAYS, 2),
+  m4Rule('M4_DISCONTINUATION_LE12M_5D', cd(5), POSTED, DAYS, 2),
   m4Rule('M4_DISCONTINUATION_UPDATE_5D', cd(5), PROOF, DAYS),
   m4Rule('M4_DISCONTINUATION_MINISTER_30D', cd(30), ACK, DAYS),
   // L'alerte préventive à « dernière vente + 10 mois » précède le jour 0 : elle n'est pas un

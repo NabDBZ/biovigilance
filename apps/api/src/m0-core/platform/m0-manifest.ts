@@ -21,7 +21,7 @@ import {
   type NotificationTemplateDef,
   type UUID,
 } from '@biovigil/contracts';
-import { STORED_FILE_ENTITY_TYPE } from '@biovigil/documents/storage';
+import { ATTACHMENT_ENTITY_TYPE, STORED_FILE_ENTITY_TYPE } from '@biovigil/documents/storage';
 import { DOCUMENT_ENTITY_TYPES } from '@biovigil/documents/repository';
 import { DEADLINE_ENTITY_TYPES } from '@biovigil/deadlines';
 import { ESIGN_ENTITY_TYPES } from '@biovigil/esign';
@@ -69,6 +69,8 @@ export const M0_ENTITY_TYPES: readonly EntityTypeDef[] = uniqueEntityTypes([
   ...TASK_ENTITY_TYPES,
   ...DEADLINE_ENTITY_TYPES,
   m0(STORED_FILE_ENTITY_TYPE, { retentionClass: 'CORE_FILES', url: (id) => `/files/${id}` }),
+  // Pièces jointes (`attachments`, A8) : rattachement d'un fichier à un enregistrement.
+  m0(ATTACHMENT_ENTITY_TYPE, { retentionClass: 'CORE_FILES', url: () => '/files' }),
   m0('user', {
     piiPaths: ['displayName', 'email'],
     retentionClass: 'CORE_ACCESS_RECORDS',

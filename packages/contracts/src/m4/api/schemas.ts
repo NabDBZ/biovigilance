@@ -616,6 +616,7 @@ export const m4ShortageUpdateSchema = z
     changeType: m4ShortageChangeTypeSchema,
     changeIdentifiedAt: isoInstantSchema,
     postedAt: isoInstantSchema.nullable(),
+    /** Pièce jointe (`Attachment` de M0) de la preuve d'affichage, créée par M4. */
     postingEvidenceId: uuidSchema.nullable(),
   })
   .strict();
@@ -641,6 +642,7 @@ export const m4ShortageSchema = z
     tier3: z.boolean(),
     hpsReportId: z.string().nullable(),
     postedAt: isoInstantSchema.nullable(),
+    /** Pièce jointe (`Attachment` de M0) de la preuve d'affichage, créée par M4. */
     postingEvidenceId: uuidSchema.nullable(),
     recallId: uuidSchema.nullable(),
     dismissJustification: z.string().nullable(),
@@ -655,7 +657,11 @@ export const m4ShortageDismissBodySchema = z
   .object({ justification: reasonSchema, esign: esignProofSchema })
   .strict();
 
-/** Preuve d'affichage sur le site des pénuries (n° HPS, capture téléversée). */
+/**
+ * Preuve d'affichage sur le site des pénuries (n° HPS, capture téléversée). `postingEvidenceId` :
+ * identifiant du **fichier** téléversé (`POST /api/v1/m0/files`) ; M4 en crée la pièce jointe
+ * (`Attachment`, auditée), dont l'identifiant est rendu dans `postingEvidenceId` de la réponse.
+ */
 export const m4PostingBodySchema = z
   .object({
     hpsReportId: z.string().trim().min(1).max(40),
@@ -678,7 +684,7 @@ export const m4ShortageUpdateCreateBodySchema = z
   })
   .strict();
 
-/** Corps de `POST /shortages/{id}/updates/{uid}/posting`. */
+/** Corps de `POST /shortages/{id}/updates/{uid}/posting` (fichier téléversé, comme ci-dessus). */
 export const m4ShortageUpdatePostingBodySchema = z
   .object({ postedAt: isoInstantSchema, postingEvidenceId: uuidSchema })
   .strict();
