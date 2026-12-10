@@ -85,6 +85,38 @@ défaut). Pour l'essayer localement, l'activer par le mécanisme prévu, deux de
 du guide (§6.5) ; il suppose une base de démonstration neuve. Le travailleur exécute la file de
 l'assistant toutes les 30 s.
 
+### Enrichir la démo
+
+`pnpm demo:enrich`, dans un second terminal, **pendant** que `pnpm dev:all` tourne (`API_URL`,
+défaut `http://localhost:4000` ; `WEB_URL`, défaut `http://localhost:3000`). Sans navigateur : la
+commande se connecte par le parcours OIDC de l'émetteur de développement (comptes de test) et
+signe par sa réauthentification (MFA simulée). Tout passe par l'API réelle ; rien n'est écrit en
+SQL, rien n'est transmis ailleurs qu'au simulateur M6. Elle :
+
+- active l'assistant IA **localement** avec FakeProvider (les quatre demandes de changement
+  ci-dessus, `admin_system` puis `qa`) ; une valeur déjà appliquée est sautée ; les valeurs par
+  défaut du dépôt ne changent pas ;
+- crée des données `SYNTHÉTIQUE — DEMO-ENRICH <clé>` : 4 SOP (brouillon, en revue, revue signée,
+  signée) ; 20 cas M1 à tous les stades, dont 4 soumis en E2B au simulateur (accusés, 2 clos) ;
+  5 signaux M2 (détectés, validés, non validé), un calendrier RSA approuvé (RSA planifiés, un
+  verrouillé) et une demande de Santé Canada ; 4 stratégies M3 (brouillon, en approbation,
+  actives, dont une avec exécution Embase importée, triée et un résultat) ; 2 lots fictifs, 7
+  plaintes M4 (reçues à rappel de classe II décidé), 2 pénuries et 2 incidents RSD (vol avec
+  police avisée, perte) ; 4 autorisations M5 et une molécule surveillée ; 3 changements et 3
+  déviations M7 ;
+- complète le profil M6 avec le numéro de compagnie REP **fictif** `SYNTH-99999` (préfixe
+  `SYNTH-` : ce n'est pas un identifiant de Santé Canada ; à remplacer par le vrai numéro hors
+  démonstration) et deux contacts `@example.test`.
+
+Idempotente : chaque élément est reconnu par son repère (ou, pour les textes masqués, par
+l'empreinte de son horodatage : secondes 41, millisecondes = rang) ; un second passage ne crée
+rien. Un élément en échec est signalé (`!`) sans arrêter les autres ; relancer le retente.
+`DEMO_ENRICH_ONLY=IA,M6` limite aux modules nommés. Limites (défauts de l'API, laissés au stade
+précédent) : signal M2 non évaluable (`assess` en 500), RSA non compilable (MedDRA fictif non
+actif), rapport de rappel à Santé Canada en 500 (rappel `decided`), publication HPS d'une pénurie
+impossible (pièce jointe attendue), aucune signature M7 (changements `pending_approval`,
+déviations sans CAPA ; `POST /m7/capas` refuse toute CAPA : preuve du jour 0 manquante).
+
 Seules les intégrations externes sont désactivées, volontairement (aucun appel réseau sortant,
 aucune transmission réelle). `dev:all` les affiche en information :
 

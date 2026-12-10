@@ -18,6 +18,7 @@
     "dev:services": "docker compose -f docker/dev/docker-compose.yml up -d",
     "dev:all": "pnpm --filter @biovigil/tools-dev dev:all",
     "ai:smoke": "pnpm --filter @biovigil/tools-dev ai:smoke",
+    "demo:enrich": "pnpm --filter @biovigil/tools-dev demo:enrich",
     "changeset": "changeset"
   },
   "devDependencies": {
